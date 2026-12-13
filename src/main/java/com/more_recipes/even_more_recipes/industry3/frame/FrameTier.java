@@ -1,0 +1,53 @@
+package com.more_recipes.even_more_recipes.industry3.frame;
+
+/**
+ * The three segment tiers of a framework machine. Each has its own hard cap per structure, a body weight and the number
+ * of special requirements one special segment counts for. Ids: {@code <id>_body}, {@code compressed_<id>_body},
+ * {@code cast_iron_<id>_body} (and {@code _special}).
+ */
+public enum FrameTier {
+    /** Steel: the base tier. */
+    STEEL("", 16, 1, 1, 64),
+    /** Compressed (Blazesteel). */
+    COMPRESSED("compressed_", 32, 4, 2, 64),
+    /** Cast Iron: fewer, much heavier segments, and a longer run cycle. */
+    CAST_IRON("cast_iron_", 24, 8, 3, 128);
+
+    private final String prefix;
+    private final int cap;
+    private final int weight;
+    private final int specialValue;
+    private final int maxRuns;
+
+    FrameTier(String prefix, int cap, int weight, int specialValue, int maxRuns) {
+        this.prefix = prefix;
+        this.cap = cap;
+        this.weight = weight;
+        this.specialValue = specialValue;
+        this.maxRuns = maxRuns;
+    }
+
+    public String prefix() {
+        return prefix;
+    }
+
+    /** At most this many segments of this tier take part in a structure. */
+    public int cap() {
+        return cap;
+    }
+
+    /** Throughput weight of one body segment. */
+    public int weight() {
+        return weight;
+    }
+
+    /** How many special requirements one special segment of this tier counts for. */
+    public int specialValue() {
+        return specialValue;
+    }
+
+    /** Most runs of a recipe in one cycle when this tier is present. */
+    public int maxRuns() {
+        return maxRuns;
+    }
+}

@@ -19,7 +19,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 12, len(MACHINES)
+assert len(MACHINES) == 15, len(MACHINES)
 
 
 def write_json(path, data):
@@ -37,15 +37,20 @@ def shade(rgb, d):
     return tuple(max(0, min(255, c + d)) for c in rgb)
 
 
-def texture(path, base, acc, kind, compressed):
+def texture(path, base, acc, kind, tier):
     path.parent.mkdir(parents=True, exist_ok=True)
     img = Image.new("RGBA", (16, 16), (*base, 255))
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, 15, 15], outline=(*shade(base, -35), 255))
     d.line([(1, 1), (14, 1)], fill=(*shade(base, 25), 255))
     d.line([(1, 1), (1, 14)], fill=(*shade(base, 25), 255))
-    if compressed:  # Blazesteel rim
+    if tier == "compressed":  # Blazesteel rim
         d.rectangle([1, 1, 14, 14], outline=(0xE0, 0x7A, 0x20, 255))
+    elif tier == "cast_iron":  # cold blue-grey double rim, rivets in the corners
+        d.rectangle([1, 1, 14, 14], outline=(0x7F, 0xA6, 0xC9, 255))
+        d.rectangle([2, 2, 13, 13], outline=(*shade(base, -20), 255))
+        for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+            d.point((x, y), fill=(0xC8, 0xD4, 0xE0, 255))
     if kind == "body":
         for y in (5, 8, 11):
             d.line([(3, y), (12, y)], fill=(*shade(base, -22), 255))
@@ -60,6 +65,17 @@ def texture(path, base, acc, kind, compressed):
         for x in range(3, 14, 3):
             d.line([(x, 3), (x, 12)], fill=(*shade(base, -50), 255), width=1)
         d.rectangle([2, 2, 13, 13], outline=(0xFF, 0xA0, 0x30, 255))
+    elif kind == "casing":
+        for y in (3, 7, 11):
+            d.line([(2, y), (13, y)], fill=(*shade(base, -25), 255))
+        for x in (4, 8, 12):
+            d.line([(x, 0), (x, 15)], fill=(*shade(base, 12), 255))
+    elif kind == "glass":
+        img = Image.new("RGBA", (16, 16), (0xB8, 0xE8, 0xF4, 90))
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 0, 15, 15], outline=(0x60, 0x70, 0x80, 255))
+        d.line([(3, 12), (12, 3)], fill=(255, 255, 255, 170))
+        d.line([(3, 8), (8, 3)], fill=(255, 255, 255, 120))
     elif kind == "console":
         d.rectangle([2, 3, 13, 8], fill=(0x10, 0x20, 0x30, 255), outline=(*acc, 255))
         for i, x in enumerate(range(3, 13, 3)):
@@ -70,11 +86,11 @@ def texture(path, base, acc, kind, compressed):
 ids = []   # (id, name, tooltip)
 
 
-def block(block_id, name, tooltip, base, acc, kind, compressed=False, controller=False):
+def block(block_id, name, tooltip, base, acc, kind, tier="steel", controller=False, translucent=False):
     ids.append((block_id, name, tooltip))
-    texture(ASSETS / f"textures/block/{block_id}.png", base, acc, "side" if controller else kind, compressed)
+    texture(ASSETS / f"textures/block/{block_id}.png", base, acc, "side" if controller else kind, tier)
     if controller:
-        texture(ASSETS / f"textures/block/{block_id}_front.png", base, acc, "front", False)
+        texture(ASSETS / f"textures/block/{block_id}_front.png", base, acc, "front", "steel")
         write_json(ASSETS / f"models/block/{block_id}.json", {"parent": "minecraft:block/orientable", "textures": {
             "front": f"{MOD}:block/{block_id}_front", "side": f"{MOD}:block/{block_id}", "top": f"{MOD}:block/{block_id}"}})
         write_json(ASSETS / f"blockstates/{block_id}.json", {"variants": {
@@ -83,7 +99,10 @@ def block(block_id, name, tooltip, base, acc, kind, compressed=False, controller
             "facing=south": {"model": f"{MOD}:block/{block_id}", "y": 180},
             "facing=west": {"model": f"{MOD}:block/{block_id}", "y": 270}}})
     else:
-        write_json(ASSETS / f"models/block/{block_id}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MOD}:block/{block_id}"}})
+        model = {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MOD}:block/{block_id}"}}
+        if translucent:
+            model["render_type"] = "minecraft:translucent"
+        write_json(ASSETS / f"models/block/{block_id}.json", model)
         write_json(ASSETS / f"blockstates/{block_id}.json", {"variants": {"": {"model": f"{MOD}:block/{block_id}"}}})
     write_json(ASSETS / f"models/item/{block_id}.json", {"parent": f"{MOD}:block/{block_id}"})
     write_json(DATA / f"loot_table/blocks/{block_id}.json", {"type": "minecraft:block", "pools": [{
@@ -91,8 +110,8 @@ def block(block_id, name, tooltip, base, acc, kind, compressed=False, controller
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
 
-def gate(form):
-    return {"tag": f"{MOD}:gated/{form}/steel"}
+def gate(form, metal="steel"):
+    return {"tag": f"{MOD}:gated/{form}/{metal}"}
 
 
 def shaped(block_id, pattern, key, count=1):
@@ -112,31 +131,44 @@ SHAPE_TEXT = {"TOWER": "Segments stack straight up on the controller.",
               "HALL": "Segments spread over a flat layer around the controller."}
 GOGGLES = {}
 
+# (tier, id prefix, name prefix, base colour, weight, cap, special value): mirrors industry3/frame/FrameTier.java
+TIERS = [("steel", "", "", (0x80, 0x88, 0x94), 1, 16, 1),
+         ("compressed", "compressed_", "Compressed ", (0x36, 0x3A, 0x42), 4, 32, 2),
+         ("cast_iron", "cast_iron_", "Cast Iron ", (0x4A, 0x44, 0x48), 8, 24, 3)]
+TIER_METAL = {"steel": "Steel", "compressed": "Blazesteel", "cast_iron": "Cast Iron"}
+CAST_SHEET = {"item": f"{MOD}:cast_iron_sheet_block"}
+
 for m in MACHINES:
     acc = accent(m["id"])
     mid = m["id"]
     block(f"{mid}_controller", f"{m['name']} Controller",
           f"Controller of the {m['name']}. {m['info']} {SHAPE_TEXT[m['shape']]}", (0x6A, 0x72, 0x7E), acc, "front", controller=True)
-    for comp in (False, True):
-        prefix = "compressed_" if comp else ""
-        base = (0x36, 0x3A, 0x42) if comp else (0x80, 0x88, 0x94)
-        cname = "Compressed " if comp else ""
+    for tier, prefix, cname, base, weight, cap, special in TIERS:
         block(f"{prefix}{mid}_body", f"{cname}{m['body']} Segment",
-              f"Adds throughput to the {m['name']}: weight {'4' if comp else '1'} (more runs per cycle and bigger tanks). "
-              f"{'Blazesteel' if comp else 'Steel'} tier: at most {'32' if comp else '16'} per structure.", base, acc, "body", comp)
+              f"Adds throughput to the {m['name']}: weight {weight} (more runs per cycle and bigger tanks). "
+              f"{TIER_METAL[tier]} tier: at most {cap} per structure.", base, acc, "body", tier)
         block(f"{prefix}{mid}_special", f"{cname}{m['special']} Segment",
-              f"Unlocks the key recipes of the {m['name']} (counts {'2' if comp else '1'} towards a recipe's special requirement).",
-              base, acc, "special", comp)
+              f"Unlocks the key recipes of the {m['name']} (counts {special} towards a recipe's special requirement).",
+              base, acc, "special", tier)
     shaped(f"{mid}_controller", ["PMP", "BTB", "PIP"], {"P": gate("plates"), "M": MECH, "B": {"item": f"{MOD}:{mid}_body"},
            "T": {"item": "create:fluid_tank"}, "I": gate("ingots")})
     shaped(f"{mid}_body", ["PIP", "I I", "PIP"], {"P": gate("plates"), "I": gate("ingots")}, 2)
     shaped(f"{mid}_special", ["PMP", "PBP", "PMP"], {"P": gate("plates"), "M": MECH, "B": {"item": f"{MOD}:{mid}_body"}})
     shapeless(f"compressed_{mid}_body", [{"item": f"{MOD}:{mid}_body"}, BLAZE, gate("plates"), gate("plates")])
     shapeless(f"compressed_{mid}_special", [{"item": f"{MOD}:{mid}_special"}, BLAZE, gate("plates"), gate("plates")])
+    for part in ("body", "special"):
+        shapeless(f"cast_iron_{mid}_{part}", [{"item": f"{MOD}:compressed_{mid}_{part}"}, CAST_SHEET,
+                                              gate("plates", "cast_iron"), gate("plates", "cast_iron")])
 
 block("relief_hatch", "Relief Hatch", "Joins any framework structure. When the machine stalls on full output for 10 seconds it vents its output fluids, so it never jams for good.",
       (0x8A, 0x78, 0x66), (0xFF, 0xA0, 0x30), "relief")
 shaped("relief_hatch", ["PPP", "BVB", "PPP"], {"P": gate("plates"), "B": {"item": "minecraft:iron_bars"}, "V": {"item": "create:fluid_valve"}})
+block("insulated_casing", "Insulated Casing", "Wraps a framework machine. Joins the structure like a segment but adds no weight and counts for nothing: cosmetic only (up to 64 per structure).",
+      (0xA8, 0xA0, 0x94), (0xD0, 0xC0, 0xA0), "casing")
+shaped("insulated_casing", ["PBP", "BIB", "PBP"], {"P": gate("plates"), "B": {"item": "minecraft:brick"}, "I": gate("ingots")}, 4)
+block("glass_roof", "Glass Roof", "A see-through roof or wall for a framework machine. Joins the structure like a segment but adds no weight and counts for nothing: cosmetic only (up to 64 per structure).",
+      (0xB8, 0xE8, 0xF4), (0xFF, 0xFF, 0xFF), "glass", translucent=True)
+shaped("glass_roof", ["GGG", "P P"], {"G": {"item": "minecraft:glass"}, "P": gate("plates")}, 3)
 block("control_console", "Control Console", "Place it against a controller: redstone signal 1-14 slows the machine, 15 pauses it.",
       (0x4A, 0x58, 0x6A), (0x40, 0xC0, 0xF0), "console")
 shaped("control_console", ["PRP", "CMC", "PPP"], {"P": gate("plates"), "R": {"item": "minecraft:redstone"},
@@ -202,6 +234,25 @@ RECIPES = [
     ("sintering_hall", "sintered_stone", it("minecraft:cobblestone", 8) + it(COKE), None, [out("minecraft:stone", 8)], "superheated", 500, 3, 1),
     ("fermentation_hall", "sugar_cane_ethanol", it("minecraft:sugar_cane", 8), None, [fo(M + "ethanol", 500), out("minecraft:sugar", 2)], "none", 600, 2, 0),
     ("fermentation_hall", "wheat_ethanol", it("minecraft:wheat", 8), None, [fo(M + "ethanol", 400)], "none", 600, 2, 0),
+    # Recovery Boiler: burns the Paper Mill's black liquor back into lye
+    ("recovery_boiler", "black_liquor_recovery", [], fl(M + "black_liquor", 1000), [fo(M + "lye", 700), fo(M + "fuel_gas", 300)], "heated", 400, 2, 1),
+    # Spray Dryer Tower: liquids in, powders and pellets out
+    ("spray_dryer_tower", "fertilizer_pellets", [], fl(M + "liquid_fertilizer", 1000), [out(M + "basic_fertilizer", 1)], "heated", 300, 2, 0),
+    ("spray_dryer_tower", "honey_sugar", [], fl("create:honey", 1000), [out("minecraft:sugar", 6)], "heated", 300, 1, 0),
+    ("spray_dryer_tower", "glycerin_soap", it(M + "wood_ash", 2), fl(M + "glycerin", 500), [out(M + "soap", 4)], "heated", 400, 3, 1),
+    ("spray_dryer_tower", "black_liquor_ash", [], fl(M + "black_liquor", 1000), [out(M + "wood_ash", 6)], "superheated", 500, 4, 1),
+    # Paper Mill Line: fibre to pulp to paper
+    ("paper_mill_line", "pulp_from_logs", tg("minecraft:logs_that_burn", 4), fl(M + "lye", 500), [fo(M + "cellulose_pulp", 1000), fo(M + "black_liquor", 600)], "heated", 400, 2, 0),
+    ("paper_mill_line", "pulp_from_cane", it("minecraft:sugar_cane", 8), fl("minecraft:water", 1000), [fo(M + "cellulose_pulp", 500), fo(M + "black_liquor", 200)], "heated", 300, 1, 0),
+    ("paper_mill_line", "pulp_from_bamboo", it("minecraft:bamboo", 8), fl(M + "lye", 250), [fo(M + "cellulose_pulp", 750), fo(M + "black_liquor", 300)], "heated", 300, 1, 0),
+    ("paper_mill_line", "pressed_paper", [], fl(M + "cellulose_pulp", 1000), [out("minecraft:paper", 8)], "heated", 300, 2, 1),
+    # Hydroponics Hall: soil-free crops on fertilizer water
+    ("hydroponics_hall", "wheat", it("minecraft:wheat_seeds", 4), fl(M + "liquid_fertilizer", 250), [out("minecraft:wheat", 8), out("minecraft:wheat_seeds", 2)], "none", 400, 1, 0),
+    ("hydroponics_hall", "carrots", it("minecraft:carrot", 4), fl(M + "liquid_fertilizer", 250), [out("minecraft:carrot", 12)], "none", 400, 2, 0),
+    ("hydroponics_hall", "potatoes", it("minecraft:potato", 4), fl(M + "liquid_fertilizer", 250), [out("minecraft:potato", 12)], "none", 400, 2, 0),
+    ("hydroponics_hall", "beetroot", it("minecraft:beetroot_seeds", 4), fl(M + "liquid_fertilizer", 250), [out("minecraft:beetroot", 8), out("minecraft:beetroot_seeds", 2)], "none", 400, 2, 0),
+    ("hydroponics_hall", "hormone_berries", it("minecraft:sweet_berries", 4), fl(M + "growth_hormone", 200), [out("minecraft:sweet_berries", 16)], "none", 300, 3, 1),
+    ("hydroponics_hall", "hormone_bamboo", it("minecraft:bamboo", 4), fl(M + "growth_hormone", 200), [out("minecraft:bamboo", 20)], "none", 300, 3, 1),
     ("fermentation_hall", "berry_ethanol", it("minecraft:sweet_berries", 8), None, [fo(M + "ethanol", 300), out("minecraft:sugar", 2)], "none", 500, 1, 0),
     ("fermentation_hall", "vinegar_run", [], fl(M + "ethanol", 1000), [fo(M + "acetic_acid", 800)], "none", 500, 2, 1),
 ]
@@ -241,6 +292,20 @@ for m in MACHINES:
             {"condition": "minecraft:block_state_property", "block": f"{MOD}:{cid}"}]}}},
         "requirements": [["placed"]]})
 
+for tier, prefix, cname, _b, weight, cap, special in TIERS[1:]:
+    key = f"advancements.{MOD}.industry.frame_tier_{tier}"
+    metal = TIER_METAL[tier]
+    lang[key + ".title"] = f"{cname}Framework"
+    lang[key + ".description"] = f"Place a {metal}-tier segment on a framework machine: weight {weight} per body segment, up to {cap} per structure."
+    write_json(DATA / f"advancement/industry/frame_tier_{tier}.json", {
+        "display": {"icon": {"id": f"{MOD}:{prefix}{MACHINES[0]['id']}_body"}, "title": {"translate": key + ".title"},
+                    "description": {"translate": key + ".description"}, "frame": "goal", "show_toast": True,
+                    "announce_to_chat": True, "hidden": False},
+        "parent": f"{MOD}:industry/root",
+        "criteria": {m["id"]: {"trigger": "minecraft:placed_block", "conditions": {"location": [
+            {"condition": "minecraft:block_state_property", "block": f"{MOD}:{prefix}{m['id']}_body"}]}} for m in MACHINES},
+        "requirements": [[m["id"] for m in MACHINES]]})
+
 # ---- lang: goggles, display source, JEI, recipe type --------------------------------------------------------------
 lang.update({
     f"{MOD}.frame.state": "Status: %s",
@@ -251,12 +316,13 @@ lang.update({
     f"{MOD}.frame.heat": "Heat: %s",
     f"{MOD}.frame.throttle": "Control Console: signal %s",
     f"{MOD}.frame.relief": "Relief Hatch fitted",
+    f"{MOD}.frame.needs": "Recipe needs weight %1$s and %2$s special (have %3$s and %4$s)",
     f"{MOD}.frame.stalled": "Output full: empty the tanks or the item buffer",
     f"{MOD}.recipe.frame_processing": "Framework Processing",
     f"{MOD}.frame.jei.machine": "Machine: %s",
     f"{MOD}.frame.jei.weight": "Needs weight %s",
     f"{MOD}.frame.jei.special": "Needs %s special segment(s)",
-    f"{MOD}.frame.jei.runs": "Each cycle runs up to 'weight' times (max 64)",
+    f"{MOD}.frame.jei.runs": "Each cycle runs up to 'weight' times (max 64, or 128 with a Cast Iron segment)",
     f"{MOD}.display_source.frame_controller.running": "Running %s%%",
     f"{MOD}.display_source.frame_controller.stalled": "Stalled: output full",
     f"{MOD}.display_source.frame_controller.needs_heat": "Needs more heat",
@@ -271,9 +337,13 @@ lang.update({
 })
 for m in MACHINES:
     lang[f"{MOD}.info.frame.{m['id']}"] = (
-        f"{m['info']} {SHAPE_TEXT[m['shape']]} {m['body']} segments add throughput (weight 1, Compressed 4; at most 16 Steel / 32 Compressed). "
+        f"{m['info']} {SHAPE_TEXT[m['shape']]} {m['body']} segments add throughput (weight 1, Compressed 4, Cast Iron 8; at most 16 Steel / 32 Compressed / 24 Cast Iron per structure). "
         f"{m['special']} segments unlock the key recipes. Heat comes from a burner below the controller, a Smokestack column above adds draft, "
         f"and a Control Console beside it takes a redstone signal to slow or pause the machine.")
+lang[f"{MOD}.info.frame.casing"] = "Insulated Casing and Glass Roof join a framework structure like segments but add no weight and count for nothing: they only let you wrap a machine in a roof or walls without breaking the scan. At most 64 are walked per structure."
+lang[f"fluid_type.{MOD}.black_liquor"] = "Black Liquor"
+lang[f"{MOD}.info.industry.black_liquor"] = ("Black Liquor is the spent cooking liquor of the Paper Mill Line (200 to 600 mB per pulp run). "
+    "A Recovery Boiler burns 1000 mB back into 700 mB of Lye and 300 mB of Fuel Gas; a Spray Dryer Tower dries it to Wood Ash.")
 lang[f"{MOD}.info.frame.relief_hatch"] = "Fits into any framework structure. A machine stalled on full output for 10 seconds vents its output fluids, so the unit never jams for good. Items are never vented."
 lang[f"{MOD}.info.frame.control_console"] = "Place it against a controller. A redstone signal of 1 to 14 slows the machine (14 = one fifteenth speed); 15 pauses it. The controller also gives a comparator signal: progress, or 15 while stalled."
 LANG_PATH.write_text(json.dumps(lang, indent=2) + "\n")

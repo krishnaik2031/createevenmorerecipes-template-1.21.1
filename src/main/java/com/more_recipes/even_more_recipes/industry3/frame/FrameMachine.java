@@ -4,18 +4,11 @@ import java.util.List;
 
 /**
  * One expandable multiblock of Industry III: its controller, its two segment kinds (a BODY that adds throughput and a
- * SPECIAL that unlocks the key recipes) and its shape. Every kind has a Steel and a Compressed (Blazesteel) block:
- * ids {@code <id>_body}, {@code <id>_special}, {@code compressed_<id>_body}, {@code compressed_<id>_special}.
+ * SPECIAL that unlocks the key recipes) and its shape. Every kind has a block per {@link FrameTier} (Steel, Compressed, Cast Iron).
  */
 public record FrameMachine(String id, String name, FrameShape shape, String bodyName, String specialName, String info) {
 
-    /** At most this many Steel segments take part in a structure. */
-    public static final int STEEL_CAP = 16;
-    /** At most this many Compressed segments take part (the higher cap of the Compressed tier). */
-    public static final int COMPRESSED_CAP = 32;
-    /** Throughput weight of one Compressed body segment (a Steel one is 1). */
-    public static final int COMPRESSED_WEIGHT = 4;
-    /** Most runs of a recipe in one cycle. */
+    /** Most runs of a recipe in one cycle without a Cast Iron segment (see {@link FrameTier#maxRuns()}). */
     public static final int MAX_RUNS = 64;
 
     public static final List<FrameMachine> ALL = List.of(
@@ -42,7 +35,13 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         new FrameMachine("sintering_hall", "Sintering Hall", FrameShape.HALL, "Sinter Strand", "Ignition Hood",
             "A wide strand that fuses fines into lumps."),
         new FrameMachine("fermentation_hall", "Fermentation Hall", FrameShape.HALL, "Fermenting Vat", "Aeration Rack",
-            "Rows of vats that turn plant matter into alcohols and acids."));
+            "Rows of vats that turn plant matter into alcohols and acids."),
+        new FrameMachine("spray_dryer_tower", "Spray Dryer Tower", FrameShape.TOWER, "Drying Stage", "Atomizer Nozzle",
+            "Sprays liquids into hot air so they fall as dry powders and pellets."),
+        new FrameMachine("paper_mill_line", "Paper Mill Line", FrameShape.LINE, "Press Section", "Steam Dryer Can",
+            "Cooks plant fibre into pulp, then presses and dries it into paper."),
+        new FrameMachine("hydroponics_hall", "Hydroponics Hall", FrameShape.HALL, "Grow Bench", "Grow Lamp Rack",
+            "Rows of benches that grow crops on fertilizer water, with no soil."));
 
     public static FrameMachine byId(String id) {
         for (FrameMachine machine : ALL)
@@ -55,11 +54,19 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         return id + "_controller";
     }
 
+    public String bodyId(FrameTier tier) {
+        return tier.prefix() + id + "_body";
+    }
+
+    public String specialId(FrameTier tier) {
+        return tier.prefix() + id + "_special";
+    }
+
     public String bodyId(boolean compressed) {
-        return (compressed ? "compressed_" : "") + id + "_body";
+        return bodyId(compressed ? FrameTier.COMPRESSED : FrameTier.STEEL);
     }
 
     public String specialId(boolean compressed) {
-        return (compressed ? "compressed_" : "") + id + "_special";
+        return specialId(compressed ? FrameTier.COMPRESSED : FrameTier.STEEL);
     }
 }

@@ -1,0 +1,204 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:cast_iron_coke_battery_body"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.industry.frame_tier_cast_iron.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.industry.frame_tier_cast_iron.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:industry/root",
+  "criteria": {
+    "coke_battery": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_coke_battery_body"
+          }
+        ]
+      }
+    },
+    "cracking_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_cracking_tower_body"
+          }
+        ]
+      }
+    },
+    "reverb_smelter": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_reverb_smelter_body"
+          }
+        ]
+      }
+    },
+    "float_glass_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_float_glass_line_body"
+          }
+        ]
+      }
+    },
+    "tunnel_kiln": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_tunnel_kiln_body"
+          }
+        ]
+      }
+    },
+    "evaporation_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_evaporation_hall_body"
+          }
+        ]
+      }
+    },
+    "recovery_boiler": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_recovery_boiler_body"
+          }
+        ]
+      }
+    },
+    "scrubber_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_scrubber_tower_body"
+          }
+        ]
+      }
+    },
+    "rotary_calciner": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_rotary_calciner_body"
+          }
+        ]
+      }
+    },
+    "pickling_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_pickling_line_body"
+          }
+        ]
+      }
+    },
+    "sintering_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_sintering_hall_body"
+          }
+        ]
+      }
+    },
+    "fermentation_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_fermentation_hall_body"
+          }
+        ]
+      }
+    },
+    "spray_dryer_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_spray_dryer_tower_body"
+          }
+        ]
+      }
+    },
+    "paper_mill_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_paper_mill_line_body"
+          }
+        ]
+      }
+    },
+    "hydroponics_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_hydroponics_hall_body"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "coke_battery",
+      "cracking_tower",
+      "reverb_smelter",
+      "float_glass_line",
+      "tunnel_kiln",
+      "evaporation_hall",
+      "recovery_boiler",
+      "scrubber_tower",
+      "rotary_calciner",
+      "pickling_line",
+      "sintering_hall",
+      "fermentation_hall",
+      "spray_dryer_tower",
+      "paper_mill_line",
+      "hydroponics_hall"
+    ]
+  ]
+}
