@@ -22,7 +22,10 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 and prints every long-standing warning. While working use `check_all.py --fast --changed --no-warn` (about 7 s) or `--checks recipes,lang`;
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
-`tools/guide_find.py` and `tools/guide_section.py` do the same for the guides.
+`tools/guide_find.py` and `tools/guide_section.py` do the same for the guides. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
+file's types and methods with line ranges (Read just that range; the 1,000-line files cost ~19k tokens whole), `tools/which_gen.py <path or name>`
+says which script writes a file (guide/generated-files.md entry, else the scripts that mention the name) and `tools/reg_find.py <name>`
+lists every use of a registry name (register line and constant users, assets, recipes and tags, lang keys, scripts, guides).
 
 | Script | Catches |
 | --- | --- |
