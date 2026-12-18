@@ -104,6 +104,7 @@ public class CreateEvenMoreRecipesClient {
         GaugeTierPartials.init();
         AdvancedLogisticsClient.init();
         NetworkClient.init();
+        com.more_recipes.even_more_recipes.transport.client.RouterPartials.init();
         KineticClient.init();
         CentrifugeClient.init();
         // Workshop update: fluids, partials, renderers and visuals of its machines
@@ -218,6 +219,7 @@ public class CreateEvenMoreRecipesClient {
     // because Create's renderer stops drawing whenever Flywheel is active.
     private static void registerVisuals(FMLClientSetupEvent event) {
         com.more_recipes.even_more_recipes.transport.client.TransportClient.registerVisuals();
+        event.enqueueWork(com.more_recipes.even_more_recipes.transport.client.TransportClient::registerRenderLayers);
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
                 .factory(BackShaftRenderer.visual())
                 .skipVanillaRender(be -> true)

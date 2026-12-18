@@ -1,10 +1,15 @@
 package com.more_recipes.even_more_recipes.transport.router;
 
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
+import net.createmod.catnip.animation.LerpedFloat;
+import net.createmod.catnip.animation.LerpedFloat.Chaser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -23,6 +28,8 @@ public class RouterBlockEntity extends SmartBlockEntity {
     private final ItemStackHandler buffer;
     private int cooldown;
     private int next;
+    /** Client only: how far the flap strip on each output face is swung (1 = fully out, easing back to 0). */
+    private final Map<Direction, LerpedFloat> flaps = new EnumMap<>(Direction.class);
 
     public RouterBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, RouterKind kind) {
         super(type, pos, state);
@@ -40,6 +47,33 @@ public class RouterBlockEntity extends SmartBlockEntity {
 
     private Direction facing() {
         return getBlockState().getValue(RouterBlock.FACING);
+    }
+
+    /** The faces that carry flap strips: the horizontal output faces of the kinds that have them. */
+    public List<Direction> flapSides() {
+        List<Direction> sides = new ArrayList<>(3);
+        if (kind.hasFlaps())
+            for (Direction out : kind.outputs(facing()))
+                if (out.getAxis().isHorizontal())
+                    sides.add(out);
+        return sides;
+    }
+
+    /** Client: the swing of the flap on {@code side} (positive = out through the face). */
+    public float flapValue(Direction side, float partialTicks) {
+        LerpedFloat flap = flaps.get(side);
+        return flap == null ? 0 : flap.getValue(partialTicks);
+    }
+
+    /** The server sends one block event per item batch leaving through a face; the client swings that face's flap. */
+    @Override
+    public boolean triggerEvent(int id, int param) {
+        if (id < 0 || id >= 6)
+            return super.triggerEvent(id, param);
+        if (level != null && level.isClientSide)
+            flaps.computeIfAbsent(Direction.from3DDataValue(id), d -> LerpedFloat.linear().startWithValue(0).chase(0, .05f, Chaser.EXP))
+                .setValue(1);
+        return true;
     }
 
     /** What other blocks see through {@code side}: null when items may not be pushed through that face. */
@@ -72,7 +106,11 @@ public class RouterBlockEntity extends SmartBlockEntity {
     @Override
     public void tick() {
         super.tick();
-        if (level == null || level.isClientSide || --cooldown > 0)
+        if (level != null && level.isClientSide) {
+            flaps.values().forEach(LerpedFloat::tickChaser);
+            return;
+        }
+        if (level == null || --cooldown > 0)
             return;
         cooldown = kind.period;
         Direction facing = facing();
@@ -98,6 +136,8 @@ public class RouterBlockEntity extends SmartBlockEntity {
                 if (moved > 0) {
                     buffer.extractItem(slot, moved, false);
                     left -= moved;
+                    if (kind.hasFlaps() && out.getAxis().isHorizontal())
+                        level.blockEvent(worldPosition, getBlockState().getBlock(), out.get3DDataValue(), 0);
                     break;
                 }
             }

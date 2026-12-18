@@ -28,14 +28,17 @@ Each tier block has its own `BlockEntityType`, which is what keeps tiers apart (
 - **Vault Sorter** (`VaultSorter*`): ticks every 8, moves up to 16 matching items from the inventory behind into the one in front; redstone stops it.
 - **Display Source** `VaultDisplaySource` (id `vault`): "Slots used: x/y" and "Full: n%"; registered for every vault and the Locked Vault; depots use Create's item names source.
 - **Routers** (`router/`, `RouterKind`): Chute Splitter, Belt Splitter, Belt Merger, Item Buffer Tunnel (9 slots, comparator), Overflow Funnel (pulls only from an inventory at least 75% full, 32 items every 8 ticks). One `RouterBlock(Entity)` per kind; passive ones accept items through their item handler on allowed faces only; `RouterBlockEntity` ticks every `period`, moving up to `perTransfer` items round-robin.
+  - **Flaps:** the horizontal output faces of every router except the Chute Splitter (`RouterKind.hasFlaps`) carry Create-style flap strips. The server sends a block event (id = the face's `get3DDataValue`) when items leave through a face; `RouterBlock.triggerEvent` forwards it to the BE, whose client side swings a `LerpedFloat` per face (chase 0, .05, EXP, as Create's tunnel). Drawn by `client/RouterVisual` (Flywheel) or `RouterRenderer`, partial `RouterPartials.FLAP` (`models/block/transport/router_flap.json`, Create's tunnel flap lifted 4 px to hang from the 12x12 hole).
+  - **Models:** `gen_transport.router_model`: a cube whose open faces use the `*_funnel_frame` texture (cut-out hole) with a 4 px recess (`cavity`) behind it; the model's output is NORTH and the blockstate turns it (belt splitter: N+E+W open, so output, clockwise and counter-clockwise).
 - **Stack Counter Sensor** (`StackSensor*`): power 0-15 = whole stacks of the filter item in the adjacent inventory, every 10 ticks.
 
 ## Content, assets and checks
 - Blocks per tier: chute (not Steel), filtered chute, funnel, belt funnel, tunnel, vault, depot; item: belt connector. Singletons: locked vault, vault interface, vault sorter, stack counter sensor, five routers.
 - Generator `tools/transport/gen_transport.py` writes textures (recoloured from Create's with `workshop_common.recolour`), models, blockstates, loot tables and recipes (`recipe/crafting/transport/`). Lang, the pickaxe and needs-iron-tool tags, advancements (`advancement/transport/`, root `transport/root`) are hand-written. `needs_iron_tool.json` is not sorted: append.
 - JEI: `compat/jei/TransportJEI` (info pages with lang arguments, keys `createevenmorerecipes.info.transport.*`). Ponder: `transport/ponder/` (`transport_chute`, `transport_vault`, `transport_belt`, structures `tools/ponder/transport.py`), in the `infrastructure` tag.
+- Funnels, belt funnels, tunnels, chutes and routers need the cutout render layer (`TransportClient.registerRenderLayers`, as Create gives its own); without it the see-through texels of the opening render black and hide the flaps.
 - Mounted storage and display sources are registered in `Transport.commonSetup`.
 
 ## Known gaps
-- Visuals (textures, models, CT, Ponder framing) were not checked by eye.
+- Visuals (textures, models, CT, Ponder framing) were mostly not checked by eye; checked in a client: Bronze and Steel funnels, Bronze tunnel, and all five routers with flaps (swing triggered by a debug block event, not by real item flow). Not seen: Cast Iron / Titanium / Blazesteel tiers, belt funnels, vertical Overflow Funnel.
 - Create's Item Vault mod overlap: the stale `tiered-vaults` WIP (not merged) also adds metal vaults; ours are `<tier>_vault`.
