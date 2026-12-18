@@ -28,14 +28,14 @@
 - Hardware recipe generator: `226-231`, 1.3 KB
   - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `232-250`, 3.0 KB
   - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `251-262`, 1.6 KB
-  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `269-278`, 0.6 KB
-  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `279-289`, 1.2 KB
-- Ponder: `290-298`, 2.6 KB
-- JEI: `299-302`, 0.4 KB
-- Testing: `303-306`, 0.3 KB
-- Not checked in game: `307-317`, 1.4 KB
-  - Tuning Crystal effects (Quartz Q3): `318-323`, 1.0 KB
-- Hardware & Fasteners Expansion: `324-327`, 0.3 KB
+  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `270-279`, 0.6 KB
+  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `280-290`, 1.2 KB
+- Ponder: `291-299`, 2.6 KB
+- JEI: `300-303`, 0.4 KB
+- Testing: `304-307`, 0.3 KB
+- Not checked in game: `308-318`, 1.4 KB
+  - Tuning Crystal effects (Quartz Q3): `319-324`, 1.0 KB
+- Hardware & Fasteners Expansion: `325-328`, 0.3 KB
 <!-- /contents -->
 
 Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushings, bearings, offcuts) real uses: 8 new parts, the Coil Winder tiers, Machine Upgrades, Nail Guns, repairs, part storage blocks, "Used in" tooltips, hardware recipe alternatives, mechanism routes and required parts in this mod's own recipes. Package `hardware/` (holder `Hardware`, client `hardware/client/HardwareClient`, JEI `compat/jei/HardwareJEI` + `CoilingCategory`, Ponder `hardware/ponder/`). Keep this file up to date when changing the system. Status: built and merged; **not checked in game** (see the last section).
@@ -263,6 +263,7 @@ Originals are kept. Each alternative is a `create:sequenced_assembly` with the o
 - **Precision is the exception to the cost rule:** Brass Gears and springs cost far more raw metal than Create's cogwheels (70.5 vs 5.3 nuggets per run, 33.5 vs 20 for the Fabricator), so its route is only faster; it gets cheaper once the Hobber and Coil Winder make the parts.
 - **No Crushed Raw Gold.** Create's Precision Mechanism lists `create:crushed_raw_gold` as a 2% failure return. The hardware route deploys iron NUGGETS, so with that return it would turn nuggets into an ore-line item; the generator drops every `create:crushed_raw_*` result from the copy (`gen_sifter_recipes.py` checks the same rule). The original is untouched.
 - **`loops` default.** A recipe without a `loops` key is 1 loop (Create's codec default); the generator's `DEFAULT_LOOPS = 1`, and `PRECISION_ORIG` carries Create's real 5. The Track note above is the same codec default.
+- **First step must differ from the original's.** Create chooses a sequenced assembly at its first step (the transitional item then remembers the recipe), so an alternative that opens like its original is never reachable (or hides the original). Parallel opens with a Gold Wire (original: rose quartz) and Logistics with a Copper Wire (original: electron tube); `gen_hardware_recipes.py` fails if a route opens with the original's step. Thermal and Kinetic already differ.
 - **Fabricator input limit.** The Mechanism Fabricator rejects more than 9 item inputs, so the generator checks `FABRICATOR_MAX_ITEMS` (9) for every Fabricator alternative (the Logistics one was 6 Copper Wire, 12 items, and was cut to 4).
 - The Network mechanism has no alternative. The Thermal gate is untouched; no Blazesteel Blend or Crystal is used.
 

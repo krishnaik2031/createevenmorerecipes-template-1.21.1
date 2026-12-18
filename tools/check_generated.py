@@ -225,8 +225,16 @@ def attempt(plan, deps, seconds, jobs, keep):
         t_clone = time.time()
         clone_all(work, jobs)
         clone_secs = time.time() - t_clone
-        if (ROOT / "run").exists() and not (work / "run").exists():
-            os.symlink(ROOT / "run", work / "run")
+        run_dir = ROOT / "run"
+        if not run_dir.exists():  # a git worktree: the git-ignored run/ (TaCZ default pack) lives in the main checkout
+            try:
+                common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
+                                        capture_output=True, text=True, timeout=20).stdout.strip()
+                run_dir = Path(common).parent / "run" if common else run_dir
+            except (OSError, subprocess.SubprocessError):
+                pass
+        if run_dir.exists() and not (work / "run").exists():
+            os.symlink(run_dir, work / "run")
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
         root_hash, seen = {}, {}  # hashes of the working tree (lazy) and of the copy as it stands after the finished runs
 
