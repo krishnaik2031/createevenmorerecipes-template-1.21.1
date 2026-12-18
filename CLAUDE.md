@@ -14,6 +14,7 @@ When planning with the user, remember that the user loves extra content, and per
   - The main agent keeps mixins, cross-system work and balance, and reviews results (build, `check_all.py`, client-log grep).
 - **Worktrees:** one per larger multi-file feature branch (tell the user); small tasks on the current branch. A subagent gets its own worktree only when running in parallel with another editing agent; then each registers in its own holder/client class with one-line hooks in shared files and writes its lang keys as one contiguous block. Delete worktrees once merged.
 - While subagents run, one status line when one finishes is enough.
+- **When a task is finished** (build and checks pass): commit it, merge it into `main` (if it was on a branch or worktree), and delete the worktree and branch that are no longer needed. Only remove worktrees and branches you created; leave other tools' worktrees alone.
 
 ## What this is
 
