@@ -66,6 +66,12 @@ public final class Industry4Scenes {
         helper.forComponents(ids(Industry4Kind.ULTRASONIC_FLAW_DETECTOR, Industry4Kind.ISOTHERMAL_FORGE))
             .addStoryBoard("industry4/inspection", Industry4Scenes::inspection, IndustryPonderTags.INDUSTRY,
                 AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.forComponents(ids(Industry4Kind.ANODIZING_BATH, Industry4Kind.PLATE_HEAT_EXCHANGER, Industry4Kind.ELECTRICAL_DISCHARGE_MACHINE))
+            .addStoryBoard("industry4/titanium_line", Industry4Scenes::titaniumLine, IndustryPonderTags.INDUSTRY,
+                AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.forComponents(ids(Industry4Kind.RADIANT_HEAT_WALL, Industry4Kind.SOAKING_PIT))
+            .addStoryBoard("industry4/blazesteel_line", Industry4Scenes::blazesteelLine, IndustryPonderTags.INDUSTRY,
+                AllCreatePonderTags.KINETIC_APPLIANCES);
     }
 
     private static List<ResourceLocation> ids(Industry4Kind... kinds) {
@@ -587,6 +593,137 @@ public final class Industry4Scenes {
         output(scene, detector, 0, ours("certified_titanium_forging", 2));
         scene.effects().indicateSuccess(detector);
         scene.idle(10);
+        scene.markAsFinished();
+    }
+
+    // ---- Titanium and Blazesteel -----------------------------------------------------------------------------------
+
+    public static void titaniumLine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("industry4/titanium_line", "Anodizing, Plate Stacking and Spark Erosion");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos bath = util.grid().at(1, 2, 2);
+        BlockPos exchanger = util.grid().at(3, 2, 2);
+        BlockPos edm = util.grid().at(5, 2, 2);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 0, 2, 1, 2, 2), 32);
+        tank(scene, util.grid().at(1, 2, 4), fluid("sulfuric_acid", 8000));
+        setInputFluid(scene, bath, fluid("sulfuric_acid", 1000));
+        input(scene, bath, 0, ours("titanium_sheet", 2));
+        machineState(scene, bath, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(bath))
+            .text("The Anodizing Bath anodizes a Titanium Sheet or Tube with 25 mB of Sulfuric Acid, or Phosphoric Acid, the faster, from pipes. Set the filter to pick sheet or tube.");
+        scene.idle(140);
+        input(scene, bath, 0, ItemStack.EMPTY);
+        output(scene, bath, 0, ours("anodized_titanium_sheet", 2));
+        scene.effects().indicateSuccess(bath);
+
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 0, 2, 3, 2, 2), 32);
+        tank(scene, util.grid().at(3, 2, 4), fluid("coolant", 8000));
+        setInputFluid(scene, exchanger, new FluidStack(Fluids.WATER, 1000));
+        input(scene, exchanger, 0, ours("anodized_titanium_sheet", 4));
+        input(scene, exchanger, 1, ours("rubber_gasket", 2));
+        input(scene, exchanger, 2, ours("titanium_tube", 1));
+        machineState(scene, exchanger, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(exchanger))
+            .text("The Plate Heat Exchanger stacks 4 Anodized Titanium Sheets, 2 Rubber Gaskets and a Titanium Tube into a Stacked Plate Pack, pressure-tested with 25 mB of Water, or Coolant, the faster.");
+        scene.idle(140);
+        output(scene, exchanger, 0, ours("stacked_plate_pack", 1));
+        scene.effects().indicateSuccess(exchanger);
+
+        scene.world().showSection(util.select().fromTo(5, 1, 2, 5, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(5, 0, 2, 5, 2, 2), 32);
+        tank(scene, util.grid().at(5, 2, 4), fluid("distilled_water", 8000));
+        setInputFluid(scene, edm, fluid("distilled_water", 1000));
+        input(scene, edm, 0, ours("certified_titanium_forging", 2));
+        machineState(scene, edm, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(edm))
+            .text("The Electrical Discharge Machine erodes a Certified Titanium Forging into a Forging Die Insert, or a Titanium Carbide Bushing into a Spark-Cut Nozzle, in Distilled Water, or Base Oil, the faster. Set the filter to pick the product.");
+        scene.idle(140);
+        input(scene, edm, 0, ItemStack.EMPTY);
+        output(scene, edm, 0, ours("forging_die_insert", 2));
+        scene.effects().indicateSuccess(edm);
+        scene.idle(10);
+
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().topOf(edm))
+            .text("Two of the machine's own part go into its Compressed twin: Anodized Titanium Sheets, Stacked Plate Packs or Forging Die Inserts.");
+        scene.idle(120);
+        scene.markAsFinished();
+    }
+
+    public static void blazesteelLine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("industry4/blazesteel_line", "Radiant Heat Wall and Soaking Pit");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos wall = util.grid().at(1, 2, 2);
+        BlockPos pit = util.grid().at(4, 2, 2);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 4, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 2, 2, 1, 4, 2), 32);
+        input(scene, wall, 0, ours("stacked_plate_pack", 2));
+        input(scene, wall, 1, ours("silicon_bronze_sheet", 2));
+        machineState(scene, wall, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(wall))
+            .text("The Radiant Heat Wall stands on Superheated heat and is turned from the top. It brazes a Stacked Plate Pack with a Brazing Alloy Sheet, or a faster Silicon Bronze Sheet, into a Brazed Plate Pack.");
+        scene.idle(140);
+        input(scene, wall, 0, ItemStack.EMPTY);
+        input(scene, wall, 1, ItemStack.EMPTY);
+        output(scene, wall, 0, ours("brazed_plate_pack", 2));
+        scene.effects().indicateSuccess(wall);
+
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 4, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(4, 2, 2, 4, 4, 2), 32);
+        input(scene, pit, 0, ours("carbon_steel_ingot", 4));
+        machineState(scene, pit, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pit))
+            .text("The Soaking Pit, also on Superheated heat, soaks up to 4 Steel or Carbon Steel Ingots at a time until they are hot all the way through, one for one, into Soaked Billets.");
+        scene.idle(140);
+        input(scene, pit, 0, ItemStack.EMPTY);
+        output(scene, pit, 0, ours("soaked_carbon_steel_billet", 4));
+        scene.effects().indicateSuccess(pit);
+        scene.idle(10);
+
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().topOf(pit))
+            .text("Two of the machine's own part go into its Compressed twin: Brazed Plate Packs or Soaked Carbon Steel Billets.");
+        scene.idle(120);
         scene.markAsFinished();
     }
 }

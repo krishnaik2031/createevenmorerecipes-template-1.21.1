@@ -53,7 +53,18 @@ public enum Industry4Kind {
     /** Steel: scans Machined Housings, Steel Tubes and Titanium Forgings under a couplant into Certified parts; a filter picks the product. */
     ULTRASONIC_FLAW_DETECTOR("ultrasonic_flaw_detector", "flaw_detection", 2, 2, 2000, 4, 6, false, false, true, MapColor.COLOR_LIGHT_BLUE),
     /** Titanium: forges a Titanium Ingot under Argon (or Molten Salt) into a Titanium Forging; Superheated heater below. */
-    ISOTHERMAL_FORGE("isothermal_forge", "isothermal_forging", 2, 2, 2000, 1, 16, true, false, false, MapColor.COLOR_RED);
+    ISOTHERMAL_FORGE("isothermal_forge", "isothermal_forging", 2, 2, 2000, 1, 16, true, false, false, MapColor.COLOR_RED),
+    // ---- Chat 5: Titanium (Anodizing Bath, Plate Heat Exchanger, EDM) and Blazesteel (Radiant Heat Wall, Soaking Pit) ----
+    /** Titanium: anodizes Titanium Sheets and Tubes in an acid electrolyte into Anodized parts; a filter picks the product. */
+    ANODIZING_BATH("anodizing_bath", "anodizing", 2, 2, 2000, 2, 10, false, false, true, MapColor.COLOR_PURPLE),
+    /** Titanium: stacks Anodized Titanium Sheets, gaskets and a Titanium Tube into a Stacked Plate Pack under a pressure test. */
+    PLATE_HEAT_EXCHANGER("plate_heat_exchanger", "plate_stacking", 3, 2, 2000, 1, 12, false, false, false, MapColor.COLOR_LIGHT_BLUE),
+    /** Titanium: spark-erodes a Certified Titanium Forging into a Forging Die Insert, or a Titanium Carbide Bushing into a Spark-Cut Nozzle; a filter picks the product. */
+    ELECTRICAL_DISCHARGE_MACHINE("electrical_discharge_machine", "spark_erosion", 2, 2, 2000, 2, 16, false, false, true, MapColor.COLOR_CYAN),
+    /** Blazesteel: a Superheated radiant wall that brazes Stacked Plate Packs into Brazed Plate Packs; heater below. */
+    RADIANT_HEAT_WALL("radiant_heat_wall", "radiant_heating", 2, 4, 0, 4, 12, true, false, false, MapColor.COLOR_ORANGE),
+    /** Blazesteel: a Superheated pit that soaks Steel and Carbon Steel Ingots into evenly hot Soaked Billets; heater below. */
+    SOAKING_PIT("soaking_pit", "soaking", 2, 4, 0, 4, 10, true, false, false, MapColor.COLOR_BLACK);
 
     public final String id;
     public final String recipeName;
