@@ -42,7 +42,18 @@ public enum Industry4Kind {
     /** Cast Iron: belt-grinds rough housings and polishes Rose Quartz. */
     BELT_GRINDER("belt_grinder", "belt_grinding", 2, 2, 0, 2, 12, false, false, false, MapColor.COLOR_LIGHT_GRAY),
     /** Cast Iron: bores ground housings under cutting oil. */
-    DRILL_PRESS("drill_press", "press_drilling", 2, 2, 2000, 2, 12, false, false, false, MapColor.COLOR_BLUE);
+    DRILL_PRESS("drill_press", "press_drilling", 2, 2, 2000, 2, 12, false, false, false, MapColor.COLOR_BLUE),
+    // ---- Chat 4: Steel line + the Isothermal Forge ----
+    /** Steel: draws Steel Wire through a die under lubricant into Fine Steel Wire, 1 into 2. */
+    WIRE_DRAWING_BENCH("wire_drawing_bench", "wire_drawing", 2, 2, 2000, 4, 10, false, false, false, MapColor.COLOR_LIGHT_GRAY),
+    /** Steel: blasts Steel Gears and Springs with iron shot or grit into Peened parts; a filter picks the product. */
+    SHOT_PEENING_CABINET("shot_peening_cabinet", "shot_peening", 2, 2, 0, 4, 10, false, false, true, MapColor.COLOR_GRAY),
+    /** Steel: rolls Steel and Titanium sheet into tubes, or pierces an ingot into 2 seamless Steel Tubes; a filter picks the product. */
+    TUBE_MILL("tube_mill", "tube_rolling", 2, 2, 2000, 2, 14, false, false, true, MapColor.COLOR_LIGHT_GRAY),
+    /** Steel: scans Machined Housings, Steel Tubes and Titanium Forgings under a couplant into Certified parts; a filter picks the product. */
+    ULTRASONIC_FLAW_DETECTOR("ultrasonic_flaw_detector", "flaw_detection", 2, 2, 2000, 4, 6, false, false, true, MapColor.COLOR_LIGHT_BLUE),
+    /** Titanium: forges a Titanium Ingot under Argon (or Molten Salt) into a Titanium Forging; Superheated heater below. */
+    ISOTHERMAL_FORGE("isothermal_forge", "isothermal_forging", 2, 2, 2000, 1, 16, true, false, false, MapColor.COLOR_RED);
 
     public final String id;
     public final String recipeName;

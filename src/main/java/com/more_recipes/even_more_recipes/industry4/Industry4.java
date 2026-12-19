@@ -72,6 +72,28 @@ public final class Industry4 {
     public static final DeferredItem<Item> MACHINED_CAST_IRON_HOUSING =
         CreateEvenMoreRecipes.ITEMS.registerSimpleItem("machined_cast_iron_housing");
 
+    // ---- Chat 4: the Steel line and the Isothermal Forge (each kind's part also goes, 2 at a time, into its Compressed twin)
+    /** Wire Drawing Bench: 2 per Steel Wire, drawn under lubricant. */
+    public static final DeferredItem<Item> FINE_STEEL_WIRE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("fine_steel_wire");
+    /** Shot Peening Cabinet: a Steel Gear blasted with shot. */
+    public static final DeferredItem<Item> PEENED_STEEL_GEAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("peened_steel_gear");
+    /** Shot Peening Cabinet: a Steel Spring blasted with shot. */
+    public static final DeferredItem<Item> PEENED_STEEL_SPRING = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("peened_steel_spring");
+    /** Tube Mill: a Steel Sheet rolled and seam-welded, or 2 pierced from an ingot. */
+    public static final DeferredItem<Item> STEEL_TUBE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("steel_tube");
+    /** Tube Mill: a Titanium Sheet rolled and seam-welded. */
+    public static final DeferredItem<Item> TITANIUM_TUBE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("titanium_tube");
+    /** Isothermal Forge: a Titanium Ingot forged under Argon. */
+    public static final DeferredItem<Item> TITANIUM_FORGING = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("titanium_forging");
+    /** Ultrasonic Flaw Detector: a Steel Tube that passed the scan. */
+    public static final DeferredItem<Item> CERTIFIED_STEEL_TUBE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("certified_steel_tube");
+    /** Ultrasonic Flaw Detector: a Machined Cast Iron Housing that passed the scan. */
+    public static final DeferredItem<Item> CERTIFIED_CAST_IRON_HOUSING =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("certified_cast_iron_housing");
+    /** Ultrasonic Flaw Detector: a Titanium Forging that passed the scan. */
+    public static final DeferredItem<Item> CERTIFIED_TITANIUM_FORGING =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("certified_titanium_forging");
+
     /** Molten Carbon Steel (90 mB = 1 ingot): remelts from ingots, casts in the Slag Molds. */
     public static final OreProcessing.Slurry MOLTEN_CARBON_STEEL = OreProcessing.molten("molten_carbon_steel", 0xFF5A6E96);
 
@@ -139,6 +161,12 @@ public final class Industry4 {
             MACHINED_CAST_IRON_HOUSING);
     }
 
+    /** The chat 4 parts of the Steel line and the Isothermal Forge, in tab order (also the JEI info page's items). */
+    public static List<DeferredItem<Item>> steelLineParts() {
+        return List.of(FINE_STEEL_WIRE, PEENED_STEEL_GEAR, PEENED_STEEL_SPRING, STEEL_TUBE, TITANIUM_TUBE, TITANIUM_FORGING,
+            CERTIFIED_STEEL_TUBE, CERTIFIED_CAST_IRON_HOUSING, CERTIFIED_TITANIUM_FORGING);
+    }
+
     /** The chain's intermediates and the machine parts, then the machines (base then Compressed, per kind). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
@@ -147,6 +175,8 @@ public final class Industry4 {
         for (DeferredItem<Item> part : parts())
             items.add(part.toStack());
         for (DeferredItem<Item> part : castIronParts())
+            items.add(part.toStack());
+        for (DeferredItem<Item> part : steelLineParts())
             items.add(part.toStack());
         for (Industry4Kind kind : Industry4Kind.values()) {
             items.add(MACHINES.get(kind).stack());

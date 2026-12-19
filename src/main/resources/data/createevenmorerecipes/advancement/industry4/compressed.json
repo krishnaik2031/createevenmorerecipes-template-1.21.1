@@ -36,7 +36,12 @@
               "createevenmorerecipes:compressed_pattern_shop_bench",
               "createevenmorerecipes:compressed_casting_conveyor",
               "createevenmorerecipes:compressed_belt_grinder",
-              "createevenmorerecipes:compressed_drill_press"
+              "createevenmorerecipes:compressed_drill_press",
+              "createevenmorerecipes:compressed_wire_drawing_bench",
+              "createevenmorerecipes:compressed_shot_peening_cabinet",
+              "createevenmorerecipes:compressed_tube_mill",
+              "createevenmorerecipes:compressed_ultrasonic_flaw_detector",
+              "createevenmorerecipes:compressed_isothermal_forge"
             ]
           }
         ]

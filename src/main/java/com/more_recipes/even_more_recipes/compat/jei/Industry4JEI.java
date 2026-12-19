@@ -37,6 +37,8 @@ final class Industry4JEI {
             Component.translatable(KEY + "carbon_steel_parts"));
         registration.addItemStackInfo(Industry4.castIronParts().stream().map(part -> part.toStack()).toList(),
             Component.translatable(KEY + "cast_iron_parts"));
+        registration.addItemStackInfo(Industry4.steelLineParts().stream().map(part -> part.toStack()).toList(),
+            Component.translatable(KEY + "steel_line_parts"));
     }
 
     private Industry4JEI() {}

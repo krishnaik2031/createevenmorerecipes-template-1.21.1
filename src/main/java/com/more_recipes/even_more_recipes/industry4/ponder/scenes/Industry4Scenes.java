@@ -34,7 +34,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 /**
  * Industry IV scenes: the Carbon Steel chain (Vacuum Arc Remelter, Cementation Furnace, Quench & Temper Line), the
  * mills (Rail Mill, Rebar Mill, Spring Coiler) and the fluid machines (Gun Barrel Drill, Edge Grinder, Wire Rope Walk,
- * Case-Hardening Bath). Each registers on the base and Compressed block of its kinds. Structures:
+ * Case-Hardening Bath), the Cast Iron foundry line and its finishing, and the Steel line (Wire Drawing Bench, Shot
+ * Peening Cabinet, Tube Mill) with the Flaw Detector and Isothermal Forge. Each registers on the base and Compressed block of its kinds. Structures:
  * {@code tools/ponder/industry4.py}; text: inline literals numbered by {@code tools/gen_ponder_lang.py}. The numbers in
  * the text come from {@code tools/industry4/gen_industry4.py} (recipes) and {@link Industry4Kind}.
  */
@@ -58,6 +59,12 @@ public final class Industry4Scenes {
                 AllCreatePonderTags.KINETIC_APPLIANCES);
         helper.forComponents(ids(Industry4Kind.BELT_GRINDER, Industry4Kind.DRILL_PRESS))
             .addStoryBoard("industry4/finishing", Industry4Scenes::finishing, IndustryPonderTags.INDUSTRY,
+                AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.forComponents(ids(Industry4Kind.WIRE_DRAWING_BENCH, Industry4Kind.SHOT_PEENING_CABINET, Industry4Kind.TUBE_MILL))
+            .addStoryBoard("industry4/steel_line", Industry4Scenes::steelLine, IndustryPonderTags.INDUSTRY,
+                AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.forComponents(ids(Industry4Kind.ULTRASONIC_FLAW_DETECTOR, Industry4Kind.ISOTHERMAL_FORGE))
+            .addStoryBoard("industry4/inspection", Industry4Scenes::inspection, IndustryPonderTags.INDUSTRY,
                 AllCreatePonderTags.KINETIC_APPLIANCES);
     }
 
@@ -459,6 +466,127 @@ public final class Industry4Scenes {
             .pointAt(util.vector().topOf(press))
             .text("Two Machined Housings go into the Compressed twin of every foundry-line machine: the Core Oven, Sand Reclaimer, Pattern Shop Bench, Casting Conveyor, Belt Grinder and Drill Press.");
         scene.idle(120);
+        scene.markAsFinished();
+    }
+
+    // ---- The Steel line ------------------------------------------------------------------------------------------
+
+    public static void steelLine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("industry4/steel_line", "Wire Drawing, Peening and Tube Rolling");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos bench = util.grid().at(1, 2, 2);
+        BlockPos cabinet = util.grid().at(3, 2, 2);
+        BlockPos mill = util.grid().at(5, 2, 2);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 0, 2, 1, 2, 2), 32);
+        tank(scene, util.grid().at(1, 2, 4), fluid("soluble_oil", 8000));
+        setInputFluid(scene, bench, fluid("soluble_oil", 1000));
+        input(scene, bench, 0, ours("steel_wire", 4));
+        machineState(scene, bench, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(bench))
+            .text("The Wire Drawing Bench draws 1 Steel Wire through a die into 2 Fine Steel Wire with 25 mB of Soluble Oil, or 10 mB of Synthetic Lubricant, the faster, from pipes.");
+        scene.idle(130);
+        input(scene, bench, 0, ItemStack.EMPTY);
+        output(scene, bench, 0, ours("fine_steel_wire", 8));
+        scene.effects().indicateSuccess(bench);
+
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 0, 2, 3, 2, 2), 32);
+        input(scene, cabinet, 0, ours("steel_gear", 4));
+        input(scene, cabinet, 1, new ItemStack(Items.IRON_NUGGET, 4));
+        machineState(scene, cabinet, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(cabinet))
+            .text("The Shot Peening Cabinet blasts a Steel Gear or Spring with an Iron Nugget, or slower Casting Sand, into a Peened part. Set the filter to pick gear or spring.");
+        scene.idle(130);
+        output(scene, cabinet, 0, ours("peened_steel_gear", 4));
+        scene.effects().indicateSuccess(cabinet);
+
+        scene.world().showSection(util.select().fromTo(5, 1, 2, 5, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(5, 0, 2, 5, 2, 2), 32);
+        tank(scene, util.grid().at(5, 2, 4), fluid("soluble_oil", 8000));
+        setInputFluid(scene, mill, fluid("soluble_oil", 1000));
+        input(scene, mill, 0, ours("steel_ingot", 2));
+        machineState(scene, mill, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(mill))
+            .text("The Tube Mill rolls a Steel or Titanium Sheet into a tube, and pierces a Steel Ingot into 2 seamless Steel Tubes with 25 mB of Soluble Oil, or Sulfurized Cutting Oil, the faster, from pipes.");
+        scene.idle(140);
+        output(scene, mill, 0, ours("steel_tube", 4));
+        scene.effects().indicateSuccess(mill);
+        scene.idle(10);
+
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().topOf(mill))
+            .text("Two of the machine's own part go into its Compressed twin: Fine Steel Wire, Peened Steel Gears or Steel Tubes.");
+        scene.idle(120);
+        scene.markAsFinished();
+    }
+
+    // ---- Inspection and the forge --------------------------------------------------------------------------------
+
+    public static void inspection(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("industry4/inspection", "Flaw Detector and Isothermal Forge");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos detector = util.grid().at(1, 2, 2);
+        BlockPos forge = util.grid().at(4, 2, 2);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 4, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(4, 2, 2, 4, 4, 2), 32);
+        setInputFluid(scene, forge, fluid("argon", 1000));
+        input(scene, forge, 0, ours("titanium_ingot", 2));
+        machineState(scene, forge, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(forge))
+            .text("The Isothermal Forge stands on Superheated heat and is turned from the top. It forges a Titanium Ingot with 50 mB of Argon, or 100 mB of Molten Salt, the faster, into a Titanium Forging.");
+        scene.idle(140);
+        input(scene, forge, 0, ItemStack.EMPTY);
+        output(scene, forge, 0, ours("titanium_forging", 2));
+        scene.effects().indicateSuccess(forge);
+
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 0, 2, 1, 2, 2), 32);
+        tank(scene, util.grid().at(1, 2, 4), fluid("base_oil", 8000));
+        setInputFluid(scene, detector, new FluidStack(Fluids.WATER, 1000));
+        input(scene, detector, 0, ours("titanium_forging", 2));
+        machineState(scene, detector, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(detector))
+            .text("The Ultrasonic Flaw Detector scans a Machined Cast Iron Housing, a Steel Tube or a Titanium Forging under 10 mB of Water, or 5 mB of Base Oil, the faster, into a Certified part. Set the filter to pick the part.");
+        scene.idle(140);
+        output(scene, detector, 0, ours("certified_titanium_forging", 2));
+        scene.effects().indicateSuccess(detector);
+        scene.idle(10);
         scene.markAsFinished();
     }
 }
