@@ -39,6 +39,23 @@ public final class Industry4 {
     /** A carburized billet (Cementation Furnace), hardened into a Carbon Steel Ingot by the Quench & Temper Line. */
     public static final DeferredItem<Item> BLISTER_STEEL_BAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("blister_steel_bar");
 
+    // ---- Chat 2: the parts of the Carbon Steel II machines (each also goes, 2 at a time, into its machine's Compressed twin)
+    /** Rebar Mill: 4 per Steel Ingot; reinforces a Formwork like a Steel Rod (item tag {@code createevenmorerecipes:rebar}). */
+    public static final DeferredItem<Item> REBAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("rebar");
+    /** Spring Coiler: 2 Carbon Steel Rods around a Carbon Steel Spring. */
+    public static final DeferredItem<Item> HEAVY_COIL_SPRING = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("heavy_coil_spring");
+    /** Edge Grinder: 2 per Carbon Steel Sheet. */
+    public static final DeferredItem<Item> CARBON_STEEL_BLADE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("carbon_steel_blade");
+    /** Edge Grinder: a sheet and a gear, toothed. */
+    public static final DeferredItem<Item> CARBON_STEEL_SAW_BLADE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("carbon_steel_saw_blade");
+    /** Wire Rope Walk: 6 Carbon Steel Wires laid into 2, lubricated. */
+    public static final DeferredItem<Item> WIRE_ROPE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("wire_rope");
+    /** Case-Hardening Bath: a Carbon Steel Gear with a hard skin. */
+    public static final DeferredItem<Item> CASE_HARDENED_GEAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("case_hardened_gear");
+    /** Case-Hardening Bath: a Carbon Steel Bushing with a hard skin. */
+    public static final DeferredItem<Item> CASE_HARDENED_BEARING_RACE =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("case_hardened_bearing_race");
+
     /** Molten Carbon Steel (90 mB = 1 ingot): remelts from ingots, casts in the Slag Molds. */
     public static final OreProcessing.Slurry MOLTEN_CARBON_STEEL = OreProcessing.molten("molten_carbon_steel", 0xFF5A6E96);
 
@@ -94,11 +111,19 @@ public final class Industry4 {
         }
     }
 
-    /** The chain's intermediates, then the machines (base then Compressed, per kind). */
+    /** The chat 2 machine parts, in tab order (also the JEI info page's items). */
+    public static List<DeferredItem<Item>> parts() {
+        return List.of(REBAR, HEAVY_COIL_SPRING, CARBON_STEEL_BLADE, CARBON_STEEL_SAW_BLADE, WIRE_ROPE, CASE_HARDENED_GEAR,
+            CASE_HARDENED_BEARING_RACE);
+    }
+
+    /** The chain's intermediates and the machine parts, then the machines (base then Compressed, per kind). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.add(DEGASSED_STEEL_BILLET.toStack());
         items.add(BLISTER_STEEL_BAR.toStack());
+        for (DeferredItem<Item> part : parts())
+            items.add(part.toStack());
         for (Industry4Kind kind : Industry4Kind.values()) {
             items.add(MACHINES.get(kind).stack());
             items.add(COMPRESSED.get(kind).stack());

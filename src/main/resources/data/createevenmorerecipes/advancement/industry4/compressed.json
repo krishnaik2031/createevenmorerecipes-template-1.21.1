@@ -24,7 +24,13 @@
               "createevenmorerecipes:compressed_vacuum_arc_remelter",
               "createevenmorerecipes:compressed_cementation_furnace",
               "createevenmorerecipes:compressed_quench_temper_line",
-              "createevenmorerecipes:compressed_rail_mill"
+              "createevenmorerecipes:compressed_rail_mill",
+              "createevenmorerecipes:compressed_rebar_mill",
+              "createevenmorerecipes:compressed_spring_coiler",
+              "createevenmorerecipes:compressed_edge_grinder",
+              "createevenmorerecipes:compressed_wire_rope_walk",
+              "createevenmorerecipes:compressed_case_hardening_bath",
+              "createevenmorerecipes:compressed_gun_barrel_drill"
             ]
           }
         ]

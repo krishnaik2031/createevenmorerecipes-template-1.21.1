@@ -279,6 +279,12 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             case CEMENTATION_FURNACE -> machineSound(SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.8f, pitch);
             case QUENCH_TEMPER_LINE -> machineSound(SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4f, pitch);
             case RAIL_MILL -> machineSound(SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.25f, 0.7f * pitch);
+            case REBAR_MILL -> machineSound(SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.2f, 0.9f * pitch);
+            case SPRING_COILER -> machineSound(SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6f, pitch);
+            case EDGE_GRINDER -> machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4f, pitch);
+            case WIRE_ROPE_WALK -> machineSound(SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.5f, 0.8f * pitch);
+            case CASE_HARDENING_BATH -> machineSound(SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.3f, 0.8f * pitch);
+            case GUN_BARREL_DRILL -> machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.3f, 0.6f * pitch);
         }
     }
 
@@ -302,7 +308,14 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
                     level.addParticle(ParticleTypes.FLAME, x, y - 0.2, z, 0, 0.01, 0);
             }
             case QUENCH_TEMPER_LINE -> level.addParticle(ParticleTypes.CLOUD, x, y + 0.3, z, 0, 0.05, 0);
-            case RAIL_MILL -> level.addParticle(ParticleTypes.CRIT, x, y - 0.1, z, 0, 0.05, 0);
+            case RAIL_MILL, REBAR_MILL, SPRING_COILER -> level.addParticle(ParticleTypes.CRIT, x, y - 0.1, z, 0, 0.05, 0);
+            case EDGE_GRINDER, GUN_BARREL_DRILL -> level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y - 0.1, z,
+                (random.nextDouble() - 0.5) * 0.1, 0.04, (random.nextDouble() - 0.5) * 0.1);
+            case WIRE_ROPE_WALK -> {
+                if (random.nextInt(3) == 0)
+                    level.addParticle(ParticleTypes.CRIT, x, y - 0.1, z, 0, 0.02, 0);
+            }
+            case CASE_HARDENING_BATH -> level.addParticle(ParticleTypes.SMOKE, x, y + 0.2, z, 0, 0.03, 0);
         }
     }
 
