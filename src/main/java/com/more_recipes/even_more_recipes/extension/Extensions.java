@@ -22,8 +22,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Extensions update (guide: {@code guide/systems/extensions.md}): the Press, Mixer, Millstone, Deployer and Saw and
- * Drill Extensions, each in a base and a Thermal tier, registered here with one block entity type per block. The Fan
+ * The Extensions update (guide: {@code guide/systems/extensions.md}): the Press, Mixer, Millstone, Deployer, Saw and
+ * Drill, Crushing Wheel, Mechanical Arm, Pump, Burner Bellows, Mechanical Crafter and Workshop Machine Extensions, each in
+ * a base and a Thermal tier, registered here with one block entity type per block. The Fan
  * Extension and Thermal Fan Extension stay registered where they were ({@code CreateEvenMoreRecipes},
  * {@code Thermal}) and are listed by {@link #all()} too.
  */
@@ -56,6 +57,19 @@ public final class Extensions {
     public static final Entry THERMAL_DEPLOYER = add(ExtensionKind.DEPLOYER, true);
     public static final Entry CUTTER = add(ExtensionKind.CUTTER, false);
     public static final Entry THERMAL_CUTTER = add(ExtensionKind.CUTTER, true);
+    // Chat 2: the specialty hosts.
+    public static final Entry CRUSHER = add(ExtensionKind.CRUSHER, false);
+    public static final Entry THERMAL_CRUSHER = add(ExtensionKind.CRUSHER, true);
+    public static final Entry ARM = add(ExtensionKind.ARM, false);
+    public static final Entry THERMAL_ARM = add(ExtensionKind.ARM, true);
+    public static final Entry PUMP = add(ExtensionKind.PUMP, false);
+    public static final Entry THERMAL_PUMP = add(ExtensionKind.PUMP, true);
+    public static final Entry BELLOWS = add(ExtensionKind.BELLOWS, false);
+    public static final Entry THERMAL_BELLOWS = add(ExtensionKind.BELLOWS, true);
+    public static final Entry CRAFTER = add(ExtensionKind.CRAFTER, false);
+    public static final Entry THERMAL_CRAFTER = add(ExtensionKind.CRAFTER, true);
+    public static final Entry MACHINE = add(ExtensionKind.MACHINE, false);
+    public static final Entry THERMAL_MACHINE = add(ExtensionKind.MACHINE, true);
 
     private Extensions() {}
 
@@ -94,7 +108,7 @@ public final class Extensions {
         return new BlockEntityType[1];
     }
 
-    /** The ten new extension blocks. */
+    /** The new extension blocks (every kind but the fan). */
     public static List<Entry> added() {
         return NEW;
     }
