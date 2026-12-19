@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Measure where tokens go in this repo (stdlib only; backs the /token skill).
+
+Usage (repo root):
+    python3 tools/token_audit.py [context|files|guides|sessions|all] [-n N] [--sessions K]
+
+    context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings
+    files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
+    guides    guide files by size, with the ones that are big and not split / have no contents block
+    sessions  the last K transcripts of this project (default 12): the tool results that cost the most, whole-file
+              Reads of big files, repeated Reads of the same file, noisy Bash commands, and "carry cost"
+              (result tokens x assistant turns that came after it, because a result stays in context)
+    all       everything (default)
+
+Token counts are estimates: bytes / 4 (code and JSON run closer to 3.5, prose to 4.5). Good enough to rank, not to bill.
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HOME = Path.home()
+TEXT_EXT = {".java", ".json", ".py", ".md", ".toml", ".properties", ".gradle", ".mcmeta", ".txt", ".yml", ".yaml", ".sh", ".cfg", ".nbt.json"}
+FLAG_TOKENS = 6000  # a whole-file Read past this many tokens is flagged
+
+
+def toks(n_bytes):
+    return n_bytes // 4
+
+
+def fmt(t):
+    return f"{t / 1000:.1f}k" if t >= 1000 else str(t)
+
+
+def git_files():
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True).stdout.decode("utf-8", "replace")
+    return [p for p in out.split("\0") if p]
+
+
+def project_memory_dir():
+    slug = "-" + str(ROOT).strip("/").replace("/", "-").replace(".", "-")
+    return HOME / ".claude" / "projects" / slug
+
+
+def section(title):
+    print(f"\n== {title} ==")
+
+
+# ---------------------------------------------------------------- context
+def audit_context(n):
+    section("ALWAYS-LOADED CONTEXT (paid by every session and every subagent)")
+    rows = []
+    for label, p in [
+        ("CLAUDE.md", ROOT / "CLAUDE.md"),
+        ("CLAUDE.local.md", ROOT / "CLAUDE.local.md"),
+        ("~/.claude/CLAUDE.md", HOME / ".claude" / "CLAUDE.md"),
+        ("MEMORY.md (index)", project_memory_dir() / "memory" / "MEMORY.md"),
+    ]:
+        if p.exists():
+            rows.append((label, p.stat().st_size))
+    for r, b in rows:
+        print(f"  {r:<28}{fmt(toks(b)):>8} tokens  ({b} B)")
+    print(f"  {'TOTAL':<28}{fmt(toks(sum(b for _, b in rows))):>8} tokens")
+    claude = ROOT / "CLAUDE.md"
+    if claude.exists():
+        text = claude.read_text(encoding="utf-8")
+        parts = re.split(r"(?m)^(?=#{1,3} )", text)
+        print("\n  CLAUDE.md by section (largest first; look for text a guide already holds):")
+        for t, s in sorted(((p.splitlines()[0][:60] if p.strip() else "(top)", len(p.encode())) for p in parts), key=lambda x: -x[1])[:n]:
+            print(f"    {fmt(toks(s)):>6}  {t}")
+        longlines = [(len(l), i + 1) for i, l in enumerate(text.splitlines()) if len(l) > 600]
+        if longlines:
+            print("  CLAUDE.md lines over 600 chars (lists that belong in guide/rules.md):", ", ".join(f"L{i}({c})" for c, i in sorted(longlines, reverse=True)[:8]))
+    mem = project_memory_dir() / "memory"
+    if mem.exists():
+        files = sorted(mem.glob("*.md"), key=lambda p: -p.stat().st_size)
+        idx = mem / "MEMORY.md"
+        lines = idx.read_text(encoding="utf-8").splitlines() if idx.exists() else []
+        print(f"\n  Memory: {len(files) - 1} topic files, index has {len(lines)} lines "
+              f"(index is loaded every session; the topic files only when recalled).")
+        for l in lines:
+            if len(l) > 220:
+                print(f"    long index line ({len(l)} chars): {l[:70]}...")
+        stale = [p.name for p in files if p.name != "MEMORY.md" and p.stat().st_size > 6000]
+        if stale:
+            print("    topic files over 6 KB (shrink or move finished plans to archive/):", ", ".join(stale))
+    print("\n  Skill descriptions (listed in every session):")
+    total = 0
+    for base in (HOME / ".claude" / "skills", ROOT / ".claude" / "skills"):
+        for sk in sorted(base.glob("*/SKILL.md")) if base.exists() else []:
+            m = re.search(r"(?m)^description:\s*(.+)$", sk.read_text(encoding="utf-8"))
+            d = len(m.group(1)) if m else 0
+            total += d
+            print(f"    {fmt(toks(d)):>6}  {sk.parent.name} ({'user' if base.parent.parent == HOME else 'project'})")
+    print(f"    {fmt(toks(total)):>6}  total (descriptions only; the body loads when invoked)")
+    for sj in (ROOT / ".claude" / "settings.json", ROOT / ".claude" / "settings.local.json"):
+        if sj.exists():
+            try:
+                cfg = json.loads(sj.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            deny = cfg.get("permissions", {}).get("deny", [])
+            print(f"\n  {sj.name}: {len(deny)} deny rules ({sum(1 for d in deny if d.startswith('Read('))} Read denials).")
+    print("\n  Worktrees: .claude/worktrees is "
+          + ("present (a Grep/Glob from the repo root can walk into it: keep it excluded)" if (ROOT / ".claude" / "worktrees").exists() else "absent"))
+
+
+# ---------------------------------------------------------------- files
+COVER = [  # (path regex, what already covers it)
+    (r"lang/en_us\.json$", "tools/lang_find.py / lang_add.py + deny rule"),
+    (r"guide/.*\.md$", "tools/guide_find.py / guide_section.py"),
+    (r"/tags/.*\.json$", "tools/tag_find.py / tag_add.py"),
+    (r"\.java$", "tools/java_outline.py (read a line range)"),
+    (r"/ponder/.*\.java$", "tools/java_outline.py; scenes are generated/lang via gen_ponder_lang.py"),
+]
+
+
+def deny_reads():
+    """Paths named by `Read(./path)` deny rules in .claude/settings*.json."""
+    out = set()
+    for sj in (ROOT / ".claude").glob("settings*.json"):
+        try:
+            deny = json.loads(sj.read_text(encoding="utf-8")).get("permissions", {}).get("deny", [])
+        except (OSError, ValueError):
+            continue
+        out |= {d[5:-1].removeprefix("./") for d in deny if d.startswith("Read(") and d.endswith(")")}
+    return out
+
+
+def covered(path):
+    denied = path in deny_reads()
+    for rx, what in COVER:
+        if re.search(rx, path):
+            return what + (" + deny rule" if denied and "deny rule" not in what else "")
+    return "deny rule (generated: read its script via tools/which_gen.py)" if denied else ""
+
+
+def audit_files(n):
+    section("BIGGEST TRACKED TEXT FILES (whole-file Read cost; > 6k tokens is a flag)")
+    rows = []
+    for p in git_files():
+        if Path(p).suffix not in TEXT_EXT and not p.endswith(".json"):
+            continue
+        f = ROOT / p
+        try:
+            rows.append((f.stat().st_size, p))
+        except OSError:
+            pass
+    rows.sort(reverse=True)
+    print(f"  {'tokens':>7}  {'':<3} path  [coverage]")
+    for size, p in rows[:n]:
+        cov = covered(p)
+        flag = "!!" if (toks(size) > FLAG_TOKENS and not cov) else "  "
+        print(f"  {fmt(toks(size)):>7}  {flag}  {p}  [{cov or 'NO TOOL'}]")
+    tot = Counter()
+    cnt = Counter()
+    for size, p in rows:
+        top = "/".join(Path(p).parts[:4]) if p.startswith("src/main/resources") else "/".join(Path(p).parts[:2])
+        tot[top] += size
+        cnt[top] += 1
+    print("\n  By area (tokens of text; a stray unscoped Grep/Glob walks all of it):")
+    for k, v in tot.most_common(8):
+        print(f"    {fmt(toks(v)):>7}  {cnt[k]:>5} files  {k}")
+    # grep traps: dirs of thousands of tiny generated JSONs
+    gen = Counter()
+    for _, p in rows:
+        if "/recipe/" in p or "/models/" in p or "/blockstates/" in p or "/loot_table/" in p:
+            gen[str(Path(p).parent)] += 1
+    print("\n  Dirs with >150 generated JSON files (always scope Grep/Glob to a subdir or use tools/reg_find.py):")
+    for d, c in gen.most_common(6):
+        if c > 150:
+            print(f"    {c:>5}  {d}")
+    big_java = [(sum(1 for _ in open(ROOT / p, encoding="utf-8", errors="replace")), p) for _, p in rows if p.endswith(".java")]
+    big_java.sort(reverse=True)
+    print("\n  Java files over 800 lines (read with tools/java_outline.py + offset/limit, or split):")
+    for c, p in big_java[:8]:
+        if c > 800:
+            print(f"    {c:>5} lines  {p}")
+    mm = ROOT / "tools"
+    scripts = [p for p in mm.glob("*.py")]
+    print(f"\n  tools/*.py scripts: {len(scripts)}; docs naming them: CLAUDE.md ({'yes' if 'java_outline' in (ROOT / 'CLAUDE.md').read_text(encoding='utf-8') else 'NO'} for java_outline).")
+
+
+# ---------------------------------------------------------------- guides
+def audit_guides(n):
+    section("GUIDES (the cost is whole-file reads; sections + guide_section.py avoid it)")
+    rows = []
+    for p in sorted((ROOT / "guide").rglob("*.md")):
+        if "archive" in p.parts:
+            continue
+        text = p.read_text(encoding="utf-8", errors="replace")
+        rows.append((p.stat().st_size, str(p.relative_to(ROOT)), "<!-- contents" in text.lower() or "<!-- toc" in text.lower() or "## contents" in text.lower() or "contents" in text[:1500].lower()))
+    rows.sort(reverse=True)
+    print(f"  {'tokens':>7}  toc  path")
+    for size, p, toc in rows[:n]:
+        flag = "  <- no contents block" if toks(size) > 6000 and not toc else ""
+        print(f"  {fmt(toks(size)):>7}  {'yes' if toc else 'no ':<3}  {p}{flag}")
+    print(f"  total guide: {fmt(toks(sum(r[0] for r in rows)))} tokens in {len(rows)} files")
+    arch = ROOT / "guide" / "archive"
+    if arch.exists():
+        print(f"  guide/archive: {fmt(toks(sum(f.stat().st_size for f in arch.rglob('*') if f.is_file())))} tokens (should stay out of guide_find and out of Greps)")
+    done = [r for r in rows if re.search(r"_plan\.md$", r[1])]
+    if done:
+        print("  *_plan.md guides at the top level (finished ones belong in guide/archive/):", ", ".join(Path(r[1]).name for r in done))
+
+
+# ---------------------------------------------------------------- sessions
+def result_text(content):
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "".join(b.get("text", "") for b in content if isinstance(b, dict))
+    return ""
+
+
+def key_of(name, inp):
+    if name == "Read":
+        return f"Read {inp.get('file_path', '?').replace(str(ROOT) + '/', '')}" + (" (range)" if inp.get("offset") or inp.get("limit") else "")
+    if name == "Bash":
+        cmd = (inp.get("command") or "").strip().split("\n")[0]
+        cmd = re.sub(r"^cd [^&;]+(&&|;)\s*", "", cmd)
+        return "Bash " + cmd[:90]
+    if name in ("Grep", "Glob"):
+        return f"{name} {inp.get('pattern', '')[:50]} in {inp.get('path', '.')}"
+    return name
+
+
+def audit_sessions(n, k):
+    section(f"TRANSCRIPTS (last {k} sessions of this project)")
+    d = project_memory_dir()
+    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)[:k]
+    if not files:
+        print("  no transcripts found at", d)
+        return
+    by_tool = Counter()
+    by_key = defaultdict(lambda: [0, 0, 0])  # tokens, calls, carry
+    reads = defaultdict(list)
+    whole_big = []
+    total = 0
+    turns_total = 0
+    for f in files:
+        uses = {}
+        order = []
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                t = o.get("type")
+                c = (o.get("message") or {}).get("content")
+                if t == "assistant" and isinstance(c, list):
+                    order.append("a")
+                    for b in c:
+                        if b.get("type") == "tool_use":
+                            uses[b["id"]] = (b["name"], b.get("input") or {}, len(order))
+                elif t == "user" and isinstance(c, list):
+                    for b in c:
+                        if b.get("type") == "tool_result" and b.get("tool_use_id") in uses:
+                            name, inp, at = uses[b["tool_use_id"]]
+                            size = toks(len(result_text(b.get("content")).encode("utf-8", "replace")))
+                            order.append(("r", name, inp, size, at))
+        turns = sum(1 for x in order if x == "a")
+        turns_total += turns
+        seen_a = 0
+        for x in order:
+            if x == "a":
+                seen_a += 1
+                continue
+            _, name, inp, size, at = x
+            carry = size * max(0, turns - at)
+            key = key_of(name, inp)
+            by_tool[name] += size
+            total += size
+            e = by_key[key]
+            e[0] += size
+            e[1] += 1
+            e[2] += carry
+            if name == "Read":
+                p = inp.get("file_path", "?")
+                reads[p].append(size)
+                if not inp.get("offset") and not inp.get("limit") and size > FLAG_TOKENS:
+                    whole_big.append((size, p.replace(str(ROOT) + "/", ""), os.path.basename(f)[:8]))
+    print(f"  {len(files)} sessions, {turns_total} assistant turns, {fmt(total)} tokens of tool results.")
+    print("\n  Tool results by tool:")
+    for name, v in by_tool.most_common(8):
+        print(f"    {fmt(v):>8}  {name}")
+    print("\n  Biggest single costs (total tokens, calls, carry = tokens x later turns):")
+    for key, (t, c, carry) in sorted(by_key.items(), key=lambda kv: -kv[1][2])[:n]:
+        print(f"    {fmt(t):>7} {c:>3}x carry {fmt(carry):>7}  {key}")
+    if whole_big:
+        print("\n  Whole-file Reads over 6k tokens (use java_outline / guide_section / offset+limit):")
+        for size, p, sid in sorted(whole_big, reverse=True)[:n]:
+            print(f"    {fmt(size):>7}  {p}  (session {sid})")
+    rep = [(len(v), sum(v), p) for p, v in reads.items() if len(v) >= 3]
+    if rep:
+        print("\n  Files Read 3+ times across the sampled sessions (candidates for a CLAUDE.md pointer or a tool):")
+        for c, s, p in sorted(rep, reverse=True)[:n]:
+            print(f"    {c:>3}x {fmt(s):>7}  {p.replace(str(ROOT) + '/', '')}")
+    noisy = [(t, c, key) for key, (t, c, _) in by_key.items() if key.startswith("Bash") and t / max(c, 1) > 2500]
+    if noisy:
+        print("\n  Bash commands averaging >2.5k tokens of output (wrap in a quiet tool or add | tail / -q):")
+        for t, c, key in sorted(noisy, reverse=True)[:n]:
+            print(f"    {fmt(t):>7} {c:>3}x  {key}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "all"])
+    ap.add_argument("-n", type=int, default=12, help="rows per list")
+    ap.add_argument("--sessions", type=int, default=12, help="transcripts to scan")
+    a = ap.parse_args()
+    if a.what in ("context", "all"):
+        audit_context(a.n)
+    if a.what in ("files", "all"):
+        audit_files(a.n)
+    if a.what in ("guides", "all"):
+        audit_guides(a.n)
+    if a.what in ("sessions", "all"):
+        audit_sessions(a.n, a.sessions)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
