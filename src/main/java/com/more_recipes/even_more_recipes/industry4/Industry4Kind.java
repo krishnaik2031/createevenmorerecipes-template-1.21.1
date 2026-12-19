@@ -16,7 +16,20 @@ public enum Industry4Kind {
     /** Carbon Steel: quenches Blister Steel in Water, Brine, Base Oil or Coolant and tempers it into Carbon Steel; heater below. */
     QUENCH_TEMPER_LINE("quench_temper_line", "quench_tempering", 1, 2, 4000, 1, 10, true, false, false, MapColor.COLOR_BLUE),
     /** Carbon Steel: rolls rails, train track, girders and Carbon Steel stock; a filter picks the product. */
-    RAIL_MILL("rail_mill", "rail_rolling", 3, 4, 0, 1, 16, false, false, true, MapColor.COLOR_GRAY);
+    RAIL_MILL("rail_mill", "rail_rolling", 3, 4, 0, 1, 16, false, false, true, MapColor.COLOR_GRAY),
+    // ---- Chat 2: Carbon Steel II ----
+    /** Carbon Steel: rolls Steel into Rebar and any utility metal (and Carbon Steel) into rods at 3 per ingot. */
+    REBAR_MILL("rebar_mill", "rebar_rolling", 2, 4, 0, 2, 14, false, false, false, MapColor.COLOR_GRAY),
+    /** Carbon Steel: coils one rod into one spring for every utility metal, and makes Heavy Coil Springs; a filter picks the product. */
+    SPRING_COILER("spring_coiler", "spring_coiling", 2, 2, 0, 4, 8, false, false, true, MapColor.COLOR_LIGHT_GRAY),
+    /** Carbon Steel: grinds Carbon Steel Blades and Saw Blades with flint under water or soluble oil; a filter picks the product. */
+    EDGE_GRINDER("edge_grinder", "edge_grinding", 2, 2, 2000, 2, 10, false, false, true, MapColor.COLOR_LIGHT_GRAY),
+    /** Carbon Steel: lays Carbon Steel wire into lubricated Wire Rope, and string into rope. */
+    WIRE_ROPE_WALK("wire_rope_walk", "rope_laying", 2, 2, 2000, 2, 12, false, false, false, MapColor.COLOR_BROWN),
+    /** Carbon Steel: case-hardens Carbon Steel gears and bushings in Ammonia, Carbon Monoxide or Molten Salt; heater below. */
+    CASE_HARDENING_BATH("case_hardening_bath", "case_hardening", 2, 2, 4000, 4, 10, true, false, false, MapColor.COLOR_ORANGE),
+    /** Carbon Steel: deep-hole drills Carbon Steel rods into gun barrels and gas tubes with cutting oil; a filter picks the product. */
+    GUN_BARREL_DRILL("gun_barrel_drill", "barrel_drilling", 2, 2, 4000, 1, 16, false, false, true, MapColor.COLOR_BLACK);
 
     public final String id;
     public final String recipeName;
