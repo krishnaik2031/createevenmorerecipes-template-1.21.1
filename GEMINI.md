@@ -8,6 +8,7 @@ The user loves extra content: when planning an update (not for bug fixes or one-
 - **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays `GEMINI.md`, guide sections, the brief and the review.
 - **Large updates only: 2-4 subagents** (`invoke_subagent` with `Model`), never one per block: `inherit` (Hydrogen) subagents for bulk asset/recipe JSON copied from named siblings, or for independent Java chunks and generator scripts; never for generated files, balance or mixins, which the main agent keeps and reviews. Briefing and parallel-workspace rules: `guide/workflow-gemini.md`.
 - **Workspaces / worktrees:** one per larger multi-file feature branch (tell the user); small tasks on the current branch. Clean up/delete branches once merged.
+- **When a task is finished** (build and checks pass): commit it, merge it into `main` (if it was on a branch or worktree), and delete the worktree and branch that are no longer needed. Only remove worktrees and branches you created; leave other tools' worktrees alone.
 
 ## What this is
 
