@@ -19,6 +19,7 @@
     "#c:nuggets/gunmetal",
     "#c:nuggets/stainless_steel",
     "#c:nuggets/calloy",
-    "#c:nuggets/carbon_steel"
+    "#c:nuggets/carbon_steel",
+    "#c:nuggets/fortified_steel"
   ]
 }

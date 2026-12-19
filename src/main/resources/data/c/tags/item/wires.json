@@ -19,6 +19,7 @@
     "#c:wires/ductile_iron",
     "#c:wires/gunmetal",
     "#c:wires/stainless_steel",
-    "#c:wires/carbon_steel"
+    "#c:wires/carbon_steel",
+    "#c:wires/fortified_steel"
   ]
 }

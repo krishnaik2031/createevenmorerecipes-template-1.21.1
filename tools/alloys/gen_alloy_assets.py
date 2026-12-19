@@ -137,6 +137,14 @@ METALS = [
         (0.80, (0x62, 0x76, 0x9A)),
         (1.00, (0x9A, 0xAE, 0xCE)),
     ]),
+    # Fortified Steel (gas-nitrided steel): a main-line metal between Steel and Titanium, same part set.
+    ("fortified_steel", "Fortified Steel", [
+        (0.00, (0x10, 0x20, 0x22)),
+        (0.25, (0x20, 0x44, 0x48)),
+        (0.55, (0x3E, 0x7A, 0x7A)),
+        (0.80, (0x6A, 0xA8, 0xA4)),
+        (1.00, (0xA6, 0xD4, 0xCE)),
+    ]),
 ]
 
 

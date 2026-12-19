@@ -228,6 +228,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         RevolutionJEI.registerRecipes(registration);
         ArmoryJEI.registerRecipes(registration);
         Industry4JEI.registerRecipes(registration);
+        FortifiedJEI.registerRecipes(registration);
         RocketsJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
         NatureJEI.registerRecipes(registration);

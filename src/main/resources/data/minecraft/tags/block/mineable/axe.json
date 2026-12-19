@@ -235,6 +235,10 @@
     "createevenmorerecipes:carbon_steel_bolt_keg",
     "createevenmorerecipes:carbon_steel_gear_crate",
     "createevenmorerecipes:carbon_steel_spring_crate",
-    "createevenmorerecipes:carbon_steel_wire_spool"
+    "createevenmorerecipes:carbon_steel_wire_spool",
+    "createevenmorerecipes:fortified_steel_bolt_keg",
+    "createevenmorerecipes:fortified_steel_gear_crate",
+    "createevenmorerecipes:fortified_steel_spring_crate",
+    "createevenmorerecipes:fortified_steel_wire_spool"
   ]
 }

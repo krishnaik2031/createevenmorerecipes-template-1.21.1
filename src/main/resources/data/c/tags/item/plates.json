@@ -26,6 +26,7 @@
     "#c:plates/gunmetal",
     "#c:plates/stainless_steel",
     "#c:plates/calloy",
-    "#c:plates/carbon_steel"
+    "#c:plates/carbon_steel",
+    "#c:plates/fortified_steel"
   ]
 }
