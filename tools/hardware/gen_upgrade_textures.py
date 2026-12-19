@@ -3,7 +3,7 @@
 
 Usage (from the repo root, needs Pillow):  python3 tools/hardware/gen_upgrade_textures.py
 
-Bearing kits: a ring of balls in bronze / steel colours (the steel kit has a bronze hub: it is built from the bronze kit).
+Bearing kits: a ring of balls in bronze / steel / fortified / titanium colours (the steel kit has a bronze hub: it is built from the bronze kit; the fortified and titanium ones a steel hub).
 Gearsets: the mod's steel / hardened steel gear scaled down, with a small second gear meshing at the corner.
 Spring loaders: a coil spring on a casing block (andesite for the plain one, brass + steel coil for the advanced one).
 Flywheel Upgrade: a graphite (Cast Iron) flywheel disc with a bronze hub, spokes and a heavy rim.
@@ -25,6 +25,7 @@ OUTLINE = (24, 22, 24)
 BRONZE = [(93, 51, 15), (164, 89, 22), (196, 118, 48), (214, 148, 90)]
 STEEL = [(32, 34, 38), (102, 109, 121), (131, 141, 156), (154, 166, 184)]
 TITANIUM = [(58, 61, 77), (105, 111, 136), (158, 166, 194), (205, 212, 234)]
+FORTIFIED = [(16, 32, 34), (32, 68, 72), (62, 122, 122), (166, 212, 206)]  # the Fortified Steel ramp of the alloy generators
 ANDESITE = [(70, 68, 66), (118, 114, 108), (150, 145, 136), (176, 170, 160)]
 BRASS = [(110, 80, 20), (176, 136, 40), (214, 176, 70), (236, 208, 120)]
 IRON = [(46, 46, 50), (107, 107, 112), (169, 169, 173), (236, 236, 236)]
@@ -117,9 +118,11 @@ def flywheel():
 ITEMS = {
     "bronze_bearing_kit": lambda: ring(BRONZE, BRONZE),
     "steel_bearing_kit": lambda: ring(STEEL, BRONZE),
+    "fortified_steel_bearing_kit": lambda: ring(FORTIFIED, STEEL),
     "titanium_bearing_kit": lambda: ring(TITANIUM, STEEL),
     "steel_gearset": lambda: gearset("steel_gear", "steel_gear"),
     "hardened_gearset": lambda: gearset("hardened_steel_gear", "steel_gear"),
+    "fortified_steel_gearset": lambda: gearset("fortified_steel_gear", "steel_gear"),
     "titanium_gearset": lambda: gearset("titanium_gear", "steel_gear"),
     "spring_loader": lambda: spring_loader(ANDESITE, IRON),
     "advanced_spring_loader": lambda: spring_loader(BRASS, STEEL),

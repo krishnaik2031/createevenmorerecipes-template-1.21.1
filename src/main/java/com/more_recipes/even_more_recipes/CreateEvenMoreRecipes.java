@@ -652,7 +652,7 @@ public class CreateEvenMoreRecipes {
         Armory.init();
         // Industry IV: Carbon Steel chain and machines (after Workshop.register: recipe types)
         com.more_recipes.even_more_recipes.industry4.Industry4.init();
-        // Fortified Steel: Molten Fortified Steel (the part set comes from UtilityMetal)
+        // Fortified Steel: Molten Fortified Steel and the decor (the part set comes from UtilityMetal)
         com.more_recipes.even_more_recipes.fortified.Fortified.init();
         com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
@@ -828,6 +828,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.industry2.Industry2B.commonSetup();
             com.more_recipes.even_more_recipes.industry2.Industry2C.commonSetup();
             com.more_recipes.even_more_recipes.titanium.Titanium.commonSetup();
+            com.more_recipes.even_more_recipes.fortified.Fortified.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
@@ -990,6 +991,7 @@ public class CreateEvenMoreRecipes {
             out.accept(STEEL_SHEET_BLOCK_ITEM);
             out.accept(BRASS_SHEET_BLOCK_ITEM);
             com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.fortified.Fortified.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.industry4.Industry4.tabItems().forEach(out);
             Blazesteel.tabItems().forEach(out);
             Canisters.all().forEach(out);

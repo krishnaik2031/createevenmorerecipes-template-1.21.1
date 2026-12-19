@@ -50,6 +50,7 @@
     "createevenmorerecipes:reinforced_concrete_wall",
     "createevenmorerecipes:titanium_plating_wall",
     "createevenmorerecipes:plaster_wall",
-    "createevenmorerecipes:cement_wall"
+    "createevenmorerecipes:cement_wall",
+    "createevenmorerecipes:fortified_steel_plating_wall"
   ]
 }
