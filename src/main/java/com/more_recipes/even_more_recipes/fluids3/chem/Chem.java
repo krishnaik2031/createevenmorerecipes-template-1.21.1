@@ -95,6 +95,8 @@ public final class Chem {
         DisplaySource.BY_BLOCK.add(COMPRESSED_TITANIUM_REACTOR.get(), Reactors.DISPLAY_SOURCE.get());
         WorkshopMachines.stress(OZONE_GENERATOR.block(), OzoneGeneratorBlockEntity.STRESS_IMPACT, false);
         WorkshopMachines.stress(COMPRESSED_OZONE_GENERATOR.block(), OzoneGeneratorBlockEntity.STRESS_IMPACT, true);
+        DisplaySource.BY_BLOCK.add(OZONE_GENERATOR.block().get(), com.more_recipes.even_more_recipes.fluids3.earth.Earth.MACHINE_DISPLAY.get());
+        DisplaySource.BY_BLOCK.add(COMPRESSED_OZONE_GENERATOR.block().get(), com.more_recipes.even_more_recipes.fluids3.earth.Earth.MACHINE_DISPLAY.get());
         ChemFuels.commonSetup();
     }
 

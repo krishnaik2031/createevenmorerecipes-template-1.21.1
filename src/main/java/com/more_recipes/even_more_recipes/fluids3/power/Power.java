@@ -89,6 +89,10 @@ public final class Power {
         WorkshopMachines.stress(HEAT_PUMP.block(), HeatPumpBlockEntity.STRESS_IMPACT, false);
         WorkshopMachines.stress(COMPRESSED_REDOX_CHARGER.block(), RedoxChargerBlockEntity.STRESS_IMPACT, true);
         WorkshopMachines.stress(COMPRESSED_HEAT_PUMP.block(), HeatPumpBlockEntity.STRESS_IMPACT, true);
+        for (Machine<?, ?> machine : List.of(HYDRO_TURBINE, COMPRESSED_HYDRO_TURBINE, BINARY_TURBINE, COMPRESSED_BINARY_TURBINE,
+            REDOX_DISCHARGER, COMPRESSED_REDOX_DISCHARGER, REDOX_CHARGER, COMPRESSED_REDOX_CHARGER, HEAT_PUMP, COMPRESSED_HEAT_PUMP))
+            com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK.add(machine.block().get(),
+                com.more_recipes.even_more_recipes.fluids3.earth.Earth.MACHINE_DISPLAY.get());
     }
 
     private static void generator(Machine<TankGeneratorBlock, ?> machine, double capacity, int rpm) {

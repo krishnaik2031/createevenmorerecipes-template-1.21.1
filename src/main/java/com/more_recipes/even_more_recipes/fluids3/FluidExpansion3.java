@@ -21,6 +21,7 @@ public final class FluidExpansion3 {
         com.more_recipes.even_more_recipes.fluids3.earth.Earth.init(); // chat 1
         com.more_recipes.even_more_recipes.fluids3.chem.Chem.init(); // chat 2
         com.more_recipes.even_more_recipes.fluids3.power.Power.init(); // chat 3
+        com.more_recipes.even_more_recipes.fluids3.decor.Fe3Decor.init(); // chat 4
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -47,6 +48,7 @@ public final class FluidExpansion3 {
         items.addAll(com.more_recipes.even_more_recipes.fluids3.earth.Earth.tabItems()); // chat 1
         items.addAll(com.more_recipes.even_more_recipes.fluids3.chem.Chem.tabItems()); // chat 2
         items.addAll(com.more_recipes.even_more_recipes.fluids3.power.Power.tabItems()); // chat 3
+        items.addAll(com.more_recipes.even_more_recipes.fluids3.decor.Fe3Decor.tabItems()); // chat 4
         return items;
     }
 }

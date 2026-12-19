@@ -14,6 +14,8 @@ import com.more_recipes.even_more_recipes.fluids3.earth.water.SpaBathBlockEntity
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
@@ -64,6 +66,8 @@ public final class Water {
     public static void commonSetup() {
         WorkshopMachines.stress(ATMOSPHERIC_WATER_GENERATOR.block(), AtmosphericWaterGeneratorBlockEntity.STRESS_IMPACT, false);
         WorkshopMachines.stress(COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.block(), AtmosphericWaterGeneratorBlockEntity.STRESS_IMPACT, true);
+        for (Machine<?, ?> machine : List.of(RAIN_CATCHER, RAIN_BARREL, ATMOSPHERIC_WATER_GENERATOR, COMPRESSED_ATMOSPHERIC_WATER_GENERATOR, SPA_BATH))
+            DisplaySource.BY_BLOCK.add(machine.block().get(), Earth.MACHINE_DISPLAY.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

@@ -177,6 +177,7 @@
     "createevenmorerecipes:black_painted_brick_slab",
     "createevenmorerecipes:black_painted_tile_slab",
     "createevenmorerecipes:black_painted_planks_slab",
-    "createevenmorerecipes:black_glossy_tile_slab"
+    "createevenmorerecipes:black_glossy_tile_slab",
+    "createevenmorerecipes:ptfe_tile_slab"
   ]
 }

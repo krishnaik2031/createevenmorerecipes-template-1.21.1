@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.fluids3.FluidMachineDisplaySource;
 import com.more_recipes.even_more_recipes.fluids3.Fluids3;
 import com.more_recipes.even_more_recipes.fluids3.earth.EarthWellBlock.Kind;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangerFuel;
@@ -48,6 +49,9 @@ public final class Earth {
         DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
     public static final DeferredHolder<DisplaySource, EarthWellDisplaySource> WELL_DISPLAY =
         DISPLAY_SOURCES.register("earth_well", EarthWellDisplaySource::new);
+    /** Tank lines of every other Fluid Expansion III machine (chat 4). */
+    public static final DeferredHolder<DisplaySource, FluidMachineDisplaySource> MACHINE_DISPLAY =
+        DISPLAY_SOURCES.register("fluid_machine", FluidMachineDisplaySource::new);
 
     private Earth() {}
 

@@ -13944,5 +13944,18 @@
   "block.createevenmorerecipes.hydrofluoric_acid": "Hydrofluoric Acid",
   "block.createevenmorerecipes.fluorosulfuric_acid": "Fluorosulfuric Acid",
   "block.createevenmorerecipes.synthetic_crude": "Synthetic Crude",
-  "block.createevenmorerecipes.charged_electrolyte": "Charged Electrolyte"
+  "block.createevenmorerecipes.charged_electrolyte": "Charged Electrolyte",
+  "block.createevenmorerecipes.ptfe_sheet_block": "PTFE Sheet Block",
+  "block.createevenmorerecipes.ptfe_tiles": "PTFE Tiles",
+  "block.createevenmorerecipes.ptfe_tile_slab": "PTFE Tile Slab",
+  "block.createevenmorerecipes.ptfe_tile_stairs": "PTFE Tile Stairs",
+  "block.createevenmorerecipes.valve_wheel": "Valve Wheel",
+  "block.createevenmorerecipes.valve_wheel.tooltip.summary": "A pipe valve's _hand wheel_: it works like a _Lever_ (right-click to turn it, one signal to the block it is fixed to).",
+  "block.createevenmorerecipes.valve_wheel.tooltip.condition1": "Fixed next to a Fluid Valve's redstone input or a Smart Pump",
+  "block.createevenmorerecipes.valve_wheel.tooltip.behaviour1": "Turn it to open or shut the line by hand: a redstone signal while turned.",
+  "createevenmorerecipes.info.fluids3.valve_wheel": "A hand wheel for pipework: turn it (right-click) and it gives a redstone signal like a Lever. Fix it on the side of a controller that opens a Fluid Valve or stops a pump.",
+  "createevenmorerecipes.info.fluids3.ptfe_decor": "White PTFE (Teflon) decor: PTFE Sheet Blocks from four PTFE Sheets, four Tiles from four Sheet Blocks, then slabs and stairs.",
+  "createevenmorerecipes.display_source.fluid_machine": "Fluid machine tanks",
+  "createevenmorerecipes.display_source.fluid_machine.empty": "Tank %1$s: empty",
+  "createevenmorerecipes.display_source.fluid_machine.tank": "Tank %1$s: %2$s %3$s / %4$s mB"
 }
