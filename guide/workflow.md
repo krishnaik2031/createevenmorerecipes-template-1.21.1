@@ -9,6 +9,8 @@ When planning an update that looks pretty big (many features, several systems, o
 
 **Size guide:** one system or theme per chat, about 4-6 features each. A 15-feature update is proposed as about 3 chats, for example 4 + 6 + 5, with the foundation blocks and gates in the first chat and Ponder/JEI/lang/guide polish spread over the others. Don't cut the feature count to fit; spread it over more chats.
 
+**Model + effort per chat:** when proposing the plan, say for each chat which model and effort level to implement it with, and why in a few words (e.g. Sonnet medium for recipe, lang and Ponder passes and single machines; Sonnet high for a framework or several machines; Opus high for mixins against Create internals or cross-system work). Planning itself stays on Sonnet.
+
 ## Models, subagents and worktrees
 - **Planning:** Sonnet. Opus only for large cross-system updates, mixin design against Create internals, and final review of large merges.
 - **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays CLAUDE.md, guide sections, sibling files, the brief and the review.
