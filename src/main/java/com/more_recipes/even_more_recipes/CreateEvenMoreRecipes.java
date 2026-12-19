@@ -41,6 +41,7 @@ import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBl
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedArmPoints;
 import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelBlock;
+import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelControllerBlock;
 import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelControllerBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.waterwheel.CompressedWaterWheelBlock;
@@ -79,7 +80,6 @@ import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
-import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.simibubi.create.content.kinetics.deployer.DeployerMovementBehaviour;
 import com.simibubi.create.content.kinetics.deployer.DeployerMovingInteraction;
 import com.simibubi.create.api.boiler.BoilerHeater;
@@ -394,10 +394,10 @@ public class CreateEvenMoreRecipes {
     public static final DeferredItem<BlockItem> COMPRESSED_CRUSHING_WHEEL_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_CRUSHING_WHEEL);
 
     // The wheels' own BE is Create's (fixControllers calls our block's updateControllers).
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrushingWheelBlockEntity>> COMPRESSED_CRUSHING_WHEEL_BE =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedCrushingWheelBlockEntity>> COMPRESSED_CRUSHING_WHEEL_BE =
         BLOCK_ENTITY_TYPES.register("compressed_crushing_wheel",
             () -> BlockEntityType.Builder.of(
-                    (pos, state) -> new CrushingWheelBlockEntity(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_BE.get(), pos, state),
+                    (pos, state) -> new CompressedCrushingWheelBlockEntity(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL_BE.get(), pos, state),
                     COMPRESSED_CRUSHING_WHEEL.get()).build(null));
 
     // Invisible block placed between two wheels, which does the crushing (no item; same properties as Create's).
@@ -632,6 +632,8 @@ public class CreateEvenMoreRecipes {
         // Homestead & Frontier Expansion: early-game rustic kinetics, prospecting, kitchen, traversal, decor
         com.more_recipes.even_more_recipes.homestead.Homestead.init();
         com.more_recipes.even_more_recipes.homestead.Homestead.register(modEventBus);
+        // Supercompressed tier: upgrades of the Compressed machines (kinetic pilot: Millstone, Spout, Drain, Crushing Wheel)
+        com.more_recipes.even_more_recipes.supercompressed.Supercompressed.init();
         // Drivetrain & Gearing update: new shafts and cogwheels across all tiers
         com.more_recipes.even_more_recipes.drivetrain.Drivetrain.init();
         com.more_recipes.even_more_recipes.drivetrain.Drivetrain.register(modEventBus);
@@ -809,6 +811,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             com.more_recipes.even_more_recipes.homestead.Homestead.commonSetup();
+            com.more_recipes.even_more_recipes.supercompressed.Supercompressed.commonSetup();
             com.more_recipes.even_more_recipes.drivetrain.Drivetrain.commonSetup();
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
@@ -905,6 +908,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
         com.more_recipes.even_more_recipes.homestead.Homestead.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.supercompressed.Supercompressed.registerCapabilities(event);
         com.more_recipes.even_more_recipes.drivetrain.Drivetrain.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.bath.StabilizingBaths.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.bath.BathTiers.registerCapabilities(event);
@@ -995,6 +999,7 @@ public class CreateEvenMoreRecipes {
             out.accept(COMPRESSED_MIXER_ITEM);
             out.accept(COMPRESSED_DEPLOYER_ITEM);
             out.accept(COMPRESSED_CRUSHING_WHEEL_ITEM);
+            com.more_recipes.even_more_recipes.supercompressed.Supercompressed.tabItems().forEach(out);
             out.accept(COMPRESSED_WATER_WHEEL_ITEM);
             out.accept(COMPRESSED_WINDMILL_BEARING_ITEM);
             out.accept(EXTREME_BLAZE_BURNER_ITEM);

@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:supercompressed_millstone"
+    },
+    "title": {
+      "translate": "advancements.createevenmorerecipes.kinetic.supercompressed_machines.title"
+    },
+    "description": {
+      "translate": "advancements.createevenmorerecipes.kinetic.supercompressed_machines.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "createevenmorerecipes:kinetic/compressed_machines",
+  "criteria": {
+    "supercompressed_crushing_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_crushing_wheel"
+          }
+        ]
+      }
+    },
+    "supercompressed_item_drain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_item_drain"
+          }
+        ]
+      }
+    },
+    "supercompressed_millstone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_millstone"
+          }
+        ]
+      }
+    },
+    "supercompressed_spout": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_spout"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "supercompressed_crushing_wheel",
+      "supercompressed_item_drain",
+      "supercompressed_millstone",
+      "supercompressed_spout"
+    ]
+  ]
+}

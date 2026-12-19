@@ -12,6 +12,7 @@ import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -42,7 +43,7 @@ public class CompressedCrushingWheelControllerBlock extends CrushingWheelControl
 
             for (Direction d : Iterate.directions) {
                 BlockState neighbour = world.getBlockState(pos.relative(d));
-                if (!neighbour.is(CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get()))
+                if (!neighbour.is(wheelBlock()))
                     continue;
                 if (neighbour.getValue(BlockStateProperties.AXIS) == d.getAxis())
                     continue;
@@ -58,6 +59,11 @@ public class CompressedCrushingWheelControllerBlock extends CrushingWheelControl
                 break;
             }
         });
+    }
+
+    /** The wheels that drive this controller. */
+    protected Block wheelBlock() {
+        return CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get();
     }
 
     @Override
