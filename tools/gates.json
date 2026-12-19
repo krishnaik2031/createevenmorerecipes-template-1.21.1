@@ -37,7 +37,7 @@
     "mechanism": "thermal_mechanism",
     "gated_item_patterns": [
       "^centrifuge$",
-      "^fan_extension$",
+      "^(fan|press|mixer|millstone|deployer|cutter)_extension$",
       "^pressurized_nozzle$",
       "^compressed_(\\w+_)?steam_engine$",
       "^(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|steam_engine)$",

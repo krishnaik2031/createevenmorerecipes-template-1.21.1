@@ -58,6 +58,9 @@ public final class MachineBuffs {
     /** Ember Lining x Fuel Economy never passes this. */
     public static final float BURN_CAP = 4.0f;
     public static final int CAP_CACHE_TICKS = 20;
+    /** How often an Extension block re-offers its boost to its host (the offer lasts 3x as long). */
+    public static final int EXTENSION_REFRESH_TICKS = 20;
+    public static final int EXTENSION_OFFER_TICKS = 3 * EXTENSION_REFRESH_TICKS;
     /** Attachments (Coolant Jacket, Cutting Fluid Nozzle, Service Bay): as Drip Oilers. */
     public static final int GRANT_TICKS = Lubrications.GRANT_TICKS;
     public static final int TOP_UP_BELOW = Lubrications.TOP_UP_BELOW;
@@ -198,6 +201,7 @@ public final class MachineBuffs {
             serviced++;
         if (serviced >= SERVICED_CHANNELS)
             factor *= SERVICED_SPEED;
+        factor *= state.extension();
         return factor;
     }
 
@@ -539,11 +543,59 @@ public final class MachineBuffs {
 
     /** Every server tick of a block entity with a state (from the mixin): runs the scheduled push. */
     public static void serverTick(BlockEntity be, BuffState state) {
+        if (state.extFactor > 1 && be.getLevel() != null && be.getLevel().getGameTime() > state.extUntil) {
+            state.extFactor = 1;
+            state.extSource = null;
+            syncExtension(be);
+        }
         if (state.refreshAt == 0 || be.getLevel() == null || be.getLevel().getGameTime() < state.refreshAt)
             return;
         state.capCheckedAt = Long.MIN_VALUE;
         push(be);
         schedule(be);
+    }
+
+    // ---- Extensions (extension/ package) ------------------------------------------------------------------------------
+
+    /**
+     * An Extension block offers its boost {@code factor} to its host {@code host} (proxies not followed: the extension
+     * only attaches to the host block entity itself) for {@link #EXTENSION_OFFER_TICKS}. Server side. The best offer wins,
+     * the factor counts inside the machine's speed cap, and the client is only synced when the factor changes.
+     */
+    public static void offerExtension(@Nullable BlockEntity host, BlockPos source, float factor) {
+        if (!(host instanceof Buffed buffed) || host.getLevel() == null || host.getLevel().isClientSide)
+            return;
+        BuffState state = buffed.createevenmorerecipes$getBuffs();
+        if (state == null) {
+            if (factor <= 1)
+                return;
+            state = buffed.createevenmorerecipes$buffs();
+        }
+        long now = now(host);
+        if (state.offerExtension(source, factor, now + EXTENSION_OFFER_TICKS, now))
+            syncExtension(host);
+    }
+
+    /** The extension at {@code source} no longer boosts {@code host}. */
+    public static void releaseExtension(@Nullable BlockEntity host, BlockPos source) {
+        BuffState state = state(host);
+        if (state != null && host.getLevel() != null && !host.getLevel().isClientSide && state.releaseExtension(source))
+            syncExtension(host);
+    }
+
+    /** The extension factor (1 when none) of {@code host}: goggles, display sources, comparators. */
+    public static float extensionFactor(@Nullable BlockEntity host) {
+        BuffState state = state(host);
+        return state == null ? 1 : state.extension();
+    }
+
+    private static void syncExtension(BlockEntity host) {
+        host.setChanged();
+        if (host instanceof SmartBlockEntity smart && host.getLevel() != null && !host.getLevel().isClientSide)
+            smart.sendData();
+        BuffState state = state(host);
+        if (state != null)
+            state.capCheckedAt = Long.MIN_VALUE;
     }
 
     // ---- Client and goggles ---------------------------------------------------------------------------------------
@@ -563,6 +615,12 @@ public final class MachineBuffs {
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.maintenance.goggles",
                 Component.translatable(channel.langKey()), grade.displayName(), effect,
                 time((int) (state.until(channel) - now))).withStyle(channel.color())));
+            added = true;
+        }
+        if (state.extension() > 1) {
+            tooltip.add(Component.literal("    ").append(Component.translatable(
+                "createevenmorerecipes.maintenance.goggles.extension",
+                Lubrications.formatFactor(state.extension())).withStyle(ChatFormatting.AQUA)));
             added = true;
         }
         if (!added)

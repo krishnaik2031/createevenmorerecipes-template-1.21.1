@@ -169,10 +169,10 @@ public class CreateEvenMoreRecipesClient {
 
     // Fallback shaft rendering, used when Flywheel instancing is turned off.
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
+        for (var type : com.more_recipes.even_more_recipes.extension.Extensions.allTypes())
+            event.registerBlockEntityRenderer(type, BackShaftRenderer::new);
         event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.tacz.armory.Armory.WEAPON_RACK_BE.get(),
             com.more_recipes.even_more_recipes.tacz.armory.client.WeaponRackRenderer::new);
-        event.registerBlockEntityRenderer(Thermal.THERMAL_FAN_EXTENSION_BE.get(), BackShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), PackagerDriveRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
@@ -220,14 +220,11 @@ public class CreateEvenMoreRecipesClient {
     private static void registerVisuals(FMLClientSetupEvent event) {
         com.more_recipes.even_more_recipes.transport.client.TransportClient.registerVisuals();
         event.enqueueWork(com.more_recipes.even_more_recipes.transport.client.TransportClient::registerRenderLayers);
-        SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.FAN_EXTENSION_BE.get())
-                .factory(BackShaftRenderer.visual())
-                .skipVanillaRender(be -> true)
-                .apply();
-        SimpleBlockEntityVisualizer.builder(Thermal.THERMAL_FAN_EXTENSION_BE.get())
-                .factory(BackShaftRenderer.visual())
-                .skipVanillaRender(be -> true)
-                .apply();
+        for (var type : com.more_recipes.even_more_recipes.extension.Extensions.allTypes())
+            SimpleBlockEntityVisualizer.builder(type)
+                    .factory(BackShaftRenderer.visual())
+                    .skipVanillaRender(be -> true)
+                    .apply();
         SimpleBlockEntityVisualizer.builder(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get())
                 .factory(BottomShaftRenderer.visual())
                 .skipVanillaRender(be -> true)

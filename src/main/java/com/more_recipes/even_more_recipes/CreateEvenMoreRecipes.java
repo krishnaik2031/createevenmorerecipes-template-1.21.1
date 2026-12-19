@@ -692,11 +692,13 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.init();
         Lubrication.init();
         com.more_recipes.even_more_recipes.maintenance.Maintenance.init();
+        com.more_recipes.even_more_recipes.extension.Extensions.init();
         com.more_recipes.even_more_recipes.revolution.Revolution.init();
         com.more_recipes.even_more_recipes.nature.Nature.init();
         com.more_recipes.even_more_recipes.traps.Traps.init();
         Lubrication.register(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.Maintenance.register(modEventBus);
+        com.more_recipes.even_more_recipes.extension.Extensions.register(modEventBus);
         com.more_recipes.even_more_recipes.revolution.Revolution.register(modEventBus);
         com.more_recipes.even_more_recipes.nature.Nature.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
@@ -829,6 +831,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.commonSetup();
             Lubrication.commonSetup();
             com.more_recipes.even_more_recipes.maintenance.Maintenance.commonSetup();
+            com.more_recipes.even_more_recipes.extension.Extensions.commonSetup();
             com.more_recipes.even_more_recipes.revolution.Revolution.commonSetup();
             com.more_recipes.even_more_recipes.nature.Nature.commonSetup();
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.commonSetup(); // Q6 Frost
@@ -1045,6 +1048,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.tabItems().forEach(out);
             Lubrication.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.maintenance.Maintenance.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.extension.Extensions.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.revolution.Revolution.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.nature.Nature.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.Quartz.tabItems().forEach(out);
