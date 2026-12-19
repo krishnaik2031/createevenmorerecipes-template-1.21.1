@@ -25,6 +25,8 @@ Compressed Spout/Item Drain, compressed kinetic machines, the Supercompressed ti
 
 Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Electrolyzer and Polymerizer (`fluids/<machine>/`, Bronze / Cast Iron / Steel graded sheet block plus Thermal or Chemical Mechanism). 2x speed, 8x tanks, 8x stress on the kinetic ones, up to 16 runs on the Retort, Reactor and Electrolyzer. Details and numbers in `guide/systems/fluid-expansion.md` ("Machine tiers (F10)"); assets from `tools/fluids/gen_compressed_fluids.py`.
 
+Fluid Expansion III Compressed twins (chat 4: Hydro / Binary-Cycle Turbine, Redox Charger / Discharger, Heat Pump, Atmospheric Water Generator, Ozone Generator, Aquifer / Geothermal Well, Rain Barrel): 8x tanks, 8x throughput, 8x stress, same efficiency; `fluids3/Tiered`, `tools/fluids3/gen_fe3_tiers.py`; details in `guide/systems/fluid-expansion-3.md` ("Chat 4 as built"). No Supercompressed siblings yet (`PENDING` in `tools/check_supercompressed.py`).
+
 ## Supercompressed tier (update in progress: chats 1-3 of 5 built)
 
 A third tier: the upgrade of a Compressed machine that has no further tier of its own. Plan and split in the memory file `supercompressed-plan`; chat 1 holds the foundation and the kinetic pilot, chat 2 the Workshop-base machines, chat 3 the Fluid Expansion / Oil Works / Fluids II machines, ore processing and the Frontier / Homestead / Millworks one-offs (below).

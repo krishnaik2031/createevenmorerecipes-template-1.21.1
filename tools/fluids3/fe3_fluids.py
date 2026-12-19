@@ -43,7 +43,7 @@ FLUIDS = [
     ('ozone', 'GAS', 'A8C8F8', 'C1,T', 0, -1, 'Ozone', 'Ozone Generator', 'Chemical Reactor (water disinfection, pulp bleaching, ozonolysis)'),
     ('syngas', 'GAS', 'D8C8A0', 'F,T', 0, -1, 'Syngas', 'Gasifier (coal, coke, charcoal, wood, bitumen or tar + steam)', 'Fischer-Tropsch Reactor, Chemical Reactor (water-gas shift, Methanol), Heat Exchanger, Gas Turbine'),
     ('carbon_monoxide', 'GAS', 'C8D0D8', 'F,T', 0, -1, 'Carbon Monoxide', 'Chemical Reactor (Boudouard: Carbon Dioxide + coal)', 'Chemical Reactor (Acetic Acid), Heat Exchanger, Gas Turbine'),
-    ('synthetic_crude', 'OILY', '8C6C3C', 'P,F', 0, -1, 'Synthetic Crude', 'Fischer-Tropsch Reactor (Syngas, Producer Gas or Wood Gas)', 'Distillation Column (clean, sulfur-free fuels and wax)'),
+    ('synthetic_crude', 'OILY', '8C6C3C', 'P,F', 0, -1, 'Synthetic Crude', 'Fischer-Tropsch Reactor (Syngas, Producer Gas or Wood Gas)', 'Distillation Column (clean, sulfur-free fuels and wax), Heat Exchanger (Heated), Workshop burners'),
     # --- Chat 3: Power and Thermal (Redox Flow Battery) ---
     ('charged_electrolyte', 'WATERY', '8A3CD8', 'P,C1', 0, -1, 'Charged Electrolyte', 'Redox Charger (Discharged Electrolyte, spends kinetic stress)', 'Redox Discharger (turns it back into rotation at 70 percent efficiency), Canisters (portable power)'),
     ('discharged_electrolyte', 'WATERY', 'A8B83C', 'C1', 0, -1, 'Discharged Electrolyte', 'Chemical Reactor (Formaldehyde + Sulfuric Acid + Distilled Water), Redox Discharger', 'Redox Charger'),

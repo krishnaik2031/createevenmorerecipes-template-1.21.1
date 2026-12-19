@@ -136,5 +136,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.fluids.ponder.ChemPonderScenes.register(helper);
         // The Industrial Revolution update's scenes (same plugin)
         com.more_recipes.even_more_recipes.revolution.ponder.RevolutionPonderScenes.register(helper);
+        // The Fluid Expansion III update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.fluids3.ponder.Fluids3PonderScenes.register(helper);
     }
 }
