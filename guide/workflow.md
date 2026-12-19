@@ -1,0 +1,17 @@
+# Workflow: planning, models, subagents, worktrees (full text)
+
+Moved verbatim from CLAUDE.md, which keeps a short version of each rule. Read it when planning a big update or before spawning a subagent.
+
+## Splitting big updates across sessions
+When planning an update that looks pretty big (many features, several systems, or more than one session of work), recommend splitting it across multiple Claude chats/sessions, if it can be split: say where the cuts go (e.g. foundation blocks and gates, then content and tiers, then Ponder/JEI/lang/guide polish), and that each piece is committed and merged into `main` before the next starts. If it can't be split sensibly (shared core system, same shared files, recipes that only make sense together), say so and why instead.
+
+## Models, subagents and worktrees
+- **Planning:** Sonnet. Opus only for large cross-system updates, mixin design against Create internals, and final review of large merges.
+- **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays CLAUDE.md, guide sections, sibling files, the brief and the review.
+- **Large updates only: 2-4 subagents** (Agent tool with `model`), never one per block:
+  - one `haiku` agent for bulk asset JSON (blockstates, models, loot, tags, lang) copied from named siblings with exact ids, and recipe JSON whose every value the brief lists; it runs `check_assets.py` (+ `./gradlew compileJava` if it touched Java). Never generated files, balance or mixins.
+  - one or two `sonnet` agents for independent Java chunks (BEs, renderers, Flywheel visuals, JEI, Ponder) or generator scripts, briefed with the guide file, line ranges and the cross-system rules that apply.
+  - The main agent keeps mixins, cross-system work and balance, and reviews results (build, `check_all.py`, client-log grep).
+- **Worktrees:** one per larger multi-file feature branch (tell the user); small tasks on the current branch. A subagent gets its own worktree only when running in parallel with another editing agent; then each registers in its own holder/client class with one-line hooks in shared files and writes its lang keys as one contiguous block. Delete worktrees once merged.
+- While subagents run, one status line when one finishes is enough.
+- **When a task is finished** (build and checks pass): commit it, merge it into `main` (if it was on a branch or worktree), and delete the worktree and branch that are no longer needed. Only remove worktrees and branches you created; leave other tools' worktrees alone.

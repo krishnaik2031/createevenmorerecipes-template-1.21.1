@@ -34,8 +34,12 @@ warnings = []
 NO_ITEM_SUFFIXES = ("_encased_fluid_pipe", "_glass_fluid_pipe")
 # Row-machine lane blocks: no item, no loot. One id per line so parallel branches can each add theirs.
 LANES = (
+    "parallel_mold_row_lane",
+    "routed_mold_row_lane",
     "parallel_coil_winder_lane",
     "routed_coil_winder_lane",
+    "parallel_injection_molder_lane",
+    "routed_injection_molder_lane",
     "parallel_amalgamator_lane",
     "routed_amalgamator_lane",
     "parallel_charge_infuser_lane",
@@ -55,6 +59,12 @@ LANES = (
     "parallel_electrolyzer_lane",
     "routed_chemical_reactor_lane",
     "routed_electrolyzer_lane",
+    "parallel_brewing_kettle_lane",
+    "parallel_sewage_digester_lane",
+    "routed_sewage_digester_lane",
+    "routed_brewing_kettle_lane",
+    "parallel_pharmacy_reactor_lane",
+    "routed_pharmacy_reactor_lane",
     "parallel_acid_etcher_lane",
     "routed_acid_etcher_lane",
     "parallel_solvent_extractor_lane",
@@ -69,10 +79,13 @@ LANES = (
 FLUID_BLOCKS = (
     "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
     "heavy_crude", "oil_slick",  # Oil Works
+    # Fluid Expansion II (tools/fluids2/fe2_fluids.py, flag P)
+    "soul_oil", "napalm", "molasses", "sewage", "manure_slurry", "plaster", "cement_slurry", "epoxy_resin",
+    "whitewash", "liquid_experience", "greek_fire", "acid_wash", "nether_brine", "liquid_helium",
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
-NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS}
+NO_ITEM = {"compressed_crushing_wheel_controller", "parallel_machine_part", "coffee_bush", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS}
 NO_LOOT = {"compressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
 
 

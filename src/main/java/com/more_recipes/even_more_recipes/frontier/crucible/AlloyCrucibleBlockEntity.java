@@ -57,7 +57,7 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
 
     public enum State { IDLE, ALLOYING, STALLED, NEEDS_HEAT, NEEDS_SPEED }
 
-    private record Cached(RecipeManager manager, List<RecipeHolder<AlloyingRecipe>> recipes) {}
+    private record Cached(RecipeManager manager, List<RecipeHolder<CrucibleAlloyingRecipe>> recipes) {}
     private static volatile @Nullable Cached cached;
 
     public final ItemStackHandler inputInv;
@@ -116,7 +116,7 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
     public HeatCondition heatDemand() {
         if (state == State.STALLED)
             return HeatCondition.NONE;
-        AlloyingRecipe r = findRecipe();
+        CrucibleAlloyingRecipe r = findRecipe();
         return r != null ? r.requiredHeat() : HeatCondition.NONE;
     }
 
@@ -131,7 +131,7 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
             heat = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
         }
 
-        AlloyingRecipe recipe = findRecipe();
+        CrucibleAlloyingRecipe recipe = findRecipe();
         if (recipe == null) {
             if (progress != 0 || state != State.IDLE) {
                 progress = 0;
@@ -206,29 +206,29 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
         return true;
     }
 
-    private List<RecipeHolder<AlloyingRecipe>> recipes() {
+    private List<RecipeHolder<CrucibleAlloyingRecipe>> recipes() {
         if (level == null)
             return List.of();
         RecipeManager mgr = level.getRecipeManager();
         Cached c = cached;
         if (c == null || c.manager() != mgr) {
-            List<RecipeHolder<AlloyingRecipe>> list = mgr.getAllRecipesFor(AlloyCrucibles.ALLOYING.getType());
+            List<RecipeHolder<CrucibleAlloyingRecipe>> list = mgr.getAllRecipesFor(AlloyCrucibles.ALLOYING.getType());
             c = new Cached(mgr, list);
             cached = c;
         }
         return c.recipes();
     }
 
-    private @Nullable AlloyingRecipe findRecipe() {
-        for (RecipeHolder<AlloyingRecipe> holder : recipes()) {
-            AlloyingRecipe r = holder.value();
+    private @Nullable CrucibleAlloyingRecipe findRecipe() {
+        for (RecipeHolder<CrucibleAlloyingRecipe> holder : recipes()) {
+            CrucibleAlloyingRecipe r = holder.value();
             if (matchesRecipe(r))
                 return r;
         }
         return null;
     }
 
-    private boolean matchesRecipe(AlloyingRecipe recipe) {
+    private boolean matchesRecipe(CrucibleAlloyingRecipe recipe) {
         List<SizedFluidIngredient> fReqs = recipe.fluidIngredients();
         if (!fReqs.isEmpty()) {
             SizedFluidIngredient freq = fReqs.get(0);
@@ -255,7 +255,7 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
         return true;
     }
 
-    private void consumeInputs(AlloyingRecipe recipe) {
+    private void consumeInputs(CrucibleAlloyingRecipe recipe) {
         List<SizedFluidIngredient> fReqs = recipe.fluidIngredients();
         if (!fReqs.isEmpty())
             tank.drain(fReqs.get(0).amount(), IFluidHandler.FluidAction.EXECUTE);
@@ -323,7 +323,7 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
     }
 
     private boolean isValidInput(ItemStack stack) {
-        for (RecipeHolder<AlloyingRecipe> holder : recipes()) {
+        for (RecipeHolder<CrucibleAlloyingRecipe> holder : recipes()) {
             for (Ingredient ing : holder.value().itemIngredients()) {
                 if (ing.test(stack))
                     return true;

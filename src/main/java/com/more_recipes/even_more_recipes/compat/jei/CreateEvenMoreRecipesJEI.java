@@ -151,8 +151,11 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
 
         // Workshop machines (Seed Oil Press, ...)
         WorkshopJEI.addCategories(categories);
+        NatureJEI.addCategories(categories);
         // Industry: Steel Crucible
         categories.add(CrucibleSmeltingCategory.create());
+        // Industry III: expandable framework multiblocks
+        categories.add(FrameProcessingCategory.create());
         // Industry stage 3: Cryo Chiller, Bulk Freezing
         ChillerJEI.addCategories(categories);
         // Industry stage 2: Distillation Column
@@ -163,6 +166,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Fabrication: Stamping Press, Extruder, Gear Hobber, Die Caster
         FabricationJEI.addCategories(categories);
         HardwareJEI.addCategories(categories);
+        UtilityAlloysJEI.addCategories(categories);
         LubricationJEI.addCategories(categories);
         // Foundry F7: Bessemer Converter
         categories.add(ConvertingCategory.create());
@@ -170,6 +174,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(BlastSmeltingCategory.create());
         // Frontier update
         FrontierJEI.addCategories(categories);
+        HomesteadJEI.addCategories(categories);
+        RevolutionJEI.addCategories(categories);
+        ArmoryJEI.addCategories(categories);
         categories.add(StabilizingCategory.create());
         categories.add(QuicksilverRefiningCategory.create());
         categories.add(AmalgamatingCategory.create());
@@ -183,6 +190,11 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Fluid Expansion
         // Fluid Expansion update
         FluidExpansionJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2AJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2BJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2CJEI.addCategories(categories);
 
         registration.addRecipeCategories(categories.toArray(IRecipeCategory[]::new));
     }
@@ -192,20 +204,37 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.forEach(c -> c.registerRecipes(registration));
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
+        TaczArsenalInfo.register(registration);
+        FrontlineInfo.register(registration);
         NozzleInfo.register(registration);
         IndustryInfo.register(registration);
+        FrameInfo.register(registration);
         FluidExpansionJEI.register(registration);
         TitaniumInfo.register(registration);
         FoundryInfo.register(registration);
         SmartPumpInfo.register(registration);
         InfrastructureInfo.register(registration);
+        TrapsInfo.register(registration);
         FabricationJEI.registerRecipes(registration);
         HardwareJEI.registerRecipes(registration);
+        UtilityAlloysJEI.registerRecipes(registration);
         LubricationJEI.registerRecipes(registration);
         MaintenanceJEI.registerRecipes(registration);
+        RevolutionJEI.registerRecipes(registration);
+        ArmoryJEI.registerRecipes(registration);
+        RocketsJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
+        NatureJEI.registerRecipes(registration);
         FrontierJEI.registerRecipes(registration);
+        HomesteadJEI.registerRecipes(registration);
         MillworksJEI.registerRecipes(registration);
+        TransportJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2AJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2BJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2CJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.steelworks.SteelWorksJEI.registerRecipes(registration);
         QuartzJEI.registerRecipes(registration);
         KineticInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
@@ -217,13 +246,21 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         categories.forEach(c -> c.registerCatalysts(registration));
         WorkshopJEI.registerCatalysts(registration);
+        NatureJEI.registerCatalysts(registration);
         FrontierJEI.registerCatalysts(registration);
+        HomesteadJEI.registerCatalysts(registration);
         MillworksJEI.registerCatalysts(registration);
         NozzleInfo.registerCatalysts(registration);
         FabricationJEI.registerCatalysts(registration);
         HardwareJEI.registerCatalysts(registration);
+        UtilityAlloysJEI.registerCatalysts(registration);
         QuartzJEI.registerCatalysts(registration);
         FluidExpansionJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2AJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2BJEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2CJEI.registerCatalysts(registration);
         addCatalyst(registration, "spout_filling", CreateEvenMoreRecipes.COMPRESSED_SPOUT.get());
         addCatalyst(registration, "draining", CreateEvenMoreRecipes.COMPRESSED_ITEM_DRAIN.get());
         addCatalyst(registration, "milling", CreateEvenMoreRecipes.COMPRESSED_MILLSTONE.get());
@@ -266,7 +303,9 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         registration.getJeiHelpers().getAllRecipeTypes()
             .filter(type -> type.getUid().getNamespace().equals("tacz")
                 && RecipeHolder.class.isAssignableFrom(type.getRecipeClass()))
-            .forEach(type -> registration.addRecipeCatalysts(type, CreateEvenMoreRecipes.MECHANICAL_GUNSMITH.get()));
+            .forEach(type -> registration.addRecipeCatalysts(type, CreateEvenMoreRecipes.MECHANICAL_GUNSMITH.get(),
+                CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH.get()));
+        RevolutionJEI.registerCatalysts(registration);
     }
 
     /** Ore refining items and slurries of modded metals that no loaded mod provides. */

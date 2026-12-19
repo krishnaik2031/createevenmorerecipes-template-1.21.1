@@ -1,29 +1,36 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
+import java.util.List;
+import java.util.Map;
+
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
-import com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles;
-import com.more_recipes.even_more_recipes.frontier.crucible.AlloyingRecipe;
-import com.simibubi.create.AllBlocks;
+import com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys;
+import com.more_recipes.even_more_recipes.utility_alloys.hearth.AlloyHearths;
+import com.more_recipes.even_more_recipes.utility_alloys.hearth.AlloyingRecipe;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
+import com.simibubi.create.foundation.utility.CreateLang;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.registration.IRecipeRegistration;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
- * JEI category for {@code createevenmorerecipes:alloying} (Alloy Crucible, FR23).
+ * JEI category for Alloy Hearth recipes ({@code createevenmorerecipes:alloying}).
  */
 @ParametersAreNonnullByDefault
 public class AlloyingCategory extends CreateRecipeCategory<AlloyingRecipe> {
@@ -33,62 +40,64 @@ public class AlloyingCategory extends CreateRecipeCategory<AlloyingRecipe> {
     }
 
     public static CreateRecipeCategory<AlloyingRecipe> create() {
-        return new CreateRecipeCategory.Builder<AlloyingRecipe>(AlloyingRecipe.class)
-            .addTypedRecipes(AlloyCrucibles.ALLOYING)
-            .catalyst(AlloyCrucibles.CRUCIBLE::get)
-            .itemIcon(AlloyCrucibles.CRUCIBLE.get())
-            .emptyBackground(178, 100)
+        return new CreateRecipeCategory.Builder<>(AlloyingRecipe.class)
+            .addTypedRecipes(UtilityAlloys.ALLOYING)
+            .catalyst(AlloyHearths.ALLOY_HEARTH::get)
+            .catalyst(AlloyHearths.COMPRESSED_ALLOY_HEARTH::get)
+            .itemIcon(AlloyHearths.ALLOY_HEARTH.get())
+            .emptyBackground(177, 70)
             .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "alloying"), AlloyingCategory::new);
-    }
-
-    static void registerInfo(IRecipeRegistration registration) {
-        registration.addItemStackInfo(AlloyCrucibles.CRUCIBLE_ITEM.toStack(),
-            Component.translatable("createevenmorerecipes.info.frontier.alloy_crucible"));
     }
 
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, AlloyingRecipe recipe, IFocusGroup focuses) {
-        var ings = recipe.itemIngredients();
-        for (int i = 0; i < ings.size(); i++) {
-            int x = 10 + (i % 2) * 19;
-            int y = 12 + (i / 2) * 19;
+        Map<Ingredient, Integer> merged = FlotationCategory.merged(recipe.getIngredients());
+        int idx = 0;
+        for (Map.Entry<Ingredient, Integer> entry : merged.entrySet()) {
+            int x = 10 + (idx % 3) * 19;
+            int y = 8 + (idx / 3) * 19;
+            List<ItemStack> stacks = List.of(entry.getKey().getItems()).stream()
+                .map(s -> {
+                    ItemStack copy = s.copy();
+                    copy.setCount(entry.getValue());
+                    return copy;
+                }).toList();
             builder.addSlot(RecipeIngredientRole.INPUT, x, y)
                 .setBackground(getRenderedSlot(), -1, -1)
-                .addIngredients(ings.get(i));
+                .addItemStacks(stacks);
+            idx++;
         }
-        if (!recipe.fluidIngredients().isEmpty()) {
-            addFluidSlot(builder, 10, 52, recipe.fluidIngredients().get(0));
+
+        List<SizedFluidIngredient> fluids = recipe.getFluidIngredients();
+        if (!fluids.isEmpty()) {
+            addFluidSlot(builder, 67, 27, fluids.get(0));
         }
-        var results = recipe.getRollableResults();
-        for (int i = 0; i < results.size(); i++) {
-            ProcessingOutput output = results.get(i);
-            int x = 132 + (i % 2) * 19;
-            int y = 20 + (i / 2) * 19;
+
+        List<ProcessingOutput> results = recipe.getRollableResults();
+        for (int i = 0; i < results.size() && i < 4; i++) {
+            int x = 134 + (i % 2) * 19;
+            int y = 16 + (i / 2) * 19;
             builder.addSlot(RecipeIngredientRole.OUTPUT, x, y)
-                .setBackground(getRenderedSlot(output), -1, -1)
-                .addItemStack(output.getStack());
+                .setBackground(getRenderedSlot(), -1, -1)
+                .addItemStack(results.get(i).getStack());
         }
-        builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, 81)
-            .addItemStack(AllBlocks.BLAZE_BURNER.asStack());
     }
 
     @Override
     protected void draw(AlloyingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics, double mouseX, double mouseY) {
-        AllGuiTextures.JEI_ARROW.render(graphics, 52, 30);
-        AllGuiTextures.JEI_ARROW.render(graphics, 104, 30);
-        GuiGameElement.of(AlloyCrucibles.CRUCIBLE_ITEM.get())
-            .scale(1.8)
-            .at(68, 8)
+        AllGuiTextures.JEI_SHADOW.render(graphics, 94, 42);
+        AllGuiTextures.JEI_DOWN_ARROW.render(graphics, 102, 8);
+        GuiGameElement.of(AlloyHearths.ALLOY_HEARTH.get().defaultBlockState())
+            .scale(18)
+            .at(96, 26)
             .render(graphics);
-        AllGuiTextures.JEI_HEAT_BAR.render(graphics, 4, 80);
-        HeatCondition heat = recipe.requiredHeat();
-        graphics.drawString(Minecraft.getInstance().font,
-            Component.translatable(heat == HeatCondition.SUPERHEATED
-                ? "createevenmorerecipes.recipe.alloying.superheated"
-                : "createevenmorerecipes.recipe.galvanizing.heat"),
-            9, 86, heat.getColor(), false);
-        graphics.drawString(Minecraft.getInstance().font,
-            Component.translatable("createevenmorerecipes.recipe.galvanizing.time", recipe.time() / 20f),
-            52, 64, 0xFF808080, false);
+
+        HeatCondition heat = recipe.getRequiredHeat();
+        if (heat != HeatCondition.NONE) {
+            AllGuiTextures.JEI_HEAT_BAR.render(graphics, 4, 52);
+            graphics.drawString(Minecraft.getInstance().font,
+                CreateLang.translateDirect(heat.getTranslationKey()),
+                9, 57, heat.getColor(), false);
+        }
     }
 }

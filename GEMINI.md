@@ -1,23 +1,18 @@
 # GEMINI.md
 
-## QUICK REMINDER
-The user likes content and features. Always suggest extras that you think would make the features better. Only do this when planning an update, not for bug fixes or one-line edits. (example: if making a new heater feature, ask if there should be tiers, or a compressed version, or something that you think would make it better)
+## Planning updates
+The user loves extra content: when planning an update (not for bug fixes or one-line edits), suggest extras that would make the features better (e.g. for a new heater: tiers, a compressed version) and favour 15 features over 5, even if it means more work. Optimize performance.
 
-When planning with the user, remember that the user loves extra content, and performance should be optimized (the user favors adding 15 > 5 new features, even if it means more work).
-
-### Models, subagents and workspaces
+## Models, subagents and workspaces
 - **Planning:** Hydrogen. Neon only for large cross-system updates, mixin design against Create internals, and final review of large merges.
-- **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays `GEMINI.md`, guide sections, sibling files, the brief and the review.
-- **Large updates only: 2-4 subagents** (`invoke_subagent` with `Model`), never one per block:
-  - one Hydrogen (`inherit`) subagent for bulk asset JSON (blockstates, models, loot, tags, lang) copied from named siblings with exact ids, and recipe JSON whose every value the brief lists; it runs `python3 tools/check_all.py --fast` (+ `./gradlew compileJava` if it touched Java). Never generated files, balance or mixins.
-  - one or two `inherit` (Hydrogen) subagents for independent Java chunks (BEs, renderers, Flywheel visuals, JEI, Ponder) or generator scripts, briefed with the guide file, line ranges and the cross-system rules that apply.
-  - The main agent (Hydrogen or Neon) keeps mixins, cross-system work and balance, and reviews results (`./gradlew build`, `python3 tools/check_all.py`, `python3 tools/check_log.py`).
-- **Workspaces / worktrees:** one per larger multi-file feature branch (tell the user); small tasks on the current branch. A subagent gets an isolated workspace (`Workspace: "branch"` or `"share"`) only when running in parallel with another editing agent; then each registers in its own holder/client class with one-line hooks in shared files and writes its lang keys as one contiguous block. Clean up/delete branches once merged.
-- While subagents run, one status line when one finishes is enough.
+- **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays `GEMINI.md`, guide sections, the brief and the review.
+- **Large updates only: 2-4 subagents** (`invoke_subagent` with `Model`), never one per block: `inherit` (Hydrogen) subagents for bulk asset/recipe JSON copied from named siblings, or for independent Java chunks and generator scripts; never for generated files, balance or mixins, which the main agent keeps and reviews. Briefing and parallel-workspace rules: `guide/workflow-gemini.md`.
+- **Workspaces / worktrees:** one per larger multi-file feature branch (tell the user); small tasks on the current branch. Clean up/delete branches once merged.
+- **When a task is finished** (build and checks pass): commit it, merge it into `main` (if it was on a branch or worktree), and delete the worktree and branch that are no longer needed. Only remove worktrees and branches you created; leave other tools' worktrees alone.
 
 ## What this is
 
-"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (Fan, fluid and metal tiers, Ore Refining, Compressed / Parallel / Routed tiers, Logistics, Network, Kinetic, Thermal, Workshop, Industry, Fabrication, Hardware, Foundry, Frontier, Infrastructure, Lubrication, Millworks, Quartz, Redstone Synthesis, Smart Pump, TaCZ). Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
+"Create: Even More Recipes!" (`mod_id` `createevenmorerecipes`): a NeoForge 1.21.1 add-on for Create 6.0.11 that adds data-pack processing recipes and many blocks and machines extending Create, grouped into updates (one guide per system, listed in `guide/README.md`). Hard dependencies: Create, JEI, TaCZ (see `src/main/templates/META-INF/neoforge.mods.toml`). Optional: Sable (sub-level physics, the engine behind Create: Simulated / Aeronautics).
 
 ## Commands
 
@@ -30,66 +25,52 @@ When planning with the user, remember that the user loves extra content, and per
 ./gradlew runClient -Pwith_sable=true   # any run, with Sable installed (or set with_sable in gradle.properties)
 
 # Validation (run alongside compileJava / build)
-python3 tools/check_all.py             # all static checks + check_generated (~70 s)
+python3 tools/check_all.py             # all static checks + check_generated (~40 s)
 python3 tools/check_all.py --fast      # all static checks, skip check_generated (what CI runs)
 python3 tools/check_all.py --with-log  # also run check_log.py on run/logs/latest.log
 python3 tools/check_boot.py            # boots a headless server + runs the permanent smoke game tests (~30 s, no EULA needed)
 ```
 
-`--offline` works once dependencies are cached. No unit tests or linter; the `data` (datagen) run is unused (all JSON is hand-written or generated by `tools/`). Always run the `tools/check_*.py` validation scripts alongside compilation (`check_all.py` runs `check_assets.py`, `check_gated_tags.py`, `check_json.py`, `check_recipes.py`, `check_registry.py`, `check_tags.py`, `check_lang.py`, `check_gates.py`, `check_guide.py`, `check_textures.py`, `check_generated.py`, and optionally `check_log.py`; each also runs standalone with `--only` / `--changed`). How to verify a change and temporary game tests: `guide/testing.md`.
+`--offline` works once dependencies are cached. No unit tests or linter; the `data` (datagen) run is unused (all JSON is hand-written or generated by `tools/`). Each `tools/check_*.py` also runs standalone with `--only` / `--changed`. How to verify a change and temporary game tests: `guide/testing.md`.
+
+**Token-saving tools (use these instead of reading or running the big things raw; details in `guide/testing.md`):** `python3 tools/build_quiet.py [task]` (prints `OK` or only the javac errors), `tools/lang_find.py <regex>` / `tools/lang_add.py KEY=VALUE ...` (`en_us.json` is 1.7 MB: never read or edit it by hand), `tools/guide_find.py` / `tools/guide_section.py` (guides), `tools/java_outline.py <Class> [-g REGEX]` (method line ranges, then read only a range), `tools/which_gen.py <path|name>` (which script writes a file, before hand-editing it), `tools/reg_find.py <name>` (every use of a block or item id).
 
 Version lives in `gradle.properties` (`mod_version`), as do dependency versions and the ranges expanded into `neoforge.mods.toml` (`create_version_range` is capped at `[6.0.10,6.1)` because the mixins target Create internals).
 
 ## Architecture
 
-**Registration** is plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: blocks, items, block entity types, creative tab entries (Create's base tab). Things Create does through Registrate `onRegister` hooks must be done by hand in `commonSetup` inside `enqueueWork`: `BlockStressValues.IMPACTS/CAPACITIES/RPM`, `BoilerHeater.REGISTRY`, `MountedFluidStorageType.REGISTRY`, `MovementBehaviour.REGISTRY`, `DisplaySource.BY_BLOCK`, `EncasingRegistry.addVariant`, and `TooltipModifier.REGISTRY` (registered for every item, as Create's Registrate does: Create's "Hold [Shift]" item description, read from `<description id>.tooltip.summary` / `.conditionN` / `.behaviourN` lang keys, then the kinetic stats). Capabilities are registered via `RegisterCapabilitiesEvent`.
+Plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`; client code in `CreateEvenMoreRecipesClient.java`. What Create's Registrate hooks do (`BlockStressValues`, `BoilerHeater.REGISTRY`, `MovementBehaviour.REGISTRY`, `TooltipModifier.REGISTRY`, ...) is done by hand in `commonSetup` inside `enqueueWork`; renderers, Flywheel visuals, baked-model wrappers and `PartialModel` holders are described in `guide/architecture.md` (read it before touching registration, client setup, renderers, mixins or JEI).
 
-**Client** (`CreateEvenMoreRecipesClient.java`, `@Mod(dist = CLIENT)`):
-- Block entity renderers in `EntityRenderersEvent.RegisterRenderers`.
-- Flywheel visuals via `SimpleBlockEntityVisualizer` in `FMLClientSetupEvent`. Kinetic renderers return early when Flywheel is active, so moving parts need a visual.
-- Baked-model wrappers (connected textures, pipe attachments, tank CT model) through `CreateClient.MODEL_SWAPPER.getCustomBlockModels()`. Multiple functions registered for one block are chained.
-- `PartialModel`s and sprite shifts are created in static holders (`*Partials.init()`) called from the client constructor, because they must exist before models/atlases load.
+**Pattern for extending Create blocks**: subclass Create's block and give it **its own `BlockEntityType`** (often reusing Create's BE class). The distinct type keeps behaviour separate: `ConnectivityHandler` only merges tanks of the same BE type, renderers are per type, mixins test `instanceof` on our subclasses. Override Create methods that hard-code `AllBlocks.X` / `AllBlockEntityTypes.X` where overridable; otherwise use a mixin.
 
-**Pattern for extending Create blocks**: subclass Create's block, give it **its own `BlockEntityType`** (often reusing Create's BE class, e.g. `FluidPipeBlockEntity`, `SmartFluidPipeBlockEntity`). The distinct type is what keeps behaviour separate: Create's `ConnectivityHandler` only merges tanks of the same BE type, renderers are per type, and mixins test `instanceof` on our subclasses. Override Create methods that hard-code `AllBlocks.X` / `AllBlockEntityTypes.X` where they are overridable. Where they aren't, use a mixin.
-
-**Mixins** (`createevenmorerecipes.mixins.json`; `mixin/` common, `mixin/client/` client-only) use MixinExtras (`@WrapOperation`, `@WrapMethod`, `@ModifyReturnValue`, `@ModifyExpressionValue`, `@Local`) with `remap = false`. `defaultRequire` is 1, so a wrong target crashes on class load. Verify descriptors with `javap -c -p` against the Create jar in `~/.gradle/caches/modules-2/files-2.1/com.simibubi.create/`; a sources jar is cached next to it. Don't put helper classes in the mixin package (Mixin refuses to load them). Inner-class targets use `@Mixin(targets = "...Outer$Inner")`; to read a protected superclass field, the mixin can extend the target's superclass.
+**Mixins** (`createevenmorerecipes.mixins.json`; `mixin/` common, `mixin/client/` client-only) use MixinExtras with `remap = false`. `defaultRequire` is 1, so a wrong target crashes on class load: verify descriptors with `javap -c -p` against the Create jar in `~/.gradle/caches/modules-2/files-2.1/com.simibubi.create/` (a sources jar is next to it). No helper classes in the mixin package; inner-class targets use `@Mixin(targets = "...Outer$Inner")`.
 
 ### Cross-file systems
 
-Each system's full notes (classes, mixins, numbers, recipes, assets, testing) live in `guide/systems/`. **Before changing a system, read the Contents block at the top of its guide and then only the line ranges you need** (`read_file` with `StartLine`/`EndLine`); the big guides are 50-105 KB, so never read one whole. Keep the guide up to date in the same change, then run `python3 tools/gen_guide_toc.py` to refresh the Contents line numbers. When briefing a subagent, name the guide file and the sections (line ranges) it needs instead of pasting their contents.
-
-Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_more_recipes/`; each guide lists its mixins):
-
-- `fan.md`: Fan Extension, Nozzles, Bulk Sweetening/Growing/Sanding/Melting/Fluxing (`fan_extension/`, `nozzle/`, `sweetening/`, `growing/`, `sanding/`, `bulk_processing/`)
-- `fluids-and-metals.md`: fluid tiers, Bronze/Steel, Blazesteel, Canisters, Extreme Blaze Burner, Smart Pump (`tiered_fluids/`, `blazesteel/`, `canister/`, `extreme_burner/`, `smart_pump/`)
-- `compressed.md`: Compressed Spout/Drain/kinetics, Ultra Glue (`compressed_spout/`, `compressed_drain/`, `compressed_kinetics/`)
-- `ore-refining.md`: Centrifuge, Flotation, Autoclave, yields (`ore_processing/`, `centrifuge/`, `flotation/`, `autoclave/`)
-- `parallel.md`: Parallel / Routed / Compressed Parallel (`parallel/`)
-- `logistics.md` (`compressed_packager/`, `compressed_frogport/`, `logistics_node/`, `advanced_gauge/`, `advanced_logistics/`); `network.md` (`network/`); `kinetic.md` incl. Ponder (`kinetic/`); `tacz.md` (`tacz/`); `thermal.md` (`thermal/`)
-- `workshop.md` + Bulk Drying (`workshop/`, `drying/`); `industry.md` + Distillation, Bulk Freezing (`industry/`, `freezing/`)
-- `fabrication.md` (`fabrication/`); `hardware.md` (`hardware/`); `foundry.md`, Cast Iron (`foundry/`); `frontier.md`, pre-Bronze (`frontier/`)
-- `infrastructure.md` (`infrastructure/`); `lubrication.md` (`lubrication/`); `millworks.md` (`millworks/`); `quartz.md` (`quartz/`); `redstone.md`, Redstone Synthesis (`redstone/`); `sable.md` (`compat/sable/`)
-- `fluid-expansion.md`: Fluid Expansion: crude oil, ~60 fluids, corrosion / viscosity / gases, Oxy-Hydrogen Ultra heat, Bronze / Cast Iron / Steel fluid machines, PVC tier, decor (`fluids/`, `compat/jei/fluids/`)
-
-- **JEI** (`compat/jei/`): `CreateEvenMoreRecipesJEI` builds this mod's own categories with Create's `CreateRecipeCategory.Builder` (title lang key `createevenmorerecipes.recipe.<id>`). It also adds our machines as catalysts on Create's categories. Per-system categories and info pages are listed in each guide.
+Each system's full notes (classes, mixins, numbers, recipes, assets, testing) live in `guide/systems/`; `guide/README.md` has one line per guide (package and topics it covers). **Before changing a system, read the Contents block at the top of its guide and then only the line ranges you need** (`read_file` with `StartLine`/`EndLine`); the big guides are 50-105 KB, so never read one whole. Keep the guide up to date in the same change, then run `python3 tools/gen_guide_toc.py` to refresh the Contents line numbers. When briefing a subagent, name the guide file and the sections (line ranges) it needs instead of pasting their contents.
 
 ### Rules that cross systems
 
-These hold everywhere, whether or not you read a guide:
+These hold everywhere, whether or not you read a guide (full text, with the long lists: `guide/rules.md`):
 
-- **Generated files: never hand-edit.** Many recipe dirs (`recipe/<type>/{ore,refinery,alloy,gem}/`, sifting, Fabrication, Hardware, Frontier, Quartz, Redstone, ...), textures, models, blockstates, loot tables, Ponder structures and some lang keys are written by scripts in `tools/`. Before hand-editing any data or asset file, `grep -n` its directory or name in `guide/generated-files.md` (the full list, with run order where it matters). Edit the script and rerun it instead; a run must leave `git status` clean.
-- **No infinite metal.** 10x per crushed ore is the hard, final cap. No loops (nothing turns a crystal, ingot, rough gem or gem back into a lower step, nothing turns a concentrate back into dust or grit), no renewable source of metal except sifting (fishing and any other new loot stay metal-free), and our intermediates stay out of `c:dusts/*`. **Sifting may give metal NUGGETS only** (renewable): it never gives raw ore, crushed ore, Ore Dust, concentrates, crystals or gems, no nugget may ever become an input to the ore line, and the eighteen sifting gravels may only be consumed by sifting (nothing turns them back into stone; Veridium/Asurine/Ochrum/Crimsite compacting makes the gravel, not the stone). `tools/workshop/gen_sifter_recipes.py` checks all of this. Details in `guide/systems/ore-refining.md`.
+- **Generated files: never hand-edit.** Many recipe dirs, textures, models, blockstates, loot tables, Ponder structures and some lang keys are written by `tools/` scripts. Before hand-editing a data or asset file, `grep -n` its directory or name in `guide/generated-files.md`; edit the script and rerun it (a run must leave `git status` clean).
+- **No infinite metal.** 10x per crushed ore is the hard cap; no loops (nothing turns a crystal, ingot, gem or concentrate back into a lower step or dust); our intermediates stay out of `c:dusts/*`; the only renewable metal is sifting, which gives metal NUGGETS only (never ore, dust, concentrates, crystals or gems), and no nugget or sifting gravel ever feeds the ore line. `tools/workshop/gen_sifter_recipes.py` checks it; `guide/rules.md`, `guide/systems/ore-refining.md`.
 - **Blazesteel gate.** Only Bulk Fluxing (Ultra heat, from an Extreme Blaze Burner or an Oxy-Hydrogen Burner) may consume a Blazesteel Blend or Blazesteel Crystal: never give them smelting, blasting, melting or molten recipes.
-- **Thermal gate.** Every recipe for a Thermal-gated item (Centrifuge, Fan Extension, Pressurized Nozzle, Compressed Steam Engines, Bronze/Steel fluid blocks except pipes, Compressed Bronze/Steel fluid blocks, the Bronze/Steel-graded Compressed machines, Steel Canister, Extreme Blaze Burner, Extruder, the Coil Winder tiers, the Blast Furnace and everything made of Cast Iron, which only the Blast Furnace makes) contains a Thermal Mechanism or an already gated input. See `guide/systems/thermal.md`.
-- **Gated metal tags.** Recipe inputs and Java item checks for Steel, Bronze, Cast Iron, Blazesteel, Galvanized Iron, Hardened Steel and Red Alloy use the private tags `createevenmorerecipes:gated/<form>/<metal>` (only our items), never `c:<form>/<metal>`: other mods (Mekanism, Immersive Engineering, Thermal, Create Big Cannons) fill those `c:` tags with early versions that would skip our gates. Our items stay in the `c:` tags, and results may use them. Pack makers can add a foreign metal to a `gated/` tag by datapack. Adding a new form/metal pair means adding its `data/createevenmorerecipes/tags/item/gated/<form>/<metal>.json`; `python3 tools/check_gated_tags.py` (also run by `check_all.py`) fails on any violation.
-- **Pre-Bronze (Frontier).** No base-tier Frontier recipe contains Bronze, Cast Iron, Steel, Blazesteel or a Thermal Mechanism; only their Compressed versions do (Bronze-graded, Thermal-gated). Andesite machines need the Andesite Mechanism, Brass ones Create's Precision Mechanism. Galvanized Iron comes only from the Galvanizing Vat, whose Molten Zinc bath is fill-only. See `guide/systems/frontier.md`.
+- **Thermal gate.** Every recipe for a Thermal-gated item (Centrifuge, Fan Extension, Pressurized Nozzle, Extreme Blaze Burner, Blast Furnace and everything made of Cast Iron, Bronze/Steel fluid blocks and Compressed machines, TaCZ rockets and launchers, and more) contains a Thermal Mechanism or an already gated input. Full list: `guide/rules.md`; mechanics: `guide/systems/thermal.md`.
+- **Gated metal tags.** Recipe inputs and Java item checks for Steel, Bronze, Forged Bronze, Cast Iron, Blazesteel, Galvanized Iron, Hardened Steel, Titanium and Red Alloy use `createevenmorerecipes:gated/<form>/<metal>`, never `c:<form>/<metal>` (other mods fill those with early versions that skip our gates); results may use `c:`. A new form/metal pair needs its `gated/` tag file; `tools/check_gated_tags.py` fails on a violation (details in `guide/rules.md`).
+- **Pre-Bronze (Frontier).** No base-tier Frontier recipe contains Bronze, Cast Iron, Steel, Blazesteel or a Thermal Mechanism (only their Compressed versions do). Andesite machines need the Andesite Mechanism, Brass ones Create's Precision Mechanism; Galvanized Iron comes only from the Galvanizing Vat. See `guide/systems/frontier.md`.
 - **Hand-copied numbers.** JEI info pages and lang text quote numbers from the code (yields, speeds, odds, capacities). When you change a number, update the lang text and the guide too.
 - **Sable.** A check that mixes a block position with a global one (players, entities, distances) goes through `SableCompat`. When adding or changing a mixin, also run with `-Pwith_sable=true` and make the target class load. See `guide/systems/sable.md`.
-- **Validation & assets.** Alongside `./gradlew compileJava` / `./gradlew build`, run `python3 tools/check_all.py` (or `--fast` while iterating; `--checks <names>` or individual `tools/check_*.py` scripts like `check_json.py`, `check_assets.py`, `check_recipes.py`, `check_registry.py`, `check_tags.py`, `check_lang.py`, `check_gates.py`, `check_gated_tags.py`, `check_textures.py`, `check_guide.py`, `check_generated.py`). After `runClient` / `runServer`, run `python3 tools/check_log.py`. After Java, registry or mixin changes also run `python3 tools/check_boot.py` (runtime smoke tests: every block, item, recipe, loot table and block entity; `--sable` for the Sable run). The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem.
+- **Validation & assets.** Alongside `./gradlew compileJava` / `./gradlew build`, run `python3 tools/check_all.py` (always without `--fast`, unless the user explicitly says to use `--fast` or skip it). After `runClient` / `runServer`, run `python3 tools/check_log.py`. After Java, registry or mixin changes also run `python3 tools/check_boot.py` (`--sable` for the Sable run). The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem. Details and the single-script list: `guide/testing.md`.
 - **Game tests.** The permanent smoke tests are `gametest/SmokeGameTests` (run by `check_boot.py`); any other game test is temporary. Rules in `guide/testing.md`.
 
 ## Data / assets
 
-- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (Create's types plus our own, e.g. `sweetening/`, `melting/`, `oil_pressing/`; Workshop recipes of Create's types go in `<type>/workshop/`). Create 6 recipe JSON: `guide/create_recipe_guide.md` (singular `recipe/` folder; results use `"id"`).
+- Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (Create's types plus our own, e.g. `sweetening/`, `melting/`; Workshop recipes of Create's types go in `<type>/workshop/`). Create 6 recipe JSON: `guide/create_recipe_guide.md` (singular `recipe/` folder; results use `"id"`).
 - New block (files, checklist, rendering gotchas that only show in the client log): `guide/adding_blocks.md`.
 - In-game screenshots dropped in `guide/` are for debugging, never commit them. `guide/refrences.md` is notes from a different mod; `colorful_block`, `transparent_floor` and `Config` are MDK template leftovers.
+
+## Grounding & Verification
+- Only answer or write code using verified facts from the codebase, local files, or official documentation.
+- Never guess API signatures, library versions, or CLI flags—read the file or run a check first.
+- If you are not 100% sure about something, stop and say "I don't know" or ask for clarification.

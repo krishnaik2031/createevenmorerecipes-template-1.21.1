@@ -91,12 +91,17 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.industry.ponder.IndustryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.workshop.ponder.WorkshopPonderTags.register(helper);
         com.more_recipes.even_more_recipes.fabrication.ponder.FabricationPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.tacz.armory.ponder.ArmoryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.hardware.ponder.HardwarePonderTags.register(helper);
         com.more_recipes.even_more_recipes.foundry.ponder.FoundryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.frontier.ponder.FrontierPonderTags.register(helper);
         com.more_recipes.even_more_recipes.infrastructure.ponder.InfrastructurePonderTags.register(helper);
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderTags.register(helper);
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderTags.register(helper);
+        com.more_recipes.even_more_recipes.nature.ponder.NaturePonderTags.register(helper);
+        com.more_recipes.even_more_recipes.fluids2.ponder.BreweryPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.fluids2.ponder.ChemistryPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.fluids2.ponder.AgroPonderTags.register(helper);
         com.more_recipes.even_more_recipes.redstone.ponder.RedstonePonderTags.register(helper);
         com.more_recipes.even_more_recipes.millworks.ponder.MillworksPonderTags.register(helper);
         // The Quartz update's growth scenes (same plugin)
@@ -108,5 +113,6 @@ public final class KineticPonderTags {
         // The Fluid Expansion's chemistry scenes (same plugin)
         com.more_recipes.even_more_recipes.fluids.ponder.ChemPonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids.ponder.OilWorksPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.revolution.ponder.RevolutionPonderTags.register(helper);
     }
 }

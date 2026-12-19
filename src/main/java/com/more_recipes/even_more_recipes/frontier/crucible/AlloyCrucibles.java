@@ -29,11 +29,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * FR23 Alloy Crucible: registration of the block, BE, recipe type {@code createevenmorerecipes:alloying} and arm point.
+ * FR23 Alloy Crucible: registration of the block, BE, recipe type {@code createevenmorerecipes:crucible_alloying} and arm point.
  */
 public final class AlloyCrucibles {
 
-    public static final WorkshopRecipeType ALLOYING = WorkshopRecipeType.create("alloying", AlloyingRecipe::new);
+    public static final WorkshopRecipeType ALLOYING = WorkshopRecipeType.create("crucible_alloying", CrucibleAlloyingRecipe::new);
 
     public static final DeferredBlock<AlloyCrucibleBlock> CRUCIBLE = CreateEvenMoreRecipes.BLOCKS.registerBlock(
         "alloy_crucible", AlloyCrucibleBlock::new,

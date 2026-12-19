@@ -48,7 +48,7 @@ public final class FrontierJEI {
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
         // FR23 Alloy Crucible
-        categories.add(AlloyingCategory.create());
+        categories.add(CrucibleAlloyingCategory.create());
     }
 
     /** Info pages and extra recipes. */
@@ -85,7 +85,7 @@ public final class FrontierJEI {
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
         // FR23 Alloy Crucible
-        AlloyingCategory.registerInfo(registration);
+        CrucibleAlloyingCategory.registerInfo(registration);
     }
 
     /** Frontier machines as catalysts on Create's (or other updates') pages. */

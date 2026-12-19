@@ -17,6 +17,7 @@ All keys starting with `createevenmorerecipes.ponder.` are removed from en_us.js
 end of the file; everything else in the file is left byte for byte as it was. A second run changes nothing.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -28,14 +29,20 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes"
 PONDERS = [
     (JAVA / "kinetic/ponder", "KineticPonderTags.java"),
     (JAVA / "industry/ponder", "IndustryPonderTags.java"),
+    (JAVA / "industry2/ponder", "Industry2PonderTags.java"),  # no tags class: the scenes use the Industry tag
     (JAVA / "workshop/ponder", "WorkshopPonderTags.java"),
     (JAVA / "fabrication/ponder", "FabricationPonderTags.java"),
+    (JAVA / "tacz/armory/ponder", "ArmoryPonderTags.java"),
     (JAVA / "hardware/ponder", "HardwarePonderTags.java"),
     (JAVA / "foundry/ponder", "FoundryPonderTags.java"),
     (JAVA / "frontier/ponder", "FrontierPonderTags.java"),
     (JAVA / "infrastructure/ponder", "InfrastructurePonderTags.java"),
     (JAVA / "lubrication/ponder", "LubricationPonderTags.java"),
     (JAVA / "maintenance/ponder", "MaintenancePonderTags.java"),
+    (JAVA / "nature/ponder", "NaturePonderTags.java"),
+    (JAVA / "fluids2/ponder", "BreweryPonderTags.java"),
+    (JAVA / "fluids2/ponder", "ChemistryPonderTags.java"),
+    (JAVA / "fluids2/ponder", "AgroPonderTags.java"),
     (JAVA / "redstone/ponder", "RedstonePonderTags.java"),
     (JAVA / "millworks/ponder", "MillworksPonderTags.java"),
     (JAVA / "quartz/ponder", "QuartzPonderTags.java"),
@@ -43,7 +50,10 @@ PONDERS = [
     (JAVA / "fluids/ponder", "FluidPonderTags.java"),
     (JAVA / "fluids/ponder", "ChemPonderTags.java"),
     (JAVA / "fluids/ponder", "OilWorksPonderTags.java"),
+    (JAVA / "revolution/ponder", "RevolutionPonderTags.java"),
     (JAVA / "smart_pump/ponder", "SmartPumpPonderTags.java"),  # no tags class: the pumps are in the Infrastructure tag
+    (JAVA / "industry3/ponder", "Industry3PonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
+    (JAVA / "transport/ponder", "TransportPonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
@@ -66,7 +76,7 @@ def unjava(literal):
 
 
 def jstr(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+    return json.dumps(s)
 
 
 def scene_entries():

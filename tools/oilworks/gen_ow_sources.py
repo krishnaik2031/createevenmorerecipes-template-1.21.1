@@ -205,6 +205,7 @@ def append_tag(path, ids):
 
 def tags():
     append_tag(MC_TAGS / "mineable/pickaxe.json", ["gas_wellhead", "offshore_wellhead", "platform_riser", "platform_deck", "oil_skimmer"])
+    append_tag(MC_TAGS / "mineable/axe.json", ["oil_boom"])
     append_tag(MC_TAGS / "mineable/shovel.json", ["tar_sand"])
     append_tag(MC_TAGS / "needs_iron_tool.json", ["gas_wellhead", "offshore_wellhead", "platform_riser", "platform_deck"])
     write_json(DATA / "tags/worldgen/biome/tar_sand_biomes.json", {"values": ["#minecraft:is_badlands", "minecraft:desert"]})
@@ -369,7 +370,7 @@ def lang():
             data[key] = current.replace(old, new)
     for key, value in LANG_BLOCK.items():
         data.setdefault(key, value)
-    LANG.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    LANG.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
