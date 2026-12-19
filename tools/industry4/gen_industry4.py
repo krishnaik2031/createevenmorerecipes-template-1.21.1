@@ -4,9 +4,9 @@
 Usage (repo root): python3 tools/industry4/gen_industry4.py     (needs Pillow; a rerun must leave `git status` clean)
 
 The Carbon Steel part set itself (ingot, nugget, sheet, rod, gear, ... and their tags) comes from the alloy generators
-(`UtilityMetal.CARBON_STEEL`, tools/alloys/gen_alloy_*.py); this script owns everything else of Industry IV chats 1-3:
-  machines()     16 kinds x (base, Compressed): blockstates, block/item models, textures, loot, crafting, pickaxe tag, lang
-  items()        Degassed Steel Billet, Blister Steel Bar, the 7 chat 2 parts (PARTS) and the 6 chat 3 parts (CAST_PARTS): textures, item models, lang,
+(`UtilityMetal.CARBON_STEEL`, tools/alloys/gen_alloy_*.py); this script owns everything else of Industry IV chats 1-4:
+  machines()     21 kinds x (base, Compressed): blockstates, block/item models, textures, loot, crafting, pickaxe tag, lang
+  items()        Degassed Steel Billet, Blister Steel Bar, the 7 chat 2 parts (PARTS), the 6 chat 3 parts (CAST_PARTS) and the 9 chat 4 parts (STEEL_PARTS): textures, item models, lang,
                  and the item tag createevenmorerecipes:rebar (the Formwork's rebar slot)
   recipes()      recipe/<recipe dir>/ of every kind (RECIPE_NAMES; the whole dirs: stale files are deleted), plus
                  recipe/mixing/industry4/ and recipe/compacting/industry4/ (Molten Carbon Steel)
@@ -41,6 +41,7 @@ TITANIUM = ramp((40, 44, 52), (132, 140, 152), (222, 228, 236))
 CARBON = ramp((18, 22, 34), (60, 76, 108), (154, 174, 206))
 DARK = ramp((10, 12, 18), (34, 40, 56), (96, 110, 138))
 CAST = ramp((24, 24, 28), (80, 80, 88), (170, 170, 180))  # graphite grey, the Foundry's Cast Iron look
+STEEL = ramp((34, 36, 42), (112, 116, 126), (198, 202, 212))  # plain steel grey
 
 # id -> (name, casing ramp, accent rgb, top-centre ingredient of the base recipe, summary, condition, behaviour)
 MACHINES = {
@@ -126,14 +127,42 @@ MACHINES = {
         "Bores _Ground Cast Iron Housings_ into _Machined Housings_ under cutting oil.",
         "When powered from below",
         "_Sulfurized Cutting Oil_ bores twice as fast as Soluble Oil. Takes the oil from pipes."),
+    # ---- chat 4: the Steel line (Steel Casing) and the Isothermal Forge (Titanium)
+    "wire_drawing_bench": (
+        "Wire Drawing Bench", STEEL, (200, 200, 215), {"item": f"{MOD}:extruder"},
+        "Draws _Steel Wire_ through a die under lubricant into _Fine Steel Wire_, 1 into 2.",
+        "When powered from below",
+        "_Synthetic Lubricant_ draws faster than Soluble Oil. Takes the lubricant from pipes. Draws up to _4 wires_ per cycle."),
+    "shot_peening_cabinet": (
+        "Shot Peening Cabinet", STEEL, (220, 140, 80), {"item": f"{MOD}:pressurized_nozzle"},
+        "Blasts _Steel Gears_ and _Steel Springs_ with iron shot or grit into _Peened_ parts.",
+        "When powered from below",
+        "Iron Nuggets blast faster than Casting Sand. Set the _filter_ to pick gear or spring. Peens up to _4 parts_ per cycle."),
+    "tube_mill": (
+        "Tube Mill", STEEL, (150, 190, 220), {"item": f"{MOD}:stamping_press"},
+        "Rolls _Steel_ and _Titanium Sheets_ into tubes, and pierces a _Steel Ingot_ into 2 seamless tubes under oil.",
+        "When powered from below",
+        "Set the _filter_ to pick the product. Seamless tubes take _Soluble Oil_ or Sulfurized Cutting Oil (faster) from pipes."),
+    "ultrasonic_flaw_detector": (
+        "Ultrasonic Flaw Detector", STEEL, (90, 230, 140), {"item": "minecraft:observer"},
+        "Scans _Machined Cast Iron Housings_, _Steel Tubes_ and _Titanium Forgings_ under a couplant into _Certified_ parts.",
+        "When powered from below",
+        "_Base Oil_ couples twice as fast as water. Set the _filter_ to pick the part. Scans up to _4 parts_ per cycle."),
+    "isothermal_forge": (
+        "Isothermal Forge", TITANIUM, (255, 90, 40), {"item": f"{MOD}:steam_hammer"},
+        "Forges a _Titanium Ingot_ under _Argon_ or Molten Salt in a hot die into a _Titanium Forging_.",
+        "When powered from the top, with a Superheated block below",
+        "_Argon_ is cleaner, _Molten Salt_ faster. Without heat nothing runs and nothing is used."),
 }
 KINDS = list(MACHINES)
 CHAT1 = ("vacuum_arc_remelter", "cementation_furnace", "quench_temper_line", "rail_mill")
 CHAT3 = ("core_oven", "sand_reclaimer", "pattern_shop_bench", "casting_conveyor", "belt_grinder", "drill_press")
-HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "core_oven")
+CHAT4_STEEL = ("wire_drawing_bench", "shot_peening_cabinet", "tube_mill", "ultrasonic_flaw_detector")
+HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "core_oven", "isothermal_forge")
 # Industry4Kind.tankMb > 0
 TANKED = ("vacuum_arc_remelter", "quench_temper_line", "edge_grinder", "wire_rope_walk", "case_hardening_bath", "gun_barrel_drill",
-          "core_oven", "sand_reclaimer", "casting_conveyor", "drill_press")
+          "core_oven", "sand_reclaimer", "casting_conveyor", "drill_press", "wire_drawing_bench", "tube_mill",
+          "ultrasonic_flaw_detector", "isothermal_forge")
 # kind -> (recipe dir, JEI title)
 RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Remelting"),
                 "cementation_furnace": ("cementation", "Cementation"),
@@ -150,11 +179,18 @@ RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Reme
                 "pattern_shop_bench": ("pattern_making", "Pattern Making"),
                 "casting_conveyor": ("conveyor_casting", "Conveyor Casting"),
                 "belt_grinder": ("belt_grinding", "Belt Grinding"),
-                "drill_press": ("press_drilling", "Press Drilling")}
+                "drill_press": ("press_drilling", "Press Drilling"),
+                "wire_drawing_bench": ("wire_drawing", "Wire Drawing"),
+                "shot_peening_cabinet": ("shot_peening", "Shot Peening"),
+                "tube_mill": ("tube_rolling", "Tube Rolling"),
+                "ultrasonic_flaw_detector": ("flaw_detection", "Flaw Detection"),
+                "isothermal_forge": ("isothermal_forging", "Isothermal Forging")}
 # chat 2: the part 2 of which go into the kind's Compressed twin (instead of the bolts the chat 1 twins take)
 SIGNATURE = {"rebar_mill": "case_hardened_gear", "spring_coiler": "heavy_coil_spring", "edge_grinder": "carbon_steel_saw_blade",
              "wire_rope_walk": "wire_rope", "case_hardening_bath": "case_hardened_bearing_race",
-             "gun_barrel_drill": "carbon_steel_blade"} | {k: "machined_cast_iron_housing" for k in CHAT3}
+             "gun_barrel_drill": "carbon_steel_blade", "wire_drawing_bench": "fine_steel_wire",
+             "shot_peening_cabinet": "peened_steel_gear", "tube_mill": "steel_tube", "ultrasonic_flaw_detector": "certified_steel_tube",
+             "isothermal_forge": "titanium_forging"} | {k: "machined_cast_iron_housing" for k in CHAT3}
 # Industry IV chat 2 parts: id -> name
 PARTS = {"rebar": "Rebar", "heavy_coil_spring": "Heavy Coil Spring", "carbon_steel_blade": "Carbon Steel Blade",
          "carbon_steel_saw_blade": "Carbon Steel Saw Blade", "wire_rope": "Wire Rope", "case_hardened_gear": "Case-Hardened Gear",
@@ -163,6 +199,11 @@ PARTS = {"rebar": "Rebar", "heavy_coil_spring": "Heavy Coil Spring", "carbon_ste
 CAST_PARTS = {"sand_core": "Sand Core", "spent_foundry_sand": "Spent Foundry Sand", "housing_pattern": "Housing Pattern",
               "cast_iron_housing": "Cast Iron Housing", "ground_cast_iron_housing": "Ground Cast Iron Housing",
               "machined_cast_iron_housing": "Machined Cast Iron Housing"}
+# Industry IV chat 4 parts (the Steel line and the Isothermal Forge): id -> name
+STEEL_PARTS = {"fine_steel_wire": "Fine Steel Wire", "peened_steel_gear": "Peened Steel Gear", "peened_steel_spring": "Peened Steel Spring",
+               "steel_tube": "Steel Tube", "titanium_tube": "Titanium Tube", "titanium_forging": "Titanium Forging",
+               "certified_steel_tube": "Certified Steel Tube", "certified_cast_iron_housing": "Certified Cast Iron Housing",
+               "certified_titanium_forging": "Certified Titanium Forging"}
 # UtilityMetal ids (utility_alloys/materials/UtilityMetal.java): rods and springs of each, gated/ tags for all of them
 UTILITY_METALS = ("wrought_iron", "pewter", "babbitt_metal", "brazing_alloy", "silicon_bronze", "spring_steel", "tool_steel",
                   "ferrosilicon", "nichrome", "invar", "constantan", "titanium_carbide", "ductile_iron", "gunmetal",
@@ -302,6 +343,34 @@ def machine_models(kind_id: str):
             "drill_press": [box([6, 5, 10], [10, 13, 13], "#casing", name="column"),
                             box([5, 10, 5], [11, 12, 13], "#casing", name="arm"),
                             box([7, 6, 6], [9, 10, 8], "#panel", name="chuck")],
+            # a bench with a die plate at one end and a draw spool at the other, the wire between
+            "wire_drawing_bench": [box([2, 5, 5], [14, 7, 11], "#casing", name="bench"),
+                                   box([4, 7, 6], [6, 11, 10], "#panel", name="die_plate"),
+                                   box([10, 7, 5], [13, 12, 11], "#panel", name="spool"),
+                                   box([6, 8, 7.5], [10, 9, 8.5], "#casing", name="wire")],
+            # a blast cabinet with a window, a shot hopper on top and two glove ports
+            "shot_peening_cabinet": [box([3, 5, 3], [13, 11, 13], "#panel", name="cabinet"),
+                                     box([5, 6, 13], [11, 10, 14], "#casing", name="window"),
+                                     box([6, 11, 6], [10, 13, 10], "#casing", name="hopper"),
+                                     box([3, 7, 13], [5, 9, 15], "#casing", name="glove_w"),
+                                     box([11, 7, 13], [13, 9, 15], "#casing", name="glove_e")],
+            # two roll stands with a tube running through them
+            "tube_mill": [box([4, 5, 4], [6, 11, 12], "#casing", name="stand_a"),
+                          box([9, 5, 4], [11, 11, 12], "#casing", name="stand_b"),
+                          box([1, 7, 6], [15, 10, 10], "#panel", name="tube"),
+                          box([6, 6, 7], [9, 7, 9], "#casing", name="mandrel")],
+            # a couplant tank with a scanned part in it and a probe arm over it
+            "ultrasonic_flaw_detector": [box([3, 5, 4], [11, 9, 12], "#panel", name="tank"),
+                                         box([11, 5, 7], [13, 13, 9], "#casing", name="column"),
+                                         box([5, 11, 7], [13, 13, 9], "#casing", name="arm"),
+                                         box([5, 9, 7], [7, 11, 9], "#panel", name="probe")],
+            # a hot die set: a bottom die, the ram, a top die and two heater rods
+            "isothermal_forge": [box([4, 5, 4], [12, 8, 12], "#panel", name="bottom_die"),
+                                 box([5, 8, 5], [11, 10, 11], "#casing", name="workpiece"),
+                                 box([4, 10, 4], [12, 12, 12], "#panel", name="top_die"),
+                                 box([7, 12, 7], [9, 13, 9], "#casing", name="ram"),
+                                 box([2, 8, 7], [4, 11, 9], "#casing", name="heater_w"),
+                                 box([12, 8, 7], [14, 11, 9], "#casing", name="heater_e")],
         }[kind_id]
         if compressed:
             for i, (x, z) in enumerate([(0.5, 0.5), (14.5, 0.5), (0.5, 14.5), (14.5, 14.5)]):
@@ -339,7 +408,8 @@ def machines():
         machine_textures(kind_id, casing_ramp, accent)
         machine_models(kind_id)
         titanium = kind_id == "vacuum_arc_remelter"
-        metal = "titanium" if titanium else "cast_iron" if kind_id in CHAT3 else "carbon_steel"
+        metal = ("titanium" if titanium or kind_id == "isothermal_forge" else "cast_iron" if kind_id in CHAT3
+                 else "steel" if kind_id in CHAT4_STEEL else "carbon_steel")
         for compressed in (False, True):
             mid = f"compressed_{kind_id}" if compressed else kind_id
             write_json(DATA / "loot_table" / "blocks" / f"{mid}.json", {
@@ -360,13 +430,16 @@ def machines():
             else:
                 # The Cementation Furnace and the Quench & Temper Line come before the first Carbon Steel Ingot, so they
                 # are Titanium machines like the Remelter; the Rail Mill and every later kind need Carbon Steel.
-                metal_base = ("cast_iron" if kind_id in CHAT3
-                              else "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" else "carbon_steel")
+                metal_base = ("cast_iron" if kind_id in CHAT3 else "steel" if kind_id in CHAT4_STEEL
+                              else "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" or kind_id == "isothermal_forge"
+                              else "carbon_steel")
+                casing = ("create:brass_casing" if kind_id in CHAT3 else m("steel_casing") if kind_id in CHAT4_STEEL
+                          else m("titanium_casing"))
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["BRB", "GMG", "BCB"],
                           "key": {"B": {"item": m(f"{metal_base}_sheet_block")}, "R": centre,
                                   "G": {"tag": f"{MOD}:gated/gears/{metal_base}"}, "M": {"item": m("thermal_mechanism")},
-                                  "C": {"item": "create:brass_casing" if kind_id in CHAT3 else m("titanium_casing")}},
+                                  "C": {"item": casing}},
                           "result": {"count": 1, "id": m(mid)}}
             write_json(REC / "crafting" / "industry4" / f"{mid}.json", recipe)
             LANG[f"block.{MOD}.{mid}"] = ("Compressed " if compressed else "") + name
@@ -463,6 +536,7 @@ def parts():
         write_json(ASSETS / "models" / "item" / f"{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}})
         LANG[f"item.{MOD}.{i}"] = name
     cast_parts()
+    steel_parts()
     # The Formwork's rebar slot (FormworkBlockEntity.REBAR) takes a Steel Rod or a Rebar.
     write_json(DATA / "tags" / "item" / "rebar.json", {"replace": False, "values": [f"#{MOD}:gated/rods/steel", m("rebar")]})
 
@@ -539,6 +613,52 @@ def cast_parts():
         LANG[f"item.{MOD}.{i}"] = name
 
 
+def certified(img):
+    """Adds the green check stamp of a passed scan in the bottom right corner."""
+    img = img.copy()
+    px = img.load()
+    for x, y in ((9, 12), (10, 13), (11, 12), (12, 11), (13, 10)):
+        px[x, y] = (70, 230, 110, 255)
+    for x, y in ((9, 13), (10, 14), (11, 13), (12, 12), (13, 11), (14, 10)):  # a dark underline so it reads on light parts
+        if px[x, y][3] == 0 or px[x, y][:3] != (70, 230, 110):
+            px[x, y] = (12, 60, 28, 255)
+    return img
+
+
+def steel_parts():
+    from PIL import Image
+
+    def src(name):
+        return Image.open(TEXTURES / f"item/{name}.png").convert("RGBA")
+
+    def dimpled(img):
+        img = img.copy()
+        px = img.load()
+        for y in range(16):  # the peening dimples: a scatter of darker pixels over the opaque ones
+            for x in range(16):
+                r, g, b, a = px[x, y]
+                if a and (x * 5 + y * 3) % 7 == 0:
+                    px[x, y] = (r * 2 // 3, g * 2 // 3, b * 2 // 3, a)
+        return img
+
+    steel = ramp((40, 44, 52), (130, 136, 148), (214, 220, 232))
+    save_texture("item/fine_steel_wire", recolour(src("steel_wire"), ramp((50, 54, 62), (170, 176, 190), (244, 248, 252))))
+    save_texture("item/peened_steel_gear", dimpled(recolour(src("steel_gear"), ramp((46, 40, 36), (130, 124, 120), (206, 200, 196)))))
+    save_texture("item/peened_steel_spring", dimpled(recolour(src("steel_spring"), ramp((46, 40, 36), (130, 124, 120), (206, 200, 196)))))
+    steel_tube = recolour(src("scope_tube"), steel)
+    save_texture("item/steel_tube", steel_tube)
+    save_texture("item/titanium_tube", recolour(src("scope_tube"), TITANIUM))
+    hot = ramp((56, 34, 28), (166, 120, 96), (236, 206, 178))  # the straw-brown of a fresh forging
+    forging = recolour(src("titanium_ingot"), hot)
+    save_texture("item/titanium_forging", forging)
+    save_texture("item/certified_steel_tube", certified(steel_tube))
+    save_texture("item/certified_cast_iron_housing", certified(housing_texture(2)))
+    save_texture("item/certified_titanium_forging", certified(forging))
+    for i, name in STEEL_PARTS.items():
+        write_json(ASSETS / "models" / "item" / f"{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}})
+        LANG[f"item.{MOD}.{i}"] = name
+
+
 # ---------------------------------------------------------------- recipes
 
 def proc(rtype, ingredients, results, time=None, heat=None):
@@ -591,7 +711,7 @@ def machine_recipes():
             "metal_girder": (tag("c:plates/iron") + item("create:andesite_alloy"), [out("create:metal_girder", 4)], 60, None),
             "steel_girder": (tag(f"{MOD}:gated/plates/steel", 2) + tag(steel, 2), [out(m("steel_girder"))], 100, None),
         },
-    } | chat2_recipes() | chat3_recipes()
+    } | chat2_recipes() | chat3_recipes() | chat4_recipes()
 
 
 def cooled(entries, name, ings, res, time, fluids, heat=None):
@@ -667,6 +787,34 @@ def chat3_recipes():
             "belt_grinding": belt, "press_drilling": press}
 
 
+def chat4_recipes():
+    """The Steel line (Steel Wire, Gear, Spring, Sheet, Ingot) and the Isothermal Forge. Every product is a new part that no
+    Salvager price or Fabrication ratio knows (the Extruder keeps Steel Wire, the Trip Hammer the rods); nothing gives metal back."""
+    fine, tube, ti_tube, forging = m("fine_steel_wire"), m("steel_tube"), m("titanium_tube"), m("titanium_forging")
+    cert_tube, cert_housing, cert_forging = m("certified_steel_tube"), m("certified_cast_iron_housing"), m("certified_titanium_forging")
+    draw = {}
+    cooled(draw, "fine_steel_wire", g("wires", "steel"), [out(fine, 2)], 80,
+           ((m("soluble_oil"), 25, 1.0), (m("synthetic_lubricant"), 10, 0.625)))
+    peen = {}
+    for part, res in (("gears", "peened_steel_gear"), ("springs", "peened_steel_spring")):
+        peen[f"{res}_iron_shot"] = (g(part, "steel") + tag("c:nuggets/iron"), [out(m(res))], 80, None)
+        peen[f"{res}_grit"] = (g(part, "steel") + item(m("casting_sand")), [out(m(res))], 120, None)
+    tubes = {"steel_tube": (g("plates", "steel"), [out(tube)], 60, None),
+             "titanium_tube": (g("plates", "titanium"), [out(ti_tube)], 120, None)}
+    cooled(tubes, "steel_tube_seamless", g("ingots", "steel"), [out(tube, 2)], 100,
+           ((m("soluble_oil"), 25, 1.0), (m("sulfurized_cutting_oil"), 25, 0.5)))
+    scan = {}
+    couplants = (("minecraft:water", 10, 1.0), (m("base_oil"), 5, 0.5))
+    cooled(scan, "certified_cast_iron_housing", item(m("machined_cast_iron_housing")), [out(cert_housing)], 80, couplants)
+    cooled(scan, "certified_steel_tube", item(tube), [out(cert_tube)], 80, couplants)
+    cooled(scan, "certified_titanium_forging", item(forging), [out(cert_forging)], 100, couplants)
+    forge = {}
+    cooled(forge, "titanium_forging", g("ingots", "titanium"), [out(forging)], 200,
+           ((m("argon"), 50, 1.0), (m("molten_salt"), 100, 0.8)), "superheated")
+    return {"wire_drawing": draw, "shot_peening": peen, "tube_rolling": tubes, "flaw_detection": scan,
+            "isothermal_forging": forge}
+
+
 def check_inputs():
     """Every tag and item a recipe here names exists (a typo would only show as an empty JEI slot)."""
     missing = []
@@ -679,7 +827,7 @@ def check_inputs():
                         missing.append(ing["tag"])
             for r in res:
                 ns, path = r["id"].split(":")
-                if ns == MOD and path not in PARTS and path not in CAST_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
+                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
                     missing.append(r["id"])
     if missing:
         sys.exit("gen_industry4: missing tags/items: " + ", ".join(sorted(set(missing))))
@@ -755,6 +903,15 @@ def advancements():
         ["cast_iron_housing"], parent="sand_core")
     adv("machined_housing", "machined_cast_iron_housing", "Tight Tolerances",
         "Grind and bore a housing into a Machined Cast Iron Housing.", ["machined_cast_iron_housing"], parent="housing", frame="goal")
+    # chat 4: the Steel line and the Isothermal Forge
+    adv("fine_wire", "fine_steel_wire", "Hair Thin", "Draw Steel Wire into Fine Steel Wire.", ["fine_steel_wire"], parent="root")
+    adv("peened", "peened_steel_gear", "Shot Through", "Peen a Steel Gear or Spring in a Shot Peening Cabinet.",
+        ["peened_steel_gear", "peened_steel_spring"], parent="root")
+    adv("steel_tube", "steel_tube", "Hollow Promise", "Roll a Steel Tube in a Tube Mill.", ["steel_tube", "titanium_tube"], parent="root")
+    adv("titanium_forging", "titanium_forging", "Hot Die", "Forge a Titanium Ingot in an Isothermal Forge.", ["titanium_forging"], parent="root")
+    adv("certified", "certified_steel_tube", "Passed Inspection",
+        "Scan a part in an Ultrasonic Flaw Detector into a Certified part.",
+        ["certified_steel_tube", "certified_cast_iron_housing", "certified_titanium_forging"], parent="steel_tube", frame="goal")
 
 
 # ---------------------------------------------------------------- JEI info
@@ -841,6 +998,30 @@ def info3():
         "back into Casting Sand, 3 into 2. Two Machined Housings go into each Compressed twin of these six machines.")
 
 
+def info4():
+    LANG[f"{MOD}.info.industry4.wire_drawing_bench"] = (
+        "The Wire Drawing Bench draws 1 Steel Wire into 2 Fine Steel Wire with 25 mB of Soluble Oil (4 s) or 10 mB of Synthetic "
+        "Lubricant (2.5 s), up to 4 per cycle, times at 16 RPM. The Extruder still makes the Steel Wire.")
+    LANG[f"{MOD}.info.industry4.shot_peening_cabinet"] = (
+        "The Shot Peening Cabinet blasts a Steel Gear or a Steel Spring with an Iron Nugget (4 s) or Casting Sand (6 s) into a "
+        "Peened Steel Gear or Spring, up to 4 per cycle. Set the filter to pick gear or spring.")
+    LANG[f"{MOD}.info.industry4.tube_mill"] = (
+        "The Tube Mill rolls a Steel Sheet into a Steel Tube (3 s) and a Titanium Sheet into a Titanium Tube (6 s). A Steel Ingot "
+        "and 25 mB of Soluble Oil (5 s) or Sulfurized Cutting Oil (2.5 s) pierce 2 seamless Steel Tubes. Up to 2 runs per cycle; "
+        "set the filter to pick the product.")
+    LANG[f"{MOD}.info.industry4.ultrasonic_flaw_detector"] = (
+        "The Ultrasonic Flaw Detector scans a Machined Cast Iron Housing or a Steel Tube (4 s with 10 mB of Water, 2 s with 5 mB "
+        "of Base Oil) and a Titanium Forging (5 s, 2.5 s) into a Certified part, up to 4 per cycle. Set the filter to pick the part.")
+    LANG[f"{MOD}.info.industry4.isothermal_forge"] = (
+        "The Isothermal Forge needs Superheated heat below. It forges a Titanium Ingot with 50 mB of Argon (10 s) or 100 mB of "
+        "Molten Salt (8 s) into a Titanium Forging, time at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.steel_line_parts"] = (
+        "Parts of the Steel line and the Isothermal Forge. Fine Steel Wire (Wire Drawing Bench), Peened Steel Gear (Shot Peening "
+        "Cabinet), Steel Tube (Tube Mill), Certified Steel Tube (Ultrasonic Flaw Detector) and Titanium Forging (Isothermal "
+        "Forge) go 2 at a time into the Compressed twin of the machine that makes them. Peened Steel Spring, Titanium Tube and the "
+        "Certified Cast Iron Housing and Titanium Forging are for later Industry IV machines.")
+
+
 def write_lang():
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang_add.py"), "-f", "-"],
                    input=json.dumps(LANG), text=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -854,6 +1035,7 @@ def main():
     advancements()
     info()
     info3()
+    info4()
     write_lang()
     print(f"Generated Industry IV: {len(KINDS) * 2} machines, {sum(len(v) for v in machine_recipes().values())} machine recipes, "
           f"{len(LANG)} lang keys.")

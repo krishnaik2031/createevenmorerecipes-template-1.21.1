@@ -45,10 +45,13 @@ CAST_IRON = {
     "compressed_pattern_shop_bench", "compressed_sand_reclaimer",
 }
 
-# Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b
+# Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b, then Industry IV chat 4 listed its Steel twins
 # (the Fluid Expansion III twins); the Item Vacuum and the Blast Furnace / Coke Oven controllers landed in chat 4 (bricks and valves are
 # NO_CHANGE). Delete a name here when its sibling lands.
-PENDING = set()
+PENDING = {
+    # Industry IV chat 4: the four Steel-graded twins (the Isothermal Forge is Titanium and needs none)
+    "compressed_wire_drawing_bench", "compressed_shot_peening_cabinet", "compressed_tube_mill", "compressed_ultrasonic_flaw_detector",
+}
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")

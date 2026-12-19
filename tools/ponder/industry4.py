@@ -12,6 +12,10 @@ Wire Rope Walk (5,2,2) over shafts, and the Case-Hardening Bath (7,2,2) on a Hea
 foundry_line: Core Oven (1,2,2) on a Heated Blaze Burner, Pattern Shop Bench (3,2,2), Casting Conveyor (5,2,2) with a tank
 south of it (5,2,4) piped in at (5,2,3), Sand Reclaimer (7,2,2); all but the oven turned from below.
 finishing: Belt Grinder (1,2,2) and Drill Press (3,2,2) with a tank (3,2,4) piped in at (3,2,3), turned from below.
+steel_line: Wire Drawing Bench (1,2,2) with a tank south of it (1,2,4) piped in at (1,2,3), Shot Peening Cabinet (3,2,2), Tube Mill
+(5,2,2) with a tank (5,2,4) piped in at (5,2,3), all turned from below.
+inspection: Ultrasonic Flaw Detector (1,2,2) with a tank (1,2,4) piped in at (1,2,3), turned from below; the Isothermal Forge (4,2,2)
+on a Superheated Blaze Burner, turned from the top.
 """
 
 from gen_ponder_structures import Structure, motor, ours, pipe, tank
@@ -80,4 +84,26 @@ def finishing():
     return s
 
 
-STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing]
+def _tanked(s, x, machine):
+    _from_below(s, x, 2, ours(machine))
+    s.put(x, 1, 4, "create:andesite_casing")
+    tank(s, x, 2, 4)
+    pipe(s, x, 2, 3, "north", "south")
+
+
+def steel_line():
+    s = Structure("industry4/steel_line", 7, 5, 5)
+    _tanked(s, 1, "wire_drawing_bench")
+    _from_below(s, 3, 2, ours("shot_peening_cabinet"))
+    _tanked(s, 5, "tube_mill")
+    return s
+
+
+def inspection():
+    s = Structure("industry4/inspection", 7, 5, 5)
+    _tanked(s, 1, "ultrasonic_flaw_detector")
+    _on_burner(s, 4, 2, ours("isothermal_forge"), "seething")
+    return s
+
+
+STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing, steel_line, inspection]
