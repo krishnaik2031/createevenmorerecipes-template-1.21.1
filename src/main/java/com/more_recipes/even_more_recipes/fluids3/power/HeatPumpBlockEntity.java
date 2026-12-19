@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.power;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import java.util.List;
 import java.util.Locale;
 
@@ -44,7 +46,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * </ul>
  * Chilled Water is a Cold Plate coolant (Chilled) that comes back as Warm Water, so the Heat Pump closes the loop.
  */
-public class HeatPumpBlockEntity extends KineticBlockEntity {
+public class HeatPumpBlockEntity extends KineticBlockEntity implements CompressedMachine {
 
     public static final String KEY = "createevenmorerecipes.fluids3.power.heatpump.";
     public static final int CAPACITY = 4000;
@@ -64,14 +66,16 @@ public class HeatPumpBlockEntity extends KineticBlockEntity {
 
     public enum Status { IDLE, SLOW, NO_SOURCE, OUTPUT_FULL, WAITING, HEATING, BLOCKED, COOLING }
 
-    private final FluidTank source = new FluidTank(CAPACITY, stack -> modeOf(stack.getFluid()) != Mode.NONE) {
+    /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks and output. */
+    private final int scale = Tiered.scale(getBlockState());
+    private final FluidTank source = new FluidTank(CAPACITY * scale, stack -> modeOf(stack.getFluid()) != Mode.NONE) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
             setChanged();
         }
     };
-    private final FluidTank sink = new FluidTank(CAPACITY, stack -> stack.getFluid() == Fluids3.CHILLED_WATER.source().get()) {
+    private final FluidTank sink = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.CHILLED_WATER.source().get()) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
@@ -101,6 +105,11 @@ public class HeatPumpBlockEntity extends KineticBlockEntity {
         return f.is(FluidTags.WATER) || f.is(EARTH_WATERS) ? Mode.COOL : Mode.NONE;
     }
 
+    @Override
+    public boolean isCompressed() {
+        return scale > 1;
+    }
+
     public IFluidHandler fluidHandler() {
         return handler;
     }
@@ -125,9 +134,10 @@ public class HeatPumpBlockEntity extends KineticBlockEntity {
             workTicks = 0;
             pending = 0;
         } else if (mode == Mode.HEAT) {
-            if (source.getFluidAmount() < HEAT_DRAIN) {
+            int drain = HEAT_DRAIN * scale;
+            if (source.getFluidAmount() < drain) {
                 next = Status.NO_SOURCE;
-            } else if (sink.getSpace() < HEAT_DRAIN) {
+            } else if (sink.getSpace() < drain) {
                 next = Status.OUTPUT_FULL;
             } else {
                 heat = HeatLevel.KINDLED;
@@ -145,21 +155,21 @@ public class HeatPumpBlockEntity extends KineticBlockEntity {
                     next = Status.HEATING;
                     if (++workTicks >= HEAT_INTERVAL) {
                         workTicks = 0;
-                        source.drain(HEAT_DRAIN, IFluidHandler.FluidAction.EXECUTE);
-                        sink.fill(new FluidStack(Fluids3.CHILLED_WATER.source().get(), HEAT_DRAIN), IFluidHandler.FluidAction.EXECUTE);
+                        source.drain(drain, IFluidHandler.FluidAction.EXECUTE);
+                        sink.fill(new FluidStack(Fluids3.CHILLED_WATER.source().get(), drain), IFluidHandler.FluidAction.EXECUTE);
                     }
                 }
             }
         } else if (mode == Mode.COOL) {
             if (sink.getSpace() <= 0) {
                 next = Status.OUTPUT_FULL;
-            } else if (source.getFluidAmount() < 2) {
+            } else if (source.getFluidAmount() < 2 * scale) {
                 next = Status.NO_SOURCE;
             } else {
                 next = Status.COOLING;
                 if (++coolCooldown >= COOL_INTERVAL) {
                     coolCooldown = 0;
-                    pending += COOL_BASE * rpm / COOL_RPM_DIV;
+                    pending += COOL_BASE * scale * rpm / COOL_RPM_DIV;
                     int made = (int) Math.min(Math.min(pending, sink.getSpace()), source.getFluidAmount() / 2);
                     pending -= made;
                     if (made > 0) {
@@ -217,6 +227,7 @@ public class HeatPumpBlockEntity extends KineticBlockEntity {
             : Component.translatable(KEY + "status." + status.name().toLowerCase(Locale.ROOT));
         tooltip.add(Component.literal("    ").append(line.copy().withStyle(colour)));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
         return true;
     }
 
@@ -256,7 +267,7 @@ public class HeatPumpBlockEntity extends KineticBlockEntity {
 
         @Override
         public int getTankCapacity(int tank) {
-            return CAPACITY;
+            return CAPACITY * scale;
         }
 
         @Override

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids3.power;
 
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -27,10 +28,13 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * {@link BlazeBurnerBlock#HEAT_LEVEL}: {@link HeatLevel#KINDLED} (Heated) while it is lifting heat out of Warm Water for a hungry
  * machine above, {@link HeatLevel#NONE} otherwise. It never gives Superheated.
  */
-public class HeatPumpBlock extends HorizontalKineticBlock implements IBE<HeatPumpBlockEntity> {
+public class HeatPumpBlock extends HorizontalKineticBlock implements IBE<HeatPumpBlockEntity>, Tiered {
 
-    public HeatPumpBlock(Properties properties) {
+    private final boolean compressed;
+
+    public HeatPumpBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
         registerDefaultState(defaultBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.NONE));
     }
 
@@ -72,12 +76,17 @@ public class HeatPumpBlock extends HorizontalKineticBlock implements IBE<HeatPum
     }
 
     @Override
+    public boolean compressedTier() {
+        return compressed;
+    }
+
+    @Override
     public Class<HeatPumpBlockEntity> getBlockEntityClass() {
         return HeatPumpBlockEntity.class;
     }
 
     @Override
     public BlockEntityType<? extends HeatPumpBlockEntity> getBlockEntityType() {
-        return Power.HEAT_PUMP.type().get();
+        return compressed ? Power.COMPRESSED_HEAT_PUMP.type().get() : Power.HEAT_PUMP.type().get();
     }
 }

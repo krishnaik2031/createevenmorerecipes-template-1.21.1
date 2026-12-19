@@ -5,6 +5,9 @@ import java.util.function.Predicate;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -28,7 +31,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * {@link #rpm()} with the stress capacity of its block times {@link Draw#factor()} (times the boost, if the optional boost tank
  * paid its fee this step). A redstone signal stops it. Pipes fill the input and boost tanks and drain the output tank.
  */
-public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEntity {
+public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine {
 
     public static final int STEP = 20;
     public static final int CAPACITY = 4000;
@@ -46,14 +49,16 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
      */
     public record Draw(int intake, Fluid returned, int returnedAmount, float factor) {}
 
-    private final FluidTank input = new FluidTank(CAPACITY, stack -> drawFor(stack.getFluid()) != null) {
+    /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks, draw and returned amounts (the block's capacity is registered times it). */
+    protected final int scale = Tiered.scale(getBlockState());
+    private final FluidTank input = new FluidTank(CAPACITY * scale, stack -> drawFor(stack.getFluid()) != null) {
         @Override
         protected void onContentsChanged() {
             dirty = true;
             setChanged();
         }
     };
-    private final FluidTank output = new FluidTank(CAPACITY) {
+    private final FluidTank output = new FluidTank(CAPACITY * scale) {
         @Override
         protected void onContentsChanged() {
             dirty = true;
@@ -73,7 +78,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
 
     protected TankGeneratorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, @Nullable Predicate<FluidStack> boostFilter) {
         super(type, pos, state);
-        boost = boostFilter == null ? null : new FluidTank(1000, boostFilter) {
+        boost = boostFilter == null ? null : new FluidTank(1000 * scale, boostFilter) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -100,6 +105,11 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
     /** The fluid with its flowing form turned into the source (tanks hold sources, but a bucket or a pipe could hand over flowing). */
     protected static Fluid source(Fluid fluid) {
         return fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return scale > 1;
     }
 
     public IFluidHandler fluidHandler() {
@@ -190,15 +200,16 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         if (powered)
             return Status.POWERED;
         Draw draw = input.isEmpty() ? null : drawFor(input.getFluid().getFluid());
-        if (draw == null || input.getFluidAmount() < draw.intake)
+        int intake = draw == null ? 0 : draw.intake * scale;
+        if (draw == null || input.getFluidAmount() < intake)
             return Status.IDLE;
-        FluidStack back = new FluidStack(draw.returned, draw.returnedAmount);
+        FluidStack back = new FluidStack(draw.returned, draw.returnedAmount * scale);
         if (output.fill(back, IFluidHandler.FluidAction.SIMULATE) < back.getAmount())
             return Status.OUTPUT_FULL;
-        input.drain(draw.intake, IFluidHandler.FluidAction.EXECUTE);
+        input.drain(intake, IFluidHandler.FluidAction.EXECUTE);
         output.fill(back, IFluidHandler.FluidAction.EXECUTE);
-        if (boost != null && boostUse() > 0 && boost.getFluidAmount() >= boostUse()) {
-            boost.drain(boostUse(), IFluidHandler.FluidAction.EXECUTE);
+        if (boost != null && boostUse() > 0 && boost.getFluidAmount() >= boostUse() * scale) {
+            boost.drain(boostUse() * scale, IFluidHandler.FluidAction.EXECUTE);
             boosted = true;
         }
         running = true;
@@ -246,6 +257,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
         ChatFormatting colour = switch (status) {
             case RUNNING -> ChatFormatting.GREEN;
             case POWERED, OUTPUT_FULL -> ChatFormatting.RED;

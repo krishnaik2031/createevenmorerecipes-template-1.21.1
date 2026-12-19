@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids3.earth;
 
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -15,15 +16,22 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /** The Aquifer Well and the Geothermal Well: passive well heads with an 8000 mB drain-only tank (see {@link EarthWellBlockEntity}). */
-public class EarthWellBlock extends Block implements IBE<EarthWellBlockEntity> {
+public class EarthWellBlock extends Block implements IBE<EarthWellBlockEntity>, Tiered {
 
     public enum Kind { AQUIFER, GEOTHERMAL }
 
     private final Kind kind;
+    private final boolean compressed;
 
-    public EarthWellBlock(Properties properties, Kind kind) {
+    public EarthWellBlock(Properties properties, Kind kind, boolean compressed) {
         super(properties);
         this.kind = kind;
+        this.compressed = compressed;
+    }
+
+    @Override
+    public boolean compressedTier() {
+        return compressed;
     }
 
     public Kind kind() {
@@ -45,6 +53,8 @@ public class EarthWellBlock extends Block implements IBE<EarthWellBlockEntity> {
 
     @Override
     public BlockEntityType<? extends EarthWellBlockEntity> getBlockEntityType() {
+        if (compressed)
+            return kind == Kind.AQUIFER ? Earth.COMPRESSED_AQUIFER_WELL.type().get() : Earth.COMPRESSED_GEOTHERMAL_WELL.type().get();
         return kind == Kind.AQUIFER ? Earth.AQUIFER_WELL.type().get() : Earth.GEOTHERMAL_WELL.type().get();
     }
 }

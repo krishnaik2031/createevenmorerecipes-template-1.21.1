@@ -71,8 +71,12 @@ public final class Chem {
             COMPRESSED_TITANIUM_REACTOR.get()).build(null));
 
     public static final Machine<OzoneGeneratorBlock, OzoneGeneratorBlockEntity> OZONE_GENERATOR = WorkshopMachines.register(
-        "ozone_generator", OzoneGeneratorBlock::new, OzoneGeneratorBlockEntity::new,
+        "ozone_generator", p -> new OzoneGeneratorBlock(p, false), OzoneGeneratorBlockEntity::new,
         WorkshopMachines.properties(MapColor.COLOR_LIGHT_BLUE).strength(4.0f, 8.0f).sound(SoundType.NETHERITE_BLOCK)
+            .requiresCorrectToolForDrops());
+    public static final Machine<OzoneGeneratorBlock, OzoneGeneratorBlockEntity> COMPRESSED_OZONE_GENERATOR = WorkshopMachines.register(
+        "compressed_ozone_generator", p -> new OzoneGeneratorBlock(p, true), OzoneGeneratorBlockEntity::new,
+        WorkshopMachines.properties(MapColor.COLOR_LIGHT_BLUE).strength(4.5f, 9.0f).sound(SoundType.NETHERITE_BLOCK)
             .requiresCorrectToolForDrops());
 
     private Chem() {}
@@ -90,6 +94,9 @@ public final class Chem {
         DisplaySource.BY_BLOCK.add(TITANIUM_REACTOR.get(), Reactors.DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPRESSED_TITANIUM_REACTOR.get(), Reactors.DISPLAY_SOURCE.get());
         WorkshopMachines.stress(OZONE_GENERATOR.block(), OzoneGeneratorBlockEntity.STRESS_IMPACT, false);
+        WorkshopMachines.stress(COMPRESSED_OZONE_GENERATOR.block(), OzoneGeneratorBlockEntity.STRESS_IMPACT, true);
+        DisplaySource.BY_BLOCK.add(OZONE_GENERATOR.block().get(), com.more_recipes.even_more_recipes.fluids3.earth.Earth.MACHINE_DISPLAY.get());
+        DisplaySource.BY_BLOCK.add(COMPRESSED_OZONE_GENERATOR.block().get(), com.more_recipes.even_more_recipes.fluids3.earth.Earth.MACHINE_DISPLAY.get());
         ChemFuels.commonSetup();
     }
 
@@ -99,11 +106,13 @@ public final class Chem {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.itemHandler());
         }
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, OZONE_GENERATOR.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_OZONE_GENERATOR.type().get(), (be, side) -> be.fluidHandler());
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>(List.of(FLUORITE.toStack(), PTFE_RESIN.toStack(), PTFE_SHEET.toStack(),
-            PTFE_TAPE.toStack(), TITANIUM_REACTOR_ITEM.toStack(), COMPRESSED_TITANIUM_REACTOR_ITEM.toStack(), OZONE_GENERATOR.stack()));
+            PTFE_TAPE.toStack(), TITANIUM_REACTOR_ITEM.toStack(), COMPRESSED_TITANIUM_REACTOR_ITEM.toStack(), OZONE_GENERATOR.stack(),
+            COMPRESSED_OZONE_GENERATOR.stack()));
         for (FluidSet set : List.of(PTFE, COMPRESSED_PTFE))
             for (DeferredItem<?> item : set.items())
                 items.add(new ItemStack(item.get()));
@@ -118,6 +127,7 @@ public final class Chem {
         info.accept(TITANIUM_REACTOR_ITEM.toStack(), "titanium_chemical_reactor");
         info.accept(COMPRESSED_TITANIUM_REACTOR_ITEM.toStack(), "titanium_chemical_reactor");
         info.accept(OZONE_GENERATOR.stack(), "ozone_generator");
+        info.accept(COMPRESSED_OZONE_GENERATOR.stack(), "compressed_power");
         info.accept(new ItemStack(PTFE.tank.get()), "ptfe_tier");
         info.accept(new ItemStack(COMPRESSED_PTFE.tank.get()), "ptfe_tier");
     }

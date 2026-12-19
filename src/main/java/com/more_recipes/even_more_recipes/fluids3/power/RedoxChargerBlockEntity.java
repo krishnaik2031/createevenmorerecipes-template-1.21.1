@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.power;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import java.util.List;
 import java.util.Locale;
 
@@ -24,7 +26,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * the Redox Discharger gives back 44.8, 70%). Both tanks hold {@value #CAPACITY} mB: pipes fill the feed and drain the charged
  * electrolyte, which also fits a Canister.
  */
-public class RedoxChargerBlockEntity extends KineticBlockEntity {
+public class RedoxChargerBlockEntity extends KineticBlockEntity implements CompressedMachine {
 
     public static final String KEY = "createevenmorerecipes.fluids3.power.charger.";
     public static final int CAPACITY = 4000;
@@ -35,14 +37,16 @@ public class RedoxChargerBlockEntity extends KineticBlockEntity {
 
     public enum Status { IDLE, WORKING, SLOW, FULL, NO_FEED }
 
-    private final FluidTank feed = new FluidTank(CAPACITY, stack -> stack.getFluid() == Fluids3.DISCHARGED_ELECTROLYTE.source().get()) {
+    /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks and output. */
+    private final int scale = Tiered.scale(getBlockState());
+    private final FluidTank feed = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.DISCHARGED_ELECTROLYTE.source().get()) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
             setChanged();
         }
     };
-    private final FluidTank charged = new FluidTank(CAPACITY, stack -> stack.getFluid() == Fluids3.CHARGED_ELECTROLYTE.source().get()) {
+    private final FluidTank charged = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.CHARGED_ELECTROLYTE.source().get()) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
@@ -58,6 +62,11 @@ public class RedoxChargerBlockEntity extends KineticBlockEntity {
 
     public RedoxChargerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return scale > 1;
     }
 
     public IFluidHandler fluidHandler() {
@@ -94,7 +103,7 @@ public class RedoxChargerBlockEntity extends KineticBlockEntity {
             pending = 0;
         } else {
             next = Status.WORKING;
-            nextRate = (float) (PER_RPM * rpm);
+            nextRate = (float) (PER_RPM * scale * rpm);
             pending += nextRate;
             int want = (int) Math.min(Math.min(pending, charged.getSpace()), feed.getFluidAmount());
             pending -= want;
@@ -115,6 +124,7 @@ public class RedoxChargerBlockEntity extends KineticBlockEntity {
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         containedFluidTooltip(tooltip, isPlayerSneaking, handler);
+        compressionTier().addGoggleLine(tooltip);
         Component line = switch (status) {
             case SLOW -> Component.translatable(KEY + "slow", (int) MIN_RPM).withStyle(ChatFormatting.RED);
             case FULL -> Component.translatable(KEY + "full").withStyle(ChatFormatting.RED);
@@ -164,7 +174,7 @@ public class RedoxChargerBlockEntity extends KineticBlockEntity {
 
         @Override
         public int getTankCapacity(int tank) {
-            return CAPACITY;
+            return CAPACITY * scale;
         }
 
         @Override

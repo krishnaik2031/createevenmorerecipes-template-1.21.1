@@ -20,6 +20,9 @@ public final class ChemFuels {
     public static final int CARBON_MONOXIDE_TURBINE_TICKS = 4;
     public static final int BURNER_FUEL_AMOUNT = 100;
     public static final int SYNGAS_BURNER_TICKS = 600;
+    /** Synthetic Crude (chat 4): burners like a light fuel oil, Heated in the Heat Exchanger. */
+    public static final int SYNTHETIC_CRUDE_BURNER_TICKS = 1200;
+    public static final int SYNTHETIC_CRUDE_EXCHANGER_DRAIN = 22;
 
     private ChemFuels() {}
 
@@ -40,5 +43,8 @@ public final class ChemFuels {
         HeatExchangerFuel.register("carbon_monoxide", HeatExchangerFuel.of(Fluids3.CARBON_MONOXIDE.source()), HeatLevel.KINDLED,
             CARBON_MONOXIDE_EXCHANGER_DRAIN);
         BurnerFluidFuel.register(Fluids3.SYNGAS.source(), BURNER_FUEL_AMOUNT, SYNGAS_BURNER_TICKS);
+        BurnerFluidFuel.register(Fluids3.SYNTHETIC_CRUDE.source(), BURNER_FUEL_AMOUNT, SYNTHETIC_CRUDE_BURNER_TICKS);
+        HeatExchangerFuel.register("synthetic_crude", HeatExchangerFuel.of(Fluids3.SYNTHETIC_CRUDE.source()), HeatLevel.KINDLED,
+            SYNTHETIC_CRUDE_EXCHANGER_DRAIN);
     }
 }

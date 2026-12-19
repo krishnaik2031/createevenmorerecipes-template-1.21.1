@@ -34,18 +34,32 @@ public final class PowerClient {
         event.registerBlockEntityRenderer(Power.REDOX_DISCHARGER.type().get(), GeneratorRenderer::new);
         event.registerBlockEntityRenderer(Power.REDOX_CHARGER.type().get(), ShaftRenderer::new);
         event.registerBlockEntityRenderer(Power.HEAT_PUMP.type().get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(Power.COMPRESSED_HYDRO_TURBINE.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(Power.COMPRESSED_BINARY_TURBINE.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(Power.COMPRESSED_REDOX_DISCHARGER.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(Power.COMPRESSED_REDOX_CHARGER.type().get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(Power.COMPRESSED_HEAT_PUMP.type().get(), ShaftRenderer::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             for (BlockEntityType<? extends TankGeneratorBlockEntity> type : java.util.List.of(
-                Power.HYDRO_TURBINE.type().get(), Power.BINARY_TURBINE.type().get(), Power.REDOX_DISCHARGER.type().get()))
+                Power.HYDRO_TURBINE.type().get(), Power.BINARY_TURBINE.type().get(), Power.REDOX_DISCHARGER.type().get(),
+                Power.COMPRESSED_HYDRO_TURBINE.type().get(), Power.COMPRESSED_BINARY_TURBINE.type().get(),
+                Power.COMPRESSED_REDOX_DISCHARGER.type().get()))
                 visualizeGenerator(type);
-            SimpleBlockEntityVisualizer.builder(Power.REDOX_CHARGER.type().get())
-                .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
-            SimpleBlockEntityVisualizer.builder(Power.HEAT_PUMP.type().get())
-                .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
+            for (BlockEntityType<? extends net.minecraft.world.level.block.entity.BlockEntity> type : java.util.List.of(
+                Power.REDOX_CHARGER.type().get(), Power.HEAT_PUMP.type().get(),
+                Power.COMPRESSED_REDOX_CHARGER.type().get(), Power.COMPRESSED_HEAT_PUMP.type().get()))
+                visualizeShaft(type);
         });
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void visualizeShaft(BlockEntityType type) {
+        SimpleBlockEntityVisualizer.builder(type)
+            .factory((context, be, partialTick) -> new ShaftVisual<>(context, (com.simibubi.create.content.kinetics.base.KineticBlockEntity) be, partialTick))
+            .skipVanillaRender(be -> true).apply();
     }
 
     private static <T extends TankGeneratorBlockEntity> void visualizeGenerator(BlockEntityType<T> type) {

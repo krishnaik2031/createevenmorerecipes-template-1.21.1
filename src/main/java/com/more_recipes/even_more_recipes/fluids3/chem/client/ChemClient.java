@@ -26,6 +26,7 @@ public final class ChemClient {
         event.registerBlockEntityRenderer(Chem.TITANIUM_REACTOR_BE.get(), ReactorClient.ReactorRenderer::new);
         event.registerBlockEntityRenderer(Chem.COMPRESSED_TITANIUM_REACTOR_BE.get(), ReactorClient.ReactorRenderer::new);
         event.registerBlockEntityRenderer(Chem.OZONE_GENERATOR.type().get(), ShaftRenderer<OzoneGeneratorBlockEntity>::new);
+        event.registerBlockEntityRenderer(Chem.COMPRESSED_OZONE_GENERATOR.type().get(), ShaftRenderer<OzoneGeneratorBlockEntity>::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
@@ -35,6 +36,8 @@ public final class ChemClient {
             SimpleBlockEntityVisualizer.builder(Chem.COMPRESSED_TITANIUM_REACTOR_BE.get())
                 .factory(SingleAxisRotatingVisual.ofZ(AllPartialModels.SHAFT_HALF)).skipVanillaRender(be -> true).apply();
             SimpleBlockEntityVisualizer.builder(Chem.OZONE_GENERATOR.type().get())
+                .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
+            SimpleBlockEntityVisualizer.builder(Chem.COMPRESSED_OZONE_GENERATOR.type().get())
                 .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
         });
     }

@@ -22,10 +22,14 @@ public final class EarthClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Water.ATMOSPHERIC_WATER_GENERATOR.type().get(),
             ShaftRenderer<AtmosphericWaterGeneratorBlockEntity>::new);
+        event.registerBlockEntityRenderer(Water.COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.type().get(),
+            ShaftRenderer<AtmosphericWaterGeneratorBlockEntity>::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         SimpleBlockEntityVisualizer.builder(Water.ATMOSPHERIC_WATER_GENERATOR.type().get())
+            .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
+        SimpleBlockEntityVisualizer.builder(Water.COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.type().get())
             .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
     }
 }

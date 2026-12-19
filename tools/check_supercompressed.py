@@ -44,6 +44,10 @@ CAST_IRON = {
 PENDING = {
      "compressed_blast_furnace_controller", "compressed_coke_oven_bricks", "compressed_coke_oven_controller",
      "compressed_coke_oven_valve", "compressed_item_vacuum",
+     # Fluid Expansion III chat 4 (Compressed twins of the Earth / Chemistry / Power machines)
+     "compressed_aquifer_well", "compressed_atmospheric_water_generator", "compressed_binary_cycle_turbine",
+     "compressed_geothermal_well", "compressed_heat_pump", "compressed_hydro_turbine", "compressed_ozone_generator",
+     "compressed_redox_charger", "compressed_redox_discharger",
 }
 
 FLUID_BLOCK = re.compile(

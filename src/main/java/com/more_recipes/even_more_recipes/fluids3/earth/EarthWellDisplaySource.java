@@ -20,7 +20,7 @@ public class EarthWellDisplaySource extends DisplaySource {
         if (!(context.getSourceBlockEntity() instanceof EarthWellBlockEntity well))
             return EMPTY;
         Component fluid = well.tank().isEmpty() ? Component.translatable(KEY + "empty") : well.tank().getFluid().getHoverName();
-        MutableComponent tank = Component.translatable(KEY + "tank", fluid, well.tank().getFluidAmount(), EarthWellBlockEntity.CAPACITY);
+        MutableComponent tank = Component.translatable(KEY + "tank", fluid, well.tank().getFluidAmount(), well.tank().getCapacity());
         MutableComponent rate = Component.translatable(KEY + "rate", String.format(Locale.ROOT, "%.1f", well.rate()));
         MutableComponent state = Component.translatable(KEY + "status." + well.status().name().toLowerCase(Locale.ROOT));
         return List.of(tank, rate, state);

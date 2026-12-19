@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.fluids3.power;
 
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -31,20 +32,27 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * The block of a {@link TankGeneratorBlockEntity}: like the Gas Turbine, the intake is on the front ({@code FACING}) and the
  * shaft on the back. {@code LIT} while it runs (a different front texture and some particles).
  */
-public class TankGeneratorBlock extends HorizontalKineticBlock implements IBE<TankGeneratorBlockEntity> {
+public class TankGeneratorBlock extends HorizontalKineticBlock implements IBE<TankGeneratorBlockEntity>, Tiered {
 
     public static final net.minecraft.world.level.block.state.properties.Property<Direction> FACING = HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     private final Supplier<BlockEntityType<? extends TankGeneratorBlockEntity>> type;
     private final SimpleParticleType particle;
+    private final boolean compressed;
 
     public TankGeneratorBlock(Properties properties, SimpleParticleType particle,
-                              Supplier<BlockEntityType<? extends TankGeneratorBlockEntity>> type) {
+                              Supplier<BlockEntityType<? extends TankGeneratorBlockEntity>> type, boolean compressed) {
         super(properties);
         this.particle = particle;
         this.type = type;
+        this.compressed = compressed;
         registerDefaultState(defaultBlockState().setValue(LIT, false));
+    }
+
+    @Override
+    public boolean compressedTier() {
+        return compressed;
     }
 
     @Override

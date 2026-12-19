@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.chem;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import java.util.List;
 import java.util.Locale;
 
@@ -29,7 +31,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * Air per mB. Feed tank and Ozone tank hold {@value #CAPACITY} mB each; pipes fill the feed tank and drain the Ozone tank. A Cold
  * Plate beside it boosts the output like the Atmospheric Water Generator's (Chilled 1.5x, Frozen 2.5x, Cryogenic 3x).
  */
-public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements ColdDemander {
+public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements ColdDemander, CompressedMachine {
 
     public static final String KEY = "createevenmorerecipes.fluids3.chem.ozone.";
     public static final int CAPACITY = 4000;
@@ -43,14 +45,16 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
 
     public enum Status { IDLE, WORKING, SLOW, FULL, NO_FEED }
 
-    private final FluidTank feed = new FluidTank(CAPACITY, stack -> feedCost(stack.getFluid()) > 0) {
+    /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks and output. */
+    private final int scale = Tiered.scale(getBlockState());
+    private final FluidTank feed = new FluidTank(CAPACITY * scale, stack -> feedCost(stack.getFluid()) > 0) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
             setChanged();
         }
     };
-    private final FluidTank ozone = new FluidTank(CAPACITY, stack -> stack.getFluid() == Fluids3.OZONE.source().get()) {
+    private final FluidTank ozone = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.OZONE.source().get()) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
@@ -77,6 +81,11 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
         if (fluid == ExpansionFluids.COMPRESSED_AIR.source().get())
             return AIR_PER_OZONE;
         return 0;
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return scale > 1;
     }
 
     public IFluidHandler fluidHandler() {
@@ -121,7 +130,7 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
         } else {
             next = Status.WORKING;
             nextCold = ColdLevel.around(server, worldPosition);
-            nextRate = (float) (BASE * rpm / RPM_DIV * AtmosphericWaterGeneratorBlockEntity.coldBoost(nextCold));
+            nextRate = (float) (BASE * scale * rpm / RPM_DIV * AtmosphericWaterGeneratorBlockEntity.coldBoost(nextCold));
             pending += nextRate;
             int want = (int) Math.min(Math.min(pending, ozone.getSpace()), feed.getFluidAmount() / cost);
             pending -= want;
@@ -155,6 +164,7 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.fluids3.water.awg.cold." + cold.key())
             .withStyle(cold == ColdLevel.NONE ? ChatFormatting.GRAY : ChatFormatting.AQUA)));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
         return true;
     }
 
@@ -196,7 +206,7 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
 
         @Override
         public int getTankCapacity(int tank) {
-            return CAPACITY;
+            return CAPACITY * scale;
         }
 
         @Override

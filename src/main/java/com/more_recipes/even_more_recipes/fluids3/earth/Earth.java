@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.fluids3.FluidMachineDisplaySource;
 import com.more_recipes.even_more_recipes.fluids3.Fluids3;
 import com.more_recipes.even_more_recipes.fluids3.earth.EarthWellBlock.Kind;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatExchangerFuel;
@@ -36,14 +37,21 @@ public final class Earth {
     }
 
     public static final Machine<EarthWellBlock, EarthWellBlockEntity> AQUIFER_WELL = WorkshopMachines.register("aquifer_well",
-        p -> new EarthWellBlock(p, Kind.AQUIFER), EarthWellBlockEntity::new, castIron());
+        p -> new EarthWellBlock(p, Kind.AQUIFER, false), EarthWellBlockEntity::new, castIron());
+    public static final Machine<EarthWellBlock, EarthWellBlockEntity> COMPRESSED_AQUIFER_WELL = WorkshopMachines.register("compressed_aquifer_well",
+        p -> new EarthWellBlock(p, Kind.AQUIFER, true), EarthWellBlockEntity::new, castIron());
     public static final Machine<EarthWellBlock, EarthWellBlockEntity> GEOTHERMAL_WELL = WorkshopMachines.register("geothermal_well",
-        p -> new EarthWellBlock(p, Kind.GEOTHERMAL), EarthWellBlockEntity::new, castIron());
+        p -> new EarthWellBlock(p, Kind.GEOTHERMAL, false), EarthWellBlockEntity::new, castIron());
+    public static final Machine<EarthWellBlock, EarthWellBlockEntity> COMPRESSED_GEOTHERMAL_WELL = WorkshopMachines.register("compressed_geothermal_well",
+        p -> new EarthWellBlock(p, Kind.GEOTHERMAL, true), EarthWellBlockEntity::new, castIron());
 
     private static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
         DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
     public static final DeferredHolder<DisplaySource, EarthWellDisplaySource> WELL_DISPLAY =
         DISPLAY_SOURCES.register("earth_well", EarthWellDisplaySource::new);
+    /** Tank lines of every other Fluid Expansion III machine (chat 4). */
+    public static final DeferredHolder<DisplaySource, FluidMachineDisplaySource> MACHINE_DISPLAY =
+        DISPLAY_SOURCES.register("fluid_machine", FluidMachineDisplaySource::new);
 
     private Earth() {}
 
@@ -60,6 +68,8 @@ public final class Earth {
     public static void commonSetup() {
         DisplaySource.BY_BLOCK.add(AQUIFER_WELL.block().get(), WELL_DISPLAY.get());
         DisplaySource.BY_BLOCK.add(GEOTHERMAL_WELL.block().get(), WELL_DISPLAY.get());
+        DisplaySource.BY_BLOCK.add(COMPRESSED_AQUIFER_WELL.block().get(), WELL_DISPLAY.get());
+        DisplaySource.BY_BLOCK.add(COMPRESSED_GEOTHERMAL_WELL.block().get(), WELL_DISPLAY.get());
         // Geothermal Brine: Heated without a fuel (the brine is the heat), 8 mB per 60 ticks of work, 1 Salt per 500 mB.
         HeatExchangerFuel.register("geothermal_brine", HeatExchangerFuel.of(() -> Fluids3.GEOTHERMAL_BRINE.source().get()),
             HeatLevel.KINDLED, 8, ExpansionItems.SALT, 500);
@@ -69,11 +79,14 @@ public final class Earth {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AQUIFER_WELL.type().get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GEOTHERMAL_WELL.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_AQUIFER_WELL.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_GEOTHERMAL_WELL.type().get(), (be, side) -> be.fluidHandler());
         Water.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
-        List<ItemStack> items = new ArrayList<>(List.of(AQUIFER_WELL.stack(), GEOTHERMAL_WELL.stack()));
+        List<ItemStack> items = new ArrayList<>(List.of(AQUIFER_WELL.stack(), GEOTHERMAL_WELL.stack(), COMPRESSED_AQUIFER_WELL.stack(),
+            COMPRESSED_GEOTHERMAL_WELL.stack()));
         items.addAll(Water.tabItems());
         return items;
     }
