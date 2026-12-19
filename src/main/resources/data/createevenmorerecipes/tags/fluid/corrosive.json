@@ -91,6 +91,10 @@
     "createevenmorerecipes:spent_superacid",
     "createevenmorerecipes:flowing_spent_superacid",
     "createevenmorerecipes:ozone",
-    "createevenmorerecipes:flowing_ozone"
+    "createevenmorerecipes:flowing_ozone",
+    "createevenmorerecipes:charged_electrolyte",
+    "createevenmorerecipes:flowing_charged_electrolyte",
+    "createevenmorerecipes:discharged_electrolyte",
+    "createevenmorerecipes:flowing_discharged_electrolyte"
   ]
 }

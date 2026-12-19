@@ -25,6 +25,8 @@ public final class EarthJEI {
         com.more_recipes.even_more_recipes.fluids3.earth.Water.registerInfo((stack, id) -> info(registration, stack, id));
         // chat 2, Exotic Chemistry (its recipes are reacting / electrolyzing / polymerizing / frame recipes of other categories)
         com.more_recipes.even_more_recipes.fluids3.chem.Chem.registerInfo((stack, id) -> info(registration, stack, id));
+        // chat 3, Power and Thermal
+        com.more_recipes.even_more_recipes.fluids3.power.Power.registerInfo((stack, id) -> info(registration, stack, id));
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {}

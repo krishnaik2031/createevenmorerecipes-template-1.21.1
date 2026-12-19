@@ -61,7 +61,10 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
         new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.ANTIFREEZE.source().get(), ColdLevel.CHILLED,
             () -> ExpansionFluids.SPENT_COOLANT.source().get(), DRAIN),
         new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.LIQUID_HELIUM.source().get(), ColdLevel.CRYOGENIC,
-            () -> ExpansionFluids.HELIUM.source().get(), DRAIN * 4));
+            () -> ExpansionFluids.HELIUM.source().get(), DRAIN * 4),
+        // Fluid Expansion III (chat 3): the Heat Pump's Chilled Water comes back as Warm Water, which the Heat Pump heats with
+        new Cooling(() -> com.more_recipes.even_more_recipes.fluids3.Fluids3.CHILLED_WATER.source().get(), ColdLevel.CHILLED,
+            () -> com.more_recipes.even_more_recipes.fluids3.Fluids3.WARM_WATER.source().get(), DRAIN));
 
     /** What the plate is doing, for goggles. */
     public enum Status { IDLE, WORKING, OUTPUT_FULL }
