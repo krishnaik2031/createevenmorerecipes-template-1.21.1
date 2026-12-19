@@ -13957,5 +13957,13 @@
   "createevenmorerecipes.info.fluids3.ptfe_decor": "White PTFE (Teflon) decor: PTFE Sheet Blocks from four PTFE Sheets, four Tiles from four Sheet Blocks, then slabs and stairs.",
   "createevenmorerecipes.display_source.fluid_machine": "Fluid machine tanks",
   "createevenmorerecipes.display_source.fluid_machine.empty": "Tank %1$s: empty",
-  "createevenmorerecipes.display_source.fluid_machine.tank": "Tank %1$s: %2$s %3$s / %4$s mB"
+  "createevenmorerecipes.display_source.fluid_machine.tank": "Tank %1$s: %2$s %3$s / %4$s mB",
+  "advancements.createevenmorerecipes.fluids3.compressed_twin.title": "An Eighth of the Space",
+  "advancements.createevenmorerecipes.fluids3.compressed_twin.description": "Place the Compressed twin of an Earth, Chemistry or Power machine: 8x the tanks and flow",
+  "advancements.createevenmorerecipes.fluids3.rain_barrel.title": "Barrel of Rain",
+  "advancements.createevenmorerecipes.fluids3.rain_barrel.description": "Place a Rain Barrel, the Compressed Rain Catcher",
+  "advancements.createevenmorerecipes.fluids3.valve_wheel.title": "Hand on the Valve",
+  "advancements.createevenmorerecipes.fluids3.valve_wheel.description": "Place a Valve Wheel",
+  "advancements.createevenmorerecipes.fluids3.ptfe_tiles.title": "Spotless",
+  "advancements.createevenmorerecipes.fluids3.ptfe_tiles.description": "Craft PTFE Tiles from PTFE Sheet Blocks"
 }

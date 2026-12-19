@@ -56,6 +56,14 @@ TREE = [
     ("redox_charger", "root", "place", "redox_charger", "task", "Charging Up", "Place a Redox Charger and spin it"),
     ("redox_discharger", "redox_charger", "place", "redox_discharger", "task", "Flow Battery", "Place a Redox Discharger beside a Redox Charger"),
     ("charged_electrolyte", "redox_charger", "own", "charged_electrolyte_bucket", "goal", "Portable Power", "Hold a bucket of Charged Electrolyte"),
+    # Chat 4: Compressed twins, Rain Barrel, decor
+    ("compressed_twin", "root", "place", ["compressed_hydro_turbine", "compressed_binary_cycle_turbine", "compressed_redox_discharger",
+                                          "compressed_redox_charger", "compressed_heat_pump", "compressed_atmospheric_water_generator",
+                                          "compressed_ozone_generator", "compressed_aquifer_well", "compressed_geothermal_well"],
+     "goal", "An Eighth of the Space", "Place the Compressed twin of an Earth, Chemistry or Power machine: 8x the tanks and flow"),
+    ("rain_barrel", "rain_catcher", "place", "rain_barrel", "task", "Barrel of Rain", "Place a Rain Barrel, the Compressed Rain Catcher"),
+    ("valve_wheel", "root", "place", "valve_wheel", "task", "Hand on the Valve", "Place a Valve Wheel"),
+    ("ptfe_tiles", "ptfe_sheet", "own", "ptfe_tiles", "task", "Spotless", "Craft PTFE Tiles from PTFE Sheet Blocks"),
 ]
 
 
