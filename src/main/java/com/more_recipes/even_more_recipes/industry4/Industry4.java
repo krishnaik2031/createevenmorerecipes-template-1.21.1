@@ -94,6 +94,25 @@ public final class Industry4 {
     public static final DeferredItem<Item> CERTIFIED_TITANIUM_FORGING =
         CreateEvenMoreRecipes.ITEMS.registerSimpleItem("certified_titanium_forging");
 
+    // ---- Chat 5: Titanium (Anodizing Bath, Plate Heat Exchanger, EDM) and Blazesteel (Radiant Heat Wall, Soaking Pit)
+    /** Anodizing Bath: a Titanium Sheet with a hard oxide skin. */
+    public static final DeferredItem<Item> ANODIZED_TITANIUM_SHEET = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("anodized_titanium_sheet");
+    /** Anodizing Bath: a Titanium Tube with a hard oxide skin. */
+    public static final DeferredItem<Item> ANODIZED_TITANIUM_TUBE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("anodized_titanium_tube");
+    /** Plate Heat Exchanger: Anodized Sheets, gaskets, a port tube and a clamp spring, pressure-tested. */
+    public static final DeferredItem<Item> STACKED_PLATE_PACK = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("stacked_plate_pack");
+    /** Radiant Heat Wall: a Stacked Plate Pack brazed solid. */
+    public static final DeferredItem<Item> BRAZED_PLATE_PACK = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("brazed_plate_pack");
+    /** EDM: a Certified Titanium Forging eroded into a hardened die insert. */
+    public static final DeferredItem<Item> FORGING_DIE_INSERT = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("forging_die_insert");
+    /** EDM: a Titanium Carbide Bushing eroded into a nozzle too hard to cut. */
+    public static final DeferredItem<Item> SPARK_CUT_NOZZLE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("spark_cut_nozzle");
+    /** Soaking Pit: a Steel Ingot heated through evenly. */
+    public static final DeferredItem<Item> SOAKED_STEEL_BILLET = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("soaked_steel_billet");
+    /** Soaking Pit: a Carbon Steel Ingot heated through evenly. */
+    public static final DeferredItem<Item> SOAKED_CARBON_STEEL_BILLET =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("soaked_carbon_steel_billet");
+
     /** Molten Carbon Steel (90 mB = 1 ingot): remelts from ingots, casts in the Slag Molds. */
     public static final OreProcessing.Slurry MOLTEN_CARBON_STEEL = OreProcessing.molten("molten_carbon_steel", 0xFF5A6E96);
 
@@ -167,6 +186,12 @@ public final class Industry4 {
             CERTIFIED_STEEL_TUBE, CERTIFIED_CAST_IRON_HOUSING, CERTIFIED_TITANIUM_FORGING);
     }
 
+    /** The chat 5 parts of the Titanium and Blazesteel machines, in tab order (also the JEI info page's items). */
+    public static List<DeferredItem<Item>> heavyParts() {
+        return List.of(ANODIZED_TITANIUM_SHEET, ANODIZED_TITANIUM_TUBE, STACKED_PLATE_PACK, BRAZED_PLATE_PACK, FORGING_DIE_INSERT,
+            SPARK_CUT_NOZZLE, SOAKED_STEEL_BILLET, SOAKED_CARBON_STEEL_BILLET);
+    }
+
     /** The chain's intermediates and the machine parts, then the machines (base then Compressed, per kind). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
@@ -177,6 +202,8 @@ public final class Industry4 {
         for (DeferredItem<Item> part : castIronParts())
             items.add(part.toStack());
         for (DeferredItem<Item> part : steelLineParts())
+            items.add(part.toStack());
+        for (DeferredItem<Item> part : heavyParts())
             items.add(part.toStack());
         for (Industry4Kind kind : Industry4Kind.values()) {
             items.add(MACHINES.get(kind).stack());

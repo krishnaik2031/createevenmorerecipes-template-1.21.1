@@ -41,7 +41,12 @@
               "createevenmorerecipes:compressed_shot_peening_cabinet",
               "createevenmorerecipes:compressed_tube_mill",
               "createevenmorerecipes:compressed_ultrasonic_flaw_detector",
-              "createevenmorerecipes:compressed_isothermal_forge"
+              "createevenmorerecipes:compressed_isothermal_forge",
+              "createevenmorerecipes:compressed_anodizing_bath",
+              "createevenmorerecipes:compressed_plate_heat_exchanger",
+              "createevenmorerecipes:compressed_electrical_discharge_machine",
+              "createevenmorerecipes:compressed_radiant_heat_wall",
+              "createevenmorerecipes:compressed_soaking_pit"
             ]
           }
         ]

@@ -16,6 +16,9 @@ steel_line: Wire Drawing Bench (1,2,2) with a tank south of it (1,2,4) piped in 
 (5,2,2) with a tank (5,2,4) piped in at (5,2,3), all turned from below.
 inspection: Ultrasonic Flaw Detector (1,2,2) with a tank (1,2,4) piped in at (1,2,3), turned from below; the Isothermal Forge (4,2,2)
 on a Superheated Blaze Burner, turned from the top.
+titanium_line: Anodizing Bath (1,2,2), Plate Heat Exchanger (3,2,2) and Electrical Discharge Machine (5,2,2), each with a tank
+south of it (x,2,4) piped in at (x,2,3), turned from below.
+blazesteel_line: Radiant Heat Wall (1,2,2) and Soaking Pit (4,2,2) on Superheated Blaze Burners, turned from the top.
 """
 
 from gen_ponder_structures import Structure, motor, ours, pipe, tank
@@ -106,4 +109,19 @@ def inspection():
     return s
 
 
-STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing, steel_line, inspection]
+def titanium_line():
+    s = Structure("industry4/titanium_line", 7, 5, 5)
+    _tanked(s, 1, "anodizing_bath")
+    _tanked(s, 3, "plate_heat_exchanger")
+    _tanked(s, 5, "electrical_discharge_machine")
+    return s
+
+
+def blazesteel_line():
+    s = Structure("industry4/blazesteel_line", 7, 5, 5)
+    _on_burner(s, 1, 2, ours("radiant_heat_wall"), "seething")
+    _on_burner(s, 4, 2, ours("soaking_pit"), "seething")
+    return s
+
+
+STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing, steel_line, inspection, titanium_line, blazesteel_line]

@@ -42,6 +42,7 @@ CARBON = ramp((18, 22, 34), (60, 76, 108), (154, 174, 206))
 DARK = ramp((10, 12, 18), (34, 40, 56), (96, 110, 138))
 CAST = ramp((24, 24, 28), (80, 80, 88), (170, 170, 180))  # graphite grey, the Foundry's Cast Iron look
 STEEL = ramp((34, 36, 42), (112, 116, 126), (198, 202, 212))  # plain steel grey
+BLAZE = ramp((42, 16, 10), (146, 58, 30), (244, 168, 96))  # Blazesteel's scorched red-orange
 
 # id -> (name, casing ramp, accent rgb, top-centre ingredient of the base recipe, summary, condition, behaviour)
 MACHINES = {
@@ -153,16 +154,45 @@ MACHINES = {
         "Forges a _Titanium Ingot_ under _Argon_ or Molten Salt in a hot die into a _Titanium Forging_.",
         "When powered from the top, with a Superheated block below",
         "_Argon_ is cleaner, _Molten Salt_ faster. Without heat nothing runs and nothing is used."),
+    # ---- chat 5: Titanium (Titanium Casing) and Blazesteel (Blazesteel sheet blocks, Carbon Steel gears, Titanium Casing)
+    "anodizing_bath": (
+        "Anodizing Bath", TITANIUM, (170, 110, 240), {"item": "create:basin"},
+        "Anodizes _Titanium Sheets_ and _Tubes_ in an acid electrolyte into hard, coloured _Anodized_ parts.",
+        "When powered from below",
+        "_Phosphoric Acid_ anodizes faster than Sulfuric Acid. Takes the acid from pipes. Set the _filter_ to pick sheet or tube. Anodizes up to _2 parts_ per cycle."),
+    "plate_heat_exchanger": (
+        "Plate Heat Exchanger", TITANIUM, (90, 190, 255), {"item": f"{MOD}:heat_exchanger"},
+        "Stacks _Anodized Titanium Sheets_ between gaskets with a port tube and a clamp spring into a _Stacked Plate Pack_, pressure-tested with a fluid.",
+        "When powered from below",
+        "_Coolant_ tests twice as fast as water. Takes the fluid from pipes."),
+    "electrical_discharge_machine": (
+        "Electrical Discharge Machine", TITANIUM, (120, 255, 240), {"item": f"{MOD}:electrolyzer"},
+        "Spark-erodes parts too hard to cut: a _Certified Titanium Forging_ into a _Forging Die Insert_, a _Titanium Carbide Bushing_ into a _Spark-Cut Nozzle_.",
+        "When powered from below",
+        "Runs in a bath of _Distilled Water_, or Base Oil at twice the speed, from pipes. Set the _filter_ to pick the product. Erodes up to _2 parts_ per cycle."),
+    "radiant_heat_wall": (
+        "Radiant Heat Wall", BLAZE, (255, 150, 50), {"item": "create:blaze_burner"},
+        "Braze _Stacked Plate Packs_ solid into _Brazed Plate Packs_ with a Brazing Alloy or Silicon Bronze sheet, in the glow of a wall of heat.",
+        "When powered from the top, with a Superheated block below",
+        "Brazes up to _4 packs_ per cycle. Silicon Bronze is faster. Without heat nothing runs and nothing is used."),
+    "soaking_pit": (
+        "Soaking Pit", BLAZE, (255, 100, 40), {"item": f"{MOD}:extreme_blaze_burner"},
+        "Soaks _Steel_ and _Carbon Steel Ingots_ in a Superheated pit until they are hot all the way through into _Soaked Billets_.",
+        "When powered from the top, with a Superheated block below",
+        "Soaks up to _4 ingots_ per cycle. Without heat nothing runs and nothing is used."),
 }
 KINDS = list(MACHINES)
 CHAT1 = ("vacuum_arc_remelter", "cementation_furnace", "quench_temper_line", "rail_mill")
 CHAT3 = ("core_oven", "sand_reclaimer", "pattern_shop_bench", "casting_conveyor", "belt_grinder", "drill_press")
 CHAT4_STEEL = ("wire_drawing_bench", "shot_peening_cabinet", "tube_mill", "ultrasonic_flaw_detector")
-HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "core_oven", "isothermal_forge")
+CHAT5_TITANIUM = ("anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine")
+CHAT5_BLAZESTEEL = ("radiant_heat_wall", "soaking_pit")
+HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "core_oven", "isothermal_forge",
+          "radiant_heat_wall", "soaking_pit")
 # Industry4Kind.tankMb > 0
 TANKED = ("vacuum_arc_remelter", "quench_temper_line", "edge_grinder", "wire_rope_walk", "case_hardening_bath", "gun_barrel_drill",
           "core_oven", "sand_reclaimer", "casting_conveyor", "drill_press", "wire_drawing_bench", "tube_mill",
-          "ultrasonic_flaw_detector", "isothermal_forge")
+          "ultrasonic_flaw_detector", "isothermal_forge", "anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine")
 # kind -> (recipe dir, JEI title)
 RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Remelting"),
                 "cementation_furnace": ("cementation", "Cementation"),
@@ -184,13 +214,20 @@ RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Reme
                 "shot_peening_cabinet": ("shot_peening", "Shot Peening"),
                 "tube_mill": ("tube_rolling", "Tube Rolling"),
                 "ultrasonic_flaw_detector": ("flaw_detection", "Flaw Detection"),
-                "isothermal_forge": ("isothermal_forging", "Isothermal Forging")}
+                "isothermal_forge": ("isothermal_forging", "Isothermal Forging"),
+                "anodizing_bath": ("anodizing", "Anodizing"),
+                "plate_heat_exchanger": ("plate_stacking", "Plate Stacking"),
+                "electrical_discharge_machine": ("spark_erosion", "Spark Erosion"),
+                "radiant_heat_wall": ("radiant_heating", "Radiant Heating"),
+                "soaking_pit": ("soaking", "Soaking")}
 # chat 2: the part 2 of which go into the kind's Compressed twin (instead of the bolts the chat 1 twins take)
 SIGNATURE = {"rebar_mill": "case_hardened_gear", "spring_coiler": "heavy_coil_spring", "edge_grinder": "carbon_steel_saw_blade",
              "wire_rope_walk": "wire_rope", "case_hardening_bath": "case_hardened_bearing_race",
              "gun_barrel_drill": "carbon_steel_blade", "wire_drawing_bench": "fine_steel_wire",
              "shot_peening_cabinet": "peened_steel_gear", "tube_mill": "steel_tube", "ultrasonic_flaw_detector": "certified_steel_tube",
-             "isothermal_forge": "titanium_forging"} | {k: "machined_cast_iron_housing" for k in CHAT3}
+             "isothermal_forge": "titanium_forging", "anodizing_bath": "anodized_titanium_sheet",
+             "plate_heat_exchanger": "stacked_plate_pack", "electrical_discharge_machine": "forging_die_insert",
+             "radiant_heat_wall": "brazed_plate_pack", "soaking_pit": "soaked_carbon_steel_billet"} | {k: "machined_cast_iron_housing" for k in CHAT3}
 # Industry IV chat 2 parts: id -> name
 PARTS = {"rebar": "Rebar", "heavy_coil_spring": "Heavy Coil Spring", "carbon_steel_blade": "Carbon Steel Blade",
          "carbon_steel_saw_blade": "Carbon Steel Saw Blade", "wire_rope": "Wire Rope", "case_hardened_gear": "Case-Hardened Gear",
@@ -204,6 +241,11 @@ STEEL_PARTS = {"fine_steel_wire": "Fine Steel Wire", "peened_steel_gear": "Peene
                "steel_tube": "Steel Tube", "titanium_tube": "Titanium Tube", "titanium_forging": "Titanium Forging",
                "certified_steel_tube": "Certified Steel Tube", "certified_cast_iron_housing": "Certified Cast Iron Housing",
                "certified_titanium_forging": "Certified Titanium Forging"}
+# Industry IV chat 5 parts (Titanium and Blazesteel machines): id -> name
+HEAVY_PARTS = {"anodized_titanium_sheet": "Anodized Titanium Sheet", "anodized_titanium_tube": "Anodized Titanium Tube",
+               "stacked_plate_pack": "Stacked Plate Pack", "brazed_plate_pack": "Brazed Plate Pack",
+               "forging_die_insert": "Forging Die Insert", "spark_cut_nozzle": "Spark-Cut Nozzle",
+               "soaked_steel_billet": "Soaked Steel Billet", "soaked_carbon_steel_billet": "Soaked Carbon Steel Billet"}
 # UtilityMetal ids (utility_alloys/materials/UtilityMetal.java): rods and springs of each, gated/ tags for all of them
 UTILITY_METALS = ("wrought_iron", "pewter", "babbitt_metal", "brazing_alloy", "silicon_bronze", "spring_steel", "tool_steel",
                   "ferrosilicon", "nichrome", "invar", "constantan", "titanium_carbide", "ductile_iron", "gunmetal",
@@ -371,6 +413,47 @@ def machine_models(kind_id: str):
                                  box([7, 12, 7], [9, 13, 9], "#casing", name="ram"),
                                  box([2, 8, 7], [4, 11, 9], "#casing", name="heater_w"),
                                  box([12, 8, 7], [14, 11, 9], "#casing", name="heater_e")],
+            # an open electrolyte tank with a rack of plates hanging in it and two busbars on top
+            "anodizing_bath": [box([3, 5, 3], [13, 6, 13], "#casing", name="floor"),
+                               box([3, 6, 3], [13, 10, 4], "#casing", name="wall_n"),
+                               box([3, 6, 12], [13, 10, 13], "#casing", name="wall_s"),
+                               box([3, 6, 4], [4, 10, 12], "#casing", name="wall_w"),
+                               box([12, 6, 4], [13, 10, 12], "#casing", name="wall_e"),
+                               box([4, 6, 4], [12, 9, 12], "#panel", name="bath"),
+                               box([5, 9, 6], [6, 13, 10], "#casing", name="plate_a"),
+                               box([10, 9, 6], [11, 13, 10], "#casing", name="plate_b"),
+                               box([4, 12, 7], [12, 13, 9], "#casing", name="busbar")],
+            # a stack of thin plates between two frame plates, with four tie rods and a port on each side
+            "plate_heat_exchanger": [box([4, 5, 4], [12, 6, 12], "#casing", name="frame_bottom")]
+                                    + [box([5, 6 + i, 5], [11, 7 + i, 11], "#panel", name=f"plate{i}") for i in (0, 2, 4)]
+                                    + [box([5, 7 + i, 5], [11, 8 + i, 11], "#casing", name=f"gasket{i}") for i in (0, 2, 4)]
+                                    + [box([4, 12, 4], [12, 13, 12], "#casing", name="frame_top"),
+                                       box([2, 7, 7], [5, 9, 9], "#casing", name="port_w"),
+                                       box([11, 7, 7], [14, 9, 9], "#casing", name="port_e"),
+                                       box([4, 6, 4], [5, 12, 5], "#casing", name="rod_a"),
+                                       box([11, 6, 11], [12, 12, 12], "#casing", name="rod_b")],
+            # a work tank with the part in it, an electrode head above and a power box on the side
+            "electrical_discharge_machine": [box([3, 5, 4], [13, 8, 12], "#panel", name="tank"),
+                                             box([6, 8, 7], [10, 9, 9], "#casing", name="workpiece"),
+                                             box([7, 9, 7], [9, 12, 9], "#casing", name="electrode"),
+                                             box([5, 12, 5], [11, 13, 11], "#casing", name="head"),
+                                             box([11, 8, 4], [13, 12, 8], "#panel", name="power_box"),
+                                             box([3, 8, 4], [5, 13, 6], "#casing", name="column")],
+            # a tall radiant panel wall with a frame and three glowing rows
+            "radiant_heat_wall": [box([2, 5, 10], [14, 13, 12], "#casing", name="frame"),
+                                  box([3, 6, 9], [13, 8, 10], "#panel", name="row0"),
+                                  box([3, 8, 9], [13, 10, 10], "#panel", name="row1"),
+                                  box([3, 10, 9], [13, 12, 10], "#panel", name="row2"),
+                                  box([2, 5, 6], [4, 13, 10], "#casing", name="side_w"),
+                                  box([12, 5, 6], [14, 13, 10], "#casing", name="side_e"),
+                                  box([5, 5, 6], [11, 7, 9], "#casing", name="shelf")],
+            # a sunken pit with a heavy lid slid half open and ingots standing in the glow
+            "soaking_pit": [box([3, 5, 3], [13, 7, 13], "#casing", name="rim"),
+                            box([4, 7, 4], [12, 9, 12], "#panel", name="glow"),
+                            box([4, 9, 4], [12, 11, 9], "#casing", name="lid"),
+                            box([5, 9, 10], [6, 12, 11], "#casing", name="ingot_a"),
+                            box([7, 9, 10], [8, 12, 11], "#casing", name="ingot_b"),
+                            box([9, 9, 10], [10, 12, 11], "#casing", name="ingot_c")],
         }[kind_id]
         if compressed:
             for i, (x, z) in enumerate([(0.5, 0.5), (14.5, 0.5), (0.5, 14.5), (14.5, 14.5)]):
@@ -407,9 +490,10 @@ def machines():
         name, casing_ramp, accent, centre, summary, cond, behaviour = MACHINES[kind_id]
         machine_textures(kind_id, casing_ramp, accent)
         machine_models(kind_id)
-        titanium = kind_id == "vacuum_arc_remelter"
-        metal = ("titanium" if titanium or kind_id == "isothermal_forge" else "cast_iron" if kind_id in CHAT3
+        metal = ("titanium" if kind_id in ("vacuum_arc_remelter", "isothermal_forge") + CHAT5_TITANIUM
+                 else "blazesteel" if kind_id in CHAT5_BLAZESTEEL else "cast_iron" if kind_id in CHAT3
                  else "steel" if kind_id in CHAT4_STEEL else "carbon_steel")
+        gear_metal = "carbon_steel" if metal == "blazesteel" else metal  # no Blazesteel gear exists
         for compressed in (False, True):
             mid = f"compressed_{kind_id}" if compressed else kind_id
             write_json(DATA / "loot_table" / "blocks" / f"{mid}.json", {
@@ -424,7 +508,7 @@ def machines():
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["GMG", "SXS", "BSB"],
                           "key": {"S": {"item": m(f"{metal}_sheet_block")}, "X": {"item": m(kind_id)},
-                                  "M": {"item": m("thermal_mechanism")}, "G": {"tag": f"{MOD}:gated/gears/{metal}"},
+                                  "M": {"item": m("thermal_mechanism")}, "G": {"tag": f"{MOD}:gated/gears/{gear_metal}"},
                                   "B": corner},
                           "result": {"count": 1, "id": m(mid)}}
             else:
@@ -432,13 +516,14 @@ def machines():
                 # are Titanium machines like the Remelter; the Rail Mill and every later kind need Carbon Steel.
                 metal_base = ("cast_iron" if kind_id in CHAT3 else "steel" if kind_id in CHAT4_STEEL
                               else "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" or kind_id == "isothermal_forge"
-                              else "carbon_steel")
+                              or kind_id in CHAT5_TITANIUM else "blazesteel" if kind_id in CHAT5_BLAZESTEEL else "carbon_steel")
                 casing = ("create:brass_casing" if kind_id in CHAT3 else m("steel_casing") if kind_id in CHAT4_STEEL
                           else m("titanium_casing"))
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["BRB", "GMG", "BCB"],
                           "key": {"B": {"item": m(f"{metal_base}_sheet_block")}, "R": centre,
-                                  "G": {"tag": f"{MOD}:gated/gears/{metal_base}"}, "M": {"item": m("thermal_mechanism")},
+                                  "G": {"tag": f"{MOD}:gated/gears/{'carbon_steel' if metal_base == 'blazesteel' else metal_base}"},
+                                  "M": {"item": m("thermal_mechanism")},
                                   "C": {"item": casing}},
                           "result": {"count": 1, "id": m(mid)}}
             write_json(REC / "crafting" / "industry4" / f"{mid}.json", recipe)
@@ -537,6 +622,7 @@ def parts():
         LANG[f"item.{MOD}.{i}"] = name
     cast_parts()
     steel_parts()
+    heavy_parts()
     # The Formwork's rebar slot (FormworkBlockEntity.REBAR) takes a Steel Rod or a Rebar.
     write_json(DATA / "tags" / "item" / "rebar.json", {"replace": False, "values": [f"#{MOD}:gated/rods/steel", m("rebar")]})
 
@@ -659,6 +745,76 @@ def steel_parts():
         LANG[f"item.{MOD}.{i}"] = name
 
 
+def heavy_parts():
+    """Chat 5 parts: anodized titanium, the plate packs, the EDM parts and the soaked billets."""
+    import math
+    from PIL import Image
+
+    def src(name):
+        return Image.open(TEXTURES / f"item/{name}.png").convert("RGBA")
+
+    anodized = ramp((30, 16, 70), (110, 70, 190), (120, 230, 230))  # the purple-to-teal of a thin oxide film
+    save_texture("item/anodized_titanium_sheet", recolour(src("titanium_sheet"), anodized))
+    save_texture("item/anodized_titanium_tube", recolour(src("scope_tube"), anodized))
+
+    def pack(braze):
+        img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        px = img.load()
+        for i, y in enumerate(range(3, 14)):  # alternating plates and gaskets
+            plate = i % 2 == 0
+            for x in range(2, 14):
+                if plate:
+                    t = 0.45 + 0.4 * (7.5 - x) / 12
+                    px[x, y] = _blend(anodized, max(0.0, min(1.0, t)))
+                else:
+                    px[x, y] = (22, 22, 26, 255)
+        for y in range(3, 14):  # the clamp plates, top and bottom, and the tie rods
+            px[2, y] = px[13, y] = _blend(TITANIUM, 0.3 if y % 2 else 0.6)
+        for x in range(2, 14):
+            px[x, 3] = px[x, 13] = _blend(TITANIUM, 0.85)
+        if braze:  # the brazed seams: a bright gold bead on every gasket line and a glint on the end
+            for i, y in enumerate(range(3, 14)):
+                if i % 2 == 1:
+                    for x in range(2, 14):
+                        px[x, y] = (214, 168, 70, 255) if (x + y) % 3 else (250, 220, 130, 255)
+        return img
+
+    save_texture("item/stacked_plate_pack", pack(False))
+    save_texture("item/brazed_plate_pack", pack(True))
+
+    die = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = die.load()
+    for y in range(3, 14):
+        for x in range(2, 14):
+            px[x, y] = _blend(TITANIUM, max(0.0, min(1.0, 0.5 + 0.35 * (7.5 - x - (y - 8)) / 14)))
+    for y in range(6, 11):  # the eroded cavity: a stepped pocket with a bright rim
+        for x in range(5, 11):
+            px[x, y] = (12, 14, 20, 255) if 6 < y < 10 and 5 < x < 10 else _blend(TITANIUM, 1.0)
+    for x, y in ((3, 4), (12, 12), (12, 4), (3, 12)):  # the spark pits on the corners
+        px[x, y] = (120, 255, 240, 255)
+    save_texture("item/forging_die_insert", die)
+
+    nozzle = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = nozzle.load()
+    carbide = ramp((16, 18, 24), (70, 78, 96), (170, 184, 204))
+    for y in range(2, 15):  # a cone narrowing to the throat at the bottom
+        half = 6 - (y - 2) * 4 // 13
+        for x in range(8 - half, 8 + half):
+            px[x, y] = _blend(carbide, max(0.0, min(1.0, 0.55 + 0.4 * (7.5 - x) / 7)))
+    for y in range(2, 15):  # the bore
+        px[7, y] = px[8, y] = (6, 8, 12, 255)
+    for x, y in ((4, 4), (11, 6), (5, 9)):  # a few spark-erosion pits
+        px[x, y] = (120, 255, 240, 255)
+    save_texture("item/spark_cut_nozzle", nozzle)
+
+    glow = ramp((72, 22, 10), (214, 84, 32), (255, 226, 150))  # a billet soaked through: the whole bar glows orange
+    save_texture("item/soaked_steel_billet", recolour(src("steel_ingot"), glow))
+    save_texture("item/soaked_carbon_steel_billet", recolour(src("carbon_steel_ingot"), ramp((60, 14, 14), (190, 60, 40), (255, 190, 130))))
+    for i, name in HEAVY_PARTS.items():
+        write_json(ASSETS / "models" / "item" / f"{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}})
+        LANG[f"item.{MOD}.{i}"] = name
+
+
 # ---------------------------------------------------------------- recipes
 
 def proc(rtype, ingredients, results, time=None, heat=None):
@@ -711,7 +867,7 @@ def machine_recipes():
             "metal_girder": (tag("c:plates/iron") + item("create:andesite_alloy"), [out("create:metal_girder", 4)], 60, None),
             "steel_girder": (tag(f"{MOD}:gated/plates/steel", 2) + tag(steel, 2), [out(m("steel_girder"))], 100, None),
         },
-    } | chat2_recipes() | chat3_recipes() | chat4_recipes()
+    } | chat2_recipes() | chat3_recipes() | chat4_recipes() | chat5_recipes()
 
 
 def cooled(entries, name, ings, res, time, fluids, heat=None):
@@ -815,6 +971,29 @@ def chat4_recipes():
             "isothermal_forging": forge}
 
 
+def chat5_recipes():
+    """Titanium (Anodizing Bath, Plate Heat Exchanger, EDM) and Blazesteel (Radiant Heat Wall, Soaking Pit). Every product is a
+    new part no Salvager price or Fabrication ratio knows, 1:1 or fewer, and nothing gives metal back."""
+    sheet, tube = m("anodized_titanium_sheet"), m("anodized_titanium_tube")
+    stacked, brazed = m("stacked_plate_pack"), m("brazed_plate_pack")
+    anodize = {}
+    acids = ((m("sulfuric_acid"), 25, 1.0), (m("phosphoric_acid"), 25, 0.6))
+    cooled(anodize, "anodized_titanium_sheet", g("plates", "titanium"), [out(sheet)], 200, acids)
+    cooled(anodize, "anodized_titanium_tube", item(m("titanium_tube")), [out(tube)], 240, acids)
+    stack = {}
+    cooled(stack, "stacked_plate_pack", item(sheet, 4) + item(m("rubber_gasket"), 2) + item(m("titanium_tube")), [out(stacked)], 240,
+           (("minecraft:water", 25, 1.0), (m("coolant"), 25, 0.5)))
+    spark = {}
+    dielectrics = ((m("distilled_water"), 10, 1.0), (m("base_oil"), 5, 0.5))
+    cooled(spark, "forging_die_insert", item(m("certified_titanium_forging")), [out(m("forging_die_insert"))], 240, dielectrics)
+    cooled(spark, "spark_cut_nozzle", g("bushings", "titanium_carbide"), [out(m("spark_cut_nozzle"))], 200, dielectrics)
+    radiant = {"brazed_plate_pack_brazing_alloy": (item(stacked) + g("plates", "brazing_alloy"), [out(brazed)], 300, "superheated"),
+               "brazed_plate_pack_silicon_bronze": (item(stacked) + g("plates", "silicon_bronze"), [out(brazed)], 200, "superheated")}
+    soak = {"soaked_steel_billet": (g("ingots", "steel"), [out(m("soaked_steel_billet"))], 300, "superheated"),
+            "soaked_carbon_steel_billet": (g("ingots", "carbon_steel"), [out(m("soaked_carbon_steel_billet"))], 400, "superheated")}
+    return {"anodizing": anodize, "plate_stacking": stack, "spark_erosion": spark, "radiant_heating": radiant, "soaking": soak}
+
+
 def check_inputs():
     """Every tag and item a recipe here names exists (a typo would only show as an empty JEI slot)."""
     missing = []
@@ -827,7 +1006,7 @@ def check_inputs():
                         missing.append(ing["tag"])
             for r in res:
                 ns, path = r["id"].split(":")
-                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
+                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and path not in HEAVY_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
                     missing.append(r["id"])
     if missing:
         sys.exit("gen_industry4: missing tags/items: " + ", ".join(sorted(set(missing))))
@@ -912,6 +1091,18 @@ def advancements():
     adv("certified", "certified_steel_tube", "Passed Inspection",
         "Scan a part in an Ultrasonic Flaw Detector into a Certified part.",
         ["certified_steel_tube", "certified_cast_iron_housing", "certified_titanium_forging"], parent="steel_tube", frame="goal")
+
+    # chat 5: Titanium and Blazesteel machines
+    adv("anodized", "anodized_titanium_sheet", "Colour Theory", "Anodize a Titanium Sheet or Tube in an Anodizing Bath.",
+        ["anodized_titanium_sheet", "anodized_titanium_tube"], parent="titanium_forging")
+    adv("stacked_pack", "stacked_plate_pack", "Stack Overflow", "Stack a Plate Pack in a Plate Heat Exchanger.",
+        ["stacked_plate_pack"], parent="anodized")
+    adv("brazed_pack", "brazed_plate_pack", "Fully Brazed", "Braze a Stacked Plate Pack solid in a Radiant Heat Wall.",
+        ["brazed_plate_pack"], parent="stacked_pack", frame="goal")
+    adv("die_insert", "forging_die_insert", "Spark of Genius", "Erode a Forging Die Insert or Spark-Cut Nozzle in an Electrical Discharge Machine.",
+        ["forging_die_insert", "spark_cut_nozzle"], parent="certified")
+    adv("soaked", "soaked_carbon_steel_billet", "Heat Soaked", "Soak a Steel or Carbon Steel Ingot through in a Soaking Pit.",
+        ["soaked_steel_billet", "soaked_carbon_steel_billet"], parent="carbon_steel")
 
 
 # ---------------------------------------------------------------- JEI info
@@ -1022,6 +1213,33 @@ def info4():
         "Certified Cast Iron Housing and Titanium Forging are for later Industry IV machines.")
 
 
+def info5():
+    LANG[f"{MOD}.info.industry4.anodizing_bath"] = (
+        "The Anodizing Bath takes acid from pipes. It anodizes a Titanium Sheet into an Anodized Titanium Sheet (10 s with 25 mB of "
+        "Sulfuric Acid, 6 s with Phosphoric Acid) and a Titanium Tube into an Anodized Titanium Tube (12 s, 7 s), up to 2 per "
+        "cycle, times at 16 RPM. Set the filter to pick sheet or tube.")
+    LANG[f"{MOD}.info.industry4.plate_heat_exchanger"] = (
+        "The Plate Heat Exchanger stacks 4 Anodized Titanium Sheets, 2 Rubber Gaskets and a Titanium Tube into a Stacked Plate "
+        "Pack, pressure-tested with 25 mB of Water (12 s) or Coolant (6 s) from pipes, time at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.electrical_discharge_machine"] = (
+        "The Electrical Discharge Machine erodes parts too hard to cut in a bath of 10 mB of Distilled Water (12 s) or 5 mB of "
+        "Base Oil (6 s): a Certified Titanium Forging into a Forging Die Insert, a Titanium Carbide Bushing into a Spark-Cut "
+        "Nozzle (10 s, 5 s). Up to 2 per cycle; set the filter to pick the product.")
+    LANG[f"{MOD}.info.industry4.radiant_heat_wall"] = (
+        "The Radiant Heat Wall needs Superheated heat below. It brazes a Stacked Plate Pack with a Brazing Alloy Sheet (15 s) or a "
+        "Silicon Bronze Sheet (10 s) into a Brazed Plate Pack, up to 4 per cycle, times at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.soaking_pit"] = (
+        "The Soaking Pit needs Superheated heat below. It soaks a Steel Ingot (15 s) or a Carbon Steel Ingot (20 s) through into a "
+        "Soaked Steel or Carbon Steel Billet, one for one, up to 4 per cycle, times at 16 RPM. Nothing turns a billet back.")
+    LANG[f"{MOD}.info.industry4.heavy_parts"] = (
+        "Parts of the Titanium and Blazesteel machines. Anodized Titanium Sheets (Anodizing Bath) stack into a Stacked Plate Pack "
+        "(Plate Heat Exchanger), which the Radiant Heat Wall brazes into a Brazed Plate Pack. The Electrical Discharge Machine "
+        "erodes Forging Die Inserts and Spark-Cut Nozzles, and the Soaking Pit makes Soaked Billets. Anodized Titanium Sheet, "
+        "Stacked Plate Pack, Forging Die Insert, Brazed Plate Pack and Soaked Carbon Steel Billet go 2 at a time into the "
+        "Compressed twin of the machine that makes them. Anodized Tube, Spark-Cut Nozzle and Soaked Steel Billet are for later "
+        "Industry IV machines.")
+
+
 def write_lang():
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang_add.py"), "-f", "-"],
                    input=json.dumps(LANG), text=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -1036,6 +1254,7 @@ def main():
     info()
     info3()
     info4()
+    info5()
     write_lang()
     print(f"Generated Industry IV: {len(KINDS) * 2} machines, {sum(len(v) for v in machine_recipes().values())} machine recipes, "
           f"{len(LANG)} lang keys.")
