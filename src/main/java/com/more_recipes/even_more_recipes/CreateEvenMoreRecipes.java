@@ -646,6 +646,7 @@ public class CreateEvenMoreRecipes {
         // Transportation and Storage update: tiered chutes, funnels, tunnels, belts, vaults, depots
         com.more_recipes.even_more_recipes.transport.Transport.init();
         com.more_recipes.even_more_recipes.transport.Transport.register(modEventBus);
+        com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion.register(modEventBus);
         Hardware.init();
         Hardware.register(modEventBus);
         TaczArsenal.init();
@@ -839,6 +840,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.commonSetup();
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
             com.more_recipes.even_more_recipes.transport.Transport.commonSetup();
+            com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion.commonSetup();
             Hardware.commonSetup();
             com.more_recipes.even_more_recipes.utility_alloys.UtilityAlloys.commonSetup();
             Lubrication.commonSetup();
@@ -938,6 +940,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.transport.Transport.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
@@ -1061,6 +1064,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.millworks.Millworks.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.transport.Transport.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion.tabItems().forEach(out);
             Hardware.tabItems().forEach(out);
             TaczArsenal.tabItems().forEach(out);
             Armory.tabItems().forEach(out);

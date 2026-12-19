@@ -145,6 +145,7 @@ public class CreateEvenMoreRecipesClient {
         // Millworks update: partials, renderers, visuals and screens of its blocks
         com.more_recipes.even_more_recipes.millworks.client.MillworksClient.init(modEventBus);
         com.more_recipes.even_more_recipes.transport.client.TransportClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.casing_expansion.client.CasingExpansionClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
         HardwareClient.init(modEventBus);
         com.more_recipes.even_more_recipes.utility_alloys.client.UtilityAlloysClient.init(modEventBus);

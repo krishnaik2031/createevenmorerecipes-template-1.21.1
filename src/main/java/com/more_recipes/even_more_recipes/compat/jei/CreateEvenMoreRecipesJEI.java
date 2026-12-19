@@ -238,6 +238,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         HomesteadJEI.registerRecipes(registration);
         MillworksJEI.registerRecipes(registration);
         TransportJEI.registerRecipes(registration);
+        CasingExpansionJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksBJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.ironworks.IronWorksCJEI.registerRecipes(registration);
         com.more_recipes.even_more_recipes.compat.jei.industry2.Industry2AJEI.registerRecipes(registration);
