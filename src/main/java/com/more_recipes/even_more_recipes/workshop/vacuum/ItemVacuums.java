@@ -26,6 +26,10 @@ public final class ItemVacuums {
         props -> new ItemVacuumBlock(props, VacuumTier.BRASS),
         (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.BRASS),
         WorkshopMachines.properties(MapColor.GOLD));
+    public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> CALLOY = WorkshopMachines.register("calloy_item_vacuum",
+        props -> new ItemVacuumBlock(props, VacuumTier.CALLOY),
+        (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.CALLOY),
+        WorkshopMachines.properties(MapColor.COLOR_GRAY));
     /** FR20: radius 3 to 12, 18 slots, a filter slot, 6 SU per RPM. */
     public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> GALVANIZED = WorkshopMachines.register("galvanized_item_vacuum",
         props -> new ItemVacuumBlock(props, VacuumTier.GALVANIZED),
@@ -40,6 +44,7 @@ public final class ItemVacuums {
     static {
         WorkshopMachines.armPoint("andesite_item_vacuum", ANDESITE.block());
         WorkshopMachines.armPoint("brass_item_vacuum", BRASS.block());
+        WorkshopMachines.armPoint("calloy_item_vacuum", CALLOY.block());
         WorkshopMachines.armPoint("galvanized_item_vacuum", GALVANIZED.block());
         WorkshopMachines.armPoint("compressed_item_vacuum", COMPRESSED.block());
     }
@@ -50,6 +55,7 @@ public final class ItemVacuums {
         return switch (tier) {
             case ANDESITE -> ANDESITE;
             case BRASS -> BRASS;
+            case CALLOY -> CALLOY;
             case GALVANIZED -> GALVANIZED;
             case COMPRESSED -> COMPRESSED;
         };
@@ -63,7 +69,7 @@ public final class ItemVacuums {
         for (VacuumTier tier : VacuumTier.values()) {
             WorkshopMachines.stress(machine(tier).block(), tier.stress, false);
             // The Andesite and Brass bindings are in Workshop.commonSetup; the others are bound here.
-            if (tier == VacuumTier.GALVANIZED || tier == VacuumTier.COMPRESSED)
+            if (tier == VacuumTier.GALVANIZED || tier == VacuumTier.CALLOY || tier == VacuumTier.COMPRESSED)
                 DisplaySource.BY_BLOCK.add(machine(tier).block().get(), Workshop.VACUUM_DISPLAY_SOURCE.get());
             // On a contraption every tier works at the constant moving RPM, into the contraption's storage.
             MovementBehaviour.REGISTRY.register(machine(tier).block().get(), new ItemVacuumMovement(tier));
@@ -76,6 +82,8 @@ public final class ItemVacuums {
             (be, side) -> side == Direction.DOWN ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BRASS.type().get(),
             (be, side) -> side == Direction.DOWN ? null : be.handler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CALLOY.type().get(),
+            (be, side) -> side == Direction.DOWN ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GALVANIZED.type().get(),
             (be, side) -> side == Direction.DOWN ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED.type().get(),
@@ -83,6 +91,6 @@ public final class ItemVacuums {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(ANDESITE.stack(), BRASS.stack(), GALVANIZED.stack(), COMPRESSED.stack());
+        return List.of(ANDESITE.stack(), BRASS.stack(), CALLOY.stack(), GALVANIZED.stack(), COMPRESSED.stack());
     }
 }

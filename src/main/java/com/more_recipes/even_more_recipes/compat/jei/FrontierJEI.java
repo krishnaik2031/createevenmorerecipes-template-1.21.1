@@ -47,6 +47,8 @@ public final class FrontierJEI {
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR23 Alloy Crucible
+        categories.add(CrucibleAlloyingCategory.create());
     }
 
     /** Info pages and extra recipes. */
@@ -82,6 +84,8 @@ public final class FrontierJEI {
         CopperToolsInfo.register(registration);
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR23 Alloy Crucible
+        CrucibleAlloyingCategory.registerInfo(registration);
     }
 
     /** Frontier machines as catalysts on Create's (or other updates') pages. */
@@ -107,5 +111,10 @@ public final class FrontierJEI {
         // FR19 Copper Tools
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR25 Calloy Machines
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.ROLLING_MILL.stack(),
+            mezz.jei.api.recipe.RecipeType.create("create", "pressing", com.simibubi.create.content.kinetics.press.PressingRecipe.class));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.ORE_WASHER_ITEM.toStack(),
+            mezz.jei.api.recipe.RecipeType.create("create", "splashing", com.simibubi.create.content.kinetics.fan.processing.SplashingRecipe.class));
     }
 }

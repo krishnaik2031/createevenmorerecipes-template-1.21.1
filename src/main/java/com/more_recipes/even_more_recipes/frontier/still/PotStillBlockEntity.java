@@ -6,6 +6,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.frontier.FrontierAdvancements;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
@@ -68,7 +69,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     public enum State { IDLE, RUNNING, STALLED, NEEDS_HEAT }
 
     // Assigned after super(): nothing here may be needed by Create's constructor.
-    private final boolean compressed;
+    private final FrontierTier tier;
     public final FluidTank input;
     public final FluidTank outputA;
     public final FluidTank outputB;
@@ -88,15 +89,24 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     private boolean recheck = true;
     private @Nullable PotDistillingRecipe lastRecipe;
 
-    public PotStillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
+    public PotStillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
-        this.compressed = compressed;
+        this.tier = tier;
         setLazyTickRate(10);
-        int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
+        int capacity = switch (tier) {
+            case BASE -> TANK_CAPACITY;
+            case CALLOY -> TANK_CAPACITY * 4;
+            case COMPRESSED -> COMPRESSED_TANK_CAPACITY;
+        };
         input = tank(capacity, true);
         outputA = tank(capacity, false);
         outputB = tank(capacity, false);
-        outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
+        int outSlots = switch (tier) {
+            case BASE -> OUTPUT_SLOTS;
+            case CALLOY -> 12;
+            case COMPRESSED -> COMPRESSED_OUTPUT_SLOTS;
+        };
+        outputInv = new ItemStackHandler(outSlots) {
             @Override
             protected void onContentsChanged(int slot) {
                 markDirty();
@@ -120,7 +130,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
 
     @Override
     public boolean isCompressed() {
-        return compressed;
+        return tier.isCompressed();
     }
 
     public IFluidHandler fluidHandler() {
@@ -209,9 +219,15 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
         }
 
         int time = recipe.time();
-        if (progress < time)
-            progress = Math.min(time, progress + (compressed ? SPEED_MULTIPLIER : 1)
+        if (progress < time) {
+            float speed = switch (tier) {
+                case BASE -> 1f;
+                case CALLOY -> 1.5f;
+                case COMPRESSED -> SPEED_MULTIPLIER;
+            };
+            progress = Math.min(time, progress + speed
                 * com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.speed(level, worldPosition));
+        }
         if (progress < time) {
             setFlags(false, false, true);
             return;
@@ -314,7 +330,11 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     /** Runs the recipe as often as the input and the output room allow (once, or up to 16 times compressed). */
     private int complete(PotDistillingRecipe recipe) {
         int runs = 0;
-        int max = compressed ? COMPRESSED_RUNS : 1;
+        int max = switch (tier) {
+            case BASE -> 1;
+            case CALLOY -> 4;
+            case COMPRESSED -> COMPRESSED_RUNS;
+        };
         while (runs < max && recipe.matchesFluid(input.getFluid())) {
             List<ItemStack> items = new ArrayList<>(recipe.rollResults(level.random));
             FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB,

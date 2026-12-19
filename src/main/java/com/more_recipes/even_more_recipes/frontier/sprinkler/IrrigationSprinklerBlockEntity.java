@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.frontier.FrontierFluids;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.growing.GrowingBlocks;
 import com.more_recipes.even_more_recipes.quartz.verdant.VerdantNozzle;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -131,21 +132,38 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         return block instanceof BonemealableBlock && !(block instanceof SpreadingSnowyDirtBlock);
     }
 
-    private final FluidTank tank = new FluidTank(CAPACITY, stack -> modeOf(stack) != null) {
-        @Override
-        protected void onContentsChanged() {
-            setChanged();
-            syncPending = true;
-        }
-    };
+    private final FrontierTier tier;
+    private final FluidTank tank;
     private final IFluidHandler fillOnly = new FillOnly();
-    private int cooldown = INTERVAL;
+    private int cooldown;
     private boolean syncPending;
     /** Quartz update (Q10): a fitted Verdant Nozzle raises the radius cap to {@link VerdantNozzle#MAX_RADIUS} and adds random ticks. */
     private boolean verdantNozzle;
 
-    public IrrigationSprinklerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public IrrigationSprinklerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
+        this.tier = tier;
+        this.cooldown = interval();
+        int cap = switch (tier) {
+            case BASE -> CAPACITY;
+            case CALLOY -> CAPACITY * 2;
+            case COMPRESSED -> CAPACITY * 8;
+        };
+        this.tank = new FluidTank(cap, stack -> modeOf(stack) != null) {
+            @Override
+            protected void onContentsChanged() {
+                setChanged();
+                syncPending = true;
+            }
+        };
+    }
+
+    private int interval() {
+        return switch (tier) {
+            case BASE -> INTERVAL;
+            case CALLOY -> 27;
+            case COMPRESSED -> 20;
+        };
     }
 
     public boolean hasVerdantNozzle() {
@@ -164,7 +182,12 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
 
     /** The radius for the current speed, with the Verdant Nozzle's higher cap when fitted. */
     public int radius() {
-        return radiusFor(getSpeed(), verdantNozzle ? VerdantNozzle.MAX_RADIUS : MAX_RADIUS);
+        int bonus = switch (tier) {
+            case BASE -> 0;
+            case CALLOY -> 2;
+            case COMPRESSED -> 4;
+        };
+        return radiusFor(getSpeed(), (verdantNozzle ? VerdantNozzle.MAX_RADIUS : MAX_RADIUS) + bonus);
     }
 
     /** Random ticks per pass in a mode, with the Verdant Nozzle's extra ones when fitted. */
@@ -210,7 +233,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         }
         if (--cooldown > 0)
             return;
-        cooldown = INTERVAL;
+        cooldown = interval();
         int radius = radius();
         Mode mode = mode();
         if (radius == 0 || mode == null || !(level instanceof ServerLevel server))

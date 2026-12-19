@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class JawCrusherClient {
 
     public static final PartialModel ROTOR = SpinningPartRenderer.partial("jaw_crusher/rotor");
+    public static final PartialModel CALLOY_ROTOR = SpinningPartRenderer.partial("calloy_jaw_crusher/rotor");
     public static final PartialModel COMPRESSED_ROTOR = SpinningPartRenderer.partial("compressed_jaw_crusher/rotor");
 
     private JawCrusherClient() {}
@@ -25,12 +26,14 @@ public final class JawCrusherClient {
     /** Moving part when Flywheel is off. */
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         SpinningPartRenderer.register(event, JawCrushers.CRUSHER.type().get(), ROTOR);
+        SpinningPartRenderer.register(event, JawCrushers.CALLOY_CRUSHER.type().get(), CALLOY_ROTOR);
         SpinningPartRenderer.register(event, JawCrushers.COMPRESSED_CRUSHER.type().get(), COMPRESSED_ROTOR);
     }
 
     /** Moving part when Flywheel is on. */
     private static void registerVisuals(FMLClientSetupEvent event) {
         SpinningPartRenderer.visual(JawCrushers.CRUSHER.type().get(), ROTOR);
+        SpinningPartRenderer.visual(JawCrushers.CALLOY_CRUSHER.type().get(), CALLOY_ROTOR);
         SpinningPartRenderer.visual(JawCrushers.COMPRESSED_CRUSHER.type().get(), COMPRESSED_ROTOR);
     }
 }

@@ -29,14 +29,19 @@ public final class CopperKettleClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(CopperKettles.COPPER_KETTLE_BE.get(), KettleShaftRenderer::new);
+        event.registerBlockEntityRenderer(CopperKettles.CALLOY_COPPER_KETTLE_BE.get(), KettleShaftRenderer::new);
+        event.registerBlockEntityRenderer(CopperKettles.COMPRESSED_COPPER_KETTLE_BE.get(), KettleShaftRenderer::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         // Create's SHAFT_HALF model points south: Flywheel turns it to the back face.
-        SimpleBlockEntityVisualizer.builder(CopperKettles.COPPER_KETTLE_BE.get())
-            .factory(OrientedRotatingVisual.backHorizontal(AllPartialModels.SHAFT_HALF))
-            .skipVanillaRender(be -> true)
-            .apply();
+        for (var type : java.util.List.of(CopperKettles.COPPER_KETTLE_BE.get(),
+                CopperKettles.CALLOY_COPPER_KETTLE_BE.get(), CopperKettles.COMPRESSED_COPPER_KETTLE_BE.get())) {
+            SimpleBlockEntityVisualizer.builder(type)
+                .factory(OrientedRotatingVisual.backHorizontal(AllPartialModels.SHAFT_HALF))
+                .skipVanillaRender(be -> true)
+                .apply();
+        }
     }
 
     private static class KettleShaftRenderer extends KineticBlockEntityRenderer<CopperKettleBlockEntity> {

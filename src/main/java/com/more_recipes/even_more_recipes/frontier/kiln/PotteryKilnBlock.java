@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.kiln;
 
 import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -39,14 +40,14 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<PotteryKilnBlockEntity> {
 
-    public static final MapCodec<PotteryKilnBlock> CODEC = simpleCodec(p -> new PotteryKilnBlock(p, false));
+    public static final MapCodec<PotteryKilnBlock> CODEC = simpleCodec(p -> new PotteryKilnBlock(p, FrontierTier.BASE));
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    private final boolean compressed;
+    private final FrontierTier tier;
 
-    public PotteryKilnBlock(Properties properties, boolean compressed) {
+    public PotteryKilnBlock(Properties properties, FrontierTier tier) {
         super(properties);
-        this.compressed = compressed;
+        this.tier = tier;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
 
@@ -56,7 +57,7 @@ public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<
     }
 
     public boolean isCompressed() {
-        return compressed;
+        return tier.isCompressed();
     }
 
     @Override
@@ -171,6 +172,10 @@ public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<
 
     @Override
     public BlockEntityType<? extends PotteryKilnBlockEntity> getBlockEntityType() {
-        return (compressed ? PotteryKilns.COMPRESSED_KILN : PotteryKilns.KILN).type().get();
+        return switch (tier) {
+            case BASE -> PotteryKilns.KILN.type().get();
+            case CALLOY -> PotteryKilns.CALLOY_KILN.type().get();
+            case COMPRESSED -> PotteryKilns.COMPRESSED_KILN.type().get();
+        };
     }
 }

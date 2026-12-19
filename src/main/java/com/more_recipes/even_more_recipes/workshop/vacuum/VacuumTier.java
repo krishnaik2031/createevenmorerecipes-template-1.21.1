@@ -8,6 +8,7 @@ import net.minecraft.util.Mth;
  * <ul>
  * <li>Andesite: 2 SU/RPM, radius 2 at 16 RPM to 8 at 256, 9 slots, one item per tick, no filter;</li>
  * <li>Brass: 4 SU/RPM, the Andesite radius, 9 slots, up to 8 stacks per tick, filter;</li>
+ * <li>Calloy: 5 SU/RPM, radius 3 at 16 RPM to 10 at 256, 12 slots, up to 8 stacks per tick, filter;</li>
  * <li>Galvanized: 6 SU/RPM, radius 3 at 16 RPM to 12 at 256, 18 slots, up to 8 stacks per tick, filter, magnet reach 2.5;</li>
  * <li>Compressed: 12 SU/RPM, radius 4 at 16 RPM to 16 at 256, 27 slots, up to 16 stacks per tick, filter, magnet reach 4.</li>
  * </ul>
@@ -19,6 +20,7 @@ import net.minecraft.util.Mth;
 public enum VacuumTier {
     ANDESITE(2, 2, 40.0, 1.8, 8, 9, 1, 1, false, 1.1),
     BRASS(4, 2, 40.0, 1.8, 8, 9, 8, 64, true, 1.1),
+    CALLOY(5, 3, 240.0 / 7, 2.7, 10, 12, 8, 64, true, 1.1),
     GALVANIZED(6, 3, 240.0 / 9, 2.7, 12, 18, 8, 64, true, 2.5),
     COMPRESSED(12, 4, 20.0, 3.6, 16, 27, 16, 64, true, 4.0);
 

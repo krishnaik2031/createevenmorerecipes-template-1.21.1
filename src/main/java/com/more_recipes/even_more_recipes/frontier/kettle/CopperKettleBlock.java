@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.kettle;
 
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -38,8 +39,11 @@ public class CopperKettleBlock extends HorizontalKineticBlock implements IBE<Cop
     public static final net.minecraft.world.level.block.state.properties.Property<Direction> FACING = HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public CopperKettleBlock(Properties properties) {
+    private final FrontierTier tier;
+
+    public CopperKettleBlock(Properties properties, FrontierTier tier) {
         super(properties);
+        this.tier = tier;
         registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
@@ -125,7 +129,11 @@ public class CopperKettleBlock extends HorizontalKineticBlock implements IBE<Cop
 
     @Override
     public BlockEntityType<? extends CopperKettleBlockEntity> getBlockEntityType() {
-        return CopperKettles.COPPER_KETTLE_BE.get();
+        return switch (tier) {
+            case BASE -> CopperKettles.COPPER_KETTLE_BE.get();
+            case CALLOY -> CopperKettles.CALLOY_COPPER_KETTLE_BE.get();
+            case COMPRESSED -> CopperKettles.COMPRESSED_COPPER_KETTLE_BE.get();
+        };
     }
 
     @Override
