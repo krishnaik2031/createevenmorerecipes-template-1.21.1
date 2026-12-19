@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <ul>
  * <li><b>Fan Extensions</b> (subclass {@code FanExtensionBlockEntity}): the boost is {@code FanBoost}'s processing
  * multiplier (2 / 4 / 6).</li>
- * <li><b>Every other host</b>: every {@value MachineBuffs#EXTENSION_REFRESH_TICKS} ticks (and on a speed change or a
+ * <li><b>Every other host</b> (a heater's boost is its fuel economy instead of a speed, see {@link #effect()}): every {@value MachineBuffs#EXTENSION_REFRESH_TICKS} ticks (and on a speed change or a
  * neighbour change) the extension offers its factor (1.5 / 2 / 3) to the host's {@code BuffState}; it multiplies with the
  * Maintenance speed channels inside the host's speed cap. No per-tick scan: the host is looked up only on a refresh.</li>
  * </ul>
@@ -83,6 +83,15 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     public float boost() {
         float speed = getSpeed();
         return speed == 0 ? 1 : BOOST[stageFor(speed)] * boostScale();
+    }
+
+    /**
+     * What the extension does to its host right now, as a multiplier: the speed factor for most hosts, the fuel economy of
+     * a heater (Burner Bellows Extension). 1 when stopped. For goggles and the Display Source.
+     */
+    public float effect() {
+        float boost = boost();
+        return kind() == ExtensionKind.BELLOWS ? MachineBuffs.burnShare(boost) : boost;
     }
 
     /** The host this extension is bolted to (both sides), or null. */
@@ -191,9 +200,22 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
 
     /** The lines shown while attached. Fan Extensions override this with their fan speed-up lines. */
     protected void addAttachedTooltip(List<Component> tooltip, BlockEntity host) {
+        if (kind() == ExtensionKind.BELLOWS) {
+            // A heater's fuel lasts longer; its heat level is never touched, so it is not a speed.
+            CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.burn",
+                host.getBlockState().getBlock().getName(), Lubrications.formatFactor(effect()))
+                .withStyle(ChatFormatting.GRAY)).forGoggles(tooltip);
+            CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.heat")
+                .withStyle(ChatFormatting.DARK_GRAY)).forGoggles(tooltip);
+            return;
+        }
         CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.speedup",
             host.getBlockState().getBlock().getName(), Lubrications.formatFactor(boost()))
             .withStyle(ChatFormatting.GRAY)).forGoggles(tooltip);
+        if (kind() == ExtensionKind.CRUSHER)
+            CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.chance",
+                Lubrications.formatFactor(Math.min(MachineBuffs.CHANCE_CAP, MachineBuffs.chanceShare(boost()))))
+                .withStyle(ChatFormatting.GRAY)).forGoggles(tooltip);
         CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.cap")
             .withStyle(ChatFormatting.DARK_GRAY)).forGoggles(tooltip);
     }

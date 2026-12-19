@@ -55,7 +55,7 @@ public class ExtensionDisplaySource extends DisplaySource {
     /** "2", "1.5", "4.5": the fan's processing multiplier or the host's speed factor. */
     public static String boostText(ExtensionBlockEntity extension) {
         return extension instanceof FanExtensionBlockEntity fan ? String.valueOf(fan.getProcessingMultiplier())
-            : Lubrications.formatFactor(extension.boost());
+            : Lubrications.formatFactor(extension.effect());
     }
 
     @Override

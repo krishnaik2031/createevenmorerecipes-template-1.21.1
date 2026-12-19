@@ -13,6 +13,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockE
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -57,6 +58,14 @@ public final class MachineBuffs {
     public static final float CHANCE_CAP = 1.5f;
     /** Ember Lining x Fuel Economy never passes this. */
     public static final float BURN_CAP = 4.0f;
+    /**
+     * A Burner Bellows Extension turns its boost (1.5 / 2 / 3, Thermal 2.25 / 3 / 4.5) into fuel economy at this share of
+     * the gain: x1.25 / 1.5 / 2 (Thermal 1.625 / 2 / 2.75). Fuel never lasts more than {@link #BURN_CAP} times as long,
+     * the Ember Lining counted.
+     */
+    public static final float EXTENSION_BURN_SHARE = 0.5f;
+    /** A Crushing Wheel Extension turns its boost into a chance multiplier at this share of the gain (x1.1 / 1.2 / 1.4). */
+    public static final float EXTENSION_CHANCE_SHARE = 0.2f;
     public static final int CAP_CACHE_TICKS = 20;
     /** How often an Extension block re-offers its boost to its host (the offer lasts 3x as long). */
     public static final int EXTENSION_REFRESH_TICKS = 20;
@@ -201,7 +210,9 @@ public final class MachineBuffs {
             serviced++;
         if (serviced >= SERVICED_CHANNELS)
             factor *= SERVICED_SPEED;
-        factor *= state.extension();
+        float extension = state.extension();
+        if (extension > 1 && !isHeater(be)) // a heater's extension is its fuel economy, not a speed
+            factor *= extension;
         return factor;
     }
 
@@ -283,8 +294,35 @@ public final class MachineBuffs {
     /** The Fuel Economy factor of a heater (1 when none). */
     public static float burnFactor(@Nullable BlockEntity be) {
         markBurn(be);
-        BuffGrade fuel = active(be, BuffChannel.FUEL);
-        return fuel == null ? 1 : fuel.value();
+        BuffState state = state(be);
+        return state == null ? 1 : fuelValue(be, state, now(be));
+    }
+
+    /**
+     * Fuel Economy grade x the Burner Bellows Extension (heaters only), at most {@link #BURN_CAP} together with the Ember
+     * Lining's halving of a Blaze Burner's fuel. 1 when neither is there.
+     */
+    private static float fuelValue(@Nullable BlockEntity be, BuffState state, long now) {
+        BuffGrade fuel = state.active(BuffChannel.FUEL, now);
+        float value = fuel == null ? 1 : fuel.value();
+        float extension = state.extension();
+        if (extension > 1 && isHeater(be)) {
+            value *= burnShare(extension);
+            float lining = be instanceof BlazeBurnerBlockEntity burner
+                && com.more_recipes.even_more_recipes.quartz.ember.EmberLining.halvesFuel(burner) ? 2 : 1;
+            value = Math.min(value, Math.max(1, BURN_CAP / lining));
+        }
+        return value;
+    }
+
+    /** The fuel economy a Burner Bellows Extension with boost {@code extension} gives. */
+    public static float burnShare(float extension) {
+        return 1 + (extension - 1) * EXTENSION_BURN_SHARE;
+    }
+
+    /** The bonus-output chance multiplier a Crushing Wheel Extension with boost {@code extension} gives. */
+    public static float chanceShare(float extension) {
+        return 1 + (extension - 1) * EXTENSION_CHANCE_SHARE;
     }
 
     /**
@@ -296,10 +334,10 @@ public final class MachineBuffs {
         if (state == null)
             return true;
         state.lastBurn = now(be);
-        BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
-        if (fuel == null)
+        float fuel = fuelValue(be, state, now(be));
+        if (fuel <= 1)
             return true;
-        state.fuelCarry += 1 / fuel.value();
+        state.fuelCarry += 1 / fuel;
         if (state.fuelCarry >= 1) {
             state.fuelCarry -= 1;
             return true;
@@ -313,10 +351,10 @@ public final class MachineBuffs {
         if (state == null || amount <= 0)
             return amount;
         state.lastBurn = now(be);
-        BuffGrade fuel = state.active(BuffChannel.FUEL, now(be));
-        if (fuel == null)
+        float fuel = fuelValue(be, state, now(be));
+        if (fuel <= 1)
             return amount;
-        float exact = amount / fuel.value() + state.fuelCarry;
+        float exact = amount / fuel + state.fuelCarry;
         int whole = Mth.floor(exact);
         state.fuelCarry = exact - whole;
         return whole;
@@ -331,7 +369,14 @@ public final class MachineBuffs {
     /** Byproduct Recovery: the chance multiplier (1 when none). Combine with Verdant through {@link #boostChances}. */
     public static float chanceFactor(@Nullable BlockEntity be) {
         BuffGrade byproduct = active(be, BuffChannel.BYPRODUCT);
-        return byproduct == null ? 1 : byproduct.value();
+        float factor = byproduct == null ? 1 : byproduct.value();
+        // A Crushing Wheel Extension adds a bonus-output chance (recipes with a metal output are skipped by the callers).
+        if (be instanceof CrushingWheelBlockEntity) {
+            float extension = extensionFactor(be);
+            if (extension > 1)
+                factor *= chanceShare(extension);
+        }
+        return factor;
     }
 
     /** {@code outputs} with every chance below 1 multiplied by {@code factor} (capped at {@link #CHANCE_CAP}, at most 1). */
@@ -618,9 +663,17 @@ public final class MachineBuffs {
             added = true;
         }
         if (state.extension() > 1) {
+            boolean heater = isHeater(be);
             tooltip.add(Component.literal("    ").append(Component.translatable(
-                "createevenmorerecipes.maintenance.goggles.extension",
-                Lubrications.formatFactor(state.extension())).withStyle(ChatFormatting.AQUA)));
+                heater ? "createevenmorerecipes.maintenance.goggles.extension.burn"
+                    : "createevenmorerecipes.maintenance.goggles.extension",
+                Lubrications.formatFactor(heater ? fuelValue(be, state, now) : state.extension()))
+                .withStyle(ChatFormatting.AQUA)));
+            if (be instanceof CrushingWheelBlockEntity)
+                tooltip.add(Component.literal("    ").append(Component.translatable(
+                    "createevenmorerecipes.maintenance.goggles.extension.chance",
+                    Lubrications.formatFactor(Math.min(CHANCE_CAP, chanceShare(state.extension()))))
+                    .withStyle(ChatFormatting.AQUA)));
             added = true;
         }
         if (!added)

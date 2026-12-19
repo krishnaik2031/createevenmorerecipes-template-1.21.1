@@ -4,15 +4,25 @@ import java.util.Locale;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
+import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachine;
+import com.simibubi.create.content.fluids.pump.PumpBlock;
+import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlock;
+import com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlockEntity;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
 import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +36,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * FACING points at its host, the shaft input is on the back. A host face is refused when it carries a shaft (rotation
  * goes there), is the machine's working face (the Press's and Mixer's underside, a Millstone's top and bottom, the
  * pole of a Deployer, the working end of a Saw or Drill) or the machine is a Parallel row member (its row parts
- * occupy the sides). Guide: {@code guide/systems/extensions.md}.
+ * occupy the sides). Chat 2 added the specialty hosts: Crushing Wheels, Mechanical Arms, Mechanical Pumps, heaters (the
+ * Burner Bellows Extension), Mechanical Crafters and this mod's Workshop machines. Guide:
+ * {@code guide/systems/extensions.md}.
  */
 public enum ExtensionKind {
     /** Encased Fan: its air current is boosted through {@code FanBoost}, not the Maintenance speed factor. */
@@ -36,7 +48,19 @@ public enum ExtensionKind {
     MILLSTONE,
     DEPLOYER,
     /** Saws and Drills (everything on {@code BlockBreakingKineticBlockEntity}). */
-    CUTTER;
+    CUTTER,
+    /** Crushing Wheels (and their Compressed tiers): speed, plus a bonus-output chance on non-metal recipes. */
+    CRUSHER,
+    /** Mechanical Arms (the Advanced one too; Dual arms are Routed machines and refuse): movement speed. */
+    ARM,
+    /** Mechanical Pumps and their tiers: pressure, so flow. */
+    PUMP,
+    /** Heaters (Blaze Burners, the Extreme one, Lava Heaters, Coke Firebox, ...): fuel lasts longer, heat level untouched. */
+    BELLOWS,
+    /** Mechanical Crafters: countdown speed. */
+    CRAFTER,
+    /** This mod's own Workshop machines (every kinetic {@link LubricatedMachine}): working speed. */
+    MACHINE;
 
     /** Lang segment: {@code press}, {@code cutter}... */
     public String key() {
@@ -53,6 +77,12 @@ public enum ExtensionKind {
             case MILLSTONE -> be instanceof MillstoneBlockEntity;
             case DEPLOYER -> be instanceof DeployerBlockEntity;
             case CUTTER -> be instanceof BlockBreakingKineticBlockEntity;
+            case CRUSHER -> be instanceof CrushingWheelBlockEntity;
+            case ARM -> be instanceof ArmBlockEntity;
+            case PUMP -> be instanceof PumpBlockEntity;
+            case BELLOWS -> MachineBuffs.isHeater(be);
+            case CRAFTER -> be instanceof MechanicalCrafterBlockEntity;
+            case MACHINE -> be instanceof KineticBlockEntity && be instanceof LubricatedMachine;
         };
     }
 
@@ -71,6 +101,13 @@ public enum ExtensionKind {
             case MILLSTONE -> face.getAxis() != Direction.Axis.Y;
             case DEPLOYER, CUTTER -> !hostState.hasProperty(BlockStateProperties.FACING)
                 || hostState.getValue(BlockStateProperties.FACING) != face;
+            // Arms, pumps and crafters are cog-like (no shaft faces by IRotate): the rules are spelled out.
+            case ARM -> face.getAxis() != Direction.Axis.Y; // only the four sides: the mounting face and the arm's top are refused
+            case PUMP -> !hostState.hasProperty(PumpBlock.FACING)
+                || hostState.getValue(PumpBlock.FACING).getAxis() != face.getAxis(); // pipes and shaft are on the axis
+            case CRAFTER -> !hostState.hasProperty(MechanicalCrafterBlock.HORIZONTAL_FACING)
+                || hostState.getValue(MechanicalCrafterBlock.HORIZONTAL_FACING).getAxis() != face.getAxis();
+            case BELLOWS -> !(hostState.getBlock() instanceof BlazeBurnerBlock) || face != Direction.UP; // heat goes up
             default -> true;
         };
     }
