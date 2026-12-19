@@ -83,11 +83,13 @@ def write_json(path: Path, obj) -> None:
 
 
 def merge_tag(path: Path, values) -> None:
-    """Union-merges values into a tag file (keeps what other generators put there)."""
+    """Union-merges values into a tag file (keeps what other generators put there), sorted: the Industry II and
+    Extensions generators sort mineable/pickaxe.json too, so every one of them must leave it sorted."""
     cur = json.loads(path.read_text()) if path.exists() else {"replace": False, "values": []}
     for v in values:
         if v not in cur["values"]:
             cur["values"].append(v)
+    cur["values"].sort()
     write_json(path, cur)
 
 
