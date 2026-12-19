@@ -5,12 +5,14 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.BuffChannel;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrade;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
 import com.more_recipes.even_more_recipes.maintenance.BuffReturns;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.ChatFormatting;
@@ -36,18 +38,22 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * {@link #COMPRESSED_FACTOR}x tanks). Every {@link Lubrications#CHECK_INTERVAL} ticks (staggered) each target that needs
  * it gets {@link MachineBuffs#GRANT_TICKS} more for {@link MachineBuffs#topUpCost} mB, as Drip Oilers do. What the
  * grade gives back ({@link BuffReturns}: Spent Oil, Spent Coolant, Brine, Nitrogen) goes to the return tank (Jacket and
- * Nozzle only); a return tank that can't take it stops that grade. Water and oxygen give nothing back.
+ * Nozzle only); a return tank that can't take it stops that grade. Water and oxygen give nothing back. The Supercompressed
+ * versions have 4x the Compressed tanks and check every {@value #SUPER_CHECK_INTERVAL} ticks (1.5x as often).
  */
 public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
     public static final int FLUID_CAPACITY = 1000;
     public static final int SPENT_CAPACITY = 2000;
     public static final int COMPRESSED_FACTOR = 8;
+    /** Ticks between checks of a Supercompressed attachment ({@link Lubrications#CHECK_INTERVAL} / 1.5, rounded). */
+    public static final int SUPER_CHECK_INTERVAL = 13;
     private static final int SEND_INTERVAL = 10;
     private static final String KEY = "createevenmorerecipes.maintenance.attachment.";
 
     private final BuffChannel channel;
     private final boolean compressed;
+    private final CompressionTier tier;
     private final FluidTank tank;
     private final @Nullable FluidTank spentTank;
     private final IFluidHandler handler = new Handler();
@@ -61,7 +67,8 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
         super(type, pos, state);
         this.channel = channel;
         this.compressed = compressed;
-        int factor = compressed ? COMPRESSED_FACTOR : 1;
+        this.tier = WorkshopMachines.tierOf(compressed, state);
+        int factor = compressed ? tier.tanks(COMPRESSED_FACTOR) : 1;
         tank = new FluidTank(FLUID_CAPACITY * factor, this::accepts) {
             @Override
             protected void onContentsChanged() {
@@ -98,6 +105,10 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
 
     public boolean isCompressed() {
         return compressed;
+    }
+
+    public CompressionTier tier() {
+        return tier;
     }
 
     public FluidTank tank() {
@@ -145,7 +156,8 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
 
     public void serverTick() {
         long now = level.getGameTime();
-        if (Math.floorMod(now + worldPosition.hashCode(), Lubrications.CHECK_INTERVAL) == 0)
+        if (Math.floorMod(now + worldPosition.hashCode(),
+            tier == CompressionTier.SUPER ? SUPER_CHECK_INTERVAL : Lubrications.CHECK_INTERVAL) == 0)
             grant();
         if (dirty && now - lastSent >= SEND_INTERVAL) {
             dirty = false;
@@ -210,6 +222,7 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        tier.addGoggleLine(tooltip);
         FluidStack fluid = tank.getFluid();
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "fluid", tank.getFluidAmount(),
             tank.getCapacity(), fluid.isEmpty() ? Component.translatable(KEY + "empty") : fluid.getHoverName()))

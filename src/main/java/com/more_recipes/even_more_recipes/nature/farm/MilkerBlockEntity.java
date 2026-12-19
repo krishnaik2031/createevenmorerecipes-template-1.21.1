@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The Milker: milks Cows, Mooshrooms and Goats in reach into a {@value #CAPACITY} mB tank (Compressed 8x) of milk, pipes
+ * The Milker: milks Cows, Mooshrooms and Goats in reach into a {@value #CAPACITY} mB tank (Compressed 8x, Supercompressed 32x) of milk, pipes
  * drain it. Each adult gives {@value #PER_MILKING} mB every {@value #ANIMAL_COOLDOWN} ticks (its own cooldown kept in the
  * animal); one milking is one job. A full tank stops it. No item handler.
  */
@@ -37,7 +37,7 @@ public class MilkerBlockEntity extends CropAreaBlockEntity {
 
     public MilkerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state, compressed);
-        tank = new FluidTank(compressed ? CAPACITY * 8 : CAPACITY, stack -> stack.getFluid() == NeoForgeMod.MILK.get()) {
+        tank = new FluidTank(compressed ? tier.tanks(CAPACITY * 8) : CAPACITY, stack -> stack.getFluid() == NeoForgeMod.MILK.get()) {
             @Override
             protected void onContentsChanged() {
                 setChanged();

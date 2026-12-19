@@ -53,7 +53,8 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
     static final List<String> CATALYST_IDS = List.of("drip_oiler", "compressed_drip_oiler", "central_lubricator",
         "oil_can", "steel_oil_can", "coolant_jacket", "compressed_coolant_jacket", "cutting_fluid_nozzle",
         "compressed_cutting_fluid_nozzle", "oxygen_lance", "compressed_oxygen_lance", "overdrive_coil", "service_bay", "compressed_service_bay", "maintenance_kit",
-        "service_gauge", "maintenance_tablet");
+        "service_gauge", "maintenance_tablet", "supercompressed_drip_oiler", "supercompressed_coolant_jacket",
+        "supercompressed_cutting_fluid_nozzle", "supercompressed_oxygen_lance", "supercompressed_service_bay");
 
     private static final String KEY = "createevenmorerecipes.maintenance.jei.";
 

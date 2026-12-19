@@ -56,12 +56,42 @@
         ]
       }
     },
+    "supercompressed_animal_breeder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_animal_breeder"
+          }
+        ]
+      }
+    },
+    "supercompressed_apiary": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_apiary"
+          }
+        ]
+      }
+    },
     "supercompressed_brewing_kettle": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_brewing_kettle"
+          }
+        ]
+      }
+    },
+    "supercompressed_cane_cutter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cane_cutter"
           }
         ]
       }
@@ -136,12 +166,52 @@
         ]
       }
     },
+    "supercompressed_coolant_jacket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_coolant_jacket"
+          }
+        ]
+      }
+    },
     "supercompressed_copper_kettle": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_copper_kettle"
+          }
+        ]
+      }
+    },
+    "supercompressed_crop_harvester": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_crop_harvester"
+          }
+        ]
+      }
+    },
+    "supercompressed_crop_planter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_crop_planter"
+          }
+        ]
+      }
+    },
+    "supercompressed_cross_breeder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cross_breeder"
           }
         ]
       }
@@ -196,6 +266,16 @@
         ]
       }
     },
+    "supercompressed_cutting_fluid_nozzle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cutting_fluid_nozzle"
+          }
+        ]
+      }
+    },
     "supercompressed_dairy_churn": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -212,6 +292,26 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_dip_tank"
+          }
+        ]
+      }
+    },
+    "supercompressed_drip_oiler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_drip_oiler"
+          }
+        ]
+      }
+    },
+    "supercompressed_egg_collector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_egg_collector"
           }
         ]
       }
@@ -236,6 +336,16 @@
         ]
       }
     },
+    "supercompressed_fertilizer_spreader": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_fertilizer_spreader"
+          }
+        ]
+      }
+    },
     "supercompressed_flotation_cell": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -256,12 +366,32 @@
         ]
       }
     },
+    "supercompressed_forge_fold_anvil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_forge_fold_anvil"
+          }
+        ]
+      }
+    },
     "supercompressed_fuel_blending_tank": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_fuel_blending_tank"
+          }
+        ]
+      }
+    },
+    "supercompressed_furniture_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_furniture_press"
           }
         ]
       }
@@ -326,6 +456,16 @@
         ]
       }
     },
+    "supercompressed_irrigation_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_irrigation_pump"
+          }
+        ]
+      }
+    },
     "supercompressed_irrigation_sprinkler": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -366,6 +506,16 @@
         ]
       }
     },
+    "supercompressed_kelp_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_kelp_tank"
+          }
+        ]
+      }
+    },
     "supercompressed_kinetic_sifter": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -386,12 +536,62 @@
         ]
       }
     },
+    "supercompressed_milker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_milker"
+          }
+        ]
+      }
+    },
     "supercompressed_millstone": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_millstone"
+          }
+        ]
+      }
+    },
+    "supercompressed_mushroom_cellar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_mushroom_cellar"
+          }
+        ]
+      }
+    },
+    "supercompressed_optics_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_optics_bench"
+          }
+        ]
+      }
+    },
+    "supercompressed_ordnance_filling_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ordnance_filling_station"
+          }
+        ]
+      }
+    },
+    "supercompressed_oxygen_lance": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_oxygen_lance"
           }
         ]
       }
@@ -436,12 +636,32 @@
         ]
       }
     },
+    "supercompressed_receiver_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_receiver_mill"
+          }
+        ]
+      }
+    },
     "supercompressed_reverse_osmosis_unit": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_reverse_osmosis_unit"
+          }
+        ]
+      }
+    },
+    "supercompressed_rifling_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_rifling_bench"
           }
         ]
       }
@@ -462,6 +682,36 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_seed_oil_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_seed_sorter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_seed_sorter"
+          }
+        ]
+      }
+    },
+    "supercompressed_service_bay": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_service_bay"
+          }
+        ]
+      }
+    },
+    "supercompressed_shearer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_shearer"
           }
         ]
       }
@@ -526,6 +776,16 @@
         ]
       }
     },
+    "supercompressed_tree_planter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tree_planter"
+          }
+        ]
+      }
+    },
     "supercompressed_water_tower": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -543,7 +803,10 @@
       "supercompressed_algae_bioreactor",
       "supercompressed_amalgamator",
       "supercompressed_amine_treater",
+      "supercompressed_animal_breeder",
+      "supercompressed_apiary",
       "supercompressed_brewing_kettle",
+      "supercompressed_cane_cutter",
       "supercompressed_catalytic_reformer",
       "supercompressed_centrifuge",
       "supercompressed_charge_infuser",
@@ -551,45 +814,68 @@
       "supercompressed_cinnabar_retort",
       "supercompressed_coil_winder",
       "supercompressed_composter_drum",
+      "supercompressed_coolant_jacket",
       "supercompressed_copper_kettle",
+      "supercompressed_crop_harvester",
+      "supercompressed_crop_planter",
+      "supercompressed_cross_breeder",
       "supercompressed_crushing_wheel",
       "supercompressed_cryo_chiller",
       "supercompressed_cryo_dewar",
       "supercompressed_cryo_quench_chamber",
       "supercompressed_crystal_growth_chamber",
+      "supercompressed_cutting_fluid_nozzle",
       "supercompressed_dairy_churn",
       "supercompressed_dip_tank",
+      "supercompressed_drip_oiler",
+      "supercompressed_egg_collector",
       "supercompressed_electrolyzer",
       "supercompressed_fermentation_vat",
+      "supercompressed_fertilizer_spreader",
       "supercompressed_flotation_cell",
       "supercompressed_fluid_catalytic_cracker",
+      "supercompressed_forge_fold_anvil",
       "supercompressed_fuel_blending_tank",
+      "supercompressed_furniture_press",
       "supercompressed_gas_compressor",
       "supercompressed_gas_cylinder",
       "supercompressed_glassworks",
       "supercompressed_horse_gin",
       "supercompressed_hydrostatic_press",
       "supercompressed_injection_molder",
+      "supercompressed_irrigation_pump",
       "supercompressed_irrigation_sprinkler",
       "supercompressed_item_drain",
       "supercompressed_jaw_crusher",
       "supercompressed_juice_press",
+      "supercompressed_kelp_tank",
       "supercompressed_kinetic_sifter",
       "supercompressed_mechanical_fisher",
+      "supercompressed_milker",
       "supercompressed_millstone",
+      "supercompressed_mushroom_cellar",
+      "supercompressed_optics_bench",
+      "supercompressed_ordnance_filling_station",
+      "supercompressed_oxygen_lance",
       "supercompressed_pharmacy_reactor",
       "supercompressed_polymerizer",
       "supercompressed_pot_still",
       "supercompressed_pottery_kiln",
+      "supercompressed_receiver_mill",
       "supercompressed_reverse_osmosis_unit",
+      "supercompressed_rifling_bench",
       "supercompressed_sawmill",
       "supercompressed_seed_oil_press",
+      "supercompressed_seed_sorter",
+      "supercompressed_service_bay",
+      "supercompressed_shearer",
       "supercompressed_sluice_box",
       "supercompressed_smokehouse",
       "supercompressed_solar_pan",
       "supercompressed_solvent_extractor",
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",
+      "supercompressed_tree_planter",
       "supercompressed_water_tower"
     ]
   ]

@@ -40,18 +40,10 @@ CAST_IRON = {
     "compressed_mercury_still", "compressed_pyrolysis_retort", "compressed_sewage_digester", "compressed_soul_still",
 }
 
-# Not built yet (chats 3b-4 of the Supercompressed plan). Delete a name here when its sibling lands.
+# Not built yet (chat 4 of the Supercompressed plan: the Item Vacuum and the Blast Furnace / Coke Oven multiblocks). Delete a name here when its sibling lands.
 PENDING = {
-     "compressed_animal_breeder", "compressed_apiary", "compressed_blast_furnace_controller",
-     "compressed_cane_cutter", "compressed_coke_oven_bricks", "compressed_coke_oven_controller",
-     "compressed_coke_oven_valve", "compressed_coolant_jacket", "compressed_crop_harvester",
-     "compressed_crop_planter", "compressed_cross_breeder", "compressed_cutting_fluid_nozzle",
-     "compressed_drip_oiler", "compressed_egg_collector", "compressed_fertilizer_spreader",
-     "compressed_forge_fold_anvil", "compressed_furniture_press", "compressed_irrigation_pump",
-     "compressed_item_vacuum", "compressed_kelp_tank", "compressed_milker", "compressed_mushroom_cellar",
-     "compressed_optics_bench", "compressed_ordnance_filling_station", "compressed_oxygen_lance",
-     "compressed_receiver_mill", "compressed_rifling_bench", "compressed_seed_sorter", "compressed_service_bay",
-     "compressed_shearer", "compressed_tree_planter",
+     "compressed_blast_furnace_controller", "compressed_coke_oven_bricks", "compressed_coke_oven_controller",
+     "compressed_coke_oven_valve", "compressed_item_vacuum",
 }
 
 FLUID_BLOCK = re.compile(

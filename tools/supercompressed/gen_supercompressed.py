@@ -129,6 +129,36 @@ AUTO = [
     ("compressed_irrigation_sprinkler", "sprays _1.5x_ as often again and holds _4x_ the fluid"),
     ("compressed_dip_tank", "dips _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
     ("compressed_fermentation_vat", "ferments _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
+    # chat 3b (SupercompressedMachines3b): Nature, Armory, Maintenance, Lubrication
+    ("compressed_crop_harvester", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_crop_planter", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_tree_planter", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_cane_cutter", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_fertilizer_spreader", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_animal_breeder", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_shearer", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_egg_collector", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_apiary", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), does _2x_ the jobs per pass (32) and has _2x_ the slots (18)"),
+    ("compressed_milker", "works _1.5x faster_ again (a pass every 13 ticks instead of 20), milks up to _32_ animals per pass (2x) "
+     "and holds _4x_ the milk (256,000 mB)"),
+    ("compressed_irrigation_pump", "hydrates the farmland in reach _1.5x as often_ again (every 13 ticks instead of 20)"),
+    ("compressed_mushroom_cellar", False),
+    ("compressed_kelp_tank", True),
+    ("compressed_seed_sorter", "works _1.5x faster_ again (_3x_ the plain speed), sorts up to _32_ seeds per cycle (2x) and has "
+     "_2x_ the slots (8 in, 8 out)"),
+    ("compressed_cross_breeder", "works _1.5x faster_ again (_3x_ the plain speed) and has _2x_ the slots (8 in, 8 out)"),
+    ("compressed_rifling_bench", False), ("compressed_receiver_mill", False), ("compressed_furniture_press", True),
+    ("compressed_optics_bench", True), ("compressed_ordnance_filling_station", True), ("compressed_forge_fold_anvil", False),
+    ("compressed_coolant_jacket", "holds _4x_ the Compressed tanks (32,000 mB of coolant, 64,000 mB of return fluid) and checks "
+     "its machines _1.5x as often_ (every 13 ticks instead of 20)", False),
+    ("compressed_cutting_fluid_nozzle", "holds _4x_ the Compressed tanks (32,000 mB of cutting fluid, 64,000 mB of return fluid) and "
+     "checks its machines _1.5x as often_ (every 13 ticks instead of 20)", False),
+    ("compressed_oxygen_lance", "holds _4x_ the Compressed tank (32,000 mB of oxygen) and checks its machines _1.5x as often_ "
+     "(every 13 ticks instead of 20)", False),
+    ("compressed_drip_oiler", "holds _4x_ the Compressed tanks (32,000 mB of oil, 64,000 mB of Spent Oil) and checks its machines "
+     "_1.5x as often_ (every 13 ticks instead of 20)", False),
+    ("compressed_service_bay", "holds _4x_ the Compressed tanks (128,000 mB each, 256,000 mB of return fluid), has _2x_ the slots "
+     "(54), services up to _256_ machines (2x) every _27_ ticks (1.5x as often); the range stays 32 blocks"),
 ]
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel"}
 

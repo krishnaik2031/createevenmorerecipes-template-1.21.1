@@ -7,7 +7,7 @@ Oils and greases make machines work faster, any machine, not only the Trip Hamme
 - **Speed only, never output.** A lubricated machine's working speed is multiplied; yields, recipes and the Fabrication 2.5x cap are untouched (the Extruder's own +12.5% item bonus from its tank is older and separate).
 - **No penalty** without oil.
 - **Stacking** (`Lubrications.apply`): a faster grade replaces a slower one (the slower one's time is lost); the same speed adds time up to `MAX_TICKS` 36,000 (30 min) or the single application's own length if longer (Blazing Grease, 40 min); a slower grade is refused while a faster one lasts (a can or grease is not used up then).
-- **Cost multiplier** (`Lubrications.costMultiplier`, from the block id): `compressed_parallel_*`, `parallel_*`, `routed_*` 3, other `compressed_*` 2, else 1. Applies to oilers, the Central Lubricator and Oil Cans, not to grease.
+- **Cost multiplier** (`Lubrications.costMultiplier`, from the block id): `compressed_parallel_*`, `parallel_*`, `routed_*`, `supercompressed_*` 3, other `compressed_*` 2, else 1. Applies to oilers, the Central Lubricator and Oil Cans, not to grease.
 - Stacks multiplicatively with RPM, the Compressed speed-ups and Machine Upgrade Gearsets. The Lubricator / Central Lubricator network stress cut is a separate effect.
 
 ## Grades (`Lubricant`; numbers hand-copied into lang, JEI info pages, Ponder, this file)

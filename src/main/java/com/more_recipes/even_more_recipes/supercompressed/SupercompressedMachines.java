@@ -396,6 +396,7 @@ public final class SupercompressedMachines {
     /** Called from the mod constructor: loads this class so the DeferredRegisters receive the entries above. */
     public static void init() {
         SupercompressedMachines3.init();
+        SupercompressedMachines3b.init();
     }
 
     /** Inside enqueueWork: stress and Display Sources follow the Compressed twin. */
@@ -408,6 +409,7 @@ public final class SupercompressedMachines {
                 DisplaySource.BY_BLOCK.add(entry.upgraded().block().get(), source);
         }
         SupercompressedMachines3.commonSetup();
+        SupercompressedMachines3b.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
