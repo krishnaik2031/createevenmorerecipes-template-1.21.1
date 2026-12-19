@@ -42,12 +42,15 @@ public final class OilUnitsJEI {
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(CatalyticCrackers.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.CATALYTIC_CRACKING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FLUID_CATALYTIC_CRACKER.stack(), type(ChemRecipe.Kind.CATALYTIC_CRACKING));
         registration.addRecipeCatalyst(CatalyticCrackers.PARALLEL.item().toStack(), type(ChemRecipe.Kind.CATALYTIC_CRACKING));
         registration.addRecipeCatalyst(CatalyticCrackers.ROUTED.item().toStack(), type(ChemRecipe.Kind.CATALYTIC_CRACKING));
         registration.addRecipeCatalyst(Cokers.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.DELAYED_COKING));
         registration.addRecipeCatalyst(Desalters.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.DESALTING));
         registration.addRecipeCatalyst(AmineTreaters.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.AMINE_TREATING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.AMINE_TREATER.stack(), type(ChemRecipe.Kind.AMINE_TREATING));
         registration.addRecipeCatalyst(BlendingTanks.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FUEL_BLENDING_TANK.stack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.PARALLEL.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.ROUTED.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));
     }

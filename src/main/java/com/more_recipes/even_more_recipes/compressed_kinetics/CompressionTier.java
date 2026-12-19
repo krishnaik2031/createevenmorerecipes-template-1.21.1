@@ -57,6 +57,21 @@ public enum CompressionTier {
         return this != NONE;
     }
 
+    /** A Compressed machine's tank capacity at this tier (4x at SUPER). */
+    public int tanks(int compressedCapacity) {
+        return this == SUPER ? compressedCapacity * SUPER_TANK_FACTOR : compressedCapacity;
+    }
+
+    /** A Compressed machine's slot count at this tier (2x at SUPER). */
+    public int slots(int compressedSlots) {
+        return this == SUPER ? compressedSlots * SUPER_SLOT_FACTOR : compressedSlots;
+    }
+
+    /** A Compressed machine's batch size (runs or items per cycle) at this tier (2x at SUPER). */
+    public int batch(int compressedBatch) {
+        return this == SUPER ? compressedBatch * SUPER_BATCH_FACTOR : compressedBatch;
+    }
+
     public Component displayName() {
         return Component.translatable("createevenmorerecipes.compression_tier." + id).withStyle(colour);
     }

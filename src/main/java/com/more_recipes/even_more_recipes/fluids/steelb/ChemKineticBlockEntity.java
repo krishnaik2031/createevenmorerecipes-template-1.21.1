@@ -4,8 +4,11 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -47,6 +50,11 @@ public abstract class ChemKineticBlockEntity extends KineticBlockEntity implemen
     @Override
     public ChemCore core() {
         return core;
+    }
+
+    /** Compressed or Supercompressed (by the block), NONE for the plain machine. */
+    public CompressionTier compressionTier() {
+        return WorkshopMachines.tierOf(CompressedMachine.isCompressed(this), getBlockState());
     }
 
     /** Extra speed factor of the machine right now (a Cold Plate boost); 1 normally. */
@@ -146,6 +154,7 @@ public abstract class ChemKineticBlockEntity extends KineticBlockEntity implemen
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
         core.goggles(tooltip);
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.chem.heat",
             Component.translatable("createevenmorerecipes.chem.heat." + heat.key()))));

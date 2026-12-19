@@ -66,6 +66,7 @@ public class WaterTowerBlockEntity extends SmartBlockEntity implements IMultiBlo
     private static final int SYNC_INTERVAL = 10;
 
     private final boolean compressed;
+    private final com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier compressionTier;
     private final int perBlock;
     private final FluidTank tank;
     protected @Nullable BlockPos controller;
@@ -86,7 +87,8 @@ public class WaterTowerBlockEntity extends SmartBlockEntity implements IMultiBlo
     public WaterTowerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
-        this.perBlock = compressed ? PER_BLOCK_COMPRESSED : PER_BLOCK;
+        this.compressionTier = com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.tierOf(compressed, state);
+        this.perBlock = compressionTier.tanks(compressed ? PER_BLOCK_COMPRESSED : PER_BLOCK);
         this.offset = Math.floorMod(pos.hashCode(), RAIN_INTERVAL);
         this.tank = new FluidTank(perBlock, stack -> stack.getFluid() == Fluids.WATER) {
             @Override
@@ -103,15 +105,15 @@ public class WaterTowerBlockEntity extends SmartBlockEntity implements IMultiBlo
     // ---- numbers -------------------------------------------------------------------------------------------------
 
     private int rainFill() {
-        return compressed ? RAIN_COMPRESSED : RAIN;
+        return compressed ? compressionTier.batch(RAIN_COMPRESSED) : RAIN;
     }
 
     private int feedPerDrop() {
-        return compressed ? PER_DROP_COMPRESSED : PER_DROP;
+        return compressed ? compressionTier.batch(PER_DROP_COMPRESSED) : PER_DROP;
     }
 
     private int feedCap() {
-        return compressed ? FEED_CAP_COMPRESSED : FEED_CAP;
+        return compressed ? compressionTier.batch(FEED_CAP_COMPRESSED) : FEED_CAP;
     }
 
     // ---- tank ----------------------------------------------------------------------------------------------------
@@ -438,6 +440,7 @@ public class WaterTowerBlockEntity extends SmartBlockEntity implements IMultiBlo
             return false;
         String key = "createevenmorerecipes.millworks.water_tower.";
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         tooltip.add(Component.literal("    ").append(Component.translatable(key + "height", ctrl.height)
             .withStyle(ChatFormatting.GRAY)));
         tooltip.add(Component.literal("    ").append(Component.translatable(key + "water", ctrl.amount(), ctrl.capacity(),

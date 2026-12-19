@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.frontier.FrontierTier;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -131,10 +132,10 @@ public class HorseGinBlock extends KineticBlock implements IBE<HorseGinBlockEnti
 
     @Override
     public BlockEntityType<? extends HorseGinBlockEntity> getBlockEntityType() {
-        return switch (tier) {
+        return WorkshopMachines.typeOf(this, switch (tier) {
             case BASE -> HorseGins.HORSE_GIN_BE.get();
             case CALLOY -> HorseGins.CALLOY_HORSE_GIN_BE.get();
             case COMPRESSED -> HorseGins.COMPRESSED_HORSE_GIN_BE.get();
-        };
+        });
     }
 }

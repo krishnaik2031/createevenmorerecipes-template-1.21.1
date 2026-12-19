@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.kettle;
 
 import com.more_recipes.even_more_recipes.frontier.FrontierTier;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -129,11 +130,11 @@ public class CopperKettleBlock extends HorizontalKineticBlock implements IBE<Cop
 
     @Override
     public BlockEntityType<? extends CopperKettleBlockEntity> getBlockEntityType() {
-        return switch (tier) {
+        return WorkshopMachines.typeOf(this, switch (tier) {
             case BASE -> CopperKettles.COPPER_KETTLE_BE.get();
             case CALLOY -> CopperKettles.CALLOY_COPPER_KETTLE_BE.get();
             case COMPRESSED -> CopperKettles.COMPRESSED_COPPER_KETTLE_BE.get();
-        };
+        });
     }
 
     @Override

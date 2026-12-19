@@ -5,8 +5,10 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 
 import net.minecraft.core.HolderLookup;
@@ -17,6 +19,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -44,7 +47,25 @@ public final class ChemCore {
     public enum State { IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_CATALYST, NEEDS_POWER, NEEDS_SEGMENT }
 
     /** Size of a machine: output fluid tanks, output item slots, a catalyst slot, tank capacity. */
-    public record Layout(int outTanks, int outSlots, boolean catalystSlot, int capacity) {}
+    public record Layout(int outTanks, int outSlots, boolean catalystSlot, int capacity) {
+
+        /** The Supercompressed layout of a Compressed one: 2x the output slots, 4x the tank capacity. */
+        public Layout supercompressed() {
+            return new Layout(outTanks, outSlots * CompressionTier.SUPER_SLOT_FACTOR, catalystSlot,
+                capacity * CompressionTier.SUPER_TANK_FACTOR);
+        }
+    }
+
+    /** The layout of a machine block: Create-tier {@code plain}, or the Compressed / Supercompressed one (by the block). */
+    public static Layout layout(boolean compressed, BlockState state, Layout plain, Layout compressedLayout) {
+        CompressionTier tier = WorkshopMachines.tierOf(compressed, state);
+        return tier == CompressionTier.SUPER ? compressedLayout.supercompressed() : compressed ? compressedLayout : plain;
+    }
+
+    /** Working speed factor of a machine block (1, Compressed 2, Supercompressed 3). */
+    public static float speed(boolean compressed, BlockState state) {
+        return WorkshopMachines.tierOf(compressed, state).speedFactor();
+    }
 
     private record Cached(RecipeManager manager, List<RecipeHolder<ChemRecipe>> recipes) {}
 

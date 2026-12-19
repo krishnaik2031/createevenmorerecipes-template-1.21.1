@@ -126,6 +126,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .addTypedRecipes(BulkRecipeTypes.CENTRIFUGING)
             .catalyst(Centrifuges.CENTRIFUGE::get)
             .catalyst(Centrifuges.COMPRESSED_CENTRIFUGE::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CENTRIFUGE.block()::get)
             .itemIcon(Centrifuges.CENTRIFUGE.get())
             .emptyBackground(178, 72)
             .build(id("centrifuging"), CentrifugingCategory::new));
@@ -134,6 +135,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .addTypedRecipes(BulkRecipeTypes.FLOTATION)
             .catalyst(FlotationCells.FLOTATION_CELL::get)
             .catalyst(FlotationCells.COMPRESSED_FLOTATION_CELL::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FLOTATION_CELL.block()::get)
             .catalyst(AllBlocks.ENCASED_FAN::get)
             .itemIcon(FlotationCells.FLOTATION_CELL.get())
             .emptyBackground(178, 72)

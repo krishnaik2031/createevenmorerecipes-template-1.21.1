@@ -50,7 +50,8 @@ public class ChemCategory extends CreateRecipeCategory<ChemRecipe> {
             .addTypedRecipes(kind.type)
             .catalyst(() -> machine);
         if (kind == ChemRecipe.Kind.POLYMERIZING)
-            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.polymerizer.Polymerizers.COMPRESSED_POLYMERIZER::get);
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.polymerizer.Polymerizers.COMPRESSED_POLYMERIZER::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.POLYMERIZER.block()::get);
         return builder
             .itemIcon(machine)
             .emptyBackground(178, 103)

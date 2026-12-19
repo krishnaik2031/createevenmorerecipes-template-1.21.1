@@ -26,10 +26,10 @@ public final class OilUnitsClient {
 
     private static BlockEntityType<?>[] shaftTypes() {
         return new BlockEntityType<?>[] {
-            CatalyticCrackers.BE.get(), CatalyticCrackers.COMPRESSED_BE.get(),
+            CatalyticCrackers.BE.get(), CatalyticCrackers.COMPRESSED_BE.get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FLUID_CATALYTIC_CRACKER.type().get(),
             CatalyticCrackers.PARALLEL.masterType().get(), CatalyticCrackers.ROUTED.masterType().get(),
             Desalters.BE.get(), Desalters.COMPRESSED_BE.get(),
-            BlendingTanks.BE.get(), BlendingTanks.COMPRESSED_BE.get(),
+            BlendingTanks.BE.get(), BlendingTanks.COMPRESSED_BE.get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FUEL_BLENDING_TANK.type().get(),
             BlendingTanks.PARALLEL.masterType().get(), BlendingTanks.ROUTED.masterType().get()};
     }
 

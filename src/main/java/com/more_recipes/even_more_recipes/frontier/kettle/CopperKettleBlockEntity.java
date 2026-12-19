@@ -1,6 +1,8 @@
 package com.more_recipes.even_more_recipes.frontier.kettle;
 
 import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
@@ -59,6 +61,9 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
     public static final float BELLOWS_BOOST = 0.5f;
 
     private final FrontierTier tier;
+    private final CompressionTier compressionTier;
+    /** The Supercompressed Copper Kettle's speed (Compressed 32). */
+    public static final int SUPER_RPM = 48;
     private final ItemStackHandler fuelSlot;
     private final FluidTank water;
     private final FluidTank fuelTank;
@@ -79,10 +84,11 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
     public CopperKettleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
         this.tier = tier;
+        this.compressionTier = WorkshopMachines.tierOf(tier.isCompressed(), state);
         int tankMult = switch (tier) {
             case BASE -> 1;
             case CALLOY -> 2;
-            case COMPRESSED -> 8;
+            case COMPRESSED -> compressionTier.tanks(8);
         };
         fuelSlot = new ItemStackHandler(1) {
             @Override
@@ -183,7 +189,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
         int rpm = switch (tier) {
             case BASE -> RPM;
             case CALLOY -> 24;
-            case COMPRESSED -> 32;
+            case COMPRESSED -> compressionTier == CompressionTier.SUPER ? SUPER_RPM : 32;
         };
         return running ? convertToDirection(rpm, getBlockState().getValue(CopperKettleBlock.FACING)) : 0;
     }
@@ -361,6 +367,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         String status = running ? "running" : water.getFluidAmount() < WATER_USE ? "no_water" : "no_fuel";
         ChatFormatting colour = running ? ChatFormatting.GREEN : ChatFormatting.RED;
         tooltip.add(line(Component.translatable("createevenmorerecipes.kettle.status",

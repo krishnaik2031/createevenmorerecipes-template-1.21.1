@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorBlock;
@@ -116,9 +117,9 @@ public final class SupercompressedMachines {
     private SupercompressedMachines() {}
 
     /** One Supercompressed machine and what must be mirrored from its Compressed twin. */
-    private record Entry(Machine<?, ?> compressed, Machine<?, ?> upgraded, BiConsumer<RegisterCapabilitiesEvent, BlockEntityType<?>> caps) {}
+    record Entry(Supplier<? extends Block> compressed, Machine<?, ?> upgraded, BiConsumer<RegisterCapabilitiesEvent, BlockEntityType<?>> caps) {}
 
-    private static final List<Entry> ENTRIES = new ArrayList<>();
+    static final List<Entry> ENTRIES = new ArrayList<>();
 
     /**
      * Registers {@code id} as the Supercompressed twin of {@code compressed}. {@code caps} registers its capabilities
@@ -128,8 +129,24 @@ public final class SupercompressedMachines {
     private static <B extends Block, BE extends BlockEntity> Machine<B, BE> add(Machine<?, ?> compressed, String id,
             Function<BlockBehaviour.Properties, B> block, BlockEntityFactory<BE> blockEntity, BlockBehaviour.Properties properties,
             BiConsumer<RegisterCapabilitiesEvent, BlockEntityType<BE>> caps) {
-        Machine<B, BE> machine = WorkshopMachines.registerSuper(id, block, blockEntity, properties);
+        return add(compressed.block(), id, block, blockEntity, properties, caps);
+    }
+
+    /** Like the Machine overload, for a Compressed twin that is not registered as a {@link Machine} (just its block). */
+    static <B extends Block, BE extends BlockEntity> Machine<B, BE> add(Supplier<? extends Block> compressed, String id,
+            Function<BlockBehaviour.Properties, B> block, BlockEntityFactory<BE> blockEntity, BlockBehaviour.Properties properties,
+            BiConsumer<RegisterCapabilitiesEvent, BlockEntityType<BE>> caps) {
+        Machine<B, BE> machine = addNoArm(compressed, id, block, blockEntity, properties, caps);
         WorkshopMachines.armPoint(id, machine.block());
+        return machine;
+    }
+
+    /** Like {@link #add}, for a machine whose Compressed twin is no Mechanical Arm point (no inventory the arm could use). */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    static <B extends Block, BE extends BlockEntity> Machine<B, BE> addNoArm(Supplier<? extends Block> compressed, String id,
+            Function<BlockBehaviour.Properties, B> block, BlockEntityFactory<BE> blockEntity, BlockBehaviour.Properties properties,
+            BiConsumer<RegisterCapabilitiesEvent, BlockEntityType<BE>> caps) {
+        Machine<B, BE> machine = WorkshopMachines.registerSuper(id, block, blockEntity, properties);
         ENTRIES.add(new Entry(compressed, machine, (BiConsumer) caps));
         return machine;
     }
@@ -377,17 +394,20 @@ public final class SupercompressedMachines {
         SupercompressedMachines::workshopCaps);
 
     /** Called from the mod constructor: loads this class so the DeferredRegisters receive the entries above. */
-    public static void init() {}
+    public static void init() {
+        SupercompressedMachines3.init();
+    }
 
     /** Inside enqueueWork: stress and Display Sources follow the Compressed twin. */
     public static void commonSetup() {
         for (Entry entry : ENTRIES) {
-            Block compressed = entry.compressed().block().get();
+            Block compressed = entry.compressed().get();
             BlockStressValues.IMPACTS.register(entry.upgraded().block().get(),
                 () -> BlockStressValues.getImpact(compressed) * CompressionTier.SUPER_STRESS_FACTOR);
             for (DisplaySource source : DisplaySource.BY_BLOCK.get(compressed))
                 DisplaySource.BY_BLOCK.add(entry.upgraded().block().get(), source);
         }
+        SupercompressedMachines3.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -399,6 +419,7 @@ public final class SupercompressedMachines {
         List<ItemStack> items = new ArrayList<>();
         for (Entry entry : ENTRIES)
             items.add(entry.upgraded().stack());
+        SupercompressedMachines3.addTabItems(items);
         return items;
     }
 }

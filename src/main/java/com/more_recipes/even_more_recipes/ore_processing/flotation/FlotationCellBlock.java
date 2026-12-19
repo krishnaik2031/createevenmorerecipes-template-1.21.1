@@ -73,7 +73,7 @@ public class FlotationCellBlock extends Block implements IBE<FlotationCellBlockE
 
     @Override
     public BlockEntityType<? extends FlotationCellBlockEntity> getBlockEntityType() {
-        return compressed ? FlotationCells.COMPRESSED_FLOTATION_CELL_BE.get() : FlotationCells.FLOTATION_CELL_BE.get();
+        return com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.typeOf(this, compressed ? FlotationCells.COMPRESSED_FLOTATION_CELL_BE.get() : FlotationCells.FLOTATION_CELL_BE.get());
     }
 
     @Override

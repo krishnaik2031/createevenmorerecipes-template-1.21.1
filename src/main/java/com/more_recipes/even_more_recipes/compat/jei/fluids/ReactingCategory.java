@@ -50,6 +50,7 @@ public class ReactingCategory extends CreateRecipeCategory<ReactingRecipe> {
             .addTypedRecipes(Reactors.REACTING)
             .catalyst(Reactors.REACTOR::get)
             .catalyst(Reactors.COMPRESSED_REACTOR::get)
+            .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.CHEMICAL_REACTOR.block()::get)
             .catalyst(com.more_recipes.even_more_recipes.fluids3.chem.Chem.TITANIUM_REACTOR::get) // FE3: also the Titanium-only recipes
             .catalyst(com.more_recipes.even_more_recipes.fluids3.chem.Chem.COMPRESSED_TITANIUM_REACTOR::get)
             .catalyst(AllBlocks.BLAZE_BURNER::get)

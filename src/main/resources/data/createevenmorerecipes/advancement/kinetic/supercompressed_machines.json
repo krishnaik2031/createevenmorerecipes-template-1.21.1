@@ -16,6 +16,26 @@
   },
   "parent": "createevenmorerecipes:kinetic/compressed_machines",
   "criteria": {
+    "supercompressed_acid_etcher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_acid_etcher"
+          }
+        ]
+      }
+    },
+    "supercompressed_algae_bioreactor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_algae_bioreactor"
+          }
+        ]
+      }
+    },
     "supercompressed_amalgamator": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -26,12 +46,62 @@
         ]
       }
     },
+    "supercompressed_amine_treater": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_amine_treater"
+          }
+        ]
+      }
+    },
+    "supercompressed_brewing_kettle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_brewing_kettle"
+          }
+        ]
+      }
+    },
+    "supercompressed_catalytic_reformer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_catalytic_reformer"
+          }
+        ]
+      }
+    },
+    "supercompressed_centrifuge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_centrifuge"
+          }
+        ]
+      }
+    },
     "supercompressed_charge_infuser": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_charge_infuser"
+          }
+        ]
+      }
+    },
+    "supercompressed_chemical_reactor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_chemical_reactor"
           }
         ]
       }
@@ -66,6 +136,16 @@
         ]
       }
     },
+    "supercompressed_copper_kettle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_copper_kettle"
+          }
+        ]
+      }
+    },
     "supercompressed_crushing_wheel": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -82,6 +162,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_cryo_chiller"
+          }
+        ]
+      }
+    },
+    "supercompressed_cryo_dewar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cryo_dewar"
           }
         ]
       }
@@ -146,6 +236,36 @@
         ]
       }
     },
+    "supercompressed_flotation_cell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_flotation_cell"
+          }
+        ]
+      }
+    },
+    "supercompressed_fluid_catalytic_cracker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_fluid_catalytic_cracker"
+          }
+        ]
+      }
+    },
+    "supercompressed_fuel_blending_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_fuel_blending_tank"
+          }
+        ]
+      }
+    },
     "supercompressed_gas_compressor": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -156,12 +276,52 @@
         ]
       }
     },
+    "supercompressed_gas_cylinder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_gas_cylinder"
+          }
+        ]
+      }
+    },
     "supercompressed_glassworks": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_glassworks"
+          }
+        ]
+      }
+    },
+    "supercompressed_horse_gin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_horse_gin"
+          }
+        ]
+      }
+    },
+    "supercompressed_hydrostatic_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hydrostatic_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_injection_molder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_injection_molder"
           }
         ]
       }
@@ -236,6 +396,26 @@
         ]
       }
     },
+    "supercompressed_pharmacy_reactor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pharmacy_reactor"
+          }
+        ]
+      }
+    },
+    "supercompressed_polymerizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_polymerizer"
+          }
+        ]
+      }
+    },
     "supercompressed_pot_still": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -252,6 +432,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_pottery_kiln"
+          }
+        ]
+      }
+    },
+    "supercompressed_reverse_osmosis_unit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_reverse_osmosis_unit"
           }
         ]
       }
@@ -296,6 +486,16 @@
         ]
       }
     },
+    "supercompressed_solar_pan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_solar_pan"
+          }
+        ]
+      }
+    },
     "supercompressed_solvent_extractor": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -315,25 +515,61 @@
           }
         ]
       }
+    },
+    "supercompressed_stabilizing_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_stabilizing_bath"
+          }
+        ]
+      }
+    },
+    "supercompressed_water_tower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_water_tower"
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
+      "supercompressed_acid_etcher",
+      "supercompressed_algae_bioreactor",
       "supercompressed_amalgamator",
+      "supercompressed_amine_treater",
+      "supercompressed_brewing_kettle",
+      "supercompressed_catalytic_reformer",
+      "supercompressed_centrifuge",
       "supercompressed_charge_infuser",
+      "supercompressed_chemical_reactor",
       "supercompressed_cinnabar_retort",
       "supercompressed_coil_winder",
       "supercompressed_composter_drum",
+      "supercompressed_copper_kettle",
       "supercompressed_crushing_wheel",
       "supercompressed_cryo_chiller",
+      "supercompressed_cryo_dewar",
       "supercompressed_cryo_quench_chamber",
       "supercompressed_crystal_growth_chamber",
       "supercompressed_dairy_churn",
       "supercompressed_dip_tank",
       "supercompressed_electrolyzer",
       "supercompressed_fermentation_vat",
+      "supercompressed_flotation_cell",
+      "supercompressed_fluid_catalytic_cracker",
+      "supercompressed_fuel_blending_tank",
       "supercompressed_gas_compressor",
+      "supercompressed_gas_cylinder",
       "supercompressed_glassworks",
+      "supercompressed_horse_gin",
+      "supercompressed_hydrostatic_press",
+      "supercompressed_injection_molder",
       "supercompressed_irrigation_sprinkler",
       "supercompressed_item_drain",
       "supercompressed_jaw_crusher",
@@ -341,14 +577,20 @@
       "supercompressed_kinetic_sifter",
       "supercompressed_mechanical_fisher",
       "supercompressed_millstone",
+      "supercompressed_pharmacy_reactor",
+      "supercompressed_polymerizer",
       "supercompressed_pot_still",
       "supercompressed_pottery_kiln",
+      "supercompressed_reverse_osmosis_unit",
       "supercompressed_sawmill",
       "supercompressed_seed_oil_press",
       "supercompressed_sluice_box",
       "supercompressed_smokehouse",
+      "supercompressed_solar_pan",
       "supercompressed_solvent_extractor",
-      "supercompressed_spout"
+      "supercompressed_spout",
+      "supercompressed_stabilizing_bath",
+      "supercompressed_water_tower"
     ]
   ]
 }

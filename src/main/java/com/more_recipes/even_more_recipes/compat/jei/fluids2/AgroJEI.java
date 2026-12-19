@@ -32,9 +32,11 @@ public final class AgroJEI {
             List.<Supplier<ItemLike>>of(Digesting.DIGESTER::get, Digesting.COMPRESSED_DIGESTER::get,
                 () -> Digesting.PARALLEL.master().get(), () -> Digesting.ROUTED.master().get())));
         categories.add(BrewingCategory.chem("osmosis", Osmosis.OSMOSIS, false, Osmosis.UNIT_ITEM.get(),
-            List.<Supplier<ItemLike>>of(Osmosis.UNIT::get, Osmosis.COMPRESSED_UNIT::get)));
+            List.<Supplier<ItemLike>>of(Osmosis.UNIT::get, Osmosis.COMPRESSED_UNIT::get,
+                com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.REVERSE_OSMOSIS_UNIT.block()::get)));
         categories.add(BrewingCategory.chem("algae_growing", Algae.ALGAE_GROWING, false, Algae.BIOREACTOR_ITEM.get(),
-            List.<Supplier<ItemLike>>of(Algae.BIOREACTOR::get, Algae.COMPRESSED_BIOREACTOR::get)));
+            List.<Supplier<ItemLike>>of(Algae.BIOREACTOR::get, Algae.COMPRESSED_BIOREACTOR::get,
+                com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.ALGAE_BIOREACTOR.block()::get)));
         categories.add(BrewingCategory.chem("hydrolyzing", Hydrolysis.HYDROLYZING, true, Hydrolysis.HYDROLYZER_ITEM.get(),
             List.<Supplier<ItemLike>>of(Hydrolysis.HYDROLYZER::get)));
     }

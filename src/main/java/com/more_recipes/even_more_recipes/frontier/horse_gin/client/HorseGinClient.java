@@ -28,12 +28,13 @@ public final class HorseGinClient {
         event.registerBlockEntityRenderer(HorseGins.HORSE_GIN_BE.get(), HorseGinRenderer::new);
         event.registerBlockEntityRenderer(HorseGins.CALLOY_HORSE_GIN_BE.get(), HorseGinRenderer::new);
         event.registerBlockEntityRenderer(HorseGins.COMPRESSED_HORSE_GIN_BE.get(), HorseGinRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.HORSE_GIN.type().get(), HorseGinRenderer::new);
     }
 
     /** The arm when Flywheel is on (the vanilla renderer still runs for the rope). */
     private static void registerVisuals(FMLClientSetupEvent event) {
         for (var type : java.util.List.of(HorseGins.HORSE_GIN_BE.get(),
-                HorseGins.CALLOY_HORSE_GIN_BE.get(), HorseGins.COMPRESSED_HORSE_GIN_BE.get())) {
+                HorseGins.CALLOY_HORSE_GIN_BE.get(), HorseGins.COMPRESSED_HORSE_GIN_BE.get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.HORSE_GIN.type().get())) {
             SimpleBlockEntityVisualizer.builder(type)
                 .factory(SingleAxisRotatingVisual.of(ARM))
                 .skipVanillaRender(be -> false)

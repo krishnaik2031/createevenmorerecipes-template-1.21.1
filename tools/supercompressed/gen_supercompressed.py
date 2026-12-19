@@ -89,6 +89,43 @@ AUTO = [
     # their own block entities: the facts differ, so the summary parts are given (after "A _X_ upgraded with M: ")
     ("compressed_mechanical_fisher", "works _1.5x faster_ again (_3x_ Create's speed), makes _6_ rolls per catch, has _2x_ "
      "the output slots and holds _4x_ the Molten Blaze"),
+    # chat 3 (SupercompressedMachines3): (id, summary parts, costs stress)
+    ("compressed_catalytic_reformer", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
+    ("compressed_polymerizer", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (36) and holds _4x_ "
+     "the fluid"),
+    ("compressed_fluid_catalytic_cracker", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (12) and "
+     "holds _4x_ the fluid"),
+    ("compressed_fuel_blending_tank", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
+    ("compressed_amine_treater", "works _1.5x faster_ again (_3x_ the plain speed) and holds _4x_ the fluid", False),
+    ("compressed_chemical_reactor", "works _1.5x faster_ again (_3x_ Create's speed), finishes up to _32_ runs per cycle, has _2x_ "
+     "the output slots (36) and holds _4x_ the fluid"),
+    ("compressed_acid_etcher", "etches _1.5x faster_ again (_3x_ the plain speed), finishes up to _32_ runs per cycle, has _2x_ the "
+     "output slots (36) and holds _4x_ the acid", False),
+    ("compressed_brewing_kettle", "works _1.5x faster_ again (_6x_ the plain Kettle's speed), has _2x_ the output slots (16) and "
+     "holds _4x_ the fluid"),
+    ("compressed_pharmacy_reactor", "works _1.5x faster_ again (_6x_ the plain reactor's speed), has _2x_ the output slots (16) "
+     "and holds _4x_ the fluid"),
+    ("compressed_injection_molder", "works _1.5x faster_ again (_6x_ the plain Molder's speed), has _2x_ the output slots (16) and "
+     "holds _4x_ the fluid"),
+    ("compressed_reverse_osmosis_unit", "works _1.5x faster_ again (_6x_ the plain unit's speed), has _2x_ the output slots (16) "
+     "and holds _4x_ the fluid"),
+    ("compressed_algae_bioreactor", "works _1.5x faster_ again (_6x_ the plain bioreactor's speed), has _2x_ the output slots (4) "
+     "and holds _4x_ the fluid"),
+    ("compressed_cryo_dewar", "holds _512,000 mB_ per block (4x the Compressed Dewar)", False),
+    ("compressed_centrifuge", "works _1.5x faster_ again (_3x_ Create's speed), finishes up to _32_ runs per cycle, has _2x_ the "
+     "output slots (36) and holds _4x_ the fluid"),
+    ("compressed_flotation_cell", "works _1.5x faster_ again (_3x_ the plain speed), finishes up to _32_ runs per cycle, has _2x_ "
+     "the slots (16 in, 36 out) and holds _4x_ the fluid", False),
+    ("compressed_stabilizing_bath", "dips _1.5x faster_ again (_3x_ the Steel bath), takes up to _8_ parts per cycle and holds "
+     "_4x_ the fluid (32,000 mB)", False),
+    ("compressed_water_tower", "holds _128,000 mB_ per block, rains _2x_ as much and feeds _2x_ as fast", False),
+    ("compressed_copper_kettle", "turns at _48 RPM_ (Compressed 32), gives _2x_ the stress capacity per RPM of the Compressed one "
+     "and holds _4x_ the water and fuel", False),
+    ("compressed_horse_gin", "turns _12 RPM_ faster than its harness says (Compressed +8) and gives _2x_ the stress capacity per "
+     "RPM of the Compressed one", False),
+    ("compressed_solar_pan", "evaporates _1.5x faster_ again and holds _4x_ the water (64,000 mB)", False),
+    ("compressed_gas_cylinder", "holds _128,000 mB_ of gas (4x the Compressed Cylinder)", False),
+    ("compressed_hydrostatic_press", "presses _9x_ as fast as a Mechanical Press (Compressed 6x)", False),
     ("compressed_irrigation_sprinkler", "sprays _1.5x_ as often again and holds _4x_ the fluid"),
     ("compressed_dip_tank", "dips _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
     ("compressed_fermentation_vat", "ferments _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
@@ -101,6 +138,15 @@ CONTROLLERS = [
 ]
 
 
+def find_recipe(src):
+    """(path, kind) of the Compressed machine's recipe: crafting (shaped) or Create's mechanical_crafting."""
+    for kind in ("crafting", "mechanical_crafting"):
+        found = next((DATA / MOD / "recipe" / kind).rglob(src + ".json"), None)
+        if found:
+            return found, kind
+    raise FileNotFoundError(src)
+
+
 def lang_names():
     return json.loads((ASSETS / "lang/en_us.json").read_text(encoding="utf-8"))
 
@@ -109,9 +155,11 @@ def auto_machines():
     """MACHINES entries of the AUTO list: the line, name and summary come from the Compressed machine's own files."""
     names = lang_names()
     out = []
-    for src, tanks in AUTO:
-        recipe = load(next((DATA / MOD / "recipe/crafting").rglob(src + ".json")))
-        sheets = {v.get("item", "") for v in recipe["key"].values()}
+    for entry in AUTO:
+        src, tanks = entry[0], entry[1]
+        stress = entry[2] if len(entry) > 2 else True
+        recipe = load(find_recipe(src)[0])
+        sheets = {v.get("item", "") for v in (recipe["key"].values() if "key" in recipe else recipe["ingredients"])}
         line = "titanium" if MOD + ":bronze_sheet_block" in sheets else "blazesteel"
         assert line == "blazesteel" and MOD + ":steel_sheet_block" in sheets or line == "titanium", src
         compressed_name = names["block.%s.%s" % (MOD, src)]
@@ -124,7 +172,8 @@ def auto_machines():
             if tanks:
                 parts.append("holds _4x_ the fluid")
             body = ", ".join(parts)
-        summary = "A _%s_ upgraded with %s: %s, and costs _4x_ the stress." % (compressed_name, METAL[line], body)
+        summary = "A _%s_ upgraded with %s: %s%s" % (compressed_name, METAL[line], body,
+                                                      ", and costs _4x_ the stress." if stress else ".")
         out.append({
             "src": src, "line": line, "name": "Supercompressed " + base, "summary": summary,
             "dirs": [src] if (ASSETS / "models/block" / src).is_dir() else [],
@@ -292,9 +341,31 @@ def write_recipe(machine):
     """The Compressed machine's recipe shape: its mechanism, four sheet blocks of the line's metal, and the Compressed
     machine itself where it had the base machine."""
     src = machine["src"]
-    old = load(next((DATA / MOD / "recipe/crafting").rglob(src + ".json")))
+    path, kind = find_recipe(src)
+    old = load(path)
+    if "ingredients" in old:  # shapeless (the Gas Cylinders): four of the Compressed item, the line's sheet block, the rest as before
+        base = "%s:%s" % (MOD, src.replace("compressed_", "", 1))
+        ingredients = []
+        for ing in old["ingredients"]:
+            if ing.get("item") == base:
+                ing = {"item": "%s:%s" % (MOD, src)}
+            elif ing.get("item") in (MOD + ":bronze_sheet_block", MOD + ":steel_sheet_block"):
+                ing = {"item": LINES[machine["line"]]["sheet"]}
+            ingredients.append(ing)
+        recipe = {k: v for k, v in old.items() if k not in ("ingredients", "result")}
+        recipe.setdefault("category", "misc")
+        recipe.update({"ingredients": ingredients, "result": {"count": 1, "id": "%s:%s" % (MOD, sid(src))}})
+        write_json(DATA / MOD / "recipe" / kind / (sid(src) + ".json"), recipe)
+        return
     key = dict(old["key"])
     pattern = list(old["pattern"])
+    # the sheet block's letter is S in most recipes (B in the mechanical-crafting ones)
+    old_sheets = (MOD + ":bronze_sheet_block", MOD + ":steel_sheet_block")
+    letter = next(k for k, v in key.items() if v.get("item") in old_sheets)
+    if letter != "S":
+        assert "S" not in key, src
+        key = {("S" if k == letter else k): v for k, v in key.items()}
+        pattern = [row.replace(letter, "S") for row in pattern]
     # old: S = the Compressed line's sheet block, X (some recipes call it B) = the base machine, M (and anything else) =
     # the mechanism
     base = "%s:%s" % (MOD, src.replace("compressed_", "", 1))
@@ -314,14 +385,11 @@ def write_recipe(machine):
         row = max(i for i, r in enumerate(pattern) if letter in r)
         col = pattern[row].rindex(letter)
         pattern[row] = pattern[row][:col] + "S" + pattern[row][col + 1:]
-    assert "".join(pattern).count("S") == 4, src
-    write_json(DATA / MOD / "recipe/crafting" / (sid(src) + ".json"), {
-        "type": "minecraft:crafting_shaped",
-        "category": "misc",
-        "pattern": pattern,
-        "key": key,
-        "result": {"count": 1, "id": "%s:%s" % (MOD, sid(src))},
-    })
+    assert "".join(pattern).count("S") >= 4, src  # the Water Tower's recipe has six sheet blocks: all become the line's metal
+    recipe = {k: v for k, v in old.items() if k not in ("pattern", "key", "result")}  # type, category, mechanical flags
+    recipe.setdefault("category", "misc")
+    recipe.update({"pattern": pattern, "key": key, "result": {"count": 1, "id": "%s:%s" % (MOD, sid(src))}})
+    write_json(DATA / MOD / "recipe" / kind / (sid(src) + ".json"), recipe)
 
 
 def write_tags():

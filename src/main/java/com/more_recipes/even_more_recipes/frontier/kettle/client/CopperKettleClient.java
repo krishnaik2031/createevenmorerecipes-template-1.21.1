@@ -31,12 +31,14 @@ public final class CopperKettleClient {
         event.registerBlockEntityRenderer(CopperKettles.COPPER_KETTLE_BE.get(), KettleShaftRenderer::new);
         event.registerBlockEntityRenderer(CopperKettles.CALLOY_COPPER_KETTLE_BE.get(), KettleShaftRenderer::new);
         event.registerBlockEntityRenderer(CopperKettles.COMPRESSED_COPPER_KETTLE_BE.get(), KettleShaftRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.COPPER_KETTLE.type().get(), KettleShaftRenderer::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         // Create's SHAFT_HALF model points south: Flywheel turns it to the back face.
         for (var type : java.util.List.of(CopperKettles.COPPER_KETTLE_BE.get(),
-                CopperKettles.CALLOY_COPPER_KETTLE_BE.get(), CopperKettles.COMPRESSED_COPPER_KETTLE_BE.get())) {
+                CopperKettles.CALLOY_COPPER_KETTLE_BE.get(), CopperKettles.COMPRESSED_COPPER_KETTLE_BE.get(),
+                com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.COPPER_KETTLE.type().get())) {
             SimpleBlockEntityVisualizer.builder(type)
                 .factory(OrientedRotatingVisual.backHorizontal(AllPartialModels.SHAFT_HALF))
                 .skipVanillaRender(be -> true)

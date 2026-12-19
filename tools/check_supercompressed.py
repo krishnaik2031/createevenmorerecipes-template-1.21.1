@@ -40,24 +40,18 @@ CAST_IRON = {
     "compressed_mercury_still", "compressed_pyrolysis_retort", "compressed_sewage_digester", "compressed_soul_still",
 }
 
-# Not built yet (chats 2-4 of the Supercompressed plan). Delete a name here when its sibling lands.
+# Not built yet (chats 3b-4 of the Supercompressed plan). Delete a name here when its sibling lands.
 PENDING = {
-        "compressed_acid_etcher", "compressed_algae_bioreactor", "compressed_amine_treater", "compressed_animal_breeder", "compressed_apiary",
-        "compressed_blast_furnace_controller", "compressed_brewing_kettle", "compressed_cane_cutter",
-        "compressed_catalytic_reformer", "compressed_centrifuge", "compressed_chemical_reactor", "compressed_coke_oven_bricks", "compressed_coke_oven_controller", "compressed_coke_oven_valve",
-        "compressed_coolant_jacket", "compressed_copper_kettle",
-        "compressed_crop_harvester", "compressed_crop_planter", "compressed_cross_breeder",
-        "compressed_cryo_dewar", "compressed_cutting_fluid_nozzle", "compressed_drip_oiler", "compressed_egg_collector", "compressed_fertilizer_spreader", "compressed_flotation_cell",
-        "compressed_fluid_catalytic_cracker", "compressed_forge_fold_anvil", "compressed_fuel_blending_tank",
-        "compressed_furniture_press", "compressed_gas_cylinder",
-        "compressed_horse_gin", "compressed_hydrostatic_press",
-        "compressed_injection_molder", "compressed_irrigation_pump", "compressed_item_vacuum", "compressed_kelp_tank",
-        "compressed_milker",
-        "compressed_mushroom_cellar", "compressed_optics_bench", "compressed_ordnance_filling_station",
-        "compressed_oxygen_lance", "compressed_pharmacy_reactor", "compressed_polymerizer", "compressed_receiver_mill", "compressed_reverse_osmosis_unit",
-        "compressed_rifling_bench", "compressed_seed_sorter",
-        "compressed_service_bay", "compressed_shearer", "compressed_solar_pan", "compressed_stabilizing_bath",
-        "compressed_tree_planter", "compressed_water_tower",
+     "compressed_animal_breeder", "compressed_apiary", "compressed_blast_furnace_controller",
+     "compressed_cane_cutter", "compressed_coke_oven_bricks", "compressed_coke_oven_controller",
+     "compressed_coke_oven_valve", "compressed_coolant_jacket", "compressed_crop_harvester",
+     "compressed_crop_planter", "compressed_cross_breeder", "compressed_cutting_fluid_nozzle",
+     "compressed_drip_oiler", "compressed_egg_collector", "compressed_fertilizer_spreader",
+     "compressed_forge_fold_anvil", "compressed_furniture_press", "compressed_irrigation_pump",
+     "compressed_item_vacuum", "compressed_kelp_tank", "compressed_milker", "compressed_mushroom_cellar",
+     "compressed_optics_bench", "compressed_ordnance_filling_station", "compressed_oxygen_lance",
+     "compressed_receiver_mill", "compressed_rifling_bench", "compressed_seed_sorter", "compressed_service_bay",
+     "compressed_shearer", "compressed_tree_planter",
 }
 
 FLUID_BLOCK = re.compile(
@@ -129,15 +123,26 @@ def run(ctx):
         if metal not in LINE:
             ctx.error("super-recipe", "%s: %s is %s-graded, which has no Supercompressed line yet" % (rid, src, metal), file=path)
             continue
+        if "ingredients" in data:  # shapeless (Gas Cylinders): four Compressed ones, one sheet block of the line, the old rest
+            have = sorted(item_ids(i)[0] for i in data["ingredients"])
+            want = sorted(
+                ("%s:%s" % (MOD, src) if item_ids(i) == ["%s:%s" % (MOD, src[len("compressed_"):])]
+                 else SHEETS[LINE[metal]] if item_ids(i)[0] in (SHEETS["bronze"], SHEETS["steel"]) else item_ids(i)[0])
+                for i in old.get("ingredients", []))
+            if have != want:
+                ctx.error("super-recipe", "%s: the shapeless recipe must be the Compressed one with the %s and the %s" %
+                          (rid, src, SHEETS[LINE[metal]]), file=path)
+            continue
         key = data.get("key", {})
         pattern = "".join(data.get("pattern", []))
         centre = item_ids(key.get("X"))
         if centre != ["%s:%s" % (MOD, src)]:
             ctx.error("super-recipe", "%s: the centre (X) must be %s:%s, not %s" % (rid, MOD, src, centre), file=path)
-        if item_ids(key.get("S")) != [SHEETS[LINE[metal]]] or pattern.count("S") != 4:
+        if item_ids(key.get("S")) != [SHEETS[LINE[metal]]] or pattern.count("S") < 4:
             ctx.error("super-recipe", "%s: needs four %s (the %s line)" % (rid, SHEETS[LINE[metal]], LINE[metal]), file=path)
         for k, v in old.get("key", {}).items():
-            if k in ("S", "X") or item_ids(v) == ["%s:%s" % (MOD, src[len("compressed_"):])]:
+            if k in ("S", "X") or item_ids(v) == ["%s:%s" % (MOD, src[len("compressed_"):])] \
+                    or item_ids(v) in ([SHEETS["bronze"]], [SHEETS["steel"]]):
                 continue  # the sheet block, and the base machine (X, or B in some recipes) that became the Compressed one
             if item_ids(v) != item_ids(key.get(k)):
                 ctx.error("super-recipe", "%s: %s must be %s like the Compressed recipe (keeps the Thermal gate)" %

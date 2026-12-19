@@ -6,6 +6,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
@@ -78,6 +80,7 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
 
     // Assigned after super(): Create's constructor runs addBehaviours before this class's fields exist.
     private final boolean compressed;
+    private final CompressionTier compressionTier;
     public final FluidTank[] inputs = new FluidTank[INPUT_TANKS];
     public final FluidTank outputA;
     public final FluidTank outputB;
@@ -104,8 +107,9 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
     public ReactorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
         setLazyTickRate(10);
-        int capacity = compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY;
+        int capacity = compressionTier.tanks(compressed ? COMPRESSED_TANK_CAPACITY : TANK_CAPACITY);
         for (int i = 0; i < INPUT_TANKS; i++)
             inputs[i] = tank(capacity, true);
         outputA = tank(capacity, false);
@@ -141,7 +145,7 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
                 setChanged();
             }
         };
-        outputInv = new ItemStackHandler(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS) {
+        outputInv = new ItemStackHandler(compressionTier.slots(compressed ? COMPRESSED_OUTPUT_SLOTS : OUTPUT_SLOTS)) {
             @Override
             protected void onContentsChanged(int slot) {
                 dirty = true;
@@ -165,6 +169,11 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public IFluidHandler fluidHandler() {
@@ -283,7 +292,7 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
 
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + speed / REFERENCE_RPM * (compressed ? SPEED_MULTIPLIER : 1)
+            progress = Math.min(time, progress + speed / REFERENCE_RPM * compressionTier.speedFactor()
                 * speedBonus() * Lubrications.speedFactor(this));
         if (progress < time) {
             setRunning(true);
@@ -522,7 +531,7 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
     /** Runs the recipe as often as the inputs, the catalyst and the output room allow (once, or up to 16 times compressed). */
     private int complete(ReactingRecipe recipe) {
         int runs = 0;
-        int max = compressed ? COMPRESSED_RUNS : 1;
+        int max = compressed ? compressionTier.batch(COMPRESSED_RUNS) : 1;
         while (runs < max && matches(recipe) && catalystOk(recipe)) {
             List<ItemStack> items = recipe.rollResults(level.random);
             FluidStack[] fluids = ProcessingOutputs.routeFluids(outputA, outputB, recipe.getFluidResults());
@@ -638,6 +647,7 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         tooltip.add(line(Component.translatable("createevenmorerecipes.chemical_reactor.heat",
             Component.translatable("createevenmorerecipes.autoclave.heat." + heat.key())), ChatFormatting.GRAY));
         ItemStack catalyst = catalystInv.getStackInSlot(0);

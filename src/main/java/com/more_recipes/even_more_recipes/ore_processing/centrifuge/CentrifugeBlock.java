@@ -72,7 +72,7 @@ public class CentrifugeBlock extends KineticBlock implements IBE<CentrifugeBlock
 
     @Override
     public BlockEntityType<? extends CentrifugeBlockEntity> getBlockEntityType() {
-        return compressed ? Centrifuges.COMPRESSED_CENTRIFUGE_BE.get() : Centrifuges.CENTRIFUGE_BE.get();
+        return com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.typeOf(this, compressed ? Centrifuges.COMPRESSED_CENTRIFUGE_BE.get() : Centrifuges.CENTRIFUGE_BE.get());
     }
 
     @Override
