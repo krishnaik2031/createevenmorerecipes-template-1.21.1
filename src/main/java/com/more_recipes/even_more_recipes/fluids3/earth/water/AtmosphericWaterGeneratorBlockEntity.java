@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.earth.water;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import java.util.List;
 import java.util.Locale;
 
@@ -27,7 +29,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * Humidity is the biome's downfall (at least {@value #MIN_HUMIDITY}) times {@value #RAIN_FACTOR} while it rains on the machine.
  * A Cold Plate beside it boosts it (Chilled 1.5x, Frozen 2.5x, Cryogenic 3x) and spends its fluid while the machine runs.
  */
-public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity implements ColdDemander {
+public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity implements ColdDemander, CompressedMachine {
 
     public static final String KEY = "createevenmorerecipes.fluids3.water.";
     public static final int CAPACITY = 4000;
@@ -41,7 +43,9 @@ public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity imp
 
     public enum Status { IDLE, WORKING, SLOW, FULL }
 
-    private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.getFluid() == Fluids3.ATMOSPHERIC_WATER.source().get()) {
+    /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks and output. */
+    private final int scale = Tiered.scale(getBlockState());
+    private final FluidTank tank = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.ATMOSPHERIC_WATER.source().get()) {
         @Override
         protected void onContentsChanged() {
             tankDirty = true;
@@ -60,6 +64,11 @@ public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity imp
 
     public AtmosphericWaterGeneratorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    @Override
+    public boolean isCompressed() {
+        return scale > 1;
     }
 
     public FluidTank tank() {
@@ -121,7 +130,7 @@ public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity imp
                 pending = 0;
             } else {
                 nextStatus = Status.WORKING;
-                nextRate = (float) (BASE * rpm / RPM_DIV * nextHumidity * coldBoost(nextCold));
+                nextRate = (float) (BASE * scale * rpm / RPM_DIV * nextHumidity * coldBoost(nextCold));
                 pending += nextRate;
                 int want = (int) Math.min(pending, tank.getSpace());
                 pending -= want;
@@ -155,6 +164,7 @@ public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity imp
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "awg.cold." + cold.key()).withStyle(
             cold == ColdLevel.NONE ? ChatFormatting.GRAY : ChatFormatting.AQUA)));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        compressionTier().addGoggleLine(tooltip);
         return true;
     }
 

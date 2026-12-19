@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.earth.water;
 
 import com.more_recipes.even_more_recipes.fluids3.earth.Water;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -18,10 +19,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /** The Atmospheric Water Generator: a kinetic condenser (shaft along FACING's axis) that wrings water out of the air. */
-public class AtmosphericWaterGeneratorBlock extends HorizontalKineticBlock implements IBE<AtmosphericWaterGeneratorBlockEntity> {
+public class AtmosphericWaterGeneratorBlock extends HorizontalKineticBlock implements IBE<AtmosphericWaterGeneratorBlockEntity>, Tiered {
 
-    public AtmosphericWaterGeneratorBlock(Properties properties) {
+    private final boolean compressed;
+
+    public AtmosphericWaterGeneratorBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
     }
 
     @Override
@@ -43,12 +47,17 @@ public class AtmosphericWaterGeneratorBlock extends HorizontalKineticBlock imple
     }
 
     @Override
+    public boolean compressedTier() {
+        return compressed;
+    }
+
+    @Override
     public Class<AtmosphericWaterGeneratorBlockEntity> getBlockEntityClass() {
         return AtmosphericWaterGeneratorBlockEntity.class;
     }
 
     @Override
     public BlockEntityType<? extends AtmosphericWaterGeneratorBlockEntity> getBlockEntityType() {
-        return Water.ATMOSPHERIC_WATER_GENERATOR.type().get();
+        return compressed ? Water.COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.type().get() : Water.ATMOSPHERIC_WATER_GENERATOR.type().get();
     }
 }

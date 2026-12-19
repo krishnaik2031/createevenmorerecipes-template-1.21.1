@@ -52,6 +52,10 @@ PENDING = {
      "compressed_optics_bench", "compressed_ordnance_filling_station", "compressed_oxygen_lance",
      "compressed_receiver_mill", "compressed_rifling_bench", "compressed_seed_sorter", "compressed_service_bay",
      "compressed_shearer", "compressed_tree_planter",
+     # Fluid Expansion III chat 4 (Compressed twins of the Earth / Chemistry / Power machines)
+     "compressed_aquifer_well", "compressed_atmospheric_water_generator", "compressed_binary_cycle_turbine",
+     "compressed_geothermal_well", "compressed_heat_pump", "compressed_hydro_turbine", "compressed_ozone_generator",
+     "compressed_redox_charger", "compressed_redox_discharger",
 }
 
 FLUID_BLOCK = re.compile(

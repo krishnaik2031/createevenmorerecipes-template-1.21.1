@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.earth.water;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids3.Fluids3;
@@ -24,7 +26,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * The Rain Catcher: every {@value #INTERVAL} ticks, with the sky open above it and rain falling on it, it adds
  * {@value #RATE} mB of Rain Water ({@value #STORM_FACTOR}x in a thunderstorm) to a {@value #CAPACITY} mB drain-only tank.
  */
-public class RainCatcherBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class RainCatcherBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, CompressedMachine {
 
     public static final String KEY = "createevenmorerecipes.fluids3.water.";
     public static final int CAPACITY = 4000;
@@ -34,7 +36,9 @@ public class RainCatcherBlockEntity extends SmartBlockEntity implements IHaveGog
 
     public enum Status { BLOCKED, DRY, RAINING, STORM }
 
-    private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.getFluid() == Fluids3.RAIN_WATER.source().get()) {
+    /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks and output. */
+    private final int scale = Tiered.scale(getBlockState());
+    private final FluidTank tank = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.RAIN_WATER.source().get()) {
         @Override
         protected void onContentsChanged() {
             tankDirty = true;
@@ -51,6 +55,11 @@ public class RainCatcherBlockEntity extends SmartBlockEntity implements IHaveGog
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+
+    @Override
+    public boolean isCompressed() {
+        return scale > 1;
+    }
 
     public FluidTank tank() {
         return tank;
@@ -77,7 +86,7 @@ public class RainCatcherBlockEntity extends SmartBlockEntity implements IHaveGog
             : !server.isRainingAt(above) ? Status.DRY
             : server.isThundering() ? Status.STORM : Status.RAINING;
         if (next == Status.RAINING || next == Status.STORM)
-            tank.fill(new FluidStack(Fluids3.RAIN_WATER.source().get(), amount(next)), IFluidHandler.FluidAction.EXECUTE);
+            tank.fill(new FluidStack(Fluids3.RAIN_WATER.source().get(), amount(next) * scale), IFluidHandler.FluidAction.EXECUTE);
         if (next != status) {
             status = next;
             setChanged();
@@ -94,6 +103,7 @@ public class RainCatcherBlockEntity extends SmartBlockEntity implements IHaveGog
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         containedFluidTooltip(tooltip, isPlayerSneaking, tank);
+        compressionTier().addGoggleLine(tooltip);
         ChatFormatting colour = switch (status) {
             case BLOCKED -> ChatFormatting.RED;
             case DRY -> ChatFormatting.GRAY;
@@ -101,7 +111,7 @@ public class RainCatcherBlockEntity extends SmartBlockEntity implements IHaveGog
             case STORM -> ChatFormatting.BLUE;
         };
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "rain." + status.name().toLowerCase(java.util.Locale.ROOT),
-            amount(status)).withStyle(colour)));
+            amount(status) * scale).withStyle(colour)));
         return true;
     }
 

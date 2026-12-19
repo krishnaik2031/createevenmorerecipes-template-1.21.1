@@ -5,8 +5,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.more_recipes.even_more_recipes.fluids3.earth.EarthDeposit.GeoKind;
 import com.more_recipes.even_more_recipes.fluids3.earth.EarthWellBlock.Kind;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -35,7 +37,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * kind of water the chunk holds, limited by what has recharged ({@link EarthDeposits#RECHARGE_PER_SECOND} mB/s); the geothermal
  * field never runs dry but the well must sit at or below Y {@value #MAX_GEO_Y}. One active well of each kind per chunk.
  */
-public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, CompressedMachine {
 
     public static final String KEY = "createevenmorerecipes.fluids3.well.";
     public static final int CAPACITY = 8000;
@@ -53,7 +55,9 @@ public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
     private static final Map<ClaimKey, Claim> CLAIMS = new HashMap<>();
 
-    private final FluidTank tank = new FluidTank(CAPACITY) {
+    /** 1, or {@link Tiered#FACTOR} for the Compressed well: tank and pumping rate. */
+    private final int scale = Tiered.scale(getBlockState());
+    private final FluidTank tank = new FluidTank(CAPACITY * scale) {
         @Override
         protected void onContentsChanged() {
             setChanged();
@@ -75,6 +79,11 @@ public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+
+    @Override
+    public boolean isCompressed() {
+        return scale > 1;
+    }
 
     public Kind kind() {
         return ((EarthWellBlock) getBlockState().getBlock()).kind();
@@ -143,7 +152,7 @@ public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggl
             report(deposit, 0, Status.FULL);
             return;
         }
-        double perSecond = (aquifer ? AQUIFER_RATE * deposit.richness() : GEO_RATE * deposit.geoRichness());
+        double perSecond = (aquifer ? AQUIFER_RATE * deposit.richness() : GEO_RATE * deposit.geoRichness()) * scale;
         pending += perSecond * INTERVAL / 20.0;
         int want = (int) Math.min(pending, tank.getSpace());
         pending = Math.min(pending - want, 1.0);
@@ -176,6 +185,7 @@ public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggl
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         containedFluidTooltip(tooltip, isPlayerSneaking, tank);
+        compressionTier().addGoggleLine(tooltip);
         switch (status) {
             case NO_DEPOSIT -> tooltip.add(line(kind() == Kind.AQUIFER ? "no_aquifer" : "no_field", ChatFormatting.RED));
             case TOO_SHALLOW -> tooltip.add(Component.literal("    ").append(

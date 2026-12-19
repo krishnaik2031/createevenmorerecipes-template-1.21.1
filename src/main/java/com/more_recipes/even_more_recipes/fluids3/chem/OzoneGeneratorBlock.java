@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids3.chem;
 
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -17,10 +18,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /** The Ozone Generator: a kinetic corona-discharge cell (shaft along FACING's axis) that turns Oxygen or Compressed Air into Ozone. */
-public class OzoneGeneratorBlock extends HorizontalKineticBlock implements IBE<OzoneGeneratorBlockEntity> {
+public class OzoneGeneratorBlock extends HorizontalKineticBlock implements IBE<OzoneGeneratorBlockEntity>, Tiered {
 
-    public OzoneGeneratorBlock(Properties properties) {
+    private final boolean compressed;
+
+    public OzoneGeneratorBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
     }
 
     @Override
@@ -42,12 +46,17 @@ public class OzoneGeneratorBlock extends HorizontalKineticBlock implements IBE<O
     }
 
     @Override
+    public boolean compressedTier() {
+        return compressed;
+    }
+
+    @Override
     public Class<OzoneGeneratorBlockEntity> getBlockEntityClass() {
         return OzoneGeneratorBlockEntity.class;
     }
 
     @Override
     public BlockEntityType<? extends OzoneGeneratorBlockEntity> getBlockEntityType() {
-        return Chem.OZONE_GENERATOR.type().get();
+        return compressed ? Chem.COMPRESSED_OZONE_GENERATOR.type().get() : Chem.OZONE_GENERATOR.type().get();
     }
 }

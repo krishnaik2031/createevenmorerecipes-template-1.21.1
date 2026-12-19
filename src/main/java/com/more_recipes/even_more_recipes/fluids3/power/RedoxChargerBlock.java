@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids3.power;
 
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -17,10 +18,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /** The Redox Charger: a kinetic cell stack (shaft along FACING's axis) that charges electrolyte. */
-public class RedoxChargerBlock extends HorizontalKineticBlock implements IBE<RedoxChargerBlockEntity> {
+public class RedoxChargerBlock extends HorizontalKineticBlock implements IBE<RedoxChargerBlockEntity>, Tiered {
 
-    public RedoxChargerBlock(Properties properties) {
+    private final boolean compressed;
+
+    public RedoxChargerBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
     }
 
     @Override
@@ -42,12 +46,17 @@ public class RedoxChargerBlock extends HorizontalKineticBlock implements IBE<Red
     }
 
     @Override
+    public boolean compressedTier() {
+        return compressed;
+    }
+
+    @Override
     public Class<RedoxChargerBlockEntity> getBlockEntityClass() {
         return RedoxChargerBlockEntity.class;
     }
 
     @Override
     public BlockEntityType<? extends RedoxChargerBlockEntity> getBlockEntityType() {
-        return Power.REDOX_CHARGER.type().get();
+        return compressed ? Power.COMPRESSED_REDOX_CHARGER.type().get() : Power.REDOX_CHARGER.type().get();
     }
 }

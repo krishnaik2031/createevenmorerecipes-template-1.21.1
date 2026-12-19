@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.fluids3.power;
 import java.util.List;
 import java.util.function.BiConsumer;
 
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.simibubi.create.api.stress.BlockStressValues;
@@ -27,19 +28,47 @@ public final class Power {
         return WorkshopMachines.properties(colour).strength(4.0f, 8.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops();
     }
 
-    public static final Machine<TankGeneratorBlock, HydroTurbineBlockEntity> HYDRO_TURBINE = WorkshopMachines.register("hydro_turbine",
-        p -> new TankGeneratorBlock(p, ParticleTypes.FALLING_WATER, () -> Power.HYDRO_TURBINE.type().get()),
-        HydroTurbineBlockEntity::new, props(MapColor.COLOR_LIGHT_BLUE));
-    public static final Machine<TankGeneratorBlock, BinaryTurbineBlockEntity> BINARY_TURBINE = WorkshopMachines.register("binary_cycle_turbine",
-        p -> new TankGeneratorBlock(p, ParticleTypes.CLOUD, () -> Power.BINARY_TURBINE.type().get()),
-        BinaryTurbineBlockEntity::new, props(MapColor.COLOR_ORANGE));
-    public static final Machine<TankGeneratorBlock, RedoxDischargerBlockEntity> REDOX_DISCHARGER = WorkshopMachines.register("redox_discharger",
-        p -> new TankGeneratorBlock(p, ParticleTypes.ELECTRIC_SPARK, () -> Power.REDOX_DISCHARGER.type().get()),
-        RedoxDischargerBlockEntity::new, props(MapColor.COLOR_PURPLE));
+    // name, block entity, particle, colour, compressed: one row per generator, the Compressed twin has the same classes.
+    public static final Machine<TankGeneratorBlock, HydroTurbineBlockEntity> HYDRO_TURBINE = hydro("hydro_turbine", false);
+    public static final Machine<TankGeneratorBlock, HydroTurbineBlockEntity> COMPRESSED_HYDRO_TURBINE = hydro("compressed_hydro_turbine", true);
+    public static final Machine<TankGeneratorBlock, BinaryTurbineBlockEntity> BINARY_TURBINE = binary("binary_cycle_turbine", false);
+    public static final Machine<TankGeneratorBlock, BinaryTurbineBlockEntity> COMPRESSED_BINARY_TURBINE = binary("compressed_binary_cycle_turbine", true);
+    public static final Machine<TankGeneratorBlock, RedoxDischargerBlockEntity> REDOX_DISCHARGER = discharger("redox_discharger", false);
+    public static final Machine<TankGeneratorBlock, RedoxDischargerBlockEntity> COMPRESSED_REDOX_DISCHARGER = discharger("compressed_redox_discharger", true);
     public static final Machine<RedoxChargerBlock, RedoxChargerBlockEntity> REDOX_CHARGER = WorkshopMachines.register("redox_charger",
-        RedoxChargerBlock::new, RedoxChargerBlockEntity::new, props(MapColor.COLOR_PURPLE));
+        p -> new RedoxChargerBlock(p, false), RedoxChargerBlockEntity::new, props(MapColor.COLOR_PURPLE));
+    public static final Machine<RedoxChargerBlock, RedoxChargerBlockEntity> COMPRESSED_REDOX_CHARGER = WorkshopMachines.register(
+        "compressed_redox_charger", p -> new RedoxChargerBlock(p, true), RedoxChargerBlockEntity::new, props(MapColor.COLOR_PURPLE));
     public static final Machine<HeatPumpBlock, HeatPumpBlockEntity> HEAT_PUMP = WorkshopMachines.register("heat_pump",
-        HeatPumpBlock::new, HeatPumpBlockEntity::new, props(MapColor.COLOR_CYAN));
+        p -> new HeatPumpBlock(p, false), HeatPumpBlockEntity::new, props(MapColor.COLOR_CYAN));
+    public static final Machine<HeatPumpBlock, HeatPumpBlockEntity> COMPRESSED_HEAT_PUMP = WorkshopMachines.register("compressed_heat_pump",
+        p -> new HeatPumpBlock(p, true), HeatPumpBlockEntity::new, props(MapColor.COLOR_CYAN));
+
+    private static Machine<TankGeneratorBlock, HydroTurbineBlockEntity> hydro(String id, boolean compressed) {
+        Machine<TankGeneratorBlock, HydroTurbineBlockEntity>[] self = machineHolder();
+        self[0] = WorkshopMachines.register(id, p -> new TankGeneratorBlock(p, ParticleTypes.FALLING_WATER, () -> self[0].type().get(), compressed),
+            HydroTurbineBlockEntity::new, props(MapColor.COLOR_LIGHT_BLUE));
+        return self[0];
+    }
+
+    private static Machine<TankGeneratorBlock, BinaryTurbineBlockEntity> binary(String id, boolean compressed) {
+        Machine<TankGeneratorBlock, BinaryTurbineBlockEntity>[] self = machineHolder();
+        self[0] = WorkshopMachines.register(id, p -> new TankGeneratorBlock(p, ParticleTypes.CLOUD, () -> self[0].type().get(), compressed),
+            BinaryTurbineBlockEntity::new, props(MapColor.COLOR_ORANGE));
+        return self[0];
+    }
+
+    private static Machine<TankGeneratorBlock, RedoxDischargerBlockEntity> discharger(String id, boolean compressed) {
+        Machine<TankGeneratorBlock, RedoxDischargerBlockEntity>[] self = machineHolder();
+        self[0] = WorkshopMachines.register(id, p -> new TankGeneratorBlock(p, ParticleTypes.ELECTRIC_SPARK, () -> self[0].type().get(), compressed),
+            RedoxDischargerBlockEntity::new, props(MapColor.COLOR_PURPLE));
+        return self[0];
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <B extends net.minecraft.world.level.block.Block, BE extends net.minecraft.world.level.block.entity.BlockEntity> Machine<B, BE>[] machineHolder() {
+        return new Machine[1];
+    }
 
     private Power() {}
 
@@ -53,8 +82,13 @@ public final class Power {
         generator(HYDRO_TURBINE, HydroTurbineBlockEntity.CAPACITY, HydroTurbineBlockEntity.RPM);
         generator(BINARY_TURBINE, BinaryTurbineBlockEntity.CAPACITY, BinaryTurbineBlockEntity.RPM);
         generator(REDOX_DISCHARGER, RedoxDischargerBlockEntity.CAPACITY, RedoxDischargerBlockEntity.RPM);
+        generator(COMPRESSED_HYDRO_TURBINE, HydroTurbineBlockEntity.CAPACITY * Tiered.FACTOR, HydroTurbineBlockEntity.RPM);
+        generator(COMPRESSED_BINARY_TURBINE, BinaryTurbineBlockEntity.CAPACITY * Tiered.FACTOR, BinaryTurbineBlockEntity.RPM);
+        generator(COMPRESSED_REDOX_DISCHARGER, RedoxDischargerBlockEntity.CAPACITY * Tiered.FACTOR, RedoxDischargerBlockEntity.RPM);
         WorkshopMachines.stress(REDOX_CHARGER.block(), RedoxChargerBlockEntity.STRESS_IMPACT, false);
         WorkshopMachines.stress(HEAT_PUMP.block(), HeatPumpBlockEntity.STRESS_IMPACT, false);
+        WorkshopMachines.stress(COMPRESSED_REDOX_CHARGER.block(), RedoxChargerBlockEntity.STRESS_IMPACT, true);
+        WorkshopMachines.stress(COMPRESSED_HEAT_PUMP.block(), HeatPumpBlockEntity.STRESS_IMPACT, true);
     }
 
     private static void generator(Machine<TankGeneratorBlock, ?> machine, double capacity, int rpm) {
@@ -68,10 +102,17 @@ public final class Power {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, REDOX_DISCHARGER.type().get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, REDOX_CHARGER.type().get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HEAT_PUMP.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_HYDRO_TURBINE.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_BINARY_TURBINE.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_REDOX_DISCHARGER.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_REDOX_CHARGER.type().get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_HEAT_PUMP.type().get(), (be, side) -> be.fluidHandler());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(HYDRO_TURBINE.stack(), BINARY_TURBINE.stack(), HEAT_PUMP.stack(), REDOX_CHARGER.stack(), REDOX_DISCHARGER.stack());
+        return List.of(HYDRO_TURBINE.stack(), BINARY_TURBINE.stack(), HEAT_PUMP.stack(), REDOX_CHARGER.stack(), REDOX_DISCHARGER.stack(),
+            COMPRESSED_HYDRO_TURBINE.stack(), COMPRESSED_BINARY_TURBINE.stack(), COMPRESSED_HEAT_PUMP.stack(),
+            COMPRESSED_REDOX_CHARGER.stack(), COMPRESSED_REDOX_DISCHARGER.stack());
     }
 
     /** JEI info pages: one per item, text key {@code createevenmorerecipes.info.fluids3.<id>}. */
@@ -81,5 +122,10 @@ public final class Power {
         info.accept(HEAT_PUMP.stack(), "heat_pump");
         info.accept(REDOX_CHARGER.stack(), "redox_charger");
         info.accept(REDOX_DISCHARGER.stack(), "redox_discharger");
+        info.accept(COMPRESSED_HYDRO_TURBINE.stack(), "compressed_power");
+        info.accept(COMPRESSED_BINARY_TURBINE.stack(), "compressed_power");
+        info.accept(COMPRESSED_HEAT_PUMP.stack(), "compressed_power");
+        info.accept(COMPRESSED_REDOX_CHARGER.stack(), "compressed_power");
+        info.accept(COMPRESSED_REDOX_DISCHARGER.stack(), "compressed_power");
     }
 }

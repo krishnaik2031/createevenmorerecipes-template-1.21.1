@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.earth.water;
 
 import com.more_recipes.even_more_recipes.fluids3.earth.Water;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -16,10 +17,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 /** The Rain Catcher: a copper funnel that collects Rain Water into a drain-only tank (see {@link RainCatcherBlockEntity}). */
-public class RainCatcherBlock extends Block implements IBE<RainCatcherBlockEntity> {
+public class RainCatcherBlock extends Block implements IBE<RainCatcherBlockEntity>, Tiered {
 
-    public RainCatcherBlock(Properties properties) {
+    private final boolean compressed;
+
+    public RainCatcherBlock(Properties properties, boolean compressed) {
         super(properties);
+        this.compressed = compressed;
     }
 
     @Override
@@ -31,12 +35,17 @@ public class RainCatcherBlock extends Block implements IBE<RainCatcherBlockEntit
     }
 
     @Override
+    public boolean compressedTier() {
+        return compressed;
+    }
+
+    @Override
     public Class<RainCatcherBlockEntity> getBlockEntityClass() {
         return RainCatcherBlockEntity.class;
     }
 
     @Override
     public BlockEntityType<? extends RainCatcherBlockEntity> getBlockEntityType() {
-        return Water.RAIN_CATCHER.type().get();
+        return compressed ? Water.RAIN_BARREL.type().get() : Water.RAIN_CATCHER.type().get();
     }
 }
