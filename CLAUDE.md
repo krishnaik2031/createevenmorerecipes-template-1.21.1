@@ -5,6 +5,9 @@ The user likes content and features. Always suggest extras that you think would 
 
 When planning with the user, remember that the user loves extra content, and performance should be optimized (the user favors adding 15 > 5 new features, even if it means more work).
 
+### Splitting big updates across sessions
+When planning an update that looks pretty big (many features, several systems, or more than one session of work), recommend splitting it across multiple Claude chats/sessions, if it can be split: say where the cuts go (e.g. foundation blocks and gates, then content and tiers, then Ponder/JEI/lang/guide polish), and that each piece is committed and merged into `main` before the next starts. If it can't be split sensibly (shared core system, same shared files, recipes that only make sense together), say so and why instead.
+
 ### Models, subagents and worktrees
 - **Planning:** Sonnet. Opus only for large cross-system updates, mixin design against Create internals, and final review of large merges.
 - **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays CLAUDE.md, guide sections, sibling files, the brief and the review.
