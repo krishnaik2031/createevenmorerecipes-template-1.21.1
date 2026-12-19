@@ -32,6 +32,8 @@ PREFIXES = ("super-",)
 NO_CHANGE = {
     "compressed_mechanical_press", "compressed_mechanical_mixer", "compressed_deployer", "compressed_trip_hammer",
     "compressed_steam_hammer",
+    # The Supercompressed Coke Oven / Blast Furnace controllers sit in the Compressed shell (same bricks, valves, tag): shell parts have no stats to upgrade.
+    "compressed_coke_oven_bricks", "compressed_coke_oven_valve",
 }
 
 # Cast Iron-graded: their Supercompressed metal, Fortified Steel, does not exist yet (plan chat 5). Optional.
@@ -40,11 +42,8 @@ CAST_IRON = {
     "compressed_mercury_still", "compressed_pyrolysis_retort", "compressed_sewage_digester", "compressed_soul_still",
 }
 
-# Not built yet (chat 4 of the Supercompressed plan: the Item Vacuum and the Blast Furnace / Coke Oven multiblocks). Delete a name here when its sibling lands.
-PENDING = {
-     "compressed_blast_furnace_controller", "compressed_coke_oven_bricks", "compressed_coke_oven_controller",
-     "compressed_coke_oven_valve", "compressed_item_vacuum",
-}
+# Not built yet (nothing is pending since chat 4 of the Supercompressed plan). Delete a name here when its sibling lands.
+PENDING = set()
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")
@@ -107,6 +106,12 @@ def run(ctx):
         if not rid or not rid.startswith("supercompressed_"):
             continue
         src = rid[len("super"):]
+        if rid == "supercompressed_ultra_glue":  # an item, not a machine: Ultra Glue in the middle, four Titanium Sheet Blocks
+            key = data.get("key", {})
+            if item_ids(key.get("U")) != [MOD + ":ultra_glue"] or item_ids(key.get("S")) != [SHEETS["titanium"]] \
+                    or "".join(data.get("pattern", [])).count("S") != 4:
+                ctx.error("super-recipe", "%s must be an Ultra Glue with four Titanium Sheet Blocks" % rid, file=path)
+            continue
         if src not in candidates:
             ctx.error("super-recipe", "%s upgrades %s, which is no Compressed machine with a Bronze/Steel recipe" % (rid, src),
                       file=path)
@@ -144,7 +149,7 @@ def run(ctx):
     for state in sorted(states):
         if not state.startswith("supercompressed_"):
             continue
-        if state.endswith("_controller"):
+        if state.endswith("crushing_wheel_controller"):
             continue
         if not (DATA / "loot_table/blocks" / (state + ".json")).exists():
             ctx.error("super-asset", "%s has no loot table" % state)

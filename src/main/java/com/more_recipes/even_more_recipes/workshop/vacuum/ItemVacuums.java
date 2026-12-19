@@ -15,7 +15,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-/** Registration of the Andesite, Brass, Galvanized and Compressed Item Vacuums (no recipe type: they only pull items and experience). */
+/** Registration of the Andesite, Brass, Calloy, Galvanized, Compressed and Supercompressed Item Vacuums (no recipe type: they only pull items and experience). */
 public final class ItemVacuums {
 
     public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> ANDESITE = WorkshopMachines.register("andesite_item_vacuum",
@@ -41,12 +41,22 @@ public final class ItemVacuums {
         (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.COMPRESSED),
         WorkshopMachines.properties(MapColor.COLOR_ORANGE));
 
+    /**
+     * Supercompressed (Titanium line, upgrade of the Compressed one): radius 5 to 20, 54 slots, 24 stacks per tick, magnet reach 5,
+     * 48 SU per RPM. Listed in the Supercompressed creative tab ({@code Supercompressed.tabItems}), not in the Workshop one.
+     */
+    public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> SUPER = WorkshopMachines.register("supercompressed_item_vacuum",
+        props -> new ItemVacuumBlock(props, VacuumTier.SUPER),
+        (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.SUPER),
+        WorkshopMachines.properties(MapColor.COLOR_LIGHT_BLUE));
+
     static {
         WorkshopMachines.armPoint("andesite_item_vacuum", ANDESITE.block());
         WorkshopMachines.armPoint("brass_item_vacuum", BRASS.block());
         WorkshopMachines.armPoint("calloy_item_vacuum", CALLOY.block());
         WorkshopMachines.armPoint("galvanized_item_vacuum", GALVANIZED.block());
         WorkshopMachines.armPoint("compressed_item_vacuum", COMPRESSED.block());
+        WorkshopMachines.armPoint("supercompressed_item_vacuum", SUPER.block());
     }
 
     private ItemVacuums() {}
@@ -58,6 +68,7 @@ public final class ItemVacuums {
             case CALLOY -> CALLOY;
             case GALVANIZED -> GALVANIZED;
             case COMPRESSED -> COMPRESSED;
+            case SUPER -> SUPER;
         };
     }
 
@@ -69,7 +80,8 @@ public final class ItemVacuums {
         for (VacuumTier tier : VacuumTier.values()) {
             WorkshopMachines.stress(machine(tier).block(), tier.stress, false);
             // The Andesite and Brass bindings are in Workshop.commonSetup; the others are bound here.
-            if (tier == VacuumTier.GALVANIZED || tier == VacuumTier.CALLOY || tier == VacuumTier.COMPRESSED)
+            if (tier == VacuumTier.GALVANIZED || tier == VacuumTier.CALLOY || tier == VacuumTier.COMPRESSED
+                || tier == VacuumTier.SUPER)
                 DisplaySource.BY_BLOCK.add(machine(tier).block().get(), Workshop.VACUUM_DISPLAY_SOURCE.get());
             // On a contraption every tier works at the constant moving RPM, into the contraption's storage.
             MovementBehaviour.REGISTRY.register(machine(tier).block().get(), new ItemVacuumMovement(tier));
@@ -87,6 +99,8 @@ public final class ItemVacuums {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GALVANIZED.type().get(),
             (be, side) -> side == Direction.DOWN ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED.type().get(),
+            (be, side) -> side == Direction.DOWN ? null : be.handler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SUPER.type().get(),
             (be, side) -> side == Direction.DOWN ? null : be.handler());
     }
 

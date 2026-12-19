@@ -5,7 +5,9 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
 import com.more_recipes.even_more_recipes.foundry.heat.Temperature;
@@ -80,6 +82,8 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
 
     // Assigned after super(): Create's constructor runs addBehaviours first.
     public final boolean compressed;
+    /** NONE, COMPRESSED, or SUPER (a Supercompressed controller on the same 5x5x6 shell: x3 speed, 8 runs, 64,000 mB). */
+    public final CompressionTier tier;
     public final ItemStackHandler fuelInv;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
@@ -121,6 +125,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
     public BlastFurnaceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed) {
         super(type, pos, state);
         this.compressed = compressed;
+        this.tier = WorkshopMachines.tierOf(compressed, state);
         formed = state.getValue(BlastFurnaceControllerBlock.FORMED);
         fuelInv = new ItemStackHandler(1) {
             @Override
@@ -142,7 +147,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
                 markDirty();
             }
         };
-        moltenTank = new FluidTank(compressed ? COMPRESSED_TANK : TANK) {
+        moltenTank = new FluidTank(compressed ? tier.tanks(COMPRESSED_TANK) : TANK) {
             @Override
             protected void onContentsChanged() {
                 markDirty();
@@ -244,12 +249,14 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
         return current == null ? 0 : current.value().minTemperature();
     }
 
+    /** Progress per tick: 1, Compressed 2, Supercompressed 3 (the Compressed speed x1.5). */
     public int speed() {
-        return compressed ? 2 : 1;
+        return compressed ? Math.round(tier.speedFactor()) : 1;
     }
 
+    /** Runs per finished cycle: 1, Compressed 4, Supercompressed 8. */
     public int maxRuns() {
-        return compressed ? COMPRESSED_RUNS : 1;
+        return compressed ? tier.batch(COMPRESSED_RUNS) : 1;
     }
 
     /** The number of Tuyeres and Taps of the formed furnace (as of the last check). */
@@ -704,6 +711,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "insulation", insulationCut))
                 .withStyle(ChatFormatting.DARK_GRAY));
         draft.addGoggles(tooltip, true, true);
+        tier.addGoggleLine(tooltip);
         if (compressed)
             tooltip.add(Component.literal("    ").append(Component.translatable(key + "compressed", speed(), maxRuns()))
                 .withStyle(ChatFormatting.DARK_GRAY));

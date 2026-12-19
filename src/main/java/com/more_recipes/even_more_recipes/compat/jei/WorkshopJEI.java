@@ -36,6 +36,7 @@ public final class WorkshopJEI {
         LoomInfo.register(registration);
         HoneyInfo.register(registration);
         VacuumInfo.register(registration);
+        SupercompressedInfo.register(registration);
         TripHammerInfo.register(registration);
         ComposterInfo.register(registration);
         FisherInfo.register(registration);
