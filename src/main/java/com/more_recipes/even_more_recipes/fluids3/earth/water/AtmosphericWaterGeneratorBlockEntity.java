@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.earth.water;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import java.util.List;
 import java.util.Locale;
@@ -45,7 +46,9 @@ public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity imp
 
     /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks and output. */
     private final int scale = Tiered.scale(getBlockState());
-    private final FluidTank tank = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.ATMOSPHERIC_WATER.source().get()) {
+    /** Tank multiplier: 1, 8 or 32 (Supercompressed). */
+    private final int tanks = Tiered.tanks(getBlockState());
+    private final FluidTank tank = new FluidTank(CAPACITY * tanks, stack -> stack.getFluid() == Fluids3.ATMOSPHERIC_WATER.source().get()) {
         @Override
         protected void onContentsChanged() {
             tankDirty = true;
@@ -69,6 +72,11 @@ public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity imp
     @Override
     public boolean isCompressed() {
         return scale > 1;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return Tiered.tier(getBlockState());
     }
 
     public FluidTank tank() {

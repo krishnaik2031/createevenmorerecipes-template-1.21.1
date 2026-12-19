@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.chem;
 
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -57,6 +58,6 @@ public class OzoneGeneratorBlock extends HorizontalKineticBlock implements IBE<O
 
     @Override
     public BlockEntityType<? extends OzoneGeneratorBlockEntity> getBlockEntityType() {
-        return compressed ? Chem.COMPRESSED_OZONE_GENERATOR.type().get() : Chem.OZONE_GENERATOR.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? Chem.COMPRESSED_OZONE_GENERATOR.type().get() : Chem.OZONE_GENERATOR.type().get());
     }
 }

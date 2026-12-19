@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
@@ -57,7 +58,9 @@ public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
     /** 1, or {@link Tiered#FACTOR} for the Compressed well: tank and pumping rate. */
     private final int scale = Tiered.scale(getBlockState());
-    private final FluidTank tank = new FluidTank(CAPACITY * scale) {
+    /** Tank multiplier: 1, 8 or 32 (Supercompressed). */
+    private final int tanks = Tiered.tanks(getBlockState());
+    private final FluidTank tank = new FluidTank(CAPACITY * tanks) {
         @Override
         protected void onContentsChanged() {
             setChanged();
@@ -83,6 +86,11 @@ public class EarthWellBlockEntity extends SmartBlockEntity implements IHaveGoggl
     @Override
     public boolean isCompressed() {
         return scale > 1;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return Tiered.tier(getBlockState());
     }
 
     public Kind kind() {

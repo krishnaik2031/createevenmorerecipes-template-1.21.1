@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.fluids3.earth.water;
 
 import com.more_recipes.even_more_recipes.fluids3.earth.Water;
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -58,6 +59,6 @@ public class AtmosphericWaterGeneratorBlock extends HorizontalKineticBlock imple
 
     @Override
     public BlockEntityType<? extends AtmosphericWaterGeneratorBlockEntity> getBlockEntityType() {
-        return compressed ? Water.COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.type().get() : Water.ATMOSPHERIC_WATER_GENERATOR.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? Water.COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.type().get() : Water.ATMOSPHERIC_WATER_GENERATOR.type().get());
     }
 }

@@ -76,6 +76,36 @@
         ]
       }
     },
+    "supercompressed_aquifer_well": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_aquifer_well"
+          }
+        ]
+      }
+    },
+    "supercompressed_atmospheric_water_generator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_atmospheric_water_generator"
+          }
+        ]
+      }
+    },
+    "supercompressed_binary_cycle_turbine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_binary_cycle_turbine"
+          }
+        ]
+      }
+    },
     "supercompressed_blast_furnace_controller": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -436,6 +466,16 @@
         ]
       }
     },
+    "supercompressed_geothermal_well": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_geothermal_well"
+          }
+        ]
+      }
+    },
     "supercompressed_glassworks": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -446,12 +486,32 @@
         ]
       }
     },
+    "supercompressed_heat_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_heat_pump"
+          }
+        ]
+      }
+    },
     "supercompressed_horse_gin": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_horse_gin"
+          }
+        ]
+      }
+    },
+    "supercompressed_hydro_turbine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hydro_turbine"
           }
         ]
       }
@@ -626,6 +686,16 @@
         ]
       }
     },
+    "supercompressed_ozone_generator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ozone_generator"
+          }
+        ]
+      }
+    },
     "supercompressed_pharmacy_reactor": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -672,6 +742,26 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_receiver_mill"
+          }
+        ]
+      }
+    },
+    "supercompressed_redox_charger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_redox_charger"
+          }
+        ]
+      }
+    },
+    "supercompressed_redox_discharger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_redox_discharger"
           }
         ]
       }
@@ -835,6 +925,9 @@
       "supercompressed_amine_treater",
       "supercompressed_animal_breeder",
       "supercompressed_apiary",
+      "supercompressed_aquifer_well",
+      "supercompressed_atmospheric_water_generator",
+      "supercompressed_binary_cycle_turbine",
       "supercompressed_blast_furnace_controller",
       "supercompressed_brewing_kettle",
       "supercompressed_cane_cutter",
@@ -871,8 +964,11 @@
       "supercompressed_furniture_press",
       "supercompressed_gas_compressor",
       "supercompressed_gas_cylinder",
+      "supercompressed_geothermal_well",
       "supercompressed_glassworks",
+      "supercompressed_heat_pump",
       "supercompressed_horse_gin",
+      "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",
       "supercompressed_injection_molder",
       "supercompressed_irrigation_pump",
@@ -890,11 +986,14 @@
       "supercompressed_optics_bench",
       "supercompressed_ordnance_filling_station",
       "supercompressed_oxygen_lance",
+      "supercompressed_ozone_generator",
       "supercompressed_pharmacy_reactor",
       "supercompressed_polymerizer",
       "supercompressed_pot_still",
       "supercompressed_pottery_kiln",
       "supercompressed_receiver_mill",
+      "supercompressed_redox_charger",
+      "supercompressed_redox_discharger",
       "supercompressed_reverse_osmosis_unit",
       "supercompressed_rifling_bench",
       "supercompressed_sawmill",

@@ -24,7 +24,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  */
 public final class Power {
 
-    private static BlockBehaviour.Properties props(MapColor colour) {
+    public static BlockBehaviour.Properties props(MapColor colour) {
         return WorkshopMachines.properties(colour).strength(4.0f, 8.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops();
     }
 

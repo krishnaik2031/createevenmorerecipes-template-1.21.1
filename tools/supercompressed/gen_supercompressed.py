@@ -167,6 +167,26 @@ AUTO = [
      False),
     ("compressed_blast_furnace_controller", "works _1.5x faster_ again (3x the plain furnace), finishes up to _8_ runs per cycle (2x) "
      "and holds _64,000 mB_ of molten metal (4x). It sits in the same 5x5x6 shell as the Compressed one", False),
+    # chat 4b (SupercompressedMachines4b): the Fluid Expansion III twins. Tanks 4x the Compressed ones, throughput 3x (1.5x speed times 2x
+    # batch), stress 4x; the numbers below are the Compressed ones times 3 (fluids3/Tiered.SUPER_FLOW = 24 times the plain machine)
+    ("compressed_hydro_turbine", "takes _2400 mB_ of water a second (3x the Compressed one), gives _3072 SU per RPM_ at 32 RPM "
+     "(98,304 SU), returns _1800 mB_ a second and holds _4x_ the fluid (128,000 mB tanks)", False),
+    ("compressed_binary_cycle_turbine", "takes _480 mB_ of Geothermal Brine (or _384 mB_ of steam) a second (3x the Compressed one), gives "
+     "_2304 SU per RPM_ at 64 RPM (147,456 SU, 221,184 SU on steam) and holds _4x_ the fluid (128,000 mB tanks)", False),
+    ("compressed_redox_discharger", "takes _2400 mB_ of Charged Electrolyte a second (3x the Compressed one), gives _1680 SU per RPM_ at 64 "
+     "RPM (107,520 SU) and holds _4x_ the fluid (128,000 mB tanks)", False),
+    ("compressed_redox_charger", "charges _3x_ as much per RPM as the Compressed one (24x the plain Charger) and holds _4x_ the fluid "
+     "(128,000 mB tanks). Same minimum speed"),
+    ("compressed_heat_pump", "moves _3x_ the heat per tick of the Compressed one (24x the plain pump) and holds _4x_ the fluid "
+     "(128,000 mB tanks). Same minimum speed"),
+    ("compressed_ozone_generator", "makes _3x_ the Ozone of the Compressed one (24x the plain generator) and holds _4x_ the fluid "
+     "(128,000 mB tanks). Same minimum speed"),
+    ("compressed_atmospheric_water_generator", "condenses _3x_ the water of the Compressed one (24x the plain generator) and holds _4x_ the "
+     "fluid (128,000 mB tanks). Same minimum speed"),
+    ("compressed_aquifer_well", "pumps _3x_ as fast as the Compressed well (up to _4800 mB_ a second at richness 1) into a _256,000 mB_ "
+     "tank. Still only one active well of its kind per chunk (any other well of its kind in the chunk shares that claim)", False),
+    ("compressed_geothermal_well", "pumps _3x_ as fast as the Compressed well (up to _2880 mB_ a second at richness 1) into a _256,000 mB_ "
+     "tank. Still only one active well of its kind per chunk (any other well of its kind in the chunk shares that claim)", False),
 ]
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel"}
 
@@ -253,6 +273,11 @@ def is_metal(r, g, b):
     return s >= 0.2 and (h <= 0.12 or h >= 0.92)
 
 
+# The gold frame of the Fluid Expansion III Compressed twins (tools/fluids3/gen_fe3_tiers.py: light edge, dark edge, corner rivets):
+# exact colours, because the light gold sits just outside is_metal's hue range. They map to fixed spots of the line's ramp.
+GOLD_FRAME = {(0xF2, 0xCC, 0x6A): 0.85, (0x8E, 0x62, 0x18): 0.25, (0xFF, 0xEE, 0xA0): 1.0}
+
+
 def recolour(img, ramp):
     img = img.convert("RGBA")
     out = img.copy()
@@ -260,7 +285,12 @@ def recolour(img, ramp):
     for y in range(img.height):
         for x in range(img.width):
             r, g, b, a = src[x, y]
-            if a == 0 or not is_metal(r, g, b):
+            if a == 0:
+                continue
+            if (r, g, b) in GOLD_FRAME:
+                dst[x, y] = ramp_colour(ramp, GOLD_FRAME[(r, g, b)]) + (a,)
+                continue
+            if not is_metal(r, g, b):
                 continue
             lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
             dst[x, y] = ramp_colour(ramp, (lum - 0.05) / 0.70) + (a,)

@@ -32,7 +32,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class Earth {
 
-    private static BlockBehaviour.Properties castIron() {
+    public static BlockBehaviour.Properties castIron() {
         return WorkshopMachines.properties(MapColor.COLOR_GRAY).strength(4.0f, 8.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops();
     }
 

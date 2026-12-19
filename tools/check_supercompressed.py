@@ -42,14 +42,10 @@ CAST_IRON = {
     "compressed_mercury_still", "compressed_pyrolysis_retort", "compressed_sewage_digester", "compressed_soul_still",
 }
 
-# Not built yet: Compressed twins that appeared after the Supercompressed chats (Fluid Expansion III chat 4: Earth / Chemistry / Power
-# machines). The Item Vacuum and the Blast Furnace / Coke Oven controllers landed in chat 4 (bricks and valves are NO_CHANGE).
-# Delete a name here when its sibling lands.
-PENDING = {
-    "compressed_aquifer_well", "compressed_atmospheric_water_generator", "compressed_binary_cycle_turbine",
-    "compressed_geothermal_well", "compressed_heat_pump", "compressed_hydro_turbine", "compressed_ozone_generator",
-    "compressed_redox_charger", "compressed_redox_discharger",
-}
+# Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b
+# (the Fluid Expansion III twins); the Item Vacuum and the Blast Furnace / Coke Oven controllers landed in chat 4 (bricks and valves are
+# NO_CHANGE). Delete a name here when its sibling lands.
+PENDING = set()
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")

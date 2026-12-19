@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.fluids3.power;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -113,6 +114,6 @@ public class TankGeneratorBlock extends HorizontalKineticBlock implements IBE<Ta
 
     @Override
     public BlockEntityType<? extends TankGeneratorBlockEntity> getBlockEntityType() {
-        return type.get();
+        return WorkshopMachines.typeOf(this, type.get());
     }
 }

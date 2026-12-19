@@ -398,6 +398,7 @@ public final class SupercompressedMachines {
         SupercompressedMachines3.init();
         SupercompressedMachines3b.init();
         SupercompressedMachines4.init();
+        SupercompressedMachines4b.init();
     }
 
     /** Inside enqueueWork: stress and Display Sources follow the Compressed twin. */
@@ -411,6 +412,7 @@ public final class SupercompressedMachines {
         }
         SupercompressedMachines3.commonSetup();
         SupercompressedMachines3b.commonSetup();
+        SupercompressedMachines4b.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

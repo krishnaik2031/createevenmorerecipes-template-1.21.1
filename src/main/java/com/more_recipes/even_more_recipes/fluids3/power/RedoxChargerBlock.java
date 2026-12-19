@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.power;
 
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -57,6 +58,6 @@ public class RedoxChargerBlock extends HorizontalKineticBlock implements IBE<Red
 
     @Override
     public BlockEntityType<? extends RedoxChargerBlockEntity> getBlockEntityType() {
-        return compressed ? Power.COMPRESSED_REDOX_CHARGER.type().get() : Power.REDOX_CHARGER.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? Power.COMPRESSED_REDOX_CHARGER.type().get() : Power.REDOX_CHARGER.type().get());
     }
 }

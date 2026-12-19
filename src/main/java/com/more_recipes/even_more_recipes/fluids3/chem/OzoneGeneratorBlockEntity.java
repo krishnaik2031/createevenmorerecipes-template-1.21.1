@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.chem;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import java.util.List;
 import java.util.Locale;
@@ -47,14 +48,16 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
 
     /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks and output. */
     private final int scale = Tiered.scale(getBlockState());
-    private final FluidTank feed = new FluidTank(CAPACITY * scale, stack -> feedCost(stack.getFluid()) > 0) {
+    /** Tank multiplier: 1, 8 or 32 (Supercompressed). */
+    private final int tanks = Tiered.tanks(getBlockState());
+    private final FluidTank feed = new FluidTank(CAPACITY * tanks, stack -> feedCost(stack.getFluid()) > 0) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
             setChanged();
         }
     };
-    private final FluidTank ozone = new FluidTank(CAPACITY * scale, stack -> stack.getFluid() == Fluids3.OZONE.source().get()) {
+    private final FluidTank ozone = new FluidTank(CAPACITY * tanks, stack -> stack.getFluid() == Fluids3.OZONE.source().get()) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
@@ -86,6 +89,11 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
     @Override
     public boolean isCompressed() {
         return scale > 1;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return Tiered.tier(getBlockState());
     }
 
     public IFluidHandler fluidHandler() {
@@ -206,7 +214,7 @@ public class OzoneGeneratorBlockEntity extends KineticBlockEntity implements Col
 
         @Override
         public int getTankCapacity(int tank) {
-            return CAPACITY * scale;
+            return CAPACITY * tanks;
         }
 
         @Override

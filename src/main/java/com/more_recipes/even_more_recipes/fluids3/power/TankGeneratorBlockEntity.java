@@ -51,14 +51,16 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
 
     /** 1, or {@link Tiered#FACTOR} for the Compressed twin: tanks, draw and returned amounts (the block's capacity is registered times it). */
     protected final int scale = Tiered.scale(getBlockState());
-    private final FluidTank input = new FluidTank(CAPACITY * scale, stack -> drawFor(stack.getFluid()) != null) {
+    /** Tank multiplier: 1, 8 or 32 (Supercompressed). */
+    private final int tanks = Tiered.tanks(getBlockState());
+    private final FluidTank input = new FluidTank(CAPACITY * tanks, stack -> drawFor(stack.getFluid()) != null) {
         @Override
         protected void onContentsChanged() {
             dirty = true;
             setChanged();
         }
     };
-    private final FluidTank output = new FluidTank(CAPACITY * scale) {
+    private final FluidTank output = new FluidTank(CAPACITY * tanks) {
         @Override
         protected void onContentsChanged() {
             dirty = true;
@@ -78,7 +80,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
 
     protected TankGeneratorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, @Nullable Predicate<FluidStack> boostFilter) {
         super(type, pos, state);
-        boost = boostFilter == null ? null : new FluidTank(1000 * scale, boostFilter) {
+        boost = boostFilter == null ? null : new FluidTank(1000 * tanks, boostFilter) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -110,6 +112,11 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
     @Override
     public boolean isCompressed() {
         return scale > 1;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return Tiered.tier(getBlockState());
     }
 
     public IFluidHandler fluidHandler() {

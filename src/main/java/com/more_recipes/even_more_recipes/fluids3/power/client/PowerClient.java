@@ -39,6 +39,11 @@ public final class PowerClient {
         event.registerBlockEntityRenderer(Power.COMPRESSED_REDOX_DISCHARGER.type().get(), GeneratorRenderer::new);
         event.registerBlockEntityRenderer(Power.COMPRESSED_REDOX_CHARGER.type().get(), ShaftRenderer::new);
         event.registerBlockEntityRenderer(Power.COMPRESSED_HEAT_PUMP.type().get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.HYDRO_TURBINE.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.BINARY_CYCLE_TURBINE.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.REDOX_DISCHARGER.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.REDOX_CHARGER.type().get(), ShaftRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.HEAT_PUMP.type().get(), ShaftRenderer::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
@@ -46,11 +51,13 @@ public final class PowerClient {
             for (BlockEntityType<? extends TankGeneratorBlockEntity> type : java.util.List.of(
                 Power.HYDRO_TURBINE.type().get(), Power.BINARY_TURBINE.type().get(), Power.REDOX_DISCHARGER.type().get(),
                 Power.COMPRESSED_HYDRO_TURBINE.type().get(), Power.COMPRESSED_BINARY_TURBINE.type().get(),
-                Power.COMPRESSED_REDOX_DISCHARGER.type().get()))
+                Power.COMPRESSED_REDOX_DISCHARGER.type().get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.HYDRO_TURBINE.type().get(),
+                com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.BINARY_CYCLE_TURBINE.type().get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.REDOX_DISCHARGER.type().get()))
                 visualizeGenerator(type);
             for (BlockEntityType<? extends net.minecraft.world.level.block.entity.BlockEntity> type : java.util.List.of(
                 Power.REDOX_CHARGER.type().get(), Power.HEAT_PUMP.type().get(),
-                Power.COMPRESSED_REDOX_CHARGER.type().get(), Power.COMPRESSED_HEAT_PUMP.type().get()))
+                Power.COMPRESSED_REDOX_CHARGER.type().get(), Power.COMPRESSED_HEAT_PUMP.type().get(),
+                com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.REDOX_CHARGER.type().get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.HEAT_PUMP.type().get()))
                 visualizeShaft(type);
         });
     }

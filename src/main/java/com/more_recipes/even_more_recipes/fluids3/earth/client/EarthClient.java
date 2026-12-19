@@ -24,12 +24,16 @@ public final class EarthClient {
             ShaftRenderer<AtmosphericWaterGeneratorBlockEntity>::new);
         event.registerBlockEntityRenderer(Water.COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.type().get(),
             ShaftRenderer<AtmosphericWaterGeneratorBlockEntity>::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.ATMOSPHERIC_WATER_GENERATOR.type().get(),
+            ShaftRenderer<AtmosphericWaterGeneratorBlockEntity>::new);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         SimpleBlockEntityVisualizer.builder(Water.ATMOSPHERIC_WATER_GENERATOR.type().get())
             .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
         SimpleBlockEntityVisualizer.builder(Water.COMPRESSED_ATMOSPHERIC_WATER_GENERATOR.type().get())
+            .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
+        SimpleBlockEntityVisualizer.builder(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.ATMOSPHERIC_WATER_GENERATOR.type().get())
             .factory((context, be, partialTick) -> new ShaftVisual<>(context, be, partialTick)).skipVanillaRender(be -> true).apply();
     }
 }

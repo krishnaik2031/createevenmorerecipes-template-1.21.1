@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.earth;
 
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -53,8 +54,9 @@ public class EarthWellBlock extends Block implements IBE<EarthWellBlockEntity>, 
 
     @Override
     public BlockEntityType<? extends EarthWellBlockEntity> getBlockEntityType() {
-        if (compressed)
-            return kind == Kind.AQUIFER ? Earth.COMPRESSED_AQUIFER_WELL.type().get() : Earth.COMPRESSED_GEOTHERMAL_WELL.type().get();
-        return kind == Kind.AQUIFER ? Earth.AQUIFER_WELL.type().get() : Earth.GEOTHERMAL_WELL.type().get();
+        BlockEntityType<EarthWellBlockEntity> own = compressed
+            ? (kind == Kind.AQUIFER ? Earth.COMPRESSED_AQUIFER_WELL.type().get() : Earth.COMPRESSED_GEOTHERMAL_WELL.type().get())
+            : (kind == Kind.AQUIFER ? Earth.AQUIFER_WELL.type().get() : Earth.GEOTHERMAL_WELL.type().get());
+        return WorkshopMachines.typeOf(this, own);
     }
 }

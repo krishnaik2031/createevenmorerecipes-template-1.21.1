@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids3.power;
 
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -87,6 +88,6 @@ public class HeatPumpBlock extends HorizontalKineticBlock implements IBE<HeatPum
 
     @Override
     public BlockEntityType<? extends HeatPumpBlockEntity> getBlockEntityType() {
-        return compressed ? Power.COMPRESSED_HEAT_PUMP.type().get() : Power.HEAT_PUMP.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? Power.COMPRESSED_HEAT_PUMP.type().get() : Power.HEAT_PUMP.type().get());
     }
 }
