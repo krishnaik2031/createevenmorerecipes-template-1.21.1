@@ -1,0 +1,35 @@
+{
+  "parent": "createevenmorerecipes:multiblocks/root",
+  "display": {
+    "icon": {
+      "id": "createevenmorerecipes:fractionation_column_controller"
+    },
+    "title": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.steel"
+    },
+    "description": {
+      "translate": "advancement.createevenmorerecipes.multiblocks.steel.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:vacuum_degassing_chamber_controller",
+              "createevenmorerecipes:fractionation_column_controller",
+              "createevenmorerecipes:electrolytic_tankhouse_controller",
+              "createevenmorerecipes:greenhouse_dome_controller",
+              "createevenmorerecipes:wastewater_basin_controller"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,613 @@
+#!/usr/bin/env python3
+"""
+Idempotent generator for Grand Multiblocks (package `multiblocks/`).
+Writes textures, blockstates, block/item models, loot tables, mineable tags,
+crafting recipes, grand_multiblock processing recipes, advancements, and lang keys.
+"""
+import json
+import pathlib
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+RES = ROOT / "src/main/resources"
+ASSETS = RES / "assets/createevenmorerecipes"
+DATA = RES / "data/createevenmorerecipes"
+MC_TAGS = RES / "data/minecraft/tags/block/mineable"
+
+MOD = "createevenmorerecipes"
+
+WALLS = {
+    "kiln_brick_wall": ((142, 74, 58), (96, 48, 38), "brick"),
+    "slatted_timber_wall": ((136, 98, 56), (92, 64, 34), "slat"),
+    "refractory_drum_casing": ((88, 92, 98), (54, 58, 64), "rivet"),
+    "cooling_concrete_shell": ((156, 158, 154), (118, 120, 116), "panel"),
+    "silo_plate_wall": ((124, 128, 134), (82, 86, 92), "rib"),
+    "vacuum_vessel_casing": ((98, 114, 132), (62, 74, 88), "rivet"),
+    "fractionation_shell": ((82, 102, 118), (50, 66, 78), "rib"),
+    "electrolytic_cell_block": ((74, 108, 124), (44, 68, 82), "panel"),
+    "greenhouse_frame_glass": ((170, 218, 224), (82, 102, 108), "glass"),
+    "cryo_coldbox_casing": ((150, 178, 194), (96, 122, 138), "panel"),
+    "trommel_drum_casing": ((138, 154, 162), (88, 102, 110), "rib"),
+    "fusion_sinter_casing": ((126, 70, 48), (74, 38, 26), "rivet"),
+    "turbine_hall_casing": ((110, 78, 62), (66, 46, 36), "panel"),
+    "derrick_steel_frame": ((96, 68, 56), (56, 38, 30), "truss"),
+}
+
+HATCH_ROLES = [
+    ("gm_item_input_hatch", "Item Input Hatch", (80, 150, 200)),
+    ("gm_item_output_hatch", "Item Output Hatch", (210, 140, 60)),
+    ("gm_fluid_input_hatch", "Fluid Input Hatch", (50, 160, 180)),
+    ("gm_fluid_output_hatch", "Fluid Output Hatch", (190, 90, 140)),
+    ("gm_maintenance_hatch", "Maintenance Hatch", (210, 180, 60)),
+    ("gm_redstone_port", "Redstone Control Port", (180, 50, 50)),
+]
+
+HATCH_TIERS = [
+    ("cast_iron", "Cast Iron", (90, 94, 100)),
+    ("steel", "Steel", (120, 136, 152)),
+    ("titanium", "Titanium", (170, 192, 202)),
+    ("blazesteel", "Blazesteel", (220, 104, 52)),
+]
+
+# (id, displayName, tier, w, h, d, wallId, summary)
+MULTIBLOCKS = [
+    ("charcoal_pit_mound", "Charcoal Pit Mound", "frontier", 3, 3, 3, "kiln_brick_wall",
+     "Hollow dirt/brick mound that slowly turns logs into Charcoal, Wood Ash, and Creosote without fuel."),
+    ("brick_lime_kiln", "Brick Lime Kiln", "frontier", 3, 4, 3, "kiln_brick_wall",
+     "Arched brick chimney for bulk calcining limestone, calcite, and shells into Lime and CO2."),
+    ("timber_dry_kiln", "Timber Dry-Kiln Shed", "frontier", 3, 3, 5, "slatted_timber_wall",
+     "Slatted timber shed for bulk drying logs, clay, mud bricks, kelp, and plant bundles."),
+    ("rotary_drum_kiln", "Rotary Drum Kiln", "cast_iron", 3, 3, 7, "refractory_drum_casing",
+     "Inclined rotating cylinder for continuous cement/slag calcination and refractory brick firing."),
+    ("cupola_melt_tower", "Cupola Melt Tower", "cast_iron", 3, 5, 3, "refractory_drum_casing",
+     "Tall Cast Iron shaft furnace for 1:1 early-metal scrap remelting and slag tapping."),
+    ("hyperbolic_cooling_tower", "Hyperbolic Cooling Tower", "cast_iron", 5, 6, 5, "cooling_concrete_shell",
+     "Tapered concrete condenser tower turning Hot Water and Geothermal Steam back into Water and Brine."),
+    ("bulk_silo_complex", "Bulk Silo Complex", "cast_iron", 3, 6, 3, "silo_plate_wall",
+     "High-capacity dry-bulk storage tower (54 slots) with bottom auger unloading and Comparator readout."),
+    ("vacuum_degassing_chamber", "Vacuum Degassing Chamber", "steel", 3, 4, 3, "vacuum_vessel_casing",
+     "Steel vacuum chamber for batch degassing Steel billets and recovering solvents and Argon."),
+    ("fractionation_column", "Multi-Stage Fractionation Column", "steel", 3, 8, 3, "fractionation_shell",
+     "Tall bubble-cap Steel column for heavy crude and biomass multi-draw fractionation."),
+    ("electrolytic_tankhouse", "Electrolytic Tankhouse", "steel", 5, 3, 7, "electrolytic_cell_block",
+     "Roofed hall of electrode cells for parallel brine, chlorine, oxygen, and water electrolysis."),
+    ("greenhouse_dome", "Industrial Greenhouse Dome", "steel", 7, 5, 7, "greenhouse_frame_glass",
+     "Climate-controlled glass arch dome for growing crops, saplings, kelp, and mushrooms on Liquid Fertilizer."),
+    ("wastewater_basin", "Biological Wastewater Basin", "steel", 5, 2, 7, "cooling_concrete_shell",
+     "Sunken aerated basin converting Sewage and Black Liquor into Water, Wood Ash, and Biogas."),
+    ("air_separation_plant", "Cryogenic Air Separation Plant", "titanium", 5, 7, 5, "cryo_coldbox_casing",
+     "Insulated cold-box tower separating air into Liquid Oxygen, Liquid Nitrogen, and Argon."),
+    ("beneficiation_trommel", "Rotary Ore Beneficiation Trommel", "titanium", 3, 3, 7, "trommel_drum_casing",
+     "Sloped Titanium wash drum for high-throughput ore washing and tailings separation within the 10x cap."),
+    ("pressure_autoclave_vat", "Pressure Autoclave Vat", "titanium", 3, 5, 3, "vacuum_vessel_casing",
+     "Thick-walled Titanium vessel for high-pressure leaching, curing, and nitriding at scale."),
+    ("rotary_fusion_kiln", "Rotary Fusion Kiln", "blazesteel", 5, 4, 9, "fusion_sinter_casing",
+     "Massive lined furnace for Ultra-heat Bulk Fluxing and high-throughput sintering (Blazesteel gate kept)."),
+    ("steam_turbine_hall", "Large Steam Turbine Hall", "blazesteel", 3, 4, 9, "turbine_hall_casing",
+     "Long casing hall converting Geothermal Steam into massive power output."),
+    ("deep_core_rig", "Deep-Core Material Silo", "blazesteel", 5, 9, 5, "derrick_steel_frame",
+     "Steel derrick rig consuming Drill Heads, Coolant, and heavy SU for deep rock, slag, brine, and crude (0 metal mult)."),
+]
+
+TIER_COLORS = {
+    "frontier": ((156, 122, 84), (92, 68, 46)),
+    "cast_iron": ((86, 91, 99), (52, 56, 62)),
+    "steel": ((107, 119, 133), (64, 74, 86)),
+    "titanium": ((157, 176, 184), (96, 116, 126)),
+    "blazesteel": ((217, 100, 50), (120, 48, 22)),
+}
+
+
+def write_json(path: pathlib.Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def make_wall_texture(path: pathlib.Path, base, dark, style):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    mode = "RGBA"
+    img = Image.new(mode, (16, 16), (*base, 255) if style != "glass" else (*base, 110))
+    d = ImageDraw.Draw(img)
+    if style == "brick":
+        for y in range(0, 16, 4):
+            d.line([(0, y), (15, y)], fill=(*dark, 255))
+            off = 4 if (y // 4) % 2 else 0
+            for x in range(off, 16, 8):
+                d.line([(x, y), (x, y + 3)], fill=(*dark, 255))
+    elif style == "slat":
+        for y in range(0, 16, 3):
+            d.line([(0, y), (15, y)], fill=(*dark, 255))
+    elif style == "rib":
+        for x in (0, 5, 10, 15):
+            d.line([(x, 0), (x, 15)], fill=(*dark, 255))
+        d.rectangle([0, 0, 15, 15], outline=(*dark, 255))
+    elif style == "rivet":
+        d.rectangle([0, 0, 15, 15], outline=(*dark, 255))
+        for p in ((2, 2), (13, 2), (2, 13), (13, 13)):
+            d.point(p, fill=(220, 224, 228, 255))
+    elif style == "panel":
+        d.rectangle([0, 0, 15, 15], outline=(*dark, 255))
+        d.rectangle([3, 3, 12, 12], outline=(*dark, 255))
+    elif style == "glass":
+        d.rectangle([0, 0, 15, 15], outline=(*dark, 255))
+        d.line([(3, 12), (12, 3)], fill=(235, 250, 255, 190))
+    elif style == "truss":
+        d.rectangle([0, 0, 15, 15], outline=(*dark, 255))
+        d.line([(0, 0), (15, 15)], fill=(*dark, 255))
+        d.line([(15, 0), (0, 15)], fill=(*dark, 255))
+    img.save(path)
+
+
+def make_hatch_texture(path: pathlib.Path, frame, accent):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (16, 16), (*frame, 255))
+    d = ImageDraw.Draw(img)
+    darker = tuple(max(0, c - 35) for c in frame)
+    d.rectangle([0, 0, 15, 15], outline=(*darker, 255))
+    d.rectangle([3, 3, 12, 12], fill=(38, 42, 48, 255), outline=(*accent, 255))
+    d.rectangle([6, 6, 9, 9], fill=(*accent, 255))
+    img.save(path)
+
+
+def make_controller_front(path: pathlib.Path, base, dark, state):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (16, 16), (*base, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 15, 15], outline=(*dark, 255))
+    d.rectangle([2, 2, 13, 9], fill=(28, 32, 38, 255), outline=(*dark, 255))
+    lamp = (200, 50, 50, 255) if state == "off" else (240, 190, 50, 255) if state == "formed" else (70, 230, 110, 255)
+    d.rectangle([4, 4, 11, 7], fill=lamp)
+    d.rectangle([3, 11, 12, 13], fill=(*dark, 255))
+    img.save(path)
+
+
+def make_item_texture(path: pathlib.Path, color, shape):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    dark = tuple(max(0, c - 50) for c in color)
+    if shape == "projector":
+        d.rectangle([4, 3, 11, 13], fill=(70, 76, 84, 255), outline=(36, 40, 44, 255))
+        d.rectangle([5, 5, 10, 8], fill=(90, 220, 240, 255))
+        d.line([(6, 1), (9, 1)], fill=(120, 240, 255, 255))
+    else:
+        d.rectangle([3, 3, 12, 12], fill=(*color, 255), outline=(*dark, 255))
+        d.rectangle([6, 6, 9, 9], fill=(240, 246, 252, 255))
+    img.save(path)
+
+
+def loot_table(block_id):
+    write_json(DATA / f"loot_table/blocks/{block_id}.json", {
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1,
+            "bonus_rolls": 0,
+            "entries": [{"type": "minecraft:item", "name": f"{MOD}:{block_id}"}],
+            "conditions": [{"condition": "minecraft:survives_explosion"}],
+        }],
+    })
+
+
+def gen_walls():
+    pickaxe = []
+    axe = []
+    for wid, (base, dark, style) in WALLS.items():
+        make_wall_texture(ASSETS / f"textures/block/multiblocks/{wid}.png", base, dark, style)
+        write_json(ASSETS / f"blockstates/{wid}.json", {
+            "variants": {"": {"model": f"{MOD}:block/multiblocks/{wid}"}}
+        })
+        model = {
+            "parent": "minecraft:block/cube_all",
+            "textures": {"all": f"{MOD}:block/multiblocks/{wid}"},
+        }
+        if style == "glass":
+            model["render_type"] = "minecraft:translucent"
+        write_json(ASSETS / f"models/block/multiblocks/{wid}.json", model)
+        write_json(ASSETS / f"models/item/{wid}.json", {"parent": f"{MOD}:block/multiblocks/{wid}"})
+        loot_table(wid)
+        if style == "slat":
+            axe.append(f"{MOD}:{wid}")
+        else:
+            pickaxe.append(f"{MOD}:{wid}")
+    return pickaxe, axe
+
+
+def gen_hatches():
+    pickaxe = []
+    for hid, _name, accent in HATCH_ROLES:
+        variants = {}
+        for tid, _tname, frame in HATCH_TIERS:
+            tex_name = f"{hid}_{tid}"
+            make_hatch_texture(ASSETS / f"textures/block/multiblocks/{tex_name}.png", frame, accent)
+            write_json(ASSETS / f"models/block/multiblocks/{tex_name}.json", {
+                "parent": "minecraft:block/cube_all",
+                "textures": {"all": f"{MOD}:block/multiblocks/{tex_name}"},
+            })
+            variants[f"tier={tid}"] = {"model": f"{MOD}:block/multiblocks/{tex_name}"}
+        write_json(ASSETS / f"blockstates/{hid}.json", {"variants": variants})
+        write_json(ASSETS / f"models/item/{hid}.json", {"parent": f"{MOD}:block/multiblocks/{hid}_cast_iron"})
+        loot_table(hid)
+        pickaxe.append(f"{MOD}:{hid}")
+
+    # Kinetic port
+    variants = {}
+    for tid, _tname, frame in HATCH_TIERS:
+        tex_name = f"gm_kinetic_input_port_{tid}"
+        make_hatch_texture(ASSETS / f"textures/block/multiblocks/{tex_name}.png", frame, (220, 180, 90))
+        write_json(ASSETS / f"models/block/multiblocks/{tex_name}.json", {
+            "parent": "minecraft:block/cube_all",
+            "textures": {"all": f"{MOD}:block/multiblocks/{tex_name}"},
+        })
+        for axis in ("x", "y", "z"):
+            rx = 90 if axis == "z" else 0
+            ry = 90 if axis == "x" else 0
+            variants[f"axis={axis},tier={tid}"] = {"model": f"{MOD}:block/multiblocks/{tex_name}", "x": rx, "y": ry}
+    write_json(ASSETS / "blockstates/gm_kinetic_input_port.json", {"variants": variants})
+    write_json(ASSETS / "models/item/gm_kinetic_input_port.json",
+               {"parent": f"{MOD}:block/multiblocks/gm_kinetic_input_port_cast_iron"})
+    loot_table("gm_kinetic_input_port")
+    pickaxe.append(f"{MOD}:gm_kinetic_input_port")
+    return pickaxe
+
+
+def gen_controllers():
+    pickaxe = []
+    for mid, _name, tier, _w, _h, _d, wall_id, _summary in MULTIBLOCKS:
+        cid = f"{mid}_controller"
+        base, dark = TIER_COLORS[tier]
+        for st in ("off", "formed", "active"):
+            make_controller_front(ASSETS / f"textures/block/multiblocks/{cid}_{st}.png", base, dark, st)
+            write_json(ASSETS / f"models/block/multiblocks/{cid}_{st}.json", {
+                "parent": "minecraft:block/orientable",
+                "textures": {
+                    "top": f"{MOD}:block/multiblocks/{wall_id}",
+                    "front": f"{MOD}:block/multiblocks/{cid}_{st}",
+                    "side": f"{MOD}:block/multiblocks/{wall_id}",
+                },
+            })
+        variants = {}
+        for facing, ry in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+            for formed in ("false", "true"):
+                for active in ("false", "true"):
+                    st = "active" if active == "true" else "formed" if formed == "true" else "off"
+                    variants[f"active={active},facing={facing},formed={formed}"] = {
+                        "model": f"{MOD}:block/multiblocks/{cid}_{st}",
+                        "y": ry,
+                    }
+        write_json(ASSETS / f"blockstates/{cid}.json", {"variants": variants})
+        write_json(ASSETS / f"models/item/{cid}.json", {"parent": f"{MOD}:block/multiblocks/{cid}_off"})
+        loot_table(cid)
+        pickaxe.append(f"{MOD}:{cid}")
+    return pickaxe
+
+
+def gen_items():
+    specs = [
+        ("structure_projector", (90, 220, 240), "projector"),
+        ("steel_hatch_upgrade", (120, 136, 152), "kit"),
+        ("titanium_hatch_upgrade", (170, 192, 202), "kit"),
+        ("blazesteel_hatch_upgrade", (220, 104, 52), "kit"),
+    ]
+    for iid, color, shape in specs:
+        make_item_texture(ASSETS / f"textures/item/{iid}.png", color, shape)
+        write_json(ASSETS / f"models/item/{iid}.json", {
+            "parent": "minecraft:item/generated",
+            "textures": {"layer0": f"{MOD}:item/{iid}"},
+        })
+
+
+def update_mineable_tag(filename, entries):
+    path = MC_TAGS / filename
+    data = json.loads(path.read_text()) if path.exists() else {"replace": False, "values": []}
+    s = set(data["values"])
+    s.update(entries)
+    data["values"] = sorted(s)
+    write_json(path, data)
+
+
+def gen_crafting_recipes():
+    # Walls (respecting Pre-Bronze Frontier & Thermal gate & gated metal tags)
+    wall_recipes = {
+        "kiln_brick_wall": (["BB", "BB"], {"B": {"item": "minecraft:bricks"}}, 4),
+        "slatted_timber_wall": (["PS", "SP"], {"P": {"tag": "minecraft:planks"}, "S": {"item": "minecraft:stick"}}, 4),
+        "refractory_drum_casing": (["CB", "BC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "B": {"item": "minecraft:bricks"}}, 4),
+        "cooling_concrete_shell": (["CG", "GC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "G": {"item": "minecraft:gravel"}}, 4),
+        "silo_plate_wall": (["CI", "IC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "I": {"item": "minecraft:iron_ingot"}}, 4),
+        "vacuum_vessel_casing": (["SG", "GS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "G": {"item": "minecraft:glass"}}, 4),
+        "fractionation_shell": (["SP", "PS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "P": {"item": "create:fluid_pipe"}}, 4),
+        "electrolytic_cell_block": (["SC", "CS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "C": {"item": "minecraft:copper_ingot"}}, 4),
+        "greenhouse_frame_glass": (["SG", "GS"], {"S": {"tag": f"{MOD}:gated/ingots/steel"}, "G": {"item": "minecraft:tinted_glass"}}, 4),
+        "cryo_coldbox_casing": (["TG", "GT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "G": {"item": "minecraft:packed_ice"}}, 4),
+        "trommel_drum_casing": (["TI", "IT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "I": {"item": "minecraft:iron_bars"}}, 4),
+        "fusion_sinter_casing": (["BN", "NB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "N": {"item": "minecraft:nether_bricks"}}, 4),
+        "turbine_hall_casing": (["BC", "CB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "C": {"item": "create:copper_casing"}}, 4),
+        "derrick_steel_frame": (["BS", "SB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "S": {"item": "create:metal_girder"}}, 4),
+    }
+    for wid, (pat, key, count) in wall_recipes.items():
+        write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
+            "type": "minecraft:crafting_shaped",
+            "pattern": pat,
+            "key": key,
+            "result": {"id": f"{MOD}:{wid}", "count": count},
+        })
+
+    # Shared hatches (Thermal-gated via Cast Iron plates & Thermal Mechanism)
+    hatch_keys = {
+        "gm_item_input_hatch": {"item": "minecraft:hopper"},
+        "gm_item_output_hatch": {"item": "minecraft:barrel"},
+        "gm_fluid_input_hatch": {"item": "create:fluid_pipe"},
+        "gm_fluid_output_hatch": {"item": "create:fluid_tank"},
+        "gm_maintenance_hatch": {"item": "create:wrench"},
+        "gm_redstone_port": {"item": "minecraft:comparator"},
+        "gm_kinetic_input_port": {"item": "create:shaft"},
+    }
+    for hid, center in hatch_keys.items():
+        write_json(DATA / f"recipe/crafting/multiblocks/{hid}.json", {
+            "type": "minecraft:crafting_shaped",
+            "pattern": ["PMP", "PCP", "PPP"],
+            "key": {
+                "P": {"tag": f"{MOD}:gated/plates/cast_iron"},
+                "M": {"item": f"{MOD}:thermal_mechanism"},
+                "C": center,
+            },
+            "result": {"id": f"{MOD}:{hid}", "count": 2},
+        })
+
+    # Upgrade kits + Structure Projector
+    write_json(DATA / "recipe/crafting/multiblocks/structure_projector.json", {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [" G ", "RMR", " P "],
+        "key": {
+            "G": {"item": "minecraft:glass_pane"},
+            "R": {"item": "minecraft:redstone"},
+            "M": {"item": f"{MOD}:andesite_mechanism"},
+            "P": {"tag": "c:plates/iron"},
+        },
+        "result": {"id": f"{MOD}:structure_projector", "count": 1},
+    })
+    for tid, metal in (("steel", "steel"), ("titanium", "titanium"), ("blazesteel", "blazesteel")):
+        write_json(DATA / f"recipe/crafting/multiblocks/{tid}_hatch_upgrade.json", {
+            "type": "minecraft:crafting_shaped",
+            "pattern": [" P ", "PMP", " P "],
+            "key": {
+                "P": {"tag": f"{MOD}:gated/plates/{metal}"},
+                "M": {"item": f"{MOD}:thermal_mechanism"},
+            },
+            "result": {"id": f"{MOD}:{tid}_hatch_upgrade", "count": 1},
+        })
+
+    # Controllers (Frontier uses zero Bronze/Cast Iron/Steel/Thermal!)
+    tier_sheet = {
+        "frontier": {"item": "minecraft:bricks"},
+        "cast_iron": {"item": f"{MOD}:cast_iron_sheet_block"},
+        "steel": {"item": f"{MOD}:steel_sheet_block"},
+        "titanium": {"item": f"{MOD}:titanium_sheet_block"},
+        "blazesteel": {"item": f"{MOD}:blazesteel_sheet_block"},
+    }
+    for mid, _name, tier, _w, _h, _d, wall_id, _summary in MULTIBLOCKS:
+        mech = f"{MOD}:andesite_mechanism" if tier == "frontier" else f"{MOD}:thermal_mechanism"
+        write_json(DATA / f"recipe/crafting/multiblocks/{mid}_controller.json", {
+            "type": "minecraft:crafting_shaped",
+            "pattern": ["WSW", "SMS", "WSW"],
+            "key": {
+                "W": {"item": f"{MOD}:{wall_id}"},
+                "S": tier_sheet[tier],
+                "M": {"item": mech},
+            },
+            "result": {"id": f"{MOD}:{mid}_controller", "count": 1},
+        })
+
+
+def gm_recipe(machine, name, items=None, fluid_in=None, results=None, fluid_out=None, time=160, heat="none"):
+    all_ingredients = list(items or [])
+    for fi in (fluid_in or []):
+        all_ingredients.append({
+            "type": "neoforge:single",
+            "fluid": fi["fluid"],
+            "amount": fi["amount"],
+        })
+    all_results = list(results or [])
+    for fo in (fluid_out or []):
+        all_results.append(fo)
+    data = {
+        "type": f"{MOD}:grand_multiblock",
+        "machine": machine,
+        "ingredients": all_ingredients,
+        "results": all_results,
+        "processing_time": time,
+        "heat_requirement": heat,
+    }
+    write_json(DATA / f"recipe/grand_multiblock/{machine}/{name}.json", data)
+
+
+def gen_processing_recipes():
+    # Tier 1: Frontier
+    gm_recipe("charcoal_pit_mound", "charcoal_from_logs",
+              items=[{"tag": "minecraft:logs"}] * 4,
+              results=[{"id": "minecraft:charcoal", "count": 4}, {"id": f"{MOD}:wood_ash", "chance": 0.5}],
+              fluid_out=[{"id": f"{MOD}:creosote", "amount": 100}], time=240)
+    gm_recipe("brick_lime_kiln", "calcite_to_slag_co2",
+              items=[{"item": "minecraft:calcite"}] * 2,
+              results=[{"id": f"{MOD}:wood_ash", "count": 2}],
+              fluid_out=[{"id": f"{MOD}:carbon_dioxide", "amount": 250}], time=180, heat="heated")
+    gm_recipe("timber_dry_kiln", "dry_kelp_bulk",
+              items=[{"item": "minecraft:kelp"}] * 4,
+              results=[{"id": "minecraft:dried_kelp", "count": 4}], time=160)
+    gm_recipe("timber_dry_kiln", "dry_clay_bulk",
+              items=[{"item": "minecraft:clay_ball"}] * 4,
+              results=[{"id": "minecraft:brick", "count": 4}], time=180)
+
+    # Tier 2: Cast Iron
+    gm_recipe("rotary_drum_kiln", "gravel_to_slag",
+              items=[{"item": "minecraft:gravel"}] * 4,
+              results=[{"id": f"{MOD}:slag", "count": 4}],
+              fluid_out=[{"id": f"{MOD}:carbon_dioxide", "amount": 200}], time=160, heat="heated")
+    gm_recipe("cupola_melt_tower", "iron_scrap_remelt",
+              items=[{"item": "minecraft:iron_nugget"}] * 9,
+              results=[{"id": "minecraft:iron_ingot", "count": 1}, {"id": f"{MOD}:slag", "chance": 0.35}],
+              time=140, heat="heated")
+    gm_recipe("hyperbolic_cooling_tower", "condense_steam",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:geothermal_steam", "amount": 1000}],
+              fluid_out=[{"id": "minecraft:water", "amount": 1000}], time=80)
+
+    # Tier 3: Steel & Chemical
+    gm_recipe("vacuum_degassing_chamber", "degas_steel_billet",
+              items=[{"tag": f"{MOD}:gated/ingots/steel"}],
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:argon", "amount": 25}],
+              results=[{"id": f"{MOD}:degassed_steel_billet", "count": 1}], time=120)
+    gm_recipe("fractionation_column", "fractionate_crude",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:crude_oil", "amount": 1000}],
+              fluid_out=[{"id": f"{MOD}:naphtha", "amount": 400}, {"id": f"{MOD}:diesel", "amount": 400}],
+              time=140, heat="heated")
+    gm_recipe("electrolytic_tankhouse", "electrolyze_brine",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:brine", "amount": 1000}],
+              fluid_out=[{"id": f"{MOD}:chlorine", "amount": 500}, {"id": f"{MOD}:oxygen", "amount": 250}],
+              time=120)
+    gm_recipe("greenhouse_dome", "grow_wheat_bulk",
+              items=[{"item": "minecraft:wheat_seeds"}],
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:liquid_fertilizer", "amount": 100}],
+              results=[{"id": "minecraft:wheat", "count": 8}, {"id": "minecraft:wheat_seeds", "count": 2}],
+              time=200)
+    gm_recipe("wastewater_basin", "treat_sewage",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:sewage", "amount": 1000}],
+              results=[{"id": f"{MOD}:wood_ash", "chance": 0.5}],
+              fluid_out=[{"id": "minecraft:water", "amount": 750}, {"id": f"{MOD}:biogas", "amount": 250}],
+              time=160)
+
+    # Tier 4: Titanium
+    gm_recipe("air_separation_plant", "cryo_air_separation",
+              fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 100}],
+              fluid_out=[{"id": f"{MOD}:liquid_oxygen", "amount": 500}, {"id": f"{MOD}:liquid_nitrogen", "amount": 500}],
+              time=160)
+    gm_recipe("air_separation_plant", "cryo_argon_trace",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:liquid_nitrogen", "amount": 500}],
+              fluid_out=[{"id": f"{MOD}:argon", "amount": 250}],
+              time=180)
+    gm_recipe("beneficiation_trommel", "wash_cobble_tailings",
+              items=[{"item": "minecraft:cobblestone"}] * 4,
+              fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 250}],
+              results=[{"id": "minecraft:gravel", "count": 4}, {"id": f"{MOD}:slag", "chance": 0.25}],
+              time=100)
+    gm_recipe("pressure_autoclave_vat", "nitride_fortified_bulk",
+              items=[{"tag": f"{MOD}:gated/ingots/steel"}, {"item": "minecraft:sugar"}],
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:ammonia", "amount": 250}],
+              results=[{"id": f"{MOD}:fortified_steel_ingot", "count": 1}],
+              time=120, heat="heated")
+
+    # Tier 5: Blazesteel
+    gm_recipe("rotary_fusion_kiln", "sinter_slag_glass",
+              items=[{"id": f"{MOD}:slag"} if False else {"item": f"{MOD}:slag"}] * 4,
+              results=[{"id": "minecraft:obsidian", "count": 2}],
+              fluid_out=[{"id": f"{MOD}:fuel_gas", "amount": 250}],
+              time=160, heat="superheated")
+    gm_recipe("steam_turbine_hall", "condense_power_steam",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:geothermal_steam", "amount": 1000}],
+              fluid_out=[{"id": "minecraft:water", "amount": 900}],
+              time=60)
+    # 0 metal multiplication: consumes deep rock / coolant, yields stone/slag/brine/crude traces ONLY
+    gm_recipe("deep_core_rig", "deep_core_extraction",
+              items=[{"item": "minecraft:cobblestone"}] * 2,
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:coolant", "amount": 250}],
+              results=[{"id": "minecraft:deepslate", "count": 4}, {"id": f"{MOD}:slag", "count": 2}],
+              fluid_out=[{"id": f"{MOD}:crude_oil", "amount": 250}, {"id": f"{MOD}:brine", "amount": 250}],
+              time=200)
+
+
+def gen_advancements():
+    write_json(DATA / "advancement/multiblocks/root.json", {
+        "display": {
+            "icon": {"id": f"{MOD}:structure_projector"},
+            "title": {"translate": f"advancement.{MOD}.multiblocks.root"},
+            "description": {"translate": f"advancement.{MOD}.multiblocks.root.desc"},
+            "background": "minecraft:textures/block/bricks.png",
+            "frame": "task",
+            "show_toast": True,
+            "announce_to_chat": True,
+        },
+        "criteria": {
+            "has_projector": {
+                "trigger": "minecraft:inventory_changed",
+                "conditions": {"items": [{"items": [f"{MOD}:structure_projector"]}]},
+            }
+        },
+    })
+    for tier, icon, title_txt in (
+        ("frontier", "charcoal_pit_mound_controller", "Frontier Landmarks"),
+        ("cast_iron", "rotary_drum_kiln_controller", "Heavy Cast Iron Works"),
+        ("steel", "fractionation_column_controller", "Chemical Giants"),
+        ("titanium", "air_separation_plant_controller", "Cryogenic Titans"),
+        ("blazesteel", "deep_core_rig_controller", "Endgame Colossi"),
+    ):
+        tier_items = [f"{MOD}:{m[0]}_controller" for m in MULTIBLOCKS if m[2] == tier]
+        write_json(DATA / f"advancement/multiblocks/{tier}.json", {
+            "parent": f"{MOD}:multiblocks/root",
+            "display": {
+                "icon": {"id": f"{MOD}:{icon}"},
+                "title": {"translate": f"advancement.{MOD}.multiblocks.{tier}"},
+                "description": {"translate": f"advancement.{MOD}.multiblocks.{tier}.desc"},
+                "frame": "goal",
+                "show_toast": True,
+                "announce_to_chat": True,
+            },
+            "criteria": {
+                "has_any": {
+                    "trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": tier_items}]},
+                }
+            },
+        })
+
+
+def gen_lang():
+    pairs = []
+    for wid in WALLS:
+        name = wid.replace("_", " ").title()
+        pairs.append(f"block.{MOD}.{wid}={name}")
+    for hid, name, _accent in HATCH_ROLES:
+        pairs.append(f"block.{MOD}.{hid}={name}")
+    pairs.append(f"block.{MOD}.gm_kinetic_input_port=Multiblock Kinetic Port")
+    pairs.append(f"item.{MOD}.structure_projector=Structure Projector")
+    pairs.append(f"item.{MOD}.steel_hatch_upgrade=Steel Hatch Upgrade Kit")
+    pairs.append(f"item.{MOD}.titanium_hatch_upgrade=Titanium Hatch Upgrade Kit")
+    pairs.append(f"item.{MOD}.blazesteel_hatch_upgrade=Blazesteel Hatch Upgrade Kit")
+    pairs.append(f"{MOD}.recipe.grand_multiblock=Grand Multiblock")
+    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 18 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Blazesteel 8x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.upgrades=Right-click any placed Grand Multiblock hatch or Kinetic Port to upgrade its tier in place, boosting batch size, tank capacity, and speed bonus.")
+    pairs.append(f"{MOD}.info.gm.projector=Right-click any Grand Multiblock Controller to validate its structure immediately, show missing block counts, and mark missing shell blocks with particles.")
+    pairs.append(f"advancement.{MOD}.multiblocks.root=Grand Multiblocks")
+    pairs.append(f"advancement.{MOD}.multiblocks.root.desc=Craft a Structure Projector to build 18 distinct 3D multiblocks.")
+    for tier, label in (
+        ("frontier", "Frontier Landmarks"),
+        ("cast_iron", "Heavy Cast Iron Works"),
+        ("steel", "Chemical Giants"),
+        ("titanium", "Cryogenic Titans"),
+        ("blazesteel", "Endgame Colossi"),
+    ):
+        pairs.append(f"advancement.{MOD}.multiblocks.{tier}={label}")
+        pairs.append(f"advancement.{MOD}.multiblocks.{tier}.desc=Craft a {tier.replace('_', ' ').title()}-tier Grand Multiblock Controller.")
+    for mid, name, tier, w, h, d, wall_id, summary in MULTIBLOCKS:
+        pairs.append(f"block.{MOD}.{mid}_controller={name} Controller")
+        pairs.append(f"{MOD}.info.gm.{mid}={summary} Dimensions: {w}x{h}x{d}. Shell: {wall_id.replace('_', ' ').title()} or shared hatches/ports.")
+
+    subprocess.run([sys.executable, str(ROOT / "tools/lang_add.py"), *pairs], cwd=str(ROOT), check=True)
+
+
+def main():
+    p1, a1 = gen_walls()
+    p2 = gen_hatches()
+    p3 = gen_controllers()
+    gen_items()
+    update_mineable_tag("pickaxe.json", p1 + p2 + p3)
+    update_mineable_tag("axe.json", a1)
+    gen_crafting_recipes()
+    gen_processing_recipes()
+    gen_advancements()
+    gen_lang()
+    print(f"Generated Grand Multiblocks assets/recipes/advancements/lang ({len(MULTIBLOCKS)} controllers, {len(WALLS)} walls, {len(HATCH_ROLES)+1} hatches/ports).")
+
+
+if __name__ == "__main__":
+    main()

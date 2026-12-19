@@ -1,0 +1,171 @@
+package com.more_recipes.even_more_recipes.multiblocks;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+
+/**
+ * All 18 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium and Blazesteel.
+ * Each definition gives its distinct 3D silhouette dimensions, passive wall block id, minimum wall count,
+ * and processing/storage/generator role.
+ */
+public enum MultiblockDef {
+    // Tier 1 — Frontier / Early Industrial (Pre-Bronze)
+    CHARCOAL_PIT_MOUND("charcoal_pit_mound", "Charcoal Pit Mound", GrandTier.FRONTIER,
+        3, 3, 3, "kiln_brick_wall", 14, 240, 0, false, false, false, false,
+        "Hollow dirt/brick mound that slowly turns logs into Charcoal, Wood Ash, and Creosote without fuel."),
+    BRICK_LIME_KILN("brick_lime_kiln", "Brick Lime Kiln", GrandTier.FRONTIER,
+        3, 4, 3, "kiln_brick_wall", 18, 180, 0, true, false, false, false,
+        "Arched brick chimney for bulk calcining limestone, calcite, and shells into Lime."),
+    TIMBER_DRY_KILN("timber_dry_kiln", "Timber Dry-Kiln Shed", GrandTier.FRONTIER,
+        3, 3, 5, "slatted_timber_wall", 20, 160, 0, false, false, false, false,
+        "Slatted timber shed for bulk drying logs, clay, mud bricks, kelp, and plant bundles."),
+
+    // Tier 2 — Cast Iron & Brass (Mid Industrial)
+    ROTARY_DRUM_KILN("rotary_drum_kiln", "Rotary Drum Kiln", GrandTier.CAST_IRON,
+        3, 3, 7, "refractory_drum_casing", 26, 160, 16, true, true, false, false,
+        "Inclined rotating cylinder for continuous cement clinker, calcination, and refractory brick firing."),
+    CUPOLA_MELT_TOWER("cupola_melt_tower", "Cupola Melt Tower", GrandTier.CAST_IRON,
+        3, 5, 3, "refractory_drum_casing", 22, 140, 0, true, false, false, false,
+        "Tall Cast Iron shaft furnace for 1:1 early-metal scrap remelting and slag tapping."),
+    HYPERBOLIC_COOLING_TOWER("hyperbolic_cooling_tower", "Hyperbolic Cooling Tower", GrandTier.CAST_IRON,
+        5, 6, 5, "cooling_concrete_shell", 38, 100, 0, false, false, false, false,
+        "Tapered concrete condenser tower turning Hot Water and Exhaust Steam back into Water and Brine."),
+    BULK_SILO_COMPLEX("bulk_silo_complex", "Bulk Silo Complex", GrandTier.CAST_IRON,
+        3, 6, 3, "silo_plate_wall", 24, 0, 0, false, false, true, false,
+        "High-capacity dry-bulk storage tower with bottom auger unloading and Comparator fill readout."),
+
+    // Tier 3 — Steel & Chemical (Heavy Industrial)
+    VACUUM_DEGASSING_CHAMBER("vacuum_degassing_chamber", "Vacuum Degassing Chamber", GrandTier.STEEL,
+        3, 4, 3, "vacuum_vessel_casing", 20, 160, 24, false, true, false, false,
+        "Steel vacuum chamber for batch degassing Steel billets and recovering solvents and Noble Gases."),
+    FRACTIONATION_COLUMN("fractionation_column", "Multi-Stage Fractionation Column", GrandTier.STEEL,
+        3, 8, 3, "fractionation_shell", 32, 140, 0, true, false, false, false,
+        "Tall bubble-cap Steel column for heavy crude, coal tar, and biomass multi-draw fractionation."),
+    ELECTROLYTIC_TANKHOUSE("electrolytic_tankhouse", "Electrolytic Tankhouse", GrandTier.STEEL,
+        5, 3, 7, "electrolytic_cell_block", 36, 120, 32, false, true, false, false,
+        "Roofed hall of electrode cells for parallel brine, alumina, copper, and water electrolysis."),
+    GREENHOUSE_DOME("greenhouse_dome", "Industrial Greenhouse Dome", GrandTier.STEEL,
+        7, 5, 7, "greenhouse_frame_glass", 42, 200, 0, false, false, false, false,
+        "Climate-controlled glass arch dome for growing crops, saplings, kelp, and mushrooms on Liquid Fertilizer."),
+    WASTEWATER_BASIN("wastewater_basin", "Biological Wastewater Basin", GrandTier.STEEL,
+        5, 2, 7, "cooling_concrete_shell", 30, 180, 16, false, true, false, false,
+        "Sunken aerated basin converting Sewage, Black Liquor, and Acid Mine Drainage into Water, Sludge, and Biogas."),
+
+    // Tier 4 — Titanium (High Tech)
+    AIR_SEPARATION_PLANT("air_separation_plant", "Cryogenic Air Separation Plant", GrandTier.TITANIUM,
+        5, 7, 5, "cryo_coldbox_casing", 44, 160, 48, false, true, false, false,
+        "Insulated cold-box tower separating air into Liquid Oxygen, Liquid Nitrogen, Argon, and trace Noble Gases."),
+    BENEFICIATION_TROMMEL("beneficiation_trommel", "Rotary Ore Beneficiation Trommel", GrandTier.TITANIUM,
+        3, 3, 7, "trommel_drum_casing", 26, 120, 32, false, true, false, false,
+        "Sloped Titanium wash drum for high-throughput ore washing and tailings separation within the 10x cap."),
+    PRESSURE_AUTOCLAVE_VAT("pressure_autoclave_vat", "Pressure Autoclave Vat", GrandTier.TITANIUM,
+        3, 5, 3, "vacuum_vessel_casing", 24, 140, 40, true, false, false, false,
+        "Thick-walled Titanium vessel for high-pressure leaching, curing, vulcanizing, and nitriding at scale."),
+
+    // Tier 5 — Blazesteel & Endgame
+    ROTARY_FUSION_KILN("rotary_fusion_kiln", "Rotary Fusion Kiln", GrandTier.BLAZESTEEL,
+        5, 4, 9, "fusion_sinter_casing", 52, 160, 64, true, true, false, false,
+        "Massive lined furnace for Ultra-heat Bulk Fluxing and high-throughput sintering (Blazesteel gate kept)."),
+    STEAM_TURBINE_HALL("steam_turbine_hall", "Large Steam Turbine Hall", GrandTier.BLAZESTEEL,
+        3, 4, 9, "turbine_hall_casing", 40, 40, 0, false, false, false, true,
+        "Long casing hall converting Steam and Superheated Steam into massive Stress Units."),
+    DEEP_CORE_RIG("deep_core_rig", "Deep-Core Material Silo", GrandTier.BLAZESTEEL,
+        5, 9, 5, "derrick_steel_frame", 48, 200, 96, false, true, false, false,
+        "Steel derrick rig consuming Drill Heads, Coolant, and heavy SU for deep rock, slag, brine, and crude (0 metal mult).");
+
+    public final String id;
+    public final String displayName;
+    public final GrandTier tier;
+    public final int width;
+    public final int height;
+    public final int depth;
+    public final String wallId;
+    public final int minWalls;
+    public final int baseTime;
+    public final int stressImpact;
+    public final boolean needsHeat;
+    public final boolean needsKinetic;
+    public final boolean storageOnly;
+    public final boolean generator;
+    public final String summary;
+
+    MultiblockDef(String id, String displayName, GrandTier tier, int width, int height, int depth,
+            String wallId, int minWalls, int baseTime, int stressImpact,
+            boolean needsHeat, boolean needsKinetic, boolean storageOnly, boolean generator, String summary) {
+        this.id = id;
+        this.displayName = displayName;
+        this.tier = tier;
+        this.width = width;
+        this.height = height;
+        this.depth = depth;
+        this.wallId = wallId;
+        this.minWalls = minWalls;
+        this.baseTime = baseTime;
+        this.stressImpact = stressImpact;
+        this.needsHeat = needsHeat;
+        this.needsKinetic = needsKinetic;
+        this.storageOnly = storageOnly;
+        this.generator = generator;
+        this.summary = summary;
+    }
+
+    public String controllerId() {
+        return id + "_controller";
+    }
+
+    public static MultiblockDef byId(String id) {
+        for (MultiblockDef d : values()) {
+            if (d.id.equals(id))
+                return d;
+        }
+        return null;
+    }
+
+    /**
+     * Computes all world-space shell positions behind the controller for the given {@code facing}.
+     * The controller sits on the front-bottom-center face; the structure extends {@code depth} blocks
+     * in {@code facing.getOpposite()}, centered left-to-right across {@code width}, and up across {@code height}.
+     * Hollow interior blocks are excluded so structures look and build cleanly like real multiblocks.
+     */
+    public List<BlockPos> shellPositions(BlockPos controllerPos, Direction facing) {
+        Direction back = facing.getOpposite();
+        Direction right = facing.getClockWise();
+        int halfW = width / 2;
+        List<BlockPos> result = new ArrayList<>();
+        for (int dy = 0; dy < height; dy++) {
+            for (int dz = 0; dz < depth; dz++) {
+                for (int dx = -halfW; dx <= halfW; dx++) {
+                    if (dx == 0 && dy == 0 && dz == 0)
+                        continue; // controller occupies front-bottom-center
+                    boolean isEdge = dy == 0 || dy == height - 1 || dz == 0 || dz == depth - 1
+                        || dx == -halfW || dx == halfW;
+                    if (!isEdge)
+                        continue;
+                    BlockPos p = controllerPos.relative(right, dx).relative(back, dz).above(dy);
+                    result.add(p);
+                }
+            }
+        }
+        return result;
+    }
+
+    /** Returns the bounding box corners [min, max] for this multiblock. */
+    public BlockPos[] bounds(BlockPos controllerPos, Direction facing) {
+        Direction back = facing.getOpposite();
+        Direction right = facing.getClockWise();
+        int halfW = width / 2;
+        BlockPos a = controllerPos.relative(right, -halfW);
+        BlockPos b = controllerPos.relative(right, halfW).relative(back, depth - 1).above(height - 1);
+        BlockPos min = new BlockPos(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()));
+        BlockPos max = new BlockPos(Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ()));
+        return new BlockPos[]{min, max};
+    }
+
+    /** Total shell slots (excluding controller). */
+    public int shellSlotCount() {
+        return shellPositions(BlockPos.ZERO, Direction.NORTH).size();
+    }
+}

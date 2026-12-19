@@ -652,6 +652,8 @@ public class CreateEvenMoreRecipes {
         Armory.init();
         // Industry IV: Carbon Steel chain and machines (after Workshop.register: recipe types)
         com.more_recipes.even_more_recipes.industry4.Industry4.init();
+        // Grand Multiblocks: 18 distinct 3D multiblocks + shared upgradeable hatches (leaves industry3/frame/ untouched)
+        com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.init(modEventBus);
         // Fortified Steel: Molten Fortified Steel (the part set comes from UtilityMetal)
         com.more_recipes.even_more_recipes.fortified.Fortified.init();
         com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
@@ -813,6 +815,7 @@ public class CreateEvenMoreRecipes {
             Fabrication.commonSetup();
             Armory.commonSetup();
             com.more_recipes.even_more_recipes.industry4.Industry4.commonSetup();
+            com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.commonSetup();
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             com.more_recipes.even_more_recipes.homestead.Homestead.commonSetup();
@@ -910,6 +913,7 @@ public class CreateEvenMoreRecipes {
         Fabrication.registerCapabilities(event);
         Armory.registerCapabilities(event);
         com.more_recipes.even_more_recipes.industry4.Industry4.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.StillTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
@@ -991,6 +995,7 @@ public class CreateEvenMoreRecipes {
             out.accept(BRASS_SHEET_BLOCK_ITEM);
             com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.industry4.Industry4.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.tabItems().forEach(out);
             Blazesteel.tabItems().forEach(out);
             Canisters.all().forEach(out);
             OreProcessing.tabItems().forEach(out);
