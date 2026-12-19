@@ -40,6 +40,8 @@ public final class Fluids3 {
     public static final ExpansionFluid SYNGAS = ExpansionFluids.def("syngas:GAS:D8C8A0:F,T");
     public static final ExpansionFluid CARBON_MONOXIDE = ExpansionFluids.def("carbon_monoxide:GAS:C8D0D8:F,T");
     public static final ExpansionFluid SYNTHETIC_CRUDE = ExpansionFluids.def("synthetic_crude:OILY:8C6C3C:F");
+    public static final ExpansionFluid CHARGED_ELECTROLYTE = ExpansionFluids.def("charged_electrolyte:WATERY:8A3CD8:C1");
+    public static final ExpansionFluid DISCHARGED_ELECTROLYTE = ExpansionFluids.def("discharged_electrolyte:WATERY:A8B83C:C1");
 
     /** Loading the class registers the fluids. */
     public static void init() {}

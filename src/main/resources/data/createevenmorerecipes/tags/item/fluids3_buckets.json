@@ -24,6 +24,8 @@
     "createevenmorerecipes:fluorosulfuric_acid_bucket",
     "createevenmorerecipes:spent_superacid_bucket",
     "createevenmorerecipes:chloroform_bucket",
-    "createevenmorerecipes:synthetic_crude_bucket"
+    "createevenmorerecipes:synthetic_crude_bucket",
+    "createevenmorerecipes:charged_electrolyte_bucket",
+    "createevenmorerecipes:discharged_electrolyte_bucket"
   ]
 }

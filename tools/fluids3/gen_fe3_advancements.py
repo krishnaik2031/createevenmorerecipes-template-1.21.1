@@ -48,6 +48,14 @@ TREE = [
     ("ozone_generator", "root", "place", "ozone_generator", "task", "Smell of Thunder", "Place an Ozone Generator and feed it Oxygen or Compressed Air"),
     ("gasifier", "root", "place", "gasifier_controller", "task", "Coal to Gas", "Place a Gasifier controller"),
     ("synthetic_crude", "gasifier", "own", "synthetic_crude_bucket", "goal", "Fuel from Gas", "Make Synthetic Crude in a Fischer-Tropsch Reactor"),
+    # Chat 3: Power and Thermal
+    ("hydro_turbine", "rain_catcher", "place", "hydro_turbine", "task", "Pelton Wheel", "Place a Hydro Turbine and pipe water into it"),
+    ("binary_cycle_turbine", "geothermal_well", "place", "binary_cycle_turbine", "goal", "Power from the Earth",
+     "Place a Binary-Cycle Turbine beside a Geothermal Well: fuel-free power"),
+    ("heat_pump", "atmospheric_water_generator", "place", "heat_pump", "goal", "Heat from Cold", "Place a Heat Pump: heat for a machine, Chilled Water for a Cold Plate"),
+    ("redox_charger", "root", "place", "redox_charger", "task", "Charging Up", "Place a Redox Charger and spin it"),
+    ("redox_discharger", "redox_charger", "place", "redox_discharger", "task", "Flow Battery", "Place a Redox Discharger beside a Redox Charger"),
+    ("charged_electrolyte", "redox_charger", "own", "charged_electrolyte_bucket", "goal", "Portable Power", "Hold a bucket of Charged Electrolyte"),
 ]
 
 
