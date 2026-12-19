@@ -4,9 +4,9 @@
 Usage (repo root): python3 tools/industry4/gen_industry4.py     (needs Pillow; a rerun must leave `git status` clean)
 
 The Carbon Steel part set itself (ingot, nugget, sheet, rod, gear, ... and their tags) comes from the alloy generators
-(`UtilityMetal.CARBON_STEEL`, tools/alloys/gen_alloy_*.py); this script owns everything else of Industry IV chats 1-2:
-  machines()     10 kinds x (base, Compressed): blockstates, block/item models, textures, loot, crafting, pickaxe tag, lang
-  items()        Degassed Steel Billet, Blister Steel Bar and the 7 chat 2 parts (PARTS): textures, item models, lang,
+(`UtilityMetal.CARBON_STEEL`, tools/alloys/gen_alloy_*.py); this script owns everything else of Industry IV chats 1-3:
+  machines()     16 kinds x (base, Compressed): blockstates, block/item models, textures, loot, crafting, pickaxe tag, lang
+  items()        Degassed Steel Billet, Blister Steel Bar, the 7 chat 2 parts (PARTS) and the 6 chat 3 parts (CAST_PARTS): textures, item models, lang,
                  and the item tag createevenmorerecipes:rebar (the Formwork's rebar slot)
   recipes()      recipe/<recipe dir>/ of every kind (RECIPE_NAMES; the whole dirs: stale files are deleted), plus
                  recipe/mixing/industry4/ and recipe/compacting/industry4/ (Molten Carbon Steel)
@@ -40,6 +40,7 @@ def ramp(lo, mid, hi):
 TITANIUM = ramp((40, 44, 52), (132, 140, 152), (222, 228, 236))
 CARBON = ramp((18, 22, 34), (60, 76, 108), (154, 174, 206))
 DARK = ramp((10, 12, 18), (34, 40, 56), (96, 110, 138))
+CAST = ramp((24, 24, 28), (80, 80, 88), (170, 170, 180))  # graphite grey, the Foundry's Cast Iron look
 
 # id -> (name, casing ramp, accent rgb, top-centre ingredient of the base recipe, summary, condition, behaviour)
 MACHINES = {
@@ -94,12 +95,45 @@ MACHINES = {
         "Deep-hole drills _Carbon Steel Rods_ into _gun barrels_ and gas tubes without a die, cooled by cutting oil.",
         "When powered from below",
         "_Sulfurized Cutting Oil_ drills twice as fast as Soluble Oil. Set the _filter_ to pick the product."),
+    # ---- chat 3: the Cast Iron foundry line
+    "core_oven": (
+        "Core Oven", CAST, (255, 150, 60), {"item": "minecraft:blast_furnace"},
+        "Bakes _Casting Sand_ and a binder (Base Oil, Molasses or Starch Slurry) into _Sand Cores_ for hollow castings.",
+        "When powered from the top, with a Heated block below",
+        "Bakes up to _4 cores_ per cycle. Starch Slurry is fastest. Without heat nothing runs and nothing is used."),
+    "sand_reclaimer": (
+        "Sand Reclaimer", CAST, (200, 180, 120), {"item": f"{MOD}:kinetic_sifter"},
+        "Washes and screens _Spent Foundry Sand_ back into _Casting Sand_, 3 into 2.",
+        "When powered from below",
+        "_Brine_ washes faster than water. Takes the fluid from pipes. Reclaims up to _4 batches_ per cycle."),
+    "pattern_shop_bench": (
+        "Pattern Shop Bench", CAST, (176, 128, 76), {"item": "minecraft:crafting_table"},
+        "Cuts _Housing Patterns_ out of planks or logs and Andesite Alloy, for the Casting Conveyor.",
+        "When powered from below",
+        "A log makes _3 patterns_, two planks make 2. Cuts up to _2 batches_ per cycle."),
+    "casting_conveyor": (
+        "Casting Conveyor", CAST, (255, 120, 40), {"item": f"{MOD}:sand_caster"},
+        "Pours _Molten Cast Iron_ into the Slag Molds for ingots, nuggets and sheets, and into _hollow housings_ with a pattern and a core.",
+        "When powered from below",
+        "Takes the molten metal from pipes. Gives the molds back. Casts up to _4 runs_ per cycle."),
+    "belt_grinder": (
+        "Belt Grinder", CAST, (170, 180, 190), {"item": "create:belt_connector"},
+        "Grinds the fins off _Cast Iron Housings_, and polishes _Rose Quartz_.",
+        "When powered from below",
+        "Grinds up to _2 parts_ per cycle."),
+    "drill_press": (
+        "Drill Press", CAST, (120, 150, 190), {"item": "create:mechanical_drill"},
+        "Bores _Ground Cast Iron Housings_ into _Machined Housings_ under cutting oil.",
+        "When powered from below",
+        "_Sulfurized Cutting Oil_ bores twice as fast as Soluble Oil. Takes the oil from pipes."),
 }
 KINDS = list(MACHINES)
 CHAT1 = ("vacuum_arc_remelter", "cementation_furnace", "quench_temper_line", "rail_mill")
-HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath")
+CHAT3 = ("core_oven", "sand_reclaimer", "pattern_shop_bench", "casting_conveyor", "belt_grinder", "drill_press")
+HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "core_oven")
 # Industry4Kind.tankMb > 0
-TANKED = ("vacuum_arc_remelter", "quench_temper_line", "edge_grinder", "wire_rope_walk", "case_hardening_bath", "gun_barrel_drill")
+TANKED = ("vacuum_arc_remelter", "quench_temper_line", "edge_grinder", "wire_rope_walk", "case_hardening_bath", "gun_barrel_drill",
+          "core_oven", "sand_reclaimer", "casting_conveyor", "drill_press")
 # kind -> (recipe dir, JEI title)
 RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Remelting"),
                 "cementation_furnace": ("cementation", "Cementation"),
@@ -110,15 +144,25 @@ RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Reme
                 "edge_grinder": ("edge_grinding", "Edge Grinding"),
                 "wire_rope_walk": ("rope_laying", "Rope Laying"),
                 "case_hardening_bath": ("case_hardening", "Case Hardening"),
-                "gun_barrel_drill": ("barrel_drilling", "Barrel Drilling")}
+                "gun_barrel_drill": ("barrel_drilling", "Barrel Drilling"),
+                "core_oven": ("core_baking", "Core Baking"),
+                "sand_reclaimer": ("sand_reclaiming", "Sand Reclaiming"),
+                "pattern_shop_bench": ("pattern_making", "Pattern Making"),
+                "casting_conveyor": ("conveyor_casting", "Conveyor Casting"),
+                "belt_grinder": ("belt_grinding", "Belt Grinding"),
+                "drill_press": ("press_drilling", "Press Drilling")}
 # chat 2: the part 2 of which go into the kind's Compressed twin (instead of the bolts the chat 1 twins take)
 SIGNATURE = {"rebar_mill": "case_hardened_gear", "spring_coiler": "heavy_coil_spring", "edge_grinder": "carbon_steel_saw_blade",
              "wire_rope_walk": "wire_rope", "case_hardening_bath": "case_hardened_bearing_race",
-             "gun_barrel_drill": "carbon_steel_blade"}
+             "gun_barrel_drill": "carbon_steel_blade"} | {k: "machined_cast_iron_housing" for k in CHAT3}
 # Industry IV chat 2 parts: id -> name
 PARTS = {"rebar": "Rebar", "heavy_coil_spring": "Heavy Coil Spring", "carbon_steel_blade": "Carbon Steel Blade",
          "carbon_steel_saw_blade": "Carbon Steel Saw Blade", "wire_rope": "Wire Rope", "case_hardened_gear": "Case-Hardened Gear",
          "case_hardened_bearing_race": "Case-Hardened Bearing Race"}
+# Industry IV chat 3 parts (the Cast Iron foundry line): id -> name
+CAST_PARTS = {"sand_core": "Sand Core", "spent_foundry_sand": "Spent Foundry Sand", "housing_pattern": "Housing Pattern",
+              "cast_iron_housing": "Cast Iron Housing", "ground_cast_iron_housing": "Ground Cast Iron Housing",
+              "machined_cast_iron_housing": "Machined Cast Iron Housing"}
 # UtilityMetal ids (utility_alloys/materials/UtilityMetal.java): rods and springs of each, gated/ tags for all of them
 UTILITY_METALS = ("wrought_iron", "pewter", "babbitt_metal", "brazing_alloy", "silicon_bronze", "spring_steel", "tool_steel",
                   "ferrosilicon", "nichrome", "invar", "constantan", "titanium_carbide", "ductile_iron", "gunmetal",
@@ -228,6 +272,36 @@ def machine_models(kind_id: str):
                                  box([6, 5, 10], [10, 7, 12], "#casing", name="rest_s"),
                                  box([6, 7, 3], [10, 11, 12], "#panel", name="barrel"),
                                  box([5, 6, 12], [11, 12, 15], "#casing", name="head")],
+            # a brick oven with a door and a flue
+            "core_oven": [box([4, 5, 4], [12, 11, 12], "#panel", name="oven"),
+                          box([5, 6, 12], [11, 10, 13], "#casing", name="door"),
+                          box([6, 11, 6], [10, 13, 10], "#casing", name="flue")],
+            # a tumbling drum under a hopper, with a screen chute
+            "sand_reclaimer": [box([3, 5, 5], [13, 10, 11], "#panel", name="drum"),
+                               box([5, 10, 5], [11, 13, 11], "#casing", name="hopper"),
+                               box([2, 6, 7], [3, 9, 9], "#casing", name="bearing_w"),
+                               box([13, 6, 7], [14, 9, 9], "#casing", name="bearing_e"),
+                               box([4, 5, 11], [12, 6, 14], "#casing", name="chute")],
+            # a bench with a vice and a pattern block on it
+            "pattern_shop_bench": [box([2, 5, 3], [14, 7, 13], "#casing", name="bench"),
+                                   box([11, 7, 4], [13, 11, 8], "#panel", name="vice"),
+                                   box([4, 7, 6], [9, 10, 10], "#panel", name="pattern")],
+            # a conveyor of moulds under a pouring ladle
+            "casting_conveyor": [box([1, 5, 6], [15, 6, 10], "#casing", name="belt"),
+                                 box([1, 6, 5], [3, 8, 11], "#casing", name="roller_w"),
+                                 box([13, 6, 5], [15, 8, 11], "#casing", name="roller_e"),
+                                 box([4, 6, 7], [6, 8, 9], "#panel", name="mould0"),
+                                 box([10, 6, 7], [12, 8, 9], "#panel", name="mould1"),
+                                 box([6, 8, 5], [10, 12, 11], "#panel", name="ladle")],
+            # two pulleys and a belt
+            "belt_grinder": [box([2, 5, 6], [5, 11, 10], "#casing", name="pulley_w"),
+                             box([11, 5, 6], [14, 11, 10], "#casing", name="pulley_e"),
+                             box([5, 10, 7], [11, 11, 9], "#panel", name="belt_top"),
+                             box([5, 5, 7], [11, 6, 9], "#panel", name="belt_bottom")],
+            # a column with an arm and a chuck over a table
+            "drill_press": [box([6, 5, 10], [10, 13, 13], "#casing", name="column"),
+                            box([5, 10, 5], [11, 12, 13], "#casing", name="arm"),
+                            box([7, 6, 6], [9, 10, 8], "#panel", name="chuck")],
         }[kind_id]
         if compressed:
             for i, (x, z) in enumerate([(0.5, 0.5), (14.5, 0.5), (0.5, 14.5), (14.5, 14.5)]):
@@ -265,7 +339,7 @@ def machines():
         machine_textures(kind_id, casing_ramp, accent)
         machine_models(kind_id)
         titanium = kind_id == "vacuum_arc_remelter"
-        metal = "titanium" if titanium else "carbon_steel"
+        metal = "titanium" if titanium else "cast_iron" if kind_id in CHAT3 else "carbon_steel"
         for compressed in (False, True):
             mid = f"compressed_{kind_id}" if compressed else kind_id
             write_json(DATA / "loot_table" / "blocks" / f"{mid}.json", {
@@ -286,12 +360,13 @@ def machines():
             else:
                 # The Cementation Furnace and the Quench & Temper Line come before the first Carbon Steel Ingot, so they
                 # are Titanium machines like the Remelter; the Rail Mill and every later kind need Carbon Steel.
-                metal_base = "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" else "carbon_steel"
+                metal_base = ("cast_iron" if kind_id in CHAT3
+                              else "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" else "carbon_steel")
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["BRB", "GMG", "BCB"],
                           "key": {"B": {"item": m(f"{metal_base}_sheet_block")}, "R": centre,
                                   "G": {"tag": f"{MOD}:gated/gears/{metal_base}"}, "M": {"item": m("thermal_mechanism")},
-                                  "C": {"item": m("titanium_casing")}},
+                                  "C": {"item": "create:brass_casing" if kind_id in CHAT3 else m("titanium_casing")}},
                           "result": {"count": 1, "id": m(mid)}}
             write_json(REC / "crafting" / "industry4" / f"{mid}.json", recipe)
             LANG[f"block.{MOD}.{mid}"] = ("Compressed " if compressed else "") + name
@@ -387,8 +462,81 @@ def parts():
     for i, name in PARTS.items():
         write_json(ASSETS / "models" / "item" / f"{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}})
         LANG[f"item.{MOD}.{i}"] = name
+    cast_parts()
     # The Formwork's rebar slot (FormworkBlockEntity.REBAR) takes a Steel Rod or a Rebar.
     write_json(DATA / "tags" / "item" / "rebar.json", {"replace": False, "values": [f"#{MOD}:gated/rods/steel", m("rebar")]})
+
+
+def _blend(ramp_, t):
+    lo, mid, hi = ramp_[0][1], ramp_[1][1], ramp_[2][1]
+    a, b, f = (lo, mid, t * 2) if t < 0.5 else (mid, hi, t * 2 - 1)
+    return tuple(int(a[i] + (b[i] - a[i]) * f) for i in range(3)) + (255,)
+
+
+def housing_texture(stage: int):
+    """A cast housing seen from the front: a block with a bore. Stage 0 rough (flash fins and a dull skin), 1 ground (clean,
+    even skin), 2 machined (bright faces, a ringed bore)."""
+    from PIL import Image
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(3, 14):
+        for x in range(2, 14):
+            light = 0.55 + 0.35 * (-(x - 7.5) - (y - 8)) / 14
+            if stage == 0 and (x * 7 + y * 13) % 5 == 0:
+                light -= 0.18  # rough skin
+            if stage == 2:
+                light += 0.12
+            px[x, y] = _blend(CAST, max(0.0, min(1.0, light)))
+    for y in range(6, 11):  # the bore
+        for x in range(5, 11):
+            d = (x - 7.5) ** 2 + (y - 8) ** 2
+            if d < 7:
+                px[x, y] = (10, 10, 14, 255)
+            elif stage == 2 and d < 11:
+                px[x, y] = _blend(CAST, 1.0)  # the chamfered ring
+    if stage == 0:  # the flash fins along the top and the right side
+        for x in (3, 6, 9, 12):
+            px[x, 2] = _blend(CAST, 0.35)
+        for y in (5, 8, 11):
+            px[14, y] = _blend(CAST, 0.35)
+    return img
+
+
+def pattern_texture():
+    """A wooden pattern: a block with a raised boss and a core print."""
+    from PIL import Image
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    wood = ramp((70, 44, 22), (156, 110, 60), (220, 176, 110))
+    for y in range(4, 13):
+        for x in range(2, 14):
+            grain = 0.45 + 0.2 * (((x // 2) + y) % 3) / 2 + 0.25 * (-(x - 8) - (y - 8)) / 16
+            px[x, y] = _blend(wood, max(0.0, min(1.0, grain)))
+    for y in range(6, 11):  # the boss
+        for x in range(6, 11):
+            px[x, y] = _blend(wood, 0.9 if x + y < 15 else 0.3)
+    for x in range(2, 14):  # a dark edge below
+        px[x, 12] = _blend(wood, 0.05)
+    return img
+
+
+def cast_parts():
+    from PIL import Image
+    sand = Image.open(TEXTURES / "item/casting_sand.png").convert("RGBA")
+    core = recolour(sand, ramp((70, 40, 20), (160, 104, 56), (222, 172, 108)))
+    px = core.load()
+    for x, y in ((4, 5), (9, 4), (7, 9), (11, 10), (5, 11)):  # baked-in binder specks
+        if px[x, y][3]:
+            px[x, y] = (60, 34, 18, 255)
+    save_texture("item/sand_core", core)
+    save_texture("item/spent_foundry_sand", recolour(sand, ramp((22, 22, 24), (74, 72, 70), (138, 132, 124))))
+    save_texture("item/housing_pattern", pattern_texture())
+    save_texture("item/cast_iron_housing", housing_texture(0))
+    save_texture("item/ground_cast_iron_housing", housing_texture(1))
+    save_texture("item/machined_cast_iron_housing", housing_texture(2))
+    for i, name in CAST_PARTS.items():
+        write_json(ASSETS / "models" / "item" / f"{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}})
+        LANG[f"item.{MOD}.{i}"] = name
 
 
 # ---------------------------------------------------------------- recipes
@@ -443,7 +591,13 @@ def machine_recipes():
             "metal_girder": (tag("c:plates/iron") + item("create:andesite_alloy"), [out("create:metal_girder", 4)], 60, None),
             "steel_girder": (tag(f"{MOD}:gated/plates/steel", 2) + tag(steel, 2), [out(m("steel_girder"))], 100, None),
         },
-    } | chat2_recipes()
+    } | chat2_recipes() | chat3_recipes()
+
+
+def cooled(entries, name, ings, res, time, fluids, heat=None):
+    """One recipe per (fluid, amount, time factor)."""
+    for f, amount, factor in fluids:
+        entries[f"{name}_{f.split(':')[1]}"] = (ings + fluid(f, amount), res, int(time * factor), heat)
 
 
 def g(form, metal, n=1):
@@ -462,11 +616,6 @@ def chat2_recipes():
     coil = {"heavy_coil_spring": (g("rods", cs, 2) + g("springs", cs), [out(m("heavy_coil_spring"))], 120, None)}
     for metal in UTILITY_METALS:
         coil[f"{metal}_spring"] = (g("rods", metal), [out(m(f"{metal}_spring"))], 40, None)
-
-    def cooled(entries, name, ings, res, time, fluids, heat=None):
-        """One recipe per (fluid, amount, time factor)."""
-        for f, amount, factor in fluids:
-            entries[f"{name}_{f.split(':')[1]}"] = (ings + fluid(f, amount), res, int(time * factor), heat)
 
     grind = {}
     coolants = (("minecraft:water", 50, 1.0), (m("soluble_oil"), 25, 0.5))
@@ -491,6 +640,33 @@ def chat2_recipes():
             "case_hardening": harden, "barrel_drilling": drill}
 
 
+def chat3_recipes():
+    """Cast Iron foundry line. The only metal here is the Casting Conveyor's molten Cast Iron (90 mB an ingot, the Blast
+    Furnace's own rate, 1:1); every other product is a new part, so nothing prices into the Salvager or a Fabrication ratio."""
+    sand, core, spent, pattern = m("casting_sand"), m("sand_core"), m("spent_foundry_sand"), m("housing_pattern")
+    housing, ground, machined = m("cast_iron_housing"), m("ground_cast_iron_housing"), m("machined_cast_iron_housing")
+    molten = m("molten_cast_iron")
+    bake = {}
+    cooled(bake, "sand_core", item(sand, 2), [out(core, 2)], 200,
+           ((m("base_oil"), 50, 1.0), (m("molasses"), 50, 0.8), (m("starch_slurry"), 50, 0.6)), "heated")
+    reclaim = {}
+    cooled(reclaim, "casting_sand", item(spent, 3), [out(sand, 2)], 100, (("minecraft:water", 50, 1.0), (m("brine"), 50, 0.6)))
+    bench = {"housing_pattern_planks": (tag("minecraft:planks", 2) + item("create:andesite_alloy"), [out(pattern, 2)], 80, None),
+             "housing_pattern_log": (tag("minecraft:logs") + item("create:andesite_alloy"), [out(pattern, 3)], 120, None)}
+    conveyor = {
+        "cast_iron_ingot": (item(m("ingot_mold")) + fluid(molten, 90), [out(m("cast_iron_ingot")), out(m("ingot_mold"))], 40, None),
+        "cast_iron_nugget": (item(m("nugget_mold")) + fluid(molten, 10), [out(m("cast_iron_nugget")), out(m("nugget_mold"))], 20, None),
+        "cast_iron_sheet": (item(m("sheet_mold")) + fluid(molten, 90), [out(m("cast_iron_sheet")), out(m("sheet_mold"))], 40, None),
+        "cast_iron_housing": (item(pattern) + item(core) + fluid(molten, 270), [out(housing), out(spent)], 120, None)}
+    belt = {"ground_cast_iron_housing": (item(housing), [out(ground)], 100, None),
+            "polished_rose_quartz": (item("create:rose_quartz"), [out("create:polished_rose_quartz")], 60, None)}
+    press = {}
+    cooled(press, "machined_cast_iron_housing", item(ground), [out(machined)], 160,
+           ((m("soluble_oil"), 25, 1.0), (m("sulfurized_cutting_oil"), 25, 0.5)))
+    return {"core_baking": bake, "sand_reclaiming": reclaim, "pattern_making": bench, "conveyor_casting": conveyor,
+            "belt_grinding": belt, "press_drilling": press}
+
+
 def check_inputs():
     """Every tag and item a recipe here names exists (a typo would only show as an empty JEI slot)."""
     missing = []
@@ -503,7 +679,7 @@ def check_inputs():
                         missing.append(ing["tag"])
             for r in res:
                 ns, path = r["id"].split(":")
-                if ns == MOD and path not in PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
+                if ns == MOD and path not in PARTS and path not in CAST_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
                     missing.append(r["id"])
     if missing:
         sys.exit("gen_industry4: missing tags/items: " + ", ".join(sorted(set(missing))))
@@ -573,6 +749,12 @@ def advancements():
         ["case_hardened_gear", "case_hardened_bearing_race"], parent="carbon_steel")
     adv("gun_barrel_drill", "gun_barrel_drill", "Bore Hole", "Build a Gun Barrel Drill: barrels without a die.",
         ["gun_barrel_drill", "compressed_gun_barrel_drill"], parent="blade")
+    # chat 3: the Cast Iron foundry line
+    adv("sand_core", "sand_core", "Core Values", "Bake a Sand Core in a Core Oven.", ["sand_core"], parent="root")
+    adv("housing", "cast_iron_housing", "Hollow Victory", "Cast a hollow Cast Iron Housing with a pattern and a core.",
+        ["cast_iron_housing"], parent="sand_core")
+    adv("machined_housing", "machined_cast_iron_housing", "Tight Tolerances",
+        "Grind and bore a housing into a Machined Cast Iron Housing.", ["machined_cast_iron_housing"], parent="housing", frame="goal")
 
 
 # ---------------------------------------------------------------- JEI info
@@ -632,6 +814,33 @@ def info():
         "machines build on them too.")
 
 
+def info3():
+    LANG[f"{MOD}.info.industry4.core_oven"] = (
+        "The Core Oven needs Heated heat below. It bakes 2 Casting Sand with 50 mB of Base Oil (10 s), Molasses (8 s) or Starch "
+        "Slurry (6 s) into 2 Sand Cores, up to 4 batches per cycle, times at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.sand_reclaimer"] = (
+        "The Sand Reclaimer washes 3 Spent Foundry Sand with 50 mB of Water (5 s) or Brine (3 s) back into 2 Casting Sand, up to "
+        "4 batches per cycle. The Casting Conveyor leaves the spent sand behind.")
+    LANG[f"{MOD}.info.industry4.pattern_shop_bench"] = (
+        "The Pattern Shop Bench cuts 2 Housing Patterns from 2 planks and an Andesite Alloy (4 s), or 3 from a log and an "
+        "Andesite Alloy (6 s). The Casting Conveyor uses a pattern up with each housing.")
+    LANG[f"{MOD}.info.industry4.casting_conveyor"] = (
+        "The Casting Conveyor takes Molten Cast Iron from pipes. With a Slag Mold it casts an Ingot (90 mB, 2 s), a Nugget (10 mB, "
+        "1 s) or a Sheet (90 mB, 2 s), one for one, and gives the mold back. With a Housing Pattern and a Sand Core it casts a "
+        "hollow Cast Iron Housing from 270 mB (6 s) and leaves Spent Foundry Sand. Up to 4 runs per cycle.")
+    LANG[f"{MOD}.info.industry4.belt_grinder"] = (
+        "The Belt Grinder grinds the fins off a Cast Iron Housing into a Ground Cast Iron Housing (5 s), and polishes Rose "
+        "Quartz into Polished Rose Quartz (3 s). Up to 2 per cycle.")
+    LANG[f"{MOD}.info.industry4.drill_press"] = (
+        "The Drill Press bores a Ground Cast Iron Housing into a Machined Cast Iron Housing with 25 mB of Soluble Oil (8 s), or "
+        "25 mB of Sulfurized Cutting Oil at twice the speed (4 s). Up to 2 per cycle.")
+    LANG[f"{MOD}.info.industry4.cast_iron_parts"] = (
+        "The Cast Iron foundry line of Industry IV. A Core Oven bakes Sand Cores, a Pattern Shop Bench cuts Housing Patterns, and "
+        "the Casting Conveyor casts a Cast Iron Housing from them with 270 mB of Molten Cast Iron. A Belt Grinder grinds it, a "
+        "Drill Press bores it into a Machined Cast Iron Housing, and the Sand Reclaimer turns the leftover Spent Foundry Sand "
+        "back into Casting Sand, 3 into 2. Two Machined Housings go into each Compressed twin of these six machines.")
+
+
 def write_lang():
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang_add.py"), "-f", "-"],
                    input=json.dumps(LANG), text=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -644,6 +853,7 @@ def main():
     recipes()
     advancements()
     info()
+    info3()
     write_lang()
     print(f"Generated Industry IV: {len(KINDS) * 2} machines, {sum(len(v) for v in machine_recipes().values())} machine recipes, "
           f"{len(LANG)} lang keys.")

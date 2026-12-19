@@ -29,7 +29,20 @@ public enum Industry4Kind {
     /** Carbon Steel: case-hardens Carbon Steel gears and bushings in Ammonia, Carbon Monoxide or Molten Salt; heater below. */
     CASE_HARDENING_BATH("case_hardening_bath", "case_hardening", 2, 2, 4000, 4, 10, true, false, false, MapColor.COLOR_ORANGE),
     /** Carbon Steel: deep-hole drills Carbon Steel rods into gun barrels and gas tubes with cutting oil; a filter picks the product. */
-    GUN_BARREL_DRILL("gun_barrel_drill", "barrel_drilling", 2, 2, 4000, 1, 16, false, false, true, MapColor.COLOR_BLACK);
+    GUN_BARREL_DRILL("gun_barrel_drill", "barrel_drilling", 2, 2, 4000, 1, 16, false, false, true, MapColor.COLOR_BLACK),
+    // ---- Chat 3: Cast Iron foundry line ----
+    /** Cast Iron: bakes Casting Sand and a binder into Sand Cores; heater below, 4 runs a cycle. */
+    CORE_OVEN("core_oven", "core_baking", 2, 2, 2000, 4, 8, true, false, false, MapColor.COLOR_ORANGE),
+    /** Cast Iron: washes Spent Foundry Sand back into Casting Sand. */
+    SAND_RECLAIMER("sand_reclaimer", "sand_reclaiming", 2, 2, 2000, 4, 8, false, false, false, MapColor.SAND),
+    /** Cast Iron: cuts Housing Patterns from planks and logs. */
+    PATTERN_SHOP_BENCH("pattern_shop_bench", "pattern_making", 2, 2, 0, 2, 6, false, false, false, MapColor.WOOD),
+    /** Cast Iron: casts molten Cast Iron into ingots, nuggets and sheets with the Slag Molds, and into hollow housings with a pattern and a core. */
+    CASTING_CONVEYOR("casting_conveyor", "conveyor_casting", 3, 4, 4000, 4, 14, false, false, false, MapColor.COLOR_GRAY),
+    /** Cast Iron: belt-grinds rough housings and polishes Rose Quartz. */
+    BELT_GRINDER("belt_grinder", "belt_grinding", 2, 2, 0, 2, 12, false, false, false, MapColor.COLOR_LIGHT_GRAY),
+    /** Cast Iron: bores ground housings under cutting oil. */
+    DRILL_PRESS("drill_press", "press_drilling", 2, 2, 2000, 2, 12, false, false, false, MapColor.COLOR_BLUE);
 
     public final String id;
     public final String recipeName;

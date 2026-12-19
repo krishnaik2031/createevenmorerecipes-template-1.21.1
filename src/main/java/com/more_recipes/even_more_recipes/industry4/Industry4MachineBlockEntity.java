@@ -285,6 +285,12 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             case WIRE_ROPE_WALK -> machineSound(SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.5f, 0.8f * pitch);
             case CASE_HARDENING_BATH -> machineSound(SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.3f, 0.8f * pitch);
             case GUN_BARREL_DRILL -> machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.3f, 0.6f * pitch);
+            case CORE_OVEN -> machineSound(SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.6f, 1.1f * pitch);
+            case SAND_RECLAIMER -> machineSound(SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.6f, pitch);
+            case PATTERN_SHOP_BENCH -> machineSound(SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.5f, 1.2f * pitch);
+            case CASTING_CONVEYOR -> machineSound(SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.4f, 0.9f * pitch);
+            case BELT_GRINDER -> machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4f, 1.3f * pitch);
+            case DRILL_PRESS -> machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.3f, 0.5f * pitch);
         }
     }
 
@@ -316,6 +322,15 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
                     level.addParticle(ParticleTypes.CRIT, x, y - 0.1, z, 0, 0.02, 0);
             }
             case CASE_HARDENING_BATH -> level.addParticle(ParticleTypes.SMOKE, x, y + 0.2, z, 0, 0.03, 0);
+            case CORE_OVEN -> level.addParticle(ParticleTypes.SMOKE, x, y + 0.3, z, 0, 0.03, 0);
+            case SAND_RECLAIMER -> level.addParticle(ParticleTypes.CLOUD, x, y - 0.1, z, 0, 0.02, 0);
+            case PATTERN_SHOP_BENCH -> level.addParticle(ParticleTypes.CRIT, x, y - 0.1, z, 0, 0.03, 0);
+            case CASTING_CONVEYOR -> {
+                if (random.nextInt(2) == 0)
+                    level.addParticle(ParticleTypes.LAVA, x, y, z, 0, 0, 0);
+            }
+            case BELT_GRINDER, DRILL_PRESS -> level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y - 0.1, z,
+                (random.nextDouble() - 0.5) * 0.1, 0.04, (random.nextDouble() - 0.5) * 0.1);
         }
     }
 

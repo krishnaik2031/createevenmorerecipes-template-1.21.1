@@ -9,6 +9,9 @@ Burner and the Quench & Temper Line (7,2,2) on a Heated one, both turned by a sh
 mills: Rail Mill (1,2,2), Rebar Mill (3,2,2) and Spring Coiler (5,2,2), each over a shaft and a motor.
 fluid_machines: Gun Barrel Drill (1,2,2) with a tank south of it (1,2,4) piped in at (1,2,3), Edge Grinder (3,2,2) and
 Wire Rope Walk (5,2,2) over shafts, and the Case-Hardening Bath (7,2,2) on a Heated Blaze Burner, turned from the top.
+foundry_line: Core Oven (1,2,2) on a Heated Blaze Burner, Pattern Shop Bench (3,2,2), Casting Conveyor (5,2,2) with a tank
+south of it (5,2,4) piped in at (5,2,3), Sand Reclaimer (7,2,2); all but the oven turned from below.
+finishing: Belt Grinder (1,2,2) and Drill Press (3,2,2) with a tank (3,2,4) piped in at (3,2,3), turned from below.
 """
 
 from gen_ponder_structures import Structure, motor, ours, pipe, tank
@@ -55,4 +58,26 @@ def fluid_machines():
     return s
 
 
-STRUCTURES = [chain, mills, fluid_machines]
+def foundry_line():
+    s = Structure("industry4/foundry_line", 9, 5, 5)
+    _on_burner(s, 1, 2, ours("core_oven"), "kindled")
+    _from_below(s, 3, 2, ours("pattern_shop_bench"))
+    _from_below(s, 5, 2, ours("casting_conveyor"))
+    s.put(5, 1, 4, "create:andesite_casing")
+    tank(s, 5, 2, 4)
+    pipe(s, 5, 2, 3, "north", "south")
+    _from_below(s, 7, 2, ours("sand_reclaimer"))
+    return s
+
+
+def finishing():
+    s = Structure("industry4/finishing", 5, 5, 5)
+    _from_below(s, 1, 2, ours("belt_grinder"))
+    _from_below(s, 3, 2, ours("drill_press"))
+    s.put(3, 1, 4, "create:andesite_casing")
+    tank(s, 3, 2, 4)
+    pipe(s, 3, 2, 3, "north", "south")
+    return s
+
+
+STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing]
