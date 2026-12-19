@@ -46,7 +46,7 @@ CREATE_JARS = sorted(p for p in (Path.home() / ".gradle/caches/modules-2/files-2
 
 PREFIXES = ["", "iron_", "galvanized_", "pvc_", "bronze_", "cast_iron_", "steel_", "titanium_", "blazesteel_", "compressed_",
             "compressed_iron_", "compressed_galvanized_", "compressed_bronze_", "compressed_cast_iron_",
-            "compressed_steel_", "compressed_titanium_", "compressed_blazesteel_"]
+            "compressed_steel_", "compressed_titanium_", "compressed_blazesteel_", "ptfe_", "compressed_ptfe_"]
 
 # Create's smart pipe brass (textures/block/smart_pipe_1/2.png).
 BRASS_SHADOW = (191, 142, 85, 255)

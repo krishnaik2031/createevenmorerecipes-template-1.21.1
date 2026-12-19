@@ -216,6 +216,11 @@
     "createevenmorerecipes:silica_sol_bucket",
     "createevenmorerecipes:geothermal_brine_bucket",
     "createevenmorerecipes:hot_spring_water_bucket",
-    "createevenmorerecipes:thermal_mud_bucket"
+    "createevenmorerecipes:thermal_mud_bucket",
+    "createevenmorerecipes:hydrofluoric_acid_bucket",
+    "createevenmorerecipes:fluorosulfuric_acid_bucket",
+    "createevenmorerecipes:spent_superacid_bucket",
+    "createevenmorerecipes:chloroform_bucket",
+    "createevenmorerecipes:synthetic_crude_bucket"
   ]
 }

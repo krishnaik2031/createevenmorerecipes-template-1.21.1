@@ -29,6 +29,17 @@ public final class Fluids3 {
     public static final ExpansionFluid FUMAROLE_GAS = ExpansionFluids.def("fumarole_gas:GAS:C8C890:C1,T");
     public static final ExpansionFluid HOT_SPRING_WATER = ExpansionFluids.def("hot_spring_water:WATERY:6CC8D8:P,K330");
     public static final ExpansionFluid THERMAL_MUD = ExpansionFluids.def("thermal_mud:OILY:7C6850:P,V4,K320");
+    public static final ExpansionFluid HYDROFLUORIC_ACID = ExpansionFluids.def("hydrofluoric_acid:WATERY:D8F0C8:C2,T");
+    public static final ExpansionFluid FLUORINE = ExpansionFluids.def("fluorine:GAS:E8F088:C3,T");
+    public static final ExpansionFluid FLUOROSULFURIC_ACID = ExpansionFluids.def("fluorosulfuric_acid:WATERY:F0E0A0:C3,T");
+    public static final ExpansionFluid SPENT_SUPERACID = ExpansionFluids.def("spent_superacid:WATERY:A89868:C2,T");
+    public static final ExpansionFluid CHLOROFORM = ExpansionFluids.def("chloroform:WATERY:E8ECF4:T");
+    public static final ExpansionFluid CHLORODIFLUOROMETHANE = ExpansionFluids.def("chlorodifluoromethane:GAS:D8E8F8");
+    public static final ExpansionFluid TETRAFLUOROETHYLENE = ExpansionFluids.def("tetrafluoroethylene:GAS:F0F8F4:F");
+    public static final ExpansionFluid OZONE = ExpansionFluids.def("ozone:GAS:A8C8F8:C1,T");
+    public static final ExpansionFluid SYNGAS = ExpansionFluids.def("syngas:GAS:D8C8A0:F,T");
+    public static final ExpansionFluid CARBON_MONOXIDE = ExpansionFluids.def("carbon_monoxide:GAS:C8D0D8:F,T");
+    public static final ExpansionFluid SYNTHETIC_CRUDE = ExpansionFluids.def("synthetic_crude:OILY:8C6C3C:F");
 
     /** Loading the class registers the fluids. */
     public static void init() {}

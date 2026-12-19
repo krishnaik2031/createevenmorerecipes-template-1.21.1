@@ -57,6 +57,18 @@
     "createevenmorerecipes:geothermal_steam",
     "createevenmorerecipes:flowing_geothermal_steam",
     "createevenmorerecipes:fumarole_gas",
-    "createevenmorerecipes:flowing_fumarole_gas"
+    "createevenmorerecipes:flowing_fumarole_gas",
+    "createevenmorerecipes:fluorine",
+    "createevenmorerecipes:flowing_fluorine",
+    "createevenmorerecipes:chlorodifluoromethane",
+    "createevenmorerecipes:flowing_chlorodifluoromethane",
+    "createevenmorerecipes:tetrafluoroethylene",
+    "createevenmorerecipes:flowing_tetrafluoroethylene",
+    "createevenmorerecipes:ozone",
+    "createevenmorerecipes:flowing_ozone",
+    "createevenmorerecipes:syngas",
+    "createevenmorerecipes:flowing_syngas",
+    "createevenmorerecipes:carbon_monoxide",
+    "createevenmorerecipes:flowing_carbon_monoxide"
   ]
 }

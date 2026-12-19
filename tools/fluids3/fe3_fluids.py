@@ -1,7 +1,7 @@
 """Fluid Expansion III fluid table: the single source for fluids3/Fluids3.java (generated), lang, tags and textures.
 
 Row = (id, Kind, tint RRGGBB, flags, temperature K or 0, light or -1, title, made by, used by). Flags as in ExpansionFluids.def
-(P placeable, F flammable, C1/C2 corrosive, T toxic, H hot, Vn viscosity divisor). Edit here, then run tools/fluids3/gen_fe3_core.py.
+(P placeable, F flammable, C1/C2 corrosive, C3 superacid (only PTFE holds it), T toxic, H hot, Vn viscosity divisor). Edit here, then run tools/fluids3/gen_fe3_core.py.
 Chat 1 (Earth Fluids) rows; later chats append their own rows (never reorder, never re-register an id).
 Source of the numbers: guide/systems/fluid-expansion-3.md.
 """
@@ -32,4 +32,16 @@ FLUIDS = [
     ('fumarole_gas', 'GAS', 'C8C890', 'C1,T', 0, -1, 'Fumarole Gas', 'Geothermal Well (sour steam field)', 'Water Treatment Tower (Hydrogen Sulfide, Carbon Dioxide)'),
     ('hot_spring_water', 'WATERY', '6CC8D8', 'P', 330, -1, 'Hot Spring Water', 'Hot Spring (world feature)', 'Spa Bath, bucket'),
     ('thermal_mud', 'OILY', '7C6850', 'P,V4', 320, -1, 'Thermal Mud', 'Hot Spring (mud pot)', 'Spa Bath (mud pack)'),
+    # --- Chat 2: Exotic Chemistry (fluorine, superacids, ozone, syngas) ---
+    ('hydrofluoric_acid', 'WATERY', 'D8F0C8', 'C2,T', 0, -1, 'Hydrofluoric Acid', 'Chemical Reactor (Fluorite + Sulfuric Acid), Scrubber Tower (Fumarole Gas)', 'Electrolyzer (Fluorine), Titanium Chemical Reactor (R-22, Fluorosulfuric Acid, HF alkylation)'),
+    ('fluorine', 'GAS', 'E8F088', 'C3,T', 0, -1, 'Fluorine', 'Electrolyzer (Hydrofluoric Acid)', 'Titanium Chemical Reactor (Fluorosulfuric Acid, superacid regeneration)'),
+    ('fluorosulfuric_acid', 'WATERY', 'F0E0A0', 'C3,T', 0, -1, 'Fluorosulfuric Acid', 'Titanium Chemical Reactor (HF + Sulfuric Acid + Fluorine)', 'Titanium Chemical Reactor (superacid isomerization and cracking)'),
+    ('spent_superacid', 'WATERY', 'A89868', 'C2,T', 0, -1, 'Spent Superacid', 'Titanium Chemical Reactor (superacid runs)', 'Titanium Chemical Reactor (regenerated with Fluorine)'),
+    ('chloroform', 'WATERY', 'E8ECF4', 'T', 0, -1, 'Chloroform', 'Chemical Reactor (Natural Gas + Chlorine)', 'Titanium Chemical Reactor (R-22)'),
+    ('chlorodifluoromethane', 'GAS', 'D8E8F8', '', 0, -1, 'Chlorodifluoromethane', 'Titanium Chemical Reactor (Chloroform + Hydrofluoric Acid)', 'Titanium Chemical Reactor (Tetrafluoroethylene)'),
+    ('tetrafluoroethylene', 'GAS', 'F0F8F4', 'F', 0, -1, 'Tetrafluoroethylene', 'Titanium Chemical Reactor (R-22 pyrolysis)', 'Polymerizer (PTFE Resin)'),
+    ('ozone', 'GAS', 'A8C8F8', 'C1,T', 0, -1, 'Ozone', 'Ozone Generator', 'Chemical Reactor (water disinfection, pulp bleaching, ozonolysis)'),
+    ('syngas', 'GAS', 'D8C8A0', 'F,T', 0, -1, 'Syngas', 'Gasifier (coal, coke, charcoal, wood, bitumen or tar + steam)', 'Fischer-Tropsch Reactor, Chemical Reactor (water-gas shift, Methanol), Heat Exchanger, Gas Turbine'),
+    ('carbon_monoxide', 'GAS', 'C8D0D8', 'F,T', 0, -1, 'Carbon Monoxide', 'Chemical Reactor (Boudouard: Carbon Dioxide + coal)', 'Chemical Reactor (Acetic Acid), Heat Exchanger, Gas Turbine'),
+    ('synthetic_crude', 'OILY', '8C6C3C', 'F', 0, -1, 'Synthetic Crude', 'Fischer-Tropsch Reactor (Syngas, Producer Gas or Wood Gas)', 'Distillation Column (clean, sulfur-free fuels and wax)'),
 ]

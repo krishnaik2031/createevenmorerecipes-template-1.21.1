@@ -1,11 +1,11 @@
 # Fluid Expansion III update
 
 <!-- tldr -->
-**TL;DR** Earth Fluids (chat 1 of 4, built): 22 water / brine / geothermal fluids, aquifers and geothermal fields under chunks, Aquifer Well, Geothermal Well, Rain Catcher, Atmospheric Water Generator, Water Treatment Tower (an Industry III frame machine), Hot Spring world feature and Spa Bath. Later chats (Exotic Chemistry, Power and Thermal, Tiers and extras) are planned in the plan memory, not built.
-- Code: `fluids3/` (holder `FluidExpansion3`, one sub-holder per chat: `fluids3/earth/Earth`, client `fluids3/client/FluidExpansion3Client`), JEI `compat/jei/fluids3/`. Generators `tools/fluids3/`: `fe3_fluids.py` table -> `gen_fe3_core.py` (writes `Fluids3.java`, lang, tags), `gen_fe3_earth.py` (wells), `gen_fe3_water.py` (Rain Catcher, Atmospheric Water Generator, Spa Bath, Hot Spring), `gen_fe3_advancements.py`; the Water Treatment Tower is a `FrameMachine` line plus recipes in `tools/industry3/gen_industry3_assets.py`.
+**TL;DR** Earth Fluids (chat 1 of 4, built): 22 water / brine / geothermal fluids, aquifers and geothermal fields under chunks, Aquifer Well, Geothermal Well, Rain Catcher, Atmospheric Water Generator, Water Treatment Tower (an Industry III frame machine), Hot Spring world feature and Spa Bath. Exotic Chemistry (chat 2, built): HF / fluorine / superacid chain with corrosion level C3, PTFE fluid tier (+ Compressed), Titanium Chemical Reactor (+ Compressed), Ozone Generator, Gasifier and Fischer-Tropsch Reactor frame machines, Syngas / CO fuels. Later chats (Power and Thermal, Tiers and extras) are planned in the plan memory, not built.
+- Code: `fluids3/` (holder `FluidExpansion3`, one sub-holder per chat: `fluids3/earth/Earth`, `fluids3/chem/Chem`, client `fluids3/client/FluidExpansion3Client`), JEI `compat/jei/fluids3/`. Generators `tools/fluids3/`: `fe3_fluids.py` table -> `gen_fe3_core.py` (writes `Fluids3.java`, lang, tags), `gen_fe3_earth.py` (wells), `gen_fe3_water.py` (Rain Catcher, Atmospheric Water Generator, Spa Bath, Hot Spring), `gen_fe3_ptfe.py` (PTFE tier blocks), `gen_fe3_chem.py` (chat 2 items, reactors, Ozone Generator, recipes, lang), `gen_fe3_advancements.py`; the Water Treatment Tower is a `FrameMachine` line plus recipes in `tools/industry3/gen_industry3_assets.py`.
 - Never hand-edit: `Fluids3.java`, fluid assets from `tools/fluids/gen_fluid_textures.py` (the FE3 table is imported there), the generators' files, advancements `fluids3/`.
-- Bites hardest: no metal (Water Treatment recipes give Salt, Sulfur, Sand, Calcite, Glass only); Cast Iron wells keep the Thermal gate (Thermal Mechanism in both recipes); the Geothermal Brine fuel is Heated only, never Ultra; Blazesteel and Oxy-Hydrogen gates untouched.
-- **Start with**: "Deposits", "Wells", "Water Treatment Tower", "Heat Exchanger fuel", "Chat 1 as built".
+- Bites hardest: no metal (Water Treatment recipes give Salt, Sulfur, Sand, Calcite, Glass only); Cast Iron wells keep the Thermal gate (Thermal Mechanism in both recipes); the Geothermal Brine fuel is Heated only, never Ultra; Blazesteel and Oxy-Hydrogen gates untouched. Syngas makes Crude Hydrogen / CO only, never Dry Hydrogen; only PTFE holds C3.
+- **Start with**: "Deposits", "Wells", "Water Treatment Tower", "Heat Exchanger fuel", "Chat 1 as built", "Chat 2 as built".
 <!-- /tldr -->
 
 ## Deposits (`fluids3/earth/EarthDeposits`, `EarthDeposit`)
@@ -36,3 +36,65 @@ Package `fluids3/earth/water/` (sub-holder `Water`, generator `tools/fluids3/gen
 **Deferred (chat 4 or later):** Ponder scenes for chat 1 (none written), Compressed / Parallel / Routed tiers of the new machines, Rain Barrel, visual check of every model and texture in a client, Hot Spring placement in a real world, a Sable run (`check_boot.py --sable`; no new mixin, no global-vs-block position check).
 
 **Verified:** `build_quiet`, `check_all` (28 checks, incl. generated drift), `check_boot` (7 game tests, 154 log lines; only the headless `server.properties` message). Not verified: everything visual, bucket-filling the Spa Bath, wells in a real world.
+
+## Chat 2 as built (Exotic Chemistry, branch `fluids3-2`)
+Package `fluids3/chem/` (sub-holder `Chem`, client `fluids3/chem/client/ChemClient`, JEI info via `Chem.registerInfo` from `compat/jei/fluids3/EarthJEI`). Generators `tools/fluids3/gen_fe3_chem.py` and `gen_fe3_ptfe.py`; the 11 fluids are rows in `fe3_fluids.py`.
+- **Fluids**: Hydrofluoric Acid (C2, toxic), Fluorine (gas, C3, toxic), Fluorosulfuric Acid (C3, toxic), Spent Superacid (C2, toxic), Chloroform (toxic), Chlorodifluoromethane (gas), Tetrafluoroethylene (gas, flammable), Ozone (gas, C1, toxic), Syngas (gas, flammable, toxic), Carbon Monoxide (gas, flammable, toxic), Synthetic Crude (oily, flammable). Syngas and CO are in `flare_fuels`.
+- **C3 corrosion** (`FluidHazards.SUPERACID`, flag `C3`, tag `corrosive_superacid`; C3 fluids are also in `corrosive` and `corrosive_strong`): `FluidTier.Material.corrosionResistance` 0 copper/iron/bronze, 2 every other metal and PVC, 3 PTFE. A C3 fluid eats Cast Iron, Steel, Titanium, Blazesteel and PVC at the C2 rate, and resistance-0 blocks two stages per tick. Only PTFE holds it. Details are in `fluid-expansion/01-rules-infrastructure-mechanics-oil.md`.
+- **PTFE tier** (`FluidTier.PTFE` / `COMPRESSED_PTFE`, prefixes `ptfe_` / `compressed_ptfe_`, `Material.PTFE`, plastic like PVC, so no steam engine): it uses the galvanized models with a white ramp recoloured from the steel textures. It melts into `ptfe_sheet`, not plastic sheets. Recipes are in `crafting/fluids3/ptfe/`:
+  - PTFE pipe: 2 Create pipes + 1 PTFE Sheet -> 2;
+  - other PTFE blocks: Create block + 2 sheets;
+  - Compressed PTFE pipe: 8 PTFE pipes around a gated Titanium plate -> 8;
+  - other Compressed blocks: PTFE block + gated Titanium plate + 2 sheets;
+  - smart pumps are in `crafting/smart_pump/`.
+- **Items**: Fluorite, PTFE Resin, PTFE Sheet, PTFE Tape. One PTFE Sheet crafts 4 Tape. Tape is in `#createevenmorerecipes:pipe_patches` with the Pipe Patch: the patch handler in `FluidMechanics` tests that tag.
+- **Titanium Chemical Reactor** (+ Compressed; `TitaniumReactorBlock` / `TitaniumReactorBlockEntity` extends the Chemical Reactor):
+  - runs recipes with `"titanium": true` (the `ReactingParams` extra), which the plain reactor skips (it uses `cachedPlainRecipes`);
+  - 1.5x speed (`speedBonus()`), 16 SU per RPM, x8 for the Compressed one;
+  - JEI draws the Titanium Reactor and a "Titanium Reactor only" label on those recipes.
+  - Recipes: Chemical Reactor + Chemical Mechanism + 2 Fluid Tanks + 4 gated Titanium plates + gated Titanium bolt. Compressed: either the Titanium Reactor + Titanium sheet blocks + gears + bolts, or the Compressed Chemical Reactor + Titanium parts.
+- **Ozone Generator** (`ozone_generator`, kinetic, 12 SU per RPM, at least 32 RPM):
+  - every 20 ticks it makes `5 x RPM / 32 x cold boost` mB of Ozone;
+  - each mB of Ozone costs 2 mB of Oxygen or 10 mB of Compressed Air;
+  - 4000 mB fill-only feed tank, 4000 mB drain-only Ozone tank;
+  - the cold boost uses the AWG table; it is a `ColdDemander`;
+  - statuses: IDLE, WORKING, SLOW, FULL, NO_FEED;
+  - recipe: gated Steel plates, glass pane, 2 Copper Electrodes, Thermal Mechanism, fluid pipe.
+- **Fuels** (`ChemFuels`):
+  - Heat Exchanger (Heated): Syngas 35 mB and CO 45 mB per 60 ticks of work;
+  - Gas Turbine: Syngas 5 and CO 4 ticks per mB;
+  - burners: Syngas 100 mB per 600 ticks.
+- **Reacting recipes** (`reacting/fluids3/chem/`). Plain reactor:
+  - fluorite digestion (Fluorite + Sulfuric -> HF + Gypsum, heated);
+  - fluorite from Mineral Concentrate + Lime Water;
+  - chloroform (Natural Gas + Chlorine);
+  - ozone disinfection (Greywater + Ozone -> Potable);
+  - ozonolysis (Ethylene + Ozone -> Formaldehyde);
+  - water-gas shift and CO shift (-> Crude Hydrogen + CO2, zeolite);
+  - syngas -> Methanol (superheated, zeolite);
+  - Boudouard (Coke + CO2 -> CO, superheated);
+  - carbonylation (Methanol + CO -> Acetic Acid).
+- Titanium-only reacting recipes:
+  - Chlorodifluoromethane (Chloroform + HF);
+  - Tetrafluoroethylene (superheated);
+  - Fluorosulfuric Acid (HF + Sulfuric + Fluorine);
+  - superacid regeneration (Spent + Fluorine);
+  - superacid isomerization (Naphtha -> Reformate) and cracking (Bitumen -> Naphtha);
+  - HF alkylation (Propylene + Petroleum Gas -> Alkylate).
+- **Other recipes**:
+  - electrolyzing HF 1000 -> Fluorine 400 + Crude Hydrogen 400;
+  - polymerizing TFE 500 + Distilled Water 250 -> 2 PTFE Resin;
+  - pressing / stamping Resin -> Sheet;
+  - distilling Synthetic Crude (heated, levels 1-5: Base Oil 150, Diesel 350, Kerosene 200, Naphtha 200, Petroleum Gas 100, Paraffin Wax 50%).
+- **Frame machines** (`FrameMachine.ALL` now has 18; recipes in `RECIPES` of `tools/industry3/gen_industry3_assets.py`):
+  - **Gasifier** (TOWER; body Gasifier Shaft, special Oxygen Tuyere). 7 recipes, all giving Syngas: coal / charcoal / coke x4 + Water; 8 logs + Water (+ Tar); Tar; oxygen-blown coal (superheated, special 1); Bitumen (superheated, weight 3, special 1, + H2S).
+  - **Fischer-Tropsch Reactor** (LINE; body Catalyst Tube Bundle, special Slurry Bed). Syngas 2000, Wood Gas 3000 or Producer Gas 4000 -> Synthetic Crude + Distilled Water.
+  - Scrubber Tower `fumarole_fluoride_scrub`: Calcite + 2000 Fumarole Gas -> Fluorite + HF 150 + CO2 500.
+- **Advancements**: 8 more in `fluids3/` (21 in all): fluorite, titanium_chemical_reactor, superacid, ptfe_sheet, ptfe_plumbing, ozone_generator, gasifier, synthetic_crude.
+- **Progression check**: `ozone` and `producer_gas` are in `OWN_NATURAL_FLUIDS`, because machines make them without a recipe.
+- **No metal**: the chain gives no metal; syngas never makes Dry Hydrogen.
+
+**Deferred (chat 4 or later):**
+- Ponder for the Titanium Reactor, the Ozone Generator and the PTFE tier (the frame machines get theirs automatically);
+- a visual check in a client;
+- a Sable run.

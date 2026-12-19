@@ -284,7 +284,7 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
         int time = recipe.time();
         if (progress < time)
             progress = Math.min(time, progress + speed / REFERENCE_RPM * (compressed ? SPEED_MULTIPLIER : 1)
-                * Lubrications.speedFactor(this));
+                * speedBonus() * Lubrications.speedFactor(this));
         if (progress < time) {
             setRunning(true);
             return;
@@ -433,8 +433,13 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
 
     private static @Nullable RecipeManager cachedManager;
     private static List<RecipeHolder<ReactingRecipe>> cachedRecipes = List.of();
+    /** {@link #cachedRecipes} without the Titanium-only recipes (what every other reactor sees). */
+    private static List<RecipeHolder<ReactingRecipe>> cachedPlainRecipes = List.of();
 
-    /** The recipes, those with more ingredients first (so Solvay is tried before a recipe that only uses its brine). */
+    /**
+     * The recipes this reactor may run, those with more ingredients first (so Solvay is tried before a recipe that only
+     * uses its brine). Titanium-only recipes ({@code "titanium": true}) only for a reactor whose {@link #titanium()} is true.
+     */
     private List<RecipeHolder<ReactingRecipe>> recipes() {
         RecipeManager manager = level.getRecipeManager();
         if (manager != cachedManager) {
@@ -445,9 +450,20 @@ public class ReactorBlockEntity extends KineticBlockEntity implements Compressed
                     + h.value().getFluidIngredients().size()))
                 .thenComparing(h -> h.id().toString()));
             cachedRecipes = List.copyOf(all);
+            cachedPlainRecipes = all.stream().filter(h -> !h.value().titanium()).toList();
             cachedManager = manager;
         }
-        return cachedRecipes;
+        return titanium() ? cachedRecipes : cachedPlainRecipes;
+    }
+
+    /** Fluid Expansion III: true for the Titanium Chemical Reactor, the only reactor that runs Titanium-only recipes. */
+    protected boolean titanium() {
+        return false;
+    }
+
+    /** Progress multiplier on top of RPM, Compressed and lubrication (the Titanium Chemical Reactor runs faster). */
+    protected float speedBonus() {
+        return 1f;
     }
 
     /** True if some recipe uses this fluid as an ingredient. */

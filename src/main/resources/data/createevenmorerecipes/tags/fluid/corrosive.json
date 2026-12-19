@@ -81,6 +81,16 @@
     "createevenmorerecipes:geothermal_brine",
     "createevenmorerecipes:flowing_geothermal_brine",
     "createevenmorerecipes:fumarole_gas",
-    "createevenmorerecipes:flowing_fumarole_gas"
+    "createevenmorerecipes:flowing_fumarole_gas",
+    "createevenmorerecipes:hydrofluoric_acid",
+    "createevenmorerecipes:flowing_hydrofluoric_acid",
+    "createevenmorerecipes:fluorine",
+    "createevenmorerecipes:flowing_fluorine",
+    "createevenmorerecipes:fluorosulfuric_acid",
+    "createevenmorerecipes:flowing_fluorosulfuric_acid",
+    "createevenmorerecipes:spent_superacid",
+    "createevenmorerecipes:flowing_spent_superacid",
+    "createevenmorerecipes:ozone",
+    "createevenmorerecipes:flowing_ozone"
   ]
 }

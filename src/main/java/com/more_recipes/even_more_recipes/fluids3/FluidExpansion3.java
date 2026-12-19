@@ -19,24 +19,29 @@ public final class FluidExpansion3 {
     public static void init() {
         Fluids3.init();
         com.more_recipes.even_more_recipes.fluids3.earth.Earth.init(); // chat 1
+        com.more_recipes.even_more_recipes.fluids3.chem.Chem.init(); // chat 2
         // one line per chat sub-holder: Xxx.init();
     }
 
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.fluids3.earth.Earth.register(modEventBus); // chat 1
+        com.more_recipes.even_more_recipes.fluids3.chem.Chem.register(modEventBus); // chat 2
     }
 
     public static void commonSetup() {
         com.more_recipes.even_more_recipes.fluids3.earth.Earth.commonSetup(); // chat 1
+        com.more_recipes.even_more_recipes.fluids3.chem.Chem.commonSetup(); // chat 2
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         com.more_recipes.even_more_recipes.fluids3.earth.Earth.registerCapabilities(event); // chat 1
+        com.more_recipes.even_more_recipes.fluids3.chem.Chem.registerCapabilities(event); // chat 2
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.fluids3.earth.Earth.tabItems()); // chat 1
+        items.addAll(com.more_recipes.even_more_recipes.fluids3.chem.Chem.tabItems()); // chat 2
         return items;
     }
 }

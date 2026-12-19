@@ -7,7 +7,7 @@ Source of truth: tools/fluids3/fe3_fluids.py (FLUIDS). Writes, idempotently:
   src/main/java/.../fluids3/Fluids3.java        one ExpansionFluids.def(...) constant per fluid (whole file)
   lang: fluid_type.<id>, item.<id>_bucket (non-gas), block.<id> (placeable), createevenmorerecipes.info.fluids.<id>
         (only keys that are missing are appended, in one contiguous block at the end)
-  tags/fluid: corrosive, corrosive_strong, toxic, viscous, gases, cryogenic, flare_fuels, jerrycan_fuels (appended) and
+  tags/fluid: corrosive, corrosive_strong, corrosive_superacid (C3), toxic, viscous, gases, cryogenic, flare_fuels, jerrycan_fuels (appended) and
         drinks (appended), earth_waters, aquifer_fluids, geothermal_fluids (new)
   tags/item: fluid_expansion_buckets (appended), fluids3_buckets (new)
 Textures and bucket models come from tools/fluids/gen_fluid_textures.py, which imports the same table.
@@ -32,7 +32,7 @@ EARTH_WATERS = ["rain_water", "atmospheric_water", "artesian_water", "hard_water
 AQUIFER = ["artesian_water", "hard_water", "warm_water", "deep_brine", "sulfur_water", "carbonic_water"]
 GEOTHERMAL = ["geothermal_brine", "geothermal_steam", "fumarole_gas"]
 DRINKS = ["artesian_water", "soft_water", "potable_water", "carbonic_water"]
-FLARE = []
+FLARE = ["syngas", "carbon_monoxide"]
 JERRYCAN = []
 
 
@@ -90,7 +90,7 @@ def both(ids):
 def main():
     ids = {f[0] for f in FLUIDS}
     assert len(ids) == len(FLUIDS), "duplicate fluid id"
-    for group in (EARTH_WATERS, AQUIFER, GEOTHERMAL, DRINKS):
+    for group in (EARTH_WATERS, AQUIFER, GEOTHERMAL, DRINKS, FLARE):
         missing = [i for i in group if i not in ids]
         assert not missing, missing
     write_java()
@@ -109,13 +109,15 @@ def main():
         return [f[0] for f in FLUIDS if pred(f)]
 
     has = lambda f, x: x in f[3].split(",")
-    append_tag(TAGS / "fluid/corrosive.json", both(sel(lambda f: has(f, "C1") or has(f, "C2"))))
-    append_tag(TAGS / "fluid/corrosive_strong.json", both(sel(lambda f: has(f, "C2"))))
+    append_tag(TAGS / "fluid/corrosive.json", both(sel(lambda f: has(f, "C1") or has(f, "C2") or has(f, "C3"))))
+    append_tag(TAGS / "fluid/corrosive_strong.json", both(sel(lambda f: has(f, "C2") or has(f, "C3"))))
+    append_tag(TAGS / "fluid/corrosive_superacid.json", both(sel(lambda f: has(f, "C3"))))
     append_tag(TAGS / "fluid/toxic.json", both(sel(lambda f: has(f, "T"))))
     append_tag(TAGS / "fluid/viscous.json", both(sel(lambda f: any(p.startswith("V") for p in f[3].split(",")))))
     append_tag(TAGS / "fluid/gases.json", both(sel(lambda f: f[1] == "GAS")))
     append_tag(TAGS / "fluid/cryogenic.json", both(sel(lambda f: f[1] == "CRYO")))
     append_tag(TAGS / "fluid/drinks.json", both(DRINKS))
+    append_tag(TAGS / "fluid/flare_fuels.json", both(FLARE))
     append_tag(TAGS / "fluid/earth_waters.json", both(EARTH_WATERS))
     append_tag(TAGS / "fluid/aquifer_fluids.json", both(AQUIFER))
     append_tag(TAGS / "fluid/geothermal_fluids.json", both(GEOTHERMAL))

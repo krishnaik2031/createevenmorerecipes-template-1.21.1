@@ -48,6 +48,10 @@
     "createevenmorerecipes:acetone",
     "createevenmorerecipes:flowing_acetone",
     "createevenmorerecipes:methyl_chloride",
-    "createevenmorerecipes:flowing_methyl_chloride"
+    "createevenmorerecipes:flowing_methyl_chloride",
+    "createevenmorerecipes:syngas",
+    "createevenmorerecipes:flowing_syngas",
+    "createevenmorerecipes:carbon_monoxide",
+    "createevenmorerecipes:flowing_carbon_monoxide"
   ]
 }

@@ -93,6 +93,10 @@ OWN_NATURAL_FLUIDS = {
     MOD + ":rain_water", MOD + ":atmospheric_water", MOD + ":artesian_water", MOD + ":hard_water", MOD + ":warm_water",
     MOD + ":deep_brine", MOD + ":sulfur_water", MOD + ":carbonic_water", MOD + ":geothermal_brine",
     MOD + ":geothermal_steam", MOD + ":fumarole_gas", MOD + ":hot_spring_water", MOD + ":thermal_mud",
+    # Fluid Expansion III chat 2: made by the Ozone Generator BE from Oxygen / Compressed Air (no recipe JSON)
+    MOD + ":ozone",
+    # Revolution: made by the Producer Gasifier BE from coal (no recipe JSON); the Fischer-Tropsch Reactor consumes it
+    MOD + ":producer_gas",
 }
 
 # Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.

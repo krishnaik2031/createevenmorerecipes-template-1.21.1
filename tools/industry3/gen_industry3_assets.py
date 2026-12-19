@@ -19,7 +19,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 16, len(MACHINES)
+assert len(MACHINES) == 18, len(MACHINES)
 
 
 def write_json(path, data):
@@ -273,6 +273,18 @@ RECIPES = [
     ("water_treatment_tower", "concentrate_dry", [], fl(M + "mineral_concentrate", 1000), [out(SALT, 2), out("minecraft:sand", 2)], "none", 300, 1, 0),
     ("water_treatment_tower", "sulfur_water_strip", [], fl(M + "sulfur_water", 4000), [out(M + "sulfur", 1), fo(M + "soft_water", 2000)], "none", 400, 2, 1),
     ("water_treatment_tower", "carbonic_degas", [], fl(M + "carbonic_water", 1000), [fo(M + "soft_water", 800), fo(M + "carbon_dioxide", 300)], "none", 200, 1, 0),
+    # Fluid Expansion III chat 2 (Exotic Chemistry): fluorite from fumaroles, the Gasifier and the Fischer-Tropsch Reactor.
+    ("scrubber_tower", "fumarole_fluoride_scrub", it("minecraft:calcite"), fl(M + "fumarole_gas", 2000), [out(M + "fluorite"), fo(M + "hydrofluoric_acid", 150), fo(M + "carbon_dioxide", 500)], "none", 300, 2, 1),
+    ("gasifier", "coal_gasification", it("minecraft:coal", 4), fl("minecraft:water", 1000), [fo(M + "syngas", 2000), out(M + "slag")], "heated", 300, 1, 0),
+    ("gasifier", "coke_gasification", it(COKE, 4), fl("minecraft:water", 1000), [fo(M + "syngas", 2400)], "heated", 300, 1, 0),
+    ("gasifier", "charcoal_gasification", it("minecraft:charcoal", 4), fl("minecraft:water", 1000), [fo(M + "syngas", 1600), out(M + "wood_ash")], "heated", 300, 1, 0),
+    ("gasifier", "wood_gasification", tg("minecraft:logs", 8), fl("minecraft:water", 500), [fo(M + "syngas", 1200), fo(M + "tar", 100)], "heated", 400, 2, 0),
+    ("gasifier", "tar_gasification", [], fl(M + "tar", 1000), [fo(M + "syngas", 2000)], "heated", 300, 2, 0),
+    ("gasifier", "oxygen_blown_coal", it("minecraft:coal", 4), fl(M + "oxygen", 1000), [fo(M + "syngas", 4000), out(M + "slag")], "superheated", 300, 2, 1),
+    ("gasifier", "bitumen_gasification", [], fl(M + "bitumen", 1000), [fo(M + "syngas", 2500), fo(M + "hydrogen_sulfide", 100)], "superheated", 400, 3, 1),
+    ("fischer_tropsch_reactor", "syngas_synthesis", [], fl(M + "syngas", 2000), [fo(M + "synthetic_crude", 500), fo(M + "distilled_water", 300)], "heated", 400, 1, 0),
+    ("fischer_tropsch_reactor", "producer_gas_synthesis", [], fl(M + "producer_gas", 4000), [fo(M + "synthetic_crude", 400), fo(M + "distilled_water", 200)], "heated", 400, 2, 1),
+    ("fischer_tropsch_reactor", "wood_gas_synthesis", [], fl(M + "wood_gas", 3000), [fo(M + "synthetic_crude", 400), fo(M + "distilled_water", 300)], "heated", 400, 2, 1),
 ]
 
 for machine, name, items, fluid, results, heat, time, weight, special in RECIPES:

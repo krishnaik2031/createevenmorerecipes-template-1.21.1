@@ -1,9 +1,9 @@
 # Industry III: expandable framework multiblocks
 
-Package `industry3/frame/`. 15 machines, each a Controller plus Steel, Blazesteel ("Compressed") and Cast Iron segments that you stack to grow the machine. Replaces the fixed 3x3x3 idea: size is whatever you build, up to a hard cap.
+Package `industry3/frame/`. 18 machines, each a Controller plus Steel, Blazesteel ("Compressed") and Cast Iron segments that you stack to grow the machine. Replaces the fixed 3x3x3 idea: size is whatever you build, up to a hard cap.
 
 ## Framework
-- `FrameMachine.ALL`: the 15 machines (id, name, shape, body/special names, info). The generator parses the `new FrameMachine(...)` lines by regex, so keep the format. Shapes: TOWER (segments stack up from the controller), LINE (a straight line behind it), HALL (a flat rectangle/area).
+- `FrameMachine.ALL`: the 18 machines (id, name, shape, body/special names, info). The generator parses the `new FrameMachine(...)` lines by regex, so keep the format. Shapes: TOWER (segments stack up from the controller), LINE (a straight line behind it), HALL (a flat rectangle/area).
 - Tiers (`FrameTier`, mirrored in the generator's `TIERS`): Steel cap 16 / weight 1 / special counts 1; Compressed cap 32 / weight 4 / special 2; Cast Iron cap 24 / weight 8 / special 3. A cycle does `min(weight, maxRuns)` runs: `MAX_RUNS=64`, or 128 when the structure has any Cast Iron segment (`Structure.maxRuns()`). Block ids `<id>_body|special`, `compressed_<id>_...`, `cast_iron_<id>_...`. Cast Iron recipe: the Compressed segment + Cast Iron Sheet Block + 2 gated Cast Iron plates (Thermal gate kept through the Compressed input).
 - Casings: `insulated_casing` and `glass_roof` (role CASING, weigh nothing, count for nothing): they only let a scan walk through (at most `CASING_CAP=64` per scan) so a machine can be wrapped. Glass Roof is translucent.
 - Goggles show what a blocked recipe needs vs has (`needWeight`/`needSpecial`, synced).
@@ -16,7 +16,7 @@ Package `industry3/frame/`. 15 machines, each a Controller plus Steel, Blazestee
 - Display Source `frame_controller`, JEI `FrameProcessingCategory` + `FrameInfo`, advancements `industry/frame_<id>`.
 
 ## Machines
-coke_battery (LINE), cracking_tower (TOWER), reverb_smelter (HALL), float_glass_line (LINE), tunnel_kiln (LINE), evaporation_hall (HALL), recovery_boiler (TOWER), scrubber_tower (TOWER), rotary_calciner (LINE), pickling_line (LINE), sintering_hall (HALL), fermentation_hall (HALL), spray_dryer_tower (TOWER), paper_mill_line (LINE), hydroponics_hall (HALL).
+coke_battery (LINE), cracking_tower (TOWER), reverb_smelter (HALL), float_glass_line (LINE), tunnel_kiln (LINE), evaporation_hall (HALL), recovery_boiler (TOWER), scrubber_tower (TOWER), rotary_calciner (LINE), pickling_line (LINE), sintering_hall (HALL), fermentation_hall (HALL), spray_dryer_tower (TOWER), paper_mill_line (LINE), hydroponics_hall (HALL), water_treatment_tower (TOWER), gasifier (TOWER), fischer_tropsch_reactor (LINE).
 
 Industry III-B: the Paper Mill Line makes Cellulose Pulp and Black Liquor (`IndustryFluids.BLACK_LIQUOR`, new); the Recovery Boiler burns Black Liquor back into Lye + Fuel Gas; the Spray Dryer Tower dries it to Wood Ash, fertilizer to Basic Fertilizer, honey to sugar; the Hydroponics Hall grows crops on Liquid Fertilizer, with Growth Hormone recipes needing the Special segment (bamboo from it feeds the Paper Mill). A frame recipe allows at most 2 fluid outputs.
 

@@ -10,7 +10,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-/** JEI of Earth Fluids: info pages of the machines (the Water Treatment Tower's recipes are Industry III frame recipes). */
+/** JEI of Earth Fluids and Exotic Chemistry: info pages of the machines (the Water Treatment Tower's recipes are Industry III frame recipes). */
 public final class EarthJEI {
     private static final String KEY = "createevenmorerecipes.info.fluids3.";
 
@@ -23,6 +23,8 @@ public final class EarthJEI {
         info(registration, Earth.GEOTHERMAL_WELL.stack(), "geothermal_well");
         // chat 1, water machines: info pages are added with their items in the same call (see Water)
         com.more_recipes.even_more_recipes.fluids3.earth.Water.registerInfo((stack, id) -> info(registration, stack, id));
+        // chat 2, Exotic Chemistry (its recipes are reacting / electrolyzing / polymerizing / frame recipes of other categories)
+        com.more_recipes.even_more_recipes.fluids3.chem.Chem.registerInfo((stack, id) -> info(registration, stack, id));
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fluid Expansion III chat 1: the advancement tree `fluids3/` (data/createevenmorerecipes/advancement/fluids3/*.json) and its lang
+"""Fluid Expansion III chats 1-2: the advancement tree `fluids3/` (data/createevenmorerecipes/advancement/fluids3/*.json) and its lang
 keys (`advancements.createevenmorerecipes.fluids3.<id>.title` / `.description`, updated in place in en_us.json).
 
 Each advancement is a `place` (placed_block), an `own` (inventory_changed holding any of the items) or an `all` (holding every
@@ -36,6 +36,18 @@ TREE = [
     ("spa_bath", "hot_spring", "place", "spa_bath", "goal", "Soak Time", "Place a Spa Bath and fill it with Hot Spring Water"),
     ("thermal_mud", "spa_bath", "own", "thermal_mud_bucket", "task", "Mud Pack", "Scoop Thermal Mud from a mud pot"),
     ("all_waters", "water_treatment_tower", "all", WATERS, "challenge", "Water Connoisseur", "Hold a bucket of every Earth Fluids water at once"),
+    # Chat 2: Exotic Chemistry
+    ("fluorite", "root", "own", "fluorite", "task", "Fluorspar", "Get Fluorite from a Scrubber Tower or a Chemical Reactor"),
+    ("titanium_chemical_reactor", "fluorite", "place", ["titanium_chemical_reactor", "compressed_titanium_chemical_reactor"], "goal",
+     "Lined with Titanium", "Place a Titanium Chemical Reactor: the only reactor for fluorine and superacids"),
+    ("superacid", "titanium_chemical_reactor", "own", "fluorosulfuric_acid_bucket", "goal", "Stronger than Sulfuric",
+     "Hold a bucket of Fluorosulfuric Acid, a superacid"),
+    ("ptfe_sheet", "titanium_chemical_reactor", "own", "ptfe_sheet", "task", "Non-Stick", "Press PTFE Resin into a PTFE Sheet"),
+    ("ptfe_plumbing", "ptfe_sheet", "place", ["ptfe_fluid_pipe", "ptfe_fluid_tank", "compressed_ptfe_fluid_pipe", "compressed_ptfe_fluid_tank"],
+     "goal", "Acid-Proof Plumbing", "Place a PTFE fluid pipe or tank: the only fluid blocks superacids can't eat"),
+    ("ozone_generator", "root", "place", "ozone_generator", "task", "Smell of Thunder", "Place an Ozone Generator and feed it Oxygen or Compressed Air"),
+    ("gasifier", "root", "place", "gasifier_controller", "task", "Coal to Gas", "Place a Gasifier controller"),
+    ("synthetic_crude", "gasifier", "own", "synthetic_crude_bucket", "goal", "Fuel from Gas", "Make Synthetic Crude in a Fischer-Tropsch Reactor"),
 ]
 
 

@@ -153,6 +153,7 @@ public final class ExpansionFluids {
                     case "F" -> flags.add(Flag.FLAMMABLE);
                     case "C1" -> flags.add(Flag.CORROSIVE_1);
                     case "C2" -> flags.add(Flag.CORROSIVE_2);
+                    case "C3" -> flags.add(Flag.CORROSIVE_3); // Fluid Expansion III superacid: only PTFE resists it
                     case "T" -> flags.add(Flag.TOXIC);
                     case "H" -> flags.add(Flag.HOT);
                     default -> {

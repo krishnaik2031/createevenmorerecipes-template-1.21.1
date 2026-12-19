@@ -143,6 +143,20 @@
     "createevenmorerecipes:compressed_water_treatment_tower_body",
     "createevenmorerecipes:compressed_water_treatment_tower_special",
     "createevenmorerecipes:cast_iron_water_treatment_tower_body",
-    "createevenmorerecipes:cast_iron_water_treatment_tower_special"
+    "createevenmorerecipes:cast_iron_water_treatment_tower_special",
+    "createevenmorerecipes:gasifier_controller",
+    "createevenmorerecipes:gasifier_body",
+    "createevenmorerecipes:gasifier_special",
+    "createevenmorerecipes:compressed_gasifier_body",
+    "createevenmorerecipes:compressed_gasifier_special",
+    "createevenmorerecipes:cast_iron_gasifier_body",
+    "createevenmorerecipes:cast_iron_gasifier_special",
+    "createevenmorerecipes:fischer_tropsch_reactor_controller",
+    "createevenmorerecipes:fischer_tropsch_reactor_body",
+    "createevenmorerecipes:fischer_tropsch_reactor_special",
+    "createevenmorerecipes:compressed_fischer_tropsch_reactor_body",
+    "createevenmorerecipes:compressed_fischer_tropsch_reactor_special",
+    "createevenmorerecipes:cast_iron_fischer_tropsch_reactor_body",
+    "createevenmorerecipes:cast_iron_fischer_tropsch_reactor_special"
   ]
 }

@@ -5,15 +5,15 @@
 - Rules (on top of CLAUDE.md "Rules that cross systems"): `21-22`, 0.1 KB
 - Shared infrastructure (F0): `30-31`, 0.0 KB
   - Fluid registration: `32-45`, 1.1 KB
-  - Fluid table: `54-122`, 5.6 KB
+  - Fluid table: `54-122`, 5.7 KB
   - Fluid properties used by the mechanics: `131-134`, 0.4 KB
 - Mechanics (F1; Opus writes the mixins): `135-136`, 0.0 KB
   - Corrosion: `137-146`, 2.5 KB
-  - Viscosity: `151-155`, 0.8 KB
-    - Pipe Heater: `156-156`, 2.0 KB
-  - Gases: `157-160`, 0.7 KB
-  - Cold (new requirement, like heat): `163-166`, 1.1 KB
-- Oil deposits (F2, built; `fluids/crude/`, generator `tools/fluids/gen_oil_blocks.py`): `172-176`, 1.5 KB
+  - Viscosity: `152-156`, 0.8 KB
+    - Pipe Heater: `157-157`, 2.0 KB
+  - Gases: `158-161`, 0.7 KB
+  - Cold (new requirement, like heat): `164-167`, 1.1 KB
+- Oil deposits (F2, built; `fluids/crude/`, generator `tools/fluids/gen_oil_blocks.py`): `173-177`, 1.5 KB
 <!-- /contents -->
 
 Part of `guide/systems/fluid-expansion.md` (the hub holds the TL;DR and the part list).
@@ -53,7 +53,7 @@ enum Flag { PLACEABLE, FLAMMABLE, CORROSIVE_1, CORROSIVE_2, TOXIC, HOT }
 
 ### Fluid table
 
-Flags: P placeable, F flammable, C1 / C2 corrosive (mild / strong), T toxic, V viscous (÷ flow), H hot. Tints are ARGB without the FF.
+Flags: P placeable, F flammable, C1 / C2 / C3 corrosive (mild / strong / superacid, C3 since Fluid Expansion III), T toxic, V viscous (÷ flow), H hot. Tints are ARGB without the FF.
 
 | id | Kind | Tint | Flags | Made by | Used by |
 |---|---|---|---|---|---|
@@ -144,6 +144,7 @@ Placeable effects (`ExpansionLiquidBlock`):
   - Stage 2 **Leaking**: fluid drips; any network whose path has a leaking block flows at half speed (`FluidViscosity`); a leaking TANK loses fluid on each random tick: a fluid with a world block and at least 1000 mB spills one source block next to it (horizontal, loaded, replaceable, no fluid there), drained from the tank, otherwise 250 mB is lost; a gas loses 10% and vents. Pipes only drip (they hold no fluid, so nothing is duplicated).
   - Stage 3 **Burst**: the block breaks (`destroyBlock(pos, false)`) and drops a **Corroded Pipe** (pipes, pumps, valves, smart pipes) or **Corroded Tank Plate** (a tank block; only that block of a multiblock tank breaks).
   - Chance per random tick: C1 1/3, C2 always (`FluidDecay.MILD_CORROSION_CHANCE`).
+- **Superacid (C3, Fluid Expansion III chat 2)**: `FluidTier.Material.corrosionResistance` (0 copper/iron/bronze, 2 every other metal and PVC, 3 PTFE) replaces the old boolean (`corrosionResistant` = resistance >= 2 is kept). A fluid corrodes when its level is above the resistance; C3 (Fluorine, Fluorosulfuric Acid) eats every metal tier and PVC at the C2 rate and resistance-0 blocks two stages per tick; only PTFE holds it. Fluid tag `corrosive_superacid`. Machine tanks, Canisters and the Hose are never affected.
 - **Pipe Patch** (`pipe_patch`; shapeless Rubber + Galvanized Iron Sheet -> 4): right-click a watched fluid block: a corroded one is reset (one patch used, "Patched (it was rusting/leaking)"), otherwise "No corrosion here". There is no wrench readout (the wrench keeps Create's behaviour).
 - Implementation (F1, built): `mixin/FluidDecayTickingMixin` (`@ModifyReturnValue` on `BlockBehaviour.isRandomlyTicking`: true for `FluidDecay.handles(block)` = Create's `FluidPipeBlock`, `EncasedPipeBlock`, `AxisPipeBlock` (glass pipes, Pipe Heater), `PumpBlock`, `SmartFluidPipeBlock`, `FluidValveBlock`, `FluidTankBlock` and subclasses; gated by `FluidDecay.active`, set in the mod constructor, because vanilla bakes the state caches earlier) and `mixin/FluidDecayRandomTickMixin` (HEAD of `BlockStateBase.randomTick` -> `FluidDecay.randomTick`). The material comes from `FluidTier.of(state)` (`Material.corrosionResistant`, `gasRated()`, `maxFluidTemperature`); Create's own untiered blocks count as copper; other untiered blocks are skipped. Creative Fluid Tanks are skipped. Toxic leaks poison living entities within 3 blocks (Sable-aware distance, `FluidDecay.poison`).
 - Corroded Pipe / Tank Plate salvage (Salvager) into Iron Nuggets worth less than the pipe cost (no loop).

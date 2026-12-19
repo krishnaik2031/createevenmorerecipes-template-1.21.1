@@ -8,5 +8,6 @@ public final class FluidExpansion3Client {
 
     public static void init(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.fluids3.earth.client.EarthClient.init(modEventBus); // chat 1
+        com.more_recipes.even_more_recipes.fluids3.chem.client.ChemClient.init(modEventBus); // chat 2
     }
 }

@@ -191,6 +191,28 @@
           }
         ]
       }
+    },
+    "gasifier": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_gasifier_body"
+          }
+        ]
+      }
+    },
+    "fischer_tropsch_reactor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_fischer_tropsch_reactor_body"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -210,7 +232,9 @@
       "spray_dryer_tower",
       "paper_mill_line",
       "hydroponics_hall",
-      "water_treatment_tower"
+      "water_treatment_tower",
+      "gasifier",
+      "fischer_tropsch_reactor"
     ]
   ]
 }

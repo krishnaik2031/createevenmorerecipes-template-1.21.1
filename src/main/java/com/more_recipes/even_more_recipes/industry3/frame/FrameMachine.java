@@ -43,7 +43,12 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         new FrameMachine("hydroponics_hall", "Hydroponics Hall", FrameShape.HALL, "Grow Bench", "Grow Lamp Rack",
             "Rows of benches that grow crops on fertilizer water, with no soil."),
         new FrameMachine("water_treatment_tower", "Water Treatment Tower", FrameShape.TOWER, "Treatment Stage", "Dosing Chamber",
-            "Softens, filters, disinfects and condenses groundwater, rain, brine and geothermal steam."));
+            "Softens, filters, disinfects and condenses groundwater, rain, brine and geothermal steam."),
+        // Fluid Expansion III chat 2 (Exotic Chemistry): syngas and synthetic fuels.
+        new FrameMachine("gasifier", "Gasifier", FrameShape.TOWER, "Gasifier Shaft", "Oxygen Tuyere",
+            "Cooks coal, coke, charcoal, wood and heavy residues with steam into Syngas."),
+        new FrameMachine("fischer_tropsch_reactor", "Fischer-Tropsch Reactor", FrameShape.LINE, "Catalyst Tube Bundle", "Slurry Bed",
+            "Grows Syngas, Producer Gas or Wood Gas over a hot catalyst into Synthetic Crude and water."));
 
     public static FrameMachine byId(String id) {
         for (FrameMachine machine : ALL)
