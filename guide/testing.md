@@ -23,7 +23,9 @@ and prints every long-standing warning. While working use `check_all.py --fast -
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
 `tools/guide_find.py` and `tools/guide_section.py` do the same for the guides. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
-file's types and methods with line ranges (Read just that range; the 1,000-line files cost ~19k tokens whole), `tools/which_gen.py <path or name>`
+file's types and methods with line ranges (Read just that range; the 1,000-line files cost ~19k tokens whole), `tools/py_outline.py <script> [-g REGEX] [-n]`
+does the same for a generator script (defs, classes, data tables such as `MACHINES = dict[21]`, and its `# ---- section` banners; `gen_industry4.py` is 17k
+tokens whole and ~0.8k as an outline; a script name under `tools/` is enough), `tools/which_gen.py <path or name>`
 says which script writes a file (guide/generated-files.md entry, else the scripts that mention the name) and `tools/reg_find.py <name>`
 lists every use of a registry name (register line and constant users, assets, recipes and tags, lang keys, scripts, guides).
 `tools/tag_find.py <tag> [regex | --missing id...]` and `tools/tag_add.py <tag> id... [--rm]` search and edit big tag files (`mineable/pickaxe` is 27k tokens whole; a generator may own the block, see `which_gen.py`); `fabrication/yields.json` (23k tokens) is generated, so read `tools/fabrication/gen_fabrication_recipes.py`, not the output. Both files have a Read deny rule.
