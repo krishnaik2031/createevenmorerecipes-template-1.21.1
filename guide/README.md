@@ -1,6 +1,6 @@
 # Guide index
 
-How to use the guides without reading them whole: find a topic with `python3 tools/guide_find.py <regex>` (prints file, line range and section), read a guide's head with `python3 tools/guide_section.py <name>` (title, TL;DR, Contents or part list) and one section with `python3 tools/guide_section.py <name> "<title>"`. A big guide may be split into a hub `<name>.md` plus a folder `<name>/` of parts; the hub stays the entry point. Cross-system rules in full: `guide/rules.md`. Generated files: `guide/generated-files.md`. Adding blocks: `guide/adding_blocks.md`. Tests: `guide/testing.md`.
+How to use the guides without reading them whole: find a topic with `python3 tools/guide_find.py <regex>` (prints file, line range and section), read a guide's head with `python3 tools/guide_section.py <name>` (title, TL;DR, Contents or part list) and one section with `python3 tools/guide_section.py <name> "<title>"`. A big guide may be split into a hub `<name>.md` plus a folder `<name>/` of parts; the hub stays the entry point. Cross-system rules in full: `guide/rules.md`. Generated files: `guide/generated-files.md`. Adding blocks: `guide/adding_blocks.md`. Tests: `guide/testing.md`. Registration, client setup, mixins and JEI basics: `guide/architecture.md`. Planning, models, subagents and worktrees: `guide/workflow.md`.
 
 Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_more_recipes/`; each guide lists its mixins):
 
