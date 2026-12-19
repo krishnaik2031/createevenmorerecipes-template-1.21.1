@@ -3,7 +3,7 @@
 ## Planning updates
 The user loves extra content: when planning an update (not for bug fixes or one-line edits), suggest extras that would make the features better (e.g. for a new heater: tiers, a compressed version) and favour 15 features over 5, even if it means more work. Optimize performance.
 
-If an update looks big (many features, several systems, more than one session), recommend splitting it across several chats and say where the cuts go; each piece is committed and merged into `main` before the next starts. If it can't be split sensibly, say why. Details: `guide/workflow.md`.
+If an update looks big (many features, several systems, more than one session), recommend splitting it across several chats and say where the cuts go; each piece is committed and merged into `main` before the next starts. If it can't be split sensibly, say why. Split into **sequential** chats by default; use parallel worktrees only when the user asks and the pieces share no systems, generator scripts or tag files. Size guide: one system or theme per chat, about 4-6 features each, so a 15-feature update is proposed as roughly 3 chats (e.g. 4 + 6 + 5), with the foundation and gates first. Details: `guide/workflow.md`.
 
 ## Models, subagents and worktrees
 - **Planning:** Sonnet. Opus only for large cross-system updates, mixin design against Create internals, and final review of large merges.

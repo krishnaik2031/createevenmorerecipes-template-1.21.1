@@ -5,6 +5,10 @@ Moved verbatim from CLAUDE.md, which keeps a short version of each rule. Read it
 ## Splitting big updates across sessions
 When planning an update that looks pretty big (many features, several systems, or more than one session of work), recommend splitting it across multiple Claude chats/sessions, if it can be split: say where the cuts go (e.g. foundation blocks and gates, then content and tiers, then Ponder/JEI/lang/guide polish), and that each piece is committed and merged into `main` before the next starts. If it can't be split sensibly (shared core system, same shared files, recipes that only make sense together), say so and why instead.
 
+**Default: sequential.** Run the pieces one chat after another, each merged into `main` before the next starts. Use parallel worktrees only when the user asks and the pieces share no systems, generator scripts or tag files (see Worktrees below).
+
+**Size guide:** one system or theme per chat, about 4-6 features each. A 15-feature update is proposed as about 3 chats, for example 4 + 6 + 5, with the foundation blocks and gates in the first chat and Ponder/JEI/lang/guide polish spread over the others. Don't cut the feature count to fit; spread it over more chats.
+
 ## Models, subagents and worktrees
 - **Planning:** Sonnet. Opus only for large cross-system updates, mixin design against Create internals, and final review of large merges.
 - **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays CLAUDE.md, guide sections, sibling files, the brief and the review.
