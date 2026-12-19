@@ -11,6 +11,7 @@ public final class VacuumClient {
 
     public static final PartialModel ANDESITE_FAN = SpinningPartRenderer.partial("andesite_item_vacuum/fan");
     public static final PartialModel BRASS_FAN = SpinningPartRenderer.partial("brass_item_vacuum/fan");
+    public static final PartialModel CALLOY_FAN = SpinningPartRenderer.partial("calloy_item_vacuum/fan");
 
     private VacuumClient() {}
 
@@ -20,10 +21,12 @@ public final class VacuumClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         SpinningPartRenderer.register(event, ItemVacuums.ANDESITE.type().get(), ANDESITE_FAN);
         SpinningPartRenderer.register(event, ItemVacuums.BRASS.type().get(), BRASS_FAN);
+        SpinningPartRenderer.register(event, ItemVacuums.CALLOY.type().get(), CALLOY_FAN);
     }
 
     public static void registerVisuals() {
         SpinningPartRenderer.visual(ItemVacuums.ANDESITE.type().get(), ANDESITE_FAN);
         SpinningPartRenderer.visual(ItemVacuums.BRASS.type().get(), BRASS_FAN);
+        SpinningPartRenderer.visual(ItemVacuums.CALLOY.type().get(), CALLOY_FAN);
     }
 }

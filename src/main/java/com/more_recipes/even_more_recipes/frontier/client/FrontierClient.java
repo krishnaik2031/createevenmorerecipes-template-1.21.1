@@ -50,6 +50,12 @@ public final class FrontierClient {
         com.more_recipes.even_more_recipes.frontier.copper_tools.client.CopperToolsClient.init(modEventBus);
         // FR20 Galvanized Item Vacuum
         // FR21 Ponder and Advancements
+        // FR22 Calloy Materials
+        com.more_recipes.even_more_recipes.frontier.calloy.client.CalloyCasingClient.init(modEventBus);
+        // FR23 Alloy Crucible
+        com.more_recipes.even_more_recipes.frontier.crucible.client.AlloyCrucibleClient.init(modEventBus);
+        // FR25 Calloy Machines
+        com.more_recipes.even_more_recipes.frontier.calloy_machines.client.CalloyMachinesClient.init(modEventBus);
     }
 
     private static void registerFluids(RegisterClientExtensionsEvent event) {

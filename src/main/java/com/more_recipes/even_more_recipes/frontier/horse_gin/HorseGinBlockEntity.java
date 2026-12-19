@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.frontier.FrontierAdvancements;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -90,8 +91,11 @@ public class HorseGinBlockEntity extends GeneratingKineticBlockEntity {
     private boolean hasLast;
     private boolean removing;
 
-    public HorseGinBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    private final FrontierTier tier;
+
+    public HorseGinBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
+        this.tier = tier;
     }
 
     // ---- Harness items and animals ----------------------------------------------------------------------------------
@@ -144,13 +148,25 @@ public class HorseGinBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public float getGeneratedSpeed() {
-        return walking ? currentHarness().rpm() : 0;
+        if (!walking)
+            return 0;
+        int bonus = switch (tier) {
+            case BASE -> 0;
+            case CALLOY -> 4;
+            case COMPRESSED -> 8;
+        };
+        return currentHarness().rpm() + bonus;
     }
 
-    /** SU per RPM: the size class's capacity times the harness multiplier. */
+    /** SU per RPM: the size class's capacity times the harness multiplier and tier multiplier. */
     @Override
     public float calculateAddedStressCapacity() {
-        float capacity = walking ? CAPACITY[Mth.clamp(size, 1, 3)] * currentHarness().multiplier() : 0;
+        float tierMult = switch (tier) {
+            case BASE -> 1f;
+            case CALLOY -> 1.5f;
+            case COMPRESSED -> 2.5f;
+        };
+        float capacity = walking ? CAPACITY[Mth.clamp(size, 1, 3)] * currentHarness().multiplier() * tierMult : 0;
         lastCapacityProvided = capacity;
         return capacity;
     }

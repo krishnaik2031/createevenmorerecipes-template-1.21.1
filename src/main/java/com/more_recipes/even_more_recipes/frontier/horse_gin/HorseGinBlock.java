@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.frontier.horse_gin;
 import java.util.Comparator;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -42,8 +43,11 @@ public class HorseGinBlock extends KineticBlock implements IBE<HorseGinBlockEnti
         Block.box(4, 3, 4, 12, 13, 12),
         Block.box(6, 13, 6, 10, 16, 10));
 
-    public HorseGinBlock(Properties properties) {
+    private final FrontierTier tier;
+
+    public HorseGinBlock(Properties properties, FrontierTier tier) {
         super(properties);
+        this.tier = tier;
     }
 
     @Override
@@ -127,6 +131,10 @@ public class HorseGinBlock extends KineticBlock implements IBE<HorseGinBlockEnti
 
     @Override
     public BlockEntityType<? extends HorseGinBlockEntity> getBlockEntityType() {
-        return HorseGins.HORSE_GIN_BE.get();
+        return switch (tier) {
+            case BASE -> HorseGins.HORSE_GIN_BE.get();
+            case CALLOY -> HorseGins.CALLOY_HORSE_GIN_BE.get();
+            case COMPRESSED -> HorseGins.COMPRESSED_HORSE_GIN_BE.get();
+        };
     }
 }

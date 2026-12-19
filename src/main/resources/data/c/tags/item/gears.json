@@ -6,6 +6,7 @@
     "#c:gears/hardened_steel",
     "#c:gears/brass",
     "#c:gears/cast_iron",
-    "#c:gears/titanium"
+    "#c:gears/titanium",
+    "#c:gears/calloy"
   ]
 }

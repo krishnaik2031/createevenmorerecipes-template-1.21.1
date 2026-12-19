@@ -14,6 +14,7 @@ import net.minecraft.util.Mth;
 public enum VacuumTier {
     ANDESITE(2, 2, 40.0, 1.8, 8, 9, 1, 1, false),
     BRASS(4, 2, 40.0, 1.8, 8, 9, 8, 64, true),
+    CALLOY(5, 3, 240.0 / 7, 2.7, 10, 12, 8, 64, true),
     GALVANIZED(6, 3, 240.0 / 9, 2.7, 12, 18, 8, 64, true);
 
     /** Below this speed an Item Vacuum does nothing. */

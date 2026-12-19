@@ -12,6 +12,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class SprinklerClient {
 
     public static final PartialModel HEAD = SpinningPartRenderer.partial("irrigation_sprinkler/head");
+    public static final PartialModel CALLOY_HEAD = SpinningPartRenderer.partial("calloy_irrigation_sprinkler/head");
+    public static final PartialModel COMPRESSED_HEAD = SpinningPartRenderer.partial("compressed_irrigation_sprinkler/head");
 
     private SprinklerClient() {}
 
@@ -24,10 +26,14 @@ public final class SprinklerClient {
     /** Moving part when Flywheel is off. */
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         SpinningPartRenderer.register(event, Sprinklers.SPRINKLER.type().get(), HEAD);
+        SpinningPartRenderer.register(event, Sprinklers.CALLOY_SPRINKLER.type().get(), CALLOY_HEAD);
+        SpinningPartRenderer.register(event, Sprinklers.COMPRESSED_SPRINKLER.type().get(), COMPRESSED_HEAD);
     }
 
     /** Moving part when Flywheel is on. */
     private static void registerVisuals(FMLClientSetupEvent event) {
         SpinningPartRenderer.visual(Sprinklers.SPRINKLER.type().get(), HEAD);
+        SpinningPartRenderer.visual(Sprinklers.CALLOY_SPRINKLER.type().get(), CALLOY_HEAD);
+        SpinningPartRenderer.visual(Sprinklers.COMPRESSED_SPRINKLER.type().get(), COMPRESSED_HEAD);
     }
 }

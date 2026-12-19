@@ -25,6 +25,10 @@ public final class ItemVacuums {
         props -> new ItemVacuumBlock(props, VacuumTier.BRASS),
         (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.BRASS),
         WorkshopMachines.properties(MapColor.GOLD));
+    public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> CALLOY = WorkshopMachines.register("calloy_item_vacuum",
+        props -> new ItemVacuumBlock(props, VacuumTier.CALLOY),
+        (type, pos, state) -> new ItemVacuumBlockEntity(type, pos, state, VacuumTier.CALLOY),
+        WorkshopMachines.properties(MapColor.COLOR_GRAY));
     /** FR20: radius 3 to 12, 18 slots, a filter slot, 6 SU per RPM. */
     public static final Machine<ItemVacuumBlock, ItemVacuumBlockEntity> GALVANIZED = WorkshopMachines.register("galvanized_item_vacuum",
         props -> new ItemVacuumBlock(props, VacuumTier.GALVANIZED),
@@ -34,6 +38,7 @@ public final class ItemVacuums {
     static {
         WorkshopMachines.armPoint("andesite_item_vacuum", ANDESITE.block());
         WorkshopMachines.armPoint("brass_item_vacuum", BRASS.block());
+        WorkshopMachines.armPoint("calloy_item_vacuum", CALLOY.block());
         WorkshopMachines.armPoint("galvanized_item_vacuum", GALVANIZED.block());
     }
 
@@ -43,6 +48,7 @@ public final class ItemVacuums {
         return switch (tier) {
             case ANDESITE -> ANDESITE;
             case BRASS -> BRASS;
+            case CALLOY -> CALLOY;
             case GALVANIZED -> GALVANIZED;
         };
     }
@@ -55,7 +61,7 @@ public final class ItemVacuums {
         for (VacuumTier tier : VacuumTier.values()) {
             WorkshopMachines.stress(machine(tier).block(), tier.stress, false);
             // The Andesite and Brass bindings are in Workshop.commonSetup; the Galvanized one is bound here.
-            if (tier == VacuumTier.GALVANIZED)
+            if (tier == VacuumTier.GALVANIZED || tier == VacuumTier.CALLOY)
                 DisplaySource.BY_BLOCK.add(machine(tier).block().get(), Workshop.VACUUM_DISPLAY_SOURCE.get());
         }
     }
@@ -66,11 +72,13 @@ public final class ItemVacuums {
             (be, side) -> side == Direction.DOWN ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BRASS.type().get(),
             (be, side) -> side == Direction.DOWN ? null : be.handler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CALLOY.type().get(),
+            (be, side) -> side == Direction.DOWN ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GALVANIZED.type().get(),
             (be, side) -> side == Direction.DOWN ? null : be.handler());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(ANDESITE.stack(), BRASS.stack(), GALVANIZED.stack());
+        return List.of(ANDESITE.stack(), BRASS.stack(), CALLOY.stack(), GALVANIZED.stack());
     }
 }

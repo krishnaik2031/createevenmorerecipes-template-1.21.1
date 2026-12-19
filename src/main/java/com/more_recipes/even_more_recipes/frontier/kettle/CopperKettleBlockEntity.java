@@ -5,6 +5,7 @@ import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.frontier.FrontierAdvancements;
+import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.workshop.BurnerFluidFuel;
 import com.more_recipes.even_more_recipes.workshop.bellows.BellowsTarget;
@@ -57,6 +58,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
     /** The Bellows's effect on stress capacity and fuel use: x(1 + this x strength). */
     public static final float BELLOWS_BOOST = 0.5f;
 
+    private final FrontierTier tier;
     private final ItemStackHandler fuelSlot;
     private final FluidTank water;
     private final FluidTank fuelTank;
@@ -74,8 +76,14 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
     private long lastBellows = Long.MIN_VALUE / 2;
     private boolean dirty;
 
-    public CopperKettleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public CopperKettleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
+        this.tier = tier;
+        int tankMult = switch (tier) {
+            case BASE -> 1;
+            case CALLOY -> 2;
+            case COMPRESSED -> 8;
+        };
         fuelSlot = new ItemStackHandler(1) {
             @Override
             public int getSlotLimit(int slot) {
@@ -93,14 +101,14 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
                 setChanged();
             }
         };
-        water = new FluidTank(WATER_CAPACITY, CopperKettleBlockEntity::isWater) {
+        water = new FluidTank(WATER_CAPACITY * tankMult, CopperKettleBlockEntity::isWater) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
                 setChanged();
             }
         };
-        fuelTank = new FluidTank(FUEL_CAPACITY, CopperKettleBlockEntity::isFluidFuel) {
+        fuelTank = new FluidTank(FUEL_CAPACITY * tankMult, CopperKettleBlockEntity::isFluidFuel) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -172,7 +180,12 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
     public float getGeneratedSpeed() {
         if (!(getBlockState().getBlock() instanceof CopperKettleBlock))
             return 0;
-        return running ? convertToDirection(RPM, getBlockState().getValue(CopperKettleBlock.FACING)) : 0;
+        int rpm = switch (tier) {
+            case BASE -> RPM;
+            case CALLOY -> 24;
+            case COMPRESSED -> 32;
+        };
+        return running ? convertToDirection(rpm, getBlockState().getValue(CopperKettleBlock.FACING)) : 0;
     }
 
     @Override
@@ -360,7 +373,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.addGoggleLine(tooltip, level, worldPosition, "kettle");
         float waterSeconds = water.getFluidAmount() / (float) WATER_USE / 20f;
         tooltip.add(line(Component.translatable("createevenmorerecipes.kettle.water",
-            Component.literal(water.getFluidAmount() + " / " + WATER_CAPACITY + " mB").withStyle(ChatFormatting.AQUA),
+            Component.literal(water.getFluidAmount() + " / " + water.getCapacity() + " mB").withStyle(ChatFormatting.AQUA),
             Component.literal(Math.round(waterSeconds) + "s").withStyle(ChatFormatting.AQUA)), ChatFormatting.GRAY));
         ItemStack stack = fuelSlot.getStackInSlot(0);
         tooltip.add(line(Component.translatable("createevenmorerecipes.kettle.slot",
