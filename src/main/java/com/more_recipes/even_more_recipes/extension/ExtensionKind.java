@@ -60,7 +60,9 @@ public enum ExtensionKind {
     /** Mechanical Crafters: countdown speed. */
     CRAFTER,
     /** This mod's own Workshop machines (every kinetic {@link LubricatedMachine}): working speed. */
-    MACHINE;
+    MACHINE,
+    /** The Compressed Extension: never a host itself, it boosts up to five hosts of the kinds above ({@link #anyHostAt}). */
+    COMPRESSED;
 
     /** Lang segment: {@code press}, {@code cutter}... */
     public String key() {
@@ -83,6 +85,7 @@ public enum ExtensionKind {
             case BELLOWS -> MachineBuffs.isHeater(be);
             case CRAFTER -> be instanceof MechanicalCrafterBlockEntity;
             case MACHINE -> be instanceof KineticBlockEntity && be instanceof LubricatedMachine;
+            case COMPRESSED -> false;
         };
     }
 
@@ -124,6 +127,24 @@ public enum ExtensionKind {
         if (!isHost(be) || !acceptsFace(level, hostPos, level.getBlockState(hostPos), facing.getOpposite()))
             return null;
         return be;
+    }
+
+    /**
+     * The host of any kind (except the fan, which has its own extension, and the Compressed Extension) an extension at
+     * {@code extensionPos} reaches through its {@code facing} side, or null: what a Compressed Extension boosts.
+     */
+    public static @Nullable BlockEntity anyHostAt(LevelReader level, BlockPos extensionPos, Direction facing) {
+        BlockPos hostPos = extensionPos.relative(facing);
+        if (!level.hasChunkAt(hostPos))
+            return null;
+        BlockEntity be = level.getBlockEntity(hostPos);
+        if (be == null)
+            return null;
+        BlockState state = level.getBlockState(hostPos);
+        for (ExtensionKind kind : values())
+            if (kind != FAN && kind != COMPRESSED && kind.isHost(be) && kind.acceptsFace(level, hostPos, state, facing.getOpposite()))
+                return be;
+        return null;
     }
 
     /** Placement helper: is there a host on the {@code towards} side of {@code pos}? */

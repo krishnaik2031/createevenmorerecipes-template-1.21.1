@@ -35,7 +35,8 @@ public class FanExtensionBlockEntity extends ExtensionBlockEntity {
     /** How many times faster the attached fan processes. 1 (no boost) when stopped or overstressed. */
     public int getProcessingMultiplier() {
         float speed = getSpeed(); // getSpeed() is 0 while the network is overstressed
-        return speed == 0 ? 1 : (int) (tierFor(speed) * boostScale());
+        int stage = stageAt(speed); // an Extension Clutch can hold it down (0 = disengaged)
+        return speed == 0 || stage == 0 ? 1 : (int) (stage * 2 * boostScale());
     }
 
     @Override

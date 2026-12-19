@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -12,10 +13,14 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * The kinetic half of an {@link ExtensionBlock}. The RPM sets the stage (below 128 / 128 to 255 / 256 and up), the stage
@@ -43,6 +48,13 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     /** The host this extension offered to at the last refresh (server), to withdraw the offer when it leaves. */
     private @Nullable BlockPos offeredTo;
     private int lastSignal;
+    /**
+     * The highest stage the Extension Clutches touching this block allow (3 = no clutch, 0 = disengaged). Read from the
+     * six neighbours on every refresh, never per tick; synced for the goggles.
+     */
+    private int clutchCap = MAX_STAGE;
+    private boolean awardedHooked;
+    private boolean awardedFull;
 
     public ExtensionBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -74,15 +86,25 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
         return getBlockState().getValue(ExtensionBlock.FACING);
     }
 
-    /** The current stage (1 when stopped or overstressed: {@link #getSpeed()} is 0 then). */
-    public int stage() {
-        return stageFor(getSpeed());
+    /** The stage at {@code rpm}, held down by the Extension Clutches touching this block (0 = disengaged). */
+    public int stageAt(float rpm) {
+        return Math.min(stageFor(rpm), clutchCap);
     }
 
-    /** The boost on a non-fan host right now: 1 when stopped, overstressed or not attached. */
+    /** The current stage (1 when stopped or overstressed: {@link #getSpeed()} is 0 then; 0 when a clutch disengages it). */
+    public int stage() {
+        return stageAt(getSpeed());
+    }
+
+    public int clutchCap() {
+        return clutchCap;
+    }
+
+    /** The boost on a non-fan host right now: 1 when stopped, overstressed, disengaged or not attached. */
     public float boost() {
         float speed = getSpeed();
-        return speed == 0 ? 1 : BOOST[stageFor(speed)] * boostScale();
+        int stage = stageAt(speed);
+        return speed == 0 || stage == 0 ? 1 : BOOST[stage] * boostScale();
     }
 
     /**
@@ -108,19 +130,28 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     /** Stress per RPM. Create multiplies this by the current RPM to get the total SU used. */
     @Override
     public float calculateStressApplied() {
-        float impact = STRESS[stageFor(getTheoreticalSpeed())] * stressScale();
+        float impact = stressPerRpm();
         this.lastStressApplied = impact;
         return impact;
     }
 
-    /** Create reads a block's stress-per-RPM only when it joins a network: tell it whenever the stage changes. */
+    /** What the stage costs per RPM right now (a Compressed Extension multiplies it by its hosts). */
+    protected float stressPerRpm() {
+        return STRESS[stageAt(getTheoreticalSpeed())] * stressScale();
+    }
+
+    /** Create reads a block's stress-per-RPM only when it joins a network: tell it whenever the stress changes. */
+    protected void restress() {
+        if (hasNetwork() && stressPerRpm() != lastStressApplied)
+            getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
+    }
+
     @Override
     public void onSpeedChanged(float previousSpeed) {
         super.onSpeedChanged(previousSpeed);
         if (level == null || level.isClientSide)
             return;
-        if (hasNetwork() && STRESS[stageFor(getTheoreticalSpeed())] * stressScale() != lastStressApplied)
-            getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
+        restress();
         refreshHost();
     }
 
@@ -147,9 +178,35 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     public void refreshHost() {
         if (level == null || level.isClientSide)
             return;
+        updateClutch();
         updateSignal();
-        if (usesFanBoost())
+        if (usesFanBoost()) {
+            milestones(host() != null ? 1 : 0);
             return;
+        }
+        offerToHosts();
+    }
+
+    /** Server: the lowest stage cap among the Extension Clutches touching this block (their STAGE), 3 with none. */
+    private void updateClutch() {
+        int cap = MAX_STAGE;
+        for (Direction direction : Direction.values()) {
+            BlockPos neighbour = worldPosition.relative(direction);
+            if (!level.isLoaded(neighbour))
+                continue;
+            BlockState state = level.getBlockState(neighbour);
+            if (state.getBlock() instanceof ExtensionClutchBlock)
+                cap = Math.min(cap, state.getValue(ExtensionClutchBlock.STAGE));
+        }
+        if (cap != clutchCap) {
+            clutchCap = cap;
+            restress();
+            sendData();
+        }
+    }
+
+    /** Server: offers the boost to the one host (or withdraws it). A Compressed Extension offers to several. */
+    protected void offerToHosts() {
         BlockEntity host = host();
         BlockPos hostPos = host == null ? null : host.getBlockPos();
         if (offeredTo != null && !offeredTo.equals(hostPos)) {
@@ -159,6 +216,21 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
         if (host != null) {
             MachineBuffs.offerExtension(host, worldPosition, boost());
             offeredTo = hostPos;
+        }
+        milestones(host == null ? 0 : 1);
+    }
+
+    /** Server: the advancements of the Extensions tree, awarded once per load to the players nearby. */
+    protected void milestones(int hosts) {
+        if (hosts <= 0 || getSpeed() == 0 || stage() == 0 || !(level instanceof ServerLevel server))
+            return;
+        if (!awardedHooked) {
+            awardedHooked = true;
+            FanAdvancements.awardNear(server, Vec3.atCenterOf(worldPosition), "extensions/hooked_up");
+        }
+        if (!awardedFull && stage() == MAX_STAGE) {
+            awardedFull = true;
+            FanAdvancements.awardNear(server, Vec3.atCenterOf(worldPosition), "extensions/full_throttle");
         }
     }
 
@@ -170,9 +242,26 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     /** Broken or picked up (not a chunk unload): withdraw the offer so the host does not keep the boost. */
     @Override
     public void remove() {
-        if (level != null && !level.isClientSide && offeredTo != null)
-            MachineBuffs.releaseExtension(level.getBlockEntity(offeredTo), worldPosition);
+        if (level != null && !level.isClientSide)
+            withdrawOffers();
         super.remove();
+    }
+
+    protected void withdrawOffers() {
+        if (offeredTo != null)
+            MachineBuffs.releaseExtension(level.getBlockEntity(offeredTo), worldPosition);
+    }
+
+    @Override
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        tag.putInt("ClutchCap", clutchCap);
+    }
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        clutchCap = tag.contains("ClutchCap") ? tag.getInt("ClutchCap") : MAX_STAGE;
     }
 
     /** Comparator and Display Source: 0 when stopped or unattached, else 5 / 10 / 15 by stage. */
@@ -195,6 +284,10 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
             return true;
         }
         addAttachedTooltip(tooltip, host);
+        if (clutchCap < MAX_STAGE)
+            CreateLang.builder().add(Component.translatable(clutchCap == 0
+                ? "tooltip.createevenmorerecipes.extension.clutch_off" : "tooltip.createevenmorerecipes.extension.clutch",
+                clutchCap, MAX_STAGE).withStyle(ChatFormatting.RED)).forGoggles(tooltip);
         return true;
     }
 
