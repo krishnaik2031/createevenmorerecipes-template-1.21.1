@@ -59,13 +59,16 @@ def run(ctx):
         for m in re.finditer(r'SERIALIZERS\.register\(\s*"([a-z0-9_]+)"[^;]*SimpleCraftingRecipeSerializer', txt):
             special_crafting.add(m.group(1))
 
-    # Also detect enum-driven categories (e.g. ArmoryKind.values() in ArmoryJEI)
-    enum_types = set()
+    # Also detect enum-driven categories (e.g. ArmoryKind.values() in ArmoryJEI, Industry4Kind in Industry4JEI):
+    # enum constant (id, recipeName, ...) -> recipe type, counted when the JEI code names that enum.
+    ENUM_KINDS = ("ArmoryKind", "Industry4Kind")
+    enum_types = {}
     for path, txt in ctx.java_files().items():
-        if "ArmoryKind" in path:
-            for m in re.finditer(r'\(\s*"[a-z0-9_]+"(?:\s*,\s*"([a-z0-9_]+)")?', txt):
-                if m.group(1):
-                    enum_types.add(m.group(1))
+        for enum in ENUM_KINDS:
+            if path.endswith(enum + ".java"):
+                for m in re.finditer(r'\(\s*"[a-z0-9_]+"(?:\s*,\s*"([a-z0-9_]+)")?', txt):
+                    if m.group(1):
+                        enum_types[m.group(1)] = enum
 
     # Find registered category recipe-type tokens in JEI java
     for rtype in sorted(used_types):
@@ -75,7 +78,7 @@ def run(ctx):
             re.search(r'"' + re.escape(rtype) + r'"', jei_text)
             or re.search(r'\b' + re.escape(rtype.upper()) + r'\b', jei_text)
             or re.search(r'\b' + re.escape(rtype.replace("_", "")) + r'(?:Category|Recipe)\b', jei_text, re.I)
-            or (rtype in enum_types and "ArmoryKind" in jei_text)
+            or (rtype in enum_types and enum_types[rtype] in jei_text)
         )
         if not has_jei_ref:
             ctx.error("jei-category", "own recipe type '%s:%s' has no matching JEI category/registration in compat/jei/" % (MOD, rtype))

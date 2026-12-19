@@ -1,0 +1,57 @@
+package com.more_recipes.even_more_recipes.industry4;
+
+import net.minecraft.world.level.material.MapColor;
+
+/**
+ * The Industry IV machines (each a base and a Compressed block on the Workshop machine base). One table drives the
+ * block, block entity, recipe type, layout and JEI category, so the numbers live here ({@code guide/systems/industry4.md}).
+ * Later Industry IV chats add their machines as new rows; the generator {@code tools/industry4/gen_industry4.py} keeps
+ * its own copy of the ids and must match.
+ */
+public enum Industry4Kind {
+    /** Titanium: degasses Steel and consolidates Titanium Sponge under vacuum, with Argon; needs a running Vacuum Pump beside it. */
+    VACUUM_ARC_REMELTER("vacuum_arc_remelter", "vacuum_arc_remelting", 2, 2, 4000, 1, 12, false, true, false, MapColor.COLOR_LIGHT_GRAY),
+    /** Carbon Steel: packs Degassed Steel Billets in carbon and bakes them into Blister Steel; heater below, 4 bars a cycle. */
+    CEMENTATION_FURNACE("cementation_furnace", "cementation", 2, 4, 0, 4, 8, true, false, false, MapColor.TERRACOTTA_BROWN),
+    /** Carbon Steel: quenches Blister Steel in Water, Brine, Base Oil or Coolant and tempers it into Carbon Steel; heater below. */
+    QUENCH_TEMPER_LINE("quench_temper_line", "quench_tempering", 1, 2, 4000, 1, 10, true, false, false, MapColor.COLOR_BLUE),
+    /** Carbon Steel: rolls rails, train track, girders and Carbon Steel stock; a filter picks the product. */
+    RAIL_MILL("rail_mill", "rail_rolling", 3, 4, 0, 1, 16, false, false, true, MapColor.COLOR_GRAY);
+
+    public final String id;
+    public final String recipeName;
+    public final int inputSlots;
+    public final int outputSlots;
+    /** Input tank in mB (0 = no tank). */
+    public final int tankMb;
+    /** Runs one finished cycle may complete on the base tier (the Compressed tier does 16). */
+    public final int maxRuns;
+    /** Stress per RPM (x8 Compressed). */
+    public final double stress;
+    /** A heater sits below, so the shaft comes in from the TOP; each recipe's {@code heat_requirement} applies. */
+    public final boolean heated;
+    /** Needs a running Vacuum Pump on one of its four sides. */
+    public final boolean vacuum;
+    /** Has a filter on its side faces that picks the product. */
+    public final boolean filter;
+    public final MapColor colour;
+
+    Industry4Kind(String id, String recipeName, int inputSlots, int outputSlots, int tankMb, int maxRuns, double stress,
+                  boolean heated, boolean vacuum, boolean filter, MapColor colour) {
+        this.id = id;
+        this.recipeName = recipeName;
+        this.inputSlots = inputSlots;
+        this.outputSlots = outputSlots;
+        this.tankMb = tankMb;
+        this.maxRuns = maxRuns;
+        this.stress = stress;
+        this.heated = heated;
+        this.vacuum = vacuum;
+        this.filter = filter;
+        this.colour = colour;
+    }
+
+    public String compressedId() {
+        return "compressed_" + id;
+    }
+}

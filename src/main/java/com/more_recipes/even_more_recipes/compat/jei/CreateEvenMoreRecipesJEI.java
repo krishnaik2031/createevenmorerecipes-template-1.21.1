@@ -180,6 +180,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         HomesteadJEI.addCategories(categories);
         RevolutionJEI.addCategories(categories);
         ArmoryJEI.addCategories(categories);
+        Industry4JEI.addCategories(categories);
         categories.add(StabilizingCategory.create());
         categories.add(QuicksilverRefiningCategory.create());
         categories.add(AmalgamatingCategory.create());
@@ -226,6 +227,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         MaintenanceJEI.registerRecipes(registration);
         RevolutionJEI.registerRecipes(registration);
         ArmoryJEI.registerRecipes(registration);
+        Industry4JEI.registerRecipes(registration);
         RocketsJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
         NatureJEI.registerRecipes(registration);

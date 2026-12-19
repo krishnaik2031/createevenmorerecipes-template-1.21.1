@@ -650,6 +650,8 @@ public class CreateEvenMoreRecipes {
         Hardware.register(modEventBus);
         TaczArsenal.init();
         Armory.init();
+        // Industry IV: Carbon Steel chain and machines (after Workshop.register: recipe types)
+        com.more_recipes.even_more_recipes.industry4.Industry4.init();
         com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
@@ -808,6 +810,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.industry3.frame.Frames.commonSetup();
             Fabrication.commonSetup();
             Armory.commonSetup();
+            com.more_recipes.even_more_recipes.industry4.Industry4.commonSetup();
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             com.more_recipes.even_more_recipes.homestead.Homestead.commonSetup();
@@ -904,6 +907,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.industry3.frame.Frames.registerCapabilities(event);
         Fabrication.registerCapabilities(event);
         Armory.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.industry4.Industry4.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.MercuryStills.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.still.StillTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
@@ -984,6 +988,7 @@ public class CreateEvenMoreRecipes {
             out.accept(STEEL_SHEET_BLOCK_ITEM);
             out.accept(BRASS_SHEET_BLOCK_ITEM);
             com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.industry4.Industry4.tabItems().forEach(out);
             Blazesteel.tabItems().forEach(out);
             Canisters.all().forEach(out);
             OreProcessing.tabItems().forEach(out);

@@ -32,6 +32,7 @@ METALS = [
     "ductile_iron",
     "gunmetal",
     "stainless_steel",
+    "carbon_steel",
 ]
 
 

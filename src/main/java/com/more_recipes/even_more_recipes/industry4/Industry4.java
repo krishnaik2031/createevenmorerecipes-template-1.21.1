@@ -1,0 +1,108 @@
+package com.more_recipes.even_more_recipes.industry4;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.more_recipes.even_more_recipes.workshop.Workshop;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * Industry IV: Carbon Steel (the metal between Titanium and Blazesteel; its part set is {@code UtilityMetal.CARBON_STEEL})
+ * and the {@link Industry4Kind} machines, each as a base and a Compressed block with one recipe type per kind. The chain:
+ * Steel Ingot -> Degassed Steel Billet (Vacuum Arc Remelter, Titanium) -> Blister Steel Bar (Cementation Furnace) ->
+ * Carbon Steel Ingot (Quench & Temper Line), one for one. Assets, recipes, advancements and lang come from
+ * {@code tools/industry4/gen_industry4.py}; see {@code guide/systems/industry4.md}.
+ */
+public final class Industry4 {
+
+    private static final Map<Industry4Kind, WorkshopRecipeType> RECIPE_TYPES = new EnumMap<>(Industry4Kind.class);
+    private static final Map<Industry4Kind, Machine<Industry4MachineBlock, Industry4MachineBlockEntity>> MACHINES =
+        new EnumMap<>(Industry4Kind.class);
+    private static final Map<Industry4Kind, Machine<Industry4MachineBlock, Industry4MachineBlockEntity>> COMPRESSED =
+        new EnumMap<>(Industry4Kind.class);
+
+    /** A Steel Ingot remelted under vacuum (Vacuum Arc Remelter): the Titanium gate of Carbon Steel. */
+    public static final DeferredItem<Item> DEGASSED_STEEL_BILLET = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("degassed_steel_billet");
+    /** A carburized billet (Cementation Furnace), hardened into a Carbon Steel Ingot by the Quench & Temper Line. */
+    public static final DeferredItem<Item> BLISTER_STEEL_BAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("blister_steel_bar");
+
+    /** Molten Carbon Steel (90 mB = 1 ingot): remelts from ingots, casts in the Slag Molds. */
+    public static final OreProcessing.Slurry MOLTEN_CARBON_STEEL = OreProcessing.molten("molten_carbon_steel", 0xFF5A6E96);
+
+    static {
+        for (Industry4Kind kind : Industry4Kind.values()) {
+            RECIPE_TYPES.put(kind, WorkshopRecipeType.create(kind.recipeName, p -> new Industry4Recipe(kind, p)));
+            MACHINES.put(kind, machine(kind, false));
+            COMPRESSED.put(kind, machine(kind, true));
+        }
+    }
+
+    private Industry4() {}
+
+    private static Machine<Industry4MachineBlock, Industry4MachineBlockEntity> machine(Industry4Kind kind, boolean compressed) {
+        String id = compressed ? kind.compressedId() : kind.id;
+        Machine<Industry4MachineBlock, Industry4MachineBlockEntity> machine = WorkshopMachines.register(id,
+            props -> new Industry4MachineBlock(props, kind, compressed),
+            (type, pos, state) -> new Industry4MachineBlockEntity(type, pos, state, compressed),
+            WorkshopMachines.properties(kind.colour));
+        WorkshopMachines.armPoint(id, machine.block());
+        return machine;
+    }
+
+    public static WorkshopRecipeType recipeType(Industry4Kind kind) {
+        return RECIPE_TYPES.get(kind);
+    }
+
+    public static Machine<Industry4MachineBlock, Industry4MachineBlockEntity> machine(Industry4Kind kind) {
+        return MACHINES.get(kind);
+    }
+
+    public static Machine<Industry4MachineBlock, Industry4MachineBlockEntity> compressedMachine(Industry4Kind kind) {
+        return COMPRESSED.get(kind);
+    }
+
+    /** Called from {@code CreateEvenMoreRecipes} after {@code Workshop.register}: loading the class registers everything above. */
+    public static void init() {}
+
+    /** In {@code commonSetup}'s {@code enqueueWork}: stress impacts and the Workshop machine Display Source. */
+    public static void commonSetup() {
+        for (Industry4Kind kind : Industry4Kind.values()) {
+            WorkshopMachines.stress(MACHINES.get(kind).block(), kind.stress, false);
+            WorkshopMachines.stress(COMPRESSED.get(kind).block(), kind.stress, true);
+            DisplaySource.BY_BLOCK.add(MACHINES.get(kind).block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+            DisplaySource.BY_BLOCK.add(COMPRESSED.get(kind).block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        }
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        for (Industry4Kind kind : Industry4Kind.values()) {
+            WorkshopMachineBlockEntity.registerCapabilities(event, MACHINES.get(kind).type().get());
+            WorkshopMachineBlockEntity.registerCapabilities(event, COMPRESSED.get(kind).type().get());
+        }
+    }
+
+    /** The chain's intermediates, then the machines (base then Compressed, per kind). */
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        items.add(DEGASSED_STEEL_BILLET.toStack());
+        items.add(BLISTER_STEEL_BAR.toStack());
+        for (Industry4Kind kind : Industry4Kind.values()) {
+            items.add(MACHINES.get(kind).stack());
+            items.add(COMPRESSED.get(kind).stack());
+        }
+        return items;
+    }
+}

@@ -137,6 +137,13 @@
     "createevenmorerecipes:stainless_steel_spring",
     "createevenmorerecipes:stainless_steel_wire",
     "createevenmorerecipes:stainless_steel_bushing",
-    "createevenmorerecipes:stainless_steel_offcuts"
+    "createevenmorerecipes:stainless_steel_offcuts",
+    "createevenmorerecipes:carbon_steel_rod",
+    "createevenmorerecipes:carbon_steel_gear",
+    "createevenmorerecipes:carbon_steel_bolts",
+    "createevenmorerecipes:carbon_steel_spring",
+    "createevenmorerecipes:carbon_steel_wire",
+    "createevenmorerecipes:carbon_steel_bushing",
+    "createevenmorerecipes:carbon_steel_offcuts"
   ]
 }
