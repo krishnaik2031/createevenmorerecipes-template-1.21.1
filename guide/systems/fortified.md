@@ -1,6 +1,6 @@
 # Fortified Steel
 
-The main-line metal between Steel (grade 3-4) and Titanium (grade 6), grade 5 of the Supercompressed ladder. Plan: Supercompressed chat 5 (memory `supercompressed-plan`), three sequential chats: **5a** (metal + route, built, v1.0.69), **5b** (decor, Bearing Kit + Gearset, Ponder, built, v1.0.71), 5c (the 8 Cast Iron Supercompressed machines).
+The main-line metal between Steel (grade 3-4) and Titanium (grade 6), grade 5 of the Supercompressed ladder. Plan: Supercompressed chat 5 (memory `supercompressed-plan`), three sequential chats: **5a** (metal + route, built, v1.0.69), **5b** (decor, Bearing Kit + Gearset, Ponder, built, v1.0.71), **5c** (the 14 Cast Iron Supercompressed machines, built).
 
 ## Metal and route
 - `UtilityMetal.FORTIFIED_STEEL` (colour `0xFF3E7A7A`, teal nitrided steel, hardness 6.5, resistance 8): the full utility part set (ingot, nugget, sheet, rod, gear, bolts, spring, wire, bushing, offcuts, sheet block, bolt keg, rod bundle, gear/spring crates, wire spool), their `c:` and `gated/<form>/fortified_steel` tags and part recipes come from `tools/alloys/gen_alloy_{assets,recipes,polish}.py` (ramp, METALS list, info text). `check_gated_tags.py` knows `fortified_steel`: recipe inputs and Java checks use the `gated/` tags.
@@ -15,5 +15,5 @@ Generator `tools/fortified/gen_fortified_decor.py` (Pillow; run after the alloy 
 - **Not done in 5b:** Fabrication integration (Stamping / Hobbing / Sand Caster recipes, `part_costs.py`, Offcut remelt) and Salvager yields: Fortified Steel is outside `tools/fabrication/` like Carbon Steel.
 - Advancements `fortified/casing` ("Teal Deal") and `fortified/upgrade` ("Nitrided Fittings", Bearing Kit or Gearset), written by `gen_fortified.py`. JEI: `FortifiedJEI` (upgrades, casing, decor pages). Ponder: `fortified/ponder/FortifiedPonderScenes` + `scenes/FortifiedScenes`, structures `tools/ponder/fortified.py` (`ponder/fortified/{nitriding,decor}.nbt`): `fortified/nitriding` (Tempering Bath, tagged Industry + Kinetic Appliances; also on the Compressed bath and the Fortified Steel Ingot) and `fortified/decor` (casing applied to a shaft, then the decor row; Infrastructure tag); the Hardware `machine_upgrades` scene also covers the two new upgrades (text numbers hand-copied). Ponder text is numbered by `gen_ponder_lang.py` (`fortified` package registered there).
 
-## Not built yet (5c)
-The Cast Iron Supercompressed machines (generator `LINE["cast_iron"] = "fortified_steel"` in `tools/supercompressed/`, empty `CAST_IRON` in `tools/check_supercompressed.py`). Visuals never checked in a client; Sable not run (no mixin changes).
+## Supercompressed machines (5c)
+The Cast Iron-graded Compressed machines (the 8 original ones and Industry IV chat 3's six foundry twins) upgrade with Fortified Steel Sheet Blocks: `SupercompressedMachines5c`, generator `LINES["fortified_steel"]`; details in `systems/compressed.md` ("Chat 5c"). Visuals never checked in a client; Sable not run (no mixin changes).

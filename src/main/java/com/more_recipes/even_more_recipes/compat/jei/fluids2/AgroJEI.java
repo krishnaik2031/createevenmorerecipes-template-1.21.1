@@ -29,7 +29,7 @@ public final class AgroJEI {
 
     public static void addCategories(List<CreateRecipeCategory<?>> categories) {
         categories.add(BrewingCategory.chem("digesting", Digesting.DIGESTING, true, Digesting.DIGESTER_ITEM.get(),
-            List.<Supplier<ItemLike>>of(Digesting.DIGESTER::get, Digesting.COMPRESSED_DIGESTER::get,
+            List.<Supplier<ItemLike>>of(Digesting.DIGESTER::get, Digesting.COMPRESSED_DIGESTER::get, com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c.SEWAGE_DIGESTER.block()::get,
                 () -> Digesting.PARALLEL.master().get(), () -> Digesting.ROUTED.master().get())));
         categories.add(BrewingCategory.chem("osmosis", Osmosis.OSMOSIS, false, Osmosis.UNIT_ITEM.get(),
             List.<Supplier<ItemLike>>of(Osmosis.UNIT::get, Osmosis.COMPRESSED_UNIT::get,

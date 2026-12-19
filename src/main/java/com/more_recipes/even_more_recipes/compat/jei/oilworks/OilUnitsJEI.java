@@ -46,7 +46,9 @@ public final class OilUnitsJEI {
         registration.addRecipeCatalyst(CatalyticCrackers.PARALLEL.item().toStack(), type(ChemRecipe.Kind.CATALYTIC_CRACKING));
         registration.addRecipeCatalyst(CatalyticCrackers.ROUTED.item().toStack(), type(ChemRecipe.Kind.CATALYTIC_CRACKING));
         registration.addRecipeCatalyst(Cokers.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.DELAYED_COKING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c.DELAYED_COKER.stack(), type(ChemRecipe.Kind.DELAYED_COKING));
         registration.addRecipeCatalyst(Desalters.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.DESALTING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c.DESALTER.stack(), type(ChemRecipe.Kind.DESALTING));
         registration.addRecipeCatalyst(AmineTreaters.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.AMINE_TREATING));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.AMINE_TREATER.stack(), type(ChemRecipe.Kind.AMINE_TREATING));
         registration.addRecipeCatalyst(BlendingTanks.COMPRESSED_ITEM.toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));

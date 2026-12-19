@@ -36,7 +36,7 @@ public final class AlchemyJEI {
             PropellantMixing.PROPELLANT_MIXER_ITEM.get(), List.<Supplier<ItemLike>>of(PropellantMixing.PROPELLANT_MIXER::get)));
         categories.add(BrewingCategory.chem("soul_distilling", SoulStilling.SOUL_DISTILLING, true,
             SoulStilling.SOUL_STILL_ITEM.get(), List.<Supplier<ItemLike>>of(SoulStilling.SOUL_STILL::get,
-                SoulStilling.COMPRESSED_SOUL_STILL::get)));
+                SoulStilling.COMPRESSED_SOUL_STILL::get, com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c.SOUL_STILL.block()::get)));
         categories.add(BrewingCategory.chem("charge_loading", ChargeLoading.CHARGE_LOADING, false,
             ChargeLoading.CHARGE_LOADER_ITEM.get(), List.<Supplier<ItemLike>>of(ChargeLoading.CHARGE_LOADER::get)));
         categories.add(BrewingCategory.chem("compounding", Pharmacy.COMPOUNDING, false, Pharmacy.REACTOR_ITEM.get(),
