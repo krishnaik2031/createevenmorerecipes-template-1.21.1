@@ -276,6 +276,7 @@ def audit_sessions(n, k):
         return
     audit_cadence(d)
     models = defaultdict(lambda: [0, 0])  # turns, cache-read tokens
+    batch = Counter()  # tool calls in one request: 1, or 2 and more
     by_tool = Counter()
     by_key = defaultdict(lambda: [0, 0, 0])  # tokens, calls, carry
     reads = defaultdict(list)
@@ -285,6 +286,8 @@ def audit_sessions(n, k):
     for f in files:
         uses = {}
         order = []
+        seen_ids = set()
+        calls = Counter()  # message id -> tool calls it made
         with open(f, encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 try:
@@ -294,11 +297,18 @@ def audit_sessions(n, k):
                 t = o.get("type")
                 c = (o.get("message") or {}).get("content")
                 if t == "assistant" and isinstance(c, list):
-                    order.append("a")
+                    # Claude Code writes one transcript line per content block (thinking / text / each tool_use), all carrying the
+                    # same message id and usage: one API request is one id, so count a turn only the first time an id is seen.
                     msg = o.get("message") or {}
-                    if str(msg.get("model", "")).startswith("claude"):
-                        models[msg["model"]][0] += 1
-                        models[msg["model"]][1] += (msg.get("usage") or {}).get("cache_read_input_tokens", 0)
+                    mid = msg.get("id")
+                    if mid is not None:
+                        calls[mid] += sum(1 for b in c if b.get("type") == "tool_use")
+                    if mid is None or mid not in seen_ids:
+                        seen_ids.add(mid)
+                        order.append("a")
+                        if str(msg.get("model", "")).startswith("claude"):
+                            models[msg["model"]][0] += 1
+                            models[msg["model"]][1] += (msg.get("usage") or {}).get("cache_read_input_tokens", 0)
                     for b in c:
                         if b.get("type") == "tool_use":
                             uses[b["id"]] = (b["name"], b.get("input") or {}, len(order))
@@ -310,6 +320,9 @@ def audit_sessions(n, k):
                             order.append(("r", name, inp, size, at))
         turns = sum(1 for x in order if x == "a")
         turns_total += turns
+        for v in calls.values():
+            if v:
+                batch[min(v, 2)] += 1
         seen_a = 0
         for x in order:
             if x == "a":
@@ -329,7 +342,7 @@ def audit_sessions(n, k):
                 reads[p].append(size)
                 if not inp.get("offset") and not inp.get("limit") and size > FLAG_TOKENS:
                     whole_big.append((size, p.replace(str(ROOT) + "/", ""), os.path.basename(f)[:8]))
-    print(f"  {len(files)} sessions, {turns_total} assistant turns ({turns_total // len(files)} per session), {fmt(total)} tokens of tool results.")
+    print(f"  {len(files)} sessions, {turns_total} model requests = turns ({turns_total // len(files)} per session), {fmt(total)} tokens of tool results.")
     reads_total = sum(v[1] for v in models.values())
     if reads_total:
         mix = ", ".join(f"{m} {v[0]} turns ({100 * v[0] // max(turns_total, 1)}%, cache-read {100 * v[1] // reads_total}%)"
@@ -338,6 +351,11 @@ def audit_sessions(n, k):
         print(f"  Cache-read tokens (every turn re-reads the whole context): {fmt(reads_total)} in total, {fmt(reads_total // len(files))} per session,"
               f" {fmt(reads_total // max(turns_total, 1))} per turn on average")
         print("  (a saving of S context tokens is re-read on each later turn: S x turns of the session in cache-read tokens)")
+    with_calls = sum(batch.values())
+    if with_calls:
+        print(f"  Tool calls per request: {100 * batch[1] // with_calls}% of the requests that call a tool make exactly one call, "
+              f"{100 * batch[2] // with_calls}% make two or more (independent calls in one message share one request;"
+              " each extra request re-reads the whole context)")
     print("\n  Tool results by tool:")
     for name, v in by_tool.most_common(8):
         print(f"    {fmt(v):>8}  {name}")
