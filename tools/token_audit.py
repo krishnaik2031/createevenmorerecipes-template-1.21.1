@@ -7,8 +7,9 @@ Usage (repo root):
     context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings
     files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
     guides    guide files by size, with the ones that are big and not split / have no contents block
-    sessions  the last K transcripts of this project (default 12): the tool results that cost the most, whole-file
-              Reads of big files, repeated Reads of the same file, noisy Bash commands, and "carry cost"
+    sessions  cadence of all transcripts (sessions per day and per week: multiply a per-session saving by these), then the
+              last K transcripts (default 12): turns per session, model mix and cache-read volume, the tool results that cost
+              the most, whole-file Reads of big files, repeated Reads of the same file, noisy Bash commands, and "carry cost"
               (result tokens x assistant turns that came after it, because a result stays in context)
     all       everything (default)
 
@@ -23,6 +24,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +38,8 @@ def toks(n_bytes):
 
 
 def fmt(t):
+    if t >= 1_000_000:
+        return f"{t / 1_000_000:.1f}M"
     return f"{t / 1000:.1f}k" if t >= 1000 else str(t)
 
 
@@ -232,6 +236,37 @@ def key_of(name, inp):
     return name
 
 
+TS_RX = re.compile(r'"timestamp"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+ASSISTANT_RX = re.compile(r'"type"\s*:\s*"assistant"')
+
+
+def audit_cadence(d):
+    """How often sessions happen (what turns a per-session saving into a per-day / per-week one): the first date of every
+    transcript that has at least one assistant turn. Cheap: each file is read only up to its first assistant line."""
+    days = Counter()
+    for f in glob.glob(str(d / "*.jsonl")):
+        first = None
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                m = TS_RX.search(line)
+                if m and first is None:
+                    first = m.group(1)
+                if ASSISTANT_RX.search(line):
+                    if first:
+                        days[first] += 1
+                    break
+    if not days:
+        return
+    ordered = sorted(days)
+    d0, d1 = date.fromisoformat(ordered[0]), date.fromisoformat(ordered[-1])
+    span = (d1 - d0).days + 1
+    n = sum(days.values())
+    last7 = sum(v for k, v in days.items() if (d1 - date.fromisoformat(k)).days < 7)
+    print(f"  Cadence: {n} sessions over {span} days ({d0} to {d1}, {len(days)} active days)")
+    print(f"    {n / span:.1f} per calendar day, {n / len(days):.1f} per active day, ~{round(7 * n / span)} per week (last 7 days: {last7})")
+    print("    use these to turn a per-session saving into a per-day and per-week one\n")
+
+
 def audit_sessions(n, k):
     section(f"TRANSCRIPTS (last {k} sessions of this project)")
     d = project_memory_dir()
@@ -239,6 +274,8 @@ def audit_sessions(n, k):
     if not files:
         print("  no transcripts found at", d)
         return
+    audit_cadence(d)
+    models = defaultdict(lambda: [0, 0])  # turns, cache-read tokens
     by_tool = Counter()
     by_key = defaultdict(lambda: [0, 0, 0])  # tokens, calls, carry
     reads = defaultdict(list)
@@ -258,6 +295,10 @@ def audit_sessions(n, k):
                 c = (o.get("message") or {}).get("content")
                 if t == "assistant" and isinstance(c, list):
                     order.append("a")
+                    msg = o.get("message") or {}
+                    if str(msg.get("model", "")).startswith("claude"):
+                        models[msg["model"]][0] += 1
+                        models[msg["model"]][1] += (msg.get("usage") or {}).get("cache_read_input_tokens", 0)
                     for b in c:
                         if b.get("type") == "tool_use":
                             uses[b["id"]] = (b["name"], b.get("input") or {}, len(order))
@@ -288,7 +329,15 @@ def audit_sessions(n, k):
                 reads[p].append(size)
                 if not inp.get("offset") and not inp.get("limit") and size > FLAG_TOKENS:
                     whole_big.append((size, p.replace(str(ROOT) + "/", ""), os.path.basename(f)[:8]))
-    print(f"  {len(files)} sessions, {turns_total} assistant turns, {fmt(total)} tokens of tool results.")
+    print(f"  {len(files)} sessions, {turns_total} assistant turns ({turns_total // len(files)} per session), {fmt(total)} tokens of tool results.")
+    reads_total = sum(v[1] for v in models.values())
+    if reads_total:
+        mix = ", ".join(f"{m} {v[0]} turns ({100 * v[0] // max(turns_total, 1)}%, cache-read {100 * v[1] // reads_total}%)"
+                        for m, v in sorted(models.items(), key=lambda kv: -kv[1][1]))
+        print(f"  Models: {mix}")
+        print(f"  Cache-read tokens (every turn re-reads the whole context): {fmt(reads_total)} in total, {fmt(reads_total // len(files))} per session,"
+              f" {fmt(reads_total // max(turns_total, 1))} per turn on average")
+        print("  (a saving of S context tokens is re-read on each later turn: S x turns of the session in cache-read tokens)")
     print("\n  Tool results by tool:")
     for name, v in by_tool.most_common(8):
         print(f"    {fmt(v):>8}  {name}")
