@@ -118,6 +118,7 @@ public final class KineticPonderScenes {
         // The Lubrication update's scenes (same plugin)
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.extension.ponder.ExtensionPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.nature.ponder.NaturePonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.BreweryPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.ChemistryPonderScenes.register(helper);

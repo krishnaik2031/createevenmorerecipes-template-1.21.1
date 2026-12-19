@@ -70,6 +70,26 @@ public final class Extensions {
     public static final Entry THERMAL_CRAFTER = add(ExtensionKind.CRAFTER, true);
     public static final Entry MACHINE = add(ExtensionKind.MACHINE, false);
     public static final Entry THERMAL_MACHINE = add(ExtensionKind.MACHINE, true);
+    // Chat 3: one shaft for up to five hosts.
+    public static final Entry COMPRESSED = add(ExtensionKind.COMPRESSED, false, CompressedExtensionBlockEntity::new);
+    public static final Entry THERMAL_COMPRESSED = add(ExtensionKind.COMPRESSED, true, CompressedExtensionBlockEntity::new);
+
+    /** Extension Clutch: redstone caps the stage of the extensions touching it. No block entity. */
+    public static final DeferredBlock<ExtensionClutchBlock> CLUTCH = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "extension_clutch", ExtensionClutchBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(1.5f, 6.0f).sound(SoundType.METAL));
+    public static final DeferredItem<BlockItem> CLUTCH_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CLUTCH);
+
+    /** Extension Gauge: a dial on a machine that reads the extension boost it gets. */
+    public static final DeferredBlock<ExtensionGaugeBlock> GAUGE = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "extension_gauge", ExtensionGaugeBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(SoundType.COPPER).strength(1.5f).noOcclusion());
+    public static final DeferredItem<BlockItem> GAUGE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(GAUGE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtensionGaugeBlockEntity>> GAUGE_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("extension_gauge", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new ExtensionGaugeBlockEntity(Extensions.GAUGE_BE.get(), pos, state), GAUGE.get()).build(null));
+    public static final DeferredHolder<DisplaySource, ExtensionGaugeDisplaySource> GAUGE_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("extension_gauge", ExtensionGaugeDisplaySource::new);
 
     private Extensions() {}
 
@@ -79,6 +99,17 @@ public final class Extensions {
     }
 
     private static Entry add(ExtensionKind kind, boolean thermal) {
+        return add(kind, thermal, ExtensionBlockEntity::new);
+    }
+
+    /** How a block entity is built: the plain {@link ExtensionBlockEntity}, or a subclass (the Compressed Extension). */
+    @FunctionalInterface
+    private interface BlockEntityFactory {
+        ExtensionBlockEntity create(BlockEntityType<?> type, net.minecraft.core.BlockPos pos,
+                                    net.minecraft.world.level.block.state.BlockState state);
+    }
+
+    private static Entry add(ExtensionKind kind, boolean thermal, BlockEntityFactory factory) {
         String id = id(kind, thermal);
         // The type is registered after the block (the block only needs a Supplier of it).
         DeferredHolder<BlockEntityType<?>, BlockEntityType<ExtensionBlockEntity>>[] type = newHolderBox();
@@ -90,7 +121,7 @@ public final class Extensions {
         type[0] = CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register(id, () -> {
             BlockEntityType<ExtensionBlockEntity>[] self = newTypeBox();
             self[0] = BlockEntityType.Builder.<ExtensionBlockEntity>of(
-                (pos, state) -> new ExtensionBlockEntity(self[0], pos, state), block.get()).build(null);
+                (pos, state) -> factory.create(self[0], pos, state), block.get()).build(null);
             return self[0];
         });
         Entry entry = new Entry(kind, thermal, block, item, type[0]);
@@ -144,12 +175,15 @@ public final class Extensions {
     public static void commonSetup() {
         for (net.minecraft.world.level.block.Block block : allBlocks())
             DisplaySource.BY_BLOCK.add(block, DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(GAUGE.get(), GAUGE_DISPLAY_SOURCE.get());
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> stacks = new ArrayList<>();
         for (Entry entry : NEW)
             stacks.add(entry.item().toStack());
+        stacks.add(CLUTCH_ITEM.toStack());
+        stacks.add(GAUGE_ITEM.toStack());
         return stacks;
     }
 

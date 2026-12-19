@@ -204,6 +204,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.forEach(c -> c.registerRecipes(registration));
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
+        ExtensionInfo.register(registration);
         TaczArsenalInfo.register(registration);
         FrontlineInfo.register(registration);
         NozzleInfo.register(registration);

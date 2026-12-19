@@ -45,7 +45,9 @@ public class ExtensionDisplaySource extends DisplaySource {
         }
         lines.add(Component.translatable(KEY + "boost", boostText(extension)));
         if (mode == 0) {
-            lines.add(Component.translatable(KEY + "host", host.getBlockState().getBlock().getName()));
+            lines.add(extension instanceof CompressedExtensionBlockEntity compressed
+                ? Component.translatable(KEY + "hosts", compressed.hosts().size(), CompressedExtensionBlockEntity.MAX_HOSTS)
+                : Component.translatable(KEY + "host", host.getBlockState().getBlock().getName()));
             lines.add(Component.translatable(KEY + "stage", extension.getSpeed() == 0 ? 0 : extension.stage(),
                 ExtensionBlockEntity.MAX_STAGE));
         }
