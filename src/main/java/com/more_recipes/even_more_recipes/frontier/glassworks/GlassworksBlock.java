@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.glassworks;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalAxisKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -106,6 +107,6 @@ public class GlassworksBlock extends HorizontalAxisKineticBlock implements IBE<G
 
     @Override
     public BlockEntityType<? extends GlassworksBlockEntity> getBlockEntityType() {
-        return compressed ? Glassworks.COMPRESSED_GLASSWORKS.type().get() : Glassworks.GLASSWORKS.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? Glassworks.COMPRESSED_GLASSWORKS.type().get() : Glassworks.GLASSWORKS.type().get());
     }
 }

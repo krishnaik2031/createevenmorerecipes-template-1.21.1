@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.jaw_crusher;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
@@ -22,10 +23,10 @@ public class JawCrusherBlock extends WorkshopMachineBlock<JawCrusherBlockEntity>
 
     @Override
     public BlockEntityType<? extends JawCrusherBlockEntity> getBlockEntityType() {
-        return switch (tier) {
+        return WorkshopMachines.typeOf(this, switch (tier) {
             case BASE -> JawCrushers.CRUSHER.type().get();
             case CALLOY -> JawCrushers.CALLOY_CRUSHER.type().get();
             case COMPRESSED -> JawCrushers.COMPRESSED_CRUSHER.type().get();
-        };
+        });
     }
 }

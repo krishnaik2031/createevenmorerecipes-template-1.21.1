@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.sprinkler;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.more_recipes.even_more_recipes.quartz.verdant.VerdantNozzle;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
@@ -72,11 +73,11 @@ public class IrrigationSprinklerBlock extends KineticBlock implements IBE<Irriga
 
     @Override
     public BlockEntityType<? extends IrrigationSprinklerBlockEntity> getBlockEntityType() {
-        return switch (tier) {
+        return WorkshopMachines.typeOf(this, switch (tier) {
             case BASE -> Sprinklers.SPRINKLER.type().get();
             case CALLOY -> Sprinklers.CALLOY_SPRINKLER.type().get();
             case COMPRESSED -> Sprinklers.COMPRESSED_SPRINKLER.type().get();
-        };
+        });
     }
 
     @Override

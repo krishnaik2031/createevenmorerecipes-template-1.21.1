@@ -811,7 +811,6 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();
             com.more_recipes.even_more_recipes.homestead.Homestead.commonSetup();
-            com.more_recipes.even_more_recipes.supercompressed.Supercompressed.commonSetup();
             com.more_recipes.even_more_recipes.drivetrain.Drivetrain.commonSetup();
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
@@ -861,6 +860,8 @@ public class CreateEvenMoreRecipes {
             // Q12 Onyx: Null Field Generator stress.
             com.more_recipes.even_more_recipes.quartz.onyx.Onyx.commonSetup();
             com.more_recipes.even_more_recipes.traps.Traps.commonSetup();
+            // Last of the machines: the Supercompressed tier mirrors the stress and Display Sources of its Compressed twins
+            com.more_recipes.even_more_recipes.supercompressed.Supercompressed.commonSetup();
 
             // Create's item tooltips, which Create adds to its own items through Registrate: the "Hold [Shift]"
             // description (from <description id>.tooltip.summary / .conditionN / .behaviourN lang keys; items

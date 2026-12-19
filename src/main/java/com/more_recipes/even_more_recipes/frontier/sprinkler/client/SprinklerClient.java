@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.sprinkler.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.frontier.sprinkler.Sprinklers;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 
@@ -14,6 +15,7 @@ public final class SprinklerClient {
     public static final PartialModel HEAD = SpinningPartRenderer.partial("irrigation_sprinkler/head");
     public static final PartialModel CALLOY_HEAD = SpinningPartRenderer.partial("calloy_irrigation_sprinkler/head");
     public static final PartialModel COMPRESSED_HEAD = SpinningPartRenderer.partial("compressed_irrigation_sprinkler/head");
+    public static final PartialModel SUPER_HEAD = SpinningPartRenderer.partial("supercompressed_irrigation_sprinkler/head");
 
     private SprinklerClient() {}
 
@@ -28,6 +30,7 @@ public final class SprinklerClient {
         SpinningPartRenderer.register(event, Sprinklers.SPRINKLER.type().get(), HEAD);
         SpinningPartRenderer.register(event, Sprinklers.CALLOY_SPRINKLER.type().get(), CALLOY_HEAD);
         SpinningPartRenderer.register(event, Sprinklers.COMPRESSED_SPRINKLER.type().get(), COMPRESSED_HEAD);
+        SpinningPartRenderer.register(event, SupercompressedMachines.IRRIGATION_SPRINKLER.type().get(), SUPER_HEAD);
     }
 
     /** Moving part when Flywheel is on. */
@@ -35,5 +38,6 @@ public final class SprinklerClient {
         SpinningPartRenderer.visual(Sprinklers.SPRINKLER.type().get(), HEAD);
         SpinningPartRenderer.visual(Sprinklers.CALLOY_SPRINKLER.type().get(), CALLOY_HEAD);
         SpinningPartRenderer.visual(Sprinklers.COMPRESSED_SPRINKLER.type().get(), COMPRESSED_HEAD);
+        SpinningPartRenderer.visual(SupercompressedMachines.IRRIGATION_SPRINKLER.type().get(), SUPER_HEAD);
     }
 }

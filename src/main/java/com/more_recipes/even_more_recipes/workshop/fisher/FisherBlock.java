@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.fisher;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -113,6 +114,6 @@ public class FisherBlock extends DirectionalKineticBlock implements IBE<FisherBl
 
     @Override
     public BlockEntityType<? extends FisherBlockEntity> getBlockEntityType() {
-        return compressed ? Fishers.COMPRESSED_FISHER.type().get() : Fishers.FISHER.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? Fishers.COMPRESSED_FISHER.type().get() : Fishers.FISHER.type().get());
     }
 }

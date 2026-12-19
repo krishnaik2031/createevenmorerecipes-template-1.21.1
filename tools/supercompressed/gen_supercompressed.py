@@ -73,10 +73,64 @@ MACHINES = [
                 "93.75%%). Pairs only with other Supercompressed wheels."},
 ]
 
+# Workshop-base machines (chat 2): everything is derived (line from the Compressed recipe's sheet block, name from the lang
+# file, models found by following the blockstate), only the facts for the tooltip are listed. A name here is also a name
+# in SupercompressedMachines.java.
+AUTO = [
+    # (compressed id, has tanks | the summary parts as text)
+    ("compressed_sawmill", False), ("compressed_seed_oil_press", True), ("compressed_glassworks", True),
+    ("compressed_dairy_churn", True), ("compressed_smokehouse", False), ("compressed_sluice_box", True),
+    ("compressed_kinetic_sifter", True), ("compressed_composter_drum", True), ("compressed_jaw_crusher", False),
+    ("compressed_electrolyzer", True), ("compressed_gas_compressor", True), ("compressed_juice_press", True),
+    ("compressed_cryo_chiller", True), ("compressed_cryo_quench_chamber", True), ("compressed_solvent_extractor", True),
+    ("compressed_pot_still", True), ("compressed_pottery_kiln", True),
+    ("compressed_amalgamator", True), ("compressed_charge_infuser", False), ("compressed_cinnabar_retort", True),
+    ("compressed_coil_winder", False), ("compressed_crystal_growth_chamber", True),
+    # their own block entities: the facts differ, so the summary parts are given (after "A _X_ upgraded with M: ")
+    ("compressed_mechanical_fisher", "works _1.5x faster_ again (_3x_ Create's speed), makes _6_ rolls per catch, has _2x_ "
+     "the output slots and holds _4x_ the Molten Blaze"),
+    ("compressed_irrigation_sprinkler", "sprays _1.5x_ as often again and holds _4x_ the fluid"),
+    ("compressed_dip_tank", "dips _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
+    ("compressed_fermentation_vat", "ferments _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
+]
+METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel"}
+
 # Invisible block (no item, no loot, no model) that belongs to a machine.
 CONTROLLERS = [
     {"src": "compressed_crushing_wheel_controller", "name": "Supercompressed Crushing Wheel Controller"},
 ]
+
+
+def lang_names():
+    return json.loads((ASSETS / "lang/en_us.json").read_text(encoding="utf-8"))
+
+
+def auto_machines():
+    """MACHINES entries of the AUTO list: the line, name and summary come from the Compressed machine's own files."""
+    names = lang_names()
+    out = []
+    for src, tanks in AUTO:
+        recipe = load(next((DATA / MOD / "recipe/crafting").rglob(src + ".json")))
+        sheets = {v.get("item", "") for v in recipe["key"].values()}
+        line = "titanium" if MOD + ":bronze_sheet_block" in sheets else "blazesteel"
+        assert line == "blazesteel" and MOD + ":steel_sheet_block" in sheets or line == "titanium", src
+        compressed_name = names["block.%s.%s" % (MOD, src)]
+        base = compressed_name.replace("Compressed ", "", 1)
+        if isinstance(tanks, str):
+            body = tanks
+        else:
+            parts = ["works _1.5x faster_ again (_3x_ Create's speed)", "finishes up to _2x_ as many runs per cycle",
+                     "has _2x_ the output slots"]
+            if tanks:
+                parts.append("holds _4x_ the fluid")
+            body = ", ".join(parts)
+        summary = "A _%s_ upgraded with %s: %s, and costs _4x_ the stress." % (compressed_name, METAL[line], body)
+        out.append({
+            "src": src, "line": line, "name": "Supercompressed " + base, "summary": summary,
+            "dirs": [src] if (ASSETS / "models/block" / src).is_dir() else [],
+            "files": [src] if (ASSETS / "models/block" / (src + ".json")).is_file() else [],
+        })
+    return out
 
 
 def sid(src):
@@ -132,6 +186,7 @@ def recolour(img, ramp):
 
 TEX_PREFIX = MOD + ":block/"
 written_textures = {}
+written_models = set()
 
 
 def texture_for(rest, line):
@@ -157,23 +212,43 @@ def texture_for(rest, line):
     return written_textures[key]
 
 
-def convert(node, line):
-    """Rewrites a model/blockstate JSON value: renamed models, recoloured textures."""
+def rename_path(path):
+    """compressed_x/compressed_y -> supercompressed_x/supercompressed_y (every path segment that starts with it)."""
+    return "/".join(("super" + seg) if seg.startswith("compressed_") else seg for seg in path.split("/"))
+
+
+def model_ref(ref, line):
+    """A model reference: our own models whose path has a compressed_ segment are copied under the renamed path (and
+    converted in turn); everything else (vanilla, other mods, shared models) stays."""
+    prefix = MOD + ":"
+    if not ref.startswith(prefix):
+        return ref
+    folder, _, path = ref[len(prefix):].partition("/")
+    if folder not in ("block", "item"):
+        return ref
+    renamed = rename_path(path)
+    if renamed == path:
+        return ref
+    if (folder, path) not in written_models:
+        written_models.add((folder, path))
+        src = ASSETS / "models" / folder / (path + ".json")
+        write_json(ASSETS / "models" / folder / (renamed + ".json"), convert(load(src), line))
+    return "%s%s/%s" % (prefix, folder, renamed)
+
+
+def convert(node, line, key=None):
+    """Rewrites a model/blockstate JSON value: renamed models (keys `model`, `parent`), recoloured textures (inside
+    `textures`)."""
     if isinstance(node, dict):
-        return {k: convert(v, line) for k, v in node.items()}
+        return {k: convert(v, line, "textures_entry" if key == "textures" else k) for k, v in node.items()}
     if isinstance(node, list):
-        return [convert(v, line) for v in node]
-    if isinstance(node, str) and node.startswith(TEX_PREFIX):
-        rest = node[len(TEX_PREFIX):]
-        if rest.startswith("compressed_"):
-            tex = texture_for(rest, line)
-            # a model reference (compressed_x, compressed_x/part) has no png of that name; a texture inside a
-            # compressed_* folder (compressed_spout/spout, compressed_fluid_pipe/pump) does
-            if tex is None and not (ASSETS / "textures/block" / (rest + ".png")).exists():
-                return TEX_PREFIX + sid(rest)
-            return TEX_PREFIX + (tex or rest)
-        tex = texture_for(rest, line)
-        return TEX_PREFIX + (tex or rest)
+        return [convert(v, line, key) for v in node]
+    if isinstance(node, str):
+        if key in ("model", "parent"):
+            return model_ref(node, line)
+        if key == "textures_entry" and node.startswith(TEX_PREFIX):
+            tex = texture_for(node[len(TEX_PREFIX):], line)
+            return TEX_PREFIX + tex if tex else node
     return node
 
 
@@ -185,6 +260,7 @@ def write_assets(machine):
     src, new, line = machine["src"], sid(machine["src"]), machine["line"]
     write_json(ASSETS / "blockstates" / (new + ".json"), convert(load(ASSETS / "blockstates" / (src + ".json")), line))
     write_json(ASSETS / "models/item" / (new + ".json"), convert(load(ASSETS / "models/item" / (src + ".json")), line))
+    # Whole directories and single files that Java refers to (partial models): copied even when no blockstate reaches them.
     for d in machine["dirs"]:
         for f in sorted((ASSETS / "models/block" / d).glob("*.json")):
             write_json(ASSETS / "models/block" / sid(d) / f.name, convert(load(f), line))
@@ -216,15 +292,33 @@ def write_recipe(machine):
     """The Compressed machine's recipe shape: its mechanism, four sheet blocks of the line's metal, and the Compressed
     machine itself where it had the base machine."""
     src = machine["src"]
-    old = load(DATA / MOD / "recipe/crafting" / (src + ".json"))
+    old = load(next((DATA / MOD / "recipe/crafting").rglob(src + ".json")))
     key = dict(old["key"])
-    # old: S = the Compressed line's sheet block, X = the base machine, M (and anything else) = the mechanism
+    pattern = list(old["pattern"])
+    # old: S = the Compressed line's sheet block, X (some recipes call it B) = the base machine, M (and anything else) =
+    # the mechanism
+    base = "%s:%s" % (MOD, src.replace("compressed_", "", 1))
+    if "X" not in key:
+        letter = next(k for k, v in key.items() if v.get("item") == base)
+        key = {("X" if k == letter else k): v for k, v in key.items()}
+        pattern = [row.replace(letter, "X") for row in pattern]
     key["S"] = {"item": LINES[machine["line"]]["sheet"]}
     key["X"] = {"item": "%s:%s" % (MOD, src)}
+    if "".join(pattern).count("S") == 3 and pattern[2][1] == "S" and pattern[2][0] == pattern[2][2] != "S":
+        # the Workshop recipes' bottom row `RSR` (rivet, sheet, rivet) becomes `SRS`: four sheet blocks around the machine
+        pattern[2] = "S" + pattern[2][0] + "S"
+    elif "".join(pattern).count("S") == 3:
+        # another recipe with three sheet blocks: the last repeated ingredient gives one slot to a sheet block
+        flat = "".join(pattern)
+        letter = next(c for c in reversed(flat) if c not in "SX " and flat.count(c) >= 2)
+        row = max(i for i, r in enumerate(pattern) if letter in r)
+        col = pattern[row].rindex(letter)
+        pattern[row] = pattern[row][:col] + "S" + pattern[row][col + 1:]
+    assert "".join(pattern).count("S") == 4, src
     write_json(DATA / MOD / "recipe/crafting" / (sid(src) + ".json"), {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": old["pattern"],
+        "pattern": pattern,
         "key": key,
         "result": {"count": 1, "id": "%s:%s" % (MOD, sid(src))},
     })
@@ -282,6 +376,7 @@ def write_lang():
 
 
 def main():
+    MACHINES.extend(auto_machines())
     for m in MACHINES:
         write_assets(m)
         write_loot(m)

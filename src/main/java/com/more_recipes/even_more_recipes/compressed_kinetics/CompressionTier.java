@@ -34,6 +34,24 @@ public enum CompressionTier {
         this.colour = colour;
     }
 
+    /** Working speed of a machine of this tier compared to Create's (1, 2, 3). */
+    public float speedFactor() {
+        return switch (this) {
+            case NONE -> 1;
+            case COMPRESSED -> CompressedMachine.SPEED_MULTIPLIER;
+            case SUPER -> (float) (CompressedMachine.SPEED_MULTIPLIER * SUPER_SPEED_FACTOR);
+        };
+    }
+
+    /** Stress per RPM of a machine of this tier compared to Create's (1, 8, 32). */
+    public double stressFactor() {
+        return switch (this) {
+            case NONE -> 1;
+            case COMPRESSED -> CompressedMachine.STRESS_MULTIPLIER;
+            case SUPER -> CompressedMachine.STRESS_MULTIPLIER * SUPER_STRESS_FACTOR;
+        };
+    }
+
     /** True for the Compressed and the Supercompressed tier (what {@link CompressedMachine#isCompressed()} means). */
     public boolean isCompressed() {
         return this != NONE;

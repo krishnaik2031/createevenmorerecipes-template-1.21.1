@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.kiln;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.ArrayList;
@@ -78,6 +80,7 @@ public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGog
     public enum State { IDLE, FIRING, STALLED, NO_FUEL }
 
     private final FrontierTier tier;
+    private final CompressionTier compressionTier;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler fuelInv;
     public final ItemStackHandler outputInv;
@@ -105,7 +108,9 @@ public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGog
     public PotteryKilnBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
         this.tier = tier;
-        int tanks = tier.isCompressed() ? COMPRESSED_TANK_MULTIPLIER : (tier.isCalloy() ? 2 : 1);
+        this.compressionTier = WorkshopMachines.tierOf(tier.isCompressed(), state);
+        int tanks = (tier.isCompressed() ? COMPRESSED_TANK_MULTIPLIER : (tier.isCalloy() ? 2 : 1))
+            * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_TANK_FACTOR : 1);
         inputInv = new ItemStackHandler(2) {
             @Override
             protected void onContentsChanged(int slot) {
@@ -119,7 +124,8 @@ public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGog
                 markDirty();
             }
         };
-        outputInv = new ItemStackHandler(tier.isCompressed() ? OUTPUT_SLOTS * 2 : (tier.isCalloy() ? 12 : OUTPUT_SLOTS)) {
+        outputInv = new ItemStackHandler((tier.isCompressed() ? OUTPUT_SLOTS * 2 : (tier.isCalloy() ? 12 : OUTPUT_SLOTS))
+            * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_SLOT_FACTOR : 1)) {
             @Override
             protected void onContentsChanged(int slot) {
                 markDirty();
@@ -153,11 +159,15 @@ public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGog
         return tier.isCompressed();
     }
 
+    public CompressionTier compressionTier() {
+        return compressionTier;
+    }
+
     public int maxRuns() {
         return switch (tier) {
             case BASE -> RUNS;
             case CALLOY -> 4;
-            case COMPRESSED -> COMPRESSED_RUNS;
+            case COMPRESSED -> COMPRESSED_RUNS * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_BATCH_FACTOR : 1);
         };
     }
 
@@ -211,7 +221,7 @@ public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGog
         float speed = switch (tier) {
             case BASE -> 1f;
             case CALLOY -> 1.5f;
-            case COMPRESSED -> COMPRESSED_SPEED;
+            case COMPRESSED -> COMPRESSED_SPEED * (float) (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_SPEED_FACTOR : 1);
         };
         if (level != null && level.getGameTime() - bellowsTime <= 2)
             speed *= 1 + 2 * bellowsStrength;
@@ -537,6 +547,7 @@ public class PotteryKilnBlockEntity extends SmartBlockEntity implements IHaveGog
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         String key = "createevenmorerecipes.frontier.kiln.";
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         State state = state();
         Component status = switch (state) {
             case IDLE -> Component.translatable(key + "idle").withStyle(ChatFormatting.GRAY);

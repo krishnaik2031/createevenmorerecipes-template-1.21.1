@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.still;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.foundation.block.IBE;
@@ -105,11 +106,11 @@ public class PotStillBlock extends Block implements IBE<PotStillBlockEntity>, IW
 
     @Override
     public BlockEntityType<? extends PotStillBlockEntity> getBlockEntityType() {
-        return switch (tier) {
+        return WorkshopMachines.typeOf(this, switch (tier) {
             case BASE -> PotStills.STILL.type().get();
             case CALLOY -> PotStills.CALLOY_STILL.type().get();
             case COMPRESSED -> PotStills.COMPRESSED_STILL.type().get();
-        };
+        });
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.sprinkler;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
@@ -133,6 +135,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     }
 
     private final FrontierTier tier;
+    private final CompressionTier compressionTier;
     private final FluidTank tank;
     private final IFluidHandler fillOnly = new FillOnly();
     private int cooldown;
@@ -143,11 +146,12 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     public IrrigationSprinklerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
         this.tier = tier;
+        this.compressionTier = WorkshopMachines.tierOf(tier.isCompressed(), state);
         this.cooldown = interval();
         int cap = switch (tier) {
             case BASE -> CAPACITY;
             case CALLOY -> CAPACITY * 2;
-            case COMPRESSED -> CAPACITY * 8;
+            case COMPRESSED -> CAPACITY * 8 * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_TANK_FACTOR : 1);
         };
         this.tank = new FluidTank(cap, stack -> modeOf(stack) != null) {
             @Override
@@ -162,7 +166,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
         return switch (tier) {
             case BASE -> INTERVAL;
             case CALLOY -> 27;
-            case COMPRESSED -> 20;
+            case COMPRESSED -> compressionTier == CompressionTier.SUPER ? (int) Math.round(20 / CompressionTier.SUPER_SPEED_FACTOR) : 20;
         };
     }
 
@@ -362,6 +366,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         int radius = radius();
         Mode mode = mode();
         if (radius > 0)

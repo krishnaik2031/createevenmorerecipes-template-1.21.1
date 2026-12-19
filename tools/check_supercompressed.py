@@ -42,30 +42,21 @@ CAST_IRON = {
 
 # Not built yet (chats 2-4 of the Supercompressed plan). Delete a name here when its sibling lands.
 PENDING = {
-        "compressed_acid_etcher", "compressed_algae_bioreactor", "compressed_amalgamator",
-        "compressed_amine_treater", "compressed_animal_breeder", "compressed_apiary",
+        "compressed_acid_etcher", "compressed_algae_bioreactor", "compressed_amine_treater", "compressed_animal_breeder", "compressed_apiary",
         "compressed_blast_furnace_controller", "compressed_brewing_kettle", "compressed_cane_cutter",
-        "compressed_catalytic_reformer", "compressed_centrifuge", "compressed_charge_infuser",
-        "compressed_chemical_reactor", "compressed_cinnabar_retort", "compressed_coil_winder",
-        "compressed_coke_oven_bricks", "compressed_coke_oven_controller", "compressed_coke_oven_valve",
-        "compressed_composter_drum", "compressed_coolant_jacket", "compressed_copper_kettle",
+        "compressed_catalytic_reformer", "compressed_centrifuge", "compressed_chemical_reactor", "compressed_coke_oven_bricks", "compressed_coke_oven_controller", "compressed_coke_oven_valve",
+        "compressed_coolant_jacket", "compressed_copper_kettle",
         "compressed_crop_harvester", "compressed_crop_planter", "compressed_cross_breeder",
-        "compressed_cryo_chiller", "compressed_cryo_dewar", "compressed_cryo_quench_chamber",
-        "compressed_crystal_growth_chamber", "compressed_cutting_fluid_nozzle", "compressed_dairy_churn",
-        "compressed_dip_tank", "compressed_drip_oiler", "compressed_egg_collector", "compressed_electrolyzer",
-        "compressed_fermentation_vat", "compressed_fertilizer_spreader", "compressed_flotation_cell",
+        "compressed_cryo_dewar", "compressed_cutting_fluid_nozzle", "compressed_drip_oiler", "compressed_egg_collector", "compressed_fertilizer_spreader", "compressed_flotation_cell",
         "compressed_fluid_catalytic_cracker", "compressed_forge_fold_anvil", "compressed_fuel_blending_tank",
-        "compressed_furniture_press", "compressed_gas_compressor", "compressed_gas_cylinder",
-        "compressed_glassworks", "compressed_horse_gin", "compressed_hydrostatic_press",
-        "compressed_injection_molder", "compressed_irrigation_pump", "compressed_irrigation_sprinkler",
-        "compressed_item_vacuum", "compressed_jaw_crusher", "compressed_juice_press", "compressed_kelp_tank",
-        "compressed_kinetic_sifter", "compressed_mechanical_fisher", "compressed_milker",
+        "compressed_furniture_press", "compressed_gas_cylinder",
+        "compressed_horse_gin", "compressed_hydrostatic_press",
+        "compressed_injection_molder", "compressed_irrigation_pump", "compressed_item_vacuum", "compressed_kelp_tank",
+        "compressed_milker",
         "compressed_mushroom_cellar", "compressed_optics_bench", "compressed_ordnance_filling_station",
-        "compressed_oxygen_lance", "compressed_pharmacy_reactor", "compressed_polymerizer", "compressed_pot_still",
-        "compressed_pottery_kiln", "compressed_receiver_mill", "compressed_reverse_osmosis_unit",
-        "compressed_rifling_bench", "compressed_sawmill", "compressed_seed_oil_press", "compressed_seed_sorter",
-        "compressed_service_bay", "compressed_shearer", "compressed_sluice_box", "compressed_smokehouse",
-        "compressed_solar_pan", "compressed_solvent_extractor", "compressed_stabilizing_bath",
+        "compressed_oxygen_lance", "compressed_pharmacy_reactor", "compressed_polymerizer", "compressed_receiver_mill", "compressed_reverse_osmosis_unit",
+        "compressed_rifling_bench", "compressed_seed_sorter",
+        "compressed_service_bay", "compressed_shearer", "compressed_solar_pan", "compressed_stabilizing_bath",
         "compressed_tree_planter", "compressed_water_tower",
 }
 
@@ -146,8 +137,8 @@ def run(ctx):
         if item_ids(key.get("S")) != [SHEETS[LINE[metal]]] or pattern.count("S") != 4:
             ctx.error("super-recipe", "%s: needs four %s (the %s line)" % (rid, SHEETS[LINE[metal]], LINE[metal]), file=path)
         for k, v in old.get("key", {}).items():
-            if k in ("S", "X"):
-                continue
+            if k in ("S", "X") or item_ids(v) == ["%s:%s" % (MOD, src[len("compressed_"):])]:
+                continue  # the sheet block, and the base machine (X, or B in some recipes) that became the Compressed one
             if item_ids(v) != item_ids(key.get(k)):
                 ctx.error("super-recipe", "%s: %s must be %s like the Compressed recipe (keeps the Thermal gate)" %
                           (rid, k, item_ids(v)), file=path)

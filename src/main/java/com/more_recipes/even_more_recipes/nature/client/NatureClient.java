@@ -22,6 +22,7 @@ public final class NatureClient {
             SPINS.put(machine.block().getId().getPath(), SpinningPartRenderer.partial(machine.block().getId().getPath() + "/spin"));
         SPINS.put("sawmill", SpinningPartRenderer.partial("sawmill/spin"));
         SPINS.put("compressed_sawmill", SpinningPartRenderer.partial("compressed_sawmill/spin"));
+        SPINS.put("supercompressed_sawmill", SpinningPartRenderer.partial("supercompressed_sawmill/spin"));
         for (var bed : GrowingBeds.all())
             SPINS.put(bed.block().getId().getPath(), SpinningPartRenderer.partial(bed.block().getId().getPath() + "/spin"));
     }
@@ -46,6 +47,7 @@ public final class NatureClient {
             SpinningPartRenderer.register(event, machine.type().get(), SPINS.get(machine.block().getId().getPath()));
         SpinningPartRenderer.register(event, com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILL.type().get(), SPINS.get("sawmill"));
         SpinningPartRenderer.register(event, com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL.type().get(), SPINS.get("compressed_sawmill"));
+        SpinningPartRenderer.register(event, com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SAWMILL.type().get(), SPINS.get("supercompressed_sawmill"));
         for (var bed : GrowingBeds.all())
             SpinningPartRenderer.register(event, bed.type().get(), SPINS.get(bed.block().getId().getPath()));
     }
@@ -62,6 +64,7 @@ public final class NatureClient {
                 SpinningPartRenderer.visual(machine.type().get(), SPINS.get(machine.block().getId().getPath()));
             SpinningPartRenderer.visual(com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILL.type().get(), SPINS.get("sawmill"));
             SpinningPartRenderer.visual(com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL.type().get(), SPINS.get("compressed_sawmill"));
+            SpinningPartRenderer.visual(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SAWMILL.type().get(), SPINS.get("supercompressed_sawmill"));
             for (var bed : GrowingBeds.all())
                 SpinningPartRenderer.visual(bed.type().get(), SPINS.get(bed.block().getId().getPath()));
         });
