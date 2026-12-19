@@ -56,6 +56,22 @@ public final class Industry4 {
     public static final DeferredItem<Item> CASE_HARDENED_BEARING_RACE =
         CreateEvenMoreRecipes.ITEMS.registerSimpleItem("case_hardened_bearing_race");
 
+    // ---- Chat 3: the Cast Iron foundry line (each housing stage also goes, 2 at a time, into the Compressed twins)
+    /** Core Oven: Casting Sand and a binder, baked. Used up with a pattern by the Casting Conveyor's housings. */
+    public static final DeferredItem<Item> SAND_CORE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("sand_core");
+    /** Casting Conveyor leftover; the Sand Reclaimer washes 3 into 2 Casting Sand. */
+    public static final DeferredItem<Item> SPENT_FOUNDRY_SAND = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("spent_foundry_sand");
+    /** Pattern Shop Bench: cut from planks or a log, used up by the Casting Conveyor's housings. */
+    public static final DeferredItem<Item> HOUSING_PATTERN = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("housing_pattern");
+    /** Casting Conveyor: a hollow casting from 270 mB of molten Cast Iron, a pattern and a core. */
+    public static final DeferredItem<Item> CAST_IRON_HOUSING = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cast_iron_housing");
+    /** Belt Grinder: a housing with its fins and flash ground off. */
+    public static final DeferredItem<Item> GROUND_CAST_IRON_HOUSING =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("ground_cast_iron_housing");
+    /** Drill Press: a ground housing, bored: the shell of every Compressed Cast Iron machine of Industry IV. */
+    public static final DeferredItem<Item> MACHINED_CAST_IRON_HOUSING =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("machined_cast_iron_housing");
+
     /** Molten Carbon Steel (90 mB = 1 ingot): remelts from ingots, casts in the Slag Molds. */
     public static final OreProcessing.Slurry MOLTEN_CARBON_STEEL = OreProcessing.molten("molten_carbon_steel", 0xFF5A6E96);
 
@@ -117,12 +133,20 @@ public final class Industry4 {
             CASE_HARDENED_BEARING_RACE);
     }
 
+    /** The chat 3 foundry-line parts, in tab order (also the JEI info page's items). */
+    public static List<DeferredItem<Item>> castIronParts() {
+        return List.of(SAND_CORE, SPENT_FOUNDRY_SAND, HOUSING_PATTERN, CAST_IRON_HOUSING, GROUND_CAST_IRON_HOUSING,
+            MACHINED_CAST_IRON_HOUSING);
+    }
+
     /** The chain's intermediates and the machine parts, then the machines (base then Compressed, per kind). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.add(DEGASSED_STEEL_BILLET.toStack());
         items.add(BLISTER_STEEL_BAR.toStack());
         for (DeferredItem<Item> part : parts())
+            items.add(part.toStack());
+        for (DeferredItem<Item> part : castIronParts())
             items.add(part.toStack());
         for (Industry4Kind kind : Industry4Kind.values()) {
             items.add(MACHINES.get(kind).stack());

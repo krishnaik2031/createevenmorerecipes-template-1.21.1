@@ -40,6 +40,9 @@ NO_CHANGE = {
 CAST_IRON = {
     "compressed_concrete_mixer", "compressed_delayed_coker", "compressed_desalter", "compressed_glass_tank_furnace",
     "compressed_mercury_still", "compressed_pyrolysis_retort", "compressed_sewage_digester", "compressed_soul_still",
+    # Industry IV chat 3: the six Cast Iron foundry-line twins
+    "compressed_belt_grinder", "compressed_casting_conveyor", "compressed_core_oven", "compressed_drill_press",
+    "compressed_pattern_shop_bench", "compressed_sand_reclaimer",
 }
 
 # Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b

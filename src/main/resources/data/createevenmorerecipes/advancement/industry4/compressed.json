@@ -30,7 +30,13 @@
               "createevenmorerecipes:compressed_edge_grinder",
               "createevenmorerecipes:compressed_wire_rope_walk",
               "createevenmorerecipes:compressed_case_hardening_bath",
-              "createevenmorerecipes:compressed_gun_barrel_drill"
+              "createevenmorerecipes:compressed_gun_barrel_drill",
+              "createevenmorerecipes:compressed_core_oven",
+              "createevenmorerecipes:compressed_sand_reclaimer",
+              "createevenmorerecipes:compressed_pattern_shop_bench",
+              "createevenmorerecipes:compressed_casting_conveyor",
+              "createevenmorerecipes:compressed_belt_grinder",
+              "createevenmorerecipes:compressed_drill_press"
             ]
           }
         ]

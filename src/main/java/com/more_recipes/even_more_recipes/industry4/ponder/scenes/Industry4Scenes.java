@@ -52,6 +52,13 @@ public final class Industry4Scenes {
                 Industry4Kind.CASE_HARDENING_BATH))
             .addStoryBoard("industry4/fluid_machines", Industry4Scenes::fluidMachines, IndustryPonderTags.INDUSTRY,
                 AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.forComponents(ids(Industry4Kind.CORE_OVEN, Industry4Kind.PATTERN_SHOP_BENCH, Industry4Kind.CASTING_CONVEYOR,
+                Industry4Kind.SAND_RECLAIMER))
+            .addStoryBoard("industry4/foundry_line", Industry4Scenes::foundryLine, IndustryPonderTags.INDUSTRY,
+                AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.forComponents(ids(Industry4Kind.BELT_GRINDER, Industry4Kind.DRILL_PRESS))
+            .addStoryBoard("industry4/finishing", Industry4Scenes::finishing, IndustryPonderTags.INDUSTRY,
+                AllCreatePonderTags.KINETIC_APPLIANCES);
     }
 
     private static List<ResourceLocation> ids(Industry4Kind... kinds) {
@@ -315,6 +322,142 @@ public final class Industry4Scenes {
             .colored(PonderPalette.BLUE)
             .pointAt(util.vector().topOf(grinder))
             .text("Each of these parts goes, 2 at a time, into a Compressed twin. The Drill and the Grinder have a filter on their sides to pick the product.");
+        scene.idle(120);
+        scene.markAsFinished();
+    }
+
+    // ---- The Cast Iron foundry line ------------------------------------------------------------------------------
+
+    public static void foundryLine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("industry4/foundry_line", "Cores, Patterns and the Casting Conveyor");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos oven = util.grid().at(1, 2, 2);
+        BlockPos bench = util.grid().at(3, 2, 2);
+        BlockPos conveyor = util.grid().at(5, 2, 2);
+        BlockPos reclaimer = util.grid().at(7, 2, 2);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 4, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 2, 2, 1, 4, 2), 32);
+        scene.idle(15);
+        input(scene, oven, 0, ours("casting_sand", 8));
+        setInputFluid(scene, oven, fluid("molasses", 1000));
+        machineState(scene, oven, State.RUNNING);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(oven))
+            .text("The Core Oven stands on Heated heat and is turned from the top. It bakes 2 Casting Sand with 50 mB of Base Oil, Molasses or Starch Slurry, the fastest, into 2 Sand Cores, up to 4 batches per cycle.");
+        scene.idle(130);
+        input(scene, oven, 0, ItemStack.EMPTY);
+        output(scene, oven, 0, ours("sand_core", 8));
+        scene.effects().indicateSuccess(oven);
+
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 0, 2, 3, 2, 2), 32);
+        input(scene, bench, 0, new ItemStack(Items.OAK_LOG, 4));
+        input(scene, bench, 1, new ItemStack(com.simibubi.create.AllItems.ANDESITE_ALLOY.get(), 4));
+        machineState(scene, bench, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(bench))
+            .text("The Pattern Shop Bench cuts Housing Patterns: 3 from a log and an Andesite Alloy, or 2 from two planks.");
+        scene.idle(120);
+        output(scene, bench, 0, ours("housing_pattern", 3));
+        scene.effects().indicateSuccess(bench);
+
+        scene.world().showSection(util.select().fromTo(5, 1, 2, 5, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(5, 0, 2, 5, 2, 2), 32);
+        tank(scene, util.grid().at(5, 2, 4), fluid("molten_cast_iron", 8000));
+        setInputFluid(scene, conveyor, fluid("molten_cast_iron", 2000));
+        input(scene, conveyor, 0, ours("housing_pattern", 4));
+        input(scene, conveyor, 1, ours("sand_core", 4));
+        machineState(scene, conveyor, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(conveyor))
+            .text("The Casting Conveyor takes Molten Cast Iron from pipes. A pattern and a core make a hollow Cast Iron Housing from 270 mB and leave Spent Foundry Sand. With a Slag Mold it casts ingots, nuggets and sheets, one for one, and gives the mold back.");
+        scene.idle(140);
+        output(scene, conveyor, 0, ours("cast_iron_housing", 4));
+        output(scene, conveyor, 1, ours("spent_foundry_sand", 4));
+        scene.effects().indicateSuccess(conveyor);
+
+        scene.world().showSection(util.select().fromTo(7, 1, 2, 7, 2, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(7, 0, 2, 7, 2, 2), 32);
+        input(scene, reclaimer, 0, ours("spent_foundry_sand", 9));
+        setInputFluid(scene, reclaimer, new FluidStack(Fluids.WATER, 1000));
+        machineState(scene, reclaimer, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(reclaimer))
+            .text("The Sand Reclaimer washes 3 Spent Foundry Sand with Water, or Brine, the faster, back into 2 Casting Sand.");
+        scene.idle(120);
+        output(scene, reclaimer, 0, ours("casting_sand", 6));
+        scene.effects().indicateSuccess(reclaimer);
+        scene.idle(10);
+        scene.markAsFinished();
+    }
+
+    // ---- Finishing the housing -----------------------------------------------------------------------------------
+
+    public static void finishing(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("industry4/finishing", "Belt Grinder and Drill Press");
+        scene.configureBasePlate(0, 0, 5);
+        scene.scaleSceneView(.9f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos grinder = util.grid().at(1, 2, 2);
+        BlockPos press = util.grid().at(3, 2, 2);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 2, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 0, 2, 1, 2, 2), 32);
+        input(scene, grinder, 0, ours("cast_iron_housing", 4));
+        machineState(scene, grinder, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(grinder))
+            .text("The Belt Grinder takes the fins and flash off a Cast Iron Housing. It also polishes Rose Quartz.");
+        scene.idle(120);
+        output(scene, grinder, 0, ours("ground_cast_iron_housing", 4));
+        scene.effects().indicateSuccess(grinder);
+
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 0, 2, 3, 2, 2), 32);
+        tank(scene, util.grid().at(3, 2, 4), fluid("soluble_oil", 8000));
+        setInputFluid(scene, press, fluid("soluble_oil", 1000));
+        input(scene, press, 0, ours("ground_cast_iron_housing", 4));
+        machineState(scene, press, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(press))
+            .text("The Drill Press bores a Ground Housing into a Machined Cast Iron Housing with 25 mB of Soluble Oil, or Sulfurized Cutting Oil at twice the speed, from pipes.");
+        scene.idle(130);
+        output(scene, press, 0, ours("machined_cast_iron_housing", 4));
+        scene.effects().indicateSuccess(press);
+        scene.idle(10);
+
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().topOf(press))
+            .text("Two Machined Housings go into the Compressed twin of every foundry-line machine: the Core Oven, Sand Reclaimer, Pattern Shop Bench, Casting Conveyor, Belt Grinder and Drill Press.");
         scene.idle(120);
         scene.markAsFinished();
     }
