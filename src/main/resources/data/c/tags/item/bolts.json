@@ -17,6 +17,7 @@
     "#c:bolts/ductile_iron",
     "#c:bolts/gunmetal",
     "#c:bolts/stainless_steel",
-    "#c:bolts/carbon_steel"
+    "#c:bolts/carbon_steel",
+    "#c:bolts/fortified_steel"
   ]
 }

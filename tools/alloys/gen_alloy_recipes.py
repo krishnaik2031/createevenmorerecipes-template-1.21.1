@@ -33,6 +33,7 @@ METALS = [
     "gunmetal",
     "stainless_steel",
     "carbon_steel",
+    "fortified_steel",
 ]
 
 
@@ -302,6 +303,9 @@ def generate_alloy_production():
          [{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 250}], 160, [result("tool_steel_ingot", 2)]),
         ("titanium_carbide_ingot", [gated("ingots", "titanium"), item_ref("coke"), item_ref("coke"), {"item": "minecraft:netherite_scrap"}],
          [{"type": "fluid_stack", "fluid": f"{MOD}:coolant", "amount": 250}], 200, [result("titanium_carbide_ingot")]),
+        # Fortified Steel (gas nitriding): 1 Steel Ingot -> 1 ingot, never more; nothing turns it back into Steel.
+        ("fortified_steel_ingot", [gated("ingots", "steel"), item_ref("salt")],
+         [{"type": "fluid_stack", "fluid": f"{MOD}:ammonia", "amount": 250}], 140, [result("fortified_steel_ingot")]),
     ]
     for name, ings, fluids, time, res in tempering:
         write_json(RECIPES / f"tempering/{name}.json", {

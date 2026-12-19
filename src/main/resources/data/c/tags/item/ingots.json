@@ -22,6 +22,7 @@
     "#c:ingots/gunmetal",
     "#c:ingots/stainless_steel",
     "#c:ingots/calloy",
-    "#c:ingots/carbon_steel"
+    "#c:ingots/carbon_steel",
+    "#c:ingots/fortified_steel"
   ]
 }

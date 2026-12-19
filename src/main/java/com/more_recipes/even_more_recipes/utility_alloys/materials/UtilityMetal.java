@@ -3,7 +3,7 @@ package com.more_recipes.even_more_recipes.utility_alloys.materials;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The small, all-purpose utility metals and alloys of the Utility Alloys update, plus Industry IV's Carbon Steel (main-line metal, same part set).
+ * The small, all-purpose utility metals and alloys of the Utility Alloys update, plus the main-line metals Industry IV's Carbon Steel and Fortified Steel (same part set).
  * Each metal has a full hardware set (ingot, nugget, sheet, rod, gear, bolts, spring, wire, bushing, offcuts)
  * and storage blocks, without its own full fluid/machine tier.
  */
@@ -24,7 +24,9 @@ public enum UtilityMetal {
     GUNMETAL("gunmetal", "Gunmetal", 0xFF7A5C3E, 5.0f, 6.5f, MapColor.COLOR_BROWN),
     STAINLESS_STEEL("stainless_steel", "Stainless Steel", 0xFFD0D8E0, 6.0f, 8.5f, MapColor.METAL),
     /** Industry IV: the main-line metal between Titanium and Blazesteel (Vacuum Arc Remelter, Cementation Furnace, Quench & Temper Line). */
-    CARBON_STEEL("carbon_steel", "Carbon Steel", 0xFF3C4C6C, 7.0f, 9.0f, MapColor.COLOR_BLUE);
+    CARBON_STEEL("carbon_steel", "Carbon Steel", 0xFF3C4C6C, 7.0f, 9.0f, MapColor.COLOR_BLUE),
+    /** Fortified Steel: a gas-nitrided Steel Ingot (Tempering Bath, Ammonia), the metal between Steel and Titanium; same part set. */
+    FORTIFIED_STEEL("fortified_steel", "Fortified Steel", 0xFF3E7A7A, 6.5f, 8.0f, MapColor.WARPED_STEM);
 
     public final String id;
     public final String displayName;

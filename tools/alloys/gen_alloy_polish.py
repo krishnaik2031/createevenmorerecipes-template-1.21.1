@@ -68,6 +68,7 @@ def main():
         "gunmetal": "Bronze and Zinc alloy from the Alloy Hearth. For bearings, valves and firearm parts.",
         "stainless_steel": "Corrosion-proof Steel alloyed with Copper and Zinc in a superheated Alloy Hearth. For chemical vessels and pressure hardware.",
         "carbon_steel": "Industry IV's metal between Titanium and Blazesteel: a Steel Ingot degassed in a Vacuum Arc Remelter, carburized in a Cementation Furnace and hardened in a Quench & Temper Line (1 Steel Ingot makes 1 Carbon Steel Ingot). Four go into every Blazesteel Blend.",
+        "fortified_steel": "The metal between Steel and Titanium: a Steel Ingot nitrided in a Tempering Bath with Salt and 250 mB of Ammonia (1 Steel Ingot makes 1 Fortified Steel Ingot). Hard-skinned hardware for heavy machines; nothing turns it back.",
     }
     for m, txt in metal_info.items():
         lang[f"{MOD}.info.utility_alloys.metal.{m}"] = txt

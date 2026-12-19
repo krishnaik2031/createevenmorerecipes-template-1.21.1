@@ -144,6 +144,13 @@
     "createevenmorerecipes:carbon_steel_spring",
     "createevenmorerecipes:carbon_steel_wire",
     "createevenmorerecipes:carbon_steel_bushing",
-    "createevenmorerecipes:carbon_steel_offcuts"
+    "createevenmorerecipes:carbon_steel_offcuts",
+    "createevenmorerecipes:fortified_steel_rod",
+    "createevenmorerecipes:fortified_steel_gear",
+    "createevenmorerecipes:fortified_steel_bolts",
+    "createevenmorerecipes:fortified_steel_spring",
+    "createevenmorerecipes:fortified_steel_wire",
+    "createevenmorerecipes:fortified_steel_bushing",
+    "createevenmorerecipes:fortified_steel_offcuts"
   ]
 }

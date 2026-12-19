@@ -652,6 +652,8 @@ public class CreateEvenMoreRecipes {
         Armory.init();
         // Industry IV: Carbon Steel chain and machines (after Workshop.register: recipe types)
         com.more_recipes.even_more_recipes.industry4.Industry4.init();
+        // Fortified Steel: Molten Fortified Steel (the part set comes from UtilityMetal)
+        com.more_recipes.even_more_recipes.fortified.Fortified.init();
         com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
