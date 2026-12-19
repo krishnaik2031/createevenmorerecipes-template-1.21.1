@@ -7,7 +7,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `extensions.md`: Extensions: the Fan Extension's framework for other hosts (Press, Mixer, Millstone, Deployer, Saw/Drill, Crushing Wheel, Arm, Pump, Burner Bellows, Crafter and Workshop Machine Extensions, the Compressed Extension, Extension Clutch and Gauge; boost inside the Maintenance speed cap; `extension/`)
 - `fan.md`: Fan Extension, Nozzles, Bulk Sweetening/Growing/Sanding/Melting/Fluxing (`fan_extension/`, `nozzle/`, `sweetening/`, `growing/`, `sanding/`, `bulk_processing/`)
 - `fluids-and-metals.md`: fluid tiers, Bronze/Steel, Blazesteel, Canisters, Extreme Blaze Burner, Smart Pump (`tiered_fluids/`, `blazesteel/`, `canister/`, `extreme_burner/`, `smart_pump/`)
-- `compressed.md`: Compressed Spout/Drain/kinetics, Ultra Glue (`compressed_spout/`, `compressed_drain/`, `compressed_kinetics/`)
+- `compressed.md`: Compressed Spout/Drain/kinetics, the Supercompressed tier, Ultra Glue (`compressed_spout/`, `compressed_drain/`, `compressed_kinetics/`, `supercompressed/`)
 - `ore-refining.md`: Centrifuge, Flotation, Autoclave, yields (`ore_processing/`, `centrifuge/`, `flotation/`, `autoclave/`)
 - `parallel.md`: Parallel / Routed / Compressed Parallel (`parallel/`)
 - `logistics.md` (`compressed_packager/`, `compressed_frogport/`, `logistics_node/`, `advanced_gauge/`, `advanced_logistics/`); `network.md` (`network/`); `kinetic.md` incl. Ponder (`kinetic/`); `tacz.md` (`tacz/`); `thermal.md` (`thermal/`)

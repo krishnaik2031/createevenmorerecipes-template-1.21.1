@@ -119,6 +119,8 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.frontier.client.FrontierClient.init(modEventBus);
         // Homestead & Frontier Expansion
         com.more_recipes.even_more_recipes.homestead.client.HomesteadClient.init(modEventBus);
+        // Supercompressed tier: partials, renderers and visuals
+        com.more_recipes.even_more_recipes.supercompressed.client.SupercompressedClient.init(modEventBus);
         // Drivetrain & Gearing update: partials, renderers, and visuals
         com.more_recipes.even_more_recipes.drivetrain.client.DrivetrainClient.init(modEventBus);
         // Infrastructure update: partials, renderers and visuals of its blocks
