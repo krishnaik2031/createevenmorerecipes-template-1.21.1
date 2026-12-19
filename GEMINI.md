@@ -100,3 +100,8 @@ These hold everywhere, whether or not you read a guide:
 - Recipes: `src/main/resources/data/createevenmorerecipes/recipe/<type>/` (Create's types plus our own, e.g. `sweetening/`, `melting/`, `oil_pressing/`; Workshop recipes of Create's types go in `<type>/workshop/`). Create 6 recipe JSON: `guide/create_recipe_guide.md` (singular `recipe/` folder; results use `"id"`).
 - New block (files, checklist, rendering gotchas that only show in the client log): `guide/adding_blocks.md`.
 - In-game screenshots dropped in `guide/` are for debugging, never commit them. `guide/refrences.md` is notes from a different mod; `colorful_block`, `transparent_floor` and `Config` are MDK template leftovers.
+
+## Grounding & Verification
+- Only answer or write code using verified facts from the codebase, local files, or official documentation.
+- Never guess API signatures, library versions, or CLI flags—read the file or run a check first.
+- If you are not 100% sure about something, stop and say "I don't know" or ask for clarification.
