@@ -17,6 +17,7 @@
     "#c:springs/titanium_carbide",
     "#c:springs/ductile_iron",
     "#c:springs/gunmetal",
-    "#c:springs/stainless_steel"
+    "#c:springs/stainless_steel",
+    "#c:springs/carbon_steel"
   ]
 }

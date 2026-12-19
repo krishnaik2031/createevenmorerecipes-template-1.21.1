@@ -129,6 +129,14 @@ METALS = [
         (0.80, (0xE8, 0xEE, 0xF5)),
         (1.00, (0xF8, 0xFB, 0xFF)),
     ]),
+    # Industry IV main-line metal (blued steel), not a utility alloy, but it shares the full part set.
+    ("carbon_steel", "Carbon Steel", [
+        (0.00, (0x12, 0x16, 0x22)),
+        (0.25, (0x24, 0x2E, 0x44)),
+        (0.55, (0x3C, 0x4C, 0x6C)),
+        (0.80, (0x62, 0x76, 0x9A)),
+        (1.00, (0x9A, 0xAE, 0xCE)),
+    ]),
 ]
 
 

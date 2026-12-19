@@ -3,7 +3,7 @@ package com.more_recipes.even_more_recipes.utility_alloys.materials;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The 12 small, all-purpose utility metals and alloys added by the Utility Alloys update.
+ * The small, all-purpose utility metals and alloys of the Utility Alloys update, plus Industry IV's Carbon Steel (main-line metal, same part set).
  * Each metal has a full hardware set (ingot, nugget, sheet, rod, gear, bolts, spring, wire, bushing, offcuts)
  * and storage blocks, without its own full fluid/machine tier.
  */
@@ -22,7 +22,9 @@ public enum UtilityMetal {
     TITANIUM_CARBIDE("titanium_carbide", "Titanium Carbide", 0xFF3E4452, 7.0f, 10.0f, MapColor.COLOR_BLACK),
     DUCTILE_IRON("ductile_iron", "Ductile Iron", 0xFF4A5058, 5.0f, 7.0f, MapColor.COLOR_GRAY),
     GUNMETAL("gunmetal", "Gunmetal", 0xFF7A5C3E, 5.0f, 6.5f, MapColor.COLOR_BROWN),
-    STAINLESS_STEEL("stainless_steel", "Stainless Steel", 0xFFD0D8E0, 6.0f, 8.5f, MapColor.METAL);
+    STAINLESS_STEEL("stainless_steel", "Stainless Steel", 0xFFD0D8E0, 6.0f, 8.5f, MapColor.METAL),
+    /** Industry IV: the main-line metal between Titanium and Blazesteel (Vacuum Arc Remelter, Cementation Furnace, Quench & Temper Line). */
+    CARBON_STEEL("carbon_steel", "Carbon Steel", 0xFF3C4C6C, 7.0f, 9.0f, MapColor.COLOR_BLUE);
 
     public final String id;
     public final String displayName;

@@ -25,6 +25,7 @@
     "#c:plates/ductile_iron",
     "#c:plates/gunmetal",
     "#c:plates/stainless_steel",
-    "#c:plates/calloy"
+    "#c:plates/calloy",
+    "#c:plates/carbon_steel"
   ]
 }

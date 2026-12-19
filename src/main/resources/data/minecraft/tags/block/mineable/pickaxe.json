@@ -2056,6 +2056,16 @@
     "createevenmorerecipes:yellow_poured_concrete_slab",
     "createevenmorerecipes:yellow_poured_concrete_stairs",
     "createevenmorerecipes:yellow_poured_concrete_wall",
-    "createevenmorerecipes:yellow_shipping_container"
+    "createevenmorerecipes:yellow_shipping_container",
+    "createevenmorerecipes:carbon_steel_sheet_block",
+    "createevenmorerecipes:carbon_steel_rod_bundle",
+    "createevenmorerecipes:vacuum_arc_remelter",
+    "createevenmorerecipes:compressed_vacuum_arc_remelter",
+    "createevenmorerecipes:cementation_furnace",
+    "createevenmorerecipes:compressed_cementation_furnace",
+    "createevenmorerecipes:quench_temper_line",
+    "createevenmorerecipes:compressed_quench_temper_line",
+    "createevenmorerecipes:rail_mill",
+    "createevenmorerecipes:compressed_rail_mill"
   ]
 }
