@@ -113,6 +113,24 @@ public final class Industry4 {
     public static final DeferredItem<Item> SOAKED_CARBON_STEEL_BILLET =
         CreateEvenMoreRecipes.ITEMS.registerSimpleItem("soaked_carbon_steel_billet");
 
+    // ---- Chat 6: Blazesteel (Drop Forge, Plasma Arc Furnace, Casting Pit, Mass Driver)
+    /** Drop Forge: a Soaked Steel Billet struck into a dense blank. */
+    public static final DeferredItem<Item> DROP_FORGED_STEEL_BLANK = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("drop_forged_steel_blank");
+    /** Drop Forge: a Soaked Carbon Steel Billet struck into a dense blank. */
+    public static final DeferredItem<Item> DROP_FORGED_CARBON_STEEL_BLANK =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("drop_forged_carbon_steel_blank");
+    /** Plasma Arc Furnace: a Drop-Forged Steel Blank with a nitrided skin. */
+    public static final DeferredItem<Item> NITRIDED_STEEL_BLANK = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("nitrided_steel_blank");
+    /** Plasma Arc Furnace: a Drop-Forged Carbon Steel Blank with a nitrided skin. */
+    public static final DeferredItem<Item> NITRIDED_CARBON_STEEL_BLANK =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("nitrided_carbon_steel_blank");
+    /** Casting Pit: a huge Molten Carbon Steel casting. */
+    public static final DeferredItem<Item> HEAVY_CARBON_STEEL_CASTING =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("heavy_carbon_steel_casting");
+    /** Mass Driver: a Nitrided Blank impact-bonded to a Brazed Plate Pack and a Blazesteel facing. */
+    public static final DeferredItem<Item> IMPACT_BONDED_ARMOR_PLATE =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleItem("impact_bonded_armor_plate");
+
     /** Molten Carbon Steel (90 mB = 1 ingot): remelts from ingots, casts in the Slag Molds. */
     public static final OreProcessing.Slurry MOLTEN_CARBON_STEEL = OreProcessing.molten("molten_carbon_steel", 0xFF5A6E96);
 
@@ -192,6 +210,12 @@ public final class Industry4 {
             SPARK_CUT_NOZZLE, SOAKED_STEEL_BILLET, SOAKED_CARBON_STEEL_BILLET);
     }
 
+    /** The chat 6 parts of the Blazesteel forge machines, in tab order (also the JEI info page's items). */
+    public static List<DeferredItem<Item>> forgeParts() {
+        return List.of(DROP_FORGED_STEEL_BLANK, DROP_FORGED_CARBON_STEEL_BLANK, NITRIDED_STEEL_BLANK, NITRIDED_CARBON_STEEL_BLANK,
+            HEAVY_CARBON_STEEL_CASTING, IMPACT_BONDED_ARMOR_PLATE);
+    }
+
     /** The chain's intermediates and the machine parts, then the machines (base then Compressed, per kind). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
@@ -204,6 +228,8 @@ public final class Industry4 {
         for (DeferredItem<Item> part : steelLineParts())
             items.add(part.toStack());
         for (DeferredItem<Item> part : heavyParts())
+            items.add(part.toStack());
+        for (DeferredItem<Item> part : forgeParts())
             items.add(part.toStack());
         for (Industry4Kind kind : Industry4Kind.values()) {
             items.add(MACHINES.get(kind).stack());

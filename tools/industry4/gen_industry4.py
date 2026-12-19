@@ -180,6 +180,27 @@ MACHINES = {
         "Soaks _Steel_ and _Carbon Steel Ingots_ in a Superheated pit until they are hot all the way through into _Soaked Billets_.",
         "When powered from the top, with a Superheated block below",
         "Soaks up to _4 ingots_ per cycle. Without heat nothing runs and nothing is used."),
+    # ---- chat 6: Blazesteel (Titanium Casing, Blazesteel sheet blocks, Carbon Steel gears)
+    "drop_forge": (
+        "Drop Forge", BLAZE, (255, 90, 40), {"item": f"{MOD}:trip_hammer"},
+        "Drops a heavy hammer on _Soaked Billets_ in a _Forging Die Insert_, striking them into dense _Drop-Forged Blanks_.",
+        "When powered from below",
+        "Takes _2 billets_ and a die insert per run; the die is used up. Steel and Carbon Steel billets give their own blank."),
+    "plasma_arc_furnace": (
+        "Plasma Arc Furnace", BLAZE, (210, 90, 255), {"item": f"{MOD}:arc_welder"},
+        "Washes _Drop-Forged Blanks_ in a nitrogen plasma until the skin is _nitrided_ glass-hard.",
+        "When powered from the top, with a Superheated block below",
+        "Takes _Nitrogen_ from pipes; _Ammonia_ is cheaper and faster. Without heat nothing runs and nothing is used."),
+    "casting_pit": (
+        "Casting Pit", BLAZE, (255, 170, 60), {"item": f"{MOD}:casting_mechanism"},
+        "Pours _Molten Carbon Steel_ from pipes into a sand mould of a _Housing Pattern_ and _Sand Cores_, casting a _Heavy Carbon Steel Casting_.",
+        "When powered from below",
+        "Holds a big tank. The mould breaks away as _Spent Foundry Sand_."),
+    "mass_driver": (
+        "Mass Driver", BLAZE, (120, 220, 255), {"item": "create:mechanical_piston"},
+        "Accelerates a _Nitrided Blank_ down a vacuum tube into a _Brazed Plate Pack_ and a _Blazesteel Sheet_, impact-bonding an _Armor Plate_.",
+        "When powered from below, with a running Vacuum Pump beside it",
+        "Without a pump nothing runs and nothing is used."),
 }
 KINDS = list(MACHINES)
 CHAT1 = ("vacuum_arc_remelter", "cementation_furnace", "quench_temper_line", "rail_mill")
@@ -187,12 +208,14 @@ CHAT3 = ("core_oven", "sand_reclaimer", "pattern_shop_bench", "casting_conveyor"
 CHAT4_STEEL = ("wire_drawing_bench", "shot_peening_cabinet", "tube_mill", "ultrasonic_flaw_detector")
 CHAT5_TITANIUM = ("anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine")
 CHAT5_BLAZESTEEL = ("radiant_heat_wall", "soaking_pit")
+CHAT6 = ("drop_forge", "plasma_arc_furnace", "casting_pit", "mass_driver")
 HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "core_oven", "isothermal_forge",
-          "radiant_heat_wall", "soaking_pit")
+          "radiant_heat_wall", "soaking_pit", "plasma_arc_furnace")
 # Industry4Kind.tankMb > 0
 TANKED = ("vacuum_arc_remelter", "quench_temper_line", "edge_grinder", "wire_rope_walk", "case_hardening_bath", "gun_barrel_drill",
           "core_oven", "sand_reclaimer", "casting_conveyor", "drill_press", "wire_drawing_bench", "tube_mill",
-          "ultrasonic_flaw_detector", "isothermal_forge", "anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine")
+          "ultrasonic_flaw_detector", "isothermal_forge", "anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine",
+          "plasma_arc_furnace", "casting_pit")
 # kind -> (recipe dir, JEI title)
 RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Remelting"),
                 "cementation_furnace": ("cementation", "Cementation"),
@@ -219,7 +242,11 @@ RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Reme
                 "plate_heat_exchanger": ("plate_stacking", "Plate Stacking"),
                 "electrical_discharge_machine": ("spark_erosion", "Spark Erosion"),
                 "radiant_heat_wall": ("radiant_heating", "Radiant Heating"),
-                "soaking_pit": ("soaking", "Soaking")}
+                "soaking_pit": ("soaking", "Soaking"),
+                "drop_forge": ("drop_forging", "Drop Forging"),
+                "plasma_arc_furnace": ("plasma_nitriding", "Plasma Nitriding"),
+                "casting_pit": ("pit_casting", "Pit Casting"),
+                "mass_driver": ("mass_driving", "Mass Driving")}
 # chat 2: the part 2 of which go into the kind's Compressed twin (instead of the bolts the chat 1 twins take)
 SIGNATURE = {"rebar_mill": "case_hardened_gear", "spring_coiler": "heavy_coil_spring", "edge_grinder": "carbon_steel_saw_blade",
              "wire_rope_walk": "wire_rope", "case_hardening_bath": "case_hardened_bearing_race",
@@ -227,7 +254,9 @@ SIGNATURE = {"rebar_mill": "case_hardened_gear", "spring_coiler": "heavy_coil_sp
              "shot_peening_cabinet": "peened_steel_gear", "tube_mill": "steel_tube", "ultrasonic_flaw_detector": "certified_steel_tube",
              "isothermal_forge": "titanium_forging", "anodizing_bath": "anodized_titanium_sheet",
              "plate_heat_exchanger": "stacked_plate_pack", "electrical_discharge_machine": "forging_die_insert",
-             "radiant_heat_wall": "brazed_plate_pack", "soaking_pit": "soaked_carbon_steel_billet"} | {k: "machined_cast_iron_housing" for k in CHAT3}
+             "radiant_heat_wall": "brazed_plate_pack", "soaking_pit": "soaked_carbon_steel_billet",
+             "drop_forge": "drop_forged_carbon_steel_blank", "plasma_arc_furnace": "nitrided_carbon_steel_blank",
+             "casting_pit": "heavy_carbon_steel_casting", "mass_driver": "impact_bonded_armor_plate"} | {k: "machined_cast_iron_housing" for k in CHAT3}
 # Industry IV chat 2 parts: id -> name
 PARTS = {"rebar": "Rebar", "heavy_coil_spring": "Heavy Coil Spring", "carbon_steel_blade": "Carbon Steel Blade",
          "carbon_steel_saw_blade": "Carbon Steel Saw Blade", "wire_rope": "Wire Rope", "case_hardened_gear": "Case-Hardened Gear",
@@ -246,6 +275,10 @@ HEAVY_PARTS = {"anodized_titanium_sheet": "Anodized Titanium Sheet", "anodized_t
                "stacked_plate_pack": "Stacked Plate Pack", "brazed_plate_pack": "Brazed Plate Pack",
                "forging_die_insert": "Forging Die Insert", "spark_cut_nozzle": "Spark-Cut Nozzle",
                "soaked_steel_billet": "Soaked Steel Billet", "soaked_carbon_steel_billet": "Soaked Carbon Steel Billet"}
+# Industry IV chat 6 parts (Blazesteel forge machines): id -> name
+FORGE_PARTS = {"drop_forged_steel_blank": "Drop-Forged Steel Blank", "drop_forged_carbon_steel_blank": "Drop-Forged Carbon Steel Blank",
+               "nitrided_steel_blank": "Nitrided Steel Blank", "nitrided_carbon_steel_blank": "Nitrided Carbon Steel Blank",
+               "heavy_carbon_steel_casting": "Heavy Carbon Steel Casting", "impact_bonded_armor_plate": "Impact-Bonded Armor Plate"}
 # UtilityMetal ids (utility_alloys/materials/UtilityMetal.java): rods and springs of each, gated/ tags for all of them
 UTILITY_METALS = ("wrought_iron", "pewter", "babbitt_metal", "brazing_alloy", "silicon_bronze", "spring_steel", "tool_steel",
                   "ferrosilicon", "nichrome", "invar", "constantan", "titanium_carbide", "ductile_iron", "gunmetal",
@@ -454,6 +487,35 @@ def machine_models(kind_id: str):
                             box([5, 9, 10], [6, 12, 11], "#casing", name="ingot_a"),
                             box([7, 9, 10], [8, 12, 11], "#casing", name="ingot_b"),
                             box([9, 9, 10], [10, 12, 11], "#casing", name="ingot_c")],
+            # an anvil block under two guide columns with a heavy hammer head hung on top
+            "drop_forge": [box([4, 5, 4], [12, 7, 12], "#casing", name="anvil"),
+                           box([6, 7, 6], [10, 8, 10], "#panel", name="die"),
+                           box([3, 7, 3], [5, 13, 5], "#casing", name="column_a"),
+                           box([11, 7, 11], [13, 13, 13], "#casing", name="column_b"),
+                           box([5, 10, 5], [11, 13, 11], "#panel", name="hammer"),
+                           box([7, 13, 7], [9, 14, 9], "#casing", name="lug")],
+            # a domed furnace shell with a plasma torch in the roof and a glowing hearth
+            "plasma_arc_furnace": [box([3, 5, 3], [13, 6, 13], "#casing", name="hearth"),
+                                   box([4, 6, 4], [12, 9, 12], "#panel", name="plasma"),
+                                   box([3, 9, 3], [13, 11, 13], "#casing", name="dome_lower"),
+                                   box([5, 11, 5], [11, 12, 11], "#casing", name="dome_upper"),
+                                   box([7, 12, 7], [9, 14, 9], "#panel", name="torch"),
+                                   box([13, 7, 7], [16, 9, 9], "#casing", name="gas_port")],
+            # a wide open sand pit with a pouring spout and a pattern box in it
+            "casting_pit": [box([2, 5, 2], [14, 6, 14], "#casing", name="floor"),
+                            box([2, 6, 2], [14, 8, 3], "#casing", name="wall_n"),
+                            box([2, 6, 13], [14, 8, 14], "#casing", name="wall_s"),
+                            box([2, 6, 3], [3, 8, 13], "#casing", name="wall_w"),
+                            box([13, 6, 3], [14, 8, 13], "#casing", name="wall_e"),
+                            box([3, 6, 3], [13, 7, 13], "#panel", name="sand"),
+                            box([5, 7, 5], [11, 8, 11], "#casing", name="mould"),
+                            box([7, 8, 1], [9, 10, 5], "#panel", name="spout")],
+            # a long launch tube on two stands, ringed with accelerator coils, ending in a target block
+            "mass_driver": [box([2, 5, 3], [4, 8, 13], "#casing", name="stand_w"),
+                            box([12, 5, 3], [14, 8, 13], "#casing", name="stand_e"),
+                            box([4, 8, 7], [12, 10, 9], "#casing", name="tube")]
+                           + [box([x, 7, 6], [x + 1, 11, 10], "#panel", name=f"coil{i}") for i, x in enumerate((5, 7, 9, 11))]
+                           + [box([12, 6, 5], [14, 12, 11], "#panel", name="target")],
         }[kind_id]
         if compressed:
             for i, (x, z) in enumerate([(0.5, 0.5), (14.5, 0.5), (0.5, 14.5), (14.5, 14.5)]):
@@ -491,7 +553,7 @@ def machines():
         machine_textures(kind_id, casing_ramp, accent)
         machine_models(kind_id)
         metal = ("titanium" if kind_id in ("vacuum_arc_remelter", "isothermal_forge") + CHAT5_TITANIUM
-                 else "blazesteel" if kind_id in CHAT5_BLAZESTEEL else "cast_iron" if kind_id in CHAT3
+                 else "blazesteel" if kind_id in CHAT5_BLAZESTEEL + CHAT6 else "cast_iron" if kind_id in CHAT3
                  else "steel" if kind_id in CHAT4_STEEL else "carbon_steel")
         gear_metal = "carbon_steel" if metal == "blazesteel" else metal  # no Blazesteel gear exists
         for compressed in (False, True):
@@ -516,7 +578,7 @@ def machines():
                 # are Titanium machines like the Remelter; the Rail Mill and every later kind need Carbon Steel.
                 metal_base = ("cast_iron" if kind_id in CHAT3 else "steel" if kind_id in CHAT4_STEEL
                               else "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" or kind_id == "isothermal_forge"
-                              or kind_id in CHAT5_TITANIUM else "blazesteel" if kind_id in CHAT5_BLAZESTEEL else "carbon_steel")
+                              or kind_id in CHAT5_TITANIUM else "blazesteel" if kind_id in CHAT5_BLAZESTEEL + CHAT6 else "carbon_steel")
                 casing = ("create:brass_casing" if kind_id in CHAT3 else m("steel_casing") if kind_id in CHAT4_STEEL
                           else m("titanium_casing"))
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
@@ -623,6 +685,7 @@ def parts():
     cast_parts()
     steel_parts()
     heavy_parts()
+    forge_parts()
     # The Formwork's rebar slot (FormworkBlockEntity.REBAR) takes a Steel Rod or a Rebar.
     write_json(DATA / "tags" / "item" / "rebar.json", {"replace": False, "values": [f"#{MOD}:gated/rods/steel", m("rebar")]})
 
@@ -815,6 +878,72 @@ def heavy_parts():
         LANG[f"item.{MOD}.{i}"] = name
 
 
+def forge_parts():
+    """Chat 6 parts: drop-forged and nitrided blanks, the heavy casting and the armor plate."""
+    from PIL import Image
+
+    def blank(ramp_, nitrided):
+        img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        px = img.load()
+        for y in range(5, 12):  # a squat block, struck dense: flat top, a little flash on the sides
+            for x in range(3, 13):
+                px[x, y] = _blend(ramp_, max(0.0, min(1.0, 0.5 + 0.4 * (7.5 - x - (y - 8)) / 12)))
+        for x in range(3, 13):
+            px[x, 5] = _blend(ramp_, 0.95)
+            px[x, 11] = _blend(ramp_, 0.2)
+        for x, y in ((2, 8), (13, 7), (2, 9), (13, 8)):  # forging flash
+            px[x, y] = _blend(ramp_, 0.45)
+        for x, y in ((5, 7), (6, 7), (9, 9), (10, 9)):  # hammer dents
+            px[x, y] = _blend(ramp_, 0.1)
+        if nitrided:  # the glass-hard violet-blue skin along every edge
+            skin = [(24, 18, 64, 255), (110, 90, 214, 255), (170, 210, 255, 255)]
+            for x in range(3, 13):
+                px[x, 5], px[x, 6], px[x, 11] = skin[2], skin[1], skin[0]
+            for y in range(5, 12):
+                px[3, y] = skin[1]
+                px[12, y] = skin[1]
+        return img
+
+    save_texture("item/drop_forged_steel_blank", blank(STEEL, False))
+    save_texture("item/drop_forged_carbon_steel_blank", blank(CARBON, False))
+    save_texture("item/nitrided_steel_blank", blank(STEEL, True))
+    save_texture("item/nitrided_carbon_steel_blank", blank(CARBON, True))
+
+    cast = Image.new("RGBA", (16, 16), (0, 0, 0, 0))  # a big rough casting with two risers on top and a runner on the side
+    px = cast.load()
+    for y in range(4, 14):
+        for x in range(2, 14):
+            light = 0.5 + 0.35 * (7.5 - x - (y - 8)) / 14
+            if (x * 7 + y * 11) % 6 == 0:
+                light -= 0.16  # the rough sand-cast skin
+            px[x, y] = _blend(CARBON, max(0.0, min(1.0, light)))
+    for x in (5, 6, 10, 11):
+        for y in (2, 3):
+            px[x, y] = _blend(CARBON, 0.4)
+    for x in (14, 15):
+        px[x, 8] = px[x, 9] = _blend(CARBON, 0.3)
+    for y in range(4, 14):
+        px[2, y] = _blend(CARBON, 0.9)
+    save_texture("item/heavy_carbon_steel_casting", cast)
+
+    plate = Image.new("RGBA", (16, 16), (0, 0, 0, 0))  # a layered plate seen edge-on: Blazesteel face, brazed seam, nitrided core
+    px = plate.load()
+    for x in range(1, 15):
+        for y in range(4, 8):
+            px[x, y] = _blend(BLAZE, max(0.0, min(1.0, 0.45 + 0.35 * (7.5 - x) / 14 + (7 - y) * 0.06)))
+        px[x, 8] = (214, 168, 70, 255) if (x + 8) % 3 else (250, 220, 130, 255)
+        for y in range(9, 12):
+            px[x, y] = _blend(CARBON, max(0.0, min(1.0, 0.45 + 0.35 * (7.5 - x) / 14)))
+        px[x, 12] = (110, 90, 214, 255)
+        px[x, 13] = (170, 210, 255, 255) if x % 2 else (24, 18, 64, 255)
+    for x, y in ((3, 6), (8, 5), (12, 7), (6, 10), (10, 10)):  # the impact ripples
+        px[x, y] = (255, 226, 150, 255)
+    save_texture("item/impact_bonded_armor_plate", plate)
+    for i, name in FORGE_PARTS.items():
+        write_json(ASSETS / "models" / "item" / f"{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}})
+        LANG[f"item.{MOD}.{i}"] = name
+
+
 # ---------------------------------------------------------------- recipes
 
 def proc(rtype, ingredients, results, time=None, heat=None):
@@ -867,7 +996,7 @@ def machine_recipes():
             "metal_girder": (tag("c:plates/iron") + item("create:andesite_alloy"), [out("create:metal_girder", 4)], 60, None),
             "steel_girder": (tag(f"{MOD}:gated/plates/steel", 2) + tag(steel, 2), [out(m("steel_girder"))], 100, None),
         },
-    } | chat2_recipes() | chat3_recipes() | chat4_recipes() | chat5_recipes()
+    } | chat2_recipes() | chat3_recipes() | chat4_recipes() | chat5_recipes() | chat6_recipes()
 
 
 def cooled(entries, name, ings, res, time, fluids, heat=None):
@@ -994,6 +1123,26 @@ def chat5_recipes():
     return {"anodizing": anodize, "plate_stacking": stack, "spark_erosion": spark, "radiant_heating": radiant, "soaking": soak}
 
 
+def chat6_recipes():
+    """Blazesteel forge machines (Drop Forge, Plasma Arc Furnace, Casting Pit, Mass Driver). Every product is a new part no
+    Salvager price or Fabrication ratio knows, 1:1 or fewer in metal, and nothing gives metal back. Nothing consumes a
+    Blazesteel Blend or Crystal (only a Blazesteel Sheet in the Mass Driver)."""
+    soaked_s, soaked_c, die = m("soaked_steel_billet"), m("soaked_carbon_steel_billet"), m("forging_die_insert")
+    blank_s, blank_c = m("drop_forged_steel_blank"), m("drop_forged_carbon_steel_blank")
+    nitrided_s, nitrided_c = m("nitrided_steel_blank"), m("nitrided_carbon_steel_blank")
+    forge = {"drop_forged_steel_blank": (item(soaked_s, 2) + item(die), [out(blank_s, 2)], 200, None),
+             "drop_forged_carbon_steel_blank": (item(soaked_c, 2) + item(die), [out(blank_c, 2)], 280, None)}
+    plasma = {}
+    gases = ((m("nitrogen"), 50, 1.0), (m("ammonia"), 25, 0.6))
+    cooled(plasma, "nitrided_steel_blank", item(blank_s), [out(nitrided_s)], 300, gases, "superheated")
+    cooled(plasma, "nitrided_carbon_steel_blank", item(blank_c), [out(nitrided_c)], 400, gases, "superheated")
+    pit = {"heavy_carbon_steel_casting": (item(m("housing_pattern")) + item(m("sand_core"), 2) + fluid(m("molten_carbon_steel"), 810),
+                                          [out(m("heavy_carbon_steel_casting")), out(m("spent_foundry_sand"), 2)], 240, None)}
+    driver = {"impact_bonded_armor_plate": (item(nitrided_c) + item(m("brazed_plate_pack")) + g("plates", "blazesteel"),
+                                            [out(m("impact_bonded_armor_plate"))], 400, None)}
+    return {"drop_forging": forge, "plasma_nitriding": plasma, "pit_casting": pit, "mass_driving": driver}
+
+
 def check_inputs():
     """Every tag and item a recipe here names exists (a typo would only show as an empty JEI slot)."""
     missing = []
@@ -1006,7 +1155,7 @@ def check_inputs():
                         missing.append(ing["tag"])
             for r in res:
                 ns, path = r["id"].split(":")
-                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and path not in HEAVY_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
+                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and path not in HEAVY_PARTS and path not in FORGE_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
                     missing.append(r["id"])
     if missing:
         sys.exit("gen_industry4: missing tags/items: " + ", ".join(sorted(set(missing))))
@@ -1103,6 +1252,16 @@ def advancements():
         ["forging_die_insert", "spark_cut_nozzle"], parent="certified")
     adv("soaked", "soaked_carbon_steel_billet", "Heat Soaked", "Soak a Steel or Carbon Steel Ingot through in a Soaking Pit.",
         ["soaked_steel_billet", "soaked_carbon_steel_billet"], parent="carbon_steel")
+
+    # chat 6: Blazesteel forge machines
+    adv("drop_forged", "drop_forged_carbon_steel_blank", "Heavy Metal", "Strike a Soaked Billet into a blank in a Drop Forge.",
+        ["drop_forged_steel_blank", "drop_forged_carbon_steel_blank"], parent="soaked")
+    adv("nitrided", "nitrided_carbon_steel_blank", "Case Closed", "Nitride a Drop-Forged Blank in a Plasma Arc Furnace.",
+        ["nitrided_steel_blank", "nitrided_carbon_steel_blank"], parent="drop_forged")
+    adv("heavy_casting", "heavy_carbon_steel_casting", "Pour One Out", "Cast a Heavy Carbon Steel Casting in a Casting Pit.",
+        ["heavy_carbon_steel_casting"], parent="carbon_steel")
+    adv("armor_plate", "impact_bonded_armor_plate", "Hypervelocity", "Impact-bond an Armor Plate in a Mass Driver.",
+        ["impact_bonded_armor_plate"], parent="nitrided", frame="goal")
 
 
 # ---------------------------------------------------------------- JEI info
@@ -1240,6 +1399,27 @@ def info5():
         "Industry IV machines.")
 
 
+def info6():
+    LANG[f"{MOD}.info.industry4.drop_forge"] = (
+        "The Drop Forge strikes 2 Soaked Steel Billets (10 s) or 2 Soaked Carbon Steel Billets (14 s) in a Forging Die Insert "
+        "into 2 Drop-Forged Blanks. The die is used up, so one insert makes 2 blanks; up to 2 runs per cycle, times at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.plasma_arc_furnace"] = (
+        "The Plasma Arc Furnace needs Superheated heat below. It nitrides a Drop-Forged Steel Blank (15 s) or Carbon Steel Blank "
+        "(20 s) with 50 mB of Nitrogen, or with 25 mB of Ammonia in three fifths of the time, into a Nitrided Blank, times at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.casting_pit"] = (
+        "The Casting Pit pours 810 mB of Molten Carbon Steel from pipes into a Housing Pattern and 2 Sand Cores, making a Heavy "
+        "Carbon Steel Casting and 2 Spent Foundry Sand in 12 s at 16 RPM. Nothing melts a casting back down.")
+    LANG[f"{MOD}.info.industry4.mass_driver"] = (
+        "The Mass Driver needs a running Vacuum Pump (32 RPM or more) beside it. It fires a Nitrided Carbon Steel Blank into a "
+        "Brazed Plate Pack and a Blazesteel Sheet, impact-bonding an Impact-Bonded Armor Plate in 20 s at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.forge_parts"] = (
+        "Parts of the Blazesteel forge machines. Soaked Billets (Soaking Pit) become Drop-Forged Blanks in the Drop Forge, which "
+        "the Plasma Arc Furnace nitrides; the Mass Driver bonds a Nitrided Carbon Steel Blank, a Brazed Plate Pack and a Blazesteel "
+        "Sheet into an Armor Plate. The Casting Pit makes the Heavy Carbon Steel Casting. Each machine's Compressed twin takes 2 "
+        "of its Carbon Steel part: Drop-Forged Carbon Steel Blank, Nitrided Carbon Steel Blank, Heavy Casting or Armor Plate. "
+        "The steel versions and the casting are for later Industry IV items.")
+
+
 def write_lang():
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang_add.py"), "-f", "-"],
                    input=json.dumps(LANG), text=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -1255,6 +1435,7 @@ def main():
     info3()
     info4()
     info5()
+    info6()
     write_lang()
     print(f"Generated Industry IV: {len(KINDS) * 2} machines, {sum(len(v) for v in machine_recipes().values())} machine recipes, "
           f"{len(LANG)} lang keys.")

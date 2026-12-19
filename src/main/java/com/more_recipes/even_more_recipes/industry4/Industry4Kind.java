@@ -64,7 +64,16 @@ public enum Industry4Kind {
     /** Blazesteel: a Superheated radiant wall that brazes Stacked Plate Packs into Brazed Plate Packs; heater below. */
     RADIANT_HEAT_WALL("radiant_heat_wall", "radiant_heating", 2, 4, 0, 4, 12, true, false, false, MapColor.COLOR_ORANGE),
     /** Blazesteel: a Superheated pit that soaks Steel and Carbon Steel Ingots into evenly hot Soaked Billets; heater below. */
-    SOAKING_PIT("soaking_pit", "soaking", 2, 4, 0, 4, 10, true, false, false, MapColor.COLOR_BLACK);
+    SOAKING_PIT("soaking_pit", "soaking", 2, 4, 0, 4, 10, true, false, false, MapColor.COLOR_BLACK),
+    // ---- Chat 6: Blazesteel (Drop Forge, Plasma Arc Furnace, Casting Pit, Mass Driver) ----
+    /** Blazesteel: drops a heavy hammer on Soaked Billets in a Forging Die Insert, making Drop-Forged Blanks. */
+    DROP_FORGE("drop_forge", "drop_forging", 2, 2, 0, 2, 20, false, false, false, MapColor.COLOR_RED),
+    /** Blazesteel: a Superheated plasma furnace that nitrides Drop-Forged Blanks under Nitrogen (or Ammonia); heater below. */
+    PLASMA_ARC_FURNACE("plasma_arc_furnace", "plasma_nitriding", 2, 2, 4000, 1, 24, true, false, false, MapColor.COLOR_MAGENTA),
+    /** Blazesteel: pours Molten Carbon Steel into a sand mould, making a Heavy Carbon Steel Casting. */
+    CASTING_PIT("casting_pit", "pit_casting", 2, 2, 4000, 1, 14, false, false, false, MapColor.COLOR_GRAY),
+    /** Blazesteel: fires a Nitrided Blank at a Brazed Plate Pack in a vacuum tube, impact-bonding an Armor Plate; needs a Vacuum Pump. */
+    MASS_DRIVER("mass_driver", "mass_driving", 3, 2, 0, 1, 32, false, true, false, MapColor.COLOR_LIGHT_BLUE);
 
     public final String id;
     public final String recipeName;

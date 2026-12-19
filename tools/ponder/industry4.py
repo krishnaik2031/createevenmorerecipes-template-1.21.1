@@ -19,6 +19,9 @@ on a Superheated Blaze Burner, turned from the top.
 titanium_line: Anodizing Bath (1,2,2), Plate Heat Exchanger (3,2,2) and Electrical Discharge Machine (5,2,2), each with a tank
 south of it (x,2,4) piped in at (x,2,3), turned from below.
 blazesteel_line: Radiant Heat Wall (1,2,2) and Soaking Pit (4,2,2) on Superheated Blaze Burners, turned from the top.
+forge_line: Drop Forge (1,2,2) turned from below; Plasma Arc Furnace (3,2,2) on a Superheated Blaze Burner, turned from the top, with a
+tank (3,2,4) piped in at (3,2,3); Casting Pit (5,2,2) with a tank (5,2,4) piped in at (5,2,3), turned from below; Vacuum Pump (7,2,2)
+and Mass Driver (8,2,2), both turned from below.
 """
 
 from gen_ponder_structures import Structure, motor, ours, pipe, tank
@@ -124,4 +127,17 @@ def blazesteel_line():
     return s
 
 
-STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing, steel_line, inspection, titanium_line, blazesteel_line]
+def forge_line():
+    s = Structure("industry4/forge_line", 9, 5, 5)
+    _from_below(s, 1, 2, ours("drop_forge"))
+    _on_burner(s, 3, 2, ours("plasma_arc_furnace"), "seething")
+    s.put(3, 1, 4, "create:andesite_casing")
+    tank(s, 3, 2, 4)
+    pipe(s, 3, 2, 3, "north", "south")
+    _tanked(s, 5, "casting_pit")
+    _from_below(s, 7, 2, ours("vacuum_pump"))
+    _from_below(s, 8, 2, ours("mass_driver"))
+    return s
+
+
+STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing, steel_line, inspection, titanium_line, blazesteel_line, forge_line]

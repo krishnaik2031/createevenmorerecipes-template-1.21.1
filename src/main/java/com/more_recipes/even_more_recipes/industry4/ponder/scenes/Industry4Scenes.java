@@ -72,6 +72,10 @@ public final class Industry4Scenes {
         helper.forComponents(ids(Industry4Kind.RADIANT_HEAT_WALL, Industry4Kind.SOAKING_PIT))
             .addStoryBoard("industry4/blazesteel_line", Industry4Scenes::blazesteelLine, IndustryPonderTags.INDUSTRY,
                 AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.forComponents(ids(Industry4Kind.DROP_FORGE, Industry4Kind.PLASMA_ARC_FURNACE, Industry4Kind.CASTING_PIT,
+                Industry4Kind.MASS_DRIVER))
+            .addStoryBoard("industry4/forge_line", Industry4Scenes::forgeLine, IndustryPonderTags.INDUSTRY,
+                AllCreatePonderTags.KINETIC_APPLIANCES);
     }
 
     private static List<ResourceLocation> ids(Industry4Kind... kinds) {
@@ -723,6 +727,108 @@ public final class Industry4Scenes {
             .colored(PonderPalette.BLUE)
             .pointAt(util.vector().topOf(pit))
             .text("Two of the machine's own part go into its Compressed twin: Brazed Plate Packs or Soaked Carbon Steel Billets.");
+        scene.idle(120);
+        scene.markAsFinished();
+    }
+
+    public static void forgeLine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("industry4/forge_line", "Drop Forge, Plasma Arc Furnace, Casting Pit and Mass Driver");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos forge = util.grid().at(1, 2, 2);
+        BlockPos furnace = util.grid().at(3, 2, 2);
+        BlockPos pit = util.grid().at(5, 2, 2);
+        BlockPos driver = util.grid().at(8, 2, 2);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 2, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 0, 2, 1, 2, 2), 32);
+        input(scene, forge, 0, ours("soaked_carbon_steel_billet", 2));
+        input(scene, forge, 1, ours("forging_die_insert", 1));
+        machineState(scene, forge, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(forge))
+            .text("The Drop Forge strikes 2 Soaked Steel or Carbon Steel Billets in a Forging Die Insert into 2 Drop-Forged Blanks. The die is used up.");
+        scene.idle(140);
+        input(scene, forge, 0, ItemStack.EMPTY);
+        input(scene, forge, 1, ItemStack.EMPTY);
+        output(scene, forge, 0, ours("drop_forged_carbon_steel_blank", 2));
+        scene.effects().indicateSuccess(forge);
+
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 4, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 2, 2, 3, 4, 2), 32);
+        tank(scene, util.grid().at(3, 2, 4), fluid("nitrogen", 8000));
+        setInputFluid(scene, furnace, fluid("nitrogen", 1000));
+        input(scene, furnace, 0, ours("drop_forged_carbon_steel_blank", 1));
+        machineState(scene, furnace, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(furnace))
+            .text("The Plasma Arc Furnace stands on Superheated heat and is turned from the top. It nitrides a Drop-Forged Blank with 50 mB of Nitrogen, or 25 mB of Ammonia, the faster, from pipes.");
+        scene.idle(140);
+        input(scene, furnace, 0, ItemStack.EMPTY);
+        output(scene, furnace, 0, ours("nitrided_carbon_steel_blank", 1));
+        scene.effects().indicateSuccess(furnace);
+
+        scene.world().showSection(util.select().fromTo(5, 1, 2, 5, 2, 4), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(5, 0, 2, 5, 2, 2), 32);
+        tank(scene, util.grid().at(5, 2, 4), fluid("molten_carbon_steel", 8000));
+        setInputFluid(scene, pit, fluid("molten_carbon_steel", 1000));
+        input(scene, pit, 0, ours("housing_pattern", 1));
+        input(scene, pit, 1, ours("sand_core", 2));
+        machineState(scene, pit, State.RUNNING);
+        scene.idle(15);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(pit))
+            .text("The Casting Pit pours 810 mB of Molten Carbon Steel from pipes into a Housing Pattern and 2 Sand Cores, casting a Heavy Carbon Steel Casting. The mould breaks away as Spent Foundry Sand.");
+        scene.idle(140);
+        input(scene, pit, 0, ItemStack.EMPTY);
+        input(scene, pit, 1, ItemStack.EMPTY);
+        output(scene, pit, 0, ours("heavy_carbon_steel_casting", 1));
+        output(scene, pit, 1, ours("spent_foundry_sand", 2));
+        scene.effects().indicateSuccess(pit);
+
+        scene.world().showSection(util.select().fromTo(8, 1, 2, 8, 2, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(8, 0, 2, 8, 2, 2), 32);
+        input(scene, driver, 0, ours("nitrided_carbon_steel_blank", 1));
+        input(scene, driver, 1, ours("brazed_plate_pack", 1));
+        input(scene, driver, 2, ours("blazesteel_sheet", 1));
+        machineState(scene, driver, State.NEEDS_HEAT);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().blockSurface(driver, Direction.WEST))
+            .text("The Mass Driver fires a Nitrided Carbon Steel Blank into a Brazed Plate Pack and a Blazesteel Sheet, but only with a running Vacuum Pump right beside it.");
+        scene.idle(120);
+        scene.world().showSection(util.select().fromTo(7, 1, 2, 7, 2, 2), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(7, 0, 2, 7, 2, 2), 32);
+        scene.idle(10);
+        machineState(scene, driver, State.RUNNING);
+        scene.idle(60);
+        input(scene, driver, 0, ItemStack.EMPTY);
+        input(scene, driver, 1, ItemStack.EMPTY);
+        input(scene, driver, 2, ItemStack.EMPTY);
+        output(scene, driver, 0, ours("impact_bonded_armor_plate", 1));
+        scene.effects().indicateSuccess(driver);
+        scene.idle(10);
+
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().topOf(driver))
+            .text("Two of the machine's own Carbon Steel part go into its Compressed twin: Drop-Forged Blanks, Nitrided Blanks, Heavy Castings or Armor Plates.");
         scene.idle(120);
         scene.markAsFinished();
     }

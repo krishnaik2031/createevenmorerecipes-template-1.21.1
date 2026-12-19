@@ -46,7 +46,11 @@
               "createevenmorerecipes:compressed_plate_heat_exchanger",
               "createevenmorerecipes:compressed_electrical_discharge_machine",
               "createevenmorerecipes:compressed_radiant_heat_wall",
-              "createevenmorerecipes:compressed_soaking_pit"
+              "createevenmorerecipes:compressed_soaking_pit",
+              "createevenmorerecipes:compressed_drop_forge",
+              "createevenmorerecipes:compressed_plasma_arc_furnace",
+              "createevenmorerecipes:compressed_casting_pit",
+              "createevenmorerecipes:compressed_mass_driver"
             ]
           }
         ]
