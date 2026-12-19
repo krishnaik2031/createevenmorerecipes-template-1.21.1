@@ -3,6 +3,8 @@
 ## Planning updates
 The user loves extra content: when planning an update (not for bug fixes or one-line edits), suggest extras that would make the features better (e.g. for a new heater: tiers, a compressed version) and favour 15 features over 5, even if it means more work. Optimize performance.
 
+Do not split big updates across sequential chats: that workflow is Claude-only (`guide/workflow.md`). Plan and build the whole update in this session.
+
 ## Models, subagents and workspaces
 - **Planning:** Hydrogen. Neon only for large cross-system updates, mixin design against Create internals, and final review of large merges.
 - **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays `GEMINI.md`, guide sections, the brief and the review.
