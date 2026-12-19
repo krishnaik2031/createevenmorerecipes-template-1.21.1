@@ -21,7 +21,7 @@ public final class HardwarePonderTags {
     /** Every item with a Hardware scene: add new ones here as well as in {@link HardwarePonderScenes}. */
     public static final String[] HARDWARE_ITEMS = {
         "coil_winder", "compressed_coil_winder", "parallel_coil_winder", "routed_coil_winder",
-        "bronze_bearing_kit", "steel_bearing_kit", "steel_gearset", "hardened_gearset", "fortified_steel_bearing_kit", "fortified_steel_gearset", "spring_loader",
+        "bronze_bearing_kit", "steel_bearing_kit", "steel_gearset", "hardened_gearset", "fortified_steel_bearing_kit", "fortified_steel_gearset", "carbon_steel_bearing_kit", "carbon_steel_gearset", "spring_loader",
         "advanced_spring_loader",
         "nail_gun", "rivet_gun", "bolt_driver",
         "plate_die", "frame_die", "shell_die", "rail_die",

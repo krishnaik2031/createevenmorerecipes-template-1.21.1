@@ -44,6 +44,9 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     public static final int MAX_STAGE = 3;
     public static final float THERMAL_BOOST = 1.5f;
     public static final float THERMAL_STRESS = 2f;
+    /** A Carbon Steel Saw Blade fitted to a Saw and Drill Extension (Industry IV): boost and stress both x1.25. */
+    public static final float BLADE_BOOST = 1.25f;
+    public static final float BLADE_STRESS = 1.25f;
 
     /** The host this extension offered to at the last refresh (server), to withdraw the offer when it leaves. */
     private @Nullable BlockPos offeredTo;
@@ -55,6 +58,8 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     private int clutchCap = MAX_STAGE;
     private boolean awardedHooked;
     private boolean awardedFull;
+    /** A Carbon Steel Saw Blade is fitted (only ever true on a Saw and Drill Extension). */
+    private boolean blade;
 
     public ExtensionBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -75,11 +80,42 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     }
 
     public float boostScale() {
-        return isThermal() ? THERMAL_BOOST : 1;
+        return (isThermal() ? THERMAL_BOOST : 1) * (blade ? BLADE_BOOST : 1);
     }
 
     public float stressScale() {
-        return isThermal() ? THERMAL_STRESS : 1;
+        return (isThermal() ? THERMAL_STRESS : 1) * (blade ? BLADE_STRESS : 1);
+    }
+
+    public boolean hasBlade() {
+        return blade;
+    }
+
+    /** True while a blade can still be fitted: a Saw and Drill Extension without one. */
+    public boolean canFitBlade() {
+        return kind() == ExtensionKind.CUTTER && !blade;
+    }
+
+    /** Server: fits or takes out the blade and re-reads the stress and the offer to the host. */
+    public void setBlade(boolean fitted) {
+        if (blade == fitted)
+            return;
+        blade = fitted;
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            restress();
+            refreshHost();
+            sendData();
+        }
+    }
+
+    /** Broken or picked up: the fitted blade drops. */
+    @Override
+    public void destroy() {
+        super.destroy();
+        if (blade && level != null && !level.isClientSide)
+            net.minecraft.world.level.block.Block.popResource(level, worldPosition,
+                new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.industry4.Industry4.CARBON_STEEL_SAW_BLADE.get()));
     }
 
     public Direction facing() {
@@ -256,12 +292,15 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.putInt("ClutchCap", clutchCap);
+        if (blade)
+            tag.putBoolean("Blade", true);
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         clutchCap = tag.contains("ClutchCap") ? tag.getInt("ClutchCap") : MAX_STAGE;
+        blade = tag.getBoolean("Blade");
     }
 
     /** Comparator and Display Source: 0 when stopped or unattached, else 5 / 10 / 15 by stage. */
@@ -305,6 +344,9 @@ public class ExtensionBlockEntity extends KineticBlockEntity {
         CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.speedup",
             host.getBlockState().getBlock().getName(), Lubrications.formatFactor(boost()))
             .withStyle(ChatFormatting.GRAY)).forGoggles(tooltip);
+        if (blade)
+            CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.blade")
+                .withStyle(ChatFormatting.AQUA)).forGoggles(tooltip);
         if (kind() == ExtensionKind.CRUSHER)
             CreateLang.builder().add(Component.translatable("tooltip.createevenmorerecipes.extension.chance",
                 Lubrications.formatFactor(Math.min(MachineBuffs.CHANCE_CAP, MachineBuffs.chanceShare(boost()))))

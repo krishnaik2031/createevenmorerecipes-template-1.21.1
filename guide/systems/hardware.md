@@ -17,25 +17,25 @@
 - New parts: `74-90`, 1.8 KB
 - Fabrication tables: `91-94`, 0.6 KB
 - Coil Winder tiers: `95-98`, 0.2 KB
-- Machine Upgrades: `110-127`, 2.0 KB
-  - Flywheel (Foundry F9a).: `129-129`, 1.8 KB
-- Nail Guns: `136-140`, 0.4 KB
-- Repairs (Dies, Hobs, Meshes): `149-168`, 1.6 KB
-- Part storage blocks: `169-179`, 1.0 KB
-- "Used in" tooltips: `184-192`, 1.0 KB
-- Required parts (this mod's own recipes; replaced in place): `193-196`, 0.3 KB
-- Generator run order: `203-227`, 2.5 KB
-- Hardware recipe generator: `228-233`, 1.3 KB
-  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `234-252`, 3.0 KB
-  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `253-264`, 1.6 KB
-  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `272-281`, 0.6 KB
-  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `282-292`, 1.2 KB
-- Ponder: `293-301`, 2.6 KB
-- JEI: `302-305`, 0.4 KB
-- Testing: `306-309`, 0.3 KB
-- Not checked in game: `310-320`, 1.4 KB
-  - Tuning Crystal effects (Quartz Q3): `321-326`, 1.0 KB
-- Hardware & Fasteners Expansion: `327-330`, 0.3 KB
+- Machine Upgrades: `110-129`, 2.3 KB
+  - Flywheel (Foundry F9a).: `131-131`, 1.8 KB
+- Nail Guns: `138-142`, 0.4 KB
+- Repairs (Dies, Hobs, Meshes): `151-170`, 1.6 KB
+- Part storage blocks: `171-181`, 1.0 KB
+- "Used in" tooltips: `186-194`, 1.0 KB
+- Required parts (this mod's own recipes; replaced in place): `195-198`, 0.3 KB
+- Generator run order: `205-229`, 2.5 KB
+- Hardware recipe generator: `230-235`, 1.3 KB
+  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `236-254`, 3.0 KB
+  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `255-266`, 1.6 KB
+  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `274-283`, 0.6 KB
+  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `284-294`, 1.2 KB
+- Ponder: `295-303`, 2.6 KB
+- JEI: `304-307`, 0.4 KB
+- Testing: `308-311`, 0.3 KB
+- Not checked in game: `312-322`, 1.4 KB
+  - Tuning Crystal effects (Quartz Q3): `323-328`, 1.0 KB
+- Hardware & Fasteners Expansion: `329-332`, 0.3 KB
 <!-- /contents -->
 
 Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushings, bearings, offcuts) real uses: 8 new parts, the Coil Winder tiers, Machine Upgrades, Nail Guns, repairs, part storage blocks, "Used in" tooltips, hardware recipe alternatives, mechanism routes and required parts in this mod's own recipes. Package `hardware/` (holder `Hardware`, client `hardware/client/HardwareClient`, JEI `compat/jei/HardwareJEI` + `CoilingCategory`, Ponder `hardware/ponder/`). Keep this file up to date when changing the system. Status: built and merged; **not checked in game** (see the last section).
@@ -115,10 +115,12 @@ Package `hardware/upgrade/`: `MachineUpgrades` (holder, seven items, the right-c
 |---|---|---|---|
 | `bronze_bearing_kit` | BEARING | stress x0.85 | 4 Bronze Bushings + Bronze Plate + Andesite Casing |
 | `steel_bearing_kit` | BEARING | stress x0.70 | Bronze Bearing Kit + 4 Steel Ball Bearings + Steel Plate |
+| `carbon_steel_bearing_kit` | BEARING | stress x0.48 | Titanium Bearing Kit + 4 Case-Hardened Bearing Races + Carbon Steel Plate (`tools/industry4/gen_carbon_steel_decor.py`) |
 | `fortified_steel_bearing_kit` | BEARING | stress x0.62 | Steel Bearing Kit + 4 Fortified Steel Bushings + Fortified Steel Sheet (`tools/fortified/gen_fortified_decor.py`) |
 | `steel_gearset` | GEARSET | speed x1.5, stress x1.25 | `PGP`/` B `/`PGP`: 2 `c:gears/steel`, 4 `c:plates/steel`, Steel Ball Bearing |
 | `hardened_gearset` | GEARSET | speed x2.0, stress x1.25 | Steel Gearset + 4 `c:gears/hardened_steel` |
 | `fortified_steel_gearset` | GEARSET | speed x2.25, stress x1.20 | Hardened Gearset + 2 Fortified Steel Gears + 2 Fortified Steel Bolts (`gen_fortified_decor.py`) |
+| `carbon_steel_gearset` | GEARSET | speed x2.75, stress x1.10 | Titanium Gearset + 2 Case-Hardened Gears + 2 Carbon Steel Bolts (`gen_carbon_steel_decor.py`) |
 | `spring_loader` | LOADER | every 8 ticks pushes up to 16 items from the output slots into the handler on the stored face | 4 `c:springs/iron` + Chute + Andesite Casing |
 | `advanced_spring_loader` | LOADER | pushes up to 64 and pulls up to 16 per 8 ticks from the handler on the opposite face into the inputs | Spring Loader + 2 `c:springs/steel` + Brass Gear + Brass Casing |
 | `flywheel_upgrade` | FLYWHEEL | when the shaft stops (speed 0) the machine keeps working at its last speed for 100 ticks (5 s); the momentum refills after 200 ticks (10 s) of continuous running | `PBP`/` F `/`PBP`: 4 `c:plates/cast_iron`, 2 Bronze Bushings (no bronze bushing tag exists: the item), `create:flywheel` |

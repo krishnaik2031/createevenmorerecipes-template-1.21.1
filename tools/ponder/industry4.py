@@ -140,4 +140,25 @@ def forge_line():
     return s
 
 
-STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing, steel_line, inspection, titanium_line, blazesteel_line, forge_line]
+def decor():
+    """Chat 7: a motor (1,0,1) under two shafts (1,1,1) and (1,2,1) (the scene encases the upper one), a Carbon Steel Casing
+    (3,1,1), a door (5,1,1) and, in the row at z = 3, plating, slab, stairs, catwalk, grating, bars and lamp."""
+    s = Structure("industry4/decor", 7, 3, 5)
+    motor(s, 1, 0, 1, "up")
+    s.put(1, 1, 1, "create:shaft", axis="y")
+    s.put(1, 2, 1, "create:shaft", axis="y")
+    s.put(3, 1, 1, ours("carbon_steel_casing"))
+    for half in ("lower", "upper"):
+        s.put(5, 1 if half == "lower" else 2, 1, ours("carbon_steel_door"), facing="south", half=half, hinge="left",
+              open=False, powered=False)
+    s.put(0, 1, 3, ours("carbon_steel_plating"))
+    s.put(1, 1, 3, ours("carbon_steel_plating_slab"), type="bottom", waterlogged=False)
+    s.put(2, 1, 3, ours("carbon_steel_plating_stairs"), facing="east", half="bottom", shape="straight", waterlogged=False)
+    s.put(3, 1, 3, ours("carbon_steel_catwalk"))
+    s.put(4, 1, 3, ours("carbon_steel_grating"))
+    s.put(5, 1, 3, ours("carbon_steel_bars"), north=False, south=False, east=False, west=False, waterlogged=False)
+    s.put(6, 1, 3, ours("carbon_steel_lamp"))
+    return s
+
+
+STRUCTURES = [chain, mills, fluid_machines, foundry_line, finishing, steel_line, inspection, titanium_line, blazesteel_line, forge_line, decor]

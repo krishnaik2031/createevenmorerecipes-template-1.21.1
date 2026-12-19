@@ -1263,6 +1263,13 @@ def advancements():
     adv("armor_plate", "impact_bonded_armor_plate", "Hypervelocity", "Impact-bond an Armor Plate in a Mass Driver.",
         ["impact_bonded_armor_plate"], parent="nitrided", frame="goal")
 
+    # chat 7: decor, upgrades (their blocks and recipes: gen_carbon_steel_decor.py) and the frame tiers (gen_industry3_assets.py)
+    adv("carbon_decor", "carbon_steel_casing", "Blued Finish", "Craft Carbon Steel Casing or industrial decor (plating, grating, catwalk, bars, door, lamp).",
+        ["carbon_steel_casing", "carbon_steel_plating", "carbon_steel_grating", "carbon_steel_catwalk", "carbon_steel_bars",
+         "carbon_steel_door", "carbon_steel_lamp"], parent="carbon_steel")
+    adv("carbon_upgrade", "carbon_steel_gearset", "Case Hardened Drive", "Craft a Carbon Steel Bearing Kit or Gearset for your Workshop machines.",
+        ["carbon_steel_bearing_kit", "carbon_steel_gearset"], parent="case_hardened", frame="goal")
+
 
 # ---------------------------------------------------------------- JEI info
 
@@ -1369,7 +1376,8 @@ def info4():
         "Parts of the Steel line and the Isothermal Forge. Fine Steel Wire (Wire Drawing Bench), Peened Steel Gear (Shot Peening "
         "Cabinet), Steel Tube (Tube Mill), Certified Steel Tube (Ultrasonic Flaw Detector) and Titanium Forging (Isothermal "
         "Forge) go 2 at a time into the Compressed twin of the machine that makes them. Peened Steel Spring, Titanium Tube and the "
-        "Certified Cast Iron Housing and Titanium Forging are for later Industry IV machines.")
+        "Certified Cast Iron Housing are spare parts no recipe uses yet; the Certified Titanium Forging goes into the special "
+        "segments of Titanium framework machines.")
 
 
 def info5():
@@ -1395,8 +1403,8 @@ def info5():
         "(Plate Heat Exchanger), which the Radiant Heat Wall brazes into a Brazed Plate Pack. The Electrical Discharge Machine "
         "erodes Forging Die Inserts and Spark-Cut Nozzles, and the Soaking Pit makes Soaked Billets. Anodized Titanium Sheet, "
         "Stacked Plate Pack, Forging Die Insert, Brazed Plate Pack and Soaked Carbon Steel Billet go 2 at a time into the "
-        "Compressed twin of the machine that makes them. Anodized Tube, Spark-Cut Nozzle and Soaked Steel Billet are for later "
-        "Industry IV machines.")
+        "Compressed twin of the machine that makes them. Anodized Tube, Spark-Cut Nozzle and Soaked Steel Billet are spare parts no "
+        "recipe uses yet.")
 
 
 def info6():
@@ -1417,7 +1425,8 @@ def info6():
         "the Plasma Arc Furnace nitrides; the Mass Driver bonds a Nitrided Carbon Steel Blank, a Brazed Plate Pack and a Blazesteel "
         "Sheet into an Armor Plate. The Casting Pit makes the Heavy Carbon Steel Casting. Each machine's Compressed twin takes 2 "
         "of its Carbon Steel part: Drop-Forged Carbon Steel Blank, Nitrided Carbon Steel Blank, Heavy Casting or Armor Plate. "
-        "The steel versions and the casting are for later Industry IV items.")
+        "The Heavy Casting is the body part and the Armor Plate the special part of Carbon Steel framework segments (Industry III); "
+        "the Steel blanks are spare parts no recipe uses yet.")
 
 
 def write_lang():

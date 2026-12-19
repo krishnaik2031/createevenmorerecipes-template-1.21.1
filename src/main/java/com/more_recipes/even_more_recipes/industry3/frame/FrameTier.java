@@ -1,9 +1,9 @@
 package com.more_recipes.even_more_recipes.industry3.frame;
 
 /**
- * The three segment tiers of a framework machine. Each has its own hard cap per structure, a body weight and the number
+ * The five segment tiers of a framework machine. Each has its own hard cap per structure, a body weight and the number
  * of special requirements one special segment counts for. Ids: {@code <id>_body}, {@code compressed_<id>_body},
- * {@code cast_iron_<id>_body} (and {@code _special}).
+ * {@code cast_iron_<id>_body}, {@code titanium_<id>_body}, {@code carbon_steel_<id>_body} (and {@code _special}).
  */
 public enum FrameTier {
     /** Steel: the base tier. */
@@ -11,7 +11,11 @@ public enum FrameTier {
     /** Compressed (Blazesteel). */
     COMPRESSED("compressed_", 32, 4, 2, 64),
     /** Cast Iron: fewer, much heavier segments, and a longer run cycle. */
-    CAST_IRON("cast_iron_", 24, 8, 3, 128);
+    CAST_IRON("cast_iron_", 24, 8, 3, 128),
+    /** Titanium (Industry IV): a lighter, cheaper step between Compressed and the heavy tiers. */
+    TITANIUM("titanium_", 24, 6, 2, 96),
+    /** Carbon Steel (Industry IV): the heaviest segments, with the longest run cycle. */
+    CARBON_STEEL("carbon_steel_", 20, 12, 4, 192);
 
     private final String prefix;
     private final int cap;

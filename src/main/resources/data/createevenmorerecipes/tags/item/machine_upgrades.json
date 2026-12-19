@@ -14,6 +14,8 @@
     "createevenmorerecipes:invar_stabilizer",
     "createevenmorerecipes:carbide_cutting_tip",
     "createevenmorerecipes:fortified_steel_bearing_kit",
-    "createevenmorerecipes:fortified_steel_gearset"
+    "createevenmorerecipes:fortified_steel_gearset",
+    "createevenmorerecipes:carbon_steel_bearing_kit",
+    "createevenmorerecipes:carbon_steel_gearset"
   ]
 }

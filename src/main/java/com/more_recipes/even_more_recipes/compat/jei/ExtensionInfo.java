@@ -31,6 +31,9 @@ final class ExtensionInfo {
             else if (kind == ExtensionKind.CRUSHER)
                 registration.addItemStackInfo(entry.item().toStack(), general1, general2, general3,
                     Component.translatable(KEY + "crusher"));
+            else if (kind == ExtensionKind.CUTTER)
+                registration.addItemStackInfo(entry.item().toStack(), general1, general2, general3,
+                    Component.translatable(KEY + "cutter"));
             else
                 registration.addItemStackInfo(entry.item().toStack(), general1, general2, general3);
         }

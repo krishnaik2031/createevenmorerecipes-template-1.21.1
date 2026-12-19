@@ -2,7 +2,9 @@ package com.more_recipes.even_more_recipes.compat.jei;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgrades;
 import com.more_recipes.even_more_recipes.industry4.Industry4;
+import com.more_recipes.even_more_recipes.industry4.decor.CarbonSteelDecor;
 import com.more_recipes.even_more_recipes.industry4.Industry4Kind;
 import com.more_recipes.even_more_recipes.utility_alloys.materials.UtilityMetal;
 import com.more_recipes.even_more_recipes.utility_alloys.materials.UtilityMetals;
@@ -43,6 +45,13 @@ final class Industry4JEI {
             Component.translatable(KEY + "heavy_parts"));
         registration.addItemStackInfo(Industry4.forgeParts().stream().map(part -> part.toStack()).toList(),
             Component.translatable(KEY + "forge_parts"));
+        registration.addItemStackInfo(List.of(MachineUpgrades.CARBON_BEARING_KIT.toStack(), MachineUpgrades.CARBON_GEARSET.toStack()),
+            Component.translatable(KEY + "upgrades"));
+        registration.addItemStackInfo(CarbonSteelDecor.CARBON_STEEL_CASING.toStack(), Component.translatable(KEY + "casing"));
+        registration.addItemStackInfo(List.of(CarbonSteelDecor.CARBON_STEEL_PLATING.toStack(), CarbonSteelDecor.CARBON_STEEL_GRATING.toStack(),
+                CarbonSteelDecor.CARBON_STEEL_CATWALK.toStack(), CarbonSteelDecor.CARBON_STEEL_BARS.toStack(),
+                CarbonSteelDecor.CARBON_STEEL_DOOR_ITEM.toStack(), CarbonSteelDecor.CARBON_STEEL_LAMP.toStack()),
+            Component.translatable(KEY + "decor"));
     }
 
     private Industry4JEI() {}

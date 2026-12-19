@@ -95,6 +95,8 @@ public final class Frames {
                 case STEEL -> properties(MapColor.METAL, 4f);
                 case COMPRESSED -> properties(MapColor.COLOR_BLACK, 6f);
                 case CAST_IRON -> properties(MapColor.COLOR_GRAY, 7f);
+                case TITANIUM -> properties(MapColor.COLOR_LIGHT_GRAY, 7f);
+                case CARBON_STEEL -> properties(MapColor.COLOR_BLUE, 8f);
             });
         SEGMENTS.put(id, block);
         SEGMENT_ITEMS.put(id, CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block));

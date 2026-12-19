@@ -181,6 +181,8 @@
     "createevenmorerecipes:black_glossy_tile_stairs",
     "createevenmorerecipes:ptfe_tile_stairs",
     "createevenmorerecipes:fortified_steel_plating_stairs",
-    "createevenmorerecipes:fortified_steel_catwalk_stairs"
+    "createevenmorerecipes:fortified_steel_catwalk_stairs",
+    "createevenmorerecipes:carbon_steel_plating_stairs",
+    "createevenmorerecipes:carbon_steel_catwalk_stairs"
   ]
 }

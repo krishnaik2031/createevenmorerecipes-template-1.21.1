@@ -8,6 +8,15 @@ import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import com.more_recipes.even_more_recipes.industry4.Industry4;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -60,6 +69,38 @@ public class ExtensionBlock extends DirectionalKineticBlock implements IBE<Exten
         }
         // No host nearby (or sneaking): Create's normal directional placement (turns towards a neighbouring shaft).
         return super.getStateForPlacement(context);
+    }
+
+    /** A Carbon Steel Saw Blade fits a Saw and Drill Extension (Industry IV); the item is used up. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        if (kind != ExtensionKind.CUTTER || !stack.is(Industry4.CARBON_STEEL_SAW_BLADE.get()))
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        ExtensionBlockEntity extension = at(level, pos);
+        if (extension == null || !extension.canFitBlade())
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!level.isClientSide) {
+            extension.setBlade(true);
+            if (!player.getAbilities().instabuild)
+                stack.shrink(1);
+            level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.5f, 1.4f);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Sneak + empty hand takes the blade back out. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        ExtensionBlockEntity extension = kind == ExtensionKind.CUTTER && player.isShiftKeyDown() ? at(level, pos) : null;
+        if (extension == null || !extension.hasBlade())
+            return super.useWithoutItem(state, level, pos, player, hit);
+        if (!level.isClientSide) {
+            extension.setBlade(false);
+            player.getInventory().placeItemBackInInventory(new ItemStack(Industry4.CARBON_STEEL_SAW_BLADE.get()));
+            level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, 1.0f);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

@@ -179,6 +179,7 @@
     "createevenmorerecipes:black_painted_planks_slab",
     "createevenmorerecipes:black_glossy_tile_slab",
     "createevenmorerecipes:ptfe_tile_slab",
-    "createevenmorerecipes:fortified_steel_plating_slab"
+    "createevenmorerecipes:fortified_steel_plating_slab",
+    "createevenmorerecipes:carbon_steel_plating_slab"
   ]
 }

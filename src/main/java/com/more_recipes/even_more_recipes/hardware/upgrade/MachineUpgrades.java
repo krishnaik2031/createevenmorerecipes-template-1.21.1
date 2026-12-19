@@ -41,6 +41,8 @@ public final class MachineUpgrades {
     public static final DeferredItem<MachineUpgradeItem> FORTIFIED_BEARING_KIT = upgrade("fortified_steel_bearing_kit", Kind.BEARING, 1, 0.62f, 0, false);
     /** Stress x0.55. */
     public static final DeferredItem<MachineUpgradeItem> TITANIUM_BEARING_KIT = upgrade("titanium_bearing_kit", Kind.BEARING, 1, 0.55f, 0, false);
+    /** Carbon Steel (Industry IV, above Titanium): stress x0.48. */
+    public static final DeferredItem<MachineUpgradeItem> CARBON_BEARING_KIT = upgrade("carbon_steel_bearing_kit", Kind.BEARING, 1, 0.48f, 0, false);
     /** Speed x1.25, stress x0.85. */
     public static final DeferredItem<MachineUpgradeItem> INVAR_STABILIZER = upgrade("invar_stabilizer", Kind.GEARSET, 1.25f, 0.85f, 0, false);
     /** Speed x1.5, stress x1.25. */
@@ -51,6 +53,8 @@ public final class MachineUpgrades {
     public static final DeferredItem<MachineUpgradeItem> FORTIFIED_GEARSET = upgrade("fortified_steel_gearset", Kind.GEARSET, 2.25f, 1.20f, 0, false);
     /** Speed x2.5, stress x1.15. */
     public static final DeferredItem<MachineUpgradeItem> TITANIUM_GEARSET = upgrade("titanium_gearset", Kind.GEARSET, 2.5f, 1.15f, 0, false);
+    /** Carbon Steel (Industry IV, above Titanium): speed x2.75, stress x1.10. */
+    public static final DeferredItem<MachineUpgradeItem> CARBON_GEARSET = upgrade("carbon_steel_gearset", Kind.GEARSET, 2.75f, 1.10f, 0, false);
     /** Speed x3.0, stress x1.15. */
     public static final DeferredItem<MachineUpgradeItem> CARBIDE_CUTTING_TIP = upgrade("carbide_cutting_tip", Kind.GEARSET, 3.0f, 1.15f, 0, false);
     /** Pushes 16 items per 8 ticks. */
@@ -87,11 +91,13 @@ public final class MachineUpgrades {
         items.add(STEEL_BEARING_KIT.toStack());
         items.add(FORTIFIED_BEARING_KIT.toStack());
         items.add(TITANIUM_BEARING_KIT.toStack());
+        items.add(CARBON_BEARING_KIT.toStack());
         items.add(INVAR_STABILIZER.toStack());
         items.add(STEEL_GEARSET.toStack());
         items.add(HARDENED_GEARSET.toStack());
         items.add(FORTIFIED_GEARSET.toStack());
         items.add(TITANIUM_GEARSET.toStack());
+        items.add(CARBON_GEARSET.toStack());
         items.add(CARBIDE_CUTTING_TIP.toStack());
         items.add(SPRING_LOADER.toStack());
         items.add(SPRING_STEEL_LOADER.toStack());

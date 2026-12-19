@@ -51,6 +51,15 @@ def texture(path, base, acc, kind, tier):
         d.rectangle([2, 2, 13, 13], outline=(*shade(base, -20), 255))
         for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
             d.point((x, y), fill=(0xC8, 0xD4, 0xE0, 255))
+    elif tier == "titanium":  # pale violet rim, bolts at the edge midpoints
+        d.rectangle([1, 1, 14, 14], outline=(0xB8, 0xA8, 0xE0, 255))
+        for x, y in ((7, 2), (7, 13), (2, 7), (13, 7)):
+            d.point((x, y), fill=(0xF0, 0xEC, 0xFF, 255))
+    elif tier == "carbon_steel":  # blue-black base, cyan double rim, bright corner studs
+        d.rectangle([1, 1, 14, 14], outline=(0x40, 0xC8, 0xE8, 255))
+        d.rectangle([2, 2, 13, 13], outline=(0x20, 0x70, 0x90, 255))
+        for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+            d.point((x, y), fill=(0xE8, 0xFC, 0xFF, 255))
     if kind == "body":
         for y in (5, 8, 11):
             d.line([(3, y), (12, y)], fill=(*shade(base, -22), 255))
@@ -131,22 +140,27 @@ SHAPE_TEXT = {"TOWER": "Segments stack straight up on the controller.",
               "HALL": "Segments spread over a flat layer around the controller."}
 GOGGLES = {}
 
-# (tier, id prefix, name prefix, base colour, weight, cap, special value): mirrors industry3/frame/FrameTier.java
-TIERS = [("steel", "", "", (0x80, 0x88, 0x94), 1, 16, 1),
-         ("compressed", "compressed_", "Compressed ", (0x36, 0x3A, 0x42), 4, 32, 2),
-         ("cast_iron", "cast_iron_", "Cast Iron ", (0x4A, 0x44, 0x48), 8, 24, 3)]
-TIER_METAL = {"steel": "Steel", "compressed": "Blazesteel", "cast_iron": "Cast Iron"}
+# (tier, id prefix, name prefix, base colour, weight, cap, special value, max runs): mirrors industry3/frame/FrameTier.java
+TIERS = [("steel", "", "", (0x80, 0x88, 0x94), 1, 16, 1, 64),
+         ("compressed", "compressed_", "Compressed ", (0x36, 0x3A, 0x42), 4, 32, 2, 64),
+         ("cast_iron", "cast_iron_", "Cast Iron ", (0x4A, 0x44, 0x48), 8, 24, 3, 128),
+         ("titanium", "titanium_", "Titanium ", (0x7C, 0x76, 0x92), 6, 24, 2, 96),
+         ("carbon_steel", "carbon_steel_", "Carbon Steel ", (0x2C, 0x38, 0x52), 12, 20, 4, 192)]
+TIER_METAL = {"steel": "Steel", "compressed": "Blazesteel", "cast_iron": "Cast Iron", "titanium": "Titanium", "carbon_steel": "Carbon Steel"}
 CAST_SHEET = {"item": f"{MOD}:cast_iron_sheet_block"}
-
+TITANIUM_SHEET = {"item": f"{MOD}:titanium_sheet_block"}
+HEAVY_CASTING = {"item": f"{MOD}:heavy_carbon_steel_casting"}
+ARMOR_PLATE = {"item": f"{MOD}:impact_bonded_armor_plate"}
+FORGING = {"item": f"{MOD}:certified_titanium_forging"}
 for m in MACHINES:
     acc = accent(m["id"])
     mid = m["id"]
     block(f"{mid}_controller", f"{m['name']} Controller",
           f"Controller of the {m['name']}. {m['info']} {SHAPE_TEXT[m['shape']]}", (0x6A, 0x72, 0x7E), acc, "front", controller=True)
-    for tier, prefix, cname, base, weight, cap, special in TIERS:
+    for tier, prefix, cname, base, weight, cap, special, runs in TIERS:
         block(f"{prefix}{mid}_body", f"{cname}{m['body']} Segment",
               f"Adds throughput to the {m['name']}: weight {weight} (more runs per cycle and bigger tanks). "
-              f"{TIER_METAL[tier]} tier: at most {cap} per structure.", base, acc, "body", tier)
+              f"{TIER_METAL[tier]} tier: at most {cap} per structure, up to {runs} runs per cycle.", base, acc, "body", tier)
         block(f"{prefix}{mid}_special", f"{cname}{m['special']} Segment",
               f"Unlocks the key recipes of the {m['name']} (counts {special} towards a recipe's special requirement).",
               base, acc, "special", tier)
@@ -159,6 +173,15 @@ for m in MACHINES:
     for part in ("body", "special"):
         shapeless(f"cast_iron_{mid}_{part}", [{"item": f"{MOD}:compressed_{mid}_{part}"}, CAST_SHEET,
                                               gate("plates", "cast_iron"), gate("plates", "cast_iron")])
+    # Industry IV: Titanium rides on the Steel segment, Carbon Steel on the Compressed one plus a heavy part
+    shapeless(f"titanium_{mid}_body", [{"item": f"{MOD}:{mid}_body"}, TITANIUM_SHEET,
+                                       gate("plates", "titanium"), gate("plates", "titanium")])
+    shapeless(f"titanium_{mid}_special", [{"item": f"{MOD}:{mid}_special"}, FORGING,
+                                          gate("plates", "titanium"), gate("plates", "titanium")])
+    shapeless(f"carbon_steel_{mid}_body", [{"item": f"{MOD}:compressed_{mid}_body"}, HEAVY_CASTING,
+                                           gate("plates", "carbon_steel"), gate("plates", "carbon_steel")])
+    shapeless(f"carbon_steel_{mid}_special", [{"item": f"{MOD}:compressed_{mid}_special"}, ARMOR_PLATE,
+                                              gate("plates", "carbon_steel"), gate("plates", "carbon_steel")])
 
 block("relief_hatch", "Relief Hatch", "Joins any framework structure. When the machine stalls on full output for 10 seconds it vents its output fluids, so it never jams for good.",
       (0x8A, 0x78, 0x66), (0xFF, 0xA0, 0x30), "relief")
@@ -322,11 +345,11 @@ for m in MACHINES:
             {"condition": "minecraft:block_state_property", "block": f"{MOD}:{cid}"}]}}},
         "requirements": [["placed"]]})
 
-for tier, prefix, cname, _b, weight, cap, special in TIERS[1:]:
+for tier, prefix, cname, _b, weight, cap, special, runs in TIERS[1:]:
     key = f"advancements.{MOD}.industry.frame_tier_{tier}"
     metal = TIER_METAL[tier]
     lang[key + ".title"] = f"{cname}Framework"
-    lang[key + ".description"] = f"Place a {metal}-tier segment on a framework machine: weight {weight} per body segment, up to {cap} per structure."
+    lang[key + ".description"] = f"Place a {metal}-tier segment on a framework machine: weight {weight} per body segment, up to {cap} per structure, up to {runs} runs per cycle."
     write_json(DATA / f"advancement/industry/frame_tier_{tier}.json", {
         "display": {"icon": {"id": f"{MOD}:{prefix}{MACHINES[0]['id']}_body"}, "title": {"translate": key + ".title"},
                     "description": {"translate": key + ".description"}, "frame": "goal", "show_toast": True,
@@ -352,7 +375,7 @@ lang.update({
     f"{MOD}.frame.jei.machine": "Machine: %s",
     f"{MOD}.frame.jei.weight": "Needs weight %s",
     f"{MOD}.frame.jei.special": "Needs %s special segment(s)",
-    f"{MOD}.frame.jei.runs": "Each cycle runs up to 'weight' times (max 64, or 128 with a Cast Iron segment)",
+    f"{MOD}.frame.jei.runs": "Each cycle runs up to 'weight' times (max 64; 96 with a Titanium segment, 128 Cast Iron, 192 Carbon Steel)",
     f"{MOD}.display_source.frame_controller.running": "Running %s%%",
     f"{MOD}.display_source.frame_controller.stalled": "Stalled: output full",
     f"{MOD}.display_source.frame_controller.needs_heat": "Needs more heat",
@@ -367,7 +390,7 @@ lang.update({
 })
 for m in MACHINES:
     lang[f"{MOD}.info.frame.{m['id']}"] = (
-        f"{m['info']} {SHAPE_TEXT[m['shape']]} {m['body']} segments add throughput (weight 1, Compressed 4, Cast Iron 8; at most 16 Steel / 32 Compressed / 24 Cast Iron per structure). "
+        f"{m['info']} {SHAPE_TEXT[m['shape']]} {m['body']} segments add throughput (weight 1, Compressed 4, Cast Iron 8, Titanium 6, Carbon Steel 12; at most 16 Steel / 32 Compressed / 24 Cast Iron / 24 Titanium / 20 Carbon Steel per structure). "
         f"{m['special']} segments unlock the key recipes. Heat comes from a burner below the controller, a Smokestack column above adds draft, "
         f"and a Control Console beside it takes a redstone signal to slow or pause the machine.")
 lang[f"{MOD}.info.frame.casing"] = "Insulated Casing and Glass Roof join a framework structure like segments but add no weight and count for nothing: they only let you wrap a machine in a roof or walls without breaking the scan. At most 64 are walked per structure."

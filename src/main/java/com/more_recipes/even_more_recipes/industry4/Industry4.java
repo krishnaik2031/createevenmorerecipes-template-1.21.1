@@ -167,10 +167,13 @@ public final class Industry4 {
     }
 
     /** Called from {@code CreateEvenMoreRecipes} after {@code Workshop.register}: loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        com.more_recipes.even_more_recipes.industry4.decor.CarbonSteelDecor.init();
+    }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress impacts and the Workshop machine Display Source. */
     public static void commonSetup() {
+        com.more_recipes.even_more_recipes.industry4.decor.CarbonSteelDecor.commonSetup();
         for (Industry4Kind kind : Industry4Kind.values()) {
             WorkshopMachines.stress(MACHINES.get(kind).block(), kind.stress, false);
             WorkshopMachines.stress(COMPRESSED.get(kind).block(), kind.stress, true);
@@ -231,6 +234,7 @@ public final class Industry4 {
             items.add(part.toStack());
         for (DeferredItem<Item> part : forgeParts())
             items.add(part.toStack());
+        items.addAll(com.more_recipes.even_more_recipes.industry4.decor.CarbonSteelDecor.tabItems());
         for (Industry4Kind kind : Industry4Kind.values()) {
             items.add(MACHINES.get(kind).stack());
             items.add(COMPRESSED.get(kind).stack());

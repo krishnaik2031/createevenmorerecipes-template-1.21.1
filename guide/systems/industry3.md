@@ -4,7 +4,7 @@ Package `industry3/frame/`. 18 machines, each a Controller plus Steel, Blazestee
 
 ## Framework
 - `FrameMachine.ALL`: the 18 machines (id, name, shape, body/special names, info). The generator parses the `new FrameMachine(...)` lines by regex, so keep the format. Shapes: TOWER (segments stack up from the controller), LINE (a straight line behind it), HALL (a flat rectangle/area).
-- Tiers (`FrameTier`, mirrored in the generator's `TIERS`): Steel cap 16 / weight 1 / special counts 1; Compressed cap 32 / weight 4 / special 2; Cast Iron cap 24 / weight 8 / special 3. A cycle does `min(weight, maxRuns)` runs: `MAX_RUNS=64`, or 128 when the structure has any Cast Iron segment (`Structure.maxRuns()`). Block ids `<id>_body|special`, `compressed_<id>_...`, `cast_iron_<id>_...`. Cast Iron recipe: the Compressed segment + Cast Iron Sheet Block + 2 gated Cast Iron plates (Thermal gate kept through the Compressed input).
+- Tiers (`FrameTier`, mirrored in the generator's `TIERS`): Steel cap 16 / weight 1 / special counts 1; Compressed cap 32 / weight 4 / special 2; Cast Iron cap 24 / weight 8 / special 3 (128 runs); Titanium cap 24 / weight 6 / special 2 (96 runs); Carbon Steel cap 20 / weight 12 / special 4 (192 runs; Industry IV chat 7). A cycle does `min(weight, maxRuns)` runs: `MAX_RUNS=64`, or the highest `maxRuns` of any tier present (`Structure.maxRuns`, stored in the synced Structure array). Block ids `<id>_body|special`, `compressed_<id>_...`, `cast_iron_<id>_...`, `titanium_<id>_...`, `carbon_steel_<id>_...`. Cast Iron recipe: the Compressed segment + Cast Iron Sheet Block + 2 gated Cast Iron plates (Thermal gate kept through the Compressed input); Titanium and Carbon Steel recipes are in `industry4.md` (Chat 7). A non-Steel tier counts as 'compressed' for the Smokestack draft.
 - Casings: `insulated_casing` and `glass_roof` (role CASING, weigh nothing, count for nothing): they only let a scan walk through (at most `CASING_CAP=64` per scan) so a machine can be wrapped. Glass Roof is translucent.
 - Goggles show what a blocked recipe needs vs has (`needWeight`/`needSpecial`, synced).
 - Tank capacity is 8000 + 2000 * weight mB. Slots: 4 input, 18 output.
@@ -23,10 +23,10 @@ Industry III-B: the Paper Mill Line makes Cellulose Pulp and Black Liquor (`Indu
 Recipes are Steel-gated (`gated/{plates,ingots}/steel`) and the controller contains a Thermal Mechanism. No recipe produces metal (pickling only turns weathered copper into a copper block).
 
 ## Generator
-`tools/industry3/gen_industry3_assets.py` writes all 109 blocks' assets, crafting and frame recipes, advancements (one per machine plus `frame_tier_compressed` / `frame_tier_cast_iron`), lang and the item/pickaxe tag entries (sorted, idempotent). Never hand-edit those files.
+`tools/industry3/gen_industry3_assets.py` writes all 202 blocks' assets, crafting and frame recipes, advancements (one per machine plus `frame_tier_compressed` / `_cast_iron` / `_titanium` / `_carbon_steel`), lang and the item/pickaxe tag entries (sorted, idempotent). Never hand-edit those files.
 
 ## Deferred
 Checking visuals in game.
 
 ## Ponder
-Three scenes, one per shape, in `industry3/ponder/scenes/FrameScenes` (`industry3_tower`, `industry3_line`, `industry3_hall`), registered on every controller and segment of that shape (the Line scene also on the Control Console and Relief Hatch) in the `infrastructure` tag. Structures: `tools/ponder/industry3.py`; text numbered by `tools/gen_ponder_lang.py`. The scene text quotes the caps (16 Steel, 32 Compressed, Compressed counts 4, 10 s vent, 64 runs); update it with `FrameMachine`.
+Three scenes, one per shape, in `industry3/ponder/scenes/FrameScenes` (`industry3_tower`, `industry3_line`, `industry3_hall`), registered on every controller and segment of that shape (the Line scene also on the Control Console and Relief Hatch) in the `infrastructure` tag. Structures: `tools/ponder/industry3.py`; text numbered by `tools/gen_ponder_lang.py`. The scene text quotes the caps (16 Steel, 32 Compressed, 24 Cast Iron, 24 Titanium, 20 Carbon Steel, their weights and run limits, 10 s vent); update it with `FrameMachine`.

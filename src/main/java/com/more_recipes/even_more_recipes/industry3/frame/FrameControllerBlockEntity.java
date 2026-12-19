@@ -47,11 +47,11 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <li>the shape decides where it looks: TOWER straight up, LINE straight behind the controller, HALL over the flat
  * layer in every horizontal direction;</li>
  * <li>at most {@link FrameTier#cap()} segments of each {@link FrameTier} count (16 Steel, 32 Compressed, 24 Cast
- * Iron: the hard cap);</li>
- * <li>BODY segments add throughput weight (Steel 1, Compressed 4, Cast Iron 8); SPECIAL
+ * Iron, 24 Titanium, 20 Carbon Steel: the hard cap);</li>
+ * <li>BODY segments add throughput weight (Steel 1, Compressed 4, Cast Iron 8, Titanium 6, Carbon Steel 12); SPECIAL
  * segments are counted for recipes that need them; a Relief Hatch vents a stalled machine.</li>
  * </ul>
- * Weight sets how many runs happen per cycle (at most 64, or 128 with a Cast Iron segment) and the buffer sizes. Heat is
+ * Weight sets how many runs happen per cycle (at most 64, or the highest {@link FrameTier#maxRuns()} of a tier present: 96 Titanium, 128 Cast Iron, 192 Carbon Steel) and the buffer sizes. Heat is
  * read from the block below, a Smokestack column above the structure adds draft, and a Control Console beside the
  * controller throttles or pauses it by redstone.
  */
@@ -67,12 +67,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     public static final int CASING_CAP = 64;
 
     /** What a scan found. */
-    public record Structure(int weight, int bodies, int specials, int segments, boolean relief, boolean compressed, boolean castIron, BlockPos top) {
-        /** Most runs of a recipe in one cycle. */
-        public int maxRuns() {
-            return castIron ? FrameTier.CAST_IRON.maxRuns() : FrameMachine.MAX_RUNS;
-        }
-    }
+    public record Structure(int weight, int bodies, int specials, int segments, boolean relief, boolean compressed, int maxRuns, BlockPos top) {}
 
     private final FrameMachine machine;
     public final ItemStackHandler inputInv;
@@ -106,7 +101,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     public FrameControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrameMachine machine) {
         super(type, pos, state);
         this.machine = machine;
-        structure = new Structure(0, 0, 0, 0, false, false, false, pos);
+        structure = new Structure(0, 0, 0, 0, false, false, FrameMachine.MAX_RUNS, pos);
         setLazyTickRate(20);
         inputInv = new ItemStackHandler(INPUT_SLOTS) {
             @Override
@@ -286,9 +281,14 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             for (Direction dir : next)
                 queue.add(pos.relative(dir));
         }
-        Structure found = new Structure(weight, bodies, specials, segments, relief,
-            tierCount[FrameTier.COMPRESSED.ordinal()] + tierCount[FrameTier.CAST_IRON.ordinal()] > 0,
-            tierCount[FrameTier.CAST_IRON.ordinal()] > 0, top);
+        boolean upgraded = false;
+        int maxRuns = FrameMachine.MAX_RUNS;
+        for (FrameTier t : FrameTier.values())
+            if (tierCount[t.ordinal()] > 0) {
+                upgraded |= t != FrameTier.STEEL;
+                maxRuns = Math.max(maxRuns, t.maxRuns());
+            }
+        Structure found = new Structure(weight, bodies, specials, segments, relief, upgraded, maxRuns, top);
         if (!found.equals(structure)) {
             structure = found;
             int capacity = BASE_CAPACITY + CAPACITY_PER_WEIGHT * weight;
@@ -545,7 +545,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         compound.putBoolean("HeatUltra", heat.ultra());
         compound.putIntArray("Structure", new int[] {structure.weight(), structure.bodies(), structure.specials(),
             structure.segments(), structure.relief() ? 1 : 0, structure.compressed() ? 1 : 0,
-            structure.castIron() ? 1 : 0, structure.top().getX(), structure.top().getY(), structure.top().getZ()});
+            structure.maxRuns(), structure.top().getX(), structure.top().getY(), structure.top().getZ()});
         compound.put("Input", input.writeToNBT(registries, new CompoundTag()));
         compound.put("OutputA", outputA.writeToNBT(registries, new CompoundTag()));
         compound.put("OutputB", outputB.writeToNBT(registries, new CompoundTag()));
@@ -572,7 +572,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             compound.getBoolean("HeatUltra"));
         int[] s = compound.getIntArray("Structure");
         if (s.length == 10)
-            structure = new Structure(s[0], s[1], s[2], s[3], s[4] != 0, s[5] != 0, s[6] != 0, new BlockPos(s[7], s[8], s[9]));
+            structure = new Structure(s[0], s[1], s[2], s[3], s[4] != 0, s[5] != 0, s[6] > 1 ? s[6] : s[6] == 1 ? 128 : FrameMachine.MAX_RUNS, new BlockPos(s[7], s[8], s[9]));
         int capacity = BASE_CAPACITY + CAPACITY_PER_WEIGHT * structure.weight();
         input.setCapacity(capacity);
         outputA.setCapacity(capacity);

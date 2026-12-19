@@ -190,6 +190,20 @@
     "createevenmorerecipes:steel_riveted_panel",
     "createevenmorerecipes:titanium_ribbed_panel",
     "createevenmorerecipes:steel_framed_glass",
-    "createevenmorerecipes:titanium_framed_glass"
+    "createevenmorerecipes:titanium_framed_glass",
+    "createevenmorerecipes:carbon_steel_casing",
+    "createevenmorerecipes:carbon_steel_encased_shaft",
+    "createevenmorerecipes:carbon_steel_encased_cogwheel",
+    "createevenmorerecipes:carbon_steel_encased_large_cogwheel",
+    "createevenmorerecipes:carbon_steel_plating",
+    "createevenmorerecipes:carbon_steel_plating_slab",
+    "createevenmorerecipes:carbon_steel_plating_stairs",
+    "createevenmorerecipes:carbon_steel_plating_wall",
+    "createevenmorerecipes:carbon_steel_grating",
+    "createevenmorerecipes:carbon_steel_catwalk",
+    "createevenmorerecipes:carbon_steel_catwalk_stairs",
+    "createevenmorerecipes:carbon_steel_bars",
+    "createevenmorerecipes:carbon_steel_door",
+    "createevenmorerecipes:carbon_steel_lamp"
   ]
 }
