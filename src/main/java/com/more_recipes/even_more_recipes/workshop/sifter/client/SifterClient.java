@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.sifter.client;
 
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 import com.more_recipes.even_more_recipes.workshop.sifter.SifterBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
@@ -19,6 +20,7 @@ public final class SifterClient {
 
     public static final PartialModel SIEVE = SpinningPartRenderer.partial("kinetic_sifter/sieve");
     public static final PartialModel COMPRESSED_SIEVE = SpinningPartRenderer.partial("compressed_kinetic_sifter/sieve");
+    public static final PartialModel SUPER_SIEVE = SpinningPartRenderer.partial("supercompressed_kinetic_sifter/sieve");
 
     public static final PartialModel TRAY_STRING = SpinningPartRenderer.partial("kinetic_sifter/tray_string");
     public static final PartialModel TRAY_NETTING = SpinningPartRenderer.partial("kinetic_sifter/tray_netting");
@@ -57,11 +59,13 @@ public final class SifterClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Sifters.SIFTER.type().get(), context -> new SifterRenderer(context, SIEVE));
         event.registerBlockEntityRenderer(Sifters.COMPRESSED_SIFTER.type().get(), context -> new SifterRenderer(context, COMPRESSED_SIEVE));
+        event.registerBlockEntityRenderer(SupercompressedMachines.SIFTER.type().get(), context -> new SifterRenderer(context, SUPER_SIEVE));
     }
 
     public static void registerVisuals() {
         visual(Sifters.SIFTER.type().get(), SIEVE);
         visual(Sifters.COMPRESSED_SIFTER.type().get(), COMPRESSED_SIEVE);
+        visual(SupercompressedMachines.SIFTER.type().get(), SUPER_SIEVE);
     }
 
     private static void visual(BlockEntityType<SifterBlockEntity> type, PartialModel sieve) {

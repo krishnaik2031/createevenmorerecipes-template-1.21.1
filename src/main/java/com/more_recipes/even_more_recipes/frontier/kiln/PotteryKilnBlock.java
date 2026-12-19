@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.kiln;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.mojang.serialization.MapCodec;
 import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.foundation.block.IBE;
@@ -172,10 +173,10 @@ public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<
 
     @Override
     public BlockEntityType<? extends PotteryKilnBlockEntity> getBlockEntityType() {
-        return switch (tier) {
+        return WorkshopMachines.typeOf(this, switch (tier) {
             case BASE -> PotteryKilns.KILN.type().get();
             case CALLOY -> PotteryKilns.CALLOY_KILN.type().get();
             case COMPRESSED -> PotteryKilns.COMPRESSED_KILN.type().get();
-        };
+        });
     }
 }

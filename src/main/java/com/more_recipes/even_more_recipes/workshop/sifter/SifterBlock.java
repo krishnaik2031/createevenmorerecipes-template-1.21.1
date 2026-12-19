@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.sifter;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.core.BlockPos;
@@ -31,7 +32,7 @@ public class SifterBlock extends WorkshopMachineBlock<SifterBlockEntity> {
 
     @Override
     public BlockEntityType<? extends SifterBlockEntity> getBlockEntityType() {
-        return isCompressed() ? Sifters.COMPRESSED_SIFTER.type().get() : Sifters.SIFTER.type().get();
+        return WorkshopMachines.typeOf(this, isCompressed() ? Sifters.COMPRESSED_SIFTER.type().get() : Sifters.SIFTER.type().get());
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.fermentation;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -106,6 +107,6 @@ public class FermentationVatBlock extends Block implements IBE<FermentationVatBl
 
     @Override
     public BlockEntityType<? extends FermentationVatBlockEntity> getBlockEntityType() {
-        return compressed ? FermentationVats.COMPRESSED_VAT.type().get() : FermentationVats.VAT.type().get();
+        return WorkshopMachines.typeOf(this, compressed ? FermentationVats.COMPRESSED_VAT.type().get() : FermentationVats.VAT.type().get());
     }
 }

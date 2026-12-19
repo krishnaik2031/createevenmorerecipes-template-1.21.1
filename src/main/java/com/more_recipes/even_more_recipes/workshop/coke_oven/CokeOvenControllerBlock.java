@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.coke_oven;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -144,6 +145,6 @@ public class CokeOvenControllerBlock extends HorizontalDirectionalBlock implemen
 
     @Override
     public BlockEntityType<? extends CokeOvenBlockEntity> getBlockEntityType() {
-        return CokeOvens.controller(compressed).type().get();
+        return WorkshopMachines.typeOf(this, CokeOvens.controller(compressed).type().get());
     }
 }

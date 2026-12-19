@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.supercompressed;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
@@ -104,7 +105,9 @@ public final class Supercompressed {
                 CRUSHING_WHEEL_CONTROLLER.get()).build(null));
 
     /** Called from the mod constructor: loads this class so the DeferredRegisters receive the entries above. */
-    public static void init() {}
+    public static void init() {
+        SupercompressedMachines.init();
+    }
 
     /** Inside enqueueWork: stress, like Create's, follows its config. */
     public static void commonSetup() {
@@ -112,6 +115,7 @@ public final class Supercompressed {
             () -> BlockStressValues.getImpact(AllBlocks.MILLSTONE.get()) * SupercompressedMillstoneBlock.STRESS_MULTIPLIER);
         BlockStressValues.IMPACTS.register(CRUSHING_WHEEL.get(),
             () -> BlockStressValues.getImpact(AllBlocks.CRUSHING_WHEEL.get()) * SupercompressedCrushingWheelBlock.STRESS_MULTIPLIER);
+        SupercompressedMachines.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -119,11 +123,14 @@ public final class Supercompressed {
         CompressedSpoutBlockEntity.registerCapabilities(event, SPOUT_BE.get());
         CompressedItemDrainBlockEntity.registerCapabilities(event, ITEM_DRAIN_BE.get());
         CompressedCrushingWheelControllerBlockEntity.registerCapabilities(event, CRUSHING_WHEEL_CONTROLLER_BE.get());
+        SupercompressedMachines.registerCapabilities(event);
     }
 
     /** Creative tab order: Titanium line first, then the Blazesteel line. */
     public static List<ItemStack> tabItems() {
-        return List.of(new ItemStack(MILLSTONE_ITEM.get()), new ItemStack(SPOUT_ITEM.get()),
-            new ItemStack(ITEM_DRAIN_ITEM.get()), new ItemStack(CRUSHING_WHEEL_ITEM.get()));
+        List<ItemStack> items = new ArrayList<>(List.of(new ItemStack(MILLSTONE_ITEM.get()), new ItemStack(SPOUT_ITEM.get()),
+            new ItemStack(ITEM_DRAIN_ITEM.get()), new ItemStack(CRUSHING_WHEEL_ITEM.get())));
+        items.addAll(SupercompressedMachines.tabItems());
+        return items;
     }
 }

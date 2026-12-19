@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+
 /**
  * The sizes of a {@link WorkshopMachineBlockEntity}: its inventories, tanks, runs per cycle and minimum speed. A machine
  * keeps two constants, one per tier, and passes the right one to the base constructor:
@@ -57,6 +59,16 @@ public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapaci
     public MachineLayout compressed() {
         return new MachineLayout(inputSlots, outputSlots * 2, inputTankCapacity * COMPRESSED_TANK_MULTIPLIER, outputTanks,
             outputTankCapacity * COMPRESSED_TANK_MULTIPLIER, COMPRESSED_RUNS, minRpm);
+    }
+
+    /**
+     * The Supercompressed version of a Compressed layout (this one must come from {@link #compressed()}): 4x the tank
+     * capacity and twice the batch ({@code CompressionTier.SUPER_*}); the output slots double again.
+     */
+    public MachineLayout supercompressed() {
+        return new MachineLayout(inputSlots, outputSlots * CompressionTier.SUPER_SLOT_FACTOR,
+            inputTankCapacity * CompressionTier.SUPER_TANK_FACTOR, outputTanks,
+            outputTankCapacity * CompressionTier.SUPER_TANK_FACTOR, maxRuns * CompressionTier.SUPER_BATCH_FACTOR, minRpm);
     }
 
     public boolean hasTanks() {

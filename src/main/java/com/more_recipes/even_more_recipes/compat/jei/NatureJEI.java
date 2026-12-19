@@ -26,7 +26,8 @@ public final class NatureJEI {
 
         categories.add(NatureBedCategory.create("sawmilling", com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILLING,
             com.more_recipes.even_more_recipes.nature.timber.Sawmills.SAWMILL.block().get(),
-            com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL.block().get()));
+            com.more_recipes.even_more_recipes.nature.timber.Sawmills.COMPRESSED_SAWMILL.block().get(),
+            com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines.SAWMILL.block().get()));
     }
 
     /** Info pages (stage 6). */

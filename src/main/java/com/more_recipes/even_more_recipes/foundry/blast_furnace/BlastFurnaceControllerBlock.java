@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.foundry.blast_furnace;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -160,6 +161,6 @@ public class BlastFurnaceControllerBlock extends HorizontalDirectionalBlock impl
 
     @Override
     public BlockEntityType<? extends BlastFurnaceBlockEntity> getBlockEntityType() {
-        return BlastFurnaces.controller(compressed).type().get();
+        return WorkshopMachines.typeOf(this, BlastFurnaces.controller(compressed).type().get());
     }
 }

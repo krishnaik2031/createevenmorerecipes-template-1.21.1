@@ -12,6 +12,7 @@ import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeState;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
@@ -57,7 +58,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * buffer, an item output buffer, optional fluid tanks and its own Create processing recipe type.
  * <p>
  * <b>Sizes</b> come from a {@link MachineLayout} given to the constructor (one per tier). <b>Speed</b>: progress per
- * tick is |RPM| / {@value #REFERENCE_RPM} (x{@value CompressedMachine#SPEED_MULTIPLIER} when compressed), so a
+ * tick is |RPM| / {@value #REFERENCE_RPM} (x{@value CompressedMachine#SPEED_MULTIPLIER} when compressed, x3 Supercompressed), so a
  * recipe's {@code processing_time} is its length in ticks at 16 RPM (the Millstone's scale); no progress below
  * {@link MachineLayout#minRpm()}. <b>Stall rule</b> (as the Centrifuge): a finished cycle completes a run only if ALL
  * its results fit (items and crafting remainders in the output buffer, fluids in the output tanks, each fluid going to
@@ -102,6 +103,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     // Assigned after super(): see the class comment.
     protected final boolean compressed;
+    /** NONE, COMPRESSED, or SUPER for a block registered by {@link WorkshopMachines#registerSuper}. */
+    protected final CompressionTier compressionTier;
     protected final MachineLayout layout;
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
@@ -130,9 +133,13 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     private long heldSince;
 
     protected WorkshopMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
-                                         MachineLayout layout) {
+                                         MachineLayout compressedLayout) {
         super(type, pos, state);
         this.compressed = compressed;
+        // A Supercompressed block builds its Compressed class with the Compressed flag and layout; the layout grows here.
+        this.compressionTier = WorkshopMachines.tierOf(compressed, state);
+        boolean superTier = compressionTier == CompressionTier.SUPER;
+        MachineLayout layout = superTier ? compressedLayout.supercompressed() : compressedLayout;
         this.layout = layout;
         inputInv = new ItemStackHandler(layout.inputSlots()) {
             @Override
@@ -288,7 +295,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** Progress multiplier on top of |RPM| / 16. Default: x{@value CompressedMachine#SPEED_MULTIPLIER} when compressed. */
     protected float speedMultiplier() {
-        return compressed ? SPEED_MULTIPLIER : 1;
+        return compressionTier.speedFactor();
     }
 
     /**
@@ -349,6 +356,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     @Override
     public boolean isCompressed() {
         return compressed;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public MachineLayout layout() {
@@ -771,6 +783,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         State state = state();
         Component status = statusText(state);
         tooltip.add(Component.literal("    ").append(status));
+        compressionTier.addGoggleLine(tooltip);
         if (compressed && layout.maxRuns() > 1)
             tooltip.add(Component.literal("    ").append(Component.translatable(
                 "createevenmorerecipes.workshop.batch", layout.maxRuns())).withStyle(ChatFormatting.DARK_GRAY));

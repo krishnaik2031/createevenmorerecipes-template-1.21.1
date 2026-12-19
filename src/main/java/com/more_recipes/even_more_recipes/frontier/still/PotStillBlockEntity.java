@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier.still;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -70,6 +72,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
 
     // Assigned after super(): nothing here may be needed by Create's constructor.
     private final FrontierTier tier;
+    private final CompressionTier compressionTier;
     public final FluidTank input;
     public final FluidTank outputA;
     public final FluidTank outputB;
@@ -92,11 +95,12 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     public PotStillBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, FrontierTier tier) {
         super(type, pos, state);
         this.tier = tier;
+        this.compressionTier = WorkshopMachines.tierOf(tier.isCompressed(), state);
         setLazyTickRate(10);
         int capacity = switch (tier) {
             case BASE -> TANK_CAPACITY;
             case CALLOY -> TANK_CAPACITY * 4;
-            case COMPRESSED -> COMPRESSED_TANK_CAPACITY;
+            case COMPRESSED -> COMPRESSED_TANK_CAPACITY * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_TANK_FACTOR : 1);
         };
         input = tank(capacity, true);
         outputA = tank(capacity, false);
@@ -104,7 +108,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
         int outSlots = switch (tier) {
             case BASE -> OUTPUT_SLOTS;
             case CALLOY -> 12;
-            case COMPRESSED -> COMPRESSED_OUTPUT_SLOTS;
+            case COMPRESSED -> COMPRESSED_OUTPUT_SLOTS * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_SLOT_FACTOR : 1);
         };
         outputInv = new ItemStackHandler(outSlots) {
             @Override
@@ -131,6 +135,11 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     @Override
     public boolean isCompressed() {
         return tier.isCompressed();
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return compressionTier;
     }
 
     public IFluidHandler fluidHandler() {
@@ -223,7 +232,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
             float speed = switch (tier) {
                 case BASE -> 1f;
                 case CALLOY -> 1.5f;
-                case COMPRESSED -> SPEED_MULTIPLIER;
+                case COMPRESSED -> compressionTier.speedFactor();
             };
             progress = Math.min(time, progress + speed
                 * com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.speed(level, worldPosition));
@@ -333,7 +342,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
         int max = switch (tier) {
             case BASE -> 1;
             case CALLOY -> 4;
-            case COMPRESSED -> COMPRESSED_RUNS;
+            case COMPRESSED -> COMPRESSED_RUNS * (compressionTier == CompressionTier.SUPER ? CompressionTier.SUPER_BATCH_FACTOR : 1);
         };
         while (runs < max && recipe.matchesFluid(input.getFluid())) {
             List<ItemStack> items = new ArrayList<>(recipe.rollResults(level.random));
@@ -410,6 +419,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier.addGoggleLine(tooltip);
         tooltip.add(line(Component.translatable("createevenmorerecipes.pot_still.state",
             Component.translatable("createevenmorerecipes.pot_still.state." + state().name().toLowerCase())
                 .withStyle(stateColour())), ChatFormatting.GRAY));
