@@ -32,6 +32,8 @@ PREFIXES = ("super-",)
 NO_CHANGE = {
     "compressed_mechanical_press", "compressed_mechanical_mixer", "compressed_deployer", "compressed_trip_hammer",
     "compressed_steam_hammer",
+    # The Supercompressed Coke Oven / Blast Furnace controllers sit in the Compressed shell (same bricks, valves, tag): shell parts have no stats to upgrade.
+    "compressed_coke_oven_bricks", "compressed_coke_oven_valve",
 }
 
 # Cast Iron-graded: their Supercompressed metal, Fortified Steel, does not exist yet (plan chat 5). Optional.
@@ -40,14 +42,13 @@ CAST_IRON = {
     "compressed_mercury_still", "compressed_pyrolysis_retort", "compressed_sewage_digester", "compressed_soul_still",
 }
 
-# Not built yet (chat 4 of the Supercompressed plan: the Item Vacuum and the Blast Furnace / Coke Oven multiblocks). Delete a name here when its sibling lands.
+# Not built yet: Compressed twins that appeared after the Supercompressed chats (Fluid Expansion III chat 4: Earth / Chemistry / Power
+# machines). The Item Vacuum and the Blast Furnace / Coke Oven controllers landed in chat 4 (bricks and valves are NO_CHANGE).
+# Delete a name here when its sibling lands.
 PENDING = {
-     "compressed_blast_furnace_controller", "compressed_coke_oven_bricks", "compressed_coke_oven_controller",
-     "compressed_coke_oven_valve", "compressed_item_vacuum",
-     # Fluid Expansion III chat 4 (Compressed twins of the Earth / Chemistry / Power machines)
-     "compressed_aquifer_well", "compressed_atmospheric_water_generator", "compressed_binary_cycle_turbine",
-     "compressed_geothermal_well", "compressed_heat_pump", "compressed_hydro_turbine", "compressed_ozone_generator",
-     "compressed_redox_charger", "compressed_redox_discharger",
+    "compressed_aquifer_well", "compressed_atmospheric_water_generator", "compressed_binary_cycle_turbine",
+    "compressed_geothermal_well", "compressed_heat_pump", "compressed_hydro_turbine", "compressed_ozone_generator",
+    "compressed_redox_charger", "compressed_redox_discharger",
 }
 
 FLUID_BLOCK = re.compile(
@@ -111,6 +112,12 @@ def run(ctx):
         if not rid or not rid.startswith("supercompressed_"):
             continue
         src = rid[len("super"):]
+        if rid == "supercompressed_ultra_glue":  # an item, not a machine: Ultra Glue in the middle, four Titanium Sheet Blocks
+            key = data.get("key", {})
+            if item_ids(key.get("U")) != [MOD + ":ultra_glue"] or item_ids(key.get("S")) != [SHEETS["titanium"]] \
+                    or "".join(data.get("pattern", [])).count("S") != 4:
+                ctx.error("super-recipe", "%s must be an Ultra Glue with four Titanium Sheet Blocks" % rid, file=path)
+            continue
         if src not in candidates:
             ctx.error("super-recipe", "%s upgrades %s, which is no Compressed machine with a Bronze/Steel recipe" % (rid, src),
                       file=path)
@@ -148,7 +155,7 @@ def run(ctx):
     for state in sorted(states):
         if not state.startswith("supercompressed_"):
             continue
-        if state.endswith("_controller"):
+        if state.endswith("crushing_wheel_controller"):
             continue
         if not (DATA / "loot_table/blocks" / (state + ".json")).exists():
             ctx.error("super-asset", "%s has no loot table" % state)

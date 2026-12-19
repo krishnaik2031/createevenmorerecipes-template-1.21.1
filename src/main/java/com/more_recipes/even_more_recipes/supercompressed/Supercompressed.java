@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
 import com.more_recipes.even_more_recipes.compressed_drain.CompressedItemDrainBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.crusher.CompressedCrushingWheelControllerBlockEntity;
 import com.more_recipes.even_more_recipes.compressed_kinetics.millstone.CompressedMillstoneBlockEntity;
@@ -12,7 +13,9 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 
+import com.simibubi.create.content.contraptions.glue.SuperGlueItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -104,6 +107,11 @@ public final class Supercompressed {
                     Supercompressed.CRUSHING_WHEEL_CONTROLLER_BE.get(), pos, state),
                 CRUSHING_WHEEL_CONTROLLER.get()).build(null));
 
+    /** Ultra Glue with 5x the durability (9,900 uses = 100x Create's Super Glue); a plain {@code SuperGlueItem}, so it works wherever Super Glue does. */
+    public static final int ULTRA_GLUE_DURABILITY = CreateEvenMoreRecipes.ULTRA_GLUE_DURABILITY * 5;
+    public static final DeferredItem<SuperGlueItem> ULTRA_GLUE = CreateEvenMoreRecipes.ITEMS.registerItem("supercompressed_ultra_glue",
+        SuperGlueItem::new, new Item.Properties().stacksTo(1).durability(ULTRA_GLUE_DURABILITY));
+
     /** Called from the mod constructor: loads this class so the DeferredRegisters receive the entries above. */
     public static void init() {
         SupercompressedMachines.init();
@@ -131,6 +139,8 @@ public final class Supercompressed {
         List<ItemStack> items = new ArrayList<>(List.of(new ItemStack(MILLSTONE_ITEM.get()), new ItemStack(SPOUT_ITEM.get()),
             new ItemStack(ITEM_DRAIN_ITEM.get()), new ItemStack(CRUSHING_WHEEL_ITEM.get())));
         items.addAll(SupercompressedMachines.tabItems());
+        items.add(ItemVacuums.SUPER.stack());
+        items.add(new ItemStack(ULTRA_GLUE.get()));
         return items;
     }
 }

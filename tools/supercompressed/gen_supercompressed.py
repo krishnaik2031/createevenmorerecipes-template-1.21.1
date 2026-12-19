@@ -159,6 +159,14 @@ AUTO = [
      "_1.5x as often_ (every 13 ticks instead of 20)", False),
     ("compressed_service_bay", "holds _4x_ the Compressed tanks (128,000 mB each, 256,000 mB of return fluid), has _2x_ the slots "
      "(54), services up to _256_ machines (2x) every _27_ ticks (1.5x as often); the range stays 32 blocks"),
+    # chat 4 (SupercompressedMachines4 and ItemVacuums.SUPER): the Item Vacuum and the multiblock controllers
+    ("compressed_item_vacuum", "pulls from _5 blocks_ at 16 RPM up to _20_ at 256 RPM (Compressed 4 to 16), has _54_ buffer slots "
+     "(2x), swallows up to _24_ stacks per tick (1.5x) and takes loot up to _5 blocks_ away through walls"),
+    ("compressed_coke_oven_controller", "bakes _1.5x faster_ again, takes up to _64_ items per cycle (2x), has _2x_ the output slots "
+     "(36) and holds _4x_ the Plant Oil, Creosote and gas. It sits in the same 5x5x5 shell of Compressed Coke Oven Bricks and Valves",
+     False),
+    ("compressed_blast_furnace_controller", "works _1.5x faster_ again (3x the plain furnace), finishes up to _8_ runs per cycle (2x) "
+     "and holds _64,000 mB_ of molten metal (4x). It sits in the same 5x5x6 shell as the Compressed one", False),
 ]
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel"}
 
@@ -259,6 +267,27 @@ def recolour(img, ramp):
     return out
 
 
+# Textures that get a 1-pixel frame in the line's metal on top of the recolour: the controllers of the multiblocks, whose other
+# five faces are the shared Compressed shell, so the frame is the only thing that tells a Supercompressed controller apart.
+FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_")
+
+
+def frame(img, ramp):
+    """A 1-pixel bevelled frame: light metal on the top and left edge, dark on the bottom and right (first frame of an animation)."""
+    img = img.convert("RGBA")
+    px = img.load()
+    size = img.width
+    light, dark = ramp_colour(ramp, 0.85) + (255,), ramp_colour(ramp, 0.25) + (255,)
+    for i in range(size):
+        px[i, 0] = light
+        px[0, i] = light
+    for i in range(size):
+        px[i, size - 1] = dark
+        px[size - 1, i] = dark
+    px[0, size - 1] = px[size - 1, 0] = ramp_colour(ramp, 0.55) + (255,)
+    return img
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Models, blockstates, items
 # ---------------------------------------------------------------------------------------------------------------------
@@ -278,6 +307,8 @@ def texture_for(rest, line):
     if key not in written_textures:
         original = Image.open(src).convert("RGBA")
         changed = recolour(original, LINES[line]["ramp"])
+        if rest.startswith(FRAMED) and original.height == original.width:
+            changed = frame(changed, LINES[line]["ramp"])
         if list(changed.getdata()) == list(original.getdata()):
             written_textures[key] = None
         else:
@@ -466,11 +497,45 @@ def write_lang():
         key = "block.%s.%s" % (MOD, sid(m["src"]))
         lang[key] = m["name"]
         lang[key + ".tooltip.summary"] = m["summary"]
+        # JEI info page (compat/jei/SupercompressedInfo): the summary without its _emphasis_ marks, plus the shared upgrade facts
+        lang["createevenmorerecipes.info.supercompressed." + sid(m["src"])] = m["summary"].replace("_", "") + " " + (
+            "Craft it with the Compressed machine in the middle, four %s Sheet Blocks around it and the mechanism of the Compressed "
+            "recipe. Against the Compressed machine it costs 4x the stress, holds 4x the fluid, has 2x the slots, works 1.5x faster "
+            "and takes 2x the batch, wherever the machine has those; ranges, odds and recipes stay. Lubricating it costs 3x the oil."
+            % METAL[m["line"]])
     for c in CONTROLLERS:
         lang["block.%s.%s" % (MOD, sid(c["src"]))] = c["name"]
+    lang["item.%s.supercompressed_ultra_glue" % MOD] = "Supercompressed Ultra Glue"
+    lang["createevenmorerecipes.info.supercompressed.supercompressed_ultra_glue"] = (
+        "Super Glue with 5x the durability of an Ultra Glue (100 times Create's Super Glue): 9,900 uses. It works everywhere "
+        "Super Glue does. Craft it with an Ultra Glue in the middle, four Titanium Sheet Blocks and four Slime Blocks.")
     subprocess.run([sys.executable, str(ROOT / "tools/lang_add.py"), "--after",
                     "block.createevenmorerecipes.compressed_crushing_wheel_controller", "-f", "-"],
                    input=json.dumps(lang), text=True, check=True, stdout=subprocess.DEVNULL)
+
+
+def write_glue():
+    """Supercompressed Ultra Glue (an item, not a machine): the Ultra Glue's texture with its purple turned to teal, the model,
+    the upgrade recipe (Ultra Glue in the middle, four Titanium Sheet Blocks and four Slime Blocks) and the lang entries."""
+    src = Image.open(ASSETS / "textures/item/ultra_glue.png").convert("RGBA")
+    out = src.copy()
+    px, dst = src.load(), out.load()
+    for y in range(src.height):
+        for x in range(src.width):
+            r, g, b, a = px[x, y]
+            h, sat, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+            if a and sat >= 0.3 and 0.6 <= h <= 0.9:  # the purple glue
+                nr, ng, nb = colorsys.hsv_to_rgb(h - 0.15, sat, v)
+                dst[x, y] = (round(nr * 255), round(ng * 255), round(nb * 255), a)
+    out.save(ASSETS / "textures/item/supercompressed_ultra_glue.png", optimize=True)
+    write_json(ASSETS / "models/item/supercompressed_ultra_glue.json", {
+        "parent": "minecraft:item/generated", "textures": {"layer0": MOD + ":item/supercompressed_ultra_glue"}})
+    write_json(DATA / MOD / "recipe/crafting/supercompressed_ultra_glue.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc",
+        "pattern": ["SAS", "AUA", "SAS"],
+        "key": {"S": {"item": LINES["titanium"]["sheet"]}, "A": {"item": "minecraft:slime_block"},
+                "U": {"item": MOD + ":ultra_glue"}},
+        "result": {"count": 1, "id": MOD + ":supercompressed_ultra_glue"}})
 
 
 def main():
@@ -481,6 +546,7 @@ def main():
         write_recipe(m)
     for c in CONTROLLERS:
         write_controller(c)
+    write_glue()
     write_tags()
     write_advancement()
     write_lang()

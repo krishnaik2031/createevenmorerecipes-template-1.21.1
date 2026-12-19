@@ -76,6 +76,16 @@
         ]
       }
     },
+    "supercompressed_blast_furnace_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_blast_furnace_controller"
+          }
+        ]
+      }
+    },
     "supercompressed_brewing_kettle": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -152,6 +162,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_coil_winder"
+          }
+        ]
+      }
+    },
+    "supercompressed_coke_oven_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_coke_oven_controller"
           }
         ]
       }
@@ -486,6 +506,16 @@
         ]
       }
     },
+    "supercompressed_item_vacuum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_item_vacuum"
+          }
+        ]
+      }
+    },
     "supercompressed_jaw_crusher": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -805,6 +835,7 @@
       "supercompressed_amine_treater",
       "supercompressed_animal_breeder",
       "supercompressed_apiary",
+      "supercompressed_blast_furnace_controller",
       "supercompressed_brewing_kettle",
       "supercompressed_cane_cutter",
       "supercompressed_catalytic_reformer",
@@ -813,6 +844,7 @@
       "supercompressed_chemical_reactor",
       "supercompressed_cinnabar_retort",
       "supercompressed_coil_winder",
+      "supercompressed_coke_oven_controller",
       "supercompressed_composter_drum",
       "supercompressed_coolant_jacket",
       "supercompressed_copper_kettle",
@@ -846,6 +878,7 @@
       "supercompressed_irrigation_pump",
       "supercompressed_irrigation_sprinkler",
       "supercompressed_item_drain",
+      "supercompressed_item_vacuum",
       "supercompressed_jaw_crusher",
       "supercompressed_juice_press",
       "supercompressed_kelp_tank",
