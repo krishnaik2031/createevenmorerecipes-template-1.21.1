@@ -6,6 +6,7 @@ import java.util.List;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.supercompressed.Supercompressed;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
 import com.more_recipes.even_more_recipes.bulk_processing.FluxingRecipe;
 import com.more_recipes.even_more_recipes.bulk_processing.MeltingRecipe;
@@ -290,6 +291,11 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         addCatalyst(registration, "automatic_brewing", CreateEvenMoreRecipes.COMPRESSED_MIXER.get());
         addCatalyst(registration, "deploying", CreateEvenMoreRecipes.COMPRESSED_DEPLOYER.get());
         addCatalyst(registration, "crushing", CreateEvenMoreRecipes.COMPRESSED_CRUSHING_WHEEL.get());
+        // Supercompressed tier (upgrades of the Compressed machines above)
+        addCatalyst(registration, "spout_filling", Supercompressed.SPOUT.get());
+        addCatalyst(registration, "draining", Supercompressed.ITEM_DRAIN.get());
+        addCatalyst(registration, "milling", Supercompressed.MILLSTONE.get());
+        addCatalyst(registration, "crushing", Supercompressed.CRUSHING_WHEEL.get());
         // Bulk Sanding falls back to Create's sandpaper polishing recipes: a fan behind a dead bush does them.
         addCatalyst(registration, "sandpaper_polishing", AllBlocks.ENCASED_FAN.get());
         addCatalyst(registration, "sandpaper_polishing", Items.DEAD_BUSH);
