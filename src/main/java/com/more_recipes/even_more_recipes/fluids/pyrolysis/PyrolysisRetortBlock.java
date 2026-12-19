@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.fluids.pyrolysis;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -69,7 +70,7 @@ public class PyrolysisRetortBlock extends Block implements IBE<PyrolysisRetortBl
 
     @Override
     public BlockEntityType<? extends PyrolysisRetortBlockEntity> getBlockEntityType() {
-        return compressed ? Pyrolysis.COMPRESSED_RETORT_BE.get() : Pyrolysis.RETORT_BE.get();
+        return WorkshopMachines.typeOf(this, compressed ? Pyrolysis.COMPRESSED_RETORT_BE.get() : Pyrolysis.RETORT_BE.get());
     }
 
     @Override

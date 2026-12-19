@@ -6,6 +6,7 @@ import java.util.List;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.industry4.Industry4;
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c;
 import com.more_recipes.even_more_recipes.industry4.Industry4Kind;
 import com.more_recipes.even_more_recipes.industry4.Industry4Recipe;
 import com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums;
@@ -44,10 +45,13 @@ public class Industry4Category extends CreateRecipeCategory<Industry4Recipe> {
 
     /** One category per kind, registered by {@link Industry4JEI}. */
     public static CreateRecipeCategory<Industry4Recipe> create(Industry4Kind kind) {
-        return new CreateRecipeCategory.Builder<Industry4Recipe>(Industry4Recipe.class)
+        CreateRecipeCategory.Builder<Industry4Recipe> builder = new CreateRecipeCategory.Builder<Industry4Recipe>(Industry4Recipe.class)
             .addTypedRecipes(Industry4.recipeType(kind))
             .catalyst(Industry4.machine(kind).block()::get)
-            .catalyst(Industry4.compressedMachine(kind).block()::get)
+            .catalyst(Industry4.compressedMachine(kind).block()::get);
+        if (SupercompressedMachines5c.FOUNDRY_KINDS.contains(kind))
+            builder.catalyst(SupercompressedMachines5c.foundry(kind).block()::get);
+        return builder
             .itemIcon(Industry4.machine(kind).block().get())
             .emptyBackground(200, kind.heated ? 102 : 78)
             .build(WorkshopJEI.id(kind.recipeName), info -> new Industry4Category(info, kind));

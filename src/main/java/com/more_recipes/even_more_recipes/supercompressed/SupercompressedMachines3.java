@@ -87,12 +87,12 @@ public final class SupercompressedMachines3 {
 
     // ---- capabilities ---------------------------------------------------------------------------------------------
 
-    private static <BE extends BlockEntity & ChemMachine> void chemCaps(RegisterCapabilitiesEvent event, BlockEntityType<BE> type) {
+    static <BE extends BlockEntity & ChemMachine> void chemCaps(RegisterCapabilitiesEvent event, BlockEntityType<BE> type) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.core().fluidHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.core().itemHandler);
     }
 
-    private static void kettleCaps(RegisterCapabilitiesEvent event, BlockEntityType<? extends KettleBlockEntity> type) {
+    static void kettleCaps(RegisterCapabilitiesEvent event, BlockEntityType<? extends KettleBlockEntity> type) {
         Brewing.registerKettle(event, type);
     }
 
@@ -141,7 +141,7 @@ public final class SupercompressedMachines3 {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.inputTank());
     }
 
-    private static BlockBehaviour.Properties chemProps(MapColor colour, float hardness, float resistance) {
+    static BlockBehaviour.Properties chemProps(MapColor colour, float hardness, float resistance) {
         return BlockBehaviour.Properties.of().mapColor(colour).strength(hardness, resistance)
             .sound(SoundType.NETHERITE_BLOCK).noOcclusion();
     }

@@ -4,7 +4,7 @@
 Usage (repo root):  python3 tools/check_supercompressed.py [--only s] [--changed] [--no-warn]
 
 A Supercompressed machine is the upgrade of a Compressed one (guide/systems/compressed.md). Every Compressed block whose
-recipe uses a Bronze or Steel Sheet Block (a "candidate") must have a `supercompressed_<rest>` sibling, or be named
+recipe uses a Bronze, Steel or Cast Iron Sheet Block (a "candidate") must have a `supercompressed_<rest>` sibling, or be named
 below with the reason it does not.
 
 Errors:
@@ -12,7 +12,7 @@ Errors:
                   it with a reason)
   super-stale     a listed machine that already has a sibling (delete it from the list), or a name that is no candidate
   super-recipe    a Supercompressed crafting recipe that is not: the Compressed machine in the centre, four sheet blocks of
-                  the line's metal (Bronze-graded -> Titanium, Steel-graded -> Blazesteel) and the mechanism(s) of the
+                  the line's metal (Bronze-graded -> Titanium, Steel-graded -> Blazesteel, Cast Iron-graded -> Fortified Steel) and the mechanism(s) of the
                   Compressed machine's own recipe (so the Thermal gate is kept)
   super-asset     a Supercompressed block without a loot table, item model or lang name (controllers excepted)
 Tiered fluid blocks (pipes, tanks, valves, pumps, steam engines of every metal) are no candidates: they have their own tier
@@ -36,15 +36,6 @@ NO_CHANGE = {
     "compressed_coke_oven_bricks", "compressed_coke_oven_valve",
 }
 
-# Cast Iron-graded: their Supercompressed metal, Fortified Steel, does not exist yet (plan chat 5). Optional.
-CAST_IRON = {
-    "compressed_concrete_mixer", "compressed_delayed_coker", "compressed_desalter", "compressed_glass_tank_furnace",
-    "compressed_mercury_still", "compressed_pyrolysis_retort", "compressed_sewage_digester", "compressed_soul_still",
-    # Industry IV chat 3: the six Cast Iron foundry-line twins
-    "compressed_belt_grinder", "compressed_casting_conveyor", "compressed_core_oven", "compressed_drill_press",
-    "compressed_pattern_shop_bench", "compressed_sand_reclaimer",
-}
-
 # Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b, then Industry IV chat 4 listed its Steel twins
 # (the Fluid Expansion III twins); the Item Vacuum and the Blast Furnace / Coke Oven controllers landed in chat 4 (bricks and valves are
 # NO_CHANGE). Delete a name here when its sibling lands.
@@ -55,8 +46,8 @@ PENDING = {
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")
-LINE = {"bronze": "titanium", "steel": "blazesteel"}
-SHEETS = {m: "%s:%s_sheet_block" % (MOD, m) for m in ("bronze", "steel", "cast_iron", "titanium", "blazesteel")}
+LINE = {"bronze": "titanium", "steel": "blazesteel", "cast_iron": "fortified_steel"}
+SHEETS = {m: "%s:%s_sheet_block" % (MOD, m) for m in ("bronze", "steel", "cast_iron", "titanium", "blazesteel", "fortified_steel")}
 
 
 def item_ids(ingredient):
@@ -87,17 +78,12 @@ def run(ctx):
                 candidates.setdefault(rid, (metal, path, data))
 
     listed = {}
-    for names, why in ((NO_CHANGE, "NO_CHANGE"), (CAST_IRON, "CAST_IRON"), (PENDING, "PENDING")):
+    for names, why in ((NO_CHANGE, "NO_CHANGE"), (PENDING, "PENDING")):
         for n in names:
             listed[n] = why
 
     for rid, (metal, path, data) in sorted(candidates.items()):
         has = "super" + rid in states
-        if metal == "cast_iron":
-            if rid not in CAST_IRON and not has:
-                ctx.error("super-missing", "%s is Cast Iron-graded: add it to CAST_IRON or build its Supercompressed version" % rid,
-                          file=path)
-            continue
         if not has and rid not in listed:
             ctx.error("super-missing", "%s has no supercompressed%s: build it, or list it in check_supercompressed.py" %
                       (rid, rid[len("compressed"):]), file=path)
@@ -121,7 +107,7 @@ def run(ctx):
                 ctx.error("super-recipe", "%s must be an Ultra Glue with four Titanium Sheet Blocks" % rid, file=path)
             continue
         if src not in candidates:
-            ctx.error("super-recipe", "%s upgrades %s, which is no Compressed machine with a Bronze/Steel recipe" % (rid, src),
+            ctx.error("super-recipe", "%s upgrades %s, which is no Compressed machine with a Bronze/Steel/Cast Iron recipe" % (rid, src),
                       file=path)
             continue
         metal, _, old = candidates[src]
@@ -132,7 +118,7 @@ def run(ctx):
             have = sorted(item_ids(i)[0] for i in data["ingredients"])
             want = sorted(
                 ("%s:%s" % (MOD, src) if item_ids(i) == ["%s:%s" % (MOD, src[len("compressed_"):])]
-                 else SHEETS[LINE[metal]] if item_ids(i)[0] in (SHEETS["bronze"], SHEETS["steel"]) else item_ids(i)[0])
+                 else SHEETS[LINE[metal]] if item_ids(i)[0] in (SHEETS["bronze"], SHEETS["steel"], SHEETS["cast_iron"]) else item_ids(i)[0])
                 for i in old.get("ingredients", []))
             if have != want:
                 ctx.error("super-recipe", "%s: the shapeless recipe must be the Compressed one with the %s and the %s" %
@@ -147,7 +133,7 @@ def run(ctx):
             ctx.error("super-recipe", "%s: needs four %s (the %s line)" % (rid, SHEETS[LINE[metal]], LINE[metal]), file=path)
         for k, v in old.get("key", {}).items():
             if k in ("S", "X") or item_ids(v) == ["%s:%s" % (MOD, src[len("compressed_"):])] \
-                    or item_ids(v) in ([SHEETS["bronze"]], [SHEETS["steel"]]):
+                    or item_ids(v) in ([SHEETS["bronze"]], [SHEETS["steel"]], [SHEETS["cast_iron"]]):
                 continue  # the sheet block, and the base machine (X, or B in some recipes) that became the Compressed one
             if item_ids(v) != item_ids(key.get(k)):
                 ctx.error("super-recipe", "%s: %s must be %s like the Compressed recipe (keeps the Thermal gate)" %

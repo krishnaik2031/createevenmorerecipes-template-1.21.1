@@ -53,6 +53,11 @@ LINES = {
         "ramp": [(0.00, "#1a0f12"), (0.20, "#24161a"), (0.40, "#492722"), (0.60, "#6b3224"), (0.80, "#b8581f"),
                  (0.92, "#f48f32"), (1.00, "#ffd070")],
     },
+    # Fortified Steel (chat 5c, the Cast Iron-graded machines): the teal nitrided-steel ramp of tools/alloys/gen_alloy_assets.py
+    "fortified_steel": {
+        "sheet": MOD + ":fortified_steel_sheet_block",
+        "ramp": [(0.00, "#102022"), (0.25, "#204448"), (0.55, "#3e7a7a"), (0.80, "#6aa8a4"), (1.00, "#a6d4ce")],
+    },
 }
 
 MACHINES = [
@@ -187,8 +192,30 @@ AUTO = [
      "tank. Still only one active well of its kind per chunk (any other well of its kind in the chunk shares that claim)", False),
     ("compressed_geothermal_well", "pumps _3x_ as fast as the Compressed well (up to _2880 mB_ a second at richness 1) into a _256,000 mB_ "
      "tank. Still only one active well of its kind per chunk (any other well of its kind in the chunk shares that claim)", False),
+    # chat 5c (SupercompressedMachines5c, Fortified Steel line): the Cast Iron-graded machines. Numbers are the Compressed ones times 4 (tanks),
+    # 2 (output slots, runs), 1.5 (speed); the line comes from the Compressed recipe's Cast Iron Sheet Block
+    ("compressed_delayed_coker", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (16) and holds _4x_ the "
+     "fluid (128,000 mB tanks)", False),
+    ("compressed_desalter", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid (128,000 mB tanks). Same minimum "
+     "speed (32 RPM)"),
+    ("compressed_pyrolysis_retort", "works _1.5x faster_ again (_3x_ Create's speed), finishes up to _32_ runs per cycle (2x), has _36_ "
+     "output slots (2x) and holds _4x_ the fluid (128,000 mB tanks)", False),
+    ("compressed_soul_still", "distils _1.5x faster_ again (_6x_ the plain Soul Still), has _2x_ the output slots (16) and holds _4x_ the "
+     "fluid (64,000 mB tanks)", False),
+    ("compressed_sewage_digester", "digests _1.5x faster_ again (_6x_ the plain Digester), has _2x_ the output slots (16) and holds _4x_ "
+     "the fluid (64,000 mB tanks)"),
+    ("compressed_mercury_still", "works _1.5x faster_ again (_3x_ Create's speed), finishes _8 runs_ per cycle (2x) and holds _32,000 mB_ "
+     "in each tank (4x)", False),
+    ("compressed_concrete_mixer", "mixes at _3x_ Create's speed (1.5x the Compressed Mixer), holds _128,000 mB_ of water and _256,000 mB_ "
+     "of Liquid Concrete and mixes up to _32_ runs per cycle, and costs _4x_ the stress of the Compressed one (192 SU per RPM)", True),
+    ("compressed_glass_tank_furnace", "melts _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the Compressed tank (256,000 mB of "
+     "Molten Glass)", False),
+    # Industry IV chat 3's foundry twins: the generic text
+    ("compressed_core_oven", True), ("compressed_sand_reclaimer", True), ("compressed_pattern_shop_bench", False),
+    ("compressed_casting_conveyor", True), ("compressed_belt_grinder", False), ("compressed_drill_press", True),
 ]
-METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel"}
+OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in ("bronze", "steel", "cast_iron"))
+METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel"}
 
 # Invisible block (no item, no loot, no model) that belongs to a machine.
 CONTROLLERS = [
@@ -218,8 +245,11 @@ def auto_machines():
         stress = entry[2] if len(entry) > 2 else True
         recipe = load(find_recipe(src)[0])
         sheets = {v.get("item", "") for v in (recipe["key"].values() if "key" in recipe else recipe["ingredients"])}
-        line = "titanium" if MOD + ":bronze_sheet_block" in sheets else "blazesteel"
-        assert line == "blazesteel" and MOD + ":steel_sheet_block" in sheets or line == "titanium", src
+        if MOD + ":cast_iron_sheet_block" in sheets:
+            line = "fortified_steel"
+        else:
+            line = "titanium" if MOD + ":bronze_sheet_block" in sheets else "blazesteel"
+            assert line == "blazesteel" and MOD + ":steel_sheet_block" in sheets or line == "titanium", src
         compressed_name = names["block.%s.%s" % (MOD, src)]
         base = compressed_name.replace("Compressed ", "", 1)
         if isinstance(tanks, str):
@@ -302,6 +332,10 @@ def recolour(img, ramp):
 FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_")
 
 
+# Parts of a Cast Iron machine that keep their look: see-through glass, the liquid, the coil
+NO_FRAME = ("glass", "quicksilver", "coil")
+
+
 def frame(img, ramp):
     """A 1-pixel bevelled frame: light metal on the top and left edge, dark on the bottom and right (first frame of an animation)."""
     img = img.convert("RGBA")
@@ -337,7 +371,11 @@ def texture_for(rest, line):
     if key not in written_textures:
         original = Image.open(src).convert("RGBA")
         changed = recolour(original, LINES[line]["ramp"])
-        if rest.startswith(FRAMED) and original.height == original.width:
+        # The Cast Iron-graded machines' textures are flat greys with no copper-red metal to recolour: their own square textures
+        # (a `compressed_*` file or folder) get the frame instead, which is then the visual tell of a Fortified Steel machine
+        framed = rest.startswith(FRAMED) or (line == "fortified_steel" and any(seg.startswith("compressed_") for seg in rest.split("/"))
+                                             and not any(w in rest for w in NO_FRAME))
+        if framed and original.height == original.width:
             changed = frame(changed, LINES[line]["ramp"])
         if list(changed.getdata()) == list(original.getdata()):
             written_textures[key] = None
@@ -440,7 +478,7 @@ def write_recipe(machine):
         for ing in old["ingredients"]:
             if ing.get("item") == base:
                 ing = {"item": "%s:%s" % (MOD, src)}
-            elif ing.get("item") in (MOD + ":bronze_sheet_block", MOD + ":steel_sheet_block"):
+            elif ing.get("item") in OLD_SHEETS:
                 ing = {"item": LINES[machine["line"]]["sheet"]}
             ingredients.append(ing)
         recipe = {k: v for k, v in old.items() if k not in ("ingredients", "result")}
@@ -451,8 +489,7 @@ def write_recipe(machine):
     key = dict(old["key"])
     pattern = list(old["pattern"])
     # the sheet block's letter is S in most recipes (B in the mechanical-crafting ones)
-    old_sheets = (MOD + ":bronze_sheet_block", MOD + ":steel_sheet_block")
-    letter = next(k for k, v in key.items() if v.get("item") in old_sheets)
+    letter = next(k for k, v in key.items() if v.get("item") in OLD_SHEETS)
     if letter != "S":
         assert "S" not in key, src
         key = {("S" if k == letter else k): v for k, v in key.items()}
@@ -460,13 +497,21 @@ def write_recipe(machine):
     # old: S = the Compressed line's sheet block, X (some recipes call it B) = the base machine, M (and anything else) =
     # the mechanism
     base = "%s:%s" % (MOD, src.replace("compressed_", "", 1))
+    if "X" not in key and "".join(pattern).count(next(k for k, v in key.items() if v.get("item") == base)) > 1:
+        # The Concrete Mixer and Glass Tank Furnace recipes use the base machine in four slots: four Compressed ones would be 16 base
+        # machines, so the Supercompressed recipe is the plain frame (four sheet blocks, the mechanism, one Compressed machine)
+        letter = next(k for k, v in key.items() if v.get("item") == base)
+        others = [k for k in key if k not in ("S", letter)]
+        assert len(others) == 1, src
+        key = {"S": key["S"], others[0]: key[others[0]], letter: key[letter]}
+        pattern = ["S%sS" % others[0], "S%sS" % letter]
     if "X" not in key:
         letter = next(k for k, v in key.items() if v.get("item") == base)
         key = {("X" if k == letter else k): v for k, v in key.items()}
         pattern = [row.replace(letter, "X") for row in pattern]
     key["S"] = {"item": LINES[machine["line"]]["sheet"]}
     key["X"] = {"item": "%s:%s" % (MOD, src)}
-    if "".join(pattern).count("S") == 3 and pattern[2][1] == "S" and pattern[2][0] == pattern[2][2] != "S":
+    if "".join(pattern).count("S") == 3 and len(pattern) == 3 and pattern[2][1] == "S" and pattern[2][0] == pattern[2][2] != "S":
         # the Workshop recipes' bottom row `RSR` (rivet, sheet, rivet) becomes `SRS`: four sheet blocks around the machine
         pattern[2] = "S" + pattern[2][0] + "S"
     elif "".join(pattern).count("S") == 3:
