@@ -84,6 +84,9 @@ FLUID_BLOCKS = (
     "whitewash", "liquid_experience", "greek_fire", "acid_wash", "nether_brine", "liquid_helium",
     # Fluid Expansion III (tools/fluids3/fe3_fluids.py, flag P)
     "hot_spring_water", "thermal_mud",
+    # chat 4 extras
+    "warm_water", "chilled_water", "deep_brine", "scale_slurry", "sulfur_water", "geothermal_brine", "synthetic_crude",
+    "charged_electrolyte", "hydrofluoric_acid", "fluorosulfuric_acid",
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
