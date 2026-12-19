@@ -117,6 +117,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.transport.ponder.TransportPonderScenes.register(helper);
         // Industry IV's scenes (same plugin)
         com.more_recipes.even_more_recipes.industry4.ponder.Industry4PonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.fortified.ponder.FortifiedPonderScenes.register(helper);
         // The Lubrication update's scenes (same plugin)
         com.more_recipes.even_more_recipes.lubrication.ponder.LubricationPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderScenes.register(helper);

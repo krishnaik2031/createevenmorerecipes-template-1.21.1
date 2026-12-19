@@ -9,7 +9,7 @@ Tempering Bath's `recipe/tempering/fortified_steel_ingot.json` (1 Steel Ingot + 
 This script owns:
   recipe/mixing/fortified/      remelt (superheated, like Steel / Carbon Steel / Titanium), 90 mB per ingot
   recipe/compacting/fortified/  the four Slag Mold casts (ingot 90, nugget 10, sheet 90, sheet block 810 mB)
-  advancement/fortified/        root + sheet block
+  advancement/fortified/        root, sheet block, casing, upgrade (Bearing Kit or Gearset)
   lang                          fluid name, advancements, JEI info page (through tools/lang_add.py)
 """
 from __future__ import annotations
@@ -49,7 +49,7 @@ def recipes() -> None:
 
 
 def advancements() -> None:
-    def adv(name, icon, title, desc, parent=None, frame="task", background=None):
+    def adv(name, icon, title, desc, parent=None, frame="task", background=None, items=None):
         display = {"icon": {"id": m(icon)},
                    "title": {"translate": f"advancements.{MOD}.fortified.{name}.title"},
                    "description": {"translate": f"advancements.{MOD}.fortified.{name}.description"},
@@ -58,7 +58,7 @@ def advancements() -> None:
             display["background"] = background
         d = {"display": display,
              "criteria": {"has_item": {"trigger": "minecraft:inventory_changed",
-                                       "conditions": {"items": [{"items": [m(icon)]}]}}}}
+                                       "conditions": {"items": [{"items": [m(i) for i in (items or [icon])]}]}}}}
         if parent:
             d["parent"] = f"{MOD}:fortified/{parent}"
         write_json(DATA / "advancement" / "fortified" / f"{name}.json", d)
@@ -69,6 +69,10 @@ def advancements() -> None:
         background="minecraft:textures/block/cyan_terracotta.png")
     adv("sheet_block", "fortified_steel_sheet_block", "Hard Skin", "Cast Molten Fortified Steel into a Fortified Steel Sheet Block.",
         parent="root", frame="goal")
+    adv("casing", "fortified_steel_casing", "Teal Deal", "Apply a Fortified Steel Sheet to an Andesite Casing to make a Fortified Steel Casing.",
+        parent="root")
+    adv("upgrade", "fortified_steel_gearset", "Nitrided Fittings", "Craft a Fortified Steel Bearing Kit or Gearset for your Workshop machines.",
+        parent="root", items=["fortified_steel_bearing_kit", "fortified_steel_gearset"])
 
 
 def info() -> None:
@@ -84,7 +88,7 @@ def main() -> None:
     advancements()
     info()
     subprocess.run(["python3", str(ROOT / "tools/lang_add.py"), "-f", "-"], input=json.dumps(LANG).encode(), check=True, cwd=ROOT)
-    print(f"Generated Fortified Steel: 5 recipes, 2 advancements, {len(LANG)} lang keys.")
+    print(f"Generated Fortified Steel: 5 recipes, 4 advancements, {len(LANG)} lang keys.")
 
 
 if __name__ == "__main__":
