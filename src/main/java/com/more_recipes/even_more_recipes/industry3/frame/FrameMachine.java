@@ -41,7 +41,9 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         new FrameMachine("paper_mill_line", "Paper Mill Line", FrameShape.LINE, "Press Section", "Steam Dryer Can",
             "Cooks plant fibre into pulp, then presses and dries it into paper."),
         new FrameMachine("hydroponics_hall", "Hydroponics Hall", FrameShape.HALL, "Grow Bench", "Grow Lamp Rack",
-            "Rows of benches that grow crops on fertilizer water, with no soil."));
+            "Rows of benches that grow crops on fertilizer water, with no soil."),
+        new FrameMachine("water_treatment_tower", "Water Treatment Tower", FrameShape.TOWER, "Treatment Stage", "Dosing Chamber",
+            "Softens, filters, disinfects and condenses groundwater, rain, brine and geothermal steam."));
 
     public static FrameMachine byId(String id) {
         for (FrameMachine machine : ALL)

@@ -180,6 +180,17 @@
           }
         ]
       }
+    },
+    "water_treatment_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_water_treatment_tower_body"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -198,7 +209,8 @@
       "fermentation_hall",
       "spray_dryer_tower",
       "paper_mill_line",
-      "hydroponics_hall"
+      "hydroponics_hall",
+      "water_treatment_tower"
     ]
   ]
 }

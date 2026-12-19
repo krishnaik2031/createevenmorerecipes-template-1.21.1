@@ -64,6 +64,13 @@ from fe2_fluids import FLUIDS as FE2_FLUIDS  # noqa: E402
 for _f in FE2_FLUIDS:
     FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
 
+# Fluid Expansion III fluids (tools/fluids3/fe3_fluids.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fluids3"))
+from fe3_fluids import FLUIDS as FE3_FLUIDS  # noqa: E402
+
+for _f in FE3_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
 STILL_OF = {"WATERY": "slurry", "MOLTEN": "molten", "OILY": "oily", "CRYO": "cryo"}
 
 FLUID_DIR = ASSETS / "textures/block/fluid"

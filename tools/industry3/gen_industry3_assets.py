@@ -19,7 +19,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 15, len(MACHINES)
+assert len(MACHINES) == 16, len(MACHINES)
 
 
 def write_json(path, data):
@@ -255,6 +255,24 @@ RECIPES = [
     ("hydroponics_hall", "hormone_bamboo", it("minecraft:bamboo", 4), fl(M + "growth_hormone", 200), [out("minecraft:bamboo", 20)], "none", 300, 3, 1),
     ("fermentation_hall", "berry_ethanol", it("minecraft:sweet_berries", 8), None, [fo(M + "ethanol", 300), out("minecraft:sugar", 2)], "none", 500, 1, 0),
     ("fermentation_hall", "vinegar_run", [], fl(M + "ethanol", 1000), [fo(M + "acetic_acid", 800)], "none", 500, 2, 1),
+    # Fluid Expansion III, Earth Fluids: the Water Treatment Tower (fluids from tools/fluids3/fe3_fluids.py)
+    ("water_treatment_tower", "softening", it(SALT), fl(M + "hard_water", 2000), [fo(M + "soft_water", 1800), fo(M + "scale_slurry", 200)], "none", 300, 1, 0),
+    ("water_treatment_tower", "scale_to_calcite", [], fl(M + "scale_slurry", 1000), [out("minecraft:calcite", 2)], "none", 300, 1, 0),
+    ("water_treatment_tower", "feedwater_polish", [], fl(M + "soft_water", 1000), [fo(M + "boiler_feedwater", 900)], "heated", 300, 2, 1),
+    ("water_treatment_tower", "artesian_to_potable", [], fl(M + "artesian_water", 1000), [fo(M + "potable_water", 950)], "none", 200, 1, 0),
+    ("water_treatment_tower", "rain_to_potable", it("minecraft:charcoal"), fl(M + "rain_water", 1000), [fo(M + "potable_water", 900)], "none", 200, 1, 0),
+    ("water_treatment_tower", "atmospheric_to_potable", it("minecraft:charcoal"), fl(M + "atmospheric_water", 1000), [fo(M + "potable_water", 950)], "none", 200, 1, 0),
+    ("water_treatment_tower", "chill_water", it("minecraft:ice", 2), fl(M + "soft_water", 1000), [fo(M + "chilled_water", 1000)], "none", 200, 1, 1),
+    ("water_treatment_tower", "condensate_polish", [], fl(M + "condensate", 1000), [fo(M + "distilled_water", 950)], "none", 300, 1, 0),
+    ("water_treatment_tower", "steam_condensing", [], fl(M + "geothermal_steam", 2000), [fo(M + "condensate", 1000)], "none", 200, 1, 0),
+    ("water_treatment_tower", "fumarole_scrub", [], fl(M + "fumarole_gas", 1000), [fo(M + "hydrogen_sulfide", 300), fo(M + "carbon_dioxide", 400)], "none", 300, 2, 1),
+    ("water_treatment_tower", "brine_flash", [], fl(M + "geothermal_brine", 1000), [fo(M + "spent_brine", 700), fo(M + "silica_sol", 150)], "none", 300, 2, 1),
+    ("water_treatment_tower", "silica_to_glass", [], fl(M + "silica_sol", 1000), [out("minecraft:glass", 2)], "heated", 300, 2, 0),
+    ("water_treatment_tower", "deep_brine_salt", [], fl(M + "deep_brine", 2000), [out(SALT, 3), fo(M + "mineral_concentrate", 300)], "none", 400, 2, 0),
+    ("water_treatment_tower", "spent_brine_salt", [], fl(M + "spent_brine", 2000), [out(SALT, 2), fo(M + "distilled_water", 500)], "heated", 400, 2, 0),
+    ("water_treatment_tower", "concentrate_dry", [], fl(M + "mineral_concentrate", 1000), [out(SALT, 2), out("minecraft:sand", 2)], "none", 300, 1, 0),
+    ("water_treatment_tower", "sulfur_water_strip", [], fl(M + "sulfur_water", 4000), [out(M + "sulfur", 1), fo(M + "soft_water", 2000)], "none", 400, 2, 1),
+    ("water_treatment_tower", "carbonic_degas", [], fl(M + "carbonic_water", 1000), [fo(M + "soft_water", 800), fo(M + "carbon_dioxide", 300)], "none", 200, 1, 0),
 ]
 
 for machine, name, items, fluid, results, heat, time, weight, special in RECIPES:

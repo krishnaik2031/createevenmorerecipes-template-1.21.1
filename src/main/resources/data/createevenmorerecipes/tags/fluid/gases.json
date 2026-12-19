@@ -53,6 +53,10 @@
     "createevenmorerecipes:ender_vapor",
     "createevenmorerecipes:flowing_ender_vapor",
     "createevenmorerecipes:dragons_breath",
-    "createevenmorerecipes:flowing_dragons_breath"
+    "createevenmorerecipes:flowing_dragons_breath",
+    "createevenmorerecipes:geothermal_steam",
+    "createevenmorerecipes:flowing_geothermal_steam",
+    "createevenmorerecipes:fumarole_gas",
+    "createevenmorerecipes:flowing_fumarole_gas"
   ]
 }

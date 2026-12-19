@@ -106,6 +106,17 @@ public final class PlacedFluids {
                         .getHolderOrThrow(ExpansionLiquidBlock.ACID)), 3.0F);
                 }
             }
+            case "hot_spring_water" -> {
+                // Fluid Expansion III: a hot spring soothes (Regeneration while you soak) and puts out fire.
+                if (entity.isOnFire()) entity.clearFire();
+                if (entity instanceof LivingEntity living && entity.tickCount % 40 == 0)
+                    living.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, false, false, true));
+            }
+            case "thermal_mud" -> {
+                slow(entity, 1);
+                if (entity instanceof LivingEntity living && entity.tickCount % 40 == 0)
+                    living.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, false, false, true));
+            }
             case "nether_brine" -> entity.lavaHurt();
             case "liquid_helium" -> {
                 if (entity.canFreeze())

@@ -89,6 +89,10 @@ OWN_NATURAL_FLUIDS = {
     MOD + ":sulfur_dioxide",
     MOD + ":compressed_air",
     MOD + ":spent_oil",
+    # Fluid Expansion III: pumped by wells / collected by machines straight from the world (no recipe JSON)
+    MOD + ":rain_water", MOD + ":atmospheric_water", MOD + ":artesian_water", MOD + ":hard_water", MOD + ":warm_water",
+    MOD + ":deep_brine", MOD + ":sulfur_water", MOD + ":carbonic_water", MOD + ":geothermal_brine",
+    MOD + ":geothermal_steam", MOD + ":fumarole_gas", MOD + ":hot_spring_water", MOD + ":thermal_mud",
 }
 
 # Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.

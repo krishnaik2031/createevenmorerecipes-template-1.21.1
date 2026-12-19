@@ -136,6 +136,13 @@
     "createevenmorerecipes:cast_iron_hydroponics_hall_body",
     "createevenmorerecipes:cast_iron_hydroponics_hall_special",
     "createevenmorerecipes:insulated_casing",
-    "createevenmorerecipes:glass_roof"
+    "createevenmorerecipes:glass_roof",
+    "createevenmorerecipes:water_treatment_tower_controller",
+    "createevenmorerecipes:water_treatment_tower_body",
+    "createevenmorerecipes:water_treatment_tower_special",
+    "createevenmorerecipes:compressed_water_treatment_tower_body",
+    "createevenmorerecipes:compressed_water_treatment_tower_special",
+    "createevenmorerecipes:cast_iron_water_treatment_tower_body",
+    "createevenmorerecipes:cast_iron_water_treatment_tower_special"
   ]
 }

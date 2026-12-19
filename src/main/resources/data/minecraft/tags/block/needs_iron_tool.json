@@ -147,6 +147,8 @@
     "createevenmorerecipes:blazesteel_chute",
     "createevenmorerecipes:blazesteel_funnel",
     "createevenmorerecipes:blazesteel_belt_funnel",
-    "createevenmorerecipes:blazesteel_tunnel"
+    "createevenmorerecipes:blazesteel_tunnel",
+    "createevenmorerecipes:aquifer_well",
+    "createevenmorerecipes:geothermal_well"
   ]
 }

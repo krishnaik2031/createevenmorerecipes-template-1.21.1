@@ -59,6 +59,10 @@
     "createevenmorerecipes:anesthetic",
     "createevenmorerecipes:flowing_anesthetic",
     "createevenmorerecipes:stimulant",
-    "createevenmorerecipes:flowing_stimulant"
+    "createevenmorerecipes:flowing_stimulant",
+    "createevenmorerecipes:sulfur_water",
+    "createevenmorerecipes:flowing_sulfur_water",
+    "createevenmorerecipes:fumarole_gas",
+    "createevenmorerecipes:flowing_fumarole_gas"
   ]
 }

@@ -45,6 +45,7 @@ public final class FluidExpansionClient {
         com.more_recipes.even_more_recipes.fluids.extractor.client.SolventExtractorClient.init(modEventBus);
         com.more_recipes.even_more_recipes.oilworks.client.OilWorksClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids2.client.FluidExpansion2Client.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids3.client.FluidExpansion3Client.init(modEventBus);
     }
 
     private static ResourceLocation tex(String name) {

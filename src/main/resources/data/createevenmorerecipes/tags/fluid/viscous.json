@@ -93,6 +93,12 @@
     "createevenmorerecipes:anfo_emulsion",
     "createevenmorerecipes:flowing_anfo_emulsion",
     "createevenmorerecipes:hydraulic_fluid",
-    "createevenmorerecipes:flowing_hydraulic_fluid"
+    "createevenmorerecipes:flowing_hydraulic_fluid",
+    "createevenmorerecipes:mineral_concentrate",
+    "createevenmorerecipes:flowing_mineral_concentrate",
+    "createevenmorerecipes:scale_slurry",
+    "createevenmorerecipes:flowing_scale_slurry",
+    "createevenmorerecipes:thermal_mud",
+    "createevenmorerecipes:flowing_thermal_mud"
   ]
 }

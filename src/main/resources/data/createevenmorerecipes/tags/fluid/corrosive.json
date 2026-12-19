@@ -69,6 +69,18 @@
     "createevenmorerecipes:fracking_fluid",
     "createevenmorerecipes:flowing_fracking_fluid",
     "createevenmorerecipes:acid_wash",
-    "createevenmorerecipes:flowing_acid_wash"
+    "createevenmorerecipes:flowing_acid_wash",
+    "createevenmorerecipes:deep_brine",
+    "createevenmorerecipes:flowing_deep_brine",
+    "createevenmorerecipes:spent_brine",
+    "createevenmorerecipes:flowing_spent_brine",
+    "createevenmorerecipes:mineral_concentrate",
+    "createevenmorerecipes:flowing_mineral_concentrate",
+    "createevenmorerecipes:sulfur_water",
+    "createevenmorerecipes:flowing_sulfur_water",
+    "createevenmorerecipes:geothermal_brine",
+    "createevenmorerecipes:flowing_geothermal_brine",
+    "createevenmorerecipes:fumarole_gas",
+    "createevenmorerecipes:flowing_fumarole_gas"
   ]
 }

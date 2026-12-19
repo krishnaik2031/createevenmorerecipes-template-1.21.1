@@ -37,6 +37,14 @@
     "createevenmorerecipes:sparkling_water",
     "createevenmorerecipes:flowing_sparkling_water",
     "createevenmorerecipes:mineral_water",
-    "createevenmorerecipes:flowing_mineral_water"
+    "createevenmorerecipes:flowing_mineral_water",
+    "createevenmorerecipes:artesian_water",
+    "createevenmorerecipes:flowing_artesian_water",
+    "createevenmorerecipes:soft_water",
+    "createevenmorerecipes:flowing_soft_water",
+    "createevenmorerecipes:potable_water",
+    "createevenmorerecipes:flowing_potable_water",
+    "createevenmorerecipes:carbonic_water",
+    "createevenmorerecipes:flowing_carbonic_water"
   ]
 }

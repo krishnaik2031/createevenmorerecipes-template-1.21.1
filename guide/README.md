@@ -26,3 +26,4 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `industry3.md`: Industry III: expandable framework multiblocks (Coke Battery, Cracking Tower, Halls, Lines; Steel/Compressed segments, caps, Relief Hatch, Control Console; `industry3/frame/`)
 - `industry2.md`: Industry II: Heavy Industry: column levels, Compressed Heat Exchanger / Flare Stack, Cast Iron set, world and decor (`industry2/`)
 - `fluid-expansion-2.md`: Fluid Expansion II (v1.0.45): ~140 fluids, Brewery, Polymers, Paints, Construction, Agrochemistry and Sewage, Biorefinery, Solvents, Propellants, Noble Gases, Nether/End Alchemy, Pharmacy, Mining Fluids, Hydraulics (`fluids2/`, `compat/jei/fluids2/`)
+- `fluid-expansion-3.md`: Fluid Expansion III (in progress): Earth Fluids (aquifers, geothermal fields, wells, Rain Catcher, Atmospheric Water Generator, Water Treatment Tower, Hot Spring, Spa Bath); later chats planned.

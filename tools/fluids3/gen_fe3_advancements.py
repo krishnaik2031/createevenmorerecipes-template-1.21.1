@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Fluid Expansion III chat 1: the advancement tree `fluids3/` (data/createevenmorerecipes/advancement/fluids3/*.json) and its lang
+keys (`advancements.createevenmorerecipes.fluids3.<id>.title` / `.description`, updated in place in en_us.json).
+
+Each advancement is a `place` (placed_block), an `own` (inventory_changed holding any of the items) or an `all` (holding every
+one of the items, a challenge). The root takes any of several items. Ids never change, only parents. A rerun leaves git
+status clean.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+MOD = "createevenmorerecipes"
+OUT = ROOT / "src/main/resources/data" / MOD / "advancement/fluids3"
+LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
+
+WATERS = ["rain_water_bucket", "atmospheric_water_bucket", "artesian_water_bucket", "hard_water_bucket", "soft_water_bucket",
+          "boiler_feedwater_bucket", "potable_water_bucket", "warm_water_bucket", "chilled_water_bucket", "condensate_bucket",
+          "hot_spring_water_bucket"]
+
+# id, parent (or None), kind, item id(s), frame, title, description
+TREE = [
+    ("root", None, "own", ["aquifer_well", "geothermal_well", "rain_catcher", "atmospheric_water_generator",
+                           "water_treatment_tower_controller"], "task",
+     "Earth Fluids", "Make an Aquifer Well, a Geothermal Well, a Rain Catcher, an Atmospheric Water Generator or a Water Treatment Tower"),
+    ("aquifer_well", "root", "place", "aquifer_well", "task", "Tapping the Aquifer", "Place an Aquifer Well over the groundwater a Seismic Surveyor found"),
+    ("geothermal_well", "aquifer_well", "place", "geothermal_well", "goal", "Deep Heat", "Place a Geothermal Well at Y 0 or below over a geothermal field"),
+    ("geothermal_brine", "geothermal_well", "own", "geothermal_brine_bucket", "task", "Free Heat", "Hold a bucket of Geothermal Brine: a Heat Exchanger burns it as fuel"),
+    ("rain_catcher", "root", "place", "rain_catcher", "task", "Singing in the Rain", "Place a Rain Catcher under open sky"),
+    ("atmospheric_water_generator", "rain_catcher", "place", "atmospheric_water_generator", "task", "Water from Air",
+     "Place an Atmospheric Water Generator and spin it"),
+    ("water_treatment_tower", "root", "place", "water_treatment_tower_controller", "goal", "Clean Water", "Place a Water Treatment Tower controller"),
+    ("boiler_feedwater", "water_treatment_tower", "own", "boiler_feedwater_bucket", "task", "Gentle on the Boiler", "Soften and polish water into Boiler Feedwater"),
+    ("potable_water", "water_treatment_tower", "own", "potable_water_bucket", "task", "Safe to Drink", "Filter water into Potable Water"),
+    ("hot_spring", "root", "own", "hot_spring_water_bucket", "task", "Natural Spa", "Scoop a bucket of Hot Spring Water from a hot spring"),
+    ("spa_bath", "hot_spring", "place", "spa_bath", "goal", "Soak Time", "Place a Spa Bath and fill it with Hot Spring Water"),
+    ("thermal_mud", "spa_bath", "own", "thermal_mud_bucket", "task", "Mud Pack", "Scoop Thermal Mud from a mud pot"),
+    ("all_waters", "water_treatment_tower", "all", WATERS, "challenge", "Water Connoisseur", "Hold a bucket of every Earth Fluids water at once"),
+]
+
+
+def jid(i):
+    return i if ":" in i else "%s:%s" % (MOD, i)
+
+
+def criteria(kind, items):
+    items = items if isinstance(items, list) else [items]
+    out = {}
+    for item in items:
+        if kind == "place":
+            out[item] = {"trigger": "minecraft:placed_block", "conditions": {"location": [
+                {"condition": "minecraft:block_state_property", "block": jid(item)}]}}
+        else:
+            out[item] = {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": jid(item)}]}}
+    return out
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    lang = json.loads(LANG.read_text())
+    wanted = {}
+    for adv_id, parent, kind, items, frame, title, desc in TREE:
+        crit = criteria(kind, items)
+        icon = (items if isinstance(items, list) else [items])[0]
+        data = {
+            "display": {
+                "icon": {"id": jid(icon)},
+                "title": {"translate": "advancements.%s.fluids3.%s.title" % (MOD, adv_id)},
+                "description": {"translate": "advancements.%s.fluids3.%s.description" % (MOD, adv_id)},
+                "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False,
+            },
+            "criteria": crit,
+            "requirements": [[k] for k in crit] if kind == "all" else [list(crit)],
+        }
+        if parent:
+            data["parent"] = "%s:fluids3/%s" % (MOD, parent)
+        else:
+            data["display"]["background"] = "minecraft:textures/block/smooth_stone.png"
+        (OUT / ("%s.json" % adv_id)).write_text(json.dumps(data, indent=2) + "\n")
+        wanted["advancements.%s.fluids3.%s.title" % (MOD, adv_id)] = title
+        wanted["advancements.%s.fluids3.%s.description" % (MOD, adv_id)] = desc
+    prefix = "advancements.%s.fluids3." % MOD
+    lang = {k: wanted.get(k, v) for k, v in lang.items() if not k.startswith(prefix) or k in wanted}
+    lang.update({k: v for k, v in wanted.items() if k not in lang})
+    LANG.write_text(json.dumps(lang, indent=2, ensure_ascii=True) + "\n")
+    print("FE3 advancements: %d" % len(TREE))
+
+
+if __name__ == "__main__":
+    main()

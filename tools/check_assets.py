@@ -82,6 +82,8 @@ FLUID_BLOCKS = (
     # Fluid Expansion II (tools/fluids2/fe2_fluids.py, flag P)
     "soul_oil", "napalm", "molasses", "sewage", "manure_slurry", "plaster", "cement_slurry", "epoxy_resin",
     "whitewash", "liquid_experience", "greek_fire", "acid_wash", "nether_brine", "liquid_helium",
+    # Fluid Expansion III (tools/fluids3/fe3_fluids.py, flag P)
+    "hot_spring_water", "thermal_mud",
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")

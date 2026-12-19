@@ -1,0 +1,12 @@
+package com.more_recipes.even_more_recipes.fluids3.client;
+
+import net.neoforged.bus.api.IEventBus;
+
+/** Client side of Fluid Expansion III; one line per chat client class in {@link #init}. */
+public final class FluidExpansion3Client {
+    private FluidExpansion3Client() {}
+
+    public static void init(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.fluids3.earth.client.EarthClient.init(modEventBus); // chat 1
+    }
+}
