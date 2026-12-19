@@ -479,8 +479,8 @@ def gen_processing_recipes():
 
     # Tier 4: Titanium
     gm_recipe("air_separation_plant", "cryo_air_separation",
-              fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 100}],
-              fluid_out=[{"id": f"{MOD}:liquid_oxygen", "amount": 500}, {"id": f"{MOD}:liquid_nitrogen", "amount": 500}],
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:liquid_air", "amount": 1000}],
+              fluid_out=[{"id": f"{MOD}:liquid_nitrogen", "amount": 700}, {"id": f"{MOD}:liquid_oxygen", "amount": 200}],
               time=160)
     gm_recipe("air_separation_plant", "cryo_argon_trace",
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:liquid_nitrogen", "amount": 500}],

@@ -20,7 +20,7 @@ Press), PVC Pipe / Hose (Extruder) in `tools/fabrication/gen_fabrication_recipes
 
 Checks (exit 1): no recipe of this generator outputs metal (a new metal source); only Bulk Fluxing consumes Blazesteel
 Blend / Crystal; Dry Hydrogen is only made by `reacting/hydrogen_drying`, Liquid Oxygen only by the `liquid_air`
-distilling recipe (any recipe in the repo); no loop between different expansion fluids. Warning only: every expansion
+distilling recipe and recipes that consume Liquid Air (any recipe in the repo); no loop between different expansion fluids. Warning only: every expansion
 fluid should have a producer and a consumer in the recipe JSON of the repo (the lists below allow the ones a Java
 machine makes or uses).
 """
@@ -620,8 +620,8 @@ def main():
         for rid, _ in res:
             if rid == m("dry_hydrogen") and rel != "reacting/hydrogen_drying.json":
                 errors.append("Dry Hydrogen made by %s (only reacting/hydrogen_drying may)" % rel)
-            if rid == m("liquid_oxygen") and rel != "distilling/fluids/liquid_air.json":
-                errors.append("Liquid Oxygen made by %s (only the liquid_air distilling recipe may)" % rel)
+            if rid == m("liquid_oxygen") and rel != "distilling/fluids/liquid_air.json" and m("liquid_air") not in fluids:
+                errors.append("Liquid Oxygen made by %s (only recipes that consume Liquid Air may)" % rel)
         # Loop graph: only main flows count (at least 200 mB in and out), not reagents, catalysts or byproducts.
         big_in = {i["fluid"] for i in data.get("ingredients", []) if isinstance(i, dict) and i.get("fluid")
                   and i.get("amount", 0) >= 200}

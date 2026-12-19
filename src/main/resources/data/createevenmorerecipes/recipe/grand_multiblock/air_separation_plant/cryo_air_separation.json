@@ -4,18 +4,18 @@
   "ingredients": [
     {
       "type": "neoforge:single",
-      "fluid": "minecraft:water",
-      "amount": 100
+      "fluid": "createevenmorerecipes:liquid_air",
+      "amount": 1000
     }
   ],
   "results": [
     {
-      "id": "createevenmorerecipes:liquid_oxygen",
-      "amount": 500
+      "id": "createevenmorerecipes:liquid_nitrogen",
+      "amount": 700
     },
     {
-      "id": "createevenmorerecipes:liquid_nitrogen",
-      "amount": 500
+      "id": "createevenmorerecipes:liquid_oxygen",
+      "amount": 200
     }
   ],
   "processing_time": 160,
