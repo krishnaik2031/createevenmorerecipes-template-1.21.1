@@ -23,16 +23,16 @@
   - Fertile (Nature update, built there): `141-144`, 0.6 KB
   - Fully Serviced: `145-148`, 0.3 KB
 - Coverage (what counts as a buffable block): `149-150`, 0.0 KB
-- Cap raisers: `156-168`, 1.1 KB
-- Delivery blocks and tools: `169-170`, 0.0 KB
-- Framework (B0, built): `181-182`, 0.0 KB
-- As built (per stage): `198-199`, 0.0 KB
-  - B7 Cap raisers.: `206-206`, 1.6 KB
-  - B8a Kit and Tablet.: `207-207`, 2.1 KB
-  - B8b Service.: `208-208`, 3.5 KB
-  - B12 Fluid Expansion grades.: `212-213`, 3.1 KB
-- Integration: `214-215`, 0.0 KB
-- Stages and agents: `222-244`, 2.7 KB
+- Cap raisers: `157-169`, 1.1 KB
+- Delivery blocks and tools: `170-171`, 0.0 KB
+- Framework (B0, built): `182-183`, 0.0 KB
+- As built (per stage): `199-200`, 0.0 KB
+  - B7 Cap raisers.: `207-207`, 1.6 KB
+  - B8a Kit and Tablet.: `208-208`, 2.1 KB
+  - B8b Service.: `209-209`, 3.5 KB
+  - B12 Fluid Expansion grades.: `213-214`, 3.1 KB
+- Integration: `215-216`, 0.0 KB
+- Stages and agents: `223-245`, 2.7 KB
 <!-- /contents -->
 
 Stackable consumable buffs for machines, on top of Lubrication: six new **buff channels** (Cooling, Damping, Cutting Fluid, Fuel Economy, Overdrive, Byproduct Recovery), a **speed cap** of x4 that cap raisers lift to a hard x6, and the blocks and tools to apply buffs by hand, by attachment, network-wide, on contraptions and through logistics. Package `maintenance/` (holder `Maintenance`, client `maintenance/client/MaintenanceClient`, JEI `compat/jei/MaintenanceJEI` + `MachineBuffsCategory`, Ponder `maintenance/ponder/`). Branch `maintenance` (worktree `../cemr-maintenance`, from main 62def1d9). Built **in parallel with Fluid Expansion using pre-FE materials only**; FE grades are stage B12, after FE merges. Version: 1.0.41 or 1.0.42, whichever of this and FE merges second takes the higher one. Keep this file up to date while building; it becomes the system guide.
@@ -150,6 +150,7 @@ A machine with **4 or more** channels active (Lubrication, Cooling, Damping, Cut
 
 - **Machines** = `Lubrications.isMachine` (Create's processing machines and every `LubricatedMachine`) for every channel.
 - **New, all speed channels + Damping:** Encased Fans (shorter processing time: `FanProcessing.decrementProcessingTime` and the belt `TransportedItemStack.processingTime` path; Fan Extensions and Nozzles use their source fan's buffs), Mechanical Arms (movement / phase speed in `ArmBlockEntity.tick`), Mechanical Pumps and all tier pumps incl. Smart Pumps (pressure / flow scale with the speed factor).
+- **Extensions** (Extensions update, `extensions.md`): an adjacent Press / Mixer / Millstone / Deployer / Saw-Drill Extension adds a speed factor (1.5 / 2 / 3, Thermal 2.25 / 3 / 4.5) held in the host's `BuffState.extFactor` and multiplied in `MachineBuffs.product`, inside the cap.
 - **Heaters** = Fuel Economy only. **Generators** = Damping only (capacity).
 - `MachineBuffs.accepts(be, channel)` is the one place that decides; proxies (`LubricationProxy`) are followed as for oil.
 

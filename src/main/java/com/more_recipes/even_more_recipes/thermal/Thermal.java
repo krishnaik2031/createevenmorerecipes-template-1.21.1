@@ -5,8 +5,8 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.thermal.controller.BurnerControllerBlock;
 import com.more_recipes.even_more_recipes.thermal.controller.BurnerControllerBlockEntity;
+import com.more_recipes.even_more_recipes.fan_extension.FanExtensionBlockEntity;
 import com.more_recipes.even_more_recipes.thermal.fan.ThermalFanExtensionBlock;
-import com.more_recipes.even_more_recipes.thermal.fan.ThermalFanExtensionBlockEntity;
 import com.more_recipes.even_more_recipes.thermal.heater.LavaHeaterBlock;
 import com.more_recipes.even_more_recipes.thermal.heater.LavaHeaterBlockEntity;
 import com.more_recipes.even_more_recipes.thermal.monitor.BoilerMonitorBlock;
@@ -92,10 +92,10 @@ public final class Thermal {
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1.5f, 6.0f).sound(SoundType.METAL).noOcclusion());
     public static final DeferredItem<BlockItem> THERMAL_FAN_EXTENSION_ITEM =
         CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(THERMAL_FAN_EXTENSION);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThermalFanExtensionBlockEntity>> THERMAL_FAN_EXTENSION_BE =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FanExtensionBlockEntity>> THERMAL_FAN_EXTENSION_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("thermal_fan_extension",
             () -> BlockEntityType.Builder.of(
-                (pos, state) -> new ThermalFanExtensionBlockEntity(Thermal.THERMAL_FAN_EXTENSION_BE.get(), pos, state),
+                (pos, state) -> new FanExtensionBlockEntity(Thermal.THERMAL_FAN_EXTENSION_BE.get(), pos, state),
                 THERMAL_FAN_EXTENSION.get()).build(null));
 
     // Boiler Monitor: a gauge plate on a fluid tank's side that explains its boiler.
