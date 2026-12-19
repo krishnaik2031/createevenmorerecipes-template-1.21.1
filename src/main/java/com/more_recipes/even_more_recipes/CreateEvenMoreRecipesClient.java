@@ -189,6 +189,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
         KineticClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.tacz.arsenal.TaczArsenalClient.registerRenderers(event);
         event.registerEntityRenderer(com.more_recipes.even_more_recipes.tacz.rockets.Rockets.BOMBLET.get(),
@@ -253,6 +254,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
         KineticClient.registerVisuals(event);
+        com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerVisuals();
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerVisuals();
         CentrifugeClient.registerVisuals();
         AutoclaveClient.registerVisuals();
