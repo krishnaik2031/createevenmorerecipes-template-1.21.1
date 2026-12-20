@@ -32,6 +32,7 @@ public abstract class PackagerBlockMixin {
                                                     InteractionHand hand, BlockHitResult hitResult,
                                                     CallbackInfoReturnable<ItemInteractionResult> cir) {
         if (stack.is(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_ITEM.get()) || stack.is(NetworkTier.CARGO_FROGPORT_ITEM.get())
+            || stack.is(Logistics2.PARCEL_LOCKER_ITEM.get())
             || stack.is(CreateEvenMoreRecipes.PACKAGER_DRIVE_ITEM.get()) || AdvancedFactoryGauge.isTieredItem(stack)
             // Priority and Reserve Links, like Create's Stock Link, only while the packager has no link yet.
             || Logistics2.isRankedLinkItem(stack) && !(state.hasProperty(PackagerBlock.LINKED) && state.getValue(PackagerBlock.LINKED)))
