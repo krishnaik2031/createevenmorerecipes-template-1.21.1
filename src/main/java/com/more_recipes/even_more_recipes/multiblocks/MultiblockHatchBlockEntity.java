@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.multiblocks;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.fluids.cold.ColdDemander;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 
@@ -19,7 +21,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * Passive hatch block entity (zero ticker!). Simply remembers its linked controller position and
  * forwards item/fluid capabilities and redstone signals directly to the controller.
  */
-public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDemander {
+public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDemander, ColdDemander {
 
     public final HatchRole role;
     private @Nullable BlockPos controllerPos;
@@ -84,6 +86,15 @@ public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDeman
             return HeatCondition.NONE;
         MultiblockControllerBlockEntity c = controller();
         return c == null ? HeatCondition.NONE : c.heatDemand();
+    }
+
+    /** Heat Input Hatch only: a Cold Plate beside it serves the structure's cold (the Cryo Forge), so the plate drains only while it works. */
+    @Override
+    public ColdLevel coldDemand() {
+        if (role != HatchRole.HEAT_INPUT)
+            return ColdLevel.NONE;
+        MultiblockControllerBlockEntity c = controller();
+        return c == null ? ColdLevel.NONE : c.coldDemand();
     }
 
     /** Link Bus only: the Link Bus whose structure receives this structure's outputs. */

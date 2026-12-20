@@ -145,6 +145,14 @@ METALS = [
         (0.80, (0x6A, 0xA8, 0xA4)),
         (1.00, (0xA6, 0xD4, 0xCE)),
     ]),
+    # Cryosteel (absolute cold): the main-line metal above Blazesteel, pale ice-blue, same part set.
+    ("cryosteel", "Cryosteel", [
+        (0.00, (0x1E, 0x3A, 0x52)),
+        (0.25, (0x4E, 0x84, 0xA8)),
+        (0.55, (0xA8, 0xDC, 0xF0)),
+        (0.80, (0xD4, 0xF0, 0xFA)),
+        (1.00, (0xF4, 0xFC, 0xFF)),
+    ]),
 ]
 
 

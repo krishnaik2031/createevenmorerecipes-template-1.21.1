@@ -10,6 +10,8 @@ through a tag is caught too; other mods' tag members are not known and are ignor
 Errors:
   gate-blazesteel   a Blazesteel Blend / Crystal consumed by anything but Bulk Fluxing (smelting, blasting, melting,
                     molten recipes included)
+  gate-cryosteel    a Cryosteel Blend consumed by anything but a Cryo Forge `grand_multiblock` recipe (smelting, blasting,
+                    melting, freezing, chilling and every other Grand Multiblock included)
   gate-frontier     a base-tier Frontier recipe (not a Compressed result) with a Bronze, Cast Iron, Steel, Blazesteel,
                     Hardened Steel or Thermal Mechanism ingredient
   gate-thermal      (warning) a recipe for a Thermal-gated item (tools/gates.json) with neither a Thermal Mechanism nor another gated
@@ -111,6 +113,18 @@ def run(ctx):
         hit = sorted((items & bz) - set(results))  # crystal growth hands its seed crystal back, net it away
         if hit:
             ctx.error("gate-blazesteel", "consumes %s in a %s recipe (only Bulk Fluxing may)" % (", ".join(hit), data.get("type")), file=path)
+
+    # --- Cryosteel gate: the Blend goes only into the Cryo Forge ---
+    cs = gates["cryosteel"]
+    cz = {full(i) for i in cs["items"]}
+    for path, data, items, tags, results in parsed:
+        rtype = data.get("type")
+        machines = cs["consumed_only_by_machine"]
+        if rtype in cs["consumed_only_by"] or rtype in machines and machines[rtype] == data.get("machine"):
+            continue
+        hit = sorted((items & cz) - set(results))
+        if hit:
+            ctx.error("gate-cryosteel", "consumes %s in a %s recipe (only the Cryo Forge may)" % (", ".join(hit), rtype), file=path)
 
     # --- Pre-Bronze Frontier ---
     fr = gates["frontier"]

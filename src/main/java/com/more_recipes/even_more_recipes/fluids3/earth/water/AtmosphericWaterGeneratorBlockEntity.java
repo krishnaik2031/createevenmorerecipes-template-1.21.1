@@ -92,7 +92,7 @@ public class AtmosphericWaterGeneratorBlockEntity extends KineticBlockEntity imp
         return switch (level) {
             case CHILLED -> 1.5f;
             case FROZEN -> 2.5f;
-            case CRYOGENIC -> 3f;
+            case CRYOGENIC, ABSOLUTE -> 3f;
             default -> 1f;
         };
     }

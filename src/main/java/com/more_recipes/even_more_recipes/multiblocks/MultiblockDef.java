@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.multiblocks;
 
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -121,7 +123,12 @@ public enum MultiblockDef {
         "Steel derrick rig consuming Drill Heads, Coolant, and heavy SU for deep rock, slag, brine, and crude (0 metal mult)."),
     SOLAR_SALT_TOWER("solar_salt_tower", "Solar Salt Tower", GrandTier.BLAZESTEEL,
         5, 8, 5, "heliostat_tower_casing", 44, 200, 0, false, false, false, false,
-        "Heliostat tower that only works in open daylight: Water and Molten Salt become Superheated Steam for the Turbine Hall (never Ultra heat).");
+        "Heliostat tower that only works in open daylight: Water and Molten Salt become Superheated Steam for the Turbine Hall (never Ultra heat)."),
+
+    // Cryosteel (chat 1): the only machine that may consume a Cryosteel Blend; needs Absolute cold (Liquid Helium Cold Plates)
+    CRYO_FORGE("cryo_forge", "Cryo Forge", GrandTier.BLAZESTEEL,
+        5, 4, 5, "cryo_forge_casing", 40, 240, 96, false, true, false, false,
+        "Helium-chilled forge: the only machine that turns Cryosteel Blends into Cryosteel, 4 ingots per Blend. Needs Absolute cold from a Cold Plate with Liquid Helium.");
 
     public final String id;
     public final String displayName;
@@ -162,6 +169,14 @@ public enum MultiblockDef {
     /** The Solar Salt Tower only runs while the sky is open and it is daytime (checked by the controller once a second). */
     public boolean requiresSun() {
         return this == SOLAR_SALT_TOWER;
+    }
+
+    /**
+     * The cold the structure needs to run: the Cryo Forge needs {@link ColdLevel#ABSOLUTE} (a Liquid Helium Cold Plate under or
+     * in front of the controller, or beside a Heat Input Hatch); every other structure {@link ColdLevel#NONE}.
+     */
+    public ColdLevel coldRequirement() {
+        return this == CRYO_FORGE ? ColdLevel.ABSOLUTE : ColdLevel.NONE;
     }
 
     /** True when a Smokestack column on top of the shell speeds the structure up (the combustion and kiln structures). */
