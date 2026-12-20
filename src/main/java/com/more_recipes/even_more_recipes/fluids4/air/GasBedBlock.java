@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.fluids4.air;
 
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -14,14 +16,24 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
-/** A pressure-swing gas bed (Air Prepurifier, Noble Gas Adsorber): a pipe-fed cube, no rotation (see {@link GasBedBlockEntity}). */
-public class GasBedBlock extends Block implements IBE<GasBedBlockEntity> {
+/**
+ * A pressure-swing gas bed (Air Prepurifier, Noble Gas Adsorber and their Compressed / Supercompressed twins): a pipe-fed cube, no
+ * rotation (see {@link GasBedBlockEntity}).
+ */
+public class GasBedBlock extends Block implements IBE<GasBedBlockEntity>, Tiered {
 
     private final GasBedBlockEntity.Kind kind;
+    private final boolean compressed;
 
-    public GasBedBlock(Properties properties, GasBedBlockEntity.Kind kind) {
+    public GasBedBlock(Properties properties, GasBedBlockEntity.Kind kind, boolean compressed) {
         super(properties);
         this.kind = kind;
+        this.compressed = compressed;
+    }
+
+    @Override
+    public boolean compressedTier() {
+        return compressed;
     }
 
     public GasBedBlockEntity.Kind kind() {
@@ -43,6 +55,9 @@ public class GasBedBlock extends Block implements IBE<GasBedBlockEntity> {
 
     @Override
     public BlockEntityType<? extends GasBedBlockEntity> getBlockEntityType() {
-        return kind == GasBedBlockEntity.Kind.PREPURIFIER ? Air.PREPURIFIER.type().get() : Air.ADSORBER.type().get();
+        BlockEntityType<GasBedBlockEntity> own = kind == GasBedBlockEntity.Kind.PREPURIFIER
+            ? (compressed ? Air.COMPRESSED_PREPURIFIER : Air.PREPURIFIER).type().get()
+            : (compressed ? Air.COMPRESSED_ADSORBER : Air.ADSORBER).type().get();
+        return WorkshopMachines.typeOf(this, own);
     }
 }

@@ -3,8 +3,11 @@ package com.more_recipes.even_more_recipes.fluids4.air;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids2.Fluids2;
+import com.more_recipes.even_more_recipes.fluids3.Tiered;
 import com.more_recipes.even_more_recipes.fluids4.Fluids4;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -30,7 +33,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * Noble Gas Adsorber splits Neon-Helium Mix into Neon and Helium and Krypton-Xenon Mix into Krypton and Xenon. A product tank
  * holds one gas at a time: a recipe whose product does not match what the tank holds waits (status BLOCKED) until pipes empty it.
  */
-public class GasBedBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class GasBedBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, CompressedMachine {
 
     public static final String KEY = "createevenmorerecipes.fluids4.air.";
     public static final int CAPACITY = 4000;
@@ -58,21 +61,24 @@ public class GasBedBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     public enum Status { IDLE, WORKING, NO_FEED, BLOCKED, FULL }
 
     private final Kind kind;
-    private final FluidTank feed = new FluidTank(CAPACITY, stack -> split(stack.getFluid()) != null) {
+    /** Runs per step (1, {@link Tiered#FACTOR} Compressed, {@link Tiered#SUPER_FLOW} Supercompressed) and the tank multiplier. */
+    private final int scale = Tiered.scale(getBlockState());
+    private final int tanks = Tiered.tanks(getBlockState());
+    private final FluidTank feed = new FluidTank(CAPACITY * tanks, stack -> split(stack.getFluid()) != null) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
             setChanged();
         }
     };
-    private final FluidTank outA = new FluidTank(CAPACITY) {
+    private final FluidTank outA = new FluidTank(CAPACITY * tanks) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
             setChanged();
         }
     };
-    private final FluidTank outB = new FluidTank(CAPACITY) {
+    private final FluidTank outB = new FluidTank(CAPACITY * tanks) {
         @Override
         protected void onContentsChanged() {
             tanksDirty = true;
@@ -120,13 +126,17 @@ public class GasBedBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
             next = Status.NO_FEED;
         } else if (!accepts(outA, s.a().get()) || !accepts(outB, s.b().get())) {
             next = Status.BLOCKED;
-        } else if (outA.getSpace() < s.amountA() || outB.getSpace() < s.amountB()) {
-            next = Status.FULL;
         } else {
-            feed.drain(s.in(), IFluidHandler.FluidAction.EXECUTE);
-            outA.fill(new FluidStack(s.a().get(), s.amountA()), IFluidHandler.FluidAction.EXECUTE);
-            outB.fill(new FluidStack(s.b().get(), s.amountB()), IFluidHandler.FluidAction.EXECUTE);
-            next = Status.WORKING;
+            // up to `scale` runs of the split in one step, fewer when the feed or a product tank has room for less
+            int runs = Math.min(Math.min(scale, feed.getFluidAmount() / s.in()), Math.min(outA.getSpace() / s.amountA(), outB.getSpace() / s.amountB()));
+            if (runs < 1) {
+                next = Status.FULL;
+            } else {
+                feed.drain(s.in() * runs, IFluidHandler.FluidAction.EXECUTE);
+                outA.fill(new FluidStack(s.a().get(), s.amountA() * runs), IFluidHandler.FluidAction.EXECUTE);
+                outB.fill(new FluidStack(s.b().get(), s.amountB() * runs), IFluidHandler.FluidAction.EXECUTE);
+                next = Status.WORKING;
+            }
         }
         if (next != status) {
             status = next;
@@ -140,8 +150,19 @@ public class GasBedBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     }
 
     @Override
+    public boolean isCompressed() {
+        return scale > 1;
+    }
+
+    @Override
+    public CompressionTier compressionTier() {
+        return Tiered.tier(getBlockState());
+    }
+
+    @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
+        compressionTier().addGoggleLine(tooltip);
         containedFluidTooltip(tooltip, isPlayerSneaking, handler);
         ChatFormatting colour = switch (status) {
             case WORKING -> ChatFormatting.AQUA;
@@ -190,7 +211,7 @@ public class GasBedBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
 
         @Override
         public int getTankCapacity(int tank) {
-            return CAPACITY;
+            return tank(tank).getCapacity();
         }
 
         @Override

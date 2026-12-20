@@ -3,6 +3,9 @@ package com.more_recipes.even_more_recipes.supercompressed;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids3.Tiered;
+import com.more_recipes.even_more_recipes.fluids4.air.Air;
+import com.more_recipes.even_more_recipes.fluids4.air.GasBedBlock;
+import com.more_recipes.even_more_recipes.fluids4.air.GasBedBlockEntity;
 import com.more_recipes.even_more_recipes.fluids3.chem.Chem;
 import com.more_recipes.even_more_recipes.fluids3.chem.OzoneGeneratorBlock;
 import com.more_recipes.even_more_recipes.fluids3.chem.OzoneGeneratorBlockEntity;
@@ -96,6 +99,18 @@ public final class SupercompressedMachines4b {
             AtmosphericWaterGeneratorBlockEntity::new, WorkshopMachines.properties(MapColor.GOLD).strength(4.0f, 8.0f),
             SupercompressedMachines4b::waterCaps);
 
+    // ---- Fluid Expansion IV (chat 5): the Compressed gas beds, Blazesteel line (Steel-graded) --------------------------------
+
+    public static final Machine<GasBedBlock, GasBedBlockEntity> AIR_PREPURIFIER =
+        SupercompressedMachines.addNoArm(Air.COMPRESSED_PREPURIFIER.block(), "supercompressed_air_prepurifier",
+            props -> new GasBedBlock(props, GasBedBlockEntity.Kind.PREPURIFIER, true), GasBedBlockEntity::new, Air.prepurifierProps(),
+            SupercompressedMachines4b::gasBedCaps);
+
+    public static final Machine<GasBedBlock, GasBedBlockEntity> NOBLE_GAS_ADSORBER =
+        SupercompressedMachines.addNoArm(Air.COMPRESSED_ADSORBER.block(), "supercompressed_noble_gas_adsorber",
+            props -> new GasBedBlock(props, GasBedBlockEntity.Kind.ADSORBER, true), GasBedBlockEntity::new, Air.adsorberProps(),
+            SupercompressedMachines4b::gasBedCaps);
+
     /** A Supercompressed tank generator: the same block as the Compressed twin; the block answers its own type through {@code typeOf}. */
     @SuppressWarnings("unchecked")
     private static <BE extends com.more_recipes.even_more_recipes.fluids3.power.TankGeneratorBlockEntity> Machine<TankGeneratorBlock, BE> generator(
@@ -109,6 +124,10 @@ public final class SupercompressedMachines4b {
     }
 
     private static void generatorCaps(RegisterCapabilitiesEvent event, BlockEntityType<? extends com.more_recipes.even_more_recipes.fluids3.power.TankGeneratorBlockEntity> type) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
+    }
+
+    private static void gasBedCaps(RegisterCapabilitiesEvent event, BlockEntityType<GasBedBlockEntity> type) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.fluidHandler());
     }
 
@@ -148,9 +167,9 @@ public final class SupercompressedMachines4b {
         BlockStressValues.RPM.register(machine.block().get(), new BlockStressValues.GeneratedRpm(rpm, true));
     }
 
-    /** The nine machines, for the client and JEI hooks. */
+    /** The eleven machines, for the client and JEI hooks. */
     public static List<Machine<?, ?>> all() {
         return List.of(HYDRO_TURBINE, BINARY_CYCLE_TURBINE, REDOX_DISCHARGER, REDOX_CHARGER, HEAT_PUMP, OZONE_GENERATOR,
-            AQUIFER_WELL, GEOTHERMAL_WELL, ATMOSPHERIC_WATER_GENERATOR);
+            AQUIFER_WELL, GEOTHERMAL_WELL, ATMOSPHERIC_WATER_GENERATOR, AIR_PREPURIFIER, NOBLE_GAS_ADSORBER);
     }
 }
