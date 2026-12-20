@@ -24,7 +24,7 @@ METALS = "steel|bronze|forged_bronze|cast_iron|titanium|blazesteel|galvanized_ir
 # Names a foreign mod may fill in a c: form without a gate. Anything else under a metal form fails the check.
 UNGATED = {"iron", "copper", "gold", "lead", "tin", "zinc", "nickel", "silver", "aluminum", "uranium", "osmium",
            "brass", "electrum", "obsidian", "redstone", "wooden", "blaze", "fiberglass"}
-FORMS = "ingots|plates|nuggets|rods|wires|gears|bolts|springs|bushings|flanges|storage_blocks|dusts"
+FORMS = "ingots|plates|nuggets|rods|wires|gears|bolts|springs|bushings|flanges|storage_blocks|dusts|washers|lock_washers|shims|circlips|screws|hex_nuts|blind_rivets|ferrules|studs|threaded_rods|staples|cotter_pins|hooks_and_eyes"
 COMMON = re.compile(r"^#?c:(%s)/(%s)$" % (FORMS, METALS))
 GENERIC = re.compile(r"^#?c:(%s)/([a-z_]+)$" % FORMS)
 GATED = re.compile(r"^#?createevenmorerecipes:gated/([a-z_]+)/([a-z_]+)$")

@@ -19,6 +19,10 @@
     "#createevenmorerecipes:hobs",
     "createevenmorerecipes:die_caster",
     "createevenmorerecipes:extruder",
-    "createevenmorerecipes:sand_caster"
+    "createevenmorerecipes:sand_caster",
+    "createevenmorerecipes:washer_punch",
+    "createevenmorerecipes:cold_header",
+    "createevenmorerecipes:thread_roller",
+    "createevenmorerecipes:wire_former"
   ]
 }

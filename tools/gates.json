@@ -65,12 +65,15 @@
       "^foam_sprayer$",
       "^(nitrator|propellant_mixer)$",
       "^(compressed_)?soul_still$",
-      "^(mending_bath|charge_loader)$", "^(compressed_|parallel_|routed_)?pharmacy_reactor$",
+      "^(mending_bath|charge_loader)$",
+      "^(compressed_|parallel_|routed_)?pharmacy_reactor$",
       "^spray_painter$",
       "^(compressed_)?cryo_dewar$",
       "^xenon_floodlight$",
       "^(steel_)?hydraulic_(power_unit|motor|accumulator)$",
-      "^(compressed_)?hydrostatic_press$"
+      "^(compressed_)?hydrostatic_press$",
+      "^thread_roller$",
+      "^wire_former$"
     ],
     "_comment": "Targets only. An input counts as gated when it is the mechanism, matches these patterns, or is itself made only by gated recipes (computed)."
   },

@@ -97,6 +97,8 @@ public class FabricationMachineDisplaySource extends DisplaySource {
             lines.add(Component.translatable(KEY + "sand", sandCaster.sandCount()));
             inputSlots = SandCasterBlockEntity.MATERIAL_SLOTS;
             filter = sandCaster.filter();
+        } else if (machine instanceof com.more_recipes.even_more_recipes.bitsbobs.BitsMachineBlockEntity bits) {
+            filter = bits.filter();
         }
         lines.add(inputs(machine, inputSlots));
         lines.add(filter.isEmpty() ? Component.translatable(KEY + "filter_none")
