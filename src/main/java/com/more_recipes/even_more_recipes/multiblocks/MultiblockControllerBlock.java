@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 /**
- * Controller block for one of the 18 Grand Multiblocks. Only the controller ticks (and only while
+ * Controller block for one of the 24 Grand Multiblocks. Only the controller ticks (and only while
  * forming or running); all wall blocks and hatches are passive.
  */
 public class MultiblockControllerBlock extends HorizontalDirectionalBlock
