@@ -1,6 +1,6 @@
 ---
 name: finish
-description: Close out finished work in this repo - run the full checks, update guide and memory, bump the version, commit, merge into main and delete the worktree and branch. Use when the user types /finish or says the task or chat is done and ready to commit and merge.
+description: Close out finished work in this repo - run the full checks, update guide and memory, bump the version, commit, merge into main and delete the worktree and branch. Use when the user types /finish, and invoke it yourself as soon as a task or plan chat is built and compiles (no need to wait to be asked).
 ---
 
 The work is built. Verify it, record it, commit it, merge it into `main`, clean up. Stop at the first failing step and report it with the output; never merge on red, never weaken a check to get green. Do not push (nobody asked for that).

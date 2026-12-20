@@ -21,6 +21,6 @@ Argument: `<plan> [N]` (e.g. `logistics-2 5`). No plan: take the one in `MEMORY.
 
 Follow CLAUDE.md and the system guide. Do the chat's features plus the extras listed for it (JEI info, advancement, lang, guide, Ponder where the plan says so). Main agent by default; a large chat may use 2-4 subagents per `guide/workflow.md` (haiku for bulk JSON copied from named siblings, sonnet for independent Java chunks; never generated files, balance or mixins), briefed with the guide file and section names, not pasted text. Never hand-edit generated files (`which_gen.py <path>` first); `lang_add.py` for lang keys; `build_quiet.py` to compile; `check_all.py --fast --changed --no-warn` while iterating. Mixins: also run with Sable (`-Pwith_sable=true`). Do not bump `mod_version` yet: `/finish` picks the number after merging `main`.
 
-## 4. Hand over
+## 4. Finish automatically
 
-When the chat's features are built and compile, tell the user in a few lines what is done and what is not (visuals unseen, Ponder skipped) and suggest `/finish`.
+When the chat's features are built and compile, invoke `/finish` yourself (Skill tool, skill `finish`); do not wait for the user to type it. It runs the full checks and stops on any failure, so a red check means no merge. Your final message is `/finish`'s report plus what was not verified (visuals unseen, Ponder skipped) and the next chat of the plan.
