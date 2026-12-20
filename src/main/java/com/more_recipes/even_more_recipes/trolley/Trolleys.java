@@ -168,7 +168,9 @@ public final class Trolleys {
     private Trolleys() {}
 
     /** Loading the class adds the blocks, items and block entity types to our registers. */
-    public static void init() {}
+    public static void init() {
+        TrolleyDecor.init();
+    }
 
     /** Called inside commonSetup's enqueueWork. */
     public static void commonSetup() {
@@ -182,7 +184,9 @@ public final class Trolleys {
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(RAIL_ITEM, SWITCH_ITEM, DEPOT_ITEM, STATION_ITEM, WHEEL_ITEM, TROLLEY, ADDRESSED_ITEM, PACKAGE_STOP_ITEM,
             BUFFER_ITEM, SIGNAL_ITEM, BOOSTER_ITEM, BRAKE_ITEM, DETECTOR_ITEM, BRONZE_RAIL_ITEM, STEEL_RAIL_ITEM, TITANIUM_RAIL_ITEM,
-            BLAZESTEEL_RAIL_ITEM, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, YARD_ITEM);
+            BLAZESTEEL_RAIL_ITEM, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, YARD_ITEM,
+            TrolleyDecor.GANTRY_SUPPORT_ITEM, TrolleyDecor.PLATFORM_CANOPY_ITEM, TrolleyDecor.STATION_SIGN_ITEM,
+            TrolleyDecor.HANGING_LANTERN_ITEM);
     }
 
     /**

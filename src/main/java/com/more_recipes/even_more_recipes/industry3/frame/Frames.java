@@ -49,6 +49,8 @@ public final class Frames {
     public static final DeferredItem<BlockItem> GLASS_ROOF_ITEM;
     public static final DeferredBlock<ControlConsoleBlock> CONTROL_CONSOLE;
     public static final DeferredItem<BlockItem> CONTROL_CONSOLE_ITEM;
+    public static final DeferredBlock<StatusLampBlock> STATUS_LAMP;
+    public static final DeferredItem<BlockItem> STATUS_LAMP_ITEM;
 
     public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
         DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
@@ -84,6 +86,9 @@ public final class Frames {
         CONTROL_CONSOLE = CreateEvenMoreRecipes.BLOCKS.registerBlock("control_console", ControlConsoleBlock::new,
             properties(MapColor.COLOR_BLUE, 4f));
         CONTROL_CONSOLE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CONTROL_CONSOLE);
+        STATUS_LAMP = CreateEvenMoreRecipes.BLOCKS.registerBlock("status_lamp", StatusLampBlock::new,
+            properties(MapColor.COLOR_LIGHT_GREEN, 3f));
+        STATUS_LAMP_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(STATUS_LAMP);
     }
 
     private Frames() {}
@@ -138,6 +143,7 @@ public final class Frames {
         items.add(INSULATED_CASING_ITEM.toStack());
         items.add(GLASS_ROOF_ITEM.toStack());
         items.add(CONTROL_CONSOLE_ITEM.toStack());
+        items.add(STATUS_LAMP_ITEM.toStack());
         return items;
     }
 
@@ -147,6 +153,7 @@ public final class Frames {
         CONTROLLERS.values().forEach(b -> blocks.add(b.get()));
         SEGMENTS.values().forEach(b -> blocks.add(b.get()));
         blocks.add(RELIEF_HATCH.get());
+        blocks.add(STATUS_LAMP.get());
         blocks.add(INSULATED_CASING.get());
         blocks.add(GLASS_ROOF.get());
         blocks.add(CONTROL_CONSOLE.get());

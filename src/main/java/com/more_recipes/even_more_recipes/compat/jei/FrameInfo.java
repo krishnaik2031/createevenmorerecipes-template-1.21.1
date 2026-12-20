@@ -28,6 +28,7 @@ final class FrameInfo {
         registration.addItemStackInfo(List.of(Frames.INSULATED_CASING_ITEM.toStack(), Frames.GLASS_ROOF_ITEM.toStack()),
             Component.translatable("createevenmorerecipes.info.frame.casing"));
         registration.addItemStackInfo(Frames.CONTROL_CONSOLE_ITEM.toStack(), Component.translatable("createevenmorerecipes.info.frame.control_console"));
+        registration.addItemStackInfo(Frames.STATUS_LAMP_ITEM.toStack(), Component.translatable("createevenmorerecipes.info.frame.status_lamp"));
     }
 
     private FrameInfo() {}
