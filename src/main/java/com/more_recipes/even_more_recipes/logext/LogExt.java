@@ -1,0 +1,130 @@
+package com.more_recipes.even_more_recipes.logext;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.logext.vault.VaultFilterBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultLedgerBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultLedgerDisplaySource;
+import com.more_recipes.even_more_recipes.logext.vault.VaultLockBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultMagnetBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultStackBlockEntity;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * The Logistics Extensions update (guide: {@code guide/systems/logistics-extensions.md}): passive plates that bolt onto a
+ * vault, a Stock Link or a Factory Gauge and change what it does. Chat 1 registers the framework and the vault
+ * extensions: Vault Stack I to III, Vault Filter, Vault Lock, Vault Magnet I to III and Vault Ledger. Each block has its
+ * own block entity type (the repo's pattern), registered by {@link #add}.
+ */
+public final class LogExt {
+
+    /** One registered extension block. */
+    public record Entry(String id, LogExtKind kind, DeferredBlock<? extends LogExtBlock> block, DeferredItem<BlockItem> item,
+                        DeferredHolder<BlockEntityType<?>, ? extends BlockEntityType<? extends LogExtBlockEntity>> type) {}
+
+    private static final List<Entry> ALL = new ArrayList<>();
+
+    public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
+        DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
+    public static final DeferredHolder<DisplaySource, LogExtDisplaySource> DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("logext", LogExtDisplaySource::new);
+    public static final DeferredHolder<DisplaySource, VaultLedgerDisplaySource> LEDGER_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("vault_ledger", VaultLedgerDisplaySource::new);
+
+    // Chat 1: the vault extensions.
+    public static final Entry VAULT_STACK_I = add("vault_stack_i", LogExtKind.VAULT, false,
+        (t, p, s) -> new VaultStackBlockEntity(t, p, s, VaultStackBlockEntity.MULTIPLIERS[0]));
+    public static final Entry VAULT_STACK_II = add("vault_stack_ii", LogExtKind.VAULT, false,
+        (t, p, s) -> new VaultStackBlockEntity(t, p, s, VaultStackBlockEntity.MULTIPLIERS[1]));
+    public static final Entry VAULT_STACK_III = add("vault_stack_iii", LogExtKind.VAULT, false,
+        (t, p, s) -> new VaultStackBlockEntity(t, p, s, VaultStackBlockEntity.MULTIPLIERS[2]));
+    public static final Entry VAULT_FILTER = add("vault_filter", LogExtKind.VAULT, false, VaultFilterBlockEntity::new);
+    public static final Entry VAULT_LOCK = add("vault_lock", LogExtKind.VAULT, true, VaultLockBlockEntity::new);
+    public static final Entry VAULT_MAGNET_I = add("vault_magnet_i", LogExtKind.VAULT, false,
+        (t, p, s) -> new VaultMagnetBlockEntity(t, p, s, VaultMagnetBlockEntity.RADII[0]));
+    public static final Entry VAULT_MAGNET_II = add("vault_magnet_ii", LogExtKind.VAULT, false,
+        (t, p, s) -> new VaultMagnetBlockEntity(t, p, s, VaultMagnetBlockEntity.RADII[1]));
+    public static final Entry VAULT_MAGNET_III = add("vault_magnet_iii", LogExtKind.VAULT, false,
+        (t, p, s) -> new VaultMagnetBlockEntity(t, p, s, VaultMagnetBlockEntity.RADII[2]));
+    public static final Entry VAULT_LEDGER = add("vault_ledger", LogExtKind.VAULT, false, VaultLedgerBlockEntity::new);
+
+    private LogExt() {}
+
+    /** How a block entity is built from its registered type. */
+    @FunctionalInterface
+    private interface BlockEntityFactory {
+        LogExtBlockEntity create(BlockEntityType<?> type, BlockPos pos, BlockState state);
+    }
+
+    private static Entry add(String id, LogExtKind kind, boolean lock, BlockEntityFactory factory) {
+        // The type is registered after the block (the block only needs a Supplier of it).
+        DeferredHolder<BlockEntityType<?>, BlockEntityType<LogExtBlockEntity>>[] type = newHolderBox();
+        Supplier<BlockEntityType<LogExtBlockEntity>> typeSupplier = () -> type[0].get();
+        DeferredBlock<LogExtBlock> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
+            props -> lock ? new LogExtLockBlock(props, kind, typeSupplier) : new LogExtBlock(props, kind, typeSupplier),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5f, 6.0f)
+                .sound(SoundType.METAL).noOcclusion());
+        DeferredItem<BlockItem> item = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block);
+        type[0] = CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register(id, () -> {
+            BlockEntityType<LogExtBlockEntity>[] self = newTypeBox();
+            self[0] = BlockEntityType.Builder.<LogExtBlockEntity>of(
+                (pos, state) -> factory.create(self[0], pos, state), block.get()).build(null);
+            return self[0];
+        });
+        Entry entry = new Entry(id, kind, block, item, type[0]);
+        ALL.add(entry);
+        return entry;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static DeferredHolder<BlockEntityType<?>, BlockEntityType<LogExtBlockEntity>>[] newHolderBox() {
+        return new DeferredHolder[1];
+    }
+
+    @SuppressWarnings("unchecked")
+    private static BlockEntityType<LogExtBlockEntity>[] newTypeBox() {
+        return new BlockEntityType[1];
+    }
+
+    public static List<Entry> all() {
+        return ALL;
+    }
+
+    public static void init() {}
+
+    /** Called from the mod constructor. */
+    public static void register(IEventBus modEventBus) {
+        DISPLAY_SOURCES.register(modEventBus);
+    }
+
+    /** Inside {@code enqueueWork}: the Display Sources. */
+    public static void commonSetup() {
+        for (Entry entry : ALL)
+            DisplaySource.BY_BLOCK.add(entry.block().get(), entry == VAULT_LEDGER ? LEDGER_DISPLAY_SOURCE.get() : DISPLAY_SOURCE.get());
+    }
+
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> stacks = new ArrayList<>();
+        for (Entry entry : ALL)
+            stacks.add(entry.item().toStack());
+        return stacks;
+    }
+}
