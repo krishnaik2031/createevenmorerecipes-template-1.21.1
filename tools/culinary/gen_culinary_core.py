@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from culinary_common import (ASSETS, DATA, MOD, MODID_DATA, append_tag, asset, item_tag, mod, write_json,  # noqa: E402
                              write_lang)
-from culinary_table import CROPS, PERENNIALS, SPICES, edible_ids, seed_ids, title  # noqa: E402
+from culinary_table import CROPS, PERENNIALS, SPICES, dish_ids, edible_ids, seed_ids, title  # noqa: E402
 from workshop_common import box, save_texture, write_model  # noqa: E402
 
 BTEX = "block/culinary"
@@ -486,7 +486,7 @@ IGNORED = ["rotten_flesh", "spider_eye", "poisonous_potato", "pufferfish", "chor
 
 
 def tags():
-    item_tag("culinary_foods", [mod(i) for i in edible_ids()])
+    item_tag("culinary_foods", [mod(i) for i in edible_ids() + dish_ids()])  # later chats' dishes live in culinary_table too
     item_tag("culinary_spices", [mod(s[0]) for s in SPICES] + [mod("salt")])
     item_tag("culinary_seeds", [mod(i) for i in seed_ids()])
     item_tag("well_fed_ignored", ["minecraft:" + i for i in IGNORED])

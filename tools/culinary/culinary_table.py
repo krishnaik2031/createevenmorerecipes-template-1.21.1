@@ -56,3 +56,94 @@ def edible_ids():
     out = [c[2] for c in CROPS if c[3] > 0]
     out += [p[2] for p in PERENNIALS if p[3]]
     return out
+
+
+# ---- Chat 2: Bakery and kitchen ------------------------------------------------------------------------------------
+# Mirrors `culinary/kitchen/Dishes.java` (DISHES, INGREDIENTS) and `culinary/kitchen/Kitchen.java` (STATIONS).
+
+# Dishes (foods): id, nutrition, saturation, shape, (base, accent, topping) colours, group. Group: baked (Brick Oven), fried
+# (Deep Fryer), noodle (Pressure Cooker), meal (Plating Station).
+DISHES = [
+    ("baguette", 5, 0.6, "loaf", ((214, 160, 82), (240, 204, 128), (150, 98, 40)), "baked"),
+    ("croissant", 4, 0.5, "crescent", ((226, 164, 78), (246, 206, 130), (156, 100, 40)), "baked"),
+    ("garlic_bread", 6, 0.7, "loaf", ((220, 168, 90), (246, 220, 150), (96, 150, 60)), "baked"),
+    ("cinnamon_roll", 6, 0.6, "swirl", ((210, 150, 84), (150, 84, 40), (246, 240, 226)), "baked"),
+    ("berry_muffin", 5, 0.4, "muffin", ((214, 160, 90), (150, 98, 44), (120, 44, 120)), "baked"),
+    ("chocolate_muffin", 6, 0.5, "muffin", ((110, 66, 38), (70, 40, 22), (60, 34, 20)), "baked"),
+    ("vanilla_cupcake", 5, 0.5, "muffin", ((240, 222, 170), (190, 150, 100), (250, 244, 232)), "baked"),
+    ("carrot_cake_slice", 7, 0.6, "slice", ((214, 130, 56), (250, 244, 230), (232, 140, 40)), "baked"),
+    ("flatbread", 4, 0.5, "flat", ((232, 202, 142), (190, 140, 78), (96, 60, 30)), "baked"),
+    ("pretzel", 3, 0.4, "pretzel", ((176, 108, 52), (120, 70, 30), (250, 246, 240)), "baked"),
+    ("cornbread", 6, 0.6, "square", ((236, 196, 84), (196, 150, 50), (250, 226, 130)), "baked"),
+    ("pizza_margherita", 10, 0.8, "pizza", ((232, 192, 120), (200, 48, 40), (250, 246, 226)), "baked"),
+    ("meat_pizza", 12, 0.8, "pizza", ((232, 192, 120), (196, 44, 36), (150, 70, 50)), "baked"),
+    ("veggie_pizza", 10, 0.8, "pizza", ((232, 192, 120), (86, 150, 60), (150, 70, 120)), "baked"),
+    ("apple_pie", 8, 0.7, "pie", ((222, 168, 92), (150, 98, 44), (196, 60, 50)), "baked"),
+    ("berry_pie", 8, 0.7, "pie", ((222, 168, 92), (150, 98, 44), (110, 40, 120)), "baked"),
+    ("chicken_pot_pie", 10, 0.8, "pie", ((226, 176, 100), (150, 98, 44), (240, 220, 160)), "baked"),
+    ("french_fries", 5, 0.4, "fries", ((246, 206, 84), (210, 160, 50), (196, 40, 36)), "fried"),
+    ("onion_rings", 4, 0.4, "ring", ((226, 170, 80), (170, 110, 44), (246, 214, 140)), "fried"),
+    ("fried_chicken", 8, 0.8, "drumstick", ((200, 130, 50), (140, 80, 30), (240, 230, 214)), "fried"),
+    ("spicy_fried_chicken", 9, 0.8, "drumstick", ((196, 100, 40), (130, 56, 24), (240, 230, 214)), "fried"),
+    ("fried_fish", 7, 0.7, "fillet", ((222, 160, 70), (160, 100, 40), (250, 236, 200)), "fried"),
+    ("tempura_vegetables", 5, 0.5, "fries", ((240, 200, 120), (200, 150, 70), (220, 120, 40)), "fried"),
+    ("doughnut", 5, 0.5, "ring", ((226, 166, 90), (150, 90, 40), (250, 220, 232)), "fried"),
+    ("churro", 5, 0.5, "stick", ((220, 156, 76), (160, 100, 44), (250, 240, 226)), "fried"),
+    ("corn_fritter", 4, 0.4, "blob", ((228, 176, 70), (170, 120, 40), (250, 214, 100)), "fried"),
+    ("spring_roll", 6, 0.5, "stick", ((226, 170, 84), (170, 110, 44), (96, 160, 64)), "fried"),
+    ("gyoza", 7, 0.6, "crescent", ((236, 204, 140), (190, 140, 70), (140, 90, 40)), "fried"),
+    ("pasta", 4, 0.5, "noodles", ((244, 220, 140), (214, 180, 96), (250, 240, 200)), "noodle"),
+    ("ramen_noodles", 5, 0.5, "noodles", ((246, 226, 150), (216, 186, 100), (250, 240, 200)), "noodle"),
+    ("rice_noodles", 4, 0.5, "noodles", ((244, 240, 226), (210, 206, 190), (250, 250, 244)), "noodle"),
+    ("cooked_rice", 4, 0.5, "rice", ((250, 250, 244), (216, 214, 202), (244, 240, 226)), "noodle"),
+    ("steamed_dumpling", 6, 0.6, "crescent", ((246, 240, 226), (210, 200, 180), (200, 190, 170)), "noodle"),
+    ("spaghetti_bolognese", 14, 0.8, "plate_noodles", ((244, 220, 140), (190, 44, 36), (96, 150, 60)), "meal"),
+    ("ramen_bowl", 14, 0.8, "plate_noodles", ((246, 226, 150), (186, 120, 60), (96, 160, 64)), "meal"),
+    ("fish_and_chips", 14, 0.8, "plate_fries", ((246, 206, 84), (222, 160, 70), (96, 150, 60)), "meal"),
+    ("burger", 14, 0.8, "plate_burger", ((214, 160, 82), (110, 60, 36), (96, 170, 64)), "meal"),
+    ("fried_rice", 12, 0.8, "plate_mound", ((236, 214, 150), (230, 190, 60), (96, 160, 64)), "meal"),
+    ("sushi_platter", 12, 0.8, "plate_rolls", ((244, 244, 238), (232, 120, 90), (60, 90, 60)), "meal"),
+    ("chicken_salad", 11, 0.7, "plate_mound", ((110, 180, 80), (226, 170, 110), (210, 56, 44)), "meal"),
+    ("garden_salad", 10, 0.7, "plate_mound", ((110, 190, 84), (210, 56, 44), (120, 190, 110)), "meal"),
+    ("chicken_curry", 15, 0.9, "plate_mound", ((226, 168, 40), (250, 250, 244), (196, 110, 40)), "meal"),
+    ("roast_dinner", 16, 0.9, "plate_roast", ((150, 80, 50), (232, 190, 110), (226, 130, 40)), "meal"),
+    ("full_breakfast", 14, 0.8, "plate_roast", ((250, 244, 226), (196, 70, 60), (226, 170, 80)), "meal"),
+    ("dumpling_platter", 12, 0.7, "plate_dumplings", ((246, 240, 226), (210, 200, 180), (196, 44, 36)), "meal"),
+]
+
+# Ingredients (not edible): id, shape, (base, accent), tooltip (how the player gets it).
+INGREDIENTS = [
+    ("risen_dough", "lump", ((244, 226, 184), (214, 188, 140)), "Proof _Dough_ in a Proofing Cabinet."),
+    ("sweet_dough", "lump", ((248, 224, 176), (220, 184, 130)), "Proof _Dough_ with Sugar in a Proofing Cabinet."),
+    ("rich_dough", "lump", ((250, 226, 150), (222, 186, 100)), "Proof _Dough_ with an Egg in a Proofing Cabinet."),
+    ("cinnamon_dough", "lump", ((236, 200, 150), (180, 120, 70)), "Proof _Dough_ with a Cinnamon Stick in a Proofing Cabinet."),
+    ("pizza_base", "flat", ((240, 214, 160), (206, 170, 110)), "Press _Risen Dough_ in a Mechanical Press."),
+    ("pie_crust", "dish", ((236, 200, 140), (190, 140, 80)), "Press _Sweet Dough_ in a Mechanical Press."),
+    ("raw_pasta", "noodles", ((240, 218, 150), (210, 182, 110)), "Press _Dough_ in a Noodle Press, then cook it in a Pressure Cooker."),
+    ("raw_ramen", "noodles", ((244, 224, 130), (214, 190, 96)), "Press _Dough_ and Salt in a Noodle Press, then cook it."),
+    ("raw_rice_noodles", "noodles", ((244, 240, 226), (214, 210, 196)), "Press _Rice_ in a Noodle Press, then cook it."),
+    ("dumpling_wrapper", "flat", ((250, 246, 236), (220, 214, 200)), "Press _Wheat Flour_ in a Noodle Press."),
+    ("tomato_sauce", "jar", ((200, 40, 32), (150, 24, 20)), "Cook _Tomatoes_ and an Onion in a Pressure Cooker."),
+    ("dinner_plate", "plate", ((250, 250, 246), (196, 200, 210)), "Smelt a _Clay Ball_."),
+]
+
+# The five machines: id, name, heated, stress per RPM, input slots, output slots, input tank (mB), map colour, kind.
+STATIONS = [
+    ("proofing_cabinet", "Proofing Cabinet", False, 2, 2, 4, 0, "wood"),
+    ("brick_oven", "Brick Oven", True, 4, 3, 4, 0, "brick"),
+    ("deep_fryer", "Deep Fryer", True, 4, 3, 4, 2000, "iron"),
+    ("noodle_press", "Noodle Press", False, 4, 2, 4, 0, "stone"),
+    ("plating_station", "Plating Station", False, 2, 5, 2, 0, "brass"),
+]
+STATION_RECIPE_TYPES = {
+    "proofing_cabinet": "proofing", "brick_oven": "baking", "deep_fryer": "frying", "noodle_press": "noodle_pressing",
+    "plating_station": "dish_plating",
+}
+
+
+def dish_ids():
+    return [d[0] for d in DISHES]
+
+
+def ingredient_ids():
+    return [i[0] for i in INGREDIENTS]

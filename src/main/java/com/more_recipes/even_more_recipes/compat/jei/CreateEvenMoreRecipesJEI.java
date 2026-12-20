@@ -190,6 +190,8 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         categories.add(ChargeInfusingCategory.create());
         // Millworks update
         MillworksJEI.addCategories(categories);
+        // Culinary update: kitchen stations
+        com.more_recipes.even_more_recipes.compat.jei.culinary.CulinaryJEI.addCategories(categories);
         // Quartz update
         QuartzJEI.addCategories(categories);
         // Fluid Expansion
