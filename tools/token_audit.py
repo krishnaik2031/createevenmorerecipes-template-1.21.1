@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure where tokens go in this repo (stdlib only; backs the /token skill).
+"""Measure where tokens go in this repo (stdlib only; backs the /optimize skill, token area).
 
 Usage (repo root):
     python3 tools/token_audit.py [context|files|guides|sessions|batching|all] [-n N] [--sessions K]

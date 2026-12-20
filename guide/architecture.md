@@ -15,7 +15,7 @@ Plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: block
 ## Pattern for extending Create blocks
 Subclass Create's block, give it **its own `BlockEntityType`** (often reusing Create's BE class, e.g. `FluidPipeBlockEntity`, `SmartFluidPipeBlockEntity`). The distinct type is what keeps behaviour separate: Create's `ConnectivityHandler` only merges tanks of the same BE type, renderers are per type, and mixins test `instanceof` on our subclasses. Override Create methods that hard-code `AllBlocks.X` / `AllBlockEntityTypes.X` where they are overridable. Where they aren't, use a mixin.
 
-## Shared bases and kits (from `/efficiency`, `tools/dup_find.py`)
+## Shared bases and kits (from `/optimize efficiency`, `tools/dup_find.py`)
 Copy-pasted families were folded into helpers; each machine still keeps **its own `BlockEntityType`** (see above). Reach for these before copying a sibling:
 - `revolution/ManualMachine` (interface: `insertFromPlayer` / `extractToPlayer`, plus static `insert` / `extract` click bodies) and `ManualMachineBlock<BE>` (horizontal kinetic block: shafts on the facing axis, forwards clicks, takes the BE class and a lazy `BlockEntityType` supplier). The 11 hand-fed Revolution machines extend it; Indexing Table, Optical Scanner and Producer Gasifier call the statics. Rotary Kiln adds its own shaft side and scan hook.
 - `parallel/LaneRules`: master position, master lost, break-with-master and pick-block of a parallel machine's lane block. Each `...LaneBlock` (it must extend its machine's own block) holds one `LANE` built from its `ROW` / `POSITIVE` properties (or a row-axis function) and its master class.

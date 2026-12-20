@@ -192,6 +192,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.registerRenderers(event);
+        com.more_recipes.even_more_recipes.indlog.client.IndLogClient.registerRenderers(event); // Industrial Logistics
         KineticClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
@@ -258,6 +259,7 @@ public class CreateEvenMoreRecipesClient {
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
         com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.registerVisuals();
+        com.more_recipes.even_more_recipes.indlog.client.IndLogClient.registerVisuals(); // Industrial Logistics
         KineticClient.registerVisuals(event);
         com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerVisuals();
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerVisuals();
