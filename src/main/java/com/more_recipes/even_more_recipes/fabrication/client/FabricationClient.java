@@ -33,6 +33,7 @@ public final class FabricationClient {
         com.more_recipes.even_more_recipes.fabrication.stamping.client.StampingClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.bitsbobs.client.BitsBobsClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.components.client.ComponentsClient.registerRenderers(event);
     }
 
     /** Flywheel visuals. */
@@ -41,5 +42,6 @@ public final class FabricationClient {
         com.more_recipes.even_more_recipes.fabrication.stamping.client.StampingClient.registerVisuals();
         com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.registerVisuals();
         com.more_recipes.even_more_recipes.bitsbobs.client.BitsBobsClient.registerVisuals();
+        com.more_recipes.even_more_recipes.components.client.ComponentsClient.registerVisuals();
     }
 }

@@ -26,6 +26,7 @@ public final class FabricationJEI {
         categories.add(ExtrudingCategory.create());
         categories.add(SandCastingCategory.create());
         BitsBobsJEI.addCategories(categories);
+        ComponentsJEI.addCategories(categories);
         categories.add(PartYieldsCategory.create()); // Part Yields: reads fabrication/yields.json, its recipes and catalysts come with it
     }
 
@@ -39,6 +40,7 @@ public final class FabricationJEI {
             net.minecraft.network.chat.Component.translatable("createevenmorerecipes.info.fabrication.extruder"));
         SandCastingCategory.registerInfo(registration);
         BitsBobsJEI.registerRecipes(registration);
+        ComponentsJEI.registerRecipes(registration);
     }
 
     /** Fabrication machines as catalysts on Create's own pages. */
