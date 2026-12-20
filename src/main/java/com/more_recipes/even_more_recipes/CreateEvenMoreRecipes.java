@@ -570,6 +570,7 @@ public class CreateEvenMoreRecipes {
 
     static {
         LOOT_MODIFIERS.register("advanced_factory_gauge", () -> TieredGaugeLootModifier.CODEC);
+        LOOT_MODIFIERS.register("culinary_seeds", () -> com.more_recipes.even_more_recipes.culinary.crops.CulinarySeedsLootModifier.CODEC);
     }
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -713,12 +714,14 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.extension.Extensions.init();
         com.more_recipes.even_more_recipes.revolution.Revolution.init();
         com.more_recipes.even_more_recipes.nature.Nature.init();
+        com.more_recipes.even_more_recipes.culinary.Culinary.init();
         com.more_recipes.even_more_recipes.traps.Traps.init();
         Lubrication.register(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.Maintenance.register(modEventBus);
         com.more_recipes.even_more_recipes.extension.Extensions.register(modEventBus);
         com.more_recipes.even_more_recipes.revolution.Revolution.register(modEventBus);
         com.more_recipes.even_more_recipes.nature.Nature.register(modEventBus);
+        com.more_recipes.even_more_recipes.culinary.Culinary.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
         com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
@@ -954,6 +957,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.maintenance.Maintenance.registerCapabilities(event);
         com.more_recipes.even_more_recipes.revolution.Revolution.registerCapabilities(event);
         com.more_recipes.even_more_recipes.nature.Nature.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.culinary.Culinary.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.CinnabarRetorts.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
@@ -1052,6 +1056,7 @@ public class CreateEvenMoreRecipes {
             out.accept(Thermal.THERMAL_FAN_EXTENSION_ITEM);
             out.accept(Thermal.BOILER_MONITOR_ITEM);
             Workshop.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.culinary.Culinary.tabItems().forEach(out);
             Industry.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.industry3.frame.Frames.tabItems().forEach(out);
             Fabrication.tabItems().forEach(out);
