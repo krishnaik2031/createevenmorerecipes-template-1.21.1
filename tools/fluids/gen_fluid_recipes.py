@@ -638,7 +638,9 @@ def main():
         # The Cryo Chiller / Spout style fluid inputs of a tag are not tracked.
     # LOOPS_OK: closed solvent cycles that lose fluid on every pass and need an outside feed (Oil Works: the Amine
     # Treater sweetens Sour Gas with Lean Amine -> Rich Amine, and regenerating gives back 96%).
-    LOOPS_OK = [{"lean_amine", "rich_amine"}]
+    # Siemens line (Fluid Expansion IV chat 3): Trichlorosilane is made from Hydrochloric Acid + Silicon Lump and deposits polysilicon, giving
+    # back 50-60% of the acid: a recycle that loses fluid on every pass and eats silicon.
+    LOOPS_OK = [{"lean_amine", "rich_amine"}, {"hydrochloric_acid", "trichlorosilane"}]
     # 4. Loops between different fluids (Tarjan-free DFS on the small graph).
     exp = {m(f) for f in expansion_fluids()}
     seen_cycles = set()

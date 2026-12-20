@@ -29,6 +29,10 @@
     "createevenmorerecipes:fluorosulfuric_acid",
     "createevenmorerecipes:flowing_fluorosulfuric_acid",
     "createevenmorerecipes:spent_superacid",
-    "createevenmorerecipes:flowing_spent_superacid"
+    "createevenmorerecipes:flowing_spent_superacid",
+    "createevenmorerecipes:trichlorosilane",
+    "createevenmorerecipes:flowing_trichlorosilane",
+    "createevenmorerecipes:buffered_oxide_etch",
+    "createevenmorerecipes:flowing_buffered_oxide_etch"
   ]
 }

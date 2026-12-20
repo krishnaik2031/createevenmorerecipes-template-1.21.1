@@ -81,6 +81,12 @@
     "createevenmorerecipes:neon_helium_mix",
     "createevenmorerecipes:flowing_neon_helium_mix",
     "createevenmorerecipes:krypton_xenon_mix",
-    "createevenmorerecipes:flowing_krypton_xenon_mix"
+    "createevenmorerecipes:flowing_krypton_xenon_mix",
+    "createevenmorerecipes:silane",
+    "createevenmorerecipes:flowing_silane",
+    "createevenmorerecipes:phosphine",
+    "createevenmorerecipes:flowing_phosphine",
+    "createevenmorerecipes:diborane",
+    "createevenmorerecipes:flowing_diborane"
   ]
 }
