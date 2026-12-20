@@ -73,6 +73,14 @@
     "createevenmorerecipes:steam",
     "createevenmorerecipes:flowing_steam",
     "createevenmorerecipes:superheated_steam",
-    "createevenmorerecipes:flowing_superheated_steam"
+    "createevenmorerecipes:flowing_superheated_steam",
+    "createevenmorerecipes:dry_air",
+    "createevenmorerecipes:flowing_dry_air",
+    "createevenmorerecipes:crude_argon",
+    "createevenmorerecipes:flowing_crude_argon",
+    "createevenmorerecipes:neon_helium_mix",
+    "createevenmorerecipes:flowing_neon_helium_mix",
+    "createevenmorerecipes:krypton_xenon_mix",
+    "createevenmorerecipes:flowing_krypton_xenon_mix"
   ]
 }
