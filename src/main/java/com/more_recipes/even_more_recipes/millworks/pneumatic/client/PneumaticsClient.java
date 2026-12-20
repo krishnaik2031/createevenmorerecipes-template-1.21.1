@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.millworks.pneumatic.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.more_recipes.even_more_recipes.millworks.pneumatic.TubeItem;
+import com.simibubi.create.content.logistics.box.PackageItem;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.ClientFlights;
 
 import net.minecraft.client.Minecraft;
@@ -10,6 +12,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
@@ -69,8 +72,14 @@ public final class PneumaticsClient {
                 continue;
             ms.pushPose();
             ms.translate(at.x - camera.x, at.y - camera.y, at.z - camera.z);
-            ms.mulPose(Axis.YP.rotationDegrees((now + partial) * 6f));
-            ms.scale(0.4f, 0.4f, 0.4f);
+            if (PackageItem.isPackage(flight.item().stack)) {
+                // Packages (Logistics II package tubes) ride upright at box size, turned the way they travel.
+                ms.mulPose(Axis.YP.rotationDegrees(heading(flight.item(), d)));
+                ms.scale(0.6f, 0.6f, 0.6f);
+            } else {
+                ms.mulPose(Axis.YP.rotationDegrees((now + partial) * 6f));
+                ms.scale(0.4f, 0.4f, 0.4f);
+            }
             int light = LevelRenderer.getLightColor(level, BlockPos.containing(at));
             mc.getItemRenderer().renderStatic(flight.item().stack, ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY,
                 ms, buffer, level, (int) flight.item().id);
@@ -79,5 +88,16 @@ public final class PneumaticsClient {
         }
         if (drew)
             buffer.endBatch();
+    }
+
+    /** Yaw of the route's horizontal step at distance {@code d} (vertical steps keep the last horizontal one). */
+    private static float heading(TubeItem item, float d) {
+        int k = Math.max(0, Math.min(item.length() - 1, (int) Math.floor(d)));
+        for (int i = k; i >= 0; i--) {
+            Direction dir = Direction.from3DDataValue(item.route[i]);
+            if (dir.getAxis().isHorizontal())
+                return -dir.toYRot();
+        }
+        return 0;
     }
 }

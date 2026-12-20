@@ -33,6 +33,8 @@ public final class PneumaticNetwork {
     boolean valid = true;
     /** Stacks in flight (held by parts, including endpoints' blocked ones). */
     int inFlight;
+    /** Most stacks in flight (from the lane of the part the network was built from). */
+    int maxInFlight = PneumaticNodeBlockEntity.MAX_IN_FLIGHT;
     /** Part position (as a long) to its bit mask of connected sides. */
     private final Long2ByteOpenHashMap connections = new Long2ByteOpenHashMap();
     private final LongArrayList compressors = new LongArrayList();
@@ -42,8 +44,29 @@ public final class PneumaticNetwork {
 
     private record FanSource(BlockPos pos, Direction toward) {}
 
-    /** A planned route: the directions from the source to the destination endpoint, and how many items it will take. */
-    public record Plan(byte[] route, BlockPos destination, int accepted) {}
+    /**
+     * A planned route: the directions from the source to the destination endpoint, how many items it will take, and
+     * the lowest {@link PneumaticNodeBlockEntity#speedCap()} along it (the launch speed is never above it).
+     */
+    public record Plan(byte[] route, BlockPos destination, int accepted, float cap) {}
+
+    public int inFlight() {
+        return inFlight;
+    }
+
+    public int maxInFlight() {
+        return maxInFlight;
+    }
+
+    /** Whether another stack may be launched now. */
+    public boolean hasRoom() {
+        return inFlight < maxInFlight;
+    }
+
+    /** Counts a stack in ({@code +1}, launched) or out ({@code -1}, delivered or dropped). */
+    public void addFlight(int delta) {
+        inFlight = Math.max(0, inFlight + delta);
+    }
 
     private PneumaticNetwork() {}
 
@@ -54,6 +77,8 @@ public final class PneumaticNetwork {
         LongOpenHashSet seen = new LongOpenHashSet();
         queue.add(start);
         seen.add(start.asLong());
+        if (level.getBlockState(start).getBlock() instanceof PneumaticBlock<?> startBlock)
+            network.maxInFlight = startBlock.maxInFlight();
         while (!queue.isEmpty() && network.connections.size() < MAX_NODES) {
             BlockPos pos = queue.poll();
             PneumaticNodeBlockEntity node = PneumaticNodeBlockEntity.at(level, pos);
@@ -120,24 +145,35 @@ public final class PneumaticNetwork {
 
     // ---- Routing ------------------------------------------------------------------------------------------------
 
+    /** {@link #plan(Level, PneumaticNodeBlockEntity, ItemStack, int)} with no range limit (Millworks item tubes). */
+    public Plan plan(Level level, PneumaticNodeBlockEntity source, ItemStack stack) {
+        return plan(level, source, stack, Integer.MAX_VALUE);
+    }
+
     /**
-     * Plans the route of {@code stack} from the endpoint {@code source}: a breadth first search over the cached graph
-     * for the nearest insert endpoint that takes some of the stack. A junction with a filter sends a matching stack out
-     * of its marked side only and the others out of its other sides; a stack never turns back. Ties go to the exit
-     * the part's round robin counter points at (the counters of the parts on the chosen route advance). Null when
-     * nothing takes the stack.
+     * Plans the route of {@code stack} from the part {@code source}: a breadth first search over the cached graph for
+     * the nearest terminal ({@link PneumaticNodeBlockEntity#isTerminal()}) that takes some of the stack. Each part
+     * says which sides the stack may leave it through ({@link PneumaticNodeBlockEntity#exitMask}, never back) and
+     * whether it carries the stack at all; a stack never runs more than {@code maxRun} parts after the source or the
+     * last part that {@link PneumaticNodeBlockEntity#resetsRange() resets the range} (only the first, shortest way to
+     * each part is tried). A fallback terminal ({@link PneumaticNodeBlockEntity#isFallback()}) is used only when no
+     * other terminal takes the stack (the nearest one). Ties go to the exit the part's round robin counter points at
+     * (the counters of the source and the junctions on the chosen route advance). Null when nothing takes the stack.
      */
-    public Plan plan(Level level, PneumaticEndpointBlockEntity source, ItemStack stack) {
+    public Plan plan(Level level, PneumaticNodeBlockEntity source, ItemStack stack, int maxRun) {
         BlockPos start = source.getBlockPos();
         long startKey = start.asLong();
         Long2LongOpenHashMap parent = new Long2LongOpenHashMap();
         Long2ByteOpenHashMap via = new Long2ByteOpenHashMap();
-        Long2IntOpenHashMap seen = new Long2IntOpenHashMap();
+        // Parts run since the source or the last range reset, per visited part.
+        Long2IntOpenHashMap run = new Long2IntOpenHashMap();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        seen.put(startKey, 0);
+        run.put(startKey, 0);
         queue.add(start);
-        PneumaticEndpointBlockEntity found = null;
+        PneumaticNodeBlockEntity found = null;
         int foundAccepted = 0;
+        PneumaticNodeBlockEntity fallback = null;
+        int fallbackAccepted = 0;
         while (!queue.isEmpty() && found == null) {
             BlockPos pos = queue.poll();
             long key = pos.asLong();
@@ -146,31 +182,46 @@ public final class PneumaticNetwork {
                 continue;
             Direction from = null;
             if (key != startKey) {
-                if (node instanceof PneumaticEndpointBlockEntity endpoint) {
-                    int accepted = endpoint.acceptedCount(stack);
+                if (node.isTerminal()) {
+                    int accepted = node.acceptedCount(stack);
                     if (accepted > 0) {
-                        found = endpoint;
-                        foundAccepted = accepted;
+                        if (!node.isFallback()) {
+                            found = node;
+                            foundAccepted = accepted;
+                        } else if (fallback == null) {
+                            fallback = node;
+                            fallbackAccepted = accepted;
+                        }
                     }
                     continue;
                 }
                 from = Direction.from3DDataValue(via.get(key)).getOpposite();
             }
-            int outputMask = exitMask(node, stack, from);
+            int outputMask = node.exitMask(stack, from);
             int offset = Math.floorMod(node.rr, 6);
+            int nextRun = node.resetsRange() ? 1 : run.get(key) + 1;
+            if (nextRun > maxRun)
+                continue;
             for (int i = 0; i < 6; i++) {
                 Direction dir = DIRECTIONS[(i + offset) % 6];
                 if ((outputMask & (1 << dir.get3DDataValue())) == 0 || !linked(key, dir))
                     continue;
                 BlockPos next = pos.relative(dir);
                 long nextKey = next.asLong();
-                if (seen.containsKey(nextKey))
+                if (run.containsKey(nextKey))
                     continue;
-                seen.put(nextKey, seen.get(key) + 1);
+                PneumaticNodeBlockEntity nextNode = PneumaticNodeBlockEntity.at(level, next);
+                if (nextNode == null || !nextNode.carries(stack))
+                    continue;
+                run.put(nextKey, nextRun);
                 parent.put(nextKey, key);
                 via.put(nextKey, (byte) dir.get3DDataValue());
                 queue.add(next);
             }
+        }
+        if (found == null) {
+            found = fallback;
+            foundAccepted = fallbackAccepted;
         }
         if (found == null)
             return null;
@@ -185,23 +236,15 @@ public final class PneumaticNetwork {
             route[i] = via.get(path.getLong(route.length - 1 - i));
         // The parts on the route move their round robin on, so the next stack tries another branch first.
         source.rr++;
+        float cap = source.speedCap();
         for (int i = 0; i < path.size(); i++) {
             PneumaticNodeBlockEntity node = PneumaticNodeBlockEntity.at(level, BlockPos.of(path.getLong(i)));
-            if (node instanceof PneumaticJunctionBlockEntity)
+            if (node == null)
+                continue;
+            if (node.advancesRoundRobin())
                 node.rr++;
+            cap = Math.min(cap, node.speedCap());
         }
-        return new Plan(route, found.getBlockPos(), foundAccepted);
-    }
-
-    /** Bit mask of the sides {@code stack} may leave {@code node} through (never back through {@code from}). */
-    private static int exitMask(PneumaticNodeBlockEntity node, ItemStack stack, Direction from) {
-        int mask = 0b111111;
-        if (from != null)
-            mask &= ~(1 << from.get3DDataValue());
-        if (node instanceof PneumaticJunctionBlockEntity junction && junction.hasFilter()) {
-            int output = 1 << node.getBlockState().getValue(PneumaticJunctionBlock.OUTPUT).get3DDataValue();
-            mask = junction.matches(stack) ? mask & output : mask & ~output;
-        }
-        return mask;
+        return new Plan(route, found.getBlockPos(), foundAccepted, cap);
     }
 }
