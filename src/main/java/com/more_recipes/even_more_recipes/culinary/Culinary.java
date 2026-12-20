@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
 import com.more_recipes.even_more_recipes.culinary.crops.Perennials;
+import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.eating.WellFed;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Kitchen;
@@ -35,6 +36,7 @@ public final class Culinary {
         Kitchen.init();
         Larder.init();
         Drinks.init();
+        Bakery.init();
         CulinaryTwins.init();
         Pantry.init();
         DiningDecor.init();
@@ -45,6 +47,7 @@ public final class Culinary {
         Kitchen.commonSetup();
         Larder.commonSetup();
         Drinks.commonSetup();
+        Bakery.commonSetup();
         CulinaryTwins.commonSetup();
         Pantry.commonSetup();
     }
@@ -60,6 +63,7 @@ public final class Culinary {
         Kitchen.registerCapabilities(event);
         Larder.registerCapabilities(event);
         Drinks.registerCapabilities(event);
+        Bakery.registerCapabilities(event);
         CulinaryTwins.registerCapabilities(event);
         Pantry.registerCapabilities(event);
     }
@@ -71,6 +75,7 @@ public final class Culinary {
         items.addAll(Kitchen.tabItems());
         items.addAll(Larder.tabItems());
         items.addAll(Drinks.tabItems());
+        items.addAll(Bakery.tabItems());
         items.addAll(CulinaryTwins.tabItems());
         items.addAll(DiningDecor.tabItems());
         items.addAll(Pantry.tabItems());

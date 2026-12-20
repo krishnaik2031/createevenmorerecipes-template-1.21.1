@@ -238,9 +238,15 @@ STATION_RECIPE_TYPES.update({
     "cocktail_shaker": "shaking", "soda_fountain": "soda_dispensing",
 })
 
-ALL_DISHES = DISHES + LARDER_DISHES
-ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS + DRINK_INGREDIENTS
-ALL_STATIONS = STATIONS + LARDER_STATIONS + DRINK_STATIONS
+# ---- Bakery chat 1: Cakes ------------------------------------------------------------------------------------------
+# The bakery tables are in `culinary_bakery_table.py` (cakes, frostings, batters, sponges, toppings, the Decorating Station).
+from culinary_bakery_table import (BAKERY_DISHES, BAKERY_INGREDIENTS, BAKERY_STATION_RECIPE_TYPES, BAKERY_STATIONS)  # noqa: E402
+
+STATION_RECIPE_TYPES.update(BAKERY_STATION_RECIPE_TYPES)
+
+ALL_DISHES = DISHES + LARDER_DISHES + BAKERY_DISHES
+ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS + DRINK_INGREDIENTS + BAKERY_INGREDIENTS
+ALL_STATIONS = STATIONS + LARDER_STATIONS + DRINK_STATIONS + BAKERY_STATIONS
 
 
 def dish_ids():

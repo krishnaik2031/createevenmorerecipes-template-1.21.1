@@ -28,6 +28,8 @@ public final class CulinaryPonderTags {
         "confectionery_kettle", "ice_cream_churn", "cheese_cave", "pickling_crock", "canning_line", "empty_can",
         // drinks
         "withering_rack", "tea_press", "coffee_roaster", "espresso_machine", "cocktail_shaker", "soda_fountain",
+        // bakery (scenes follow in the Bakery audit chat)
+        "decorating_station",
         // the factory, the twins, the pantry and the decor
         "food_factory_controller", "food_factory_casing",
         "compressed_brick_oven", "compressed_deep_fryer", "compressed_noodle_press", "compressed_confectionery_kettle",
