@@ -24,6 +24,7 @@ public final class FabricationClient {
         CasterClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fabrication.extruder.client.ExtruderClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fabrication.sand_caster.client.SandCasterClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.bitsbobs.client.BitsBobsClient.init();
     }
 
     /** Moving parts when Flywheel is off. */
@@ -31,6 +32,7 @@ public final class FabricationClient {
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.client.StampingClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.bitsbobs.client.BitsBobsClient.registerRenderers(event);
     }
 
     /** Flywheel visuals. */
@@ -38,5 +40,6 @@ public final class FabricationClient {
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.client.StampingClient.registerVisuals();
         com.more_recipes.even_more_recipes.fabrication.hobber.client.HobberClient.registerVisuals();
+        com.more_recipes.even_more_recipes.bitsbobs.client.BitsBobsClient.registerVisuals();
     }
 }

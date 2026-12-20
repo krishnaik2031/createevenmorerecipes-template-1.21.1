@@ -151,6 +151,7 @@
     "createevenmorerecipes:fortified_steel_spring",
     "createevenmorerecipes:fortified_steel_wire",
     "createevenmorerecipes:fortified_steel_bushing",
-    "createevenmorerecipes:fortified_steel_offcuts"
+    "createevenmorerecipes:fortified_steel_offcuts",
+    "#createevenmorerecipes:bits_bobs_parts"
   ]
 }
