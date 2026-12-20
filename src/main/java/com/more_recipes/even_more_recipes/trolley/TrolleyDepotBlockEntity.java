@@ -42,8 +42,23 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
         return getBlockState().getValue(TrolleyDepotBlock.AUTO);
     }
 
+    /** Trolleys it can store. */
+    protected int capacity() {
+        return CAPACITY;
+    }
+
+    /** Whether it takes this trolley in (a Depot: empty ones only). */
+    protected boolean takes(ItemStack trolley) {
+        return TrolleyItem.isEmpty(trolley);
+    }
+
+    /** Whether Auto mode sends this trolley out (a Depot: empty ones only). */
+    protected boolean autoSends(ItemStack trolley) {
+        return TrolleyItem.isEmpty(trolley);
+    }
+
     public boolean hasRoom() {
-        return trolleys.size() < CAPACITY;
+        return trolleys.size() < capacity();
     }
 
     public boolean isEmptyDepot() {
@@ -55,7 +70,7 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
     }
 
     int comparatorOutput() {
-        return trolleys.size() * 15 / CAPACITY;
+        return trolleys.size() * 15 / capacity();
     }
 
     public void store(ItemStack trolley) {
@@ -91,7 +106,7 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
 
     @Override
     protected int acceptedCount(ItemStack stack) {
-        return stack.getItem() instanceof TrolleyItem && TrolleyItem.isEmpty(stack) && hasRoom() ? 1 : 0;
+        return stack.getItem() instanceof TrolleyItem && takes(stack) && hasRoom() ? 1 : 0;
     }
 
     @Override
@@ -131,7 +146,7 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
             return;
         cooldown = AUTO_INTERVAL;
         for (int i = 0; i < trolleys.size(); i++) {
-            if (TrolleyItem.isEmpty(trolleys.get(i)) && send(i))
+            if (autoSends(trolleys.get(i)) && send(i))
                 return;
         }
     }
@@ -193,7 +208,7 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
         tooltip.add(Component.literal("    ").append(Component.translatable(auto() ? "createevenmorerecipes.trolley.depot.auto"
             : "createevenmorerecipes.trolley.depot.manual")).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.depot.stored",
-            clientCount, CAPACITY)).withStyle(ChatFormatting.GRAY));
+            clientCount, capacity())).withStyle(ChatFormatting.GRAY));
         return true;
     }
 }

@@ -1,0 +1,46 @@
+package com.more_recipes.even_more_recipes.trolley;
+
+import java.util.List;
+
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
+import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+
+/**
+ * What a Display Link shows for a Trolley Detector (trolleys counted, the last address and how many items it carried)
+ * or for a station (stacks moved; an Addressed Station or Package Stop adds the last address it unloaded).
+ */
+public class TrolleyDisplaySource extends DisplaySource {
+
+    @Override
+    public List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats) {
+        if (context.getSourceBlockEntity() instanceof RailControlBlockEntity control) {
+            MutableComponent count = Component.translatable("createevenmorerecipes.trolley.control.passed", control.passed());
+            if (stats.maxRows() < 2)
+                return List.of(count);
+            MutableComponent last = Component.translatable("createevenmorerecipes.logistics2.tube.last", shown(control.lastAddress()));
+            if (stats.maxRows() < 3)
+                return List.of(count, last);
+            return List.of(count, last, Component.translatable("createevenmorerecipes.trolley.control.items", control.lastItems()));
+        }
+        if (context.getSourceBlockEntity() instanceof LoadingStationBlockEntity station) {
+            MutableComponent moved = Component.translatable("createevenmorerecipes.trolley.station.moved", station.itemsMoved());
+            if (stats.maxRows() < 2 || !(station instanceof AddressedStationBlockEntity addressed) || addressed.lastAddress().isEmpty())
+                return List.of(moved);
+            return List.of(moved, Component.translatable("createevenmorerecipes.logistics2.tube.last", addressed.lastAddress()));
+        }
+        return EMPTY;
+    }
+
+    private static Component shown(String address) {
+        return address.isEmpty() ? Component.translatable("createevenmorerecipes.logistics2.tube.no_address") : Component.literal(address);
+    }
+
+    @Override
+    public int getPassiveRefreshTicks() {
+        return 20;
+    }
+}
