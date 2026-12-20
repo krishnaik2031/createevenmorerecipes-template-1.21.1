@@ -54,6 +54,7 @@ PONDERS = [
     (JAVA / "fluids/ponder", "OilWorksPonderTags.java"),
     (JAVA / "revolution/ponder", "RevolutionPonderTags.java"),
     (JAVA / "smart_pump/ponder", "SmartPumpPonderTags.java"),  # no tags class: the pumps are in the Infrastructure tag
+    (JAVA / "multiblocks/ponder", "GrandPonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
     (JAVA / "industry3/ponder", "Industry3PonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
     (JAVA / "transport/ponder", "TransportPonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
     (JAVA / "fluids3/ponder", "Fluids3PonderTags.java"),
