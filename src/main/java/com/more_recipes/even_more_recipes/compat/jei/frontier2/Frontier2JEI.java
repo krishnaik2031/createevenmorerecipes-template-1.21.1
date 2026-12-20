@@ -11,6 +11,7 @@ import com.more_recipes.even_more_recipes.frontier2.textile.RopeWalkRecipe;
 import com.more_recipes.even_more_recipes.frontier2.gear.FletchingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.gear.Gear;
 import com.more_recipes.even_more_recipes.frontier2.textile.Textile;
+import com.more_recipes.even_more_recipes.frontier2.mining.Mining;
 import com.more_recipes.even_more_recipes.frontier2.wood.ChippingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.wood.CooperingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.wood.DressingRecipe;
@@ -107,6 +108,15 @@ public final class Frontier2JEI {
         info(registration, Woodworks.THATCH.get().asItem().getDefaultInstance(), "thatch");
         for (var frame : List.of(Woodworks.TIMBER_FRAME, Woodworks.TIMBER_FRAME_CROSS, Woodworks.TIMBER_FRAME_POST))
             info(registration, frame.get().asItem().getDefaultInstance(), "timber_frame");
+        // chat 5: mining and prospecting
+        info(registration, Mining.SAFETY_LAMP_ITEM.toStack(), "safety_lamp");
+        info(registration, Mining.MINERS_HEADLAMP.toStack(), "miners_headlamp");
+        info(registration, Mining.ORE_SOUNDER.toStack(), "ore_sounder");
+        info(registration, Mining.BLACK_POWDER.toStack(), "black_powder");
+        info(registration, Mining.QUARRY_CHARGE.get().asItem().getDefaultInstance(), "quarry_charge");
+        for (var timber : List.of(Mining.MINE_TIMBER, Mining.MINE_TIMBER_BEAM, Mining.MINE_TIMBER_PLANKING, Mining.MINE_TIMBER_CRIBBING,
+            Mining.MINE_TIMBER_BRACE))
+            info(registration, timber.get().asItem().getDefaultInstance(), "mine_timber");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

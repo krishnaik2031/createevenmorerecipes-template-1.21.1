@@ -161,6 +161,7 @@
     "createevenmorerecipes:plywood_stairs",
     "createevenmorerecipes:ashlar_stairs",
     "createevenmorerecipes:ashlar_brick_stairs",
-    "createevenmorerecipes:circuit_panel_stairs"
+    "createevenmorerecipes:circuit_panel_stairs",
+    "createevenmorerecipes:mine_timber_stairs"
   ]
 }
