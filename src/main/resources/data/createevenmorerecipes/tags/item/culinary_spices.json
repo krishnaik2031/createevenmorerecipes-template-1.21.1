@@ -6,6 +6,14 @@
     "createevenmorerecipes:cinnamon_stick",
     "createevenmorerecipes:vanilla_extract",
     "createevenmorerecipes:curry_powder",
-    "createevenmorerecipes:salt"
+    "createevenmorerecipes:salt",
+    "createevenmorerecipes:ginger_powder",
+    "createevenmorerecipes:paprika",
+    "createevenmorerecipes:turmeric_powder",
+    "createevenmorerecipes:toasted_sesame",
+    "createevenmorerecipes:basil",
+    "createevenmorerecipes:mint",
+    "createevenmorerecipes:rosemary",
+    "createevenmorerecipes:thyme"
   ]
 }

@@ -15,22 +15,28 @@ public class SpiceRackBlockEntity extends BlockEntity {
 
     public static final int SLOTS = 9;
 
-    private final ItemStackHandler inv = new ItemStackHandler(SLOTS) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            if (level != null)
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(Spices.SPICES);
-        }
-    };
+    private final ItemStackHandler inv;
 
     public SpiceRackBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        this(type, pos, state, SLOTS);
+    }
+
+    /** The slot count is a parameter so the Large Spice Rack (Culinary II) can reuse this class. */
+    protected SpiceRackBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slots) {
         super(type, pos, state);
+        inv = new ItemStackHandler(slots) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                setChanged();
+                if (level != null)
+                    level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return stack.is(Spices.SPICES);
+            }
+        };
     }
 
     public IItemHandler handler() {
