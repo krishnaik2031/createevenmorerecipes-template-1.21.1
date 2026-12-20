@@ -4,6 +4,17 @@
     "createevenmorerecipes:precision_assembler",
     "createevenmorerecipes:vacuum_sealer",
     "createevenmorerecipes:photonics_bench",
-    "#createevenmorerecipes:components"
+    "#createevenmorerecipes:components",
+    "createevenmorerecipes:multimeter",
+    "createevenmorerecipes:infrared_thermometer",
+    "createevenmorerecipes:pressure_probe",
+    "createevenmorerecipes:laser_rangefinder",
+    "createevenmorerecipes:gyro_compass",
+    "createevenmorerecipes:one_way_valve",
+    "createevenmorerecipes:fibre_light_pipe",
+    "createevenmorerecipes:servo_kit",
+    "createevenmorerecipes:precision_servo_kit",
+    "createevenmorerecipes:governor_kit",
+    "createevenmorerecipes:precision_governor_kit"
   ]
 }

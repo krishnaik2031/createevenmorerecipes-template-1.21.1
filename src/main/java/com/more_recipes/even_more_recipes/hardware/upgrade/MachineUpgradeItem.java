@@ -12,7 +12,7 @@ public class MachineUpgradeItem extends Item {
      * Machines hold at most one upgrade of each kind (one upgrade, or two on a Compressed machine). CRYSTAL (Tuning
      * Crystals) has its own slots on top of those: 1, or 2 on a Compressed machine, never two of the same crystal.
      */
-    public enum Kind { BEARING, GEARSET, LOADER, FLYWHEEL, SEAL, CRYSTAL }
+    public enum Kind { BEARING, GEARSET, LOADER, FLYWHEEL, SEAL, CRYSTAL, SERVO, GOVERNOR }
 
     /** Flywheel: ticks the machine keeps working at its last speed once the shaft stops (5 s). */
     public static final int FLYWHEEL_COAST_TICKS = 100;
@@ -28,10 +28,23 @@ public class MachineUpgradeItem extends Item {
     private final float stressFactor;
     private final int pushPerPulse;
     private final boolean pulls;
+    private final float minRpmFactor;
+    private final float speedCap;
 
     public MachineUpgradeItem(Properties properties, Kind kind, float speedFactor, float stressFactor, int pushPerPulse,
                               boolean pulls) {
+        this(properties, kind, speedFactor, stressFactor, pushPerPulse, pulls, 1, 0);
+    }
+
+    /**
+     * {@code minRpmFactor} scales the machine's minimum RPM (Servo Kits: 0.5, 0.25); {@code speedCap} (RPM, 0 = none) caps the
+     * speed progress is made at (Governor Kits: 64, 128).
+     */
+    public MachineUpgradeItem(Properties properties, Kind kind, float speedFactor, float stressFactor, int pushPerPulse,
+                              boolean pulls, float minRpmFactor, float speedCap) {
         super(properties);
+        this.minRpmFactor = minRpmFactor;
+        this.speedCap = speedCap;
         this.kind = kind;
         this.speedFactor = speedFactor;
         this.stressFactor = stressFactor;
@@ -61,5 +74,15 @@ public class MachineUpgradeItem extends Item {
     /** Whether it also pulls inputs from the opposite face (the Advanced Spring Loader). */
     public boolean pulls() {
         return pulls;
+    }
+
+    /** Multiplier on the machine's minimum RPM (1 = unchanged). */
+    public float minRpmFactor() {
+        return minRpmFactor;
+    }
+
+    /** Speed in RPM progress is capped at (0 = no cap). */
+    public float speedCap() {
+        return speedCap;
     }
 }

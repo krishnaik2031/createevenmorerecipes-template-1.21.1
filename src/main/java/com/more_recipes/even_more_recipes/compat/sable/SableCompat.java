@@ -62,5 +62,29 @@ public final class SableCompat {
         return length < 1.0E-9 ? 0 : Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, v.y / length))));
     }
 
+    /**
+     * The compass bearing in degrees (0 = north, 90 = east, clockwise, 0 to 360) of the block frame's north (-Z) once the
+     * sub-level the block is on has been rotated; -1 when the block is not on a sub-level (Sable absent too), so the caller
+     * falls back to the player's own heading. Not tested on a live sub-level.
+     */
+    public static double headingDegrees(Level level, BlockPos pos) {
+        SubLevelAccess subLevel = SableCompanion.INSTANCE.getContaining(level, pos);
+        if (subLevel == null)
+            return -1;
+        org.joml.Vector3d v = subLevel.logicalPose().orientation().transform(new org.joml.Vector3d(0, 0, -1));
+        double bearing = Math.toDegrees(Math.atan2(v.x, -v.z));
+        return (bearing % 360 + 360) % 360;
+    }
+
+    /**
+     * The speed (length of the global velocity Sable reports, metres per second) of the sub-level the block at {@code pos} is on, at
+     * that block; -1 when the block is not on a sub-level. Not tested on a live sub-level.
+     */
+    public static double speedAt(Level level, BlockPos pos) {
+        if (!onSubLevel(level, pos))
+            return -1;
+        return SableCompanion.INSTANCE.getVelocity(level, (net.minecraft.core.Position) Vec3.atCenterOf(pos)).length();
+    }
+
     private SableCompat() {}
 }

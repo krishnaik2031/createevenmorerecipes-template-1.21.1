@@ -345,7 +345,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             case RUNNING -> Component.translatable("createevenmorerecipes.workshop.status.running", progressPercent())
                 .withStyle(ChatFormatting.GREEN);
             case STALLED -> Component.translatable("createevenmorerecipes.workshop.status.stalled").withStyle(ChatFormatting.RED);
-            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) requiredRpm())
+            case TOO_SLOW -> Component.translatable("createevenmorerecipes.workshop.status.too_slow", (int) effectiveRequiredRpm())
                 .withStyle(ChatFormatting.GOLD);
             case NO_POWER -> Component.translatable("createevenmorerecipes.workshop.status.no_power").withStyle(ChatFormatting.GOLD);
             case NEEDS_HEAT -> needsHeatText().withStyle(ChatFormatting.RED);
@@ -454,6 +454,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return layout.minRpm();
     }
 
+    /** {@link #requiredRpm} after the fitted Servo Kits (Small Items): what the shaft must reach. */
+    public final float effectiveRequiredRpm() {
+        return requiredRpm() * upgrades.minRpmFactor();
+    }
+
     /** The shaft's speed, or the Flywheel Upgrade's coasting speed while the shaft is at 0 (never rotation or stress). */
     protected float workingSpeed() {
         float speed = Math.abs(getSpeed());
@@ -478,7 +483,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         float speed = workingSpeed();
         if (speed == 0)
             return State.NO_POWER;
-        return speed < requiredRpm() ? State.TOO_SLOW : State.RUNNING;
+        return speed < effectiveRequiredRpm() ? State.TOO_SLOW : State.RUNNING;
     }
 
     public State clientState() {
@@ -570,8 +575,11 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         if (signalPaused)
             return;
         float speed = workingSpeed();
-        if (speed == 0 || speed < requiredRpm())
+        if (speed == 0 || speed < effectiveRequiredRpm())
             return;
+        // A fitted Governor Kit caps the speed progress is made at (Small Items).
+        if (upgrades.speedCap() > 0)
+            speed = Math.min(speed, upgrades.speedCap());
 
         int time = processingTime(recipe);
         if (progress < time) {
