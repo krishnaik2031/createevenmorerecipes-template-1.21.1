@@ -11,7 +11,8 @@ public enum HatchTier implements StringRepresentable {
     STEEL("steel", "Steel", 2),
     TITANIUM("titanium", "Titanium", 4),
     CARBON_STEEL("carbon_steel", "Carbon Steel", 6),
-    BLAZESTEEL("blazesteel", "Blazesteel", 8);
+    BLAZESTEEL("blazesteel", "Blazesteel", 8),
+    CRYOSTEEL("cryosteel", "Cryosteel", 10);
 
     public final String id;
     public final String displayName;

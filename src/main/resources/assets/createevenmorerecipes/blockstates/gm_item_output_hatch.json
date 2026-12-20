@@ -14,6 +14,9 @@
     },
     "tier=blazesteel": {
       "model": "createevenmorerecipes:block/multiblocks/gm_item_output_hatch_blazesteel"
+    },
+    "tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_item_output_hatch_cryosteel"
     }
   }
 }

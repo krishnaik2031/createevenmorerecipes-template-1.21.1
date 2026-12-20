@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.compat.jei;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.canister.Canisters;
 import com.more_recipes.even_more_recipes.cryosteel.Cryosteel;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdPlates;
 import com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks;
@@ -10,6 +12,7 @@ import com.more_recipes.even_more_recipes.utility_alloys.materials.UtilityMetals
 
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /** JEI info pages of Cryosteel (text from {@code tools/cryosteel/gen_cryosteel.py}, numbers copied from its recipes and {@code MultiblockDef.CRYO_FORGE}). */
 final class CryosteelJEI {
@@ -26,6 +29,10 @@ final class CryosteelJEI {
         registration.addItemStackInfo(List.of(GrandMultiblocks.CONTROLLER_ITEMS.get("cryo_forge").toStack(),
                 GrandMultiblocks.WALL_ITEMS.get("cryo_forge_casing").toStack()),
             Component.translatable("createevenmorerecipes.info.cryosteel.cryo_forge"));
+        registration.addItemStackInfo(List.of(CreateEvenMoreRecipes.CRYOSTEEL_FLUIDS, CreateEvenMoreRecipes.COMPRESSED_CRYOSTEEL_FLUIDS)
+                .stream().flatMap(fluids -> fluids.items().stream()).map(i -> new ItemStack(i.get())).toList(),
+            Component.translatable("createevenmorerecipes.info.cryosteel.fluids"));
+        registration.addItemStackInfo(Canisters.CRYOSTEEL.toStack(), Component.translatable("createevenmorerecipes.info.cryosteel.canister"));
         registration.addItemStackInfo(ColdPlates.COLD_PLATE_ITEM.toStack(), Component.translatable("createevenmorerecipes.info.cryosteel.absolute_cold"));
     }
 

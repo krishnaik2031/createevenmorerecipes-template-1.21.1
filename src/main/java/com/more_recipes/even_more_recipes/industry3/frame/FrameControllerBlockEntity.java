@@ -49,7 +49,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * layer in every horizontal direction;</li>
  * <li>at most {@link FrameTier#cap()} segments of each {@link FrameTier} count (16 Steel, 32 Compressed, 24 Cast
  * Iron, 24 Titanium, 20 Carbon Steel: the hard cap);</li>
- * <li>BODY segments add throughput weight (Steel 1, Compressed 4, Cast Iron 8, Titanium 6, Carbon Steel 12); SPECIAL
+ * <li>BODY segments add throughput weight (Steel 1, Compressed 4, Cast Iron 8, Titanium 6, Carbon Steel 12, Cryosteel 16); SPECIAL
  * segments are counted for recipes that need them; a Relief Hatch vents a stalled machine.</li>
  * </ul>
  * Weight sets how many runs happen per cycle (at most 64, or the highest {@link FrameTier#maxRuns()} of a tier present: 96 Titanium, 128 Cast Iron, 192 Carbon Steel) and the buffer sizes. Heat is

@@ -60,6 +60,11 @@ def texture(path, base, acc, kind, tier):
         d.rectangle([2, 2, 13, 13], outline=(0x20, 0x70, 0x90, 255))
         for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
             d.point((x, y), fill=(0xE8, 0xFC, 0xFF, 255))
+    elif tier == "cryosteel":  # pale ice base, white-blue double rim, frost crystals at the edge midpoints
+        d.rectangle([1, 1, 14, 14], outline=(0xE4, 0xF8, 0xFF, 255))
+        d.rectangle([2, 2, 13, 13], outline=(0x78, 0xB4, 0xD8, 255))
+        for x, y in ((7, 1), (7, 14), (1, 7), (14, 7)):
+            d.point((x, y), fill=(0xFF, 0xFF, 0xFF, 255))
     if kind == "body":
         for y in (5, 8, 11):
             d.line([(3, y), (12, y)], fill=(*shade(base, -22), 255))
@@ -145,12 +150,16 @@ TIERS = [("steel", "", "", (0x80, 0x88, 0x94), 1, 16, 1, 64),
          ("compressed", "compressed_", "Compressed ", (0x36, 0x3A, 0x42), 4, 32, 2, 64),
          ("cast_iron", "cast_iron_", "Cast Iron ", (0x4A, 0x44, 0x48), 8, 24, 3, 128),
          ("titanium", "titanium_", "Titanium ", (0x7C, 0x76, 0x92), 6, 24, 2, 96),
-         ("carbon_steel", "carbon_steel_", "Carbon Steel ", (0x2C, 0x38, 0x52), 12, 20, 4, 192)]
-TIER_METAL = {"steel": "Steel", "compressed": "Blazesteel", "cast_iron": "Cast Iron", "titanium": "Titanium", "carbon_steel": "Carbon Steel"}
+         ("carbon_steel", "carbon_steel_", "Carbon Steel ", (0x2C, 0x38, 0x52), 12, 20, 4, 192),
+         ("cryosteel", "cryosteel_", "Cryosteel ", (0x6C, 0x9C, 0xB8), 16, 16, 5, 256)]
+TIER_METAL = {"steel": "Steel", "compressed": "Blazesteel", "cast_iron": "Cast Iron", "titanium": "Titanium", "carbon_steel": "Carbon Steel",
+              "cryosteel": "Cryosteel"}
 CAST_SHEET = {"item": f"{MOD}:cast_iron_sheet_block"}
 TITANIUM_SHEET = {"item": f"{MOD}:titanium_sheet_block"}
 HEAVY_CASTING = {"item": f"{MOD}:heavy_carbon_steel_casting"}
 ARMOR_PLATE = {"item": f"{MOD}:impact_bonded_armor_plate"}
+CRYO_SHEET = {"item": f"{MOD}:cryosteel_sheet_block"}
+CRYO_MECH = {"item": f"{MOD}:cryo_mechanism"}
 FORGING = {"item": f"{MOD}:certified_titanium_forging"}
 for m in MACHINES:
     acc = accent(m["id"])
@@ -182,6 +191,11 @@ for m in MACHINES:
                                            gate("plates", "carbon_steel"), gate("plates", "carbon_steel")])
     shapeless(f"carbon_steel_{mid}_special", [{"item": f"{MOD}:compressed_{mid}_special"}, ARMOR_PLATE,
                                               gate("plates", "carbon_steel"), gate("plates", "carbon_steel")])
+    # Cryosteel chat 2: rides on the Carbon Steel segment (the heaviest); the special one takes the Cryo Mechanism (the gate item)
+    shapeless(f"cryosteel_{mid}_body", [{"item": f"{MOD}:carbon_steel_{mid}_body"}, CRYO_SHEET,
+                                        gate("plates", "cryosteel"), gate("plates", "cryosteel")])
+    shapeless(f"cryosteel_{mid}_special", [{"item": f"{MOD}:carbon_steel_{mid}_special"}, CRYO_MECH,
+                                           gate("plates", "cryosteel"), gate("plates", "cryosteel")])
 
 block("relief_hatch", "Relief Hatch", "Joins any framework structure. When the machine stalls on full output for 10 seconds it vents its output fluids, so it never jams for good.",
       (0x8A, 0x78, 0x66), (0xFF, 0xA0, 0x30), "relief")
@@ -435,7 +449,7 @@ lang.update({
     f"{MOD}.frame.jei.machine": "Machine: %s",
     f"{MOD}.frame.jei.weight": "Needs weight %s",
     f"{MOD}.frame.jei.special": "Needs %s special segment(s)",
-    f"{MOD}.frame.jei.runs": "Each cycle runs up to 'weight' times (max 64; 96 with a Titanium segment, 128 Cast Iron, 192 Carbon Steel)",
+    f"{MOD}.frame.jei.runs": "Each cycle runs up to 'weight' times (max 64; 96 with a Titanium segment, 128 Cast Iron, 192 Carbon Steel, 256 Cryosteel)",
     f"{MOD}.display_source.frame_controller.running": "Running %s%%",
     f"{MOD}.display_source.frame_controller.stalled": "Stalled: output full",
     f"{MOD}.display_source.frame_controller.needs_heat": "Needs more heat",
@@ -450,7 +464,7 @@ lang.update({
 })
 for m in MACHINES:
     lang[f"{MOD}.info.frame.{m['id']}"] = (
-        f"{m['info']} {SHAPE_TEXT[m['shape']]} {m['body']} segments add throughput (weight 1, Compressed 4, Cast Iron 8, Titanium 6, Carbon Steel 12; at most 16 Steel / 32 Compressed / 24 Cast Iron / 24 Titanium / 20 Carbon Steel per structure). "
+        f"{m['info']} {SHAPE_TEXT[m['shape']]} {m['body']} segments add throughput (weight 1, Compressed 4, Cast Iron 8, Titanium 6, Carbon Steel 12, Cryosteel 16; at most 16 Steel / 32 Compressed / 24 Cast Iron / 24 Titanium / 20 Carbon Steel / 16 Cryosteel per structure). "
         f"{m['special']} segments unlock the key recipes. Heat comes from a burner below the controller, a Smokestack column above adds draft, "
         f"and a Control Console beside it takes a redstone signal to slow or pause the machine.")
 lang[f"{MOD}.info.frame.casing"] = "Insulated Casing and Glass Roof join a framework structure like segments but add no weight and count for nothing: they only let you wrap a machine in a roof or walls without breaking the scan. At most 64 are walked per structure."
