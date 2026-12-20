@@ -11,6 +11,11 @@
     "createevenmorerecipes:raw_rice_noodles",
     "createevenmorerecipes:dumpling_wrapper",
     "createevenmorerecipes:tomato_sauce",
-    "createevenmorerecipes:dinner_plate"
+    "createevenmorerecipes:dinner_plate",
+    "createevenmorerecipes:caramel",
+    "createevenmorerecipes:berry_jam",
+    "createevenmorerecipes:grape_jelly",
+    "createevenmorerecipes:apple_jam",
+    "createevenmorerecipes:empty_can"
   ]
 }

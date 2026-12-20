@@ -18,10 +18,13 @@ Errors:
   food-source     a recipe makes a seed, cuttings or a crop produce (they only come from loot tables, grass drops and trades)
   food-loop       a recipe turns a higher-rank culinary item into a lower one (seed 0, produce 1, spice 2, prepared food 3), or the
                   recipes of culinary items form a cycle: nothing may turn food back into an ingredient
-  food-kitchen    (chat 2) Dishes.java / Station.java disagree with culinary_table.py (DISHES, INGREDIENTS, STATIONS: ids, nutrition,
+  food-kitchen    (chat 2) Dishes.java / Station.java disagree with culinary_table.py (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS: ids, nutrition,
                   saturation, heated, stress, slots, tank), a dish or ingredient lacks a texture / item model / lang key / tag, a station lacks
                   its blockstate, models, loot table, lang key, crafting recipe, `mineable/pickaxe` entry or recipe folder, a dish or
                   ingredient is made by no recipe, a Plating Station recipe has no Dinner Plate, or a Deep Fryer recipe has no Plant Oil
+  food-larder     (chat 3) a Canning Line recipe has no Empty Can, an Ice Cream Churn recipe takes a fluid other than Milk / Water, a Pickling Crock
+                  recipe takes anything but Water, a Kettle / Canning recipe lacks `heated`, an Empty Can is made by anything but the three-nugget
+                  crafting recipe, or the Churn / Kettle / Canning Line crafting recipe lacks its gate (Cold Plate, gated Bronze, gated Cast Iron)
 Later chats extend the Java and table checks as they add machines and foods.
 """
 
@@ -32,8 +35,8 @@ from pathlib import Path
 from _check_common import ASSETS, DATA, MOD, RES, ROOT, cli, own, walk
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
-from culinary_table import (CROPS, DISHES, INGREDIENTS, PERENNIALS, SPICES, STATION_RECIPE_TYPES, STATIONS, edible_ids,  # noqa: E402
-                            seed_ids)
+from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
+                            edible_ids, seed_ids)
 
 NAME = "check_food"
 PREFIXES = ("food-",)
@@ -141,9 +144,9 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
-    for ident, nutrition, saturation, *_ in DISHES:
+    for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
         if row is None:
             ctx.error("food-kitchen", "dish %s is in culinary_table.py but not in Dishes.java" % ident, file=JAVA + "kitchen/Dishes.java")
@@ -153,14 +156,14 @@ def check_kitchen_java(ctx):
         if nutrition > 20 or saturation > 1.2:
             ctx.error("food-cap", "%s: nutrition %s / saturation %s is above the cap (20 / 1.2)" % (ident, nutrition, saturation))
     for ident in rows:
-        if ident not in {d[0] for d in DISHES}:
+        if ident not in {d[0] for d in ALL_DISHES}:
             ctx.error("food-kitchen", "dish %s is in Dishes.java but not in culinary_table.py" % ident, file=JAVA + "kitchen/Dishes.java")
     ingredients = set(INGREDIENT_ROW.findall(dishes_java))
-    if ingredients != {i[0] for i in INGREDIENTS}:
-        ctx.error("food-kitchen", "Dishes.java and culinary_table.py ingredients differ: %s" % sorted(ingredients ^ {i[0] for i in INGREDIENTS}),
+    if ingredients != {i[0] for i in ALL_INGREDIENTS}:
+        ctx.error("food-kitchen", "Dishes.java / LarderFoods.java and culinary_table.py ingredients differ: %s" % sorted(ingredients ^ {i[0] for i in ALL_INGREDIENTS}),
                   file=JAVA + "kitchen/Dishes.java")
     stations = {m.group(1): m.groups() for m in STATION_ROW.finditer(read(JAVA + "kitchen/Station.java"))}
-    for sid, _, heated, stress, slots_in, slots_out, tank, _ in STATIONS:
+    for sid, _, heated, stress, slots_in, slots_out, tank, _ in ALL_STATIONS:
         row = stations.get(sid)
         want = (sid, "true" if heated else "false", float(stress), slots_in, slots_out, tank)
         if row is None:
@@ -168,7 +171,7 @@ def check_kitchen_java(ctx):
         elif (row[0], row[1], float(row[2]), int(row[3]), int(row[4]), int(row[5] or 0)) != want:
             ctx.error("food-kitchen", "station %s differs: Java %s, table %s" % (sid, row, want), file=JAVA + "kitchen/Station.java")
     for sid in stations:
-        if sid not in {s[0] for s in STATIONS}:
+        if sid not in {s[0] for s in ALL_STATIONS}:
             ctx.error("food-kitchen", "station %s is in Station.java but not in culinary_table.py" % sid, file=JAVA + "kitchen/Station.java")
 
 
@@ -177,13 +180,13 @@ def check_kitchen_assets(ctx):
     foods = tag_values("culinary_foods") or set()
     ingredient_tag = tag_values("culinary_ingredients") or set()
     pickaxe = set((ctx.load(RES / "data/minecraft/tags/block/mineable/pickaxe.json") or {}).get("values", []))
-    for ident, *_ in DISHES:
+    for ident, *_ in ALL_DISHES:
         if "%s:%s" % (MOD, ident) not in foods:
             ctx.error("food-kitchen", "dish %s is not in the item tag culinary_foods" % ident)
-    for ident, *_ in INGREDIENTS:
+    for ident, *_ in ALL_INGREDIENTS:
         if "%s:%s" % (MOD, ident) not in ingredient_tag:
             ctx.error("food-kitchen", "ingredient %s is not in the item tag culinary_ingredients" % ident)
-    for ident in [d[0] for d in DISHES] + [i[0] for i in INGREDIENTS]:
+    for ident in [d[0] for d in ALL_DISHES] + [i[0] for i in ALL_INGREDIENTS]:
         if not (ASSETS / ("textures/item/culinary/%s.png" % ident)).exists():
             ctx.error("food-kitchen", "%s has no texture textures/item/culinary/%s.png" % (ident, ident))
         if ident not in ctx.item_models():
@@ -191,7 +194,7 @@ def check_kitchen_assets(ctx):
         if "item.%s.%s" % (MOD, ident) not in lang:
             ctx.error("food-kitchen", "%s has no lang key item.%s.%s" % (ident, MOD, ident))
     recipe_dirs = {}
-    for sid, *_ in STATIONS:
+    for sid, *_ in ALL_STATIONS:
         kind = STATION_RECIPE_TYPES[sid]
         recipe_dirs[sid] = DATA / "recipe" / kind / "culinary"
         for need, what in (("blockstates/%s.json" % sid, "blockstate"), ("models/block/%s/block.json" % sid, "block model"),
@@ -224,9 +227,36 @@ def check_kitchen_recipes(ctx):
             ctx.error("food-kitchen", "%s: a Plating Station recipe needs a Dinner Plate" % path, file=path)
         if kind == "%s:frying" % MOD and not any("fluid" in i and i["fluid"] == "%s:plant_oil" % MOD for i in data.get("ingredients", [])):
             ctx.error("food-kitchen", "%s: a Deep Fryer recipe needs Plant Oil" % path, file=path)
-    for ident in [d[0] for d in DISHES] + [i[0] for i in INGREDIENTS]:
+    for ident in [d[0] for d in ALL_DISHES] + [i[0] for i in ALL_INGREDIENTS]:
         if ident not in made:
             ctx.error("food-kitchen", "%s is made by no recipe" % ident)
+
+
+def check_larder(ctx):
+    """Chat 3: the larder machines' recipe rules and gates, and nothing but crafting makes an Empty Can."""
+    for path, data in ctx.recipes():
+        kind = str(data.get("type", ""))
+        items = [i.get("item") for i in data.get("ingredients", []) if "item" in i]
+        fluids = [i.get("fluid") for i in data.get("ingredients", []) if "fluid" in i]
+        if kind == "%s:canning" % MOD and "%s:empty_can" % MOD not in items:
+            ctx.error("food-larder", "%s: a Canning Line recipe needs an Empty Can" % path, file=path)
+        if kind == "%s:ice_cream_churning" % MOD and not set(fluids) <= {"minecraft:milk", "minecraft:water"}:
+            ctx.error("food-larder", "%s: an Ice Cream Churn recipe takes Milk or Water, not %s" % (path, fluids), file=path)
+        if kind == "%s:pickling" % MOD and fluids != ["minecraft:water"]:
+            ctx.error("food-larder", "%s: a Pickling Crock recipe takes exactly Water, not %s" % (path, fluids), file=path)
+        if kind in ("%s:confectionery" % MOD, "%s:canning" % MOD) and data.get("heat_requirement") != "heated":
+            ctx.error("food-larder", "%s: this machine's recipes need heat_requirement heated" % path, file=path)
+        _, outputs = recipe_io(data)
+        if "empty_can" in outputs and kind != "minecraft:crafting_shapeless":
+            ctx.error("food-larder", "%s makes an Empty Can: only the crafting table does (three Iron Nuggets, never a refund)" % path, file=path)
+        if "empty_can" in outputs and items != ["minecraft:iron_nugget"] * 3:
+            ctx.error("food-larder", "%s: an Empty Can is made from exactly three Iron Nuggets" % path, file=path)
+    gates = {"ice_cream_churn": "%s:cold_plate" % MOD, "confectionery_kettle": "createevenmorerecipes:gated/plates/bronze",
+             "canning_line": "createevenmorerecipes:gated/plates/cast_iron"}
+    for sid, needle in gates.items():
+        path = DATA / "recipe/crafting/culinary" / (sid + ".json")
+        if path.exists() and needle not in path.read_text(encoding="utf-8"):
+            ctx.error("food-larder", "%s: the crafting recipe must contain %s (Thermal / Cold Plate gate)" % (sid, needle), file=path)
 
 
 def check_tags(ctx):
@@ -251,7 +281,7 @@ def culinary_ranks():
         ranks[produce] = 1
     for spice in SPICES:
         ranks[spice[0]] = 2
-    for ingredient in INGREDIENTS:
+    for ingredient in ALL_INGREDIENTS:
         ranks[ingredient[0]] = 2
     for have in (tag_values("culinary_foods") or ()):
         ident = have.split(":", 1)[1]
@@ -317,6 +347,7 @@ def run(ctx):
     check_tags(ctx)
     check_recipes(ctx)
     check_kitchen_recipes(ctx)
+    check_larder(ctx)
 
 
 if __name__ == "__main__":
