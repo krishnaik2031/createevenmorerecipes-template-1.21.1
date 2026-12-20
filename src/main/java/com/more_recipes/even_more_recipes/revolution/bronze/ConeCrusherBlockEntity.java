@@ -11,6 +11,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.revolution.ManualMachine;
 
 import net.minecraft.ChatFormatting;
@@ -40,20 +41,8 @@ public class ConeCrusherBlockEntity extends KineticBlockEntity implements Manual
 
     public static final double STRESS_IMPACT = 8.0;
 
-    private final ItemStackHandler input = new ItemStackHandler(1) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(9) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(1, this);
+    private final ItemStackHandler output = new SyncedItemHandler(9, this);
     private final IItemHandler combinedHandler = new CombinedInvWrapper(input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

@@ -13,6 +13,7 @@ import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
+import com.more_recipes.even_more_recipes.util.ControllerLookup;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -263,15 +264,9 @@ public class WaterTowerBlockEntity extends SmartBlockEntity implements IMultiBlo
         return controller == null || worldPosition.equals(controller);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public WaterTowerBlockEntity getControllerBE() {
-        if (isController())
-            return this;
-        if (level == null)
-            return null;
-        BlockEntity be = level.getBlockEntity(controller);
-        return be instanceof WaterTowerBlockEntity tower ? tower : null;
+        return ControllerLookup.of(this, isController(), controller, WaterTowerBlockEntity.class);
     }
 
     @Override

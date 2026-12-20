@@ -36,6 +36,10 @@ WALLS = {
     "derrick_steel_frame": ((96, 68, 56), (56, 38, 30), "truss"),
     "carbon_forge_casing": ((60, 76, 108), (34, 44, 66), "panel"),
     "lagging_panel": ((214, 204, 168), (150, 138, 104), "rib"),
+    "salt_pan_wall": ((226, 224, 212), (168, 164, 148), "brick"),
+    "tannery_wall": ((122, 88, 62), (82, 56, 38), "slat"),
+    "sawmill_hall_casing": ((152, 114, 72), (98, 70, 40), "rib"),
+    "foundry_floor_casing": ((72, 66, 64), (40, 36, 36), "rivet"),
 }
 
 HATCH_ROLES = [
@@ -70,10 +74,22 @@ MULTIBLOCKS = [
      "Arched brick chimney for bulk calcining limestone, calcite, and shells into Lime and CO2."),
     ("timber_dry_kiln", "Timber Dry-Kiln Shed", "frontier", 3, 3, 5, "slatted_timber_wall",
      "Slatted timber shed for bulk drying logs, clay, mud bricks, kelp, and plant bundles."),
+    ("salt_pan_flats", "Salt Pan Flats", "frontier", 5, 2, 5, "salt_pan_wall",
+     "Shallow open pans that bake Seawater and Brine into Salt under the sun, in bulk and without any fuel."),
+    ("rendering_shed", "Rendering Shed", "frontier", 3, 3, 5, "tannery_wall",
+     "Heated tannery shed rendering bones, meat and rotten flesh into Tallow, Bone Meal and Leather in bulk."),
+    ("pitch_kiln", "Pitch Kiln", "frontier", 3, 5, 3, "kiln_brick_wall",
+     "Tall brick retort that cooks logs into Charcoal and Tar; spruce gives the most pitch."),
     ("rotary_drum_kiln", "Rotary Drum Kiln", "cast_iron", 3, 3, 7, "refractory_drum_casing",
      "Inclined rotating cylinder for continuous cement/slag calcination and refractory brick firing."),
     ("cupola_melt_tower", "Cupola Melt Tower", "cast_iron", 3, 5, 3, "refractory_drum_casing",
      "Tall Cast Iron shaft furnace for 1:1 early-metal scrap remelting and slag tapping."),
+    ("sawmill_hall", "Sawmill Hall", "cast_iron", 3, 4, 7, "sawmill_hall_casing",
+     "Shaft-driven hall that saws logs into planks and sawdust by the stack."),
+    ("boiler_house", "Boiler House", "cast_iron", 3, 4, 5, "refractory_drum_casing",
+     "Fired boiler hall turning Water or Boiler Feedwater into Steam for the Turbine Hall; some is always lost."),
+    ("foundry_casting_floor", "Foundry Casting Floor", "cast_iron", 7, 2, 5, "foundry_floor_casing",
+     "Sand floor pouring Molten Cast Iron into Casting Sand in bulk, at exactly the Sand Caster's ratios."),
     ("hyperbolic_cooling_tower", "Hyperbolic Cooling Tower", "cast_iron", 5, 6, 5, "cooling_concrete_shell",
      "Tapered concrete condenser tower turning Hot Water and Geothermal Steam back into Water and Brine."),
     ("bulk_silo_complex", "Bulk Silo Complex", "cast_iron", 3, 6, 3, "silo_plate_wall",
@@ -344,6 +360,10 @@ def gen_crafting_recipes():
         "derrick_steel_frame": (["BS", "SB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "S": {"item": "create:metal_girder"}}, 4),
         "carbon_forge_casing": (["CB", "BC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "B": {"item": "minecraft:blast_furnace"}}, 4),
         "lagging_panel": (["CW", "WC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "W": {"tag": "minecraft:wool"}}, 4),
+        "salt_pan_wall": (["SB", "BS"], {"S": {"item": f"{MOD}:salt_block"}, "B": {"item": "minecraft:bricks"}}, 4),
+        "tannery_wall": (["PL", "LP"], {"P": {"tag": "minecraft:planks"}, "L": {"item": "minecraft:leather"}}, 4),
+        "sawmill_hall_casing": (["CP", "PC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "P": {"tag": "minecraft:planks"}}, 4),
+        "foundry_floor_casing": (["CS", "SC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "S": {"item": "minecraft:sand"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -483,7 +503,64 @@ def gen_processing_recipes():
               items=[{"item": "minecraft:clay_ball"}] * 4,
               results=[{"id": "minecraft:brick", "count": 4}], time=180)
 
+    # More Multiblocks chat 3: Frontier (ratios of the single machines, scaled x4; nothing is multiplied)
+    # Salt Pan Flats: the same Salt per mB as the Evaporator (2 per 1000 Seawater, 4 per 1000 Brine), no fuel, bulk
+    gm_recipe("salt_pan_flats", "bake_seawater",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:seawater", "amount": 4000}],
+              results=[{"id": f"{MOD}:salt", "count": 8}], time=1200)
+    gm_recipe("salt_pan_flats", "bake_brine",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:brine", "amount": 4000}],
+              results=[{"id": f"{MOD}:salt", "count": 16}], time=1200)
+    # Rendering Shed: the Rendering Vat recipes x4
+    gm_recipe("rendering_shed", "tallow_from_bone_bulk",
+              items=[{"item": "minecraft:bone"}] * 8,
+              fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 400}],
+              results=[{"id": f"{MOD}:tallow", "count": 4}, {"id": "minecraft:bone_meal", "count": 16}],
+              time=240, heat="heated")
+    for meat in ("beef", "porkchop", "mutton"):
+        gm_recipe("rendering_shed", f"tallow_from_{meat}_bulk",
+                  items=[{"item": f"minecraft:{meat}"}] * 8,
+                  fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 400}],
+                  results=[{"id": f"{MOD}:tallow", "count": 8}], time=200, heat="heated")
+    gm_recipe("rendering_shed", "tallow_from_rotten_flesh_bulk",
+              items=[{"item": "minecraft:rotten_flesh"}] * 8,
+              fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 200}],
+              results=[{"id": f"{MOD}:tallow", "count": 2}, {"id": "minecraft:leather", "chance": 0.5},
+                       {"id": "minecraft:leather", "chance": 0.5}],
+              time=320, heat="heated")
+    # Pitch Kiln: logs trade half their Charcoal for Tar
+    gm_recipe("pitch_kiln", "tar_from_logs",
+              items=[{"tag": "minecraft:logs"}] * 8,
+              results=[{"id": "minecraft:charcoal", "count": 4}, {"id": f"{MOD}:wood_ash", "chance": 0.5}],
+              fluid_out=[{"id": f"{MOD}:tar", "amount": 250}], time=220, heat="heated")
+    gm_recipe("pitch_kiln", "pine_pitch",
+              items=[{"item": "minecraft:spruce_log"}] * 8,
+              results=[{"id": "minecraft:charcoal", "count": 4}, {"id": f"{MOD}:wood_ash", "chance": 0.5}],
+              fluid_out=[{"id": f"{MOD}:tar", "amount": 400}], time=260, heat="heated")
+
     # Tier 2: Cast Iron
+    # Sawmill Hall: the Sawmill recipe x4 per wood type (1 log -> 6 planks + 2 Sawdust)
+    for wood, planks in (("oak", "oak"), ("spruce", "spruce"), ("birch", "birch"), ("jungle", "jungle"),
+                         ("acacia", "acacia"), ("dark_oak", "dark_oak"), ("cherry", "cherry"),
+                         ("mangrove", "mangrove")):
+        gm_recipe("sawmill_hall", f"saw_{wood}_logs",
+                  items=[{"item": f"minecraft:{wood}_log"}] * 4,
+                  results=[{"id": f"minecraft:{planks}_planks", "count": 24}, {"id": f"{MOD}:sawdust", "count": 8}],
+                  time=100)
+    # Boiler House: lossy on purpose (Boiler Feedwater 1:1, plain Water 80%), the Turbine Hall gives back 90% Water
+    gm_recipe("boiler_house", "boil_feedwater",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:boiler_feedwater", "amount": 1000}],
+              fluid_out=[{"id": f"{MOD}:steam", "amount": 1000}], time=120, heat="heated")
+    gm_recipe("boiler_house", "boil_water",
+              fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 1000}],
+              fluid_out=[{"id": f"{MOD}:steam", "amount": 800}], time=120, heat="heated")
+    # Foundry Casting Floor: the Sand Caster recipes of Cast Iron products, x4 sand and x4 metal, same ratio, nothing extra
+    for name, metal, count in (("cast_iron_pillar", 360, 8), ("cast_iron_checker_plate", 360, 8),
+                               ("cast_iron_flange", 760, 24), ("cast_iron_bollard", 720, 12)):
+        gm_recipe("foundry_casting_floor", f"pour_{name}",
+                  items=[{"item": f"{MOD}:casting_sand"}] * 4,
+                  fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:molten_cast_iron", "amount": metal}],
+                  results=[{"id": f"{MOD}:{name}", "count": count}], time=160)
     gm_recipe("rotary_drum_kiln", "gravel_to_slag",
               items=[{"item": "minecraft:gravel"}] * 4,
               results=[{"id": f"{MOD}:slag", "count": 4}],
@@ -495,6 +572,9 @@ def gen_processing_recipes():
     gm_recipe("hyperbolic_cooling_tower", "condense_steam",
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:geothermal_steam", "amount": 1000}],
               fluid_out=[{"id": "minecraft:water", "amount": 1000}], time=80)
+    gm_recipe("hyperbolic_cooling_tower", "condense_boiler_steam",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:steam", "amount": 1000}],
+              fluid_out=[{"id": "minecraft:water", "amount": 900}], time=80)
 
     # Tier 3: Steel & Chemical
     gm_recipe("vacuum_degassing_chamber", "degas_steel_billet",
@@ -548,6 +628,10 @@ def gen_processing_recipes():
               time=160, heat="superheated")
     gm_recipe("steam_turbine_hall", "condense_power_steam",
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:geothermal_steam", "amount": 1000}],
+              fluid_out=[{"id": "minecraft:water", "amount": 900}],
+              time=60)
+    gm_recipe("steam_turbine_hall", "condense_boiler_steam",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:steam", "amount": 1000}],
               fluid_out=[{"id": "minecraft:water", "amount": 900}],
               time=60)
     # 0 metal multiplication: consumes deep rock / coolant, yields stone/slag/brine/crude traces ONLY
@@ -618,7 +702,7 @@ def gen_lang():
     pairs.append(f"item.{MOD}.carbon_steel_hatch_upgrade=Carbon Steel Hatch Upgrade Kit")
     pairs.append(f"item.{MOD}.blazesteel_hatch_upgrade=Blazesteel Hatch Upgrade Kit")
     pairs.append(f"{MOD}.recipe.grand_multiblock=Grand Multiblock")
-    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 18 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 24 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_parallel_hatch=Adds extra runs to every cycle of the structure: 2 per hatch-tier multiplier (Cast Iron 2, Steel 4, Titanium 8, Carbon Steel 12, Blazesteel 16), up to 4 Parallel Hatches, and each one makes the cycle 8%% longer. The run cap rises by 16 per hatch. Inputs are still used up one recipe per run, so nothing is multiplied for free.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_muffler_hatch=Vents the gas outputs of a structure that has been stalled for 5 seconds, so a full gas tank (Carbon Dioxide, Biogas, Hydrogen and the rest of the gases tag) never jams the machine for good. Liquids and items are never vented.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_heat_input_hatch=Gives the structure the heat of the block below the hatch: put it on top of a Heat Pipe (or a Blaze Burner) and the structure runs without a burner under the controller. The best of the controller's own heat and every Heat Input Hatch counts. A Heat Exchanger at the end of a Heat Pipe chain serves the structure like any heated machine; Ultra heat still needs an Extreme Blaze Burner or an Oxy-Hydrogen Burner directly below.")
@@ -646,7 +730,7 @@ def gen_lang():
     pairs.append(f"{MOD}.info.gm.upgrades=Right-click any placed Grand Multiblock hatch or Kinetic Port to upgrade its tier in place, boosting batch size, tank capacity, and speed bonus.")
     pairs.append(f"{MOD}.info.gm.projector=Right-click any Grand Multiblock Controller to validate its structure immediately, show missing block counts, and mark missing shell blocks with particles.")
     pairs.append(f"advancement.{MOD}.multiblocks.root=Grand Multiblocks")
-    pairs.append(f"advancement.{MOD}.multiblocks.root.desc=Craft a Structure Projector to build 18 distinct 3D multiblocks.")
+    pairs.append(f"advancement.{MOD}.multiblocks.root.desc=Craft a Structure Projector to build 24 distinct 3D multiblocks.")
     for tier, label in (
         ("frontier", "Frontier Landmarks"),
         ("cast_iron", "Heavy Cast Iron Works"),

@@ -23,6 +23,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.util.ThreeTankFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -57,7 +58,7 @@ public class SettlingTankBlockEntity extends SmartBlockEntity implements Compres
     public final FluidTank outputA;
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
-    private final IFluidHandler fluidHandler = new SettlingFluidHandler();
+    private final IFluidHandler fluidHandler;
     private final IItemHandler itemHandler = new SettlingItems();
 
     private float progress;
@@ -75,6 +76,7 @@ public class SettlingTankBlockEntity extends SmartBlockEntity implements Compres
         input = tank(INPUT_CAPACITY * factor, true);
         outputA = tank(OUTPUT_CAPACITY * factor, false);
         outputB = tank(OUTPUT_CAPACITY * factor, false);
+        fluidHandler = new ThreeTankFluidHandler(input, outputA, outputB, this::isRecipeFluid);
         outputInv = new ItemStackHandler(1) {
             @Override
             public int getSlotLimit(int slot) {
@@ -316,70 +318,6 @@ public class SettlingTankBlockEntity extends SmartBlockEntity implements Compres
     }
 
     // ---- Capabilities -------------------------------------------------------------------------------------------
-
-    /** Three tanks: [0] input (fill only), [1] and [2] outputs (drain only). */
-    private class SettlingFluidHandler implements IFluidHandler {
-
-        private boolean accepts(FluidStack stack) {
-            if (stack.isEmpty())
-                return false;
-            if (!input.isEmpty())
-                return FluidStack.isSameFluidSameComponents(input.getFluid(), stack);
-            return isRecipeFluid(stack);
-        }
-
-        /** Input no recipe takes (after a reload) can be drained so it never jams. */
-        private boolean inputStuck() {
-            return !input.isEmpty() && !isRecipeFluid(input.getFluid());
-        }
-
-        @Override
-        public int getTanks() {
-            return 3;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? input.getFluid() : tank == 1 ? outputA.getFluid() : outputB.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return tank == 0 ? input.getCapacity() : outputA.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && accepts(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return accepts(resource) ? input.fill(resource, action) : 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty())
-                return FluidStack.EMPTY;
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(resource, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(resource, action) : FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(maxDrain, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(maxDrain, action) : FluidStack.EMPTY;
-        }
-    }
 
     /** The output slot: extract only. */
     private class SettlingItems implements IItemHandler {

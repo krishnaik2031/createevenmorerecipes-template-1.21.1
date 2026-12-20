@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.revolution.steel;
 import java.util.List;
 import java.util.Optional;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
 import com.more_recipes.even_more_recipes.revolution.RevolutionFluids;
@@ -41,20 +42,8 @@ public class PlasmaCutterBlockEntity extends KineticBlockEntity implements Cutti
 
     public static final double STRESS_IMPACT = 10.0;
 
-    private final ItemStackHandler input = new ItemStackHandler(1) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(1, this);
+    private final ItemStackHandler output = new SyncedItemHandler(2, this);
     private final IItemHandler combined = new CombinedInvWrapper(input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

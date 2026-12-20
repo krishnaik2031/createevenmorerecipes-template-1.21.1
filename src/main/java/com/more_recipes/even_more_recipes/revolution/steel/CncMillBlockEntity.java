@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.revolution.steel;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
 import com.more_recipes.even_more_recipes.revolution.RevolutionItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -53,20 +54,8 @@ public class CncMillBlockEntity extends KineticBlockEntity implements CuttingMac
             sendData();
         }
     };
-    private final ItemStackHandler input = new ItemStackHandler(4) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(4, this);
+    private final ItemStackHandler output = new SyncedItemHandler(2, this);
     private final IItemHandler combined = new CombinedInvWrapper(blueprint, input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
