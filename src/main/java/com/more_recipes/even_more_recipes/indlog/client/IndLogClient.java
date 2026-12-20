@@ -2,9 +2,13 @@ package com.more_recipes.even_more_recipes.indlog.client;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.indlog.IndLog;
+import com.more_recipes.even_more_recipes.indlog.bulk.IndBulk;
+import com.more_recipes.even_more_recipes.indlog.bulk.PumpingStationBlockEntity;
 import com.more_recipes.even_more_recipes.network.crate.CargoCrateItem;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.Create;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
+import com.simibubi.create.content.kinetics.base.ShaftVisual;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
 import com.simibubi.create.content.logistics.packagePort.postbox.PostboxRenderer;
@@ -40,6 +44,8 @@ public final class IndLogClient {
         event.registerBlockEntityRenderer(IndLog.PALLET_WRAPPER_BE.get(), PackagerRenderer::new);
         event.registerBlockEntityRenderer(IndLog.FREIGHT_FROGPORT_BE.get(), FrogportRenderer::new);
         event.registerBlockEntityRenderer(IndLog.FREIGHT_POSTBOX_BE.get(), PostboxRenderer::new);
+        // Pumping Station: the vertical shaft through its body; Fluid Router / racks need no renderer.
+        event.registerBlockEntityRenderer(IndBulk.PUMPING_STATION.type().get(), ShaftRenderer<PumpingStationBlockEntity>::new);
         // The Shift Timer's value boxes.
         event.registerBlockEntityRenderer(IndLog.SHIFT_TIMER_BE.get(), SmartBlockEntityRenderer::new);
     }
@@ -60,6 +66,10 @@ public final class IndLogClient {
         SimpleBlockEntityVisualizer.builder(IndLog.PALLET_WRAPPER_BE.get())
             .factory(PackagerVisual::new)
             .skipVanillaRender(be -> false)
+            .apply();
+        SimpleBlockEntityVisualizer.builder(IndBulk.PUMPING_STATION.type().get())
+            .factory(ShaftVisual<PumpingStationBlockEntity>::new)
+            .skipVanillaRender(be -> true)
             .apply();
         // Like Create, keep the vanilla renderer on: it draws the address nameplate.
         SimpleBlockEntityVisualizer.builder(IndLog.FREIGHT_FROGPORT_BE.get())

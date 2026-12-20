@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.advanced_logistics.TooltipBlockItem;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonLight;
+import com.more_recipes.even_more_recipes.indlog.bulk.IndBulk;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonTowerBlock;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonTowerBlockEntity;
 import com.more_recipes.even_more_recipes.indlog.freight.ContainerPackagerBlock;
@@ -223,6 +224,7 @@ public final class IndLog {
     /** Called from the mod constructor: loading the class registers the blocks, items and block entities. */
     public static void register(IEventBus modEventBus) {
         DISPLAY_SOURCES.register(modEventBus);
+        IndBulk.init();
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -231,6 +233,7 @@ public final class IndLog {
         DisplaySource.BY_BLOCK.add(PRODUCTION_PLANNER.get(), com.more_recipes.even_more_recipes.network.dispatch.Dispatch.DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(LINE_METER.get(), LINE_METER_SOURCE.get());
         DisplaySource.BY_BLOCK.add(SHIFT_TIMER.get(), SHIFT_TIMER_SOURCE.get());
+        IndBulk.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -240,11 +243,14 @@ public final class IndLog {
         CargoPackagerBlockEntity.registerCargoCapabilities(event, PALLET_WRAPPER_BE.get());
         CargoFrogportBlockEntity.registerCargoCapabilities(event, FREIGHT_FROGPORT_BE.get());
         CargoPostboxBlockEntity.registerCargoCapabilities(event, FREIGHT_POSTBOX_BE.get());
+        IndBulk.registerCapabilities(event);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(LINE_FEEDER_ITEM, FLUID_PRODUCTION_PORT_ITEM, PRODUCTION_PLANNER_ITEM, LINE_METER_ITEM,
+        List<DeferredItem<? extends Item>> items = new java.util.ArrayList<>(List.of(LINE_FEEDER_ITEM, FLUID_PRODUCTION_PORT_ITEM, PRODUCTION_PLANNER_ITEM, LINE_METER_ITEM,
             ANDON_TOWER_ITEM, SHIFT_TIMER_ITEM, CONTAINER_PACKAGER_ITEM, PALLET_WRAPPER_ITEM, FREIGHT_FROGPORT_ITEM,
-            FREIGHT_POSTBOX_ITEM);
+            FREIGHT_POSTBOX_ITEM));
+        items.addAll(IndBulk.tabItems());
+        return items;
     }
 }

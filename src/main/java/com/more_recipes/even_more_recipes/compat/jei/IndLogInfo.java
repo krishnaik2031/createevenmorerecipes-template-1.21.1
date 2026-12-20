@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.indlog.IndLog;
+import com.more_recipes.even_more_recipes.indlog.bulk.IndBulk;
 
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -12,7 +13,8 @@ import net.minecraft.world.level.ItemLike;
  * JEI info pages for Industrial Logistics. Numbers copied from LineFeederBlockEntity (Batches to 64),
  * FluidProductionPortBlockEntity (18 empties), ProductionPlannerBlockEntity (4 levels, 60 ticks), ProductionPortBlockEntity
  * (BLOCKED_AFTER 200 ticks, WINDOW 24000 ticks), AndonTowerBlockEntity and ShiftTimerBlockEntity (1 to 24 hours, 1 to 7 days), FreightContainerItem (81 slots), PalletItem (108 slots),
- * FreightFrogportBlock (reach 32, 3x throw, 27 slots).
+ * FreightFrogportBlock (reach 32, 3x throw, 27 slots), IndBulk (512 buckets), RackBlockEntity.Kind (6 and 8 slots),
+ * PumpingStationBlockEntity (4 mB per tick per RPM, 8 SU).
  */
 public final class IndLogInfo {
 
@@ -31,6 +33,11 @@ public final class IndLogInfo {
         addInfo(reg, IndLog.FREIGHT_POSTBOX_ITEM.get(), "freight_postbox");
         addInfo(reg, IndLog.FREIGHT_CONTAINER.get(), "freight_container");
         addInfo(reg, IndLog.PALLET.get(), "pallet");
+        addInfo(reg, IndBulk.TANK_CONTAINER.get(), "tank_container");
+        addInfo(reg, IndBulk.CANISTER_RACK.item().get(), "canister_rack");
+        addInfo(reg, IndBulk.CYLINDER_RACK.item().get(), "cylinder_rack");
+        addInfo(reg, IndBulk.FLUID_ROUTER.item().get(), "fluid_router");
+        addInfo(reg, IndBulk.PUMPING_STATION.item().get(), "pumping_station");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String id) {
