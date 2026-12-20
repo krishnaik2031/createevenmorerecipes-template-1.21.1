@@ -24,4 +24,4 @@ Follow CLAUDE.md and the system guide. Do the chat's features plus the extras li
 
 ## 4. Finish automatically
 
-When the chat's features are built and compile, invoke `/finish` yourself (Skill tool, skill `finish`); do not wait for the user to type it. It runs the full checks and stops on any failure, so a red check means no merge. Your final message is `/finish`'s report plus what was not verified (visuals unseen, Ponder skipped) and the next chat of the plan.
+When the chat's features are built and compile, invoke `/finish` yourself (Skill tool, skill `finish`); do not wait for the user to type it. It runs the full checks and stops on any failure, so a red check means no merge. Your final message is `/finish`'s report plus what was not verified (visuals unseen, Ponder skipped) and the next chat of the plan, with the model + effort the plan memory suggests for it (read from the plan memory's entry for that chat; say "plan finished" if there is none).

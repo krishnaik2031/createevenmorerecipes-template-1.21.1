@@ -53,6 +53,7 @@ WALLS = {
     "biorefinery_casing": ((104, 148, 86), (58, 92, 52), "panel"),
     "semiconductor_casing": ((214, 222, 232), (126, 140, 160), "panel"),
     "float_glass_casing": ((178, 214, 214), (88, 128, 132), "panel"),
+    "food_factory_casing": ((236, 232, 218), (150, 140, 120), "panel"),
 }
 
 HATCH_ROLES = [
@@ -162,6 +163,9 @@ MULTIBLOCKS = [
     # Fluid Expansion IV chat 4 (Glass, ceramics and fibre)
     ("float_glass_plant", "Float Glass Plant", "steel", 5, 4, 5, "float_glass_casing",
      "Heated, shaft-driven plant that floats Molten Glass into Float Panes and draws it into glass filament by the thousand."),
+    # Culinary chat 5: the kitchen's baking, frying, noodle, confectionery and drink machines in one big heated, shaft-driven batch
+    ("food_factory", "Food Factory", "steel", 5, 4, 5, "food_factory_casing",
+     "Heated, shaft-driven kitchen hall that bakes, fries, proofs, presses noodles, cooks sweets and steeps drinks in bulk: the same recipes and ratios as the single kitchen machines, up to four times a batch."),
 ]
 
 TIER_COLORS = {
@@ -425,6 +429,7 @@ def gen_crafting_recipes():
         "biorefinery_casing": (["SM", "MS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "M": {"item": "minecraft:mossy_stone_bricks"}}, 4),
         "semiconductor_casing": (["TQ", "QT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "Q": {"item": "minecraft:smooth_quartz"}}, 4),
         "float_glass_casing": (["SG", "GS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "G": {"item": "minecraft:glass"}}, 4),
+        "food_factory_casing": (["ST", "TS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "T": {"item": "minecraft:white_terracotta"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -902,6 +907,21 @@ def gen_processing_recipes():
               results=[{"id": f"{MOD}:nylon_filament", "count": 40}], time=400, heat="heated")
     gm_recipe("float_glass_plant", "polyester_filament_bulk", fluid_in=mg("polyester_melt", 4000),
               results=[{"id": f"{MOD}:polyester_filament", "count": 40}], time=400, heat="heated")
+
+
+    # Food Factory (Culinary chat 5): the single kitchen machines' own recipes copied with every item entry repeated (up to 9 items), fluids and
+    # results scaled by the same factor, so the ratios are exactly the single machine's and nothing is multiplied. Heat as the source recipe.
+    for src, factor in (
+            ("proofing/culinary/risen_dough", 4), ("baking/culinary/baguette", 4), ("baking/culinary/croissant", 4),
+            ("baking/culinary/garlic_bread", 4), ("baking/culinary/cinnamon_roll", 4), ("baking/culinary/cornbread", 3),
+            ("baking/culinary/pretzel", 4), ("baking/culinary/pizza_margherita", 3), ("baking/culinary/meat_pizza", 3),
+            ("frying/culinary/french_fries", 4), ("frying/culinary/doughnut", 4), ("frying/culinary/onion_rings", 4),
+            ("frying/culinary/fried_chicken", 4), ("noodle_pressing/culinary/raw_pasta", 4),
+            ("noodle_pressing/culinary/raw_rice_noodles", 3), ("confectionery/culinary/chocolate_bar", 3),
+            ("confectionery/culinary/caramel", 3), ("confectionery/culinary/hard_candy", 3),
+            ("tea_pressing/culinary/green_tea", 4), ("tea_pressing/culinary/hot_chocolate", 3)):
+        name = src.split("/")[-1]
+        scaled_copy("food_factory", src, name + "_bulk", factor)
 
 
 def gen_advancements():

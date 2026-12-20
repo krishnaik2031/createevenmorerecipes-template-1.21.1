@@ -102,7 +102,8 @@ public final class GrandMultiblocks {
         "cryo_forge_casing",
         "biorefinery_casing",
         "semiconductor_casing",
-        "float_glass_casing"
+        "float_glass_casing",
+        "food_factory_casing"
     };
 
     static {

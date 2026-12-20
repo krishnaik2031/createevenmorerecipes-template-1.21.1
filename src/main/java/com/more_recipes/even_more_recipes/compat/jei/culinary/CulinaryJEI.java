@@ -4,12 +4,17 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
+import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
+import com.more_recipes.even_more_recipes.culinary.pantry.Pantry;
 import com.more_recipes.even_more_recipes.culinary.crops.Perennials;
 import com.more_recipes.even_more_recipes.culinary.drinks.DrinkRecipes;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Dishes;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Kitchen;
 import com.more_recipes.even_more_recipes.culinary.kitchen.KitchenRecipes;
+import com.more_recipes.even_more_recipes.culinary.kitchen.Station;
+import com.more_recipes.even_more_recipes.culinary.twins.CulinaryTwins;
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines9;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderFoods;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderRecipes;
@@ -39,17 +44,22 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(KitchenRecipes.Proofing.class, Kitchen.PROOFING, "proofing",
             Kitchen.PROOFING_CABINET.block(), Kitchen.PROOFING_CABINET::stack, false));
         categories.add(KitchenCategory.station(KitchenRecipes.Baking.class, Kitchen.BAKING, "baking",
-            Kitchen.BRICK_OVEN.block(), Kitchen.BRICK_OVEN::stack, true));
+            Kitchen.BRICK_OVEN.block(), Kitchen.BRICK_OVEN::stack, true,
+            twin(Station.BRICK_OVEN), supertwin(Station.BRICK_OVEN)));
         categories.add(KitchenCategory.station(KitchenRecipes.Frying.class, Kitchen.FRYING, "frying",
-            Kitchen.DEEP_FRYER.block(), Kitchen.DEEP_FRYER::stack, true));
+            Kitchen.DEEP_FRYER.block(), Kitchen.DEEP_FRYER::stack, true,
+            twin(Station.DEEP_FRYER), supertwin(Station.DEEP_FRYER)));
         categories.add(KitchenCategory.station(KitchenRecipes.NoodlePressing.class, Kitchen.NOODLE_PRESSING, "noodle_pressing",
-            Kitchen.NOODLE_PRESS.block(), Kitchen.NOODLE_PRESS::stack, false));
+            Kitchen.NOODLE_PRESS.block(), Kitchen.NOODLE_PRESS::stack, false,
+            twin(Station.NOODLE_PRESS), supertwin(Station.NOODLE_PRESS)));
         categories.add(KitchenCategory.station(KitchenRecipes.Plating.class, Kitchen.PLATING, "dish_plating",
             Kitchen.PLATING_STATION.block(), Kitchen.PLATING_STATION::stack, false));
         categories.add(KitchenCategory.station(LarderRecipes.Confectionery.class, Larder.CONFECTIONERY, "confectionery",
-            Larder.CONFECTIONERY_KETTLE.block(), Larder.CONFECTIONERY_KETTLE::stack, true));
+            Larder.CONFECTIONERY_KETTLE.block(), Larder.CONFECTIONERY_KETTLE::stack, true,
+            twin(Station.CONFECTIONERY_KETTLE), supertwin(Station.CONFECTIONERY_KETTLE)));
         categories.add(KitchenCategory.station(LarderRecipes.IceCreamChurning.class, Larder.ICE_CREAM_CHURNING, "ice_cream_churning",
-            Larder.ICE_CREAM_CHURN.block(), Larder.ICE_CREAM_CHURN::stack, false));
+            Larder.ICE_CREAM_CHURN.block(), Larder.ICE_CREAM_CHURN::stack, false,
+            twin(Station.ICE_CREAM_CHURN), supertwin(Station.ICE_CREAM_CHURN)));
         categories.add(KitchenCategory.station(LarderRecipes.CheeseAging.class, Larder.CHEESE_AGING, "cheese_aging",
             Larder.CHEESE_CAVE.block(), Larder.CHEESE_CAVE::stack, false));
         categories.add(KitchenCategory.station(LarderRecipes.Pickling.class, Larder.PICKLING, "pickling",
@@ -57,17 +67,27 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(LarderRecipes.Canning.class, Larder.CANNING, "canning",
             Larder.CANNING_LINE.block(), Larder.CANNING_LINE::stack, true));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
-            Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true));
+            Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
+            twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
         categories.add(KitchenCategory.station(DrinkRecipes.Withering.class, Drinks.WITHERING, "withering",
             Drinks.WITHERING_RACK.block(), Drinks.WITHERING_RACK::stack, false));
         categories.add(KitchenCategory.station(DrinkRecipes.Roasting.class, Drinks.ROASTING, "roasting",
-            Drinks.COFFEE_ROASTER.block(), Drinks.COFFEE_ROASTER::stack, true));
+            Drinks.COFFEE_ROASTER.block(), Drinks.COFFEE_ROASTER::stack, true,
+            twin(Station.COFFEE_ROASTER), supertwin(Station.COFFEE_ROASTER)));
         categories.add(KitchenCategory.station(DrinkRecipes.Espresso.class, Drinks.ESPRESSO, "espresso",
             Drinks.ESPRESSO_MACHINE.block(), Drinks.ESPRESSO_MACHINE::stack, true));
         categories.add(KitchenCategory.station(DrinkRecipes.Shaking.class, Drinks.SHAKING, "shaking",
             Drinks.COCKTAIL_SHAKER.block(), Drinks.COCKTAIL_SHAKER::stack, false));
         categories.add(KitchenCategory.station(DrinkRecipes.SodaDispensing.class, Drinks.SODA_DISPENSING, "soda_dispensing",
             Drinks.SODA_FOUNTAIN.block(), Drinks.SODA_FOUNTAIN::stack, false));
+    }
+
+    private static java.util.function.Supplier<net.minecraft.world.level.block.Block> twin(Station station) {
+        return () -> CulinaryTwins.of(station).block().get();
+    }
+
+    private static java.util.function.Supplier<net.minecraft.world.level.block.Block> supertwin(Station station) {
+        return () -> SupercompressedMachines9.of(station).block().get();
     }
 
     public static void register(IRecipeRegistration registration) {
@@ -117,6 +137,16 @@ public final class CulinaryJEI {
         info(registration, Drinks.COCOA_NIBS.toStack(), "coffee");
         for (Fluids2Drinks.Drink drink : Drinks.drinks())
             info(registration, Fluids2Drinks.ITEMS.get(drink.item()).toStack(), "drinks");
+        for (Station station : CulinaryTwins.STATIONS) {
+            info(registration, CulinaryTwins.of(station).stack(), "twins");
+            info(registration, SupercompressedMachines9.of(station).stack(), "twins");
+        }
+        info(registration, DiningDecor.stack("dining_table"), "dining_decor");
+        for (String id : DiningDecor.ids())
+            if (!id.equals("dining_table"))
+                info(registration, DiningDecor.stack(id), "dining_decor");
+        info(registration, Pantry.PANTRY_CABINET_ITEM.toStack(), "pantry_cabinet");
+        info(registration, Pantry.FOOD_DISPLAY_CASE_ITEM.toStack(), "food_display_case");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
