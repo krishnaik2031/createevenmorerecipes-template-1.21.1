@@ -247,6 +247,20 @@
     "createevenmorerecipes:cryosteel_tunnel",
     "createevenmorerecipes:cryosteel_vault",
     "createevenmorerecipes:cryosteel_depot",
-    "createevenmorerecipes:cryosteel_filtered_chute"
+    "createevenmorerecipes:cryosteel_filtered_chute",
+    "createevenmorerecipes:cryosteel_casing",
+    "createevenmorerecipes:cryosteel_encased_shaft",
+    "createevenmorerecipes:cryosteel_encased_cogwheel",
+    "createevenmorerecipes:cryosteel_encased_large_cogwheel",
+    "createevenmorerecipes:cryosteel_plating",
+    "createevenmorerecipes:cryosteel_plating_slab",
+    "createevenmorerecipes:cryosteel_plating_stairs",
+    "createevenmorerecipes:cryosteel_plating_wall",
+    "createevenmorerecipes:cryosteel_grating",
+    "createevenmorerecipes:cryosteel_catwalk",
+    "createevenmorerecipes:cryosteel_catwalk_stairs",
+    "createevenmorerecipes:cryosteel_bars",
+    "createevenmorerecipes:cryosteel_door",
+    "createevenmorerecipes:cryosteel_lamp"
   ]
 }

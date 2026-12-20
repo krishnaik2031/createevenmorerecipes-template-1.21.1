@@ -43,6 +43,8 @@ public final class MachineUpgrades {
     public static final DeferredItem<MachineUpgradeItem> TITANIUM_BEARING_KIT = upgrade("titanium_bearing_kit", Kind.BEARING, 1, 0.55f, 0, false);
     /** Carbon Steel (Industry IV, above Titanium): stress x0.48. */
     public static final DeferredItem<MachineUpgradeItem> CARBON_BEARING_KIT = upgrade("carbon_steel_bearing_kit", Kind.BEARING, 1, 0.48f, 0, false);
+    /** Cryosteel (above Carbon Steel): stress x0.42. */
+    public static final DeferredItem<MachineUpgradeItem> CRYOSTEEL_BEARING_KIT = upgrade("cryosteel_bearing_kit", Kind.BEARING, 1, 0.42f, 0, false);
     /** Speed x1.25, stress x0.85. */
     public static final DeferredItem<MachineUpgradeItem> INVAR_STABILIZER = upgrade("invar_stabilizer", Kind.GEARSET, 1.25f, 0.85f, 0, false);
     /** Speed x1.5, stress x1.25. */
@@ -55,6 +57,10 @@ public final class MachineUpgrades {
     public static final DeferredItem<MachineUpgradeItem> TITANIUM_GEARSET = upgrade("titanium_gearset", Kind.GEARSET, 2.5f, 1.15f, 0, false);
     /** Carbon Steel (Industry IV, above Titanium): speed x2.75, stress x1.10. */
     public static final DeferredItem<MachineUpgradeItem> CARBON_GEARSET = upgrade("carbon_steel_gearset", Kind.GEARSET, 2.75f, 1.10f, 0, false);
+    /** Cryosteel (above Carbon Steel): speed x3.25, stress x1.05. */
+    public static final DeferredItem<MachineUpgradeItem> CRYOSTEEL_GEARSET = upgrade("cryosteel_gearset", Kind.GEARSET, 3.25f, 1.05f, 0, false);
+    /** Superconducting windings in the drive (top of the gearset ladder): speed x3.75, stress x0.90. */
+    public static final DeferredItem<MachineUpgradeItem> SUPERCONDUCTING_GEARSET = upgrade("superconducting_gearset", Kind.GEARSET, 3.75f, 0.90f, 0, false);
     /** Speed x3.0, stress x1.15. */
     public static final DeferredItem<MachineUpgradeItem> CARBIDE_CUTTING_TIP = upgrade("carbide_cutting_tip", Kind.GEARSET, 3.0f, 1.15f, 0, false);
     /** Pushes 16 items per 8 ticks. */
@@ -63,6 +69,9 @@ public final class MachineUpgrades {
     public static final DeferredItem<MachineUpgradeItem> SPRING_STEEL_LOADER = upgrade("spring_steel_loader", Kind.LOADER, 1, 1, 32, false);
     /** Pushes 64 and pulls 16 items per 8 ticks. */
     public static final DeferredItem<MachineUpgradeItem> ADVANCED_SPRING_LOADER = upgrade("advanced_spring_loader", Kind.LOADER, 1, 1, 64, true);
+
+    /** Cryo-Treated springs: pushes 128 and pulls 16 items per 8 ticks. */
+    public static final DeferredItem<MachineUpgradeItem> CRYO_SPRING_LOADER = upgrade("cryo_spring_loader", Kind.LOADER, 1, 1, 128, true);
 
     /** Keeps the machine working for 100 ticks at its last speed when the shaft stops; refills after 200 ticks of running. */
     public static final DeferredItem<MachineUpgradeItem> FLYWHEEL_UPGRADE = upgrade("flywheel_upgrade", Kind.FLYWHEEL, 1, 1, 0, false);
@@ -92,16 +101,20 @@ public final class MachineUpgrades {
         items.add(FORTIFIED_BEARING_KIT.toStack());
         items.add(TITANIUM_BEARING_KIT.toStack());
         items.add(CARBON_BEARING_KIT.toStack());
+        items.add(CRYOSTEEL_BEARING_KIT.toStack());
         items.add(INVAR_STABILIZER.toStack());
         items.add(STEEL_GEARSET.toStack());
         items.add(HARDENED_GEARSET.toStack());
         items.add(FORTIFIED_GEARSET.toStack());
         items.add(TITANIUM_GEARSET.toStack());
         items.add(CARBON_GEARSET.toStack());
+        items.add(CRYOSTEEL_GEARSET.toStack());
+        items.add(SUPERCONDUCTING_GEARSET.toStack());
         items.add(CARBIDE_CUTTING_TIP.toStack());
         items.add(SPRING_LOADER.toStack());
         items.add(SPRING_STEEL_LOADER.toStack());
         items.add(ADVANCED_SPRING_LOADER.toStack());
+        items.add(CRYO_SPRING_LOADER.toStack());
         items.add(FLYWHEEL_UPGRADE.toStack());
         return items;
     }
