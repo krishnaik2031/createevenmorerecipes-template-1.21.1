@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "src" / "main" / "resources"
-METALS = "steel|bronze|forged_bronze|cast_iron|titanium|blazesteel|galvanized_iron|hardened_steel|red_alloy|calloy|wrought_iron|pewter|babbitt_metal|brazing_alloy|silicon_bronze|spring_steel|tool_steel|ferrosilicon|nichrome|invar|constantan|titanium_carbide|ductile_iron|gunmetal|stainless_steel|carbon_steel|fortified_steel"
+METALS = "steel|bronze|forged_bronze|cast_iron|titanium|blazesteel|galvanized_iron|hardened_steel|red_alloy|calloy|wrought_iron|pewter|babbitt_metal|brazing_alloy|silicon_bronze|spring_steel|tool_steel|ferrosilicon|nichrome|invar|constantan|titanium_carbide|ductile_iron|gunmetal|stainless_steel|carbon_steel|fortified_steel|cryosteel"
 # Names a foreign mod may fill in a c: form without a gate. Anything else under a metal form fails the check.
 UNGATED = {"iron", "copper", "gold", "lead", "tin", "zinc", "nickel", "silver", "aluminum", "uranium", "osmium",
            "brass", "electrum", "obsidian", "redstone", "wooden", "blaze", "fiberglass"}

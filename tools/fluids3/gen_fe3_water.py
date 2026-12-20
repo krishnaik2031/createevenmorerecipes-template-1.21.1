@@ -289,6 +289,7 @@ LANG_BLOCK = {
     W + "awg.cold.chilled": "Cold: chilled (1.5x)",
     W + "awg.cold.frozen": "Cold: frozen (2.5x)",
     W + "awg.cold.cryogenic": "Cold: cryogenic (3x)",
+    W + "awg.cold.absolute": "Cold: absolute (3x)",
     W + "soak.water": "You soak in the warm water and feel refreshed.",
     W + "soak.mud": "You coat yourself in thermal mud and feel hardy.",
     W + "soak.empty": "The bath needs at least %s mB.",

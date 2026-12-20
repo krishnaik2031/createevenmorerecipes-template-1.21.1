@@ -24,6 +24,7 @@
     "#c:gears/stainless_steel",
     "#c:gears/calloy",
     "#c:gears/carbon_steel",
-    "#c:gears/fortified_steel"
+    "#c:gears/fortified_steel",
+    "#c:gears/cryosteel"
   ]
 }

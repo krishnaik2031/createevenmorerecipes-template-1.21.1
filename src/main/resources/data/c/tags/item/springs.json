@@ -19,6 +19,7 @@
     "#c:springs/gunmetal",
     "#c:springs/stainless_steel",
     "#c:springs/carbon_steel",
-    "#c:springs/fortified_steel"
+    "#c:springs/fortified_steel",
+    "#c:springs/cryosteel"
   ]
 }

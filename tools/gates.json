@@ -9,6 +9,16 @@
       "createevenmorerecipes:fluxing"
     ]
   },
+  "cryosteel": {
+    "_comment": "Cryosteel gate: a Cryosteel Blend is consumed only by Cryo Forge grand_multiblock recipes (machine cryo_forge).",
+    "items": [
+      "cryosteel_blend"
+    ],
+    "consumed_only_by": [],
+    "consumed_only_by_machine": {
+      "createevenmorerecipes:grand_multiblock": "cryo_forge"
+    }
+  },
   "frontier": {
     "path_contains": [
       "/frontier/"

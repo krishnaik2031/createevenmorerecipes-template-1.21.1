@@ -152,6 +152,13 @@
     "createevenmorerecipes:fortified_steel_wire",
     "createevenmorerecipes:fortified_steel_bushing",
     "createevenmorerecipes:fortified_steel_offcuts",
-    "#createevenmorerecipes:bits_bobs_parts"
+    "#createevenmorerecipes:bits_bobs_parts",
+    "createevenmorerecipes:cryosteel_rod",
+    "createevenmorerecipes:cryosteel_gear",
+    "createevenmorerecipes:cryosteel_bolts",
+    "createevenmorerecipes:cryosteel_spring",
+    "createevenmorerecipes:cryosteel_wire",
+    "createevenmorerecipes:cryosteel_bushing",
+    "createevenmorerecipes:cryosteel_offcuts"
   ]
 }

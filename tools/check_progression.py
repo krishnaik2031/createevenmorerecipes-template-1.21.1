@@ -382,6 +382,15 @@ def check_global_ranks_and_yields(ctx, parsed_recipes):
         }
         alloy_families.append((aid, fam))
 
+    # Cryosteel (no ore line): the Blend is one step below the metal, so nothing may turn a Cryosteel item back into a Blend
+    alloy_families.append(("cryosteel", {
+        "item:" + MOD + ":cryosteel_blend": 8,
+        "fluid:" + MOD + ":molten_cryosteel": 9,
+        "item:" + MOD + ":cryosteel_ingot": 9,
+        "item:" + MOD + ":cryosteel_nugget": 9,
+        "item:" + MOD + ":cryosteel_sheet": 9,
+    }))
+
     all_families = [(m[0], m[1]) for m in metal_families] + [(g[0], g[1]) for g in gem_families] + alloy_families
 
     # Check rank regressions across ALL non-crafting/stonecutting recipes (and even crafting if it makes dust/grit!)
@@ -486,6 +495,16 @@ def check_gate_bypasses(ctx, parsed_recipes):
     for bz_item in ("item:" + MOD + ":blazesteel_ingot", "item:" + MOD + ":blazesteel_sheet", "item:" + MOD + ":blazesteel_block"):
         if bz_item in have_no_flux:
             ctx.error("prog-gate-bypass", "%s is still reachable even with all Bulk Fluxing recipes disabled" % bz_item)
+
+    # 1b. Cryosteel gate: with the Cryo Forge recipes removed, no Cryosteel may be reachable
+    forge_recipes = {p for p, rtype, _, _ in parsed_recipes if "grand_multiblock/cryo_forge/" in p.replace("\\", "/")}
+    if not forge_recipes:
+        ctx.error("prog-gate-bypass", "no Cryo Forge recipes found (recipe/grand_multiblock/cryo_forge/)")
+    have_no_forge = compute_reachable(parsed_recipes, blocked_recipes=forge_recipes)
+    for cs_item in ("item:" + MOD + ":cryosteel_ingot", "item:" + MOD + ":cryosteel_sheet", "item:" + MOD + ":cryosteel_sheet_block",
+                    "fluid:" + MOD + ":molten_cryosteel"):
+        if cs_item in have_no_forge:
+            ctx.error("prog-gate-bypass", "%s is still reachable even with all Cryo Forge recipes disabled" % cs_item)
 
     # 2. Galvanized Iron gate: if galvanizing recipes are removed, galvanized_iron_ingot must be unreachable
     galv_recipes = {p for p, rtype, _, _ in parsed_recipes if rtype == MOD + ":galvanizing"}

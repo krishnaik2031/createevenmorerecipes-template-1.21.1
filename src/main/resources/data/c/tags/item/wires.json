@@ -20,6 +20,7 @@
     "#c:wires/gunmetal",
     "#c:wires/stainless_steel",
     "#c:wires/carbon_steel",
-    "#c:wires/fortified_steel"
+    "#c:wires/fortified_steel",
+    "#c:wires/cryosteel"
   ]
 }
