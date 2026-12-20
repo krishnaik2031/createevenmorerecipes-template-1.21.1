@@ -93,6 +93,14 @@ def pack_recipe(pack):
             "results": [{"id": "%s:%s" % (MOD, pack["id"]), "count": 1}]}
 
 
+def riveting_recipe(item):
+    ingredients = []
+    for tag, count in item["inputs"]:
+        ingredients += [{"tag": "%s:gated/%s/steel" % (MOD, tag)}] * count
+    return {"type": "%s:riveting" % MOD, "processing_time": item["time"], "ingredients": ingredients,
+            "results": [{"id": "%s:%s" % (MOD, item["id"]), "count": item["count"]}]}
+
+
 def plating_recipe(metal, form):
     ingredients = [{"tag": part_tag(form, metal)}] * forms.PLATING_BATCH + [{"tag": "c:nuggets/zinc"}]
     return {"type": "%s:plating" % MOD, "processing_time": 100, "ingredients": ingredients,
@@ -153,6 +161,8 @@ def wanted_files():
         files[DATA / "c/tags/item" / (soft["tag"] + ".json")] = {"values": [pid]}
     for pack in forms.PACKS:
         files[RECIPES / "kitting" / (pack["id"] + ".json")] = pack_recipe(pack)
+    for item in forms.RIVETED:
+        files[RECIPES / "riveting" / (item["id"] + ".json")] = riveting_recipe(item)
     for form_id in forms.PLATING_FORMS:
         form = next(f for f in forms.FORMS if f["id"] == form_id)
         for mid in forms.PLATING_METALS:
@@ -183,13 +193,13 @@ def check(files):
         if not 1 <= n <= 64:
             errors.append("BATCH %s: %d parts per run does not fit a stack" % (form["id"], n))
     for path, data in files.items():
-        if "recipe" in path.parts and path.parent.name in ("micro_moulding", "kitting", "plating"):
+        if "recipe" in path.parts and path.parent.name in ("micro_moulding", "kitting", "plating", "riveting"):
             kind = path.parent.name
             if len(data["results"]) != 1:
                 errors.append("SHAPE %s" % path.name)
             if kind == "micro_moulding" and (len(data["ingredients"]) != 1 or data["results"][0]["count"] > 64):
                 errors.append("SHAPE %s" % path.name)
-            if kind == "kitting":
+            if kind in ("kitting", "riveting"):
                 distinct = {json.dumps(i, sort_keys=True) for i in data["ingredients"]}
                 if len(distinct) > 4 or len(data["ingredients"]) > 16:
                     errors.append("PACK %s: at most 4 different inputs and 16 items" % path.name)

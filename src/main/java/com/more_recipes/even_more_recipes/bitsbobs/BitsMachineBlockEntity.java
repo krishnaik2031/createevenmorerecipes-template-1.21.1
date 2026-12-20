@@ -45,8 +45,8 @@ public class BitsMachineBlockEntity extends WorkshopMachineBlockEntity<BitsRecip
     private FilteringBehaviour filtering;
 
     public BitsMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, WorkshopRecipeType recipeType,
-                                  MachineLayout layout) {
-        super(type, pos, state, false, layout);
+                                  MachineLayout layout, boolean compressed) {
+        super(type, pos, state, compressed, layout);
         this.recipeType = recipeType;
     }
 

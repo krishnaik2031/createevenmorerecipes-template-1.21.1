@@ -118,11 +118,18 @@ public final class BitsBobs {
         params -> new BitsRecipe(BitsBobs.KITTING, params));
     public static final WorkshopRecipeType PLATING = WorkshopRecipeType.create("plating",
         params -> new BitsRecipe(BitsBobs.PLATING, params));
+    public static final WorkshopRecipeType RIVETING = WorkshopRecipeType.create("riveting",
+        params -> new BitsRecipe(BitsBobs.RIVETING, params));
 
     /** Machine id -> machine, in tab order. */
     public static final Map<String, Machine<BitsMachineBlock, BitsMachineBlockEntity>> MACHINES = new LinkedHashMap<>();
     private static final Map<String, WorkshopRecipeType> TYPES = new LinkedHashMap<>();
     private static final Map<String, Double> STRESS = new LinkedHashMap<>();
+    /** Ids of the Compressed twins (`compressed_<machine>`): 8x the stress, 2x the speed, batches of 16, 12 output slots. */
+    private static final java.util.Set<String> COMPRESSED_IDS = new java.util.LinkedHashSet<>();
+    /** The form machines that have a Compressed twin (all seven: the twins are built by {@link #compressedTwin}). */
+    public static final List<String> TWIN_BASES = List.of("washer_punch", "cold_header", "thread_roller", "wire_former",
+        "gear_shaper", "ring_roller", "bearing_assembler");
 
     /** Roller Bearing Kit (Bearing kind): stress x0.60, between the Fortified Steel (0.62) and Titanium (0.55) kits. */
     public static final DeferredItem<MachineUpgradeItem> ROLLER_BEARING_KIT = upgrade("roller_bearing_kit", Kind.BEARING, 1, 0.60f);
@@ -135,6 +142,9 @@ public final class BitsBobs {
     public static final Map<String, DeferredItem<Item>> PARTS = new LinkedHashMap<>();
     /** Pack id -> item (Kitting Bench output). */
     public static final Map<String, DeferredItem<Item>> PACKS = new LinkedHashMap<>();
+    /** The two Riveting Station products (components, not small parts: they are in no hardware tag). */
+    public static final List<String> RIVETED_IDS = List.of("riveted_tank_plate", "reinforced_frame");
+    public static final Map<String, DeferredItem<Item>> RIVETED = new LinkedHashMap<>();
 
     static {
         machine("washer_punch", PUNCHING, 4, MapColor.COLOR_GRAY);
@@ -147,6 +157,9 @@ public final class BitsBobs {
         machine("micro_moulder", MICRO_MOULDING, 6, MapColor.COLOR_LIGHT_GRAY);
         machine("kitting_bench", KITTING, 4, MapColor.COLOR_YELLOW);
         machine("plating_barrel", PLATING, 6, MapColor.COLOR_CYAN);
+        machine("riveting_station", RIVETING, 8, MapColor.COLOR_GRAY);
+        for (String base : TWIN_BASES)
+            compressedTwin(base);
         for (Form form : FORMS)
             for (String metal : METAL_IDS) {
                 String id = metal + "_" + form.id();
@@ -156,6 +169,8 @@ public final class BitsBobs {
             PARTS.put(id, CreateEvenMoreRecipes.ITEMS.registerItem(id, props -> new BitsPartItem(props, "micro_moulder")));
         for (String id : PACK_IDS)
             PACKS.put(id, CreateEvenMoreRecipes.ITEMS.registerItem(id, props -> new BitsPartItem(props.stacksTo(16), "kitting_bench")));
+        for (String id : RIVETED_IDS)
+            RIVETED.put(id, CreateEvenMoreRecipes.ITEMS.registerItem(id, props -> new BitsPartItem(props, "riveting_station")));
     }
 
     private BitsBobs() {}
@@ -166,18 +181,36 @@ public final class BitsBobs {
     }
 
     private static void machine(String id, WorkshopRecipeType type, double stress, MapColor colour) {
+        register(id, type, stress, colour, false);
+    }
+
+    /** The Compressed twin of a form machine: same recipes, `compressed_<id>`; see {@link BitsMachineBlockEntity}. */
+    private static void compressedTwin(String base) {
+        register("compressed_" + base, TYPES.get(base), STRESS.get(base), MapColor.COLOR_LIGHT_BLUE, true);
+    }
+
+    private static void register(String id, WorkshopRecipeType type, double stress, MapColor colour, boolean compressed) {
         MACHINES.put(id, WorkshopMachines.register(id,
             props -> new BitsMachineBlock(props, id),
-            (blockEntityType, pos, state) -> new BitsMachineBlockEntity(blockEntityType, pos, state, type, layoutOf(id)),
+            (blockEntityType, pos, state) -> new BitsMachineBlockEntity(blockEntityType, pos, state, type, layoutOf(id), compressed),
             WorkshopMachines.properties(colour)));
         TYPES.put(id, type);
         STRESS.put(id, stress);
+        if (compressed)
+            COMPRESSED_IDS.add(id);
         WorkshopMachines.armPoint(id, MACHINES.get(id).block());
     }
 
-    /** The Kitting Bench has four input slots (a pack takes up to four different parts), the others two. */
+    /** The Kitting Bench and Riveting Station have four input slots (they take up to four different parts), the others two. */
     public static MachineLayout layoutOf(String machineId) {
-        return machineId.equals("kitting_bench") ? MachineLayout.items(4, 2) : BitsMachineBlockEntity.LAYOUT;
+        if (machineId.equals("kitting_bench") || machineId.equals("riveting_station"))
+            return MachineLayout.items(4, 2);
+        return COMPRESSED_IDS.contains(machineId) ? BitsMachineBlockEntity.LAYOUT.compressed() : BitsMachineBlockEntity.LAYOUT;
+    }
+
+    /** Whether this machine id is a Compressed twin. */
+    public static boolean isCompressedTwin(String machineId) {
+        return COMPRESSED_IDS.contains(machineId);
     }
 
     public static WorkshopRecipeType recipeTypeOf(String machineId) {
@@ -193,6 +226,7 @@ public final class BitsBobs {
     public static void init() {
         SprocketDrives.init();
         BitsStorage.init();
+        BitsDrives.init();
     }
 
     /** Called from {@code Fabrication.register}: the data component and the storage menus. */
@@ -204,10 +238,11 @@ public final class BitsBobs {
     /** In {@code commonSetup}'s {@code enqueueWork}: stress values and Display Links. */
     public static void commonSetup() {
         MACHINES.forEach((id, machine) -> {
-            WorkshopMachines.stress(machine.block(), stressOf(id), false);
+            WorkshopMachines.stress(machine.block(), stressOf(id), COMPRESSED_IDS.contains(id));
             DisplaySource.BY_BLOCK.add(machine.block().get(), FabricationDisplaySources.MACHINE.get());
         });
         SprocketDrives.commonSetup();
+        BitsDrives.commonSetup();
         NeoForge.EVENT_BUS.addListener(BitsBobs::onRightClickBlock);
     }
 
@@ -243,6 +278,7 @@ public final class BitsBobs {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         MACHINES.values().forEach(machine -> WorkshopMachineBlockEntity.registerCapabilities(event, machine.type().get()));
         BitsStorage.registerCapabilities(event);
+        BitsDrives.registerCapabilities(event);
     }
 
     /** The three Bits & Bobs Machine Upgrades (fitted like every other upgrade; tab and JEI list them here). */
@@ -255,9 +291,11 @@ public final class BitsBobs {
         List<ItemStack> items = new ArrayList<>();
         MACHINES.values().forEach(machine -> items.add(machine.stack()));
         SprocketDrives.tabItems(items);
+        BitsDrives.tabItems(items);
         items.addAll(upgradeStacks());
         BitsStorage.tabItems(items);
         PACKS.values().forEach(pack -> items.add(pack.toStack()));
+        RIVETED.values().forEach(item -> items.add(item.toStack()));
         PARTS.values().forEach(part -> items.add(part.toStack()));
         return items;
     }

@@ -25,6 +25,7 @@ final class BitsBobsJEI {
         categories.add(BitsMachineCategory.create("micro_moulder", "micro_moulding"));
         categories.add(BitsMachineCategory.create("kitting_bench", "kitting"));
         categories.add(BitsMachineCategory.create("plating_barrel", "plating"));
+        categories.add(BitsMachineCategory.create("riveting_station", "riveting"));
         categories.add(BitsCatalogCategory.create());
     }
 
@@ -33,7 +34,7 @@ final class BitsBobsJEI {
         // the three upgrades and the Sprocket Chain Drives: one info page each (lang `info.bitsbobs.<id>`)
         BitsBobs.upgradeStacks().forEach(stack -> registration.addItemStackInfo(stack, Component.translatable(
             "createevenmorerecipes.info.bitsbobs." + BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath())));
-        for (String id : new String[] {"parts_hopper", "parts_cabinet"})
+        for (String id : new String[] {"parts_hopper", "parts_cabinet", "worm_drive", "screw_jack", "fastener_deployer"})
             registration.addItemStackInfo(new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.get(
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", id))),
                 Component.translatable("createevenmorerecipes.info.bitsbobs." + id));

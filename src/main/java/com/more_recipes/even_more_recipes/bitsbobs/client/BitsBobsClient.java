@@ -4,6 +4,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import com.more_recipes.even_more_recipes.bitsbobs.BitsBobs;
+import com.more_recipes.even_more_recipes.bitsbobs.BitsDrives;
+import com.simibubi.create.content.contraptions.piston.MechanicalPistonRenderer;
+import com.simibubi.create.content.kinetics.base.ShaftVisual;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
+import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import com.more_recipes.even_more_recipes.bitsbobs.SprocketDrives;
 import com.more_recipes.even_more_recipes.bitsbobs.storage.BitsStorage;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
@@ -22,7 +28,9 @@ public final class BitsBobsClient {
 
     static {
         for (String id : new String[] {"washer_punch", "cold_header", "thread_roller", "wire_former", "gear_shaper", "ring_roller",
-            "bearing_assembler", "micro_moulder", "kitting_bench", "plating_barrel"})
+            "bearing_assembler", "micro_moulder", "kitting_bench", "plating_barrel", "riveting_station",
+            "compressed_washer_punch", "compressed_cold_header", "compressed_thread_roller", "compressed_wire_former",
+            "compressed_gear_shaper", "compressed_ring_roller", "compressed_bearing_assembler"})
             ROTORS.put(id, SpinningPartRenderer.partial("bitsbobs/" + id + "/rotor"));
         for (SprocketDrives.Tier tier : SprocketDrives.Tier.values())
             WHEELS.put(tier.id(), SpinningPartRenderer.partial("bitsbobs/" + tier.id() + "/wheel"));
@@ -42,10 +50,16 @@ public final class BitsBobsClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ROTORS.forEach((id, rotor) -> SpinningPartRenderer.register(event, BitsBobs.MACHINES.get(id).type().get(), rotor));
         WHEELS.forEach((id, wheel) -> SprocketDriveRenderer.registerWheel(event, SprocketDrives.DRIVES.get(id).type().get(), wheel));
+        event.registerBlockEntityRenderer(BitsDrives.WORM_DRIVE_BE.get(), SplitShaftRenderer::new);
+        event.registerBlockEntityRenderer(BitsDrives.SCREW_JACK_BE.get(), MechanicalPistonRenderer::new);
     }
 
     public static void registerVisuals() {
         ROTORS.forEach((id, rotor) -> SpinningPartRenderer.visual(BitsBobs.MACHINES.get(id).type().get(), rotor));
         WHEELS.forEach((id, wheel) -> SprocketDriveRenderer.wheelVisual(SprocketDrives.DRIVES.get(id).type().get(), wheel));
+        SimpleBlockEntityVisualizer.builder(BitsDrives.WORM_DRIVE_BE.get()).factory(SplitShaftVisual::new)
+            .skipVanillaRender(be -> true).apply();
+        SimpleBlockEntityVisualizer.builder(BitsDrives.SCREW_JACK_BE.get()).factory(ShaftVisual::new)
+            .skipVanillaRender(be -> true).apply();
     }
 }

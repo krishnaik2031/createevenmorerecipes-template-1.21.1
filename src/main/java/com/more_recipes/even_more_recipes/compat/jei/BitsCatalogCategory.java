@@ -58,7 +58,7 @@ public class BitsCatalogCategory extends CreateRecipeCategory<BitsCatalogCategor
     public static CreateRecipeCategory<CatalogRecipe> create() {
         var builder = new CreateRecipeCategory.Builder<CatalogRecipe>(CatalogRecipe.class).addRecipes(BitsCatalogCategory::load);
         BitsBobs.MACHINES.forEach((id, machine) -> {
-            if (!id.equals("kitting_bench") && !id.equals("plating_barrel"))
+            if (!id.equals("kitting_bench") && !id.equals("plating_barrel") && !id.equals("riveting_station"))
                 builder.catalyst(machine.block()::get);
         });
         return builder.itemIcon(BitsBobs.MACHINES.get("gear_shaper").block().get())
