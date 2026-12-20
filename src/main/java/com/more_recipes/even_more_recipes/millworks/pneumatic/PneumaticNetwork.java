@@ -79,8 +79,9 @@ public final class PneumaticNetwork {
         seen.add(start.asLong());
         int lane = 0;
         if (level.getBlockState(start).getBlock() instanceof PneumaticBlock<?> startBlock) {
-            network.maxInFlight = startBlock.maxInFlight();
             lane = startBlock.lane();
+            // Trolley lines take the lowest limit of their parts (rails limit, other parts do not); the others the start part's.
+            network.maxInFlight = lane == PneumaticBlock.TROLLEY_LANE ? Integer.MAX_VALUE : startBlock.maxInFlight();
         }
         while (!queue.isEmpty() && network.connections.size() < MAX_NODES) {
             BlockPos pos = queue.poll();
@@ -90,6 +91,8 @@ public final class PneumaticNetwork {
             node.network = network;
             network.inFlight += node.heldCount();
             BlockState state = node.getBlockState();
+            if (lane == PneumaticBlock.TROLLEY_LANE && state.getBlock() instanceof PneumaticBlock<?> part)
+                network.maxInFlight = Math.min(network.maxInFlight, part.maxInFlight());
             int mask = 0;
             for (Direction dir : DIRECTIONS) {
                 BlockPos next = pos.relative(dir);
@@ -114,6 +117,8 @@ public final class PneumaticNetwork {
             }
             network.connections.put(pos.asLong(), (byte) mask);
         }
+        if (network.maxInFlight == Integer.MAX_VALUE) // a trolley line with no rail: the Frontier number
+            network.maxInFlight = PneumaticBlock.TROLLEY_BASE_IN_FLIGHT;
     }
 
     /** Whether the part at {@code pos} has a connection through {@code dir} to another part of the network. */

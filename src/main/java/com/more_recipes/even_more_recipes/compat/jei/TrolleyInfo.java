@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
-/** JEI info pages for the Overhead Trolleys. Numbers copied from Trolleys (8 per line, speeds, headway, boost, brake, pulse), the Depot (16) and the Trolley Buffer (4). */
+/** JEI info pages for the Overhead Trolleys. Numbers copied from Trolleys (8 per line and the rail tiers in RailTier, speeds, headway, boost, brake, pulse), the Depot (16) and the Trolley Buffer (4). */
 public final class TrolleyInfo {
 
     private TrolleyInfo() {}
@@ -27,6 +27,14 @@ public final class TrolleyInfo {
         add(reg, Trolleys.BOOSTER_ITEM.get(), "rail_booster");
         add(reg, Trolleys.BRAKE_ITEM.get(), "rail_brake");
         add(reg, Trolleys.DETECTOR_ITEM.get(), "trolley_detector");
+        add(reg, Trolleys.BRONZE_RAIL_ITEM.get(), "bronze_overhead_rail");
+        add(reg, Trolleys.STEEL_RAIL_ITEM.get(), "steel_overhead_rail");
+        add(reg, Trolleys.TITANIUM_RAIL_ITEM.get(), "titanium_overhead_rail");
+        add(reg, Trolleys.BLAZESTEEL_RAIL_ITEM.get(), "blazesteel_overhead_rail");
+        add(reg, Trolleys.YARD_ITEM.get(), "sorting_yard");
+        add(reg, Trolleys.EXPRESS_TROLLEY.get(), "express_trolley");
+        add(reg, Trolleys.CRATE_TROLLEY.get(), "cargo_crate_trolley");
+        add(reg, Trolleys.COMPRESSED_TROLLEY.get(), "compressed_trolley");
     }
 
     private static void add(IRecipeRegistration reg, ItemLike item, String id) {

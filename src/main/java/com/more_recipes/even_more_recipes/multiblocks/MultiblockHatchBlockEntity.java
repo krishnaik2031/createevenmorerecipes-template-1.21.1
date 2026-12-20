@@ -105,6 +105,7 @@ public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDeman
         return switch (role) {
             case ITEM_INPUT -> c.itemInputHandler();
             case CATALYST -> c.catalystHandler();
+            case ASH_TRAP -> c.ashHandler();
             default -> c.itemOutputHandler();
         };
     }
