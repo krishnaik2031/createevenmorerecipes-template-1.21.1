@@ -35,6 +35,7 @@ PONDERS = [
     (JAVA / "tacz/armory/ponder", "ArmoryPonderTags.java"),
     (JAVA / "hardware/ponder", "HardwarePonderTags.java"),
     (JAVA / "bitsbobs/ponder", "BitsBobsPonderTags.java"),
+    (JAVA / "components/ponder", "ComponentsPonderTags.java"),
     (JAVA / "indlog/ponder", "IndLogPonderTags.java"),
     (JAVA / "foundry/ponder", "FoundryPonderTags.java"),
     (JAVA / "frontier/ponder", "FrontierPonderTags.java"),
