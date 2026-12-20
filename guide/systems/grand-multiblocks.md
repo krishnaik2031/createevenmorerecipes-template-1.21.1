@@ -37,6 +37,7 @@ Package `multiblocks/` (holder `GrandMultiblocks`, enum `MultiblockDef`, `Multib
 - **Steel, Fluid Expansion IV chat 2:** `biorefinery_complex` (5×5×5, heated, kinetic; see `fluid-expansion-4.md`).
 - **Titanium, Fluid Expansion IV chat 3:** `semiconductor_fab` (5×4×5, heated, kinetic; casing `semiconductor_casing` = Titanium plates + smooth quartz; see `fluid-expansion-4.md`).
 - **Steel, Fluid Expansion IV chat 4:** `float_glass_plant` (5×4×5, heated, kinetic; casing `float_glass_casing` = Steel plates + glass; Molten Glass, Nylon and Polyester Melt into Float Panes and filaments; see `fluid-expansion-4.md`).
+- **Steel, Culinary chat 5:** `food_factory` (5×4×5, heated, kinetic; casing `food_factory_casing` = Steel plates + white terracotta; the kitchen recipes in bulk, 3x-4x per batch with the plain machine's ratios; see `culinary.md`).
 - **Blazesteel:** `rotary_fusion_kiln` (5×4×9, Ultra/Superheated), `steam_turbine_hall` (3×4×9), `deep_core_rig` (5×9×5, **0 metal multiplication**: deep rock, slag, brine, crude traces only), `solar_salt_tower` (5×8×5, daylight only). `cryo_forge` (5×4×5, kinetic, Absolute cold, the only Cryosteel Blend consumer).
 
 ## Frontier + Cast Iron structures (More Multiblocks, chat 3)
