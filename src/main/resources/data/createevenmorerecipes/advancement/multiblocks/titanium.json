@@ -23,7 +23,10 @@
             "items": [
               "createevenmorerecipes:air_separation_plant_controller",
               "createevenmorerecipes:beneficiation_trommel_controller",
-              "createevenmorerecipes:pressure_autoclave_vat_controller"
+              "createevenmorerecipes:pressure_autoclave_vat_controller",
+              "createevenmorerecipes:ammonia_loop_controller",
+              "createevenmorerecipes:cleanroom_fab_controller",
+              "createevenmorerecipes:plasma_vitrifier_controller"
             ]
           }
         ]

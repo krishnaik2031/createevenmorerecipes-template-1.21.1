@@ -40,6 +40,11 @@ WALLS = {
     "tannery_wall": ((122, 88, 62), (82, 56, 38), "slat"),
     "sawmill_hall_casing": ((152, 114, 72), (98, 70, 40), "rib"),
     "foundry_floor_casing": ((72, 66, 64), (40, 36, 36), "rivet"),
+    "desalination_casing": ((92, 134, 150), (54, 84, 98), "panel"),
+    "polymer_reactor_casing": ((196, 132, 70), (128, 84, 40), "rivet"),
+    "synthesis_loop_casing": ((92, 104, 116), (52, 62, 74), "truss"),
+    "cleanroom_panel": ((226, 230, 234), (160, 168, 176), "panel"),
+    "plasma_vitrifier_casing": ((118, 76, 150), (70, 42, 94), "rivet"),
 }
 
 HATCH_ROLES = [
@@ -104,12 +109,22 @@ MULTIBLOCKS = [
      "Climate-controlled glass arch dome for growing crops, saplings, kelp, and mushrooms on Liquid Fertilizer."),
     ("wastewater_basin", "Biological Wastewater Basin", "steel", 5, 2, 7, "cooling_concrete_shell",
      "Sunken aerated basin converting Sewage and Black Liquor into Water, Wood Ash, and Biogas."),
+    ("desalination_plant", "Desalination Plant", "steel", 5, 3, 5, "desalination_casing",
+     "Pumped membrane and flash-boil hall splitting Seawater and Brine into Water and Salt, at exactly the Osmosis and Evaporator ratios."),
+    ("polymerization_reactor", "Polymerization Reactor", "steel", 3, 5, 3, "polymer_reactor_casing",
+     "Tall heated reactor turning Ethylene or Naphtha into Polyethylene Pellets, Plastic Sheet and PVC Resin in bulk."),
     ("air_separation_plant", "Cryogenic Air Separation Plant", "titanium", 5, 7, 5, "cryo_coldbox_casing",
      "Insulated cold-box tower separating air into Liquid Oxygen, Liquid Nitrogen, and Argon."),
     ("beneficiation_trommel", "Rotary Ore Beneficiation Trommel", "titanium", 3, 3, 7, "trommel_drum_casing",
      "Sloped Titanium wash drum for high-throughput ore washing and tailings separation within the 10x cap."),
     ("pressure_autoclave_vat", "Pressure Autoclave Vat", "titanium", 3, 5, 3, "vacuum_vessel_casing",
      "Thick-walled Titanium vessel for high-pressure leaching, curing, and nitriding at scale."),
+    ("ammonia_loop", "Ammonia Loop", "titanium", 3, 6, 3, "synthesis_loop_casing",
+     "Superheated Haber loop turning Liquid Nitrogen from the Air Separation Plant and Crude Hydrogen into Ammonia."),
+    ("cleanroom_fab", "Cleanroom Fab", "titanium", 5, 4, 5, "cleanroom_panel",
+     "Sealed assembly hall fabricating Precision, Logistics and Thermal Mechanisms 1:1 from the same parts as the Mechanism Fabricator."),
+    ("plasma_vitrifier", "Plasma Vitrifier", "titanium", 3, 4, 3, "plasma_vitrifier_casing",
+     "Plasma-arc crucible melting Slag and Metallic Sludge into inert Slag Glass and Slag Gravel; returns no metal at all."),
     ("rotary_fusion_kiln", "Rotary Fusion Kiln", "blazesteel", 5, 4, 9, "fusion_sinter_casing",
      "Massive lined furnace for Ultra-heat Bulk Fluxing and high-throughput sintering (Blazesteel gate kept)."),
     ("steam_turbine_hall", "Large Steam Turbine Hall", "blazesteel", 3, 4, 9, "turbine_hall_casing",
@@ -364,6 +379,11 @@ def gen_crafting_recipes():
         "tannery_wall": (["PL", "LP"], {"P": {"tag": "minecraft:planks"}, "L": {"item": "minecraft:leather"}}, 4),
         "sawmill_hall_casing": (["CP", "PC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "P": {"tag": "minecraft:planks"}}, 4),
         "foundry_floor_casing": (["CS", "SC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "S": {"item": "minecraft:sand"}}, 4),
+        "desalination_casing": (["SP", "PS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "P": {"item": "minecraft:prismarine_bricks"}}, 4),
+        "polymer_reactor_casing": (["ST", "TS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "T": {"item": "minecraft:orange_terracotta"}}, 4),
+        "synthesis_loop_casing": (["TP", "PT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "P": {"item": "create:fluid_pipe"}}, 4),
+        "cleanroom_panel": (["TQ", "QT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "Q": {"item": "minecraft:quartz_block"}}, 4),
+        "plasma_vitrifier_casing": (["TO", "OT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "O": {"item": "minecraft:obsidian"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -600,6 +620,35 @@ def gen_processing_recipes():
               fluid_out=[{"id": "minecraft:water", "amount": 750}, {"id": f"{MOD}:biogas", "amount": 250}],
               time=160)
 
+    # More Multiblocks chat 4: Steel. Same ratios as the single machines (x4); nothing is multiplied.
+    # Desalination Plant: Osmosis x4 (membranes still used up) and a pumped flash-boil that gives Water AND half the Evaporator's Salt
+    gm_recipe("desalination_plant", "osmosis_seawater",
+              items=[{"item": f"{MOD}:membrane"}] * 4,
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:seawater", "amount": 4000}],
+              fluid_out=[{"id": "minecraft:water", "amount": 2400}, {"id": f"{MOD}:brine", "amount": 1600}], time=300)
+    gm_recipe("desalination_plant", "flash_seawater",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:seawater", "amount": 4000}],
+              results=[{"id": f"{MOD}:salt", "count": 4}],
+              fluid_out=[{"id": "minecraft:water", "amount": 1200}], time=400)
+    gm_recipe("desalination_plant", "flash_brine",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:brine", "amount": 4000}],
+              results=[{"id": f"{MOD}:salt", "count": 8}],
+              fluid_out=[{"id": "minecraft:water", "amount": 1600}], time=400)
+    # Polymerization Reactor: Polyethylene x4, Plastic Sheet = pellets x2 (Plate Die stamping), PVC x4, Naphtha = steam-cracked Ethylene only
+    gm_recipe("polymerization_reactor", "polyethylene_bulk",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:ethylene", "amount": 4000}],
+              results=[{"id": f"{MOD}:polyethylene_pellets", "count": 16}], time=200, heat="heated")
+    gm_recipe("polymerization_reactor", "plastic_sheet_bulk",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:ethylene", "amount": 4000}],
+              results=[{"id": f"{MOD}:plastic_sheet", "count": 32}], time=240, heat="heated")
+    gm_recipe("polymerization_reactor", "pvc_resin_bulk",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:ethylene", "amount": 2000},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:chlorine", "amount": 2000}],
+              results=[{"id": f"{MOD}:pvc_resin", "count": 8}], time=200, heat="heated")
+    gm_recipe("polymerization_reactor", "polyethylene_from_naphtha",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:naphtha", "amount": 10000}],
+              results=[{"id": f"{MOD}:polyethylene_pellets", "count": 16}], time=280, heat="heated")
+
     # Tier 4: Titanium
     gm_recipe("air_separation_plant", "cryo_air_separation",
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:liquid_air", "amount": 1000}],
@@ -619,6 +668,33 @@ def gen_processing_recipes():
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:ammonia", "amount": 250}],
               results=[{"id": f"{MOD}:fortified_steel_ingot", "count": 1}],
               time=120, heat="heated")
+
+    # More Multiblocks chat 4: Titanium
+    # Ammonia Loop: the Haber ratios x4 (500 N : 1500 H -> 1000 NH3), fed with the Liquid Nitrogen of the Air Separation Plant
+    gm_recipe("ammonia_loop", "haber_liquid_nitrogen",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:liquid_nitrogen", "amount": 2000},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:crude_hydrogen", "amount": 6000}],
+              fluid_out=[{"id": f"{MOD}:ammonia", "amount": 4000}], time=240, heat="superheated")
+    # Cleanroom Fab: exactly the parts and results of the Mechanism Fabricator recipe (read from fabricating/), so nothing is cheaper
+    for mech in ("precision_mechanism", "logistics_mechanism", "thermal_mechanism"):
+        fab = json.loads((DATA / f"recipe/fabricating/{mech}.json").read_text())
+        items = [i for i in fab["ingredients"] if "fluid" not in i]
+        fluids = [i for i in fab["ingredients"] if "fluid" in i]
+        assert len(items) <= 9 and len(fluids) <= 2, mech
+        data = {"type": f"{MOD}:grand_multiblock", "machine": "cleanroom_fab", "ingredients": fab["ingredients"],
+                "results": fab["results"], "processing_time": fab.get("processing_time", 100), "heat_requirement": "none"}
+        write_json(DATA / f"recipe/grand_multiblock/cleanroom_fab/fab_{mech}.json", data)
+    # Plasma Vitrifier: Slag Glass mixing x4, Slag Gravel compacting x4, plus a sludge disposal; no recipe returns any metal
+    gm_recipe("plasma_vitrifier", "vitrify_slag_glass",
+              items=[{"tag": "c:sands"}] * 4,
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:molten_slag", "amount": 1000}],
+              results=[{"id": f"{MOD}:slag_glass", "count": 8}], time=180, heat="superheated")
+    gm_recipe("plasma_vitrifier", "compact_slag_gravel",
+              items=[{"item": f"{MOD}:slag"}] * 8,
+              results=[{"id": f"{MOD}:slag_gravel", "count": 2}], time=160, heat="heated")
+    gm_recipe("plasma_vitrifier", "vitrify_metallic_sludge",
+              items=[{"item": f"{MOD}:metallic_sludge"}] * 4 + [{"tag": "c:sands"}] * 4,
+              results=[{"id": f"{MOD}:slag_glass", "count": 4}], time=200, heat="superheated")
 
     # Tier 5: Blazesteel
     gm_recipe("rotary_fusion_kiln", "sinter_slag_glass",
@@ -702,7 +778,7 @@ def gen_lang():
     pairs.append(f"item.{MOD}.carbon_steel_hatch_upgrade=Carbon Steel Hatch Upgrade Kit")
     pairs.append(f"item.{MOD}.blazesteel_hatch_upgrade=Blazesteel Hatch Upgrade Kit")
     pairs.append(f"{MOD}.recipe.grand_multiblock=Grand Multiblock")
-    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 24 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 29 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_parallel_hatch=Adds extra runs to every cycle of the structure: 2 per hatch-tier multiplier (Cast Iron 2, Steel 4, Titanium 8, Carbon Steel 12, Blazesteel 16), up to 4 Parallel Hatches, and each one makes the cycle 8%% longer. The run cap rises by 16 per hatch. Inputs are still used up one recipe per run, so nothing is multiplied for free.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_muffler_hatch=Vents the gas outputs of a structure that has been stalled for 5 seconds, so a full gas tank (Carbon Dioxide, Biogas, Hydrogen and the rest of the gases tag) never jams the machine for good. Liquids and items are never vented.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_heat_input_hatch=Gives the structure the heat of the block below the hatch: put it on top of a Heat Pipe (or a Blaze Burner) and the structure runs without a burner under the controller. The best of the controller's own heat and every Heat Input Hatch counts. A Heat Exchanger at the end of a Heat Pipe chain serves the structure like any heated machine; Ultra heat still needs an Extreme Blaze Burner or an Oxy-Hydrogen Burner directly below.")
@@ -730,7 +806,7 @@ def gen_lang():
     pairs.append(f"{MOD}.info.gm.upgrades=Right-click any placed Grand Multiblock hatch or Kinetic Port to upgrade its tier in place, boosting batch size, tank capacity, and speed bonus.")
     pairs.append(f"{MOD}.info.gm.projector=Right-click any Grand Multiblock Controller to validate its structure immediately, show missing block counts, and mark missing shell blocks with particles.")
     pairs.append(f"advancement.{MOD}.multiblocks.root=Grand Multiblocks")
-    pairs.append(f"advancement.{MOD}.multiblocks.root.desc=Craft a Structure Projector to build 24 distinct 3D multiblocks.")
+    pairs.append(f"advancement.{MOD}.multiblocks.root.desc=Craft a Structure Projector to build 29 distinct 3D multiblocks.")
     for tier, label in (
         ("frontier", "Frontier Landmarks"),
         ("cast_iron", "Heavy Cast Iron Works"),
