@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.tier.FluidRowBlock;
 import com.more_recipes.even_more_recipes.fluids.tier.RowMachine;
+import com.more_recipes.even_more_recipes.parallel.routing.MasterRoutedMachine;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.ParallelTier;
@@ -57,7 +58,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * is repacked into packages addressed by the route's output address (the package's own if blank), marked done, and put
  * in the output slots. Fluid and gas results stay in the shared tanks.
  */
-public class FermentationRowBlockEntity extends SmartBlockEntity implements RowMachine, IHaveGoggleInformation {
+public class FermentationRowBlockEntity extends SmartBlockEntity implements RowMachine, MasterRoutedMachine<FermentationRowBlockEntity>, IHaveGoggleInformation {
 
     public static final int ROW_FACTOR = 3;
     public static final int INPUT_CAPACITY = FermentationVatBlockEntity.INPUT_CAPACITY * ROW_FACTOR;
@@ -126,7 +127,8 @@ public class FermentationRowBlockEntity extends SmartBlockEntity implements RowM
         return getBlockState().getBlock() instanceof FluidRowBlock.Lane<?>;
     }
 
-    private @Nullable FermentationRowBlockEntity master() {
+    @Override
+    public @Nullable FermentationRowBlockEntity master() {
         if (!isLane())
             return this;
         return level != null && level.getBlockEntity(FluidRowBlock.Lane.masterPos(getBlockState(), worldPosition))
@@ -423,7 +425,8 @@ public class FermentationRowBlockEntity extends SmartBlockEntity implements RowM
 
     // ---- Routes -------------------------------------------------------------------------------------------------
 
-    private LaneRoutes routes() {
+    @Override
+    public LaneRoutes routes() {
         if (routes == null)
             routes = new LaneRoutes(LaneBasins.LANES);
         return routes;
@@ -437,21 +440,6 @@ public class FermentationRowBlockEntity extends SmartBlockEntity implements RowM
     @Override
     public int routeCount() {
         return LaneBasins.LANES;
-    }
-
-    @Override
-    public LaneRoute route(int index) {
-        FermentationRowBlockEntity master = master();
-        return master == null ? LaneRoute.EMPTY : master.routes().get(index);
-    }
-
-    @Override
-    public void setRoute(int index, LaneRoute route) {
-        FermentationRowBlockEntity master = master();
-        if (master == null)
-            return;
-        master.routes().set(index, route);
-        master.notifyUpdate();
     }
 
     // ---- Block entity plumbing ----------------------------------------------------------------------------------
