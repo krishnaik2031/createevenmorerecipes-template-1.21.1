@@ -10,6 +10,7 @@ Package `transport/` (`Transport` is the registry holder, `TransportTier` the ti
 | Steel | 4 / 64 | 4 / 32 | 5 | 1.75 | 5x15 / 24 | 24 / 3 |
 | Titanium | 6 / 64 | 3 / 48 | 3 | 2 | 6x18 / 28 | 32 / 2 |
 | Blazesteel | 9 / 64 | 2 / 64 | 2 | 2.5 | 7x21 / 32 | 40 / 1 |
+| Cryosteel | 12 / 64 | 1 / 64 | 1 | 3 | 8x24 / 36 | 48 / 1 |
 
 Create's values: chute x1 / 16, funnel 8 ticks / 1 item, tunnel 10 ticks, belt x1, vault 3x9 / 20, depot buffer 8 / settle 8 ticks. The JEI info pages read these numbers from the enum; the fixed numbers in lang and Ponder text are copied by hand (change both).
 

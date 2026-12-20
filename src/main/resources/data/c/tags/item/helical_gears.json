@@ -7,6 +7,7 @@
     "#c:helical_gears/steel",
     "#c:helical_gears/stainless_steel",
     "#c:helical_gears/titanium",
-    "#c:helical_gears/carbon_steel"
+    "#c:helical_gears/carbon_steel",
+    "#c:helical_gears/cryosteel"
   ]
 }

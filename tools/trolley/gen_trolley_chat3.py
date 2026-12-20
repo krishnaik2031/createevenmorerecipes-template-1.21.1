@@ -28,6 +28,7 @@ TIERS = {
     "steel": ("steel_overhead_rail", ((74, 82, 96), (184, 194, 210)), (34, 40, 50), ((110, 118, 130), (206, 214, 226)), (50, 56, 66)),
     "titanium": ("titanium_overhead_rail", ((84, 100, 118), (192, 212, 230)), (38, 50, 64), ((130, 160, 190), (220, 236, 250)), (54, 72, 92)),
     "blazesteel": ("blazesteel_overhead_rail", ((116, 40, 22), (252, 156, 64)), (70, 18, 8), ((250, 190, 80), (255, 236, 150)), (130, 60, 16)),
+    "cryosteel": ("cryosteel_overhead_rail", ((70, 120, 156), (186, 232, 250)), (28, 54, 78), ((176, 226, 248), (240, 252, 255)), (60, 104, 140)),
 }
 ORDER = ["overhead_rail"] + [t[0] for t in TIERS.values()]
 
@@ -123,10 +124,10 @@ def plates(metal):
     return tag("createevenmorerecipes:gated/plates/" + metal)
 
 
-def upgrade(new, old, metal):
-    """4 rails of the next tier: 4 rails of the one below, 4 plates of the new metal around a Thermal Mechanism."""
+def upgrade(new, old, metal, mechanism="thermal_mechanism"):
+    """4 rails of the next tier: 4 rails of the one below, 4 plates of the new metal around a Thermal Mechanism (Cryo Mechanism for Cryosteel)."""
     return {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PRP", "RTR", "PRP"],
-            "key": {"P": plates(metal), "R": item(lg(old)), "T": item(lg("thermal_mechanism"))},
+            "key": {"P": plates(metal), "R": item(lg(old)), "T": item(lg(mechanism))},
             "result": {"count": 4, "id": lg(new)}}
 
 
@@ -135,6 +136,7 @@ RECIPES = {
     "steel_overhead_rail": upgrade("steel_overhead_rail", "bronze_overhead_rail", "steel"),
     "titanium_overhead_rail": upgrade("titanium_overhead_rail", "steel_overhead_rail", "titanium"),
     "blazesteel_overhead_rail": upgrade("blazesteel_overhead_rail", "titanium_overhead_rail", "blazesteel"),
+    "cryosteel_overhead_rail": upgrade("cryosteel_overhead_rail", "blazesteel_overhead_rail", "cryosteel", "cryo_mechanism"),
     "express_trolley": {"type": "minecraft:crafting_shapeless", "category": "misc",
                         "ingredients": [item(lg("trolley")), plates("bronze"), plates("bronze"), item(lg("thermal_mechanism")),
                                         item("create:shaft")],

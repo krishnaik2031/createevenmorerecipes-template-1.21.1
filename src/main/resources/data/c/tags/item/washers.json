@@ -7,6 +7,7 @@
     "#c:washers/steel",
     "#c:washers/stainless_steel",
     "#c:washers/titanium",
-    "#c:washers/carbon_steel"
+    "#c:washers/carbon_steel",
+    "#c:washers/cryosteel"
   ]
 }

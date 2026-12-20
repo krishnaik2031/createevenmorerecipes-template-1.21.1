@@ -56,6 +56,16 @@
         ]
       }
     },
+    "cryosteel_overhead_rail": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cryosteel_overhead_rail"
+          }
+        ]
+      }
+    },
     "express_trolley": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -103,6 +113,7 @@
       "steel_overhead_rail",
       "titanium_overhead_rail",
       "blazesteel_overhead_rail",
+      "cryosteel_overhead_rail",
       "express_trolley",
       "cargo_crate_trolley",
       "compressed_trolley",

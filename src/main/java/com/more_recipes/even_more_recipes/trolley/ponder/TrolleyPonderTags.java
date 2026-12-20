@@ -18,7 +18,7 @@ public final class TrolleyPonderTags {
 
     /** Every item with a trolley scene: add new ones here as well as in the scene class. */
     public static final String[] ITEMS = {
-        "overhead_rail", "bronze_overhead_rail", "steel_overhead_rail", "titanium_overhead_rail", "blazesteel_overhead_rail",
+        "overhead_rail", "bronze_overhead_rail", "steel_overhead_rail", "titanium_overhead_rail", "blazesteel_overhead_rail", "cryosteel_overhead_rail",
         "trolley", "express_trolley", "cargo_crate_trolley", "compressed_trolley", "trolley_depot", "drive_wheel",
         "loading_station", "addressed_station", "package_stop", "trolley_buffer",
         "rail_switch", "signal_block", "rail_booster", "rail_brake", "trolley_detector", "sorting_yard",
