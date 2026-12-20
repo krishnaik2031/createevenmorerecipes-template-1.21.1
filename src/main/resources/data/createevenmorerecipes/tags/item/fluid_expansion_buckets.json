@@ -284,6 +284,13 @@
     "createevenmorerecipes:molten_tallow_bucket",
     "createevenmorerecipes:lamp_oil_bucket",
     "createevenmorerecipes:pine_pitch_bucket",
-    "createevenmorerecipes:retting_liquor_bucket"
+    "createevenmorerecipes:retting_liquor_bucket",
+    "createevenmorerecipes:buttercream_bucket",
+    "createevenmorerecipes:chocolate_ganache_bucket",
+    "createevenmorerecipes:cream_cheese_frosting_bucket",
+    "createevenmorerecipes:whipped_cream_bucket",
+    "createevenmorerecipes:fondant_bucket",
+    "createevenmorerecipes:sugar_glaze_bucket",
+    "createevenmorerecipes:caramel_sauce_bucket"
   ]
 }

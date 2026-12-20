@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
@@ -15,7 +16,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The sixteen kitchen machines of Culinary chats 2, 3 and 4: id, stress per RPM, layout, recipe type, map colour and whether the
+ * The seventeen kitchen machines of Culinary chats 2, 3 and 4 and the Bakery's Decorating Station: id, stress per RPM, layout, recipe type, map colour and whether the
  * recipes need heat (read from the block at the back or above, as the Pressure Cooker does). Mirrored by
  * {@code STATIONS} in {@code tools/culinary/culinary_table.py}; {@code check_food.py} compares the ids and layouts.
  */
@@ -37,7 +38,9 @@ public enum Station {
     COFFEE_ROASTER("coffee_roaster", true, 4, MachineLayout.items(3, 3), () -> Drinks.ROASTING, MapColor.COLOR_BROWN),
     ESPRESSO_MACHINE("espresso_machine", true, 4, MachineLayout.items(3, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.ESPRESSO, MapColor.GOLD),
     COCKTAIL_SHAKER("cocktail_shaker", false, 2, MachineLayout.items(3, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.SHAKING, MapColor.COLOR_LIGHT_GRAY),
-    SODA_FOUNTAIN("soda_fountain", false, 2, MachineLayout.items(2, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.SODA_DISPENSING, MapColor.COLOR_RED);
+    SODA_FOUNTAIN("soda_fountain", false, 2, MachineLayout.items(2, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.SODA_DISPENSING, MapColor.COLOR_RED),
+    // Bakery chat 1: the Decorating Station takes a frosting (input tank) and up to 4 item entries and makes one cake or topping
+    DECORATING_STATION("decorating_station", false, 2, MachineLayout.items(4, 1).withInputTank(2000), () -> Bakery.CAKE_DECORATING, MapColor.COLOR_PINK);
 
     public final String id;
     public final boolean heated;
