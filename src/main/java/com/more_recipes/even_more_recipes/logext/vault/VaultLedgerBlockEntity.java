@@ -1,10 +1,7 @@
 package com.more_recipes.even_more_recipes.logext.vault;
 
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 
@@ -69,27 +66,6 @@ public class VaultLedgerBlockEntity extends VaultExtBlockEntity {
         scan();
     }
 
-    /** Item and components as one map key. */
-    private static final class Key {
-        final ItemStack stack;
-        final int hash;
-
-        Key(ItemStack stack) {
-            this.stack = stack;
-            this.hash = ItemStack.hashItemAndComponents(stack);
-        }
-
-        @Override
-        public int hashCode() {
-            return hash;
-        }
-
-        @Override
-        public boolean equals(Object other) {
-            return other instanceof Key key && ItemStack.isSameItemSameComponents(stack, key.stack);
-        }
-    }
-
     private void scan() {
         ItemVaultBlockEntity vault = vault();
         IItemHandler inventory = vault == null ? null
@@ -98,26 +74,13 @@ public class VaultLedgerBlockEntity extends VaultExtBlockEntity {
         int newSignal = 0;
         int newPercent = 0;
         if (inventory != null) {
-            Map<Key, int[]> totals = new HashMap<>();
-            VaultExt ext = VaultExt.of(vault);
-            float fill = 0;
-            int slots = inventory.getSlots();
-            for (int slot = 0; slot < slots; slot++) {
-                ItemStack stack = inventory.getStackInSlot(slot);
-                if (stack.isEmpty())
-                    continue;
-                totals.computeIfAbsent(new Key(stack), key -> new int[1])[0] += stack.getCount();
-                fill += Math.min(1f, (float) stack.getCount() / Math.max(1, ext.slotLimitFor(stack)));
+            VaultTally.Result tally = VaultTally.scan(inventory, VaultExt.of(vault));
+            if (inventory.getSlots() > 0) {
+                newSignal = Mth.lerpDiscrete(tally.fill(), 0, 15);
+                newPercent = Math.round(tally.fill() * 100);
             }
-            if (slots > 0) {
-                float share = fill / slots;
-                newSignal = Mth.lerpDiscrete(share, 0, 15);
-                newPercent = Math.round(share * 100);
-            }
-            List<Map.Entry<Key, int[]>> sorted = new ArrayList<>(totals.entrySet());
-            sorted.sort(Comparator.comparingInt((Map.Entry<Key, int[]> e) -> e.getValue()[0]).reversed());
-            for (int i = 0; i < Math.min(ROWS, sorted.size()); i++)
-                newRows.add(new Row(sorted.get(i).getKey().stack.copyWithCount(1), sorted.get(i).getValue()[0]));
+            for (int i = 0; i < Math.min(ROWS, tally.kinds().size()); i++)
+                newRows.add(new Row(tally.kinds().get(i).stack(), tally.kinds().get(i).count()));
         }
         boolean rowsChanged = newRows.size() != rows.size();
         for (int i = 0; !rowsChanged && i < newRows.size(); i++)

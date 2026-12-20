@@ -17,6 +17,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * The shared part of every Logistics Extension block entity: it finds its host ({@link LogExtKind#hostAt}), registers
@@ -49,6 +51,16 @@ public abstract class LogExtBlockEntity extends SmartBlockEntity implements IHav
     /** The direction of the host (the plate's back). */
     public Direction facing() {
         return getBlockState().getValue(LogExtBlock.FACING);
+    }
+
+    /** The block in front of the plate (the side away from the host). */
+    public BlockPos frontPos() {
+        return worldPosition.relative(facing().getOpposite());
+    }
+
+    /** The item inventory of the block in front of the plate (its side that touches the plate), or null. */
+    public @Nullable IItemHandler frontInventory() {
+        return level == null ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, frontPos(), facing());
     }
 
     /** The host block entity this extension touches, or null. */

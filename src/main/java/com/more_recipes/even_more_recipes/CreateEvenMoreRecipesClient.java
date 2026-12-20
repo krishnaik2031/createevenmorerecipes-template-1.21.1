@@ -188,6 +188,7 @@ public class CreateEvenMoreRecipesClient {
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_PACKAGER_BE.get(), PackagerRenderer::new);
         // Tanks, engines, glass pipes, pumps, smart pipes and valves of every fluid tier.
+        com.more_recipes.even_more_recipes.logext.client.LogExtClient.registerRenderers(event);
         TieredFluidsClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.smart_pump.client.SmartPumpsClient.registerRenderers(event);
         // Parallel machines' moving parts when Flywheel is off.
