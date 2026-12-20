@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.industry4;
 
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+
 import net.minecraft.world.level.material.MapColor;
 
 /**
@@ -73,7 +75,16 @@ public enum Industry4Kind {
     /** Blazesteel: pours Molten Carbon Steel into a sand mould, making a Heavy Carbon Steel Casting. */
     CASTING_PIT("casting_pit", "pit_casting", 2, 2, 4000, 1, 14, false, false, false, MapColor.COLOR_GRAY),
     /** Blazesteel: fires a Nitrided Blank at a Brazed Plate Pack in a vacuum tube, impact-bonding an Armor Plate; needs a Vacuum Pump. */
-    MASS_DRIVER("mass_driver", "mass_driving", 3, 2, 0, 1, 32, false, true, false, MapColor.COLOR_LIGHT_BLUE);
+    MASS_DRIVER("mass_driver", "mass_driving", 3, 2, 0, 1, 32, false, true, false, MapColor.COLOR_LIGHT_BLUE),
+    // ---- Cryosteel chat 4: the Cryo Works (Cryogenic Treater, Superconductor Winder, Freeze Dryer, Cryo Shatter Mill) ----
+    /** Cryosteel: soaks case-hardened parts in Liquid Nitrogen or Helium into Cryo-Treated parts; a Cryogenic Cold Plate beside it; a filter picks the product. */
+    CRYOGENIC_TREATER("cryogenic_treater", "cryo_treating", 2, 2, 2000, 2, 14, false, false, true, MapColor.ICE, ColdLevel.CRYOGENIC),
+    /** Cryosteel: winds Cryosteel Wire round a Cryo-Treated Bearing Race into a Superconducting Coil, cooled by Liquid Helium. */
+    SUPERCONDUCTOR_WINDER("superconductor_winder", "superconductor_winding", 3, 2, 4000, 1, 18, false, false, false, MapColor.COLOR_LIGHT_BLUE),
+    /** Cryosteel: sublimates the water out of frozen things under vacuum; a Frozen Cold Plate and a running Vacuum Pump; a filter picks the product. */
+    FREEZE_DRYER("freeze_dryer", "freeze_drying", 2, 2, 0, 4, 12, false, true, true, MapColor.SNOW, ColdLevel.FROZEN),
+    /** Cryosteel: chills brittle non-metal items to Cryogenic cold and shatters them; a filter picks the product. */
+    CRYO_SHATTER_MILL("cryo_shatter_mill", "cryo_shattering", 2, 4, 0, 4, 16, false, false, true, MapColor.COLOR_CYAN, ColdLevel.CRYOGENIC);
 
     public final String id;
     public final String recipeName;
@@ -92,9 +103,16 @@ public enum Industry4Kind {
     /** Has a filter on its side faces that picks the product. */
     public final boolean filter;
     public final MapColor colour;
+    /** The Cold Plate level needed beside the machine ({@link ColdLevel#NONE} = none); the shaft then comes in from the top like a heated kind. */
+    public final ColdLevel cold;
 
     Industry4Kind(String id, String recipeName, int inputSlots, int outputSlots, int tankMb, int maxRuns, double stress,
                   boolean heated, boolean vacuum, boolean filter, MapColor colour) {
+        this(id, recipeName, inputSlots, outputSlots, tankMb, maxRuns, stress, heated, vacuum, filter, colour, ColdLevel.NONE);
+    }
+
+    Industry4Kind(String id, String recipeName, int inputSlots, int outputSlots, int tankMb, int maxRuns, double stress,
+                  boolean heated, boolean vacuum, boolean filter, MapColor colour, ColdLevel cold) {
         this.id = id;
         this.recipeName = recipeName;
         this.inputSlots = inputSlots;
@@ -106,6 +124,12 @@ public enum Industry4Kind {
         this.vacuum = vacuum;
         this.filter = filter;
         this.colour = colour;
+        this.cold = cold;
+    }
+
+    /** True if a Cold Plate beside the machine must give {@link #cold}. */
+    public boolean needsCold() {
+        return cold != ColdLevel.NONE;
     }
 
     public String compressedId() {

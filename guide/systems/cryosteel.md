@@ -1,6 +1,6 @@
 # Cryosteel
 
-**TL;DR** Cryosteel is the metal above Blazesteel (grade 9, Blazesteel is 8), the cold mirror of Blazesteel. Package `cryosteel/` (holder `Cryosteel`), JEI `compat/jei/CryosteelJEI`, generator `tools/cryosteel/gen_cryosteel.py`, advancements `advancement/cryosteel/` (root `cryosteel/root`). Part set: `UtilityMetal.CRYOSTEEL`. Gate: only the **Cryo Forge** (a Grand Multiblock at **Absolute** cold) may consume a Cryosteel Blend. Plan: memory `cryosteel-plan` (5 chats); built: chat 1 (foundation + gate), chat 2 (fluid, Grand/Hatch and Frame tiers), chat 3 (Overhead Rail, Transport, Trap tiers, Bits & Bobs metal).
+**TL;DR** Cryosteel is the metal above Blazesteel (grade 9, Blazesteel is 8), the cold mirror of Blazesteel. Package `cryosteel/` (holder `Cryosteel`), JEI `compat/jei/CryosteelJEI`, generator `tools/cryosteel/gen_cryosteel.py`, advancements `advancement/cryosteel/` (root `cryosteel/root`). Part set: `UtilityMetal.CRYOSTEEL`. Gate: only the **Cryo Forge** (a Grand Multiblock at **Absolute** cold) may consume a Cryosteel Blend. Plan: memory `cryosteel-plan` (5 chats); built: chat 1 (foundation + gate), chat 2 (fluid, Grand/Hatch and Frame tiers), chat 3 (Overhead Rail, Transport, Trap tiers, Bits & Bobs metal), chat 4 (the Cryo Works: four Industry IV machines).
 
 ## Metal and part set
 - `UtilityMetal.CRYOSTEEL` (colour `0xFFA8DCF0`, hardness 8, resistance 12, `MapColor.ICE`): ingot, nugget, sheet, rod, gear, bolts, spring, wire, bushing, offcuts, sheet block, bolt keg, rod bundle, gear/spring crates, wire spool, their `c:` and `gated/<form>/cryosteel` tags, part recipes (pressing, Trip Hammer, packing) and the info text all come from `tools/alloys/gen_alloy_{assets,recipes,polish}.py` (ice ramp in the METALS list). `check_gated_tags.py` knows `cryosteel`: recipe inputs use the `gated/` tags.
@@ -50,7 +50,23 @@
 - **Bits & Bobs ninth metal:** `forms.METALS` row, 22 forms = 22 part items; see `guide/systems/bitsbobs.md` ("Adding a metal or form").
 - Textures of all four are recoloured / generated (ice ramps) and unchecked in a client.
 
+## Chat 4: the Cryo Works (four `Industry4Kind` rows, generator `tools/industry4/gen_industry4.py`, group `CRYO`)
+Shared Industry IV block/BE/JEI category/recipe type per kind, Compressed twins free (`guide/systems/industry4.md`). **New Java: `Industry4Kind.cold`** (a `ColdLevel`, `needsCold()`): the block entity implements `ColdDemander` (the plate drains only while a recipe works), scans `ColdLevel.around` on lazy tick and neighbour change only, holds progress just short of done without the cold (status NEEDS_HEAT, goggles "Cold: X (needs Y)", Display Source "needs cold"), the shaft comes in from the top like a heated kind. Crafting: Cryosteel sheet blocks, `gated/gears/cryosteel`, a `cryo_forge_casing` and a Cryo Mechanism around a centre part (Treater a Cryo Chiller, Winder a Coil Winder, Dryer a Vacuum Pump, Shatter Mill a Crushing Wheel); the Compressed twin `GMG/SXS/BSB` uses the Cryo Mechanism and 2 of its signature part.
+| Kind | Recipe type | In/out | Tank | Runs | SU/RPM | Needs |
+|---|---|---|---|---|---|---|
+| Cryogenic Treater | `cryo_treating` | 2/2 | 2000 | 2 | 14 | Cold Plate Cryogenic; filter |
+| Superconductor Winder | `superconductor_winding` | 3/2 | 4000 | 1 | 18 | none |
+| Freeze Dryer | `freeze_drying` | 2/2 | none | 4 | 12 | Cold Plate Frozen + Vacuum Pump; filter |
+| Cryo Shatter Mill | `cryo_shattering` | 2/4 | none | 4 | 16 | Cold Plate Cryogenic; filter |
+- **Treater:** Case-Hardened Gear / Bearing Race (300 t) and Carbon Steel Saw Blade / Heavy Coil Spring (360 t) + 50 mB Liquid Nitrogen, or 25 mB Liquid Helium at half the time -> Cryo-Treated Gear / Bearing Race / Saw Blade / Spring (1:1).
+- **Winder:** 4 `gated/wires/cryosteel` + Cryo-Treated Bearing Race + Cryo Insulation Panel + 100 mB Liquid Helium -> Superconducting Coil (400 t).
+- **Dryer (non-metal):** Wet Sponge -> Sponge (200 t), 4 Kelp -> 4 Dried Kelp (160 t), 2 Slime Balls -> Cryo Insulation Panel (300 t).
+- **Shatter Mill (non-metal, no ore line, no grit):** Blue Ice -> 3 Rime Dust (200 t), Packed Ice -> 2 (160 t), Bone -> 4 Bone Meal (120 t).
+- Parts (`Industry4.cryoParts()`, plain items, info `info.industry4.cryo_parts`): Cryo-Treated Gear, Bearing Race, Saw Blade, Spring, Cryo Insulation Panel, Superconducting Coil. New parts: no Salvager price (not in `part_costs.ROUTE_DIRS`), nothing turns them back. Signatures (2 per Compressed twin): Cryo-Treated Gear, Superconducting Coil, Cryo Insulation Panel, Supercooled Frost Quartz. **Free for chat 5** (upgrades): Cryo-Treated Bearing Race, Saw Blade and Spring, Superconducting Coil.
+- Advancements `cryosteel/{cryo_treated, superconducting, freeze_dried, shattered}` (written by `gen_industry4.py`, parent `cryosteel/cryo_mechanism`). Textures/models are drawn / recoloured (ice ramp), unchecked in a client. No Ponder scene yet (chat 5 audit).
+
 ## Not done / not verified
 - Not checked in a client: textures, the forge forming with a real helium plate, the plate draining only while it works, goggles.
-- No new Ponder scene yet (chat 5); the rail, transport and trap tiers only join the existing scenes' item lists. Chats 4-5 add the Cryo Works machines, upgrades and decor.
+- No new Ponder scene yet (chat 5); the rail, transport and trap tiers only join the existing scenes' item lists. The Cryo Works machines (chat 4) have none either; chat 5 adds upgrades, decor and the Ponder audit.
+- Not run in a client: the Cryo Works machines (cold plate next to a machine, plate drain, vacuum + cold on the Dryer, goggles, models).
 - Not flown/tested: trolleys above speed 4 (boosters on a Cryosteel line), the freezing effect on mobs, the 8x8x24 vault forming.
