@@ -181,6 +181,7 @@
     "createevenmorerecipes:ptfe_tile_slab",
     "createevenmorerecipes:fortified_steel_plating_slab",
     "createevenmorerecipes:carbon_steel_plating_slab",
-    "createevenmorerecipes:cryosteel_plating_slab"
+    "createevenmorerecipes:cryosteel_plating_slab",
+    "createevenmorerecipes:ceramic_tile_slab"
   ]
 }

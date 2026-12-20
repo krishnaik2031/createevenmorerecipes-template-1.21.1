@@ -49,4 +49,4 @@ python3 tools/check_all.py --no-warn 2>&1 | tail -40; python3 tools/check_boot.p
 
 ## 6. Report (under 12 lines)
 
-Version, jar file name, commit and merge hashes, push result, checks and build run and results, what was NOT verified (visuals, Sable run, Ponder), memory and guide files touched, and the next chat of the plan if there is one (`/chat`).
+Version, jar file name, commit and merge hashes, push result, checks and build run and results, what was NOT verified (visuals, Sable run, Ponder), memory and guide files touched, and the next chat of the plan if there is one (`/chat`) with the model + effort the plan memory suggests for it.

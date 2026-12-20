@@ -26,6 +26,16 @@
         ]
       }
     },
+    "supercompressed_air_prepurifier": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_air_prepurifier"
+          }
+        ]
+      }
+    },
     "supercompressed_algae_bioreactor": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -796,6 +806,16 @@
         ]
       }
     },
+    "supercompressed_noble_gas_adsorber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_noble_gas_adsorber"
+          }
+        ]
+      }
+    },
     "supercompressed_noodle_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1170,6 +1190,7 @@
   "requirements": [
     [
       "supercompressed_acid_etcher",
+      "supercompressed_air_prepurifier",
       "supercompressed_algae_bioreactor",
       "supercompressed_amalgamator",
       "supercompressed_amine_treater",
@@ -1247,6 +1268,7 @@
       "supercompressed_milker",
       "supercompressed_millstone",
       "supercompressed_mushroom_cellar",
+      "supercompressed_noble_gas_adsorber",
       "supercompressed_noodle_press",
       "supercompressed_optics_bench",
       "supercompressed_ordnance_filling_station",

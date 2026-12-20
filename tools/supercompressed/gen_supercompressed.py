@@ -221,6 +221,11 @@ AUTO = [
     ("compressed_brick_oven", False), ("compressed_noodle_press", False), ("compressed_confectionery_kettle", False),
     ("compressed_tea_press", True), ("compressed_deep_fryer", True), ("compressed_ice_cream_churn", True),
     ("compressed_coffee_roaster", False),
+    # Fluid Expansion IV chat 5 (SupercompressedMachines4b): the Compressed gas beds. 24x the plain flow (3x the Compressed one), 4x the Compressed tanks; no stress
+    ("compressed_air_prepurifier", "does up to _24_ batches a second (3x the Compressed bed): _2400 mB_ of Compressed Air into _2040 mB_ "
+     "of Dry Air and _120 mB_ of Carbon Dioxide, and holds _4x_ the fluid (128,000 mB tanks)", False),
+    ("compressed_noble_gas_adsorber", "does up to _24_ batches a second (3x the Compressed bed): _1200 mB_ of a noble gas mix, and holds "
+     "_4x_ the fluid (128,000 mB tanks)", False),
 ]
 OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in ("bronze", "steel", "cast_iron"))
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel"}

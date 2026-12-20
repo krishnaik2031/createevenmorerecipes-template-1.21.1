@@ -40,6 +40,7 @@ public class CulinarySeedsLootModifier extends LootModifier {
         List<Item> seeds = new ArrayList<>(CulinaryCrops.seeds());
         seeds.add(Perennials.TEA_CUTTINGS.get());
         seeds.add(Perennials.GRAPE_CUTTINGS.get());
+        seeds.addAll(com.more_recipes.even_more_recipes.frontier2.fibre.FibreCrops.seeds()); // Frontier + Workshop expansion: Flax, Hemp
         return seeds;
     }
 

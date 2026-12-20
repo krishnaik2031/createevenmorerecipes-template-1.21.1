@@ -32,7 +32,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * statuses through {@link #clientData} (the block entity's own sync packet, edited and read back), looks that come from the
  * blockstate through {@code modifyBlock}.
  */
-final class Fluids3SceneKit {
+public final class Fluids3SceneKit {
 
     private Fluids3SceneKit() {}
 
@@ -41,25 +41,25 @@ final class Fluids3SceneKit {
     }
 
     /** A fluid by id: {@code "hard_water"} is this mod's, {@code "minecraft:water"} keeps its namespace. */
-    static FluidStack fluid(String id, int amount) {
+    public static FluidStack fluid(String id, int amount) {
         if (amount <= 0)
             return FluidStack.EMPTY;
         Fluid fluid = BuiltInRegistries.FLUID.getOptional(rl(id)).orElseThrow(() -> new IllegalStateException("no fluid " + id));
         return new FluidStack(fluid, amount);
     }
 
-    static ItemStack item(String id, int count) {
+    public static ItemStack item(String id, int count) {
         return new ItemStack(BuiltInRegistries.ITEM.getOptional(rl(id)).orElseThrow(() -> new IllegalStateException("no item " + id)), count);
     }
 
     /** A block's default state by id (a typo fails the scene loudly instead of placing air). */
-    static BlockState block(String id) {
+    public static BlockState block(String id) {
         Block block = BuiltInRegistries.BLOCK.getOptional(rl(id)).orElseThrow(() -> new IllegalStateException("no block " + id));
         return block.defaultBlockState();
     }
 
     /** Edits a block entity's sync packet and reads it back as the client would; the edit also gets the registries. */
-    static <T extends SyncedBlockEntity> void clientData(CreateSceneBuilder scene, BlockPos pos, Class<T> type,
+    public static <T extends SyncedBlockEntity> void clientData(CreateSceneBuilder scene, BlockPos pos, Class<T> type,
                                                          BiConsumer<CompoundTag, HolderLookup.Provider> edit) {
         scene.world().modifyBlockEntity(pos, type, be -> {
             var registries = be.getLevel().registryAccess();
@@ -70,31 +70,31 @@ final class Fluids3SceneKit {
     }
 
     /** Writes a tank's content under {@code key} in a sync tag. */
-    static void putTank(CompoundTag tag, HolderLookup.Provider registries, String key, int capacity, FluidStack fluid) {
+    public static void putTank(CompoundTag tag, HolderLookup.Provider registries, String key, int capacity, FluidStack fluid) {
         FluidTank holder = new FluidTank(capacity);
         holder.setFluid(fluid.copy());
         tag.put(key, holder.writeToNBT(registries, new CompoundTag()));
     }
 
     /** Sets a Create Fluid Tank to exactly this fluid (EMPTY empties it). */
-    static void tank(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
+    public static void tank(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
         scene.world().modifyBlockEntity(pos, FluidTankBlockEntity.class, be -> be.getTankInventory().setFluid(fluid.copy()));
     }
 
     /** Adds fluid to a Create Fluid Tank the way a pipe would. */
-    static void addTank(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
+    public static void addTank(CreateSceneBuilder scene, BlockPos pos, FluidStack fluid) {
         scene.world().modifyBlockEntity(pos, FluidTankBlockEntity.class,
             be -> be.getTankInventory().fill(fluid.copy(), FluidAction.EXECUTE));
     }
 
     /** A Cold Plate at a cold level with this coolant in its tank. */
-    static void plate(CreateSceneBuilder scene, BlockPos pos, ColdLevel level, FluidStack coolant) {
+    public static void plate(CreateSceneBuilder scene, BlockPos pos, ColdLevel level, FluidStack coolant) {
         scene.world().modifyBlock(pos, state -> state.setValue(ColdPlateBlock.COLD, level), false);
         scene.world().modifyBlockEntity(pos, ColdPlateBlockEntity.class, be -> be.input.setFluid(coolant.copy()));
     }
 
     /** A particle falling or drifting from a point for a while. */
-    static void particles(CreateSceneBuilder scene, Vec3 at, ParticleOptions particle, Vec3 motion, float perTick, int ticks) {
+    public static void particles(CreateSceneBuilder scene, Vec3 at, ParticleOptions particle, Vec3 motion, float perTick, int ticks) {
         scene.effects().emitParticles(at, scene.effects().simpleParticleEmitter(particle, motion), perTick, ticks);
     }
 }

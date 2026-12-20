@@ -147,6 +147,16 @@
     "createevenmorerecipes:white_russian",
     "createevenmorerecipes:flowing_white_russian",
     "createevenmorerecipes:irish_coffee",
-    "createevenmorerecipes:flowing_irish_coffee"
+    "createevenmorerecipes:flowing_irish_coffee",
+    "createevenmorerecipes:linseed_oil",
+    "createevenmorerecipes:flowing_linseed_oil",
+    "createevenmorerecipes:hide_glue",
+    "createevenmorerecipes:flowing_hide_glue",
+    "createevenmorerecipes:molten_beeswax",
+    "createevenmorerecipes:flowing_molten_beeswax",
+    "createevenmorerecipes:molten_tallow",
+    "createevenmorerecipes:flowing_molten_tallow",
+    "createevenmorerecipes:pine_pitch",
+    "createevenmorerecipes:flowing_pine_pitch"
   ]
 }
