@@ -14,6 +14,23 @@
     "createevenmorerecipes:tea_bush",
     "createevenmorerecipes:grape_trellis",
     "createevenmorerecipes:flax_plant",
-    "createevenmorerecipes:hemp_plant"
+    "createevenmorerecipes:hemp_plant",
+    "createevenmorerecipes:soybean_plant",
+    "createevenmorerecipes:ginger_plant",
+    "createevenmorerecipes:sesame_plant",
+    "createevenmorerecipes:bell_pepper_plant",
+    "createevenmorerecipes:eggplant_plant",
+    "createevenmorerecipes:cabbage_plant",
+    "createevenmorerecipes:spinach_plant",
+    "createevenmorerecipes:zucchini_plant",
+    "createevenmorerecipes:sweet_potato_plant",
+    "createevenmorerecipes:peanut_plant",
+    "createevenmorerecipes:strawberry_bush",
+    "createevenmorerecipes:blueberry_bush",
+    "createevenmorerecipes:raspberry_bush",
+    "createevenmorerecipes:basil_bush",
+    "createevenmorerecipes:mint_bush",
+    "createevenmorerecipes:rosemary_bush",
+    "createevenmorerecipes:thyme_bush"
   ]
 }

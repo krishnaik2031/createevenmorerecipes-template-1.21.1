@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from culinary_common import (ASSETS, DATA, MOD, MODID_DATA, append_tag, asset, item_tag, mod, write_json,  # noqa: E402
                              write_lang)
 from culinary_table import CROPS, PERENNIALS, SPICES, dish_ids, edible_ids, seed_ids, title  # noqa: E402
+from culinary2_table import spice_tag_ids2  # noqa: E402
 from workshop_common import box, save_texture, write_model  # noqa: E402
 
 BTEX = "block/culinary"
@@ -425,8 +426,8 @@ def loot(block, pools):
     return {"type": "minecraft:block", "pools": pools, "random_sequence": mod("blocks/%s" % block)}
 
 
-def loot_tables():
-    for spec in CROPS:
+def loot_tables(crops=CROPS, perennials=PERENNIALS, rack=True):
+    for spec in crops:
         cid, seed, produce = spec[0], spec[1], spec[2]
         plant = "%s_plant" % cid
         if seed == produce:
@@ -441,7 +442,7 @@ def loot_tables():
                     {"type": "minecraft:item", "name": mod(seed), "conditions": [age_is(plant, 3)], "functions": [uniform(1, 2)]},
                     {"type": "minecraft:item", "name": mod(seed)}]}]}]
         write_json(MODID_DATA / ("loot_table/blocks/%s.json" % plant), loot(plant, pools))
-    for bid, cuttings, produce, _ in PERENNIALS:
+    for bid, cuttings, produce, _ in perennials:
         pools = [
             {"rolls": 1.0, "bonus_rolls": 0.0, "conditions": survives(), "entries": [{"type": "minecraft:alternatives", "children": [
                 {"type": "minecraft:item", "name": mod(produce), "conditions": [age_is(bid, 3)], "functions": [uniform(2, 3)]},
@@ -452,6 +453,8 @@ def loot_tables():
                 {"condition": "minecraft:random_chance", "chance": 0.25}] + survives(),
              "entries": [{"type": "minecraft:item", "name": mod(cuttings)}]}]
         write_json(MODID_DATA / ("loot_table/blocks/%s.json" % bid), loot(bid, pools))
+    if not rack:
+        return
     write_json(MODID_DATA / "loot_table/blocks/spice_rack.json", loot("spice_rack", [
         {"rolls": 1.0, "bonus_rolls": 0.0, "conditions": survives(), "entries": [{"type": "minecraft:item", "name": mod("spice_rack")}]}]))
 
@@ -487,7 +490,7 @@ IGNORED = ["rotten_flesh", "spider_eye", "poisonous_potato", "pufferfish", "chor
 
 def tags():
     item_tag("culinary_foods", [mod(i) for i in edible_ids() + dish_ids()])  # later chats' dishes live in culinary_table too
-    item_tag("culinary_spices", [mod(s[0]) for s in SPICES] + [mod("salt")])
+    item_tag("culinary_spices", [mod(s[0]) for s in SPICES] + [mod("salt")] + [mod(i) for i in spice_tag_ids2()])  # + Culinary II spices, herbs
     item_tag("culinary_seeds", [mod(i) for i in seed_ids()])
     item_tag("well_fed_ignored", ["minecraft:" + i for i in IGNORED])
     plants = [mod("%s_plant" % c[0]) for c in CROPS]
@@ -528,9 +531,9 @@ def append_tag_values(path, key, entries):
 
 # ---- Lang ----------------------------------------------------------------------------------------------------------
 
-def lang():
-    L = {}
-    for spec in CROPS:
+def crop_lang(L, crops, perennials):
+    """Lang keys of crops and bushes (also used by Culinary II's farm generator)."""
+    for spec in crops:
         cid, seed, produce = spec[0], spec[1], spec[2]
         L["block.%s.%s_plant" % (MOD, cid)] = "%s Plant" % title(cid)
         L["item.%s.%s" % (MOD, produce)] = title(produce)
@@ -545,15 +548,20 @@ def lang():
         L[k + "behaviour1"] = ("A ripe plant gives _%s_ and %s. A Crop Harvester keeps one for the next sowing."
                                % ("2 to 4" if seed == produce else "1 to 3 " + title(produce),
                                   "no extra seeds" if seed == produce else "_1 to 2_ seeds"))
-    for bid, cuttings, produce, edible in PERENNIALS:
+    for bid, cuttings, produce, edible in perennials:
         L["block.%s.%s" % (MOD, bid)] = title(bid)
         L["item.%s.%s" % (MOD, cuttings)] = title(cuttings)
         L["item.%s.%s" % (MOD, produce)] = title(produce)
         k = "item.%s.%s.tooltip." % (MOD, cuttings)
         L[k + "summary"] = "Plant on _farmland_ or dirt to grow a %s that bears again and again." % title(bid)
         L[k + "condition1"] = "When ripe"
-        L[k + "behaviour1"] = ("Right click it for _2 to 4_ %s; it grows back from stage 1. A Crop Harvester picks it too without "
+        L[k + "behaviour1"] = ("Right click it for _2 to 3_ %s; it grows back from stage 1. A Crop Harvester picks it too without "
                                "uprooting it." % title(produce))
+
+
+def lang():
+    L = {}
+    crop_lang(L, CROPS, PERENNIALS)
     L["block.%s.spice_rack" % MOD] = "Spice Rack"
     for sid, _, how in SPICES:
         L["item.%s.%s" % (MOD, sid)] = title(sid)

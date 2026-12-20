@@ -92,7 +92,8 @@ public final class CulinaryCrops {
         }
     }
 
-    private static Crop crop(String id, String seedId, String produceId, int nutrition, float saturation, int slowdown, int height,
+    /** Registers one crop (also used by Culinary II's {@code FarmCrops}); every crop joins {@link #CROPS}. */
+    public static Crop crop(String id, String seedId, String produceId, int nutrition, float saturation, int slowdown, int height,
                              MobEffectInstance effect) {
         Crop crop = new Crop(id, height, slowdown);
         crop.plant = CreateEvenMoreRecipes.BLOCKS.registerBlock(id + "_plant", p -> new CulinaryCropBlock(p, crop), CROP_PROPERTIES);
