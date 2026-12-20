@@ -3,9 +3,9 @@ name: finish
 description: Close out finished work in this repo - sync with main, bump the version, run the full checks and the jar build, update guide and memory, commit, merge into main and delete the worktree and branch. Use when the user types /finish, and invoke it yourself as soon as a task or plan chat is built and compiles (no need to wait to be asked).
 ---
 
-The work is built. Bump the version, verify it, build the jar, record it, commit it, merge it into `main`, clean up. Stop at the first failing step and report it with the output; never merge on red, never weaken a check to get green. Do not push (nobody asked for that).
+The work is built. Bump the version, verify it, build the jar, record it, commit it, merge it into `main`, clean up. Stop at the first failing step and report it with the output; never merge on red, never weaken a check to get green. Once committed (and merged), push `main` to its remote.
 
-Optional argument: `--no-merge` (commit only, e.g. a small task on `main` already) or a version number to force.
+Optional argument: `--no-merge` (commit only, e.g. a small task on `main` already) or a version number to force. `--no-push` skips the push.
 
 ## 1. Orient (one Bash call)
 
@@ -45,7 +45,8 @@ python3 tools/check_all.py --no-warn 2>&1 | tail -40; python3 tools/check_boot.p
 2. Commit: `feat(<system>): chat N - <features, comma separated>; JEI, advancement, guide, <version>` (small work: `fix(<system>): ...`, `docs(...)`, `chore(...)`). End with the Co-Authored-By line from the system reminder.
 3. On a branch or worktree: from the main checkout, `git -C <main-checkout> merge --no-ff <branch> -m "Merge <branch> (v<version>)"`.
 4. Clean up: `git worktree remove <path>` then `git branch -d <branch>`; only worktrees and branches you created (never the `kilo/worktree-pool` ones or another chat's).
+5. Push: `git -C <main-checkout> push origin main` (with `--no-merge` on `main`, push the current branch: `git push -u origin <branch>`). If the push is rejected, `git pull --rebase` and retry once; never force-push. Report a failed push instead of hiding it.
 
 ## 6. Report (under 12 lines)
 
-Version, jar file name, commit and merge hashes, checks and build run and results, what was NOT verified (visuals, Sable run, Ponder), memory and guide files touched, and the next chat of the plan if there is one (`/chat`).
+Version, jar file name, commit and merge hashes, push result, checks and build run and results, what was NOT verified (visuals, Sable run, Ponder), memory and guide files touched, and the next chat of the plan if there is one (`/chat`).
