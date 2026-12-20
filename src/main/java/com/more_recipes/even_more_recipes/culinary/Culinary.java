@@ -4,12 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
+import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
 import com.more_recipes.even_more_recipes.culinary.crops.Perennials;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.eating.WellFed;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Kitchen;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
+import com.more_recipes.even_more_recipes.culinary.pantry.Pantry;
 import com.more_recipes.even_more_recipes.culinary.spices.Spices;
+import com.more_recipes.even_more_recipes.culinary.twins.CulinaryTwins;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -19,7 +22,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  * Hub of the Culinary update ("A lot more foods and drinks"; guide {@code guide/systems/culinary.md}). One hook line per method
  * in {@code CreateEvenMoreRecipes}, one sub-holder per chat: chat 1 is the crops ({@link CulinaryCrops}, {@link Perennials}),
  * the Well Fed variety bonus ({@link WellFed}) and the spices ({@link Spices}); chat 2 is the bakery and kitchen ({@link Kitchen}),
- * chat 3 the sweets, dairy and preserves ({@link Larder}), chat 4 the drinks ({@link Drinks}).
+ * chat 3 the sweets, dairy and preserves ({@link Larder}), chat 4 the drinks ({@link Drinks}), chat 5 the Compressed twins ({@link CulinaryTwins}), the dining decor ({@link DiningDecor}) and the Pantry ({@link Pantry}).
  */
 public final class Culinary {
 
@@ -32,6 +35,9 @@ public final class Culinary {
         Kitchen.init();
         Larder.init();
         Drinks.init();
+        CulinaryTwins.init();
+        Pantry.init();
+        DiningDecor.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress values and Display Sources of the kitchen machines. */
@@ -39,11 +45,14 @@ public final class Culinary {
         Kitchen.commonSetup();
         Larder.commonSetup();
         Drinks.commonSetup();
+        CulinaryTwins.commonSetup();
+        Pantry.commonSetup();
     }
 
     public static void register(IEventBus modEventBus) {
         WellFed.register(modEventBus);
         Spices.register(modEventBus);
+        Pantry.register(modEventBus);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -51,6 +60,8 @@ public final class Culinary {
         Kitchen.registerCapabilities(event);
         Larder.registerCapabilities(event);
         Drinks.registerCapabilities(event);
+        CulinaryTwins.registerCapabilities(event);
+        Pantry.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -60,6 +71,9 @@ public final class Culinary {
         items.addAll(Kitchen.tabItems());
         items.addAll(Larder.tabItems());
         items.addAll(Drinks.tabItems());
+        items.addAll(CulinaryTwins.tabItems());
+        items.addAll(DiningDecor.tabItems());
+        items.addAll(Pantry.tabItems());
         return items;
     }
 }

@@ -216,6 +216,11 @@ AUTO = [
     # Industry IV chat 8: the four Steel-line twins (Blazesteel)
     ("compressed_wire_drawing_bench", True), ("compressed_shot_peening_cabinet", False), ("compressed_tube_mill", True),
     ("compressed_ultrasonic_flaw_detector", True),
+    # Culinary chat 5: the seven Compressed kitchen twins (Bronze-graded: Titanium; Steel-graded: Blazesteel). Their textures are the
+    # plain kitchen textures with the gold frame: only the frame is recoloured (see FRAME_ONLY)
+    ("compressed_brick_oven", False), ("compressed_noodle_press", False), ("compressed_confectionery_kettle", False),
+    ("compressed_tea_press", True), ("compressed_deep_fryer", True), ("compressed_ice_cream_churn", True),
+    ("compressed_coffee_roaster", False),
 ]
 OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in ("bronze", "steel", "cast_iron"))
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel"}
@@ -311,7 +316,12 @@ def is_metal(r, g, b):
 GOLD_FRAME = {(0xF2, 0xCC, 0x6A): 0.85, (0x8E, 0x62, 0x18): 0.25, (0xFF, 0xEE, 0xA0): 1.0}
 
 
-def recolour(img, ramp):
+# Textures whose copper-red-looking pixels are the machine's own colours (bricks, terracotta, tea green): only the gold frame turns
+# into the line's metal. Culinary chat 5's Compressed kitchen twins.
+FRAME_ONLY = ("culinary/compressed_",)
+
+
+def recolour(img, ramp, metal=True):
     img = img.convert("RGBA")
     out = img.copy()
     src, dst = img.load(), out.load()
@@ -323,7 +333,7 @@ def recolour(img, ramp):
             if (r, g, b) in GOLD_FRAME:
                 dst[x, y] = ramp_colour(ramp, GOLD_FRAME[(r, g, b)]) + (a,)
                 continue
-            if not is_metal(r, g, b):
+            if not metal or not is_metal(r, g, b):
                 continue
             lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
             dst[x, y] = ramp_colour(ramp, (lum - 0.05) / 0.70) + (a,)
@@ -373,7 +383,7 @@ def texture_for(rest, line):
     key = (rest, line)
     if key not in written_textures:
         original = Image.open(src).convert("RGBA")
-        changed = recolour(original, LINES[line]["ramp"])
+        changed = recolour(original, LINES[line]["ramp"], not rest.startswith(FRAME_ONLY))
         # The Cast Iron-graded machines' textures are flat greys with no copper-red metal to recolour: their own square textures
         # (a `compressed_*` file or folder) get the frame instead, which is then the visual tell of a Fortified Steel machine
         framed = rest.startswith(FRAMED) or (line == "fortified_steel" and any(seg.startswith("compressed_") for seg in rest.split("/"))
