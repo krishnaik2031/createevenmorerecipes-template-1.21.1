@@ -19,7 +19,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 32, len(MACHINES)
+assert len(MACHINES) == 36, len(MACHINES)
 
 
 def write_json(path, data):
@@ -257,6 +257,7 @@ M = MOD + ":"
 COKE = M + "coke"
 SALT = M + "salt"
 SODA = M + "soda_ash"
+COLOURS = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"]
 # (machine, name, items, fluid_in, results, heat, time, min_weight, special)
 RECIPES = [
     ("coke_battery", "coal_to_coke", it("minecraft:coal", 4), None, [out(COKE, 4), fo(M + "tar", 100)], "heated", 400, 2, 0),
@@ -406,6 +407,32 @@ RECIPES = [
     ("doping_chamber", "n_type_diffusion", it(M + "etched_wafer", 8), fl(M + "phosphine", 200), [out(M + "n_doped_wafer", 8)], "heated", 300, 1, 0),
     ("doping_chamber", "p_type_diffusion", it(M + "etched_wafer", 8), fl(M + "diborane", 200), [out(M + "p_doped_wafer", 8)], "heated", 300, 1, 0),
     ("doping_chamber", "silane_epitaxy", it(M + "silicon_wafer", 8), fl(M + "silane", 400), [out(M + "epitaxial_wafer", 8)], "heated", 400, 2, 1),
+    # Fluid Expansion IV chat 4 (Glass, ceramics and fibre). Float Glass Line: the optical blank of the lens line
+    ("float_glass_line", "float_pane", [], fl(M + "molten_glass", 1000), [out(M + "float_pane", 3)], "heated", 300, 2, 0),
+    ("float_glass_line", "annealed_float_pane", [], fl(M + "molten_glass", 1000), [out(M + "float_pane", 4)], "heated", 400, 3, 1),
+    # Glaze Sprayer and Tunnel Kiln: bisque tile -> glazed bisque -> ceramic tile (8 per batch)
+    ("glaze_sprayer", "spray_glaze", it(M + "bisque_tile", 8), fl(M + "glaze_slip", 400), [out(M + "glazed_bisque", 8)], "none", 200, 1, 0),
+    ("glaze_sprayer", "dry_rack_glaze", it(M + "bisque_tile", 8), fl(M + "glaze_slip", 300), [out(M + "glazed_bisque", 8)], "none", 160, 2, 1),
+    ("tunnel_kiln", "ceramic_firing", it(M + "glazed_bisque", 8), None, [out(M + "ceramic_tile", 8)], "heated", 400, 2, 0),
+    ("tunnel_kiln", "flash_firing", it(M + "glazed_bisque", 8), None, [out(M + "ceramic_tile", 8)], "superheated", 240, 3, 1),
+    # Fibre Spinneret: one melt, one filament (8 per bucket, 12 with a Draw Roller)
+    ("fibre_spinneret", "nylon_spinning", [], fl(M + "nylon_melt", 1000), [out(M + "nylon_filament", 8)], "heated", 300, 1, 0),
+    ("fibre_spinneret", "polyester_spinning", [], fl(M + "polyester_melt", 1000), [out(M + "polyester_filament", 8)], "heated", 300, 1, 0),
+    ("fibre_spinneret", "glass_fibre_drawing", [], fl(M + "molten_glass", 1000), [out(M + "glass_filament", 8)], "heated", 300, 2, 0),
+    ("fibre_spinneret", "drawn_nylon", [], fl(M + "nylon_melt", 1000), [out(M + "nylon_filament", 12)], "heated", 400, 3, 1),
+    ("fibre_spinneret", "drawn_polyester", [], fl(M + "polyester_melt", 1000), [out(M + "polyester_filament", 12)], "heated", 400, 3, 1),
+    ("fibre_spinneret", "drawn_glass_fibre", [], fl(M + "molten_glass", 1000), [out(M + "glass_filament", 12)], "superheated", 400, 3, 1),
+    # Composite Press: Fiberglass Sheets and cloth in Epoxy Resin
+    ("composite_press", "composite_layup", it(M + "fiberglass_sheet", 4) + it(M + "polyester_cloth", 4), fl(M + "epoxy_resin", 500), [out(M + "composite_panel", 4)], "heated", 400, 2, 0),
+    ("composite_press", "filament_composite", it(M + "fiberglass_sheet", 2) + it(M + "glass_filament", 6), fl(M + "epoxy_resin", 300), [out(M + "composite_panel", 3)], "heated", 300, 1, 0),
+    ("composite_press", "autoclaved_composite", it(M + "fiberglass_sheet", 4) + it(M + "polyester_cloth", 4), fl(M + "epoxy_resin", 400), [out(M + "composite_panel", 6)], "superheated", 500, 3, 1),
+] + [
+    # Dye Vat: Mordant fixes a plain dye on 8 white wool; paint dyes 8 carpets
+    ("dye_vat", "mordant_wool_" + c, it("minecraft:white_wool", 8) + it("minecraft:%s_dye" % c), fl(M + "mordant", 200), [out("minecraft:%s_wool" % c, 8)], "heated", 200, 1, 0)
+    for c in COLOURS if c != "white"
+] + [
+    ("dye_vat", "paint_carpet_" + c, it("minecraft:white_carpet", 8), fl(M + "%s_paint" % c, 300), [out("minecraft:%s_carpet" % c, 8)], "none", 200, 2, 1)
+    for c in COLOURS if c != "white"
 ]
 
 for machine, name, items, fluid, results, heat, time, weight, special in RECIPES:

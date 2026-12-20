@@ -18,5 +18,6 @@ public final class Industry4PonderScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         Industry4Scenes.register(helper);
         com.more_recipes.even_more_recipes.industry4.ponder.scenes.Industry4DecorScenes.register(helper);
+        com.more_recipes.even_more_recipes.industry4.ponder.scenes.CryosteelScenes.register(helper);
     }
 }

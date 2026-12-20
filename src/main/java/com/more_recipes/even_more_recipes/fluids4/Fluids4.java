@@ -28,6 +28,9 @@ public final class Fluids4 {
     public static final ExpansionFluid PHOTORESIST = ExpansionFluids.def("photoresist:OILY:B04C34:F,V4");
     public static final ExpansionFluid DEVELOPER_SOLUTION = ExpansionFluids.def("developer_solution:WATERY:ECE0A0:C1");
     public static final ExpansionFluid BUFFERED_OXIDE_ETCH = ExpansionFluids.def("buffered_oxide_etch:WATERY:C8E0E8:C3,T");
+    public static final ExpansionFluid PORCELAIN_SLIP = ExpansionFluids.def("porcelain_slip:OILY:F2EEE2:V2");
+    public static final ExpansionFluid GLAZE_SLIP = ExpansionFluids.def("glaze_slip:OILY:DCE6EC:V1");
+    public static final ExpansionFluid MORDANT = ExpansionFluids.def("mordant:WATERY:E8D8B0:C1");
 
     /** Loading the class registers the fluids. */
     public static void init() {}

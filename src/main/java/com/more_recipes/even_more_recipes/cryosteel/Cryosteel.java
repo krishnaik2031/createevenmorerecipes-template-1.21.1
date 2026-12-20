@@ -52,11 +52,20 @@ public final class Cryosteel {
     }
 
     /** Called from the mod constructor: loading the class adds the items and the fluid to our registers. */
-    public static void init() {}
+    public static void init() {
+        com.more_recipes.even_more_recipes.cryosteel.decor.CryosteelDecor.init();
+    }
+
+    /** In {@code commonSetup}'s {@code enqueueWork}: the encased shaft and cogwheels join Create's encasing tool. */
+    public static void commonSetup() {
+        com.more_recipes.even_more_recipes.cryosteel.decor.CryosteelDecor.commonSetup();
+    }
 
     /** The line's items for the mod's creative tab (the part set is listed by the utility alloys). */
     public static List<ItemStack> tabItems() {
-        return List.of(RIME_DUST.toStack(), SUPERCOOLED_FROST_QUARTZ.toStack(), CRYO_CORE.toStack(), BLEND.toStack(),
-            CRYO_MECHANISM.toStack());
+        List<ItemStack> items = new java.util.ArrayList<>(List.of(RIME_DUST.toStack(), SUPERCOOLED_FROST_QUARTZ.toStack(),
+            CRYO_CORE.toStack(), BLEND.toStack(), CRYO_MECHANISM.toStack()));
+        items.addAll(com.more_recipes.even_more_recipes.cryosteel.decor.CryosteelDecor.tabItems());
+        return items;
     }
 }
