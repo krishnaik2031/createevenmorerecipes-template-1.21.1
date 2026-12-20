@@ -44,6 +44,7 @@ public final class Fabrication {
         DISPLAY_SOURCES.register(modEventBus);
         // stage hooks: one line per machine
         com.more_recipes.even_more_recipes.fabrication.stamping.StampingPresses.register(modEventBus);
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.register(modEventBus); // Bits & Bobs (component, menus)
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, Display Sources, arm points. */

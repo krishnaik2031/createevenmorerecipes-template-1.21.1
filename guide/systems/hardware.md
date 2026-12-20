@@ -20,22 +20,22 @@
 - Machine Upgrades: `110-129`, 2.3 KB
   - Flywheel (Foundry F9a).: `131-131`, 1.8 KB
 - Nail Guns: `138-142`, 0.4 KB
-- Repairs (Dies, Hobs, Meshes): `151-170`, 1.6 KB
-- Part storage blocks: `171-181`, 1.0 KB
-- "Used in" tooltips: `186-194`, 1.0 KB
-- Required parts (this mod's own recipes; replaced in place): `195-198`, 0.3 KB
-- Generator run order: `205-229`, 2.5 KB
-- Hardware recipe generator: `230-235`, 1.3 KB
-  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `236-254`, 3.0 KB
-  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `255-266`, 1.6 KB
-  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `274-283`, 0.6 KB
-  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `284-294`, 1.2 KB
-- Ponder: `295-303`, 2.6 KB
-- JEI: `304-307`, 0.4 KB
-- Testing: `308-311`, 0.3 KB
-- Not checked in game: `312-322`, 1.4 KB
-  - Tuning Crystal effects (Quartz Q3): `323-328`, 1.0 KB
-- Hardware & Fasteners Expansion: `329-332`, 0.3 KB
+- Repairs (Dies, Hobs, Meshes): `152-171`, 1.6 KB
+- Part storage blocks: `172-182`, 1.0 KB
+- "Used in" tooltips: `187-195`, 1.0 KB
+- Required parts (this mod's own recipes; replaced in place): `196-199`, 0.3 KB
+- Generator run order: `206-230`, 2.5 KB
+- Hardware recipe generator: `231-236`, 1.3 KB
+  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `237-255`, 3.0 KB
+  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `256-267`, 1.6 KB
+  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `275-284`, 0.6 KB
+  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `285-295`, 1.2 KB
+- Ponder: `296-304`, 2.6 KB
+- JEI: `305-308`, 0.4 KB
+- Testing: `309-312`, 0.3 KB
+- Not checked in game: `313-323`, 1.4 KB
+  - Tuning Crystal effects (Quartz Q3): `324-329`, 1.0 KB
+- Hardware & Fasteners Expansion: `330-333`, 0.3 KB
 <!-- /contents -->
 
 Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushings, bearings, offcuts) real uses: 8 new parts, the Coil Winder tiers, Machine Upgrades, Nail Guns, repairs, part storage blocks, "Used in" tooltips, hardware recipe alternatives, mechanism routes and required parts in this mod's own recipes. Package `hardware/` (holder `Hardware`, client `hardware/client/HardwareClient`, JEI `compat/jei/HardwareJEI` + `CoilingCategory`, Ponder `hardware/ponder/`). Keep this file up to date when changing the system. Status: built and merged; **not checked in game** (see the last section).
@@ -142,6 +142,7 @@ Package `hardware/nailgun/` (`NailGuns` holder + geometry + payment, `NailGunIte
 - Items: `nail_gun` (cooldown 4 ticks), `rivet_gun` (8), `bolt_driver` (6, reach 8). Stack 1, no durability. Data component `fastener_credit` (int 0..64) on the gun = blocks already paid for.
 - **Boxes** (`NailGuns.glueBox`, `SuperGlueEntity.span`): Nail Gun the clicked block + the block behind (1x1x2); Rivet Gun the 3x3 of the face plane + behind (3x3x2); Bolt Driver 5 blocks going away along the face normal (1x1x5, `BOLT_LINE`). Entity spawned with `playPlaceSound` + `spawnParticles`. Cost = non-air blocks in the box; fewer than 2 = nothing; a box wholly inside one existing glue box = "Already glued".
 - **Payment** (`NailGuns.pay`): credit first, then Steel Bolts (4 blocks each), Bronze Rivets (2), Iron Nails (1), whole fasteners only; leftover goes to the credit. Nothing is taken if the inventory is short ("Out of fasteners" message). Creative pays nothing. Any gun takes any fastener.
+- **Refill from storage** (Bits & Bobs): clicking a Parts Hopper or Parts Cabinet with a gun calls `NailGuns.refill(IItemHandler, gun)`, which tops `fastener_credit` up to 64 from the nails / rivets / bolts inside (bolts first).
 - **Sneak-click removal** removes every `SuperGlueEntity` containing the block (`contains(pos)`); the refund is 1 Iron Nail per 4 solid blocks in the removed boxes (floor; always a net loss; none in Creative).
 - **Bolt Driver reach.** `NailGunItem.use` (click on air / far block) does `player.pick(8)` server-side and validates the hit distance through `SableCompat.distanceSqr`; close clicks go through `useOn`.
 - **Client.** `NailGunClient` outlines the target box with Create's `Outliner` (green = would place, red = invalid / covered / removal). Skipped for blocks on a Sable sub-level (plot space): a known gap.

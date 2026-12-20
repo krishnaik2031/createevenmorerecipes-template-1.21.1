@@ -248,6 +248,30 @@ public final class NailGuns {
         return true;
     }
 
+    /**
+     * Tops the gun's credit up to the 64 maximum from a block's inventory (the Bits & Bobs Parts Hopper and Parts Cabinet):
+     * bolts first, whole fasteners only. Returns the credit gained.
+     */
+    public static int refill(net.neoforged.neoforge.items.IItemHandler source, ItemStack gun) {
+        int credit = gun.getOrDefault(FASTENER_CREDIT.get(), 0);
+        int gained = 0;
+        List<Item> items = fasteners();
+        for (int i = 0; i < 3; i++) {
+            for (int slot = 0; slot < source.getSlots(); slot++) {
+                ItemStack in = source.getStackInSlot(slot);
+                int room = (64 - credit - gained) / PAYS[i];
+                if (room <= 0 || !in.is(items.get(i))) {
+                    continue;
+                }
+                gained += source.extractItem(slot, Math.min(room, in.getCount()), false).getCount() * PAYS[i];
+            }
+        }
+        if (gained > 0) {
+            gun.set(FASTENER_CREDIT.get(), credit + gained);
+        }
+        return gained;
+    }
+
     private static int count(Player player, Item item) {
         int n = 0;
         for (ItemStack s : player.getInventory().items) {

@@ -39,7 +39,7 @@ public class BitsRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
 
     @Override
     protected int getMaxInputCount() {
-        return 4;
+        return 16;
     }
 
     @Override

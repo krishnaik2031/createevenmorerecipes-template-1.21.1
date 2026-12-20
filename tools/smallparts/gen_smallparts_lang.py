@@ -64,8 +64,56 @@ MACHINE_TEXT.update({
         adv_title="Smooth Operator", adv_desc="Place a Bearing Assembler. Less friction, more everything",
         info="The Bearing Assembler turns an ingot into a batch of roller bearings or thrust bearings at about twice the yield of a hand route, in eight metals. It is the Steel tier and needs a Thermal Mechanism to build, along with steel washers and circlips. Set the filter on top to pick the part. Turn it from below (12 SU per RPM). The parts are machine-only: nothing else makes them, and nothing turns them back into metal."),
 })
+MACHINE_TEXT.update({
+    "micro_moulder": dict(
+        summary="Moulds _O-rings_, _grommets_, _nylon washers_ and _cable ties_ from rubber and plastic: the soft parts.",
+        cond="When turned from below (_6 SU_ per RPM)",
+        beh="Feed it _Rubber_ (12 O-rings or 8 grommets a run), a _Plastic Sheet_ (24 nylon washers) or _Polyethylene Pellets_ (16 cable ties). Set the _filter_ on top to pick the part.",
+        adv_title="Soft Spot", adv_desc="Place a Micro Moulder. Rubber and plastic in, tiny soft parts out",
+        info="The Micro Moulder presses rubber and plastic into the soft parts that the metal machines cannot make: O-rings and grommets from Rubber, nylon washers from Plastic Sheets and cable ties from Polyethylene Pellets. It is the Brass tier and needs a Precision Mechanism, a Fastener Pack and a Drive Pack to build, so a Kitting Bench comes first. Set the filter on top to pick the part, or the first match by recipe id runs. Turn it from below (6 SU per RPM). The soft parts are machine-only: nothing else makes them, and nothing turns them back into the polymer."),
+    "kitting_bench": dict(
+        summary="Bundles parts into _packs_: a Fastener, Bearing, Seal or Drive Pack, standard or heavy.",
+        cond="When turned from below (_4 SU_ per RPM)",
+        beh="Four input slots hold the parts of one pack. Set the _filter_ on top to pick the pack.",
+        adv_title="Kit and Caboodle", adv_desc="Place a Kitting Bench. One pack carries what a whole recipe needs",
+        info="The Kitting Bench takes the parts of one pack in its four input slots and bundles them into a Fastener Pack, Bearing Pack, Seal Pack or Drive Pack, each in a standard grade (iron-class parts) and a heavy grade (steel and titanium parts). The recipes of the machines that follow take packs instead of a dozen loose parts. It is the Brass tier and needs a Precision Mechanism to build, with brass screws and hex nuts from the Cold Header. Set the filter on top to pick the pack. Turn it from below (4 SU per RPM). A pack costs exactly its parts and nothing turns it back into parts."),
+    "plating_barrel": dict(
+        summary="Plates fasteners with zinc so they resist corrosion: eight parts and a _zinc nugget_ make eight _plated_ parts.",
+        cond="When turned from below (_6 SU_ per RPM)",
+        beh="Feed it _8 parts_ of one form (ferrules, collars, washers, lock washers, screws, hex nuts, blind rivets or studs) in iron, brass, cast iron, steel or carbon steel, and a _Zinc Nugget_.",
+        adv_title="Zinc Coating", adv_desc="Place a Plating Barrel. A thin layer of zinc keeps the rust away",
+        info="The Plating Barrel tumbles eight parts of one form in a zinc bath and gives back the same eight parts marked as plated (they glint). It takes one Zinc Nugget a run and works on ferrules, collars, washers, lock washers, screws, hex nuts, blind rivets and studs in iron, brass, cast iron, steel and carbon steel (stainless steel, bronze and titanium resist corrosion already). A plated Ferrule or Collar right-clicked on a pipe, pump, valve or tank armours that block against corrosion for good, until the block breaks; any corrosion it already has is cleared. Plated parts work in every recipe the plain ones do. It is a Steel machine and needs a Thermal Mechanism, a Heavy Seal Pack and a Heavy Fastener Pack to build. Turn it from below (6 SU per RPM)."),
+})
 TITLES = {"punching": "Punching", "cold_heading": "Cold Heading", "thread_rolling": "Thread Rolling", "wire_forming": "Wire Forming",
-          "gear_shaping": "Gear Shaping", "ring_rolling": "Ring Rolling", "bearing_assembly": "Bearing Assembly"}
+          "gear_shaping": "Gear Shaping", "ring_rolling": "Ring Rolling", "bearing_assembly": "Bearing Assembly",
+          "micro_moulding": "Micro Moulding", "kitting": "Kitting", "plating": "Plating"}
+
+PACK_TEXT = {
+    "fastener": ("Washers, screws and hex nuts bundled for the recipes that need a handful of fasteners.", "fasteners"),
+    "bearing": ("Roller bearings, thrust bearings and collars bundled for the recipes that need something to turn on.", "bearings"),
+    "seal": ("O-rings, grommets and piston rings bundled for the recipes that need to keep something in.", "seals"),
+    "drive": ("Gears, sprockets and racks bundled for the recipes that need something to move.", "drive parts"),
+}
+PACK_GRADE = {"standard": "Standard grade: iron parts.", "heavy": "Heavy grade: steel and titanium parts."}
+STORAGE_TEXT = dict(
+    hopper=dict(summary="A hopper for _parts and packs_ only: it moves _8 items every 8 ticks_.",
+                cond1="When above or beside an inventory",
+                beh1="Takes parts and packs from the inventory above and puts them into the one it faces (5 slots). A redstone signal stops it.",
+                cond2="When clicked with a Nail Gun, Rivet Gun or Bolt Driver",
+                beh2="Tops the gun's fasteners up from the nails, rivets and bolts inside.",
+                info="The Parts Hopper holds up to five stacks of parts and packs, takes them from the inventory above and moves them into the one it faces, 8 items every 8 ticks (a vanilla hopper moves one in 8). Click it with a part to fill it by hand, with an empty hand to see how many items it holds, sneak with an empty hand to take everything back. Click it with a Nail Gun, Rivet Gun or Bolt Driver to top the gun up to 64 blocks of fasteners from the Iron Nails, Bronze Rivets and Steel Bolts inside (bolts first). A redstone signal stops it. It only takes parts and packs, so feeding a machine from it never jams on the wrong item."),
+    cabinet=dict(summary="A steel cabinet with _36 slots_ that hold only parts and packs.",
+                 cond1="When right-clicked",
+                 beh1="Opens its drawers. Hoppers, chutes and pipes reach it from every side; a comparator reads how full it is.",
+                 cond2="When clicked with a Nail Gun, Rivet Gun or Bolt Driver",
+                 beh2="Tops the gun's fasteners up from the nails, rivets and bolts inside.",
+                 info="The Parts Cabinet has 36 slots that take only parts and packs (everything in the Hardware Satchel's list, every Bits & Bobs part and pack). Hoppers, chutes and pipes can fill and empty it from every side, a comparator reads how full it is, and its contents drop when it is broken. Click it with a Nail Gun, Rivet Gun or Bolt Driver to top the gun up to 64 blocks of fasteners from the nails, rivets and bolts inside."),
+)
+ADV3 = {
+    "parts_hopper": ("Hop To It", "Place a Parts Hopper. It only ever moves the right things"),
+    "parts_cabinet": ("Everything in Its Place", "Place a Parts Cabinet and give every washer a drawer"),
+    "pack": ("Pack It Up", "Obtain a pack from a Kitting Bench"),
+}
 
 # Machine Upgrades (Roller Bearing Kit 0.60 stress, Worm Gearset 1.75 speed / 1.05 stress, Seal Kit): numbers in `bitsbobs/BitsBobs`.
 UPGRADE_TEXT = {
@@ -142,6 +190,46 @@ def main():
                ("item.%s.%s.tooltip.condition1" % (M, uid), "When right-clicked on a Workshop machine"),
                ("item.%s.%s.tooltip.behaviour1" % (M, uid), behaviour),
                ("%s.info.bitsbobs.%s" % (M, uid), info)]
+    for soft in forms.SOFT:
+        kv.append(("item.%s.%s" % (M, soft["id"]), soft["name"]))
+    for pack in forms.PACKS:
+        text, what = PACK_TEXT[pack["kind"]]
+        parts = []
+        for tag, metal, count in pack["inputs"]:
+            form = next((f for f in forms.FORMS if f["tag"] == tag), None) or next(f for f in forms.SOFT if f["tag"] == tag)
+            parts.append("%d %s%s" % (count, forms.metal_by_id(metal)["name"] + " " if metal else "", form["name"] + "s"))
+        kv += [("item.%s.%s" % (M, pack["id"]), pack["name"]),
+               ("item.%s.%s.tooltip.summary" % (M, pack["id"]), text + " " + PACK_GRADE[pack["grade"]]),
+               ("item.%s.%s.tooltip.condition1" % (M, pack["id"]), "Contents (the parts it was made from)"),
+               ("item.%s.%s.tooltip.behaviour1" % (M, pack["id"]), ", ".join(parts) + ". Made in a Kitting Bench; it cannot be unpacked.")]
+    for keg in forms.keg_ids():
+        kv.append(("block.%s.%s" % (M, keg["id"]), keg["name"]))
+    kv += [("%s.bitsbobs.plated" % M, "Plated: resists corrosion"),
+           ("%s.bitsbobs.armour.done" % M, "Armoured: this block no longer corrodes"),
+           ("%s.bitsbobs.armour.already" % M, "This block is already armoured"),
+           ("%s.bitsbobs.hopper.contents" % M, "%s items inside"),
+           ("%s.bitsbobs.refill.done" % M, "Fasteners topped up: %s blocks of credit"),
+           ("%s.bitsbobs.refill.none" % M, "Nothing to add (credit %s of 64)"),
+           ("%s.recipe.bits_catalog" % M, "Bits & Bobs Catalog"),
+           ("%s.bitsbobs.catalog.per_run" % M, "%s per run"),
+           ("%s.bitsbobs.catalog.ratio" % M, "%sx the metal of a hand route (the part cost by hand is about %s nuggets)"),
+           ("%s.bitsbobs.catalog.soft" % M, "Soft part: no metal, no hand route"),
+           ("%s.bitsbobs.catalog.made_in" % M, "Made in a %s, %s s a run at 16 RPM"),
+           ("%s.bitsbobs.catalog.stock_ingot" % M, "Stock: one ingot"),
+           ("%s.bitsbobs.catalog.stock_plate" % M, "Stock: one sheet"),
+           ("%s.bitsbobs.catalog.stock_item" % M, "Stock: one item")]
+    for key, label in (("hopper", "parts_hopper"), ("cabinet", "parts_cabinet")):
+        t = STORAGE_TEXT[key]
+        kv += [("block.%s.%s" % (M, label), "Parts " + key.capitalize()),
+               ("block.%s.%s.tooltip.summary" % (M, label), t["summary"]),
+               ("block.%s.%s.tooltip.condition1" % (M, label), t["cond1"]),
+               ("block.%s.%s.tooltip.behaviour1" % (M, label), t["beh1"]),
+               ("block.%s.%s.tooltip.condition2" % (M, label), t["cond2"]),
+               ("block.%s.%s.tooltip.behaviour2" % (M, label), t["beh2"]),
+               ("%s.info.bitsbobs.%s" % (M, label), t["info"])]
+    for aid, (title, desc) in ADV3.items():
+        kv += [("advancements.%s.fabrication.%s.title" % (M, aid), title),
+               ("advancements.%s.fabrication.%s.description" % (M, aid), desc)]
     kv += [("%s.bitsbobs.made_in" % M, "Made in a %s"),
            ("%s.bitsbobs.jei_time" % M, "%s s per run at 16 RPM, %s s at 32")]
     cmd = [sys.executable, str(ROOT / "tools/lang_add.py")] + ["%s=%s" % (k, v) for k, v in kv]
