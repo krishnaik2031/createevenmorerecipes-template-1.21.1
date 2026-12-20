@@ -96,6 +96,11 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
         return 0;
     }
 
+    /** Whether a terminal that does not take a stack lets it go on through (a station in the middle of a line). */
+    protected boolean passThrough() {
+        return false;
+    }
+
     /** A terminal used only when no other terminal takes the stack. */
     protected boolean isFallback() {
         return false;
@@ -133,6 +138,31 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
 
     // ---- Moving stacks ------------------------------------------------------------------------------------------
 
+    /**
+     * A stack has just been handed on into this part (not called at launch). A part may change {@code item.speed} (then
+     * {@link #resend}) or {@link #hold} the stack.
+     */
+    protected void onEnter(TubeItem item) {}
+
+    /** Whether a held stack may go on now (called every tick for each stack this part holds at speed 0). */
+    protected boolean canRelease(TubeItem item) {
+        return true;
+    }
+
+    /** Stops the stack where it is (its speed is kept in {@code cruise}); call from {@link #onEnter}. */
+    protected final void hold(TubeItem item) {
+        if (item.speed > 0) {
+            item.cruise = item.speed;
+            item.speed = 0;
+        }
+    }
+
+    /** Tells the clients the stack's speed changed (it is drawn from its record). */
+    protected final void resend(TubeItem item) {
+        if (level instanceof ServerLevel server)
+            PneumaticPackets.sendStart(server, item);
+    }
+
     /** Adds a stack launched from here (the source endpoint). */
     protected void launch(TubeItem item) {
         items.add(item);
@@ -154,6 +184,14 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
             if (item.movedAt == now)
                 continue;
             item.movedAt = now;
+            if (item.speed <= 0) {
+                if (item.cruise > 0 && canRelease(item)) {
+                    item.speed = item.cruise;
+                    item.cruise = 0;
+                    resend(item);
+                }
+                continue;
+            }
             advance(item);
         }
     }
@@ -198,6 +236,14 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
             holder = next;
             k++;
             item.movedAt = level.getGameTime();
+            next.onEnter(item);
+            if (item.speed <= 0) {
+                // Held at the edge of the part that stopped it.
+                item.d = k - 0.5f;
+                next.setChanged();
+                next.resend(item);
+                return;
+            }
         }
     }
 

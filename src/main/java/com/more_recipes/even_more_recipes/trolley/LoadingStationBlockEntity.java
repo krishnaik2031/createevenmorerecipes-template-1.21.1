@@ -42,7 +42,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     private ItemStack held = ItemStack.EMPTY;
     private int cooldown = INTERVAL;
     private int idle;
-    private long moved;
+    protected long moved;
     /** Client: what the goggles show. */
     private boolean clientHolds;
     private int clientCount;
@@ -63,7 +63,32 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         return moved;
     }
 
-    private IItemHandler inventory() {
+    /** Whether a stack may be loaded into a trolley here (a Package Stop: packages only). */
+    protected boolean cargoAllowed(ItemStack stack) {
+        return true;
+    }
+
+    /** Whether this station unloads {@code cargo} of {@code trolley} (an Addressed Station: only what is addressed to it). */
+    protected boolean unloadsHere(ItemStack trolley, ItemStack cargo) {
+        return true;
+    }
+
+    /** Whether this Unload station takes the trolley by its address (a plain station takes only unaddressed trolleys). */
+    protected boolean addressAccepted(ItemStack trolley) {
+        return TrolleyItem.address(trolley).isEmpty();
+    }
+
+    /** Called when a stack of {@code cargo} was unloaded here (for Display Link counters). */
+    protected void unloaded(ItemStack trolley, ItemStack cargo) {}
+
+    private boolean anyUnloadable(ItemStack trolley) {
+        for (ItemStack cargo : TrolleyItem.cargo(trolley))
+            if (!cargo.isEmpty() && unloadsHere(trolley, cargo))
+                return true;
+        return false;
+    }
+
+    protected IItemHandler inventory() {
         Direction facing = getBlockState().getValue(LoadingStationBlock.FACING);
         return level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(facing), facing.getOpposite());
     }
@@ -86,12 +111,14 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
             if (!TrolleyItem.isEmpty(stack))
                 return 0;
             for (int slot = 0; slot < inventory.getSlots(); slot++)
-                if (!inventory.extractItem(slot, 1, true).isEmpty())
+                if (cargoAllowed(inventory.extractItem(slot, 1, true)))
                     return 1;
             return 0;
         }
+        if (!addressAccepted(stack))
+            return 0;
         for (ItemStack cargo : TrolleyItem.cargo(stack))
-            if (!cargo.isEmpty())
+            if (!cargo.isEmpty() && unloadsHere(stack, cargo))
                 return ItemHandlerHelper.insertItem(inventory, cargo.copyWithCount(1), true).isEmpty() ? 1 : 0;
         return 0;
     }
@@ -112,7 +139,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         }
     }
 
-    private void notifyChange() {
+    protected void notifyChange() {
         setChanged();
         sendData();
         if (level != null)
@@ -157,7 +184,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
             notifyChange();
             return;
         }
-        if (TrolleyItem.isEmpty(held))
+        if (!anyUnloadable(held))
             dispatch();
     }
 
@@ -165,7 +192,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     private boolean loadOneStack(IItemHandler inventory) {
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
             ItemStack probe = inventory.extractItem(slot, 64, true);
-            if (probe.isEmpty())
+            if (probe.isEmpty() || !cargoAllowed(probe))
                 continue;
             int fits = probe.getCount() - TrolleyItem.insert(held, probe, true).getCount();
             if (fits <= 0)
@@ -186,11 +213,12 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         NonNullList<ItemStack> cargo = TrolleyItem.cargo(held);
         for (int i = 0; i < cargo.size(); i++) {
             ItemStack stack = cargo.get(i);
-            if (stack.isEmpty())
+            if (stack.isEmpty() || !unloadsHere(held, stack))
                 continue;
             ItemStack left = ItemHandlerHelper.insertItem(inventory, stack, false);
             if (left.getCount() == stack.getCount())
                 continue;
+            unloaded(held, stack.copyWithCount(stack.getCount() - left.getCount()));
             cargo.set(i, left);
             TrolleyItem.setCargo(held, cargo);
             return true;
