@@ -15,8 +15,10 @@ public final class ComponentsClient {
     private static final Map<String, PartialModel> ROTORS = new LinkedHashMap<>();
 
     static {
-        for (String id : Components.MACHINE_IDS)
+        for (String id : Components.MACHINE_IDS) {
             ROTORS.put(id, SpinningPartRenderer.partial("components/" + id + "/rotor"));
+            ROTORS.put("compressed_" + id, SpinningPartRenderer.partial("components/compressed_" + id + "/rotor"));
+        }
     }
 
     private ComponentsClient() {}

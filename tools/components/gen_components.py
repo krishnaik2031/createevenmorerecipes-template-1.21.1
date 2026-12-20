@@ -30,7 +30,7 @@ MOD = T.MOD
 RECIPES = DATA / MOD / "recipe"
 #: Directories (under recipe/) of recipes allowed to consume a component: hand-written-by-generator crafting recipes of the
 #: new machines and gadgets. None returns metal, so nothing here can loop. Later chats add their dir to this list.
-ALLOWED_CONSUMERS = ("crafting/components", "crafting/components_gadgets")
+ALLOWED_CONSUMERS = ("crafting/components", "crafting/components_gadgets", "crafting/components_twins", "crafting/components_decor")
 OWN_TYPE_DIRS = [m["type"] for m in T.MACHINES]
 
 
@@ -142,8 +142,9 @@ def tags():
     for kind in T.KINDS:
         out["components/%s" % kind] = {"values": ["%s:%s" % (MOD, p["id"]) for p in T.PARTS if p["kind"] == kind]}
     out["components"] = {"values": ["#%s:components/%s" % (MOD, kind) for kind in T.KINDS]}
-    out["components_items"] = {"values": ["%s:%s" % (MOD, m) for m in T.MACHINE_IDS] + ["#%s:components" % MOD]
-                               + ["%s:%s" % (MOD, g) for g in T.GADGET_IDS + T.KIT_IDS]}
+    out["components_items"] = {"values": ["%s:%s" % (MOD, m) for m in T.MACHINE_IDS] + ["%s:compressed_%s" % (MOD, m) for m in T.MACHINE_IDS]
+                               + ["#%s:components" % MOD]
+                               + ["%s:%s" % (MOD, g) for g in T.GADGET_IDS + T.KIT_IDS + T.DECOR_IDS]}
     return out
 
 

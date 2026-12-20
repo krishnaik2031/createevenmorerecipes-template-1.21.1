@@ -92,6 +92,7 @@ public final class Components {
     public static final Map<String, Machine<ComponentMachineBlock, BitsMachineBlockEntity>> MACHINES = new LinkedHashMap<>();
     private static final Map<String, WorkshopRecipeType> TYPES = new LinkedHashMap<>();
     private static final Map<String, Double> STRESS = new LinkedHashMap<>();
+    private static final java.util.Set<String> COMPRESSED = new java.util.LinkedHashSet<>();
     /** Part id -> item, in tab order. */
     public static final Map<String, DeferredItem<Item>> ITEMS = new LinkedHashMap<>();
 
@@ -100,6 +101,9 @@ public final class Components {
         machine("precision_assembler", PRECISION_ASSEMBLY, 10, MapColor.COLOR_LIGHT_BLUE);
         machine("vacuum_sealer", VACUUM_SEALING, 8, MapColor.COLOR_GRAY);
         machine("photonics_bench", PHOTONIC_ASSEMBLY, 12, MapColor.COLOR_CYAN);
+        // chat 5: the Compressed twins (2x speed, 16 runs per cycle, 12 outputs, 8x stress), same recipes
+        for (String base : MACHINE_IDS)
+            twin(base);
         for (Part part : PARTS)
             ITEMS.put(part.id(), CreateEvenMoreRecipes.ITEMS.registerItem(part.id(), props -> new ComponentPartItem(props, part.machine())));
     }
@@ -107,13 +111,30 @@ public final class Components {
     private Components() {}
 
     private static void machine(String id, WorkshopRecipeType type, double stress, MapColor colour) {
+        register(id, type, stress, colour, false);
+    }
+
+    /** The Compressed twin of a base machine: `compressed_<id>`, same recipe type. */
+    private static void twin(String base) {
+        register("compressed_" + base, TYPES.get(base), STRESS.get(base), MapColor.COLOR_LIGHT_BLUE, true);
+    }
+
+    private static void register(String id, WorkshopRecipeType type, double stress, MapColor colour, boolean compressed) {
+        MachineLayout layout = compressed ? LAYOUT.compressed() : LAYOUT;
         MACHINES.put(id, WorkshopMachines.register(id,
             props -> new ComponentMachineBlock(props, id),
-            (blockEntityType, pos, state) -> new BitsMachineBlockEntity(blockEntityType, pos, state, type, LAYOUT, false),
+            (blockEntityType, pos, state) -> new BitsMachineBlockEntity(blockEntityType, pos, state, type, layout, compressed),
             WorkshopMachines.properties(colour)));
         TYPES.put(id, type);
         STRESS.put(id, stress);
+        if (compressed)
+            COMPRESSED.add(id);
         WorkshopMachines.armPoint(id, MACHINES.get(id).block());
+    }
+
+    /** Whether this machine id is a Compressed twin. */
+    public static boolean isCompressedTwin(String machineId) {
+        return COMPRESSED.contains(machineId);
     }
 
     public static WorkshopRecipeType recipeTypeOf(String machineId) {
@@ -128,12 +149,13 @@ public final class Components {
     /** Called from {@code Fabrication.init()}: loading the class registers everything above. */
     public static void init() {
         com.more_recipes.even_more_recipes.components.gadgets.ComponentGadgets.init(); // chat 4: gadgets, valve, light pipe
+        com.more_recipes.even_more_recipes.components.decor.ComponentDecor.init(); // chat 5: Circuit Panel set, Fibre Lamp
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress values and Display Links. */
     public static void commonSetup() {
         MACHINES.forEach((id, machine) -> {
-            WorkshopMachines.stress(machine.block(), stressOf(id), false);
+            WorkshopMachines.stress(machine.block(), stressOf(id), COMPRESSED.contains(id));
             DisplaySource.BY_BLOCK.add(machine.block().get(), FabricationDisplaySources.MACHINE.get());
         });
     }
@@ -149,6 +171,7 @@ public final class Components {
         MACHINES.values().forEach(machine -> items.add(machine.stack()));
         ITEMS.values().forEach(part -> items.add(part.toStack()));
         items.addAll(com.more_recipes.even_more_recipes.components.gadgets.ComponentGadgets.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.components.decor.ComponentDecor.tabItems());
         return items;
     }
 }
