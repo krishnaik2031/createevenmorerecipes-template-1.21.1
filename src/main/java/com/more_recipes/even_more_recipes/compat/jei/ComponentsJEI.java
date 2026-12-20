@@ -23,6 +23,10 @@ final class ComponentsJEI {
     static void registerRecipes(IRecipeRegistration registration) {
         Components.MACHINES.forEach((id, machine) -> registration.addItemStackInfo(machine.stack(),
             Component.translatable("createevenmorerecipes.info.components." + id)));
+        // chat 4: the gadgets, valve and light pipe (the Servo / Governor Kits get their page from HardwareJEI)
+        com.more_recipes.even_more_recipes.components.gadgets.ComponentGadgets.tabItems().forEach(stack ->
+            registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.components.gadget."
+                + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath())));
     }
 
     private ComponentsJEI() {}

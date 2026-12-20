@@ -76,7 +76,27 @@ public final class MachineUpgrades {
     /** Keeps the machine working for 100 ticks at its last speed when the shaft stops; refills after 200 ticks of running. */
     public static final DeferredItem<MachineUpgradeItem> FLYWHEEL_UPGRADE = upgrade("flywheel_upgrade", Kind.FLYWHEEL, 1, 1, 0, false);
 
+    // Small Items chat 4 (`components/`): Servo Kits lower the minimum RPM, Governor Kits cap the speed progress is made at.
+    /** Minimum RPM x0.5, stress x1.15. */
+    public static final DeferredItem<MachineUpgradeItem> SERVO_KIT = servo("servo_kit", 0.5f, 1.15f);
+    /** Minimum RPM x0.25, stress x1.10. */
+    public static final DeferredItem<MachineUpgradeItem> PRECISION_SERVO_KIT = servo("precision_servo_kit", 0.25f, 1.10f);
+    /** Progress capped at 64 RPM, stress x0.65. */
+    public static final DeferredItem<MachineUpgradeItem> GOVERNOR_KIT = governor("governor_kit", 64, 0.65f);
+    /** Progress capped at 128 RPM, stress x0.50. */
+    public static final DeferredItem<MachineUpgradeItem> PRECISION_GOVERNOR_KIT = governor("precision_governor_kit", 128, 0.50f);
+
     private MachineUpgrades() {}
+
+    private static DeferredItem<MachineUpgradeItem> servo(String id, float minRpmFactor, float stress) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id,
+            props -> new MachineUpgradeItem(props.stacksTo(16), Kind.SERVO, 1, stress, 0, false, minRpmFactor, 0));
+    }
+
+    private static DeferredItem<MachineUpgradeItem> governor(String id, float cap, float stress) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id,
+            props -> new MachineUpgradeItem(props.stacksTo(16), Kind.GOVERNOR, 1, stress, 0, false, 1, cap));
+    }
 
     private static DeferredItem<MachineUpgradeItem> upgrade(String id, Kind kind, float speed, float stress, int push, boolean pulls) {
         return CreateEvenMoreRecipes.ITEMS.registerItem(id,
@@ -116,6 +136,10 @@ public final class MachineUpgrades {
         items.add(ADVANCED_SPRING_LOADER.toStack());
         items.add(CRYO_SPRING_LOADER.toStack());
         items.add(FLYWHEEL_UPGRADE.toStack());
+        items.add(SERVO_KIT.toStack());
+        items.add(PRECISION_SERVO_KIT.toStack());
+        items.add(GOVERNOR_KIT.toStack());
+        items.add(PRECISION_GOVERNOR_KIT.toStack());
         return items;
     }
 

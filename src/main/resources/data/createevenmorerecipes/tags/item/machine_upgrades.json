@@ -23,6 +23,10 @@
     "createevenmorerecipes:cryosteel_bearing_kit",
     "createevenmorerecipes:cryosteel_gearset",
     "createevenmorerecipes:superconducting_gearset",
-    "createevenmorerecipes:cryo_spring_loader"
+    "createevenmorerecipes:cryo_spring_loader",
+    "createevenmorerecipes:servo_kit",
+    "createevenmorerecipes:precision_servo_kit",
+    "createevenmorerecipes:governor_kit",
+    "createevenmorerecipes:precision_governor_kit"
   ]
 }
