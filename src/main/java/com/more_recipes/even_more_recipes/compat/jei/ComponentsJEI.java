@@ -16,6 +16,7 @@ final class ComponentsJEI {
         categories.add(ComponentMachineCategory.create("component_assembler", "component_assembly"));
         categories.add(ComponentMachineCategory.create("precision_assembler", "precision_assembly"));
         categories.add(ComponentMachineCategory.create("vacuum_sealer", "vacuum_sealing"));
+        categories.add(ComponentMachineCategory.create("photonics_bench", "photonic_assembly"));
         categories.add(ComponentCatalogCategory.create());
     }
 
