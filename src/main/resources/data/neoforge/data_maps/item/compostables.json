@@ -86,6 +86,9 @@
     },
     "createevenmorerecipes:retted_hemp": {
       "chance": 0.4
+    },
+    "createevenmorerecipes:wood_chips": {
+      "chance": 0.3
     }
   }
 }

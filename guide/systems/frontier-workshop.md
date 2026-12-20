@@ -9,7 +9,7 @@
 <!-- /tldr -->
 
 ## Chat plan (the saved plan lives in memory `frontier-workshop-plan`)
-1 foundation, 8 fluids, Flax / Hemp, Retting Tank, Spinning Wheel (built) - 2 textiles and Cobbler (built) - 3 gear and fletching (built) - 4 woodworks - 5 mining and prospecting - 6 tier twins - 7 polish (Ponder, JEI, advancements, audit).
+1 foundation, 8 fluids, Flax / Hemp, Retting Tank, Spinning Wheel (built) - 2 textiles and Cobbler (built) - 3 gear and fletching (built) - 4 woodworks and masonry (built) - 5 mining and prospecting - 6 tier twins - 7 polish (Ponder, JEI, advancements, audit).
 
 ## Chat 1 as built (Foundation, fluids, fibre)
 **Fluids** (`f2_fluids.py`, all buckets, none placeable; each has a source and a sink in an existing machine, all recipes by `gen_f2_fibre.py`):
@@ -71,3 +71,20 @@ Holder `frontier2/gear/Gear` (hub line per method in `Frontier2`, `Gear.register
 **Extras**: JEI category `fletching`, info pages `fletchers_bench`, `waterskin`, `satchel`, `quiver`, `metal_arrow`, `galvanized_gear`, `brass_gear`; 9 advancements (`waterskin`, `satchel`, `fletchers_bench`, `quiver`, `metal_arrow`, `galvanized_gear`, `galvanized_armor`, `brass_gear`, `brass_armor`).
 
 **Not verified**: visuals (every texture and the bench model are generated and never seen in game), a real bow / crossbow shot with a Quiver, the Waterskin filling from a Water source or a Spout in a real world, the armor layers on a player, Ponder (chat 7). The Quiver has no Curios / slot-worn form (inventory only).
+
+## Chat 4 as built (Woodworks and masonry)
+Holder `frontier2/wood/Woodworks` (hub line per method in `Frontier2`, `Woodworks.register` registers the barrel Display Source), client `wood/client/WoodworksClient` (partials `wood_chipper/drum`, `planer/cutter`, `coopers_bench/wheel`, `stone_dresser/chisel`), generator `tools/frontier2/gen_f2_wood.py` (constants at its top, mirrored by `Woodworks.java` / `WoodenBarrelBlockEntity.java`; run after `gen_f2_gear.py`).
+
+**Four Workshop-base benches** (all `WorkshopMachineBlock`, no fluids, 9 output slots; recipe classes share `BenchRecipe`, up to 2 results): Wood Chipper (`chipping`, 6 SU/RPM, 2 inputs: log 6 Wood Chips in 80 ticks, plank 2 / 40, leaves 1 / 30, 4 sticks 1 / 40), Planer (`planing`, 4 SU/RPM, 2 inputs: plank -> 4 Veneer + 1 Wood Chip, 60), Cooper's Bench (`coopering`, 4 SU/RPM, 4 inputs, up to 9 entries: plank -> 2 Barrel Staves 60, 3 `#c:nuggets/iron` -> Iron Hoop 60, 6 Staves + 2 Hoops -> Wooden Barrel 140), Stone Dresser (`dressing`, 6 SU/RPM, 2 inputs: Stone -> Ashlar 60, `#c:cobblestones` -> Ashlar 100, Ashlar -> Ashlar Bricks 60). Crafting `XMX`/`SCS`/`P P` (Andesite Mechanism, shaft, Andesite Casing, iron plate; X = iron axe / iron ingot / vanilla barrel / iron pickaxe). JEI categories `chipping`, `planing`, `coopering`, `dressing`; Display Source on all four.
+
+**Wood Chips sinks** (the plan's "chips feed Composter Drum, Coke Oven, paper"): `compostables` data map 0.3 (Sawdust 0.2); `mixing/frontier2/wood_pulp_from_chips` (4 Chips + 250 mB Water -> 2 Wood Pulp, same ratio as Sawdust; Pulp -> paper already exists); `compacting/frontier2/chip_briquette` (6 Chips -> Chip Briquette) and `coking/frontier2/chip_briquette` (1 Charcoal + 150 mB Creosote, 300 ticks): the Coke Oven recipe takes ONE ingredient, so chips go through a Briquette instead of coking directly. A log through the chipper and the Coke Oven (6 chips) is worse than coking the log (250 mB Creosote), so no gain loop.
+
+**Plywood**: Veneer + 25 mB Hide Glue (Spout, `filling/frontier2/glued_veneer`) = Glued Veneer; 4 Glued Veneer craft 3 Plywood Sheets; 4 Sheets craft 2 Plywood blocks (+ stairs, slab). One Veneer per quarter plank so a plank becomes ~1.5 Plywood blocks.
+
+**Wooden Barrel** (`WoodenBarrelBlock` / `BlockEntity` / `Item` / `DisplaySource`, a copy of the Steel Drum at 4000 mB): `Canisters.FLUID_CONTENT` travels on the item (loot table `copy_components`), comparator signal, goggles, Display Link (percent or amount). It refuses gases and fluids hotter than 450 K (`WoodenBarrelBlockEntity.accepts`: water 300, lava 1300). No Create mounted-storage type (the barrel does not move with contraptions' fluid inventories). Verified with a temporary game test (fill 6000 -> 4000, lava refused, component present, signal 15).
+
+**Decor** (all registered through `Woodworks.block`): Thatch (+ stairs, slab; 2 Thatch from 4 Plant Fibre; burns: `FireBlock.setFlammable` 60 / 100 in `commonSetup`), Plywood (+ stairs, slab; flammable 5 / 20), Ashlar and Ashlar Bricks (+ stairs, slab each; stairs / slabs by crafting and stonecutter), Timber-Frame, Cross and Post (2 White Painted Plaster + 2 Veneer = 4 Frames; Cross / Post are shapeless from a Frame + Veneer). Textures are generated; stairs / slabs reuse the andesite decor generator's blockstate helpers.
+
+**Extras**: info pages `createevenmorerecipes.info.frontier2.{wood_chipper,planer,coopers_bench,stone_dresser,wooden_barrel,wood_chips,chip_briquette,veneer,plywood,barrel_parts,ashlar,thatch,timber_frame}`; 10 advancements (`wood_chipper`, `chip_briquette`, `planer`, `plywood`, `coopers_bench`, `wooden_barrel`, `thatch`, `timber_frame`, `stone_dresser`, `ashlar`).
+
+**Not verified**: visuals (every texture and the four bench models are generated and never seen in game), a real chipper / planer / cooper / dresser run with a motor (the Workshop base is the Fletcher's Bench's; recipes pass `check_boot`'s recipe test), the barrel's fluid on a placed-and-broken item in a real world, Ponder (chat 7). No mounted-storage for the barrel.
