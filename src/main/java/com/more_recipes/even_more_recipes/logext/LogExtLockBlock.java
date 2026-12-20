@@ -17,6 +17,11 @@ public class LogExtLockBlock extends LogExtBlock {
 
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
+    /** Whether a block state of a powered-aware extension is powered (false for other blocks). */
+    public static boolean isPowered(BlockState state) {
+        return state.hasProperty(POWERED) && state.getValue(POWERED);
+    }
+
     public LogExtLockBlock(Properties properties, LogExtKind kind,
                            Supplier<? extends BlockEntityType<? extends LogExtBlockEntity>> type) {
         super(properties, kind, type);

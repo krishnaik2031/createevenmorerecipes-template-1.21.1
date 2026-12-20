@@ -16,6 +16,12 @@ public final class LogExtVaultInv implements IItemHandlerModifiable {
 
     private final ItemVaultBlockEntity controller;
     private final IItemHandlerModifiable inner;
+    /** "No room for this item" is remembered for the rest of the tick (and until something is put in or taken out). */
+    private long roomTime = -1;
+    private int changes;
+    private int roomChanges;
+    private ItemStack roomStack = ItemStack.EMPTY;
+    private boolean roomFull;
 
     public LogExtVaultInv(ItemVaultBlockEntity controller, IItemHandlerModifiable inner) {
         this.controller = controller;
@@ -38,6 +44,7 @@ public final class LogExtVaultInv implements IItemHandlerModifiable {
 
     @Override
     public void setStackInSlot(int slot, ItemStack stack) {
+        changes++;
         inner.setStackInSlot(slot, stack);
     }
 
@@ -58,6 +65,37 @@ public final class LogExtVaultInv implements IItemHandlerModifiable {
         VaultExt ext = ext();
         if (ext.isEmpty() || stack.isEmpty())
             return inner.insertItem(slot, stack, simulate);
+        if (!simulate)
+            changes++;
+        ItemStack rest = insertPlain(ext, slot, stack, simulate);
+        // Vault Overflow / Void: what the whole vault has no room for goes on to them (never a filtered-out item)
+        if (!rest.isEmpty() && ext.hasOverflow() && ext.accepts(stack) && noRoomFor(ext, rest))
+            return ext.overflow(rest, simulate);
+        return rest;
+    }
+
+    /** True when no slot is empty and none holds {@code stack}'s kind below its limit. */
+    private boolean noRoomFor(VaultExt ext, ItemStack stack) {
+        long now = controller.getLevel() == null ? -1 : controller.getLevel().getGameTime();
+        if (now >= 0 && now == roomTime && changes == roomChanges && ItemStack.isSameItemSameComponents(stack, roomStack))
+            return roomFull;
+        int limit = ext.slotLimitFor(stack);
+        boolean full = true;
+        for (int slot = 0, slots = inner.getSlots(); slot < slots; slot++) {
+            ItemStack existing = inner.getStackInSlot(slot);
+            if (existing.isEmpty() || ItemStack.isSameItemSameComponents(stack, existing) && existing.getCount() < limit) {
+                full = false;
+                break;
+            }
+        }
+        roomTime = now;
+        roomChanges = changes;
+        roomStack = stack.copyWithCount(1);
+        roomFull = full;
+        return full;
+    }
+
+    private ItemStack insertPlain(VaultExt ext, int slot, ItemStack stack, boolean simulate) {
         if (!ext.accepts(stack))
             return stack;
         int mult = ext.stackMultiplier();
@@ -83,6 +121,8 @@ public final class LogExtVaultInv implements IItemHandlerModifiable {
         VaultExt ext = ext();
         if (!ext.isEmpty() && ext.locked())
             return ItemStack.EMPTY;
+        if (!simulate)
+            changes++;
         return inner.extractItem(slot, amount, simulate);
     }
 }

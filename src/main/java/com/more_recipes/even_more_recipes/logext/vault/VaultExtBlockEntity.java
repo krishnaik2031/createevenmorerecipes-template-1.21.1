@@ -68,4 +68,17 @@ public abstract class VaultExtBlockEntity extends LogExtBlockEntity {
     public boolean locks() {
         return false;
     }
+
+    /**
+     * 0 = this extension does nothing about a full vault; 1 and 2 run, in that order, when an insert finds no room for the
+     * stack (Vault Overflow passes it on, then Vault Void may destroy it).
+     */
+    public int overflowOrder() {
+        return 0;
+    }
+
+    /** What is left of {@code rest} (an item the vault has no room for) after this extension dealt with it. */
+    public ItemStack overflow(ItemStack rest, boolean simulate) {
+        return rest;
+    }
 }
