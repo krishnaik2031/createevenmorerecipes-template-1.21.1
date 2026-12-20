@@ -10,7 +10,8 @@ Optional argument: `context`, `files`, `guides` or `sessions` limits the audit t
 ## 1. Measure
 
 ```bash
-python3 tools/token_audit.py [context|files|guides|sessions|all] [-n ROWS] [--sessions K]
+python3 tools/token_audit.py [context|files|guides|sessions|batching|all] [-n ROWS] [--sessions K]
+# batching only: before/after the reminder, verdict vs baseline, weak spots: add [--since ISO_UTC] [--before K]
 ```
 
 It prints estimates (bytes / 4), so it ranks well but does not bill. Four parts:

@@ -2,7 +2,8 @@
 """Measure where tokens go in this repo (stdlib only; backs the /token skill).
 
 Usage (repo root):
-    python3 tools/token_audit.py [context|files|guides|sessions|all] [-n N] [--sessions K]
+    python3 tools/token_audit.py [context|files|guides|sessions|batching|all] [-n N] [--sessions K]
+    python3 tools/token_audit.py batching [--since ISO_DATETIME] [--before K] [--sessions K]
 
     context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings
     files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
@@ -13,7 +14,11 @@ Usage (repo root):
               (result tokens x assistant turns that came after it, because a result stays in context), and "batchable
               candidates": consecutive requests whose calls did not need each other's results (session, turn, calls, saved
               cache-read tokens), so the weak spots in batching show up by name
-    all       everything (default)
+    batching  only the batching habit: sessions started before --since (default: the commit that added tools/ctx.py, i.e. the
+              "Batch calls" reminder) vs from then on; tool calls per request, requests per session, mergeable runs, the
+              tools most often called alone, ctx.py use, sessions that open with serial lookups, and a verdict against
+              the recorded baseline (92% single-call / 7% multi-call, 53 requests per session)
+    all       everything (default; does not include batching, which sessions already summarises)
 
 Token counts are estimates: bytes / 4 (code and JSON run closer to 3.5, prose to 4.5). Good enough to rank, not to bill.
 """
@@ -26,7 +31,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -293,7 +298,9 @@ def call_label(name, inp):
         cmd = re.sub(r"^cd [^&;]+(&&|;)\s*", "", (inp.get("command") or "").strip())
         w = cmd.split()
         if w[:1] == ["python3"] and len(w) > 1:
-            return "Bash " + os.path.basename(w[1])
+            return "Bash python3 heredoc" if w[1] == "-" else "Bash " + os.path.basename(w[1])
+        if w[:1] == ["cat"] and ">" in w:
+            return "Bash cat > (write file)"
         return "Bash " + " ".join(w[:2])
     return name
 
@@ -399,6 +406,131 @@ def audit_batchable(runs_all, turns_total, reads_total, n):
         calls = [key_of(c[1], c[2]) for q in r for c in q["calls"]]
         shown = "; ".join(x[:60] for x in calls[:4]) + (f"; +{len(calls) - 4} more" if len(calls) > 4 else "")
         print(f"      {sid} turn {r[0]['turn']:>3}  save {len(r) - 1} ({fmt(sum(q['cache'] for q in r[1:]))} cache-read)  {shown}")
+
+TS_FULL = re.compile(r'"timestamp"\s*:\s*"([^"]+)"')
+BASELINE_SINGLE, BASELINE_MULTI, BASELINE_TURNS = 92, 7, 53  # measured 2026-12-19 before the "Batch calls" reminder (memory: batching-baseline)
+
+
+def load_session(f):
+    """One transcript as {sid, start (ISO UTC string), seq (requests in order, None where the user typed), turns, cache}.
+    A request is {calls: [(id, name, input)], results, cache, turn}; Claude Code writes one line per content block, so
+    one API request = one message id."""
+    start, seq, byid, seen, callreq = None, [], {}, set(), {}
+    with open(f, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            start = start or o.get("timestamp")
+            t = o.get("type")
+            c = (o.get("message") or {}).get("content")
+            if t == "assistant" and isinstance(c, list):
+                msg = o["message"]
+                mid = msg.get("id")
+                if mid is None or mid not in seen:
+                    seen.add(mid)
+                    byid[mid] = {"calls": [], "results": {}, "cache": (msg.get("usage") or {}).get("cache_read_input_tokens", 0), "turn": len(seq) + 1}
+                    seq.append(byid[mid])
+                for b in c:
+                    if b.get("type") == "tool_use" and mid in byid:
+                        byid[mid]["calls"].append((b["id"], b["name"], b.get("input") or {}))
+                        callreq[b["id"]] = byid[mid]
+            elif t == "user" and isinstance(c, list):
+                if not any(b.get("type") == "tool_result" for b in c):
+                    seq.append(None)
+                for b in c:
+                    if b.get("type") == "tool_result" and b.get("tool_use_id") in callreq:
+                        callreq[b["tool_use_id"]]["results"][b["tool_use_id"]] = result_text(b.get("content"))[:30000]
+    reqs = [r for r in seq if r]
+    return {"sid": os.path.basename(f)[:8], "start": start or "", "seq": seq, "turns": len(reqs), "cache": sum(r["cache"] for r in reqs)}
+
+
+def batching_stats(sess):
+    reqs = [r for s in sess for r in s["seq"] if r]
+    wc = [r for r in reqs if r["calls"]]
+    single = sum(1 for r in wc if len(r["calls"]) == 1)
+    runs = [(s["sid"], run) for s in sess for run in find_batchable(s["seq"])]
+    return {"n": len(sess), "turns": len(reqs), "with_calls": len(wc), "single": single, "multi": len(wc) - single,
+            "cache": sum(s["cache"] for s in sess), "runs": runs, "saved": sum(len(r) - 1 for _, r in runs)}
+
+
+def pct(a, b):
+    return 100 * a / b if b else 0.0
+
+
+def default_since():
+    """UTC time of the commit that added tools/ctx.py (the reminder was reworded in the same push), else of the first 'Batch calls' commit."""
+    for cmd in (["git", "log", "--diff-filter=A", "--format=%cI", "--", "tools/ctx.py"], ["git", "log", "-S", "Batch calls", "--format=%cI", "--", "CLAUDE.md"]):
+        out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout.split()
+        if out:
+            return datetime.fromisoformat(out[-1]).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    return None
+
+
+def audit_batching(n, since, before_k, after_cap):
+    section("BATCHING (tool calls per request, before vs after the reminder)")
+    since = since or default_since()
+    if not since:
+        print("  no --since given and no commit found")
+        return
+    d = project_memory_dir()
+    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)
+    before, after = [], []
+    for f in files[:after_cap + before_k + 40]:
+        s = load_session(f)
+        if not s["turns"] or not s["start"]:
+            continue
+        (after if s["start"][:19] >= since[:19] else before).append(s)
+        if len(before) >= before_k and len(after) >= after_cap:
+            break
+    before = sorted(before, key=lambda s: s["start"], reverse=True)[:before_k]
+    after = sorted(after, key=lambda s: s["start"], reverse=True)[:after_cap]
+    print(f"  split at {since}Z (UTC); override with --since YYYY-MM-DDTHH:MM:SS")
+    if not after:
+        print("  no sessions started after that moment yet")
+        return
+    b, a = batching_stats(before), batching_stats(after)
+    print(f"\n  {'':22}{'before':>10}{'after':>10}{'baseline*':>11}")
+    rows = [("sessions", b["n"], a["n"], ""),
+            ("requests per session", round(b["turns"] / max(b["n"], 1)), round(a["turns"] / max(a["n"], 1)), BASELINE_TURNS),
+            ("single-call requests %", round(pct(b["single"], b["with_calls"]), 1), round(pct(a["single"], a["with_calls"]), 1), BASELINE_SINGLE),
+            ("multi-call requests %", round(pct(b["multi"], b["with_calls"]), 1), round(pct(a["multi"], a["with_calls"]), 1), BASELINE_MULTI),
+            ("mergeable requests %", round(pct(b["saved"], b["turns"]), 1), round(pct(a["saved"], a["turns"]), 1), ""),
+            ("cache-read per session", fmt(b["cache"] // max(b["n"], 1)), fmt(a["cache"] // max(a["n"], 1)), "8.8M")]
+    for lab, x, y, z in rows:
+        print(f"  {lab:22}{x:>10}{y:>10}{z:>11}")
+    print("  * recorded 2026-12-19 on the 25 sessions before the reminder (memory: batching-baseline); 'mergeable' is an upper bound")
+    ma, mb = pct(a["multi"], a["with_calls"]), pct(b["multi"], b["with_calls"])
+    need = 15
+    if a["n"] < need:
+        verdict = f"too early: {a['n']} sessions after the split, wait for about {need} (about {need - a['n']} more) before judging"
+    elif ma >= max(mb, BASELINE_MULTI) + 3:
+        verdict = f"working: multi-call share {ma:.1f}% vs {mb:.1f}% before (keep the CLAUDE.md line)"
+    elif ma <= min(mb, BASELINE_MULTI) - 3:
+        verdict = f"worse: multi-call share {ma:.1f}% vs {mb:.1f}% before (check what changed: more dependent work, a different task mix?)"
+    else:
+        verdict = f"no clear effect: {ma:.1f}% vs {mb:.1f}% before (within 3 points; reword with a concrete example, or drop the line)"
+    print(f"  Verdict: {verdict}")
+
+    # weak spots in the after group
+    solo = Counter(call_label(r["calls"][0][1], r["calls"][0][2]) for s in after for r in s["seq"] if r and len(r["calls"]) == 1)
+    print("\n  Tools most often called alone (one call in the request), count:")
+    print("    " + ", ".join(f"{k} {v}" for k, v in solo.most_common(n)))
+    ctx_s = sum(1 for s in after if any("tools/ctx.py" in (c[2].get("command") or "") for r in s["seq"] if r for c in r["calls"] if c[1] == "Bash"))
+    print(f"\n  tools/ctx.py used in {ctx_s} of {a['n']} sessions")
+    serial, opening = 0, []
+    for s in after:
+        firsts = [r for r in s["seq"] if r and r["calls"]][:3]
+        if len(firsts) == 3 and all(len(r["calls"]) == 1 and call_kind(r["calls"][0][1], r["calls"][0][2]) == "read" for r in firsts):
+            serial += 1
+            opening.append((s["sid"], "; ".join(key_of(r["calls"][0][1], r["calls"][0][2])[:45] for r in firsts)))
+    print(f"  Sessions whose first 3 tool requests were all single read-only calls (the lookups ctx.py or one message should cover): {serial} of {a['n']}")
+    for sid, txt in opening[:n]:
+        print(f"      {sid}  {txt}")
+    never = [s for s in after if s["turns"] >= 20 and not any(len(r["calls"]) > 1 for r in s["seq"] if r)]
+    print(f"  Sessions with 20+ requests and not one multi-call request: {len(never)} of {a['n']}" + (f" ({', '.join(s['sid'] for s in never[:6])})" if never else ""))
+    audit_batchable(a["runs"], a["turns"], a["cache"], n)
 
 
 def audit_sessions(n, k):
@@ -531,9 +663,11 @@ def audit_sessions(n, k):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "all"])
+    ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "batching", "all"])
     ap.add_argument("-n", type=int, default=12, help="rows per list")
-    ap.add_argument("--sessions", type=int, default=12, help="transcripts to scan")
+    ap.add_argument("--sessions", type=int, default=12, help="transcripts to scan (batching: cap on sessions after --since, default 200)")
+    ap.add_argument("--since", help="batching: split moment, UTC ISO (default: when tools/ctx.py was added)")
+    ap.add_argument("--before", type=int, default=25, help="batching: baseline sessions before the split")
     a = ap.parse_args()
     if a.what in ("context", "all"):
         audit_context(a.n)
@@ -543,6 +677,8 @@ def main():
         audit_guides(a.n)
     if a.what in ("sessions", "all"):
         audit_sessions(a.n, a.sessions)
+    if a.what == "batching":
+        audit_batching(a.n, a.since, a.before, a.sessions if "--sessions" in sys.argv else 200)
     return 0
 
 
