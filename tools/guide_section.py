@@ -2,12 +2,12 @@
 """Print one section of a guide (or list its sections) instead of Reading the whole 50-140 KB file (stdlib only).
 
 Usage (repo root):
-    python3 tools/guide_section.py GUIDE [TITLE] [--list] [--max-kb N]
+    python3 tools/guide_section.py GUIDE [TITLE ...] [--list] [--max-kb N]
 
 GUIDE   a name (`fan`, `fluid-expansion`), a file name, or a path under guide/. Names are looked up in guide/systems/, then
         guide/, then every sub-folder of guide/ (the parts of a split guide).
 TITLE   a case-insensitive substring of a section title (`##`/`###` heading or big top-level bullet, the same units as the
-        Contents block). A `##` section includes its `###` children. Several matches are all printed.
+        Contents block). A `##` section includes its `###` children. Several titles (and several matches) are all printed, in one call.
 --list  print every section with its line range and size (what the Contents block shows)
 --max-kb  stop after N KB (default 24; 0 = no limit)
 Without TITLE the file's title, TL;DR and Contents block are printed (its first lines), which is usually the right start.
@@ -60,14 +60,14 @@ def main(argv):
         print("[%s: first %d lines of %d; sections with --list]" % (path.relative_to(ROOT), max(end, 1), len(lines)))
         return 0
     out = []  # (file, lines, a, b)
-    want = args[1].lower() if len(args) > 1 else None
+    want = [t.lower() for t in args[1:]]
     for f in files:
         lines = f.read_text(encoding="utf-8").split("\n")
         for a, b, d, title, size in build(lines):
             if lst:
                 print("%s%s: %s:%d-%d, %.1f KB" % ("  " * d, title, f.relative_to(ROOT / "guide"), a + 1, b, size / 1000))
                 continue
-            if want not in title.lower():
+            if not any(w in title.lower() for w in want):
                 continue
             if not lines[a].startswith("- "):  # a heading runs until the next heading of the same or higher level
                 hd = len(lines[a]) - len(lines[a].lstrip("#"))
@@ -76,7 +76,7 @@ def main(argv):
     if lst:
         return 0
     if not out:
-        print("no section of %s has %r in its title (try --list)" % (path.relative_to(ROOT), args[1]))
+        print("no section of %s has %s in its title (try --list)" % (path.relative_to(ROOT), " or ".join(repr(t) for t in args[1:])))
         return 1
     budget = mx * 1000 if mx else None
     for f, lines, a, b in out:

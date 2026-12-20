@@ -22,7 +22,7 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 and prints every long-standing warning. While working use `check_all.py --fast --changed --no-warn` (about 7 s) or `--checks recipes,lang`;
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
-`tools/guide_find.py` and `tools/guide_section.py` do the same for the guides. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
+`tools/guide_find.py` and `tools/guide_section.py` (several section titles per call) do the same for the guides. `tools/ctx.py <names>` runs `guide_find`, `reg_find`, `which_gen`, `lang_find` and `java_outline` in one call (plus `--head GUIDE`, `--section GUIDE=Title,Title`, `--class X`): the first call of a task. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
 file's types and methods with line ranges (Read just that range; the 1,000-line files cost ~19k tokens whole), `tools/py_outline.py <script> [-g REGEX] [-n]`
 does the same for a generator script (defs, classes, data tables such as `MACHINES = dict[21]`, and its `# ---- section` banners; `gen_industry4.py` is 17k
 tokens whole and ~0.8k as an outline; a script name under `tools/` is enough), `tools/which_gen.py <path or name>`
