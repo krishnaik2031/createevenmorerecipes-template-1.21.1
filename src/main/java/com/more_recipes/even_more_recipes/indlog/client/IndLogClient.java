@@ -1,7 +1,10 @@
 package com.more_recipes.even_more_recipes.indlog.client;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import java.util.List;
+
 import com.more_recipes.even_more_recipes.indlog.IndLog;
+import com.more_recipes.even_more_recipes.indlog.twins.IndTwins;
 import com.more_recipes.even_more_recipes.indlog.bulk.IndBulk;
 import com.more_recipes.even_more_recipes.indlog.bulk.PumpingStationBlockEntity;
 import com.more_recipes.even_more_recipes.indlog.floor.FreightLiftBlockEntity;
@@ -52,6 +55,13 @@ public final class IndLogClient {
         // Freight Lift: the vertical shaft through the cabin; Picking Display: the slip lines.
         event.registerBlockEntityRenderer(IndFloor.FREIGHT_LIFT.type().get(), ShaftRenderer<FreightLiftBlockEntity>::new);
         event.registerBlockEntityRenderer(IndFloor.PICKING_DISPLAY.type().get(), PickingDisplayRenderer::new);
+        // Compressed / Supercompressed twins draw like the plain machines.
+        for (var type : List.of(IndTwins.COMPRESSED_LINE_FEEDER_BE.get(), IndTwins.SUPERCOMPRESSED_LINE_FEEDER_BE.get()))
+            event.registerBlockEntityRenderer(type, PackagerRenderer::new);
+        for (var type : List.of(IndTwins.COMPRESSED_CONTAINER_PACKAGER_BE.get(), IndTwins.SUPERCOMPRESSED_CONTAINER_PACKAGER_BE.get()))
+            event.registerBlockEntityRenderer(type, PackagerRenderer::new);
+        for (var pump : List.of(IndTwins.COMPRESSED_PUMPING_STATION, IndTwins.SUPERCOMPRESSED_PUMPING_STATION))
+            event.registerBlockEntityRenderer(pump.type().get(), ShaftRenderer<PumpingStationBlockEntity>::new);
         // The Shift Timer's value boxes.
         event.registerBlockEntityRenderer(IndLog.SHIFT_TIMER_BE.get(), SmartBlockEntityRenderer::new);
     }
@@ -77,6 +87,13 @@ public final class IndLogClient {
             .factory(ShaftVisual<PumpingStationBlockEntity>::new)
             .skipVanillaRender(be -> true)
             .apply();
+        for (var type : List.of(IndTwins.COMPRESSED_LINE_FEEDER_BE.get(), IndTwins.SUPERCOMPRESSED_LINE_FEEDER_BE.get()))
+            SimpleBlockEntityVisualizer.builder(type).factory(PackagerVisual::new).skipVanillaRender(be -> false).apply();
+        for (var type : List.of(IndTwins.COMPRESSED_CONTAINER_PACKAGER_BE.get(), IndTwins.SUPERCOMPRESSED_CONTAINER_PACKAGER_BE.get()))
+            SimpleBlockEntityVisualizer.builder(type).factory(PackagerVisual::new).skipVanillaRender(be -> false).apply();
+        for (var pump : List.of(IndTwins.COMPRESSED_PUMPING_STATION, IndTwins.SUPERCOMPRESSED_PUMPING_STATION))
+            SimpleBlockEntityVisualizer.builder(pump.type().get()).factory(ShaftVisual<PumpingStationBlockEntity>::new)
+                .skipVanillaRender(be -> true).apply();
         SimpleBlockEntityVisualizer.builder(IndFloor.FREIGHT_LIFT.type().get())
             .factory(ShaftVisual<FreightLiftBlockEntity>::new)
             .skipVanillaRender(be -> true)

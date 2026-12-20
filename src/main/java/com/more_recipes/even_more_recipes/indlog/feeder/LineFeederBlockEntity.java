@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.indlog.feeder;
 
+import com.more_recipes.even_more_recipes.indlog.twins.TieredLogistics;
 import com.more_recipes.even_more_recipes.network.port.ProductionPortBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -21,9 +22,20 @@ public class LineFeederBlockEntity extends ProductionPortBlockEntity {
         super(type, pos, state);
     }
 
+    /** Batches: 64 (Compressed 256, Supercompressed 1024). Read while the behaviours are built, so from the block. */
     @Override
     protected int maxBatches() {
-        return LINE_BATCHES;
+        return LINE_BATCHES * switch (TieredLogistics.of(getBlockState())) {
+            case NONE -> 1;
+            case COMPRESSED -> 4;
+            case SUPER -> 16;
+        };
+    }
+
+    /** Orders every 40 ticks (Compressed 20, Supercompressed 13). */
+    @Override
+    protected int requestInterval() {
+        return Math.max(5, (int) (REQUEST_INTERVAL / TieredLogistics.of(getBlockState()).speedFactor()));
     }
 
     @Override

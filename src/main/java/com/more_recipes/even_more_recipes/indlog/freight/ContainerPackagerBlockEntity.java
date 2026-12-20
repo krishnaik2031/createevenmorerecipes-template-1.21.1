@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.indlog.freight;
 
 import com.more_recipes.even_more_recipes.indlog.IndLog;
+import com.more_recipes.even_more_recipes.indlog.twins.TieredLogistics;
 import com.more_recipes.even_more_recipes.network.crate.CargoCrates;
 import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlockEntity;
 
@@ -15,6 +16,12 @@ public class ContainerPackagerBlockEntity extends CargoPackagerBlockEntity {
 
     public ContainerPackagerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    /** The Packager Drive's speed-up times the tier's own (1, 2, 3). */
+    @Override
+    public float speedMultiplier() {
+        return super.speedMultiplier() * TieredLogistics.of(getBlockState()).speedFactor();
     }
 
     @Override
