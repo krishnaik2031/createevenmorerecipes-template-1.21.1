@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
 import com.more_recipes.even_more_recipes.culinary.crops.Perennials;
+import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.eating.WellFed;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Kitchen;
@@ -13,6 +14,7 @@ import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.pantry.Pantry;
 import com.more_recipes.even_more_recipes.culinary.spices.Spices;
 import com.more_recipes.even_more_recipes.culinary.twins.CulinaryTwins;
+import com.more_recipes.even_more_recipes.culinary2.Culinary2;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -35,9 +37,11 @@ public final class Culinary {
         Kitchen.init();
         Larder.init();
         Drinks.init();
+        Bakery.init();
         CulinaryTwins.init();
         Pantry.init();
         DiningDecor.init();
+        Culinary2.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress values and Display Sources of the kitchen machines. */
@@ -45,8 +49,10 @@ public final class Culinary {
         Kitchen.commonSetup();
         Larder.commonSetup();
         Drinks.commonSetup();
+        Bakery.commonSetup();
         CulinaryTwins.commonSetup();
         Pantry.commonSetup();
+        Culinary2.commonSetup();
     }
 
     public static void register(IEventBus modEventBus) {
@@ -60,8 +66,10 @@ public final class Culinary {
         Kitchen.registerCapabilities(event);
         Larder.registerCapabilities(event);
         Drinks.registerCapabilities(event);
+        Bakery.registerCapabilities(event);
         CulinaryTwins.registerCapabilities(event);
         Pantry.registerCapabilities(event);
+        Culinary2.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -71,9 +79,11 @@ public final class Culinary {
         items.addAll(Kitchen.tabItems());
         items.addAll(Larder.tabItems());
         items.addAll(Drinks.tabItems());
+        items.addAll(Bakery.tabItems());
         items.addAll(CulinaryTwins.tabItems());
         items.addAll(DiningDecor.tabItems());
         items.addAll(Pantry.tabItems());
+        items.addAll(Culinary2.tabItems());
         return items;
     }
 }

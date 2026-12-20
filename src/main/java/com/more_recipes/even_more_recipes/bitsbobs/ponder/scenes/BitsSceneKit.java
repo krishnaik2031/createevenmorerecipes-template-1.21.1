@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
  * text out of here: {@code tools/gen_ponder_lang.py} numbers each scene's {@code .text(...)} calls in source order, so
  * every text call has to sit in the scene method itself.
  */
-final class BitsSceneKit {
+public final class BitsSceneKit {
 
     @SuppressWarnings("unchecked")
     private static final Class<WorkshopMachineBlockEntity<?>> MACHINE =
@@ -38,17 +38,17 @@ final class BitsSceneKit {
     }
 
     /** What the machine shows in goggles and drives its particles from. */
-    static void machineState(CreateSceneBuilder scene, BlockPos pos, State state) {
+    public static void machineState(CreateSceneBuilder scene, BlockPos pos, State state) {
         clientData(scene, pos, MACHINE, tag -> tag.putInt("State", state.ordinal()));
     }
 
     /** Puts a stack in an input slot (replacing what was there). */
-    static void input(CreateSceneBuilder scene, BlockPos pos, int slot, ItemStack stack) {
+    public static void input(CreateSceneBuilder scene, BlockPos pos, int slot, ItemStack stack) {
         scene.world().modifyBlockEntity(pos, MACHINE, be -> be.inputInv.setStackInSlot(slot, stack.copy()));
     }
 
     /** Puts a stack in an output slot (replacing what was there). */
-    static void output(CreateSceneBuilder scene, BlockPos pos, int slot, ItemStack stack) {
+    public static void output(CreateSceneBuilder scene, BlockPos pos, int slot, ItemStack stack) {
         scene.world().modifyBlockEntity(pos, MACHINE, be -> be.outputInv.setStackInSlot(slot, stack.copy()));
     }
 

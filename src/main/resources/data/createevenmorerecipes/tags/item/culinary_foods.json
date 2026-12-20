@@ -6,6 +6,16 @@
     "createevenmorerecipes:lettuce",
     "createevenmorerecipes:cucumber",
     "createevenmorerecipes:grapes",
+    "createevenmorerecipes:bell_pepper",
+    "createevenmorerecipes:eggplant",
+    "createevenmorerecipes:cabbage",
+    "createevenmorerecipes:spinach",
+    "createevenmorerecipes:zucchini",
+    "createevenmorerecipes:sweet_potato",
+    "createevenmorerecipes:peanuts",
+    "createevenmorerecipes:strawberry",
+    "createevenmorerecipes:blueberries",
+    "createevenmorerecipes:raspberries",
     "createevenmorerecipes:baguette",
     "createevenmorerecipes:croissant",
     "createevenmorerecipes:garlic_bread",
@@ -87,6 +97,13 @@
     "createevenmorerecipes:canned_fish",
     "createevenmorerecipes:canned_tomato_soup",
     "createevenmorerecipes:canned_chili",
-    "createevenmorerecipes:canned_fruit"
+    "createevenmorerecipes:canned_fruit",
+    "createevenmorerecipes:vanilla_cake_slice",
+    "createevenmorerecipes:chocolate_cake_slice",
+    "createevenmorerecipes:red_velvet_cake_slice",
+    "createevenmorerecipes:honey_cake_slice",
+    "createevenmorerecipes:cheesecake_slice",
+    "createevenmorerecipes:strawberry_cake_slice",
+    "createevenmorerecipes:black_forest_cake_slice"
   ]
 }

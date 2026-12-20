@@ -3,6 +3,10 @@ package com.more_recipes.even_more_recipes.compat.jei.culinary;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
+import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryCakes;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryFoods;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryRecipes;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
 import com.more_recipes.even_more_recipes.culinary.pantry.Pantry;
@@ -80,6 +84,8 @@ public final class CulinaryJEI {
             Drinks.COCKTAIL_SHAKER.block(), Drinks.COCKTAIL_SHAKER::stack, false));
         categories.add(KitchenCategory.station(DrinkRecipes.SodaDispensing.class, Drinks.SODA_DISPENSING, "soda_dispensing",
             Drinks.SODA_FOUNTAIN.block(), Drinks.SODA_FOUNTAIN::stack, false));
+        categories.add(KitchenCategory.station(BakeryRecipes.CakeDecorating.class, Bakery.CAKE_DECORATING, "cake_decorating",
+            Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false));
     }
 
     private static java.util.function.Supplier<net.minecraft.world.level.block.Block> twin(Station station) {
@@ -91,6 +97,7 @@ public final class CulinaryJEI {
     }
 
     public static void register(IRecipeRegistration registration) {
+        Culinary2JEI.register(registration);
         for (CulinaryCrops.Crop crop : CulinaryCrops.CROPS) {
             if (!crop.selfSeeded())
                 info(registration, crop.seed().get().getDefaultInstance(), "seeds");
@@ -137,6 +144,11 @@ public final class CulinaryJEI {
         info(registration, Drinks.COCOA_NIBS.toStack(), "coffee");
         for (Fluids2Drinks.Drink drink : Drinks.drinks())
             info(registration, Fluids2Drinks.ITEMS.get(drink.item()).toStack(), "drinks");
+        info(registration, Bakery.DECORATING_STATION.stack(), "decorating_station");
+        for (ItemStack stack : BakeryCakes.tabItems())
+            info(registration, stack, "cakes");
+        for (ItemStack stack : BakeryFoods.tabItems())
+            info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "bakery");
         for (Station station : CulinaryTwins.STATIONS) {
             info(registration, CulinaryTwins.of(station).stack(), "twins");
             info(registration, SupercompressedMachines9.of(station).stack(), "twins");

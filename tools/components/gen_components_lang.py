@@ -67,6 +67,9 @@ ADV = {
     "optical_set": ("Let There Be Light", "Obtain every optical part: mirror, photodiode, laser diode, beam splitter and fibre optic strand"),
     "sensor_suite": ("Sense of Direction", "Obtain every sensor: hall sensor, radio antenna, accelerometer, thermopile, crystal resonator and gyroscope"),
     "precision_servo": ("Exactly Where It Points", "Obtain a Precision Servo: a servo with a gyroscope and a logic chip"),
+    "multimeter": ("Reading Between the Lines", "Obtain a Multimeter: a circuit board that tells you what a block is doing"),
+    "one_way_valve": ("No Backflow", "Obtain a One-Way Valve: a check valve and a diaphragm in a pipe-end block"),
+    "governor_kit": ("Under Control", "Obtain a Servo Kit and a Governor Kit: tune a machine's minimum and maximum speed"),
     "circuit_board": ("Populated", "Obtain a Circuit Board: a bare PCB with resistors, capacitors and transistors on it"),
 }
 

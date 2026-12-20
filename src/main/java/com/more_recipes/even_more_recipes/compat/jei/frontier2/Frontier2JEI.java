@@ -8,7 +8,15 @@ import com.more_recipes.even_more_recipes.frontier2.fibre.RettingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.fibre.SpinningRecipe;
 import com.more_recipes.even_more_recipes.frontier2.textile.CobblingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.textile.RopeWalkRecipe;
+import com.more_recipes.even_more_recipes.frontier2.gear.FletchingRecipe;
+import com.more_recipes.even_more_recipes.frontier2.gear.Gear;
 import com.more_recipes.even_more_recipes.frontier2.textile.Textile;
+import com.more_recipes.even_more_recipes.frontier2.mining.Mining;
+import com.more_recipes.even_more_recipes.frontier2.wood.ChippingRecipe;
+import com.more_recipes.even_more_recipes.frontier2.wood.CooperingRecipe;
+import com.more_recipes.even_more_recipes.frontier2.wood.DressingRecipe;
+import com.more_recipes.even_more_recipes.frontier2.wood.PlaningRecipe;
+import com.more_recipes.even_more_recipes.frontier2.wood.Woodworks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -32,6 +40,13 @@ public final class Frontier2JEI {
         // chat 2: textiles and cobbler
         categories.add(GridCategory.create(RopeWalkRecipe.class, Textile.ROPE_WALKING, Textile.ROPE_WALK.block()::get, "rope_walking"));
         categories.add(GridCategory.create(CobblingRecipe.class, Textile.COBBLING, Textile.COBBLER_BENCH.block()::get, "cobbling"));
+        // chat 3: gear
+        categories.add(GridCategory.create(FletchingRecipe.class, Gear.FLETCHING, Gear.FLETCHERS_BENCH.block()::get, "fletching"));
+        // chat 4: woodworks
+        categories.add(GridCategory.create(ChippingRecipe.class, Woodworks.CHIPPING, Woodworks.WOOD_CHIPPER.block()::get, "chipping"));
+        categories.add(GridCategory.create(PlaningRecipe.class, Woodworks.PLANING, Woodworks.PLANER.block()::get, "planing"));
+        categories.add(GridCategory.create(CooperingRecipe.class, Woodworks.COOPERING, Woodworks.COOPERS_BENCH.block()::get, "coopering"));
+        categories.add(GridCategory.create(DressingRecipe.class, Woodworks.DRESSING, Woodworks.STONE_DRESSER.block()::get, "dressing"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -63,6 +78,45 @@ public final class Frontier2JEI {
         info(registration, Textile.LEATHER_STRAP.toStack(), "leather_strap");
         info(registration, Textile.LEATHER_BELT.toStack(), "leather_belt");
         info(registration, Textile.HARDENED_LEATHER.toStack(), "hardened_leather");
+        // chat 3: gear
+        info(registration, Gear.FLETCHERS_BENCH.stack(), "fletchers_bench");
+        info(registration, Gear.WATERSKIN.toStack(), "waterskin");
+        info(registration, Gear.SATCHEL.toStack(), "satchel");
+        info(registration, Gear.QUIVER.toStack(), "quiver");
+        for (var arrow : List.of(Gear.COPPER_ARROW, Gear.GALVANIZED_ARROW, Gear.CALLOY_ARROW))
+            info(registration, arrow.toStack(), "metal_arrow");
+        info(registration, Gear.GALVANIZED_SET.pickaxe.toStack(), "galvanized_gear");
+        info(registration, Gear.GALVANIZED_SET.armor.get(net.minecraft.world.item.ArmorItem.Type.HELMET).toStack(), "galvanized_gear");
+        info(registration, Gear.BRASS_SET.pickaxe.toStack(), "brass_gear");
+        info(registration, Gear.BRASS_SET.armor.get(net.minecraft.world.item.ArmorItem.Type.HELMET).toStack(), "brass_gear");
+        // chat 4: woodworks
+        info(registration, Woodworks.WOOD_CHIPPER.stack(), "wood_chipper");
+        info(registration, Woodworks.PLANER.stack(), "planer");
+        info(registration, Woodworks.COOPERS_BENCH.stack(), "coopers_bench");
+        info(registration, Woodworks.STONE_DRESSER.stack(), "stone_dresser");
+        info(registration, Woodworks.WOODEN_BARREL_ITEM.toStack(), "wooden_barrel");
+        info(registration, Woodworks.WOOD_CHIPS.toStack(), "wood_chips");
+        info(registration, Woodworks.CHIP_BRIQUETTE.toStack(), "chip_briquette");
+        info(registration, Woodworks.VENEER.toStack(), "veneer");
+        info(registration, Woodworks.GLUED_VENEER.toStack(), "veneer");
+        info(registration, Woodworks.PLYWOOD_SHEET.toStack(), "plywood");
+        info(registration, Woodworks.PLYWOOD.get().asItem().getDefaultInstance(), "plywood");
+        info(registration, Woodworks.BARREL_STAVE.toStack(), "barrel_parts");
+        info(registration, Woodworks.IRON_HOOP.toStack(), "barrel_parts");
+        info(registration, Woodworks.ASHLAR.get().asItem().getDefaultInstance(), "ashlar");
+        info(registration, Woodworks.ASHLAR_BRICKS.get().asItem().getDefaultInstance(), "ashlar");
+        info(registration, Woodworks.THATCH.get().asItem().getDefaultInstance(), "thatch");
+        for (var frame : List.of(Woodworks.TIMBER_FRAME, Woodworks.TIMBER_FRAME_CROSS, Woodworks.TIMBER_FRAME_POST))
+            info(registration, frame.get().asItem().getDefaultInstance(), "timber_frame");
+        // chat 5: mining and prospecting
+        info(registration, Mining.SAFETY_LAMP_ITEM.toStack(), "safety_lamp");
+        info(registration, Mining.MINERS_HEADLAMP.toStack(), "miners_headlamp");
+        info(registration, Mining.ORE_SOUNDER.toStack(), "ore_sounder");
+        info(registration, Mining.BLACK_POWDER.toStack(), "black_powder");
+        info(registration, Mining.QUARRY_CHARGE.get().asItem().getDefaultInstance(), "quarry_charge");
+        for (var timber : List.of(Mining.MINE_TIMBER, Mining.MINE_TIMBER_BEAM, Mining.MINE_TIMBER_PLANKING, Mining.MINE_TIMBER_CRIBBING,
+            Mining.MINE_TIMBER_BRACE))
+            info(registration, timber.get().asItem().getDefaultInstance(), "mine_timber");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

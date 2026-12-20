@@ -157,6 +157,12 @@
     "createevenmorerecipes:black_painted_planks_slab",
     "createevenmorerecipes:black_glossy_tile_slab",
     "createevenmorerecipes:ptfe_tile_slab",
-    "createevenmorerecipes:ceramic_tile_slab"
+    "createevenmorerecipes:ceramic_tile_slab",
+    "createevenmorerecipes:thatch_slab",
+    "createevenmorerecipes:plywood_slab",
+    "createevenmorerecipes:ashlar_slab",
+    "createevenmorerecipes:ashlar_brick_slab",
+    "createevenmorerecipes:circuit_panel_slab",
+    "createevenmorerecipes:mine_timber_slab"
   ]
 }

@@ -86,6 +86,96 @@
     },
     "createevenmorerecipes:retted_hemp": {
       "chance": 0.4
+    },
+    "createevenmorerecipes:wood_chips": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:soybeans": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:ginger": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:sesame_seeds": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:bell_pepper_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:bell_pepper": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:eggplant_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:eggplant": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:cabbage_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cabbage": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:spinach_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:spinach": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:zucchini_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:zucchini": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:sweet_potato": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:peanuts": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:strawberry_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:strawberry": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:blueberry_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:blueberries": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:raspberry_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:raspberries": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:basil_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:basil": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:mint_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:mint": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:rosemary_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:rosemary": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:thyme_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:thyme": {
+      "chance": 0.5
     }
   }
 }

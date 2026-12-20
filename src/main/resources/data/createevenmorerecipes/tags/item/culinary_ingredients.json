@@ -23,6 +23,26 @@
     "createevenmorerecipes:matcha_powder",
     "createevenmorerecipes:light_roast_beans",
     "createevenmorerecipes:dark_roast_beans",
-    "createevenmorerecipes:cocoa_nibs"
+    "createevenmorerecipes:cocoa_nibs",
+    "createevenmorerecipes:vanilla_batter",
+    "createevenmorerecipes:chocolate_batter",
+    "createevenmorerecipes:carrot_batter",
+    "createevenmorerecipes:red_velvet_batter",
+    "createevenmorerecipes:honey_batter",
+    "createevenmorerecipes:vanilla_sponge",
+    "createevenmorerecipes:chocolate_sponge",
+    "createevenmorerecipes:carrot_sponge",
+    "createevenmorerecipes:red_velvet_sponge",
+    "createevenmorerecipes:honey_sponge",
+    "createevenmorerecipes:sprinkles",
+    "createevenmorerecipes:candied_berry",
+    "createevenmorerecipes:fondant_flower",
+    "createevenmorerecipes:chocolate_shavings",
+    "createevenmorerecipes:cinnamon_sugar",
+    "createevenmorerecipes:honeycomb_crunch",
+    "createevenmorerecipes:soy_flour",
+    "createevenmorerecipes:sweet_potato_flour",
+    "createevenmorerecipes:peanut_butter",
+    "createevenmorerecipes:tahini"
   ]
 }

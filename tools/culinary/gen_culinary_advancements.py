@@ -14,6 +14,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
 from culinary_table import CROPS, PERENNIALS, seed_ids  # noqa: E402
+from culinary_bakery_table import CAKES  # noqa: E402
+
+BAKERY_CAKES = [c[0] for c in CAKES]
 
 OUT = MODID_DATA / "advancement/culinary"
 PRODUCE = [c[2] for c in CROPS if c[3] > 0 or c[1] == c[2] and c[0] in ("rice", "onion", "garlic")]
@@ -22,7 +25,7 @@ ICON_OF_BLOCK = {"tea_bush": "tea_cuttings", "grape_trellis": "grape_cuttings"}
 
 # id, parent (or None), kind, items (str or list), frame, title, description
 TREE = [
-    ("root", None, "own", seed_ids(), "task", "Seeds of Flavour",
+    ("root", None, "own", [c[1] for c in CROPS] + [p[1] for p in PERENNIALS], "task", "Seeds of Flavour",
      "Find a new seed: tall grass drops them rarely and farmers sell them"),
     ("first_harvest", "root", "own", PRODUCE, "task", "Fresh Produce", "Harvest a new crop: tomatoes, corn, rice, onions and more"),
     ("tea_bush", "root", "place", "tea_bush", "task", "Tea Time", "Plant Tea Cuttings and grow a Tea Bush"),
@@ -124,6 +127,14 @@ TREE = [
                                                   "hard_candy", "chocolate_bar"], "challenge", "Mass Production",
      "Hold a full stack of a food the Food Factory turns out"),
     ("market_day", "dining_decor", "place", "market_stall", "task", "Market Day", "Place a Market Stall"),
+    # Bakery chat 1, Cakes
+    ("decorating_station", "brick_oven", "place", "decorating_station", "task", "Icing on the Cake", "Place a Decorating Station"),
+    ("layer_cake", "decorating_station", "own", ["vanilla_sponge", "chocolate_sponge", "carrot_sponge", "red_velvet_sponge", "honey_sponge"],
+     "task", "Layer Cake", "Bake sponge layers from a batter in the Brick Oven"),
+    ("first_cake", "decorating_station", "own", BAKERY_CAKES, "task", "Let Them Eat Cake",
+     "Decorate a cake in the Decorating Station"),
+    ("cake_knife", "first_cake", "own", "cake_knife", "task", "A Cut Above", "Craft a Cake Knife and cut a slice from a placed cake"),
+    ("bake_sale", "cake_knife", "all", BAKERY_CAKES, "challenge", "Bake Sale", "Hold every flavour of cake at once"),
 ]
 
 

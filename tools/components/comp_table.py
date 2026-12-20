@@ -210,3 +210,14 @@ def ingredient_json(entry):
     """One table entry -> the list of JSON ingredients (a repeated entry is a count)."""
     kind, ident, count = entry
     return [{kind: ident} for _ in range(count)]
+
+
+# ---- chat 4: the consumers (`components/gadgets/` and the Servo / Governor Kits in `hardware/upgrade/`). Written by
+# `gen_gadgets.py`; keep `ComponentGadgets` and `MachineUpgrades` in step. Not machine-made: ordinary crafting recipes that CONSUME parts.
+GADGET_IDS = ["multimeter", "infrared_thermometer", "pressure_probe", "laser_rangefinder", "gyro_compass",
+              "one_way_valve", "fibre_light_pipe"]
+KIT_IDS = ["servo_kit", "precision_servo_kit", "governor_kit", "precision_governor_kit"]
+
+
+# chat 5: decor blocks (Circuit Panel set, Fibre Lamp); written by gen_decor.py, registered in components/decor/ComponentDecor.java
+DECOR_IDS = ["circuit_panel", "circuit_panel_stairs", "circuit_panel_slab", "circuit_panel_tiles", "fibre_lamp"]

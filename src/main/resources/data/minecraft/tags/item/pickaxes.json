@@ -1,5 +1,8 @@
 {
   "values": [
-    "createevenmorerecipes:copper_pickaxe"
+    "createevenmorerecipes:brass_pickaxe",
+    "createevenmorerecipes:calloy_pickaxe",
+    "createevenmorerecipes:copper_pickaxe",
+    "createevenmorerecipes:galvanized_iron_pickaxe"
   ]
 }

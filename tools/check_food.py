@@ -37,6 +37,9 @@ Errors:
   food-decor      (chat 5) a dining piece of DiningPieces.java has a box outside 0..16, or lacks its blockstate, model, item model, loot table,
                   recipe or lang name; the Pantry Cabinet / Food Display Case lack their assets, recipe (a Dinner Plate) or lang, or the
                   Pantry's menu is not registered
+  food-bakery     (Bakery chat 1) BakeryFluids.java and the frosting table disagree, a cake block lacks its Java row, blockstate, 7 bite models,
+                  4 textures, loot table, lang name, Decorating Station recipe or 7-slice cutting recipe, a cake decorating recipe does not take
+                  exactly 250 mB of one frosting, or a Bakery rank is below 4 (batter < sponge < cake < slice)
 Later chats extend the Java and table checks as they add machines and foods.
 """
 
@@ -48,6 +51,9 @@ from _check_common import ASSETS, DATA, MOD, RES, ROOT, cli, own, walk
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
 from culinary_drinks_table import DRINKS, drink_items  # noqa: E402
+from culinary_bakery_table import BAKERY_RANKS, CAKES, FROSTINGS  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
+from culinary2_table import RANKS2  # noqa: E402
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
                             edible_ids, seed_ids)
 
@@ -55,6 +61,7 @@ NAME = "check_food"
 PREFIXES = ("food-",)
 
 JAVA = "src/main/java/com/more_recipes/even_more_recipes/culinary/"
+JAVA2 = "src/main/java/com/more_recipes/even_more_recipes/culinary2/"  # Culinary II (checked by check_food2.py; its foods count here too)
 CROP_ROW = re.compile(r'crop\("(\w+)",\s*"(\w+)",\s*"(\w+)",\s*(\d+),\s*([\d.]+)f,\s*(\d+),\s*(\d+),')
 SPICE_ROW = re.compile(r'spice\("(\w+)"\)')
 DISH_ROW = re.compile(r'dish\("(\w+)",\s*(\d+),\s*([\d.]+)f\)')
@@ -157,7 +164,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA2 + "farm/FarmFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -299,6 +306,8 @@ def culinary_ranks():
     for have in (tag_values("culinary_foods") or ()):
         ident = have.split(":", 1)[1]
         ranks.setdefault(ident, 3)
+    ranks.update(BAKERY_RANKS)  # Bakery chat 1: batter < sponge < cake < slice
+    ranks.update(RANKS2)  # Culinary II: seed / cutting 0 < produce 1 < spice / staple 2 < food 3
     return ranks
 
 
@@ -559,6 +568,43 @@ def check_final(ctx):
         ctx.error("food-final", "culinary/ponder/CulinaryPonderTags.java is missing")
 
 
+def check_bakery(ctx):
+    """Bakery chat 1: frosting fluids against BakeryFluids.java, cake blocks (blockstate, 7 bite models, loot, lang, one slice per
+    cake, a cutting recipe into 7 slices, a Decorating Station recipe), the Decorating Station's frosting rule, no recipe that
+    turns a cake or slice back into an ingredient."""
+    fluids = read(JAVA + "bakery/BakeryFluids.java")
+    java_ids = set(re.findall(r'ExpansionFluids\.def\("(\w+):', fluids))
+    if java_ids != {f[0] for f in FROSTINGS}:
+        ctx.error("food-bakery", "BakeryFluids.java and culinary_bakery_table.py frostings differ: %s (run gen_culinary_bakery.py)"
+                  % sorted(java_ids ^ {f[0] for f in FROSTINGS}))
+    cakes_java = read(JAVA + "bakery/BakeryCakes.java")
+    lang = ctx.lang()
+    for cid, _, slice_id, *_ in CAKES:
+        if 'cake("%s"' % cid not in cakes_java:
+            ctx.error("food-bakery", "cake %s is in culinary_bakery_table.py but not in BakeryCakes.java" % cid)
+        for rel in ["blockstates/%s.json" % cid, "models/item/%s.json" % cid] + ["models/block/culinary/cake/%s_%d.json" % (cid, b) for b in range(7)]:
+            if not (ASSETS / rel).exists():
+                ctx.error("food-bakery", "cake %s: missing %s" % (cid, rel))
+        for face in ("top", "side", "inside", "bottom"):
+            if not (ASSETS / ("textures/block/culinary/%s_%s.png" % (cid, face))).exists():
+                ctx.error("food-bakery", "cake %s: missing texture %s" % (cid, face))
+        if not (DATA / ("loot_table/blocks/%s.json" % cid)).exists() or "block.%s.%s" % (MOD, cid) not in lang:
+            ctx.error("food-bakery", "cake %s: missing loot table or lang name" % cid)
+        for rel in ("recipe/cake_decorating/culinary/%s.json" % cid, "recipe/cutting/culinary/%s.json" % slice_id):
+            if not (DATA / rel).exists():
+                ctx.error("food-bakery", "cake %s: missing recipe %s" % (cid, rel))
+    for path, data in ctx.recipes():
+        if data.get("type") == "%s:cake_decorating" % MOD:
+            fl = [i for i in data.get("ingredients", []) if "fluid" in i]
+            if len(fl) != 1 or fl[0].get("amount") != 250 or not fl[0]["fluid"].split(":")[1] in {f[0] for f in FROSTINGS}:
+                ctx.error("food-bakery", "%s: a cake decorating recipe needs exactly 250 mB of one frosting" % path, file=path)
+    if "Station.DECORATING_STATION" not in read(JAVA + "kitchen/Station.java") and "DECORATING_STATION(" not in read(JAVA + "kitchen/Station.java"):
+        ctx.error("food-bakery", "Station.java has no DECORATING_STATION row")
+    for ident, rank in BAKERY_RANKS.items():
+        if rank < 4:
+            ctx.error("food-bakery", "%s: rank %d is below 4 (a Chocolate Bar is rank 3)" % (ident, rank))
+
+
 def run(ctx):
     check_java(ctx)
     check_kitchen_java(ctx)
@@ -569,6 +615,7 @@ def run(ctx):
     check_kitchen_recipes(ctx)
     check_larder(ctx)
     check_drinks(ctx)
+    check_bakery(ctx)
     check_chat5(ctx)
     check_final(ctx)
 

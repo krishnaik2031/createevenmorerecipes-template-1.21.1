@@ -156,6 +156,12 @@
     "createevenmorerecipes:black_painted_planks_stairs",
     "createevenmorerecipes:black_glossy_tile_stairs",
     "createevenmorerecipes:ptfe_tile_stairs",
-    "createevenmorerecipes:ceramic_tile_stairs"
+    "createevenmorerecipes:ceramic_tile_stairs",
+    "createevenmorerecipes:thatch_stairs",
+    "createevenmorerecipes:plywood_stairs",
+    "createevenmorerecipes:ashlar_stairs",
+    "createevenmorerecipes:ashlar_brick_stairs",
+    "createevenmorerecipes:circuit_panel_stairs",
+    "createevenmorerecipes:mine_timber_stairs"
   ]
 }
