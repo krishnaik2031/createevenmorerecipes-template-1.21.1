@@ -69,7 +69,7 @@ public final class PneumaticPackets {
     }
 
     /** Sends the flight to every player tracking a chunk its route crosses (once each). */
-    static void sendStart(ServerLevel level, TubeItem item) {
+    public static void sendStart(ServerLevel level, TubeItem item) {
         send(level, item, new Start(item.id, item.stack, item.route, item.origin, item.speed, item.d));
     }
 

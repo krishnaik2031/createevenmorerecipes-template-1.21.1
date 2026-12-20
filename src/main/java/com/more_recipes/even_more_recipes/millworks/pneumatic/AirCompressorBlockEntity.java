@@ -26,6 +26,7 @@ public class AirCompressorBlockEntity extends KineticBlockEntity implements IHav
 
     private float netSpeed;
     private int netFlight;
+    private int netMax = PneumaticNodeBlockEntity.MAX_IN_FLIGHT;
 
     public AirCompressorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -46,14 +47,17 @@ public class AirCompressorBlockEntity extends KineticBlockEntity implements IHav
             worldPosition.relative(getBlockState().getValue(AirCompressorBlock.FACING)));
         float speed = 0;
         int flight = 0;
+        int max = PneumaticNodeBlockEntity.MAX_IN_FLIGHT;
         if (tube != null) {
             PneumaticNetwork network = tube.network();
             speed = network.speed(level);
-            flight = network.inFlight;
+            flight = network.inFlight();
+            max = network.maxInFlight();
         }
-        if (speed != netSpeed || flight != netFlight) {
+        if (speed != netSpeed || flight != netFlight || max != netMax) {
             netSpeed = speed;
             netFlight = flight;
+            netMax = max;
             sendData();
         }
     }
@@ -64,6 +68,7 @@ public class AirCompressorBlockEntity extends KineticBlockEntity implements IHav
         if (clientPacket) {
             compound.putFloat("NetSpeed", netSpeed);
             compound.putInt("NetFlight", netFlight);
+            compound.putInt("NetMax", netMax);
         }
     }
 
@@ -73,6 +78,7 @@ public class AirCompressorBlockEntity extends KineticBlockEntity implements IHav
         if (clientPacket) {
             netSpeed = compound.getFloat("NetSpeed");
             netFlight = compound.getInt("NetFlight");
+            netMax = compound.contains("NetMax") ? compound.getInt("NetMax") : PneumaticNodeBlockEntity.MAX_IN_FLIGHT;
         }
     }
 
@@ -82,7 +88,7 @@ public class AirCompressorBlockEntity extends KineticBlockEntity implements IHav
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.millworks.pneumatic.speed",
             String.format("%.2f", netSpeed))).withStyle(netSpeed > 0 ? ChatFormatting.GREEN : ChatFormatting.GOLD));
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.millworks.pneumatic.in_flight",
-            netFlight, PneumaticNodeBlockEntity.MAX_IN_FLIGHT)).withStyle(ChatFormatting.GRAY));
+            netFlight, netMax)).withStyle(ChatFormatting.GRAY));
         if (provided() <= 0)
             tooltip.add(Component.literal("    ").append(Component.translatable(
                 "createevenmorerecipes.millworks.air_compressor.too_slow", (int) MIN_RPM)).withStyle(ChatFormatting.GOLD));

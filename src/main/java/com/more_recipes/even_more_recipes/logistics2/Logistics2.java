@@ -61,7 +61,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
- * Logistics II, chats 1 to 3 (chat 2 is the middle of this class: relabeler, scanner, locker, orders; chat 3 the end:
+ * Logistics II, chats 1 to 3; chat 4 (package tubes) is in {@code tube/PackageTubes} (chat 2 is the middle of this class: relabeler, scanner, locker, orders; chat 3 the end:
  * Fluid Packager, Tank Port, Tank Level Gauge, in {@code fluid/}). Chat 1: Priority Link and Reserve Link (Stock Links that are asked first / last), Stock Sensor (network
  * stock to redstone), Sorting Manifold (a one-block multi-filter splitter). The Switch Node and Balancer Node are
  * Logistics Nodes and live in {@code logistics_node/} ({@code LogisticsNodes.SWITCH_ITEM}, {@code BALANCER_ITEM}).
@@ -295,6 +295,7 @@ public final class Logistics2 {
 
     /** Called from the mod constructor; loading this class adds the entries above to the shared registers in time. */
     public static void register(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.init();
         COMPONENTS.register(modEventBus);
         DISPLAY_SOURCES.register(modEventBus);
     }
@@ -307,6 +308,7 @@ public final class Logistics2 {
         DisplaySource.BY_BLOCK.add(FLUID_PACKAGER.get(), TANK_LEVEL_SOURCE.get());
         DisplaySource.BY_BLOCK.add(TANK_PORT.get(), TANK_LEVEL_SOURCE.get());
         DisplaySource.BY_BLOCK.add(TANK_LEVEL_GAUGE.get(), TANK_LEVEL_SOURCE.get());
+        com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -320,10 +322,12 @@ public final class Logistics2 {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(PRIORITY_LINK_ITEM, RESERVE_LINK_ITEM, STOCK_SENSOR_ITEM, SORTING_MANIFOLD_ITEM,
+        List<DeferredItem<? extends Item>> items = new java.util.ArrayList<>(List.of(PRIORITY_LINK_ITEM, RESERVE_LINK_ITEM, STOCK_SENSOR_ITEM, SORTING_MANIFOLD_ITEM,
             com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes.SWITCH_ITEM,
             com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes.BALANCER_ITEM,
             ADDRESS_RELABELER_ITEM, PACKAGE_SCANNER_ITEM, PARCEL_LOCKER_ITEM, ORDER_SLIP, ORDER_READER_ITEM, ORDER_REMOTE,
-            FLUID_PACKAGER_ITEM, TANK_PORT_ITEM, TANK_LEVEL_GAUGE_ITEM);
+            FLUID_PACKAGER_ITEM, TANK_PORT_ITEM, TANK_LEVEL_GAUGE_ITEM));
+        items.addAll(com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.tabItems());
+        return items;
     }
 }

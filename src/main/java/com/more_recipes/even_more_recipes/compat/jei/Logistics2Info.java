@@ -30,6 +30,16 @@ public final class Logistics2Info {
         addInfo(reg, Logistics2.FLUID_PACKAGER_ITEM.get(), "createevenmorerecipes.info.logistics2.fluid_packager");
         addInfo(reg, Logistics2.TANK_PORT_ITEM.get(), "createevenmorerecipes.info.logistics2.tank_port");
         addInfo(reg, Logistics2.TANK_LEVEL_GAUGE_ITEM.get(), "createevenmorerecipes.info.logistics2.tank_level_gauge");
+        // Chat 4: package tubes. Numbers copied from TubeTier, PackageTubes (16 in flight, range 24) and TubePortBlockEntity.
+        for (var tier : com.more_recipes.even_more_recipes.logistics2.tube.TubeTier.values())
+            addInfo(reg, com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.TUBE_ITEMS.get(tier).get(),
+                "createevenmorerecipes.info.logistics2." + tier.id);
+        addInfo(reg, com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.JUNCTION_ITEM.get(),
+            "createevenmorerecipes.info.logistics2.package_tube_junction");
+        addInfo(reg, com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.PORT_ITEM.get(),
+            "createevenmorerecipes.info.logistics2.tube_port");
+        addInfo(reg, com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.BOOSTER_ITEM.get(),
+            "createevenmorerecipes.info.logistics2.tube_booster");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String key) {

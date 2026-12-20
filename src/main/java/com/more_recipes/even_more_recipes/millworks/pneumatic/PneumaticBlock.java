@@ -69,10 +69,23 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
         return true;
     }
 
-    private static boolean neighbourConnects(BlockState neighbour, Direction sideOfNeighbour) {
+    /**
+     * The lane this part belongs to: parts only connect to parts of the same lane, so two tube systems built on this
+     * class never join. 0 = Millworks item tubes, 1 = Logistics II package tubes. Air Compressors power every lane.
+     */
+    public int lane() {
+        return 0;
+    }
+
+    /** Most stacks in flight in a network of this lane (read from the part a network is built from). */
+    public int maxInFlight() {
+        return PneumaticNodeBlockEntity.MAX_IN_FLIGHT;
+    }
+
+    private boolean neighbourConnects(BlockState neighbour, Direction sideOfNeighbour) {
         Block block = neighbour.getBlock();
         if (block instanceof PneumaticBlock<?> part)
-            return part.canConnect(neighbour, sideOfNeighbour);
+            return part.lane() == lane() && part.canConnect(neighbour, sideOfNeighbour);
         return block instanceof AirCompressorBlock && neighbour.getValue(AirCompressorBlock.FACING) == sideOfNeighbour;
     }
 
@@ -106,8 +119,14 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
 
     // ---- Shape --------------------------------------------------------------------------------------------------
 
-    /** Half-width of the arms (5 to 11). */
-    private static final int ARM_MIN = 5, ARM_MAX = 11;
+    /** Low edge of the connection arms in pixels (5 to 11 by default; {@link #armMax()} is {@code 16 - armMin()}). */
+    protected int armMin() {
+        return 5;
+    }
+
+    protected int armMax() {
+        return 16 - armMin();
+    }
 
     /** The block's centre, and anything fixed to it (the endpoint's flange); the connection arms are added by this class. */
     protected abstract VoxelShape coreShape(BlockState state);
@@ -117,7 +136,7 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
         return 0;
     }
 
-    static VoxelShape arm(Direction dir, int min, int max, int reach) {
+    protected static VoxelShape arm(Direction dir, int min, int max, int reach) {
         int[] from = {min, min, min};
         int[] to = {max, max, max};
         int axis = dir.getAxis().ordinal();
@@ -137,7 +156,7 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
             VoxelShape shape = coreShape(state);
             for (Direction dir : Direction.values())
                 if (connected(state, dir))
-                    shape = Shapes.or(shape, arm(dir, ARM_MIN, ARM_MAX, 6));
+                    shape = Shapes.or(shape, arm(dir, armMin(), armMax(), 6));
             return shape;
         });
     }
