@@ -47,6 +47,8 @@ public final class HardwareJEI {
                 case FLYWHEEL -> "flywheel";
                 case SEAL -> "seal";
                 case CRYSTAL -> "crystal";
+                case SERVO -> "servo";
+                case GOVERNOR -> "governor";
             })));
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems().forEach(crystal ->
             registration.addItemStackInfo(crystal, Component.translatable("createevenmorerecipes.info.hardware.upgrade.crystal")));

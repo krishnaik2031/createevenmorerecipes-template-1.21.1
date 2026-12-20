@@ -30,7 +30,7 @@ MOD = T.MOD
 RECIPES = DATA / MOD / "recipe"
 #: Directories (under recipe/) of recipes allowed to consume a component: hand-written-by-generator crafting recipes of the
 #: new machines and gadgets. None returns metal, so nothing here can loop. Later chats add their dir to this list.
-ALLOWED_CONSUMERS = ("crafting/components",)
+ALLOWED_CONSUMERS = ("crafting/components", "crafting/components_gadgets")
 OWN_TYPE_DIRS = [m["type"] for m in T.MACHINES]
 
 
@@ -128,6 +128,10 @@ def advancements():
         "photonics_bench": advancement("photonics_bench", "photonics_bench", placed("photonics_bench"), "precision_assembler"),
         "optical_set": advancement("optical_set", "laser_diode", obtained_all(optical), "photonics_bench", frame="goal"),
         "sensor_suite": advancement("sensor_suite", "gyroscope", obtained_all(sensor), "precision_assembler", frame="goal"),
+        "multimeter": advancement("multimeter", "multimeter", obtained("multimeter"), "circuit_board"),
+        "one_way_valve": advancement("one_way_valve", "one_way_valve", obtained("one_way_valve"), "fluid_set"),
+        "governor_kit": advancement("governor_kit", "governor_kit", obtained_all(["servo_kit", "governor_kit"]), "servo_motor",
+                                    frame="goal"),
         "precision_servo": advancement("precision_servo", "precision_servo", obtained("precision_servo"), "photonics_bench",
                                        frame="challenge"),
     }
@@ -138,7 +142,8 @@ def tags():
     for kind in T.KINDS:
         out["components/%s" % kind] = {"values": ["%s:%s" % (MOD, p["id"]) for p in T.PARTS if p["kind"] == kind]}
     out["components"] = {"values": ["#%s:components/%s" % (MOD, kind) for kind in T.KINDS]}
-    out["components_items"] = {"values": ["%s:%s" % (MOD, m) for m in T.MACHINE_IDS] + ["#%s:components" % MOD]}
+    out["components_items"] = {"values": ["%s:%s" % (MOD, m) for m in T.MACHINE_IDS] + ["#%s:components" % MOD]
+                               + ["%s:%s" % (MOD, g) for g in T.GADGET_IDS + T.KIT_IDS]}
     return out
 
 

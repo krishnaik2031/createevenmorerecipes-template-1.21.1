@@ -126,7 +126,9 @@ public final class Components {
     }
 
     /** Called from {@code Fabrication.init()}: loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        com.more_recipes.even_more_recipes.components.gadgets.ComponentGadgets.init(); // chat 4: gadgets, valve, light pipe
+    }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress values and Display Links. */
     public static void commonSetup() {
@@ -138,6 +140,7 @@ public final class Components {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         MACHINES.values().forEach(machine -> WorkshopMachineBlockEntity.registerCapabilities(event, machine.type().get()));
+        com.more_recipes.even_more_recipes.components.gadgets.ComponentGadgets.registerCapabilities(event);
     }
 
     /** The machines, then every part by kind. */
@@ -145,6 +148,7 @@ public final class Components {
         List<ItemStack> items = new ArrayList<>();
         MACHINES.values().forEach(machine -> items.add(machine.stack()));
         ITEMS.values().forEach(part -> items.add(part.toStack()));
+        items.addAll(com.more_recipes.even_more_recipes.components.gadgets.ComponentGadgets.tabItems());
         return items;
     }
 }

@@ -17,25 +17,25 @@
 - New parts: `74-90`, 1.8 KB
 - Fabrication tables: `91-94`, 0.6 KB
 - Coil Winder tiers: `95-98`, 0.2 KB
-- Machine Upgrades: `110-133`, 3.0 KB
-  - Flywheel (Foundry F9a).: `135-135`, 1.8 KB
-- Nail Guns: `142-146`, 0.4 KB
-- Repairs (Dies, Hobs, Meshes): `156-175`, 1.6 KB
-- Part storage blocks: `176-186`, 1.0 KB
-- "Used in" tooltips: `191-199`, 1.0 KB
-- Required parts (this mod's own recipes; replaced in place): `200-203`, 0.3 KB
-- Generator run order: `210-234`, 2.5 KB
-- Hardware recipe generator: `235-240`, 1.3 KB
-  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `241-259`, 3.0 KB
-  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `260-271`, 1.6 KB
-  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `279-288`, 0.6 KB
-  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `289-299`, 1.2 KB
-- Ponder: `300-308`, 2.6 KB
-- JEI: `309-312`, 0.4 KB
-- Testing: `313-316`, 0.3 KB
-- Not checked in game: `317-327`, 1.4 KB
-  - Tuning Crystal effects (Quartz Q3): `328-333`, 1.0 KB
-- Hardware & Fasteners Expansion: `334-337`, 0.3 KB
+- Machine Upgrades: `110-135`, 3.3 KB
+  - Flywheel (Foundry F9a).: `137-137`, 1.8 KB
+- Nail Guns: `144-148`, 0.4 KB
+- Repairs (Dies, Hobs, Meshes): `158-177`, 1.6 KB
+- Part storage blocks: `178-188`, 1.0 KB
+- "Used in" tooltips: `193-201`, 1.0 KB
+- Required parts (this mod's own recipes; replaced in place): `202-205`, 0.3 KB
+- Generator run order: `212-236`, 2.5 KB
+- Hardware recipe generator: `237-242`, 1.3 KB
+  - Alternatives (79 files in `recipe/crafting/hardware/alt/`): `243-261`, 3.0 KB
+  - Mechanism routes (`sequenced_assembly/hardware/`, `fabricating/hardware/`): `262-273`, 1.6 KB
+  - Offcut recipes (Trip Hammer, `hammering/hardware/`): `281-290`, 0.6 KB
+  - Brittle Cast Iron (Trip Hammer, `hammering/hardware/`, Foundry F9a): `291-301`, 1.2 KB
+- Ponder: `302-310`, 2.6 KB
+- JEI: `311-314`, 0.4 KB
+- Testing: `315-318`, 0.3 KB
+- Not checked in game: `319-329`, 1.4 KB
+  - Tuning Crystal effects (Quartz Q3): `330-335`, 1.0 KB
+- Hardware & Fasteners Expansion: `336-339`, 0.3 KB
 <!-- /contents -->
 
 Gives the small parts (nails, rivets, bolts, rods, wire, springs, gears, bushings, bearings, offcuts) real uses: 8 new parts, the Coil Winder tiers, Machine Upgrades, Nail Guns, repairs, part storage blocks, "Used in" tooltips, hardware recipe alternatives, mechanism routes and required parts in this mod's own recipes. Package `hardware/` (holder `Hardware`, client `hardware/client/HardwareClient`, JEI `compat/jei/HardwareJEI` + `CoilingCategory`, Ponder `hardware/ponder/`). Keep this file up to date when changing the system. Status: built and merged; **not checked in game** (see the last section).
@@ -127,6 +127,8 @@ Package `hardware/upgrade/`: `MachineUpgrades` (holder, seven items, the right-c
 | `spring_loader` | LOADER | every 8 ticks pushes up to 16 items from the output slots into the handler on the stored face | 4 `c:springs/iron` + Chute + Andesite Casing |
 | `advanced_spring_loader` | LOADER | pushes up to 64 and pulls up to 16 per 8 ticks from the handler on the opposite face into the inputs | Spring Loader + 2 `c:springs/steel` + Brass Gear + Brass Casing |
 | `cryo_spring_loader` | LOADER | pushes up to 128 and pulls up to 16 per 8 ticks | Advanced Spring Loader + 2 Cryo-Treated Springs + Cryo Mechanism (`gen_cryosteel_decor.py`) |
+| `servo_kit` / `precision_servo_kit` | SERVO | minimum RPM x0.5 / x0.25, stress x1.15 / x1.10 (Small Items chat 4) | shapeless, parts (`gen_gadgets.py`, `guide/systems/components.md`) |
+| `governor_kit` / `precision_governor_kit` | GOVERNOR | progress capped at 64 / 128 RPM, stress x0.65 / x0.50 | shapeless, parts (`gen_gadgets.py`) |
 | `flywheel_upgrade` | FLYWHEEL | when the shaft stops (speed 0) the machine keeps working at its last speed for 100 ticks (5 s); the momentum refills after 200 ticks (10 s) of continuous running | `PBP`/` F `/`PBP`: 4 `c:plates/cast_iron`, 2 Bronze Bushings (no bronze bushing tag exists: the item), `create:flywheel` |
 
 (Numbers are copied by hand into lang `item.*.tooltip.*`, `info.hardware.upgrade.{bearing,gearset,loader}` and the Ponder text.)
