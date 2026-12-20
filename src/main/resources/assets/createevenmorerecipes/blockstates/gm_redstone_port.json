@@ -9,6 +9,9 @@
     "tier=titanium": {
       "model": "createevenmorerecipes:block/multiblocks/gm_redstone_port_titanium"
     },
+    "tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_redstone_port_carbon_steel"
+    },
     "tier=blazesteel": {
       "model": "createevenmorerecipes:block/multiblocks/gm_redstone_port_blazesteel"
     }

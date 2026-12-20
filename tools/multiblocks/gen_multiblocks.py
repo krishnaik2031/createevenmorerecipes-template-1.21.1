@@ -34,6 +34,7 @@ WALLS = {
     "fusion_sinter_casing": ((126, 70, 48), (74, 38, 26), "rivet"),
     "turbine_hall_casing": ((110, 78, 62), (66, 46, 36), "panel"),
     "derrick_steel_frame": ((96, 68, 56), (56, 38, 30), "truss"),
+    "carbon_forge_casing": ((60, 76, 108), (34, 44, 66), "panel"),
 }
 
 HATCH_ROLES = [
@@ -43,12 +44,17 @@ HATCH_ROLES = [
     ("gm_fluid_output_hatch", "Fluid Output Hatch", (190, 90, 140)),
     ("gm_maintenance_hatch", "Maintenance Hatch", (210, 180, 60)),
     ("gm_redstone_port", "Redstone Control Port", (180, 50, 50)),
+    ("gm_parallel_hatch", "Parallel Hatch", (120, 200, 90)),
+    ("gm_muffler_hatch", "Muffler Hatch", (170, 170, 180)),
+    ("gm_heat_input_hatch", "Heat Input Hatch", (230, 120, 40)),
+    ("gm_recipe_lock_hatch", "Recipe Lock Hatch", (170, 110, 220)),
 ]
 
 HATCH_TIERS = [
     ("cast_iron", "Cast Iron", (90, 94, 100)),
     ("steel", "Steel", (120, 136, 152)),
     ("titanium", "Titanium", (170, 192, 202)),
+    ("carbon_steel", "Carbon Steel", (60, 76, 108)),
     ("blazesteel", "Blazesteel", (220, 104, 52)),
 ]
 
@@ -97,6 +103,7 @@ TIER_COLORS = {
     "cast_iron": ((86, 91, 99), (52, 56, 62)),
     "steel": ((107, 119, 133), (64, 74, 86)),
     "titanium": ((157, 176, 184), (96, 116, 126)),
+    "carbon_steel": ((60, 76, 108), (34, 44, 66)),
     "blazesteel": ((217, 100, 50), (120, 48, 22)),
 }
 
@@ -289,6 +296,7 @@ def gen_items():
         ("structure_projector", (90, 220, 240), "projector"),
         ("steel_hatch_upgrade", (120, 136, 152), "kit"),
         ("titanium_hatch_upgrade", (170, 192, 202), "kit"),
+        ("carbon_steel_hatch_upgrade", (60, 76, 108), "kit"),
         ("blazesteel_hatch_upgrade", (220, 104, 52), "kit"),
     ]
     for iid, color, shape in specs:
@@ -325,6 +333,7 @@ def gen_crafting_recipes():
         "fusion_sinter_casing": (["BN", "NB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "N": {"item": "minecraft:nether_bricks"}}, 4),
         "turbine_hall_casing": (["BC", "CB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "C": {"item": "create:copper_casing"}}, 4),
         "derrick_steel_frame": (["BS", "SB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "S": {"item": "create:metal_girder"}}, 4),
+        "carbon_forge_casing": (["CB", "BC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "B": {"item": "minecraft:blast_furnace"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -343,6 +352,10 @@ def gen_crafting_recipes():
         "gm_maintenance_hatch": {"item": "create:wrench"},
         "gm_redstone_port": {"item": "minecraft:comparator"},
         "gm_kinetic_input_port": {"item": "create:shaft"},
+        "gm_parallel_hatch": {"item": "minecraft:crafter"},
+        "gm_muffler_hatch": {"item": "create:chute"},
+        "gm_heat_input_hatch": {"item": f"{MOD}:heat_pipe"},
+        "gm_recipe_lock_hatch": {"item": "minecraft:name_tag"},
     }
     for hid, center in hatch_keys.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{hid}.json", {
@@ -368,7 +381,8 @@ def gen_crafting_recipes():
         },
         "result": {"id": f"{MOD}:structure_projector", "count": 1},
     })
-    for tid, metal in (("steel", "steel"), ("titanium", "titanium"), ("blazesteel", "blazesteel")):
+    for tid, metal in (("steel", "steel"), ("titanium", "titanium"), ("carbon_steel", "carbon_steel"),
+                       ("blazesteel", "blazesteel")):
         write_json(DATA / f"recipe/crafting/multiblocks/{tid}_hatch_upgrade.json", {
             "type": "minecraft:crafting_shaped",
             "pattern": [" P ", "PMP", " P "],
@@ -385,6 +399,7 @@ def gen_crafting_recipes():
         "cast_iron": {"item": f"{MOD}:cast_iron_sheet_block"},
         "steel": {"item": f"{MOD}:steel_sheet_block"},
         "titanium": {"item": f"{MOD}:titanium_sheet_block"},
+        "carbon_steel": {"item": f"{MOD}:carbon_steel_sheet_block"},
         "blazesteel": {"item": f"{MOD}:blazesteel_sheet_block"},
     }
     for mid, _name, tier, _w, _h, _d, wall_id, _summary in MULTIBLOCKS:
@@ -572,9 +587,18 @@ def gen_lang():
     pairs.append(f"item.{MOD}.structure_projector=Structure Projector")
     pairs.append(f"item.{MOD}.steel_hatch_upgrade=Steel Hatch Upgrade Kit")
     pairs.append(f"item.{MOD}.titanium_hatch_upgrade=Titanium Hatch Upgrade Kit")
+    pairs.append(f"item.{MOD}.carbon_steel_hatch_upgrade=Carbon Steel Hatch Upgrade Kit")
     pairs.append(f"item.{MOD}.blazesteel_hatch_upgrade=Blazesteel Hatch Upgrade Kit")
     pairs.append(f"{MOD}.recipe.grand_multiblock=Grand Multiblock")
-    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 18 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Blazesteel 8x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 18 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_parallel_hatch=Adds extra runs to every cycle of the structure: 2 per hatch-tier multiplier (Cast Iron 2, Steel 4, Titanium 8, Carbon Steel 12, Blazesteel 16), up to 4 Parallel Hatches, and each one makes the cycle 8%% longer. The run cap rises by 16 per hatch. Inputs are still used up one recipe per run, so nothing is multiplied for free.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_muffler_hatch=Vents the gas outputs of a structure that has been stalled for 5 seconds, so a full gas tank (Carbon Dioxide, Biogas, Hydrogen and the rest of the gases tag) never jams the machine for good. Liquids and items are never vented.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_heat_input_hatch=Gives the structure the heat of the block below the hatch: put it on top of a Heat Pipe (or a Blaze Burner) and the structure runs without a burner under the controller. The best of the controller's own heat and every Heat Input Hatch counts. A Heat Exchanger at the end of a Heat Pipe chain serves the structure like any heated machine; Ultra heat still needs an Extreme Blaze Burner or an Oxy-Hydrogen Burner directly below.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_recipe_lock_hatch=Right-click with an empty hand while the structure is working on a recipe to lock it to that recipe, so other inputs in the hatches never switch it. Sneak with an empty hand to clear the lock. The lock does nothing without the hatch in the shell.")
+    pairs.append(f"{MOD}.gm.lock.set=Locked to: %s")
+    pairs.append(f"{MOD}.gm.lock.cleared=Recipe lock cleared")
+    pairs.append(f"{MOD}.gm.lock.nothing=Nothing to lock: load the inputs of a recipe first")
+    pairs.append(f"{MOD}.gm.lock.unformed=The structure is not formed")
     pairs.append(f"{MOD}.info.gm.upgrades=Right-click any placed Grand Multiblock hatch or Kinetic Port to upgrade its tier in place, boosting batch size, tank capacity, and speed bonus.")
     pairs.append(f"{MOD}.info.gm.projector=Right-click any Grand Multiblock Controller to validate its structure immediately, show missing block counts, and mark missing shell blocks with particles.")
     pairs.append(f"advancement.{MOD}.multiblocks.root=Grand Multiblocks")
