@@ -17,7 +17,13 @@ public enum HatchRole {
     /** Takes heat from the block below it (a Heat Pipe, a heater) instead of the one below the controller. */
     HEAT_INPUT("gm_heat_input_hatch", "Heat Input Hatch", false, false),
     /** Right-click with an empty hand to pin the controller to the recipe it is working on. */
-    RECIPE_LOCK("gm_recipe_lock_hatch", "Recipe Lock Hatch", false, false);
+    RECIPE_LOCK("gm_recipe_lock_hatch", "Recipe Lock Hatch", false, false),
+    /** Paired with another Link Bus (Link Tool): this structure's outputs feed the other structure's inputs. */
+    LINK_BUS("gm_link_bus", "Link Bus", false, false),
+    /** Waste heat of a heated structure comes out as a little Steam (drain only). */
+    ECONOMIZER("gm_economizer_hatch", "Economizer Hatch", true, false),
+    /** One slot for a consumable catalyst: a speed bonus while it lasts, never more output. */
+    CATALYST("gm_catalyst_basket", "Catalyst Basket", false, false);
 
     public final String id;
     public final String displayName;
@@ -33,11 +39,12 @@ public enum HatchRole {
 
     /** True for the hatches that have a job of their own (they get their own JEI info text). */
     public boolean special() {
-        return this == PARALLEL || this == MUFFLER || this == HEAT_INPUT || this == RECIPE_LOCK;
+        return this == PARALLEL || this == MUFFLER || this == HEAT_INPUT || this == RECIPE_LOCK
+            || this == LINK_BUS || this == ECONOMIZER || this == CATALYST;
     }
 
     public boolean acceptsItems() {
-        return this == ITEM_INPUT || this == ITEM_OUTPUT;
+        return this == ITEM_INPUT || this == ITEM_OUTPUT || this == CATALYST;
     }
 
     public boolean acceptsFluids() {

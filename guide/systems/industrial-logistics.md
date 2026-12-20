@@ -2,7 +2,7 @@
 
 Package `indlog/` (holder `IndLog`, client `indlog/client/IndLogClient`, generator `tools/indlog/gen_indlog_chat1.py`). Builds on the Network tier (`network.md`: Production Port, Dispatch Core, Network Monitor) and Logistics II (`logistics2.md`: Fluid Packager and Canisters). Plan: 5 chats, one at a time (demand-driven core; freight containers; bulk fluid and gas; factory floor and warehouse; Compressed / Supercompressed twins, Ponder, polish). Independent of More Multiblocks: no edits to Grand Multiblock or Industry III generators.
 
-## Chat 1: demand-driven core (v1.0.92)
+## Chat 1: demand-driven core (v1.0.94)
 
 Hooks (`// Industrial Logistics`): `IndLog.register` after `Dispatch.register`, `IndLog.commonSetup` after `Dispatch.commonSetup`, `IndLog.registerCapabilities` after `Logistics2.registerCapabilities`, `IndLog.tabItems` after `Dispatch.tabItems`, `IndLogClient.registerRenderers` / `registerVisuals`, `IndLogInfo.register` (JEI, `compat/jei/IndLogInfo`). Recipes `recipe/crafting/indlog/` (shapeless, from the generator), advancement `kinetic/industrial_logistics` (child of `cargo_network`), lang by hand (`lang_add.py`), `mineable/pickaxe` entries.
 

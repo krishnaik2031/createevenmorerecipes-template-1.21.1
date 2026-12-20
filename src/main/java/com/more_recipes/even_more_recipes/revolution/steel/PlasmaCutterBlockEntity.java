@@ -11,6 +11,8 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.saw.CuttingRecipe;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +37,7 @@ import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 /**
  * Laser / Plasma Cutter BE: processes Create cutting recipes at 3x speed when supplied with Fuel Gas / Producer Gas.
  */
-public class PlasmaCutterBlockEntity extends KineticBlockEntity implements CuttingMachine {
+public class PlasmaCutterBlockEntity extends KineticBlockEntity implements CuttingMachine, ManualMachine {
 
     public static final double STRESS_IMPACT = 10.0;
 

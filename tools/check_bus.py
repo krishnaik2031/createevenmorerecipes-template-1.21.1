@@ -22,6 +22,7 @@ Errors:
                   A call counts through `Class.m(`, `Class::m`, an unqualified call in the same file, or a nested
                   class of the same file (`Block.BE.registerCapabilities(`)
 
+An instance method (a shared kit such as FanProcessingKit) counts as called when a variable of its class calls it.
 Not seen: a hook called only by reflection, or only through a same-named method of an unrelated class.
 
 Deliberate exceptions: tools/check_allow.json (key `Class.field` for bus-unattached, `Class.method` for
@@ -105,6 +106,10 @@ def run(ctx):
             if name == cls:
                 continue  # a constructor (the @Mod entry point receives the bus from FML)
             called_outside = (cls, name) in calls
+            if not called_outside:
+                # an instance method (a shared "kit" object): called through a variable declared with this class's type
+                inst = {m.group(1) for m in re.finditer(r"\b%s(?:<[^;=]*>)?\s+(\w+)\s*=" % re.escape(cls), all_text)}
+                called_outside = any((v, name) in calls for v in inst)
             declared_here = len(re.findall(r"(?<![\w.])%s\s*\(" % re.escape(name), text))
             called_inside = declared_here > 1  # the declaration is the first hit
             # a method reference (`Class::name`) counts as a call

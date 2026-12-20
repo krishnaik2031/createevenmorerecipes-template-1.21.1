@@ -24,6 +24,7 @@ public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDeman
     public final HatchRole role;
     private @Nullable BlockPos controllerPos;
     private int redstoneSignal;
+    private @Nullable BlockPos linkTarget;
 
     public MultiblockHatchBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, HatchRole role) {
         super(type, pos, state);
@@ -85,13 +86,27 @@ public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDeman
         return c == null ? HeatCondition.NONE : c.heatDemand();
     }
 
+    /** Link Bus only: the Link Bus whose structure receives this structure's outputs. */
+    public @Nullable BlockPos linkTarget() {
+        return linkTarget;
+    }
+
+    public void setLinkTarget(@Nullable BlockPos target) {
+        this.linkTarget = target;
+        setChanged();
+    }
+
     public @Nullable IItemHandler itemCapability() {
         if (!role.acceptsItems())
             return null;
         MultiblockControllerBlockEntity c = controller();
         if (c == null || !c.isFormed())
             return null;
-        return role == HatchRole.ITEM_INPUT ? c.itemInputHandler() : c.itemOutputHandler();
+        return switch (role) {
+            case ITEM_INPUT -> c.itemInputHandler();
+            case CATALYST -> c.catalystHandler();
+            default -> c.itemOutputHandler();
+        };
     }
 
     public @Nullable IFluidHandler fluidCapability() {
@@ -104,6 +119,7 @@ public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDeman
             case FLUID_INPUT -> c.fluidInputHandler();
             case FLUID_OUTPUT -> c.fluidOutputHandler();
             case MAINTENANCE -> c.maintenanceFluidHandler();
+            case ECONOMIZER -> c.wasteHandler();
             default -> null;
         };
     }
@@ -114,6 +130,8 @@ public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDeman
         if (controllerPos != null)
             tag.put("Controller", NbtUtils.writeBlockPos(controllerPos));
         tag.putInt("Redstone", redstoneSignal);
+        if (linkTarget != null)
+            tag.put("LinkTarget", NbtUtils.writeBlockPos(linkTarget));
     }
 
     @Override
@@ -121,5 +139,6 @@ public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDeman
         super.loadAdditional(tag, registries);
         controllerPos = NbtUtils.readBlockPos(tag, "Controller").orElse(null);
         redstoneSignal = tag.getInt("Redstone");
+        linkTarget = NbtUtils.readBlockPos(tag, "LinkTarget").orElse(null);
     }
 }

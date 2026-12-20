@@ -11,6 +11,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +36,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * Bronze-tier Cone Crusher BE: processes Create crushing/milling recipes in bulk (up to 4 items/cycle).
  * Fineness setting (1=Coarse, 2=Standard, 3=Fine) trades batch size for speed.
  */
-public class ConeCrusherBlockEntity extends KineticBlockEntity {
+public class ConeCrusherBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 8.0;
 

@@ -15,6 +15,16 @@ Plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: block
 ## Pattern for extending Create blocks
 Subclass Create's block, give it **its own `BlockEntityType`** (often reusing Create's BE class, e.g. `FluidPipeBlockEntity`, `SmartFluidPipeBlockEntity`). The distinct type is what keeps behaviour separate: Create's `ConnectivityHandler` only merges tanks of the same BE type, renderers are per type, and mixins test `instanceof` on our subclasses. Override Create methods that hard-code `AllBlocks.X` / `AllBlockEntityTypes.X` where they are overridable. Where they aren't, use a mixin.
 
+## Shared bases and kits (from `/efficiency`, `tools/dup_find.py`)
+Copy-pasted families were folded into helpers; each machine still keeps **its own `BlockEntityType`** (see above). Reach for these before copying a sibling:
+- `revolution/ManualMachine` (interface: `insertFromPlayer` / `extractToPlayer`, plus static `insert` / `extract` click bodies) and `ManualMachineBlock<BE>` (horizontal kinetic block: shafts on the facing axis, forwards clicks, takes the BE class and a lazy `BlockEntityType` supplier). The 11 hand-fed Revolution machines extend it; Indexing Table, Optical Scanner and Producer Gasifier call the statics. Rotary Kiln adds its own shaft side and scan hook.
+- `parallel/LaneRules`: master position, master lost, break-with-master and pick-block of a parallel machine's lane block. Each `...LaneBlock` (it must extend its machine's own block) holds one `LANE` built from its `ROW` / `POSITIVE` properties (or a row-axis function) and its master class.
+- `util/ItemStackLists.takeAll(inv, player)`: empty-hand click that hands a handler's stacks to the player (about 30 blocks).
+- `util/EncasedCasingClient.init(bus, texPrefix, blocks..., BEs...)`: connected textures, model swaps, renderers, visuals and connectivity of a metal casing; each `...Client.init` only names its blocks and texture prefix (`textures/block/<prefix>_casing`, `<prefix>_encased_cogwheel_side`).
+- `util/MetalDecorSet<S, C>`: casing, encased shaft/cogwheels, plating, grating, catwalk, bars, door and lamp of Fortified, Titanium and Carbon Steel (id, map colour, hardness, own encased classes); the `...Decor` classes keep their constant names as aliases.
+- `util/FanProcessingKit<R, T>`: recipe type, serializer, fan type and `IRecipeTypeInfo` of the six Encased Fan processing types (Drying, Freezing, Weathering, Growing, Sanding, Sweetening); only the catalyst tag and extras stay in the class.
+- `tools/dup_find.py` lists what is still duplicated (`~N duplicated lines` header); `check_bus` counts a call through a kit variable as a call of its method.
+
 ## Mixins
 `createevenmorerecipes.mixins.json`; `mixin/` common, `mixin/client/` client-only. They use MixinExtras (`@WrapOperation`, `@WrapMethod`, `@ModifyReturnValue`, `@ModifyExpressionValue`, `@Local`) with `remap = false`. `defaultRequire` is 1, so a wrong target crashes on class load. Verify descriptors with `javap -c -p` against the Create jar in `~/.gradle/caches/modules-2/files-2.1/com.simibubi.create/`; a sources jar is cached next to it. Don't put helper classes in the mixin package (Mixin refuses to load them). Inner-class targets use `@Mixin(targets = "...Outer$Inner")`; to read a protected superclass field, the mixin can extend the target's superclass.
 

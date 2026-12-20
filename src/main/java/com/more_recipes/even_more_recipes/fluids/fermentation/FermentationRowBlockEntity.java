@@ -19,6 +19,8 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -414,22 +416,9 @@ public class FermentationRowBlockEntity extends SmartBlockEntity implements RowM
 
     @Override
     public InteractionResult useEmpty(Player player) {
-        if (!takeAll(outputInv, player))
-            takeAll(inputInv, player);
+        if (!ItemStackLists.takeAll(outputInv, player))
+            ItemStackLists.takeAll(inputInv, player);
         return InteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     // ---- Routes -------------------------------------------------------------------------------------------------

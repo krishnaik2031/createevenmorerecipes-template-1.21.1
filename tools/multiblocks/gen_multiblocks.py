@@ -35,6 +35,7 @@ WALLS = {
     "turbine_hall_casing": ((110, 78, 62), (66, 46, 36), "panel"),
     "derrick_steel_frame": ((96, 68, 56), (56, 38, 30), "truss"),
     "carbon_forge_casing": ((60, 76, 108), (34, 44, 66), "panel"),
+    "lagging_panel": ((214, 204, 168), (150, 138, 104), "rib"),
 }
 
 HATCH_ROLES = [
@@ -48,6 +49,9 @@ HATCH_ROLES = [
     ("gm_muffler_hatch", "Muffler Hatch", (170, 170, 180)),
     ("gm_heat_input_hatch", "Heat Input Hatch", (230, 120, 40)),
     ("gm_recipe_lock_hatch", "Recipe Lock Hatch", (170, 110, 220)),
+    ("gm_link_bus", "Link Bus", (60, 220, 200)),
+    ("gm_economizer_hatch", "Economizer Hatch", (230, 230, 240)),
+    ("gm_catalyst_basket", "Catalyst Basket", (230, 190, 70)),
 ]
 
 HATCH_TIERS = [
@@ -176,7 +180,11 @@ def make_item_texture(path: pathlib.Path, color, shape):
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     dark = tuple(max(0, c - 50) for c in color)
-    if shape == "projector":
+    if shape == "link":
+        d.rectangle([7, 2, 8, 13], fill=(70, 76, 84, 255), outline=(36, 40, 44, 255))
+        d.rectangle([5, 1, 10, 4], fill=(60, 220, 200, 255), outline=(30, 120, 110, 255))
+        d.line([(6, 13), (9, 13)], fill=(36, 40, 44, 255))
+    elif shape == "projector":
         d.rectangle([4, 3, 11, 13], fill=(70, 76, 84, 255), outline=(36, 40, 44, 255))
         d.rectangle([5, 5, 10, 8], fill=(90, 220, 240, 255))
         d.line([(6, 1), (9, 1)], fill=(120, 240, 255, 255))
@@ -294,6 +302,7 @@ def gen_controllers():
 def gen_items():
     specs = [
         ("structure_projector", (90, 220, 240), "projector"),
+        ("gm_link_tool", (60, 220, 200), "link"),
         ("steel_hatch_upgrade", (120, 136, 152), "kit"),
         ("titanium_hatch_upgrade", (170, 192, 202), "kit"),
         ("carbon_steel_hatch_upgrade", (60, 76, 108), "kit"),
@@ -334,6 +343,7 @@ def gen_crafting_recipes():
         "turbine_hall_casing": (["BC", "CB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "C": {"item": "create:copper_casing"}}, 4),
         "derrick_steel_frame": (["BS", "SB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "S": {"item": "create:metal_girder"}}, 4),
         "carbon_forge_casing": (["CB", "BC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "B": {"item": "minecraft:blast_furnace"}}, 4),
+        "lagging_panel": (["CW", "WC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "W": {"tag": "minecraft:wool"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -356,6 +366,9 @@ def gen_crafting_recipes():
         "gm_muffler_hatch": {"item": "create:chute"},
         "gm_heat_input_hatch": {"item": f"{MOD}:heat_pipe"},
         "gm_recipe_lock_hatch": {"item": "minecraft:name_tag"},
+        "gm_link_bus": {"item": "minecraft:ender_eye"},
+        "gm_economizer_hatch": {"item": "minecraft:cauldron"},
+        "gm_catalyst_basket": {"item": "minecraft:composter"},
     }
     for hid, center in hatch_keys.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{hid}.json", {
@@ -380,6 +393,21 @@ def gen_crafting_recipes():
             "P": {"tag": "c:plates/iron"},
         },
         "result": {"id": f"{MOD}:structure_projector", "count": 1},
+    })
+    write_json(DATA / "recipe/crafting/multiblocks/gm_link_tool.json", {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [" E ", "RMR", " P "],
+        "key": {
+            "E": {"item": "minecraft:ender_eye"},
+            "R": {"item": "minecraft:redstone"},
+            "M": {"item": f"{MOD}:andesite_mechanism"},
+            "P": {"tag": "c:plates/iron"},
+        },
+        "result": {"id": f"{MOD}:gm_link_tool", "count": 1},
+    })
+    write_json(DATA / "tags/item/gm_catalysts.json", {
+        "replace": False,
+        "values": ["minecraft:blaze_powder", "minecraft:glowstone_dust"],
     })
     for tid, metal in (("steel", "steel"), ("titanium", "titanium"), ("carbon_steel", "carbon_steel"),
                        ("blazesteel", "blazesteel")):
@@ -595,6 +623,22 @@ def gen_lang():
     pairs.append(f"{MOD}.info.gm.hatch.gm_muffler_hatch=Vents the gas outputs of a structure that has been stalled for 5 seconds, so a full gas tank (Carbon Dioxide, Biogas, Hydrogen and the rest of the gases tag) never jams the machine for good. Liquids and items are never vented.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_heat_input_hatch=Gives the structure the heat of the block below the hatch: put it on top of a Heat Pipe (or a Blaze Burner) and the structure runs without a burner under the controller. The best of the controller's own heat and every Heat Input Hatch counts. A Heat Exchanger at the end of a Heat Pipe chain serves the structure like any heated machine; Ultra heat still needs an Extreme Blaze Burner or an Oxy-Hydrogen Burner directly below.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_recipe_lock_hatch=Right-click with an empty hand while the structure is working on a recipe to lock it to that recipe, so other inputs in the hatches never switch it. Sneak with an empty hand to clear the lock. The lock does nothing without the hatch in the shell.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_link_bus=Pair two Link Buses with the Link Tool (right-click one, then the other, within 48 blocks) and the first structure feeds its finished outputs, items and fluids, into the inputs of the second one every second: up to 8 items and 1000 mB per hatch-tier multiplier. Nothing is created, so chains of structures never multiply anything. Right-click an empty-handed Link Bus to see where it points; sneak with the Link Tool to cut it.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_economizer_hatch=A heated structure (kilns, furnaces, autoclaves) gives its waste heat back as Steam: 5 mB per run into a drain-only tank of 4000 mB per hatch-tier multiplier. Take it with a pipe or hand it to a Steam Turbine Hall. It is far less than a boiler gives for the same fuel, and structures that need no heat make none.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_catalyst_basket=One slot for Blaze Powder or Glowstone Dust. While a catalyst is inside the structure runs 25%% faster, and one item is used up every 8 finished cycles. It only ever speeds things up: the amount of output never changes. Flue Stack, Lagging Panels and the Catalyst together never give more than +60%% speed.")
+    pairs.append(f"{MOD}.item.gm_link_tool.tooltip=Right-click two Link Buses in turn to pair them. Sneak and right-click a Link Bus to cut its link.")
+    pairs.append(f"item.{MOD}.gm_link_tool=Link Tool")
+    pairs.append(f"{MOD}.info.gm.lagging_panel=A shell block that fits any Grand Multiblock wall position (hatches and walls can sit around it). Each panel in the shell, up to 10, makes the structure 2%% faster. Together with the Flue Stack and the Catalyst Basket the bonus never passes +60%%.")
+    pairs.append(f"{MOD}.info.gm.flue=Flue Stack: stand a column of Smokestacks on the top of a Frontier, kiln or other heated Grand Multiblock (a Compressed Smokestack column on a Blazesteel one) and the structure runs faster, +5%% per segment as on a Blast Furnace. Frontier structures count too. The goggles show the draft.")
+    pairs.append(f"{MOD}.gm.link.first=First Link Bus selected: right-click the Link Bus of the other structure")
+    pairs.append(f"{MOD}.gm.link.done=Linked: this structure now feeds the other one")
+    pairs.append(f"{MOD}.gm.link.cut=Link cut")
+    pairs.append(f"{MOD}.gm.link.same=That is the same Link Bus")
+    pairs.append(f"{MOD}.gm.link.same_structure=Both Link Buses belong to the same structure")
+    pairs.append(f"{MOD}.gm.link.lost=The first Link Bus is gone")
+    pairs.append(f"{MOD}.gm.link.far=Too far apart (at most %s blocks)")
+    pairs.append(f"{MOD}.gm.link.none=This Link Bus is not linked to anything")
+    pairs.append(f"{MOD}.gm.link.to=Feeds the Link Bus at %s, %s, %s")
     pairs.append(f"{MOD}.gm.lock.set=Locked to: %s")
     pairs.append(f"{MOD}.gm.lock.cleared=Recipe lock cleared")
     pairs.append(f"{MOD}.gm.lock.nothing=Nothing to lock: load the inputs of a recipe first")

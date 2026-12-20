@@ -4,6 +4,8 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -17,7 +19,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Mechanical Fisher. It hangs above a pool, so its shaft comes in from the top or a side, never from below:
@@ -82,24 +83,11 @@ public class FisherBlock extends DirectionalKineticBlock implements IBE<FisherBl
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
         withBlockEntityDo(level, pos, fisher -> {
-            if (!takeAll(fisher.outputInv, player))
-                takeAll(fisher.baitInv, player);
+            if (!ItemStackLists.takeAll(fisher.outputInv, player))
+                ItemStackLists.takeAll(fisher.baitInv, player);
             fisher.notifyUpdate();
         });
         return ItemInteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     @Override

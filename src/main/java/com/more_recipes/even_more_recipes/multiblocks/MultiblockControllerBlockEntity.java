@@ -10,7 +10,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.fluids.DrainOnlyHandler;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
+import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -35,6 +38,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -43,6 +47,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -76,6 +81,25 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     public static final float PARALLEL_SLOWDOWN = 0.08f;
     /** Ticks a stalled structure waits before a Muffler Hatch vents its gas outputs. */
     public static final int VENT_DELAY = 100;
+    /** Speed bonus of each Lagging Panel in the shell, and how many count. */
+    public static final float LAGGING_PER_PANEL = 0.02f;
+    public static final int MAX_LAGGING_PANELS = 10;
+    /** Speed bonus while the Catalyst Basket holds a catalyst, and how many finished cycles one item lasts. */
+    public static final float CATALYST_BONUS = 0.25f;
+    public static final int CATALYST_CYCLES = 8;
+    /** Flue Stack, Lagging Panels and Catalyst together never speed a structure up by more than this factor. */
+    public static final float ADDON_SPEED_CAP = 1.6f;
+    /** Economizer Hatch: Steam per executed run of a heated structure, and the base size of its tank. */
+    public static final int ECONOMIZER_STEAM_PER_RUN = 5;
+    public static final int WASTE_TANK = 4000;
+    /** Link Bus: range in blocks and what moves each second, per hatch-tier multiplier. */
+    public static final int LINK_RANGE = 48;
+    public static final int LINK_ITEMS_PER_TIER = 8;
+    public static final int LINK_FLUID_PER_TIER = 1000;
+    private static final TagKey<Item> CATALYSTS = TagKey.create(Registries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gm_catalysts"));
+    private static final ResourceLocation STEAM_ID =
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "steam");
     private static final TagKey<Fluid> GASES = TagKey.create(Registries.FLUID,
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gases"));
 
@@ -96,9 +120,12 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     public final FluidTank fluidOutA;
     public final FluidTank fluidOutB;
     public final FluidTank maintenanceTank;
+    public final ItemStackHandler catalystInv;
+    public final FluidTank wasteTank;
 
     private final IFluidHandler fluidInHandler;
     private final IFluidHandler fluidOutHandler;
+    private final IFluidHandler wasteHandler;
 
     private boolean formed;
     private boolean scanRequested = true;
@@ -120,6 +147,12 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     private boolean muffler;
     private int stalledTicks;
     private boolean recipeLockHatch;
+    private int laggingCount;
+    private boolean catalystBasket;
+    private boolean economizer;
+    private int catalystCycles;
+    private SmokestackDraft.Draft flue = SmokestackDraft.Draft.NONE;
+    private final List<BlockPos> linkBuses = new ArrayList<>();
     private @Nullable ResourceLocation lockedRecipe;
     private String lockedLabel = "";
     private final List<BlockPos> heatFeeds = new ArrayList<>();
@@ -154,6 +187,20 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         fluidOutA = tank(cap, false);
         fluidOutB = tank(cap, false);
         maintenanceTank = tank(MAINTENANCE_TANK, false);
+        catalystInv = new ItemStackHandler(1) {
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return stack.is(CATALYSTS);
+            }
+
+            @Override
+            protected void onContentsChanged(int slot) {
+                dirty = true;
+                setChanged();
+            }
+        };
+        wasteTank = tank(WASTE_TANK, false);
+        wasteHandler = new DrainOnlyHandler(wasteTank);
 
         fluidInHandler = new CombinedFluidHandler(new FluidTank[]{fluidInA, fluidInB}, true, false);
         fluidOutHandler = new CombinedFluidHandler(new FluidTank[]{fluidOutA, fluidOutB}, false, true);
@@ -208,6 +255,14 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
 
     public IFluidHandler fluidOutputHandler() {
         return fluidOutHandler;
+    }
+
+    public IItemHandler catalystHandler() {
+        return catalystInv;
+    }
+
+    public IFluidHandler wasteHandler() {
+        return wasteHandler;
     }
 
     public IFluidHandler maintenanceFluidHandler() {
@@ -281,6 +336,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             return;
         ItemHelper.dropContents(level, worldPosition, inputInv);
         ItemHelper.dropContents(level, worldPosition, outputInv);
+        ItemHelper.dropContents(level, worldPosition, catalystInv);
     }
 
     public void unlinkHatches() {
@@ -307,6 +363,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     private boolean isValidShellBlock(BlockState state, Block expectedWall) {
         Block b = state.getBlock();
         return b == expectedWall
+            || b == GrandMultiblocks.WALLS.get("lagging_panel").get()
             || b instanceof MultiblockHatchBlock
             || b instanceof KineticPortBlock
             || b instanceof MultiblockControllerBlock && state == getBlockState();
@@ -346,6 +403,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         int parallelRuns = 0;
         boolean foundMuffler = false;
         boolean foundLock = false;
+        int lagging = 0;
+        boolean foundCatalyst = false;
+        boolean foundEconomizer = false;
+        List<BlockPos> foundLinks = new ArrayList<>();
+        Block laggingBlock = GrandMultiblocks.WALLS.get("lagging_panel").get();
 
         for (BlockPos p : def.shellPositions(worldPosition, facing)) {
             if (!level.isLoaded(p)) {
@@ -355,6 +417,10 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             BlockState s = level.getBlockState(p);
             Block b = s.getBlock();
             if (b == wall) {
+                continue;
+            }
+            if (b == laggingBlock) {
+                lagging++;
                 continue;
             }
             if (b instanceof MultiblockHatchBlock && level.getBlockEntity(p) instanceof MultiblockHatchBlockEntity h) {
@@ -373,6 +439,9 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                     case MUFFLER -> foundMuffler = true;
                     case HEAT_INPUT -> foundHeat.add(p);
                     case RECIPE_LOCK -> foundLock = true;
+                    case LINK_BUS -> foundLinks.add(p);
+                    case ECONOMIZER -> foundEconomizer = true;
+                    case CATALYST -> foundCatalyst = true;
                     default -> { }
                 }
                 continue;
@@ -397,6 +466,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         parallelBonus = parallelRuns;
         muffler = foundMuffler;
         recipeLockHatch = foundLock;
+        laggingCount = Math.min(lagging, MAX_LAGGING_PANELS);
+        catalystBasket = foundCatalyst;
+        economizer = foundEconomizer;
+        linkBuses.clear();
+        linkBuses.addAll(foundLinks);
         heatFeeds.clear();
         heatFeeds.addAll(foundHeat);
 
@@ -406,6 +480,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             fluidInB.setCapacity(cap);
             fluidOutA.setCapacity(cap);
             fluidOutB.setCapacity(cap);
+            wasteTank.setCapacity(WASTE_TANK * hatchMultiplier);
         }
 
         if (wasFormed != formed) {
@@ -427,10 +502,88 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             scanNow();
         if (def.needsHeat)
             heat = readHeat();
+        if (formed) {
+            updateFlue();
+            if (!linkBuses.isEmpty())
+                pushLinks();
+        }
         if (dirty) {
             dirty = false;
             sendData();
         }
+    }
+
+    /** Flue Stack: the best Smokestack column standing on the top layer of the shell (compressed ones on a Blazesteel structure). */
+    private void updateFlue() {
+        SmokestackDraft.Draft now = SmokestackDraft.Draft.NONE;
+        if (def.flueable()) {
+            int top = worldPosition.getY() + def.height - 1;
+            Direction facing = getBlockState().getValue(MultiblockControllerBlock.FACING);
+            List<BlockPos> starts = new ArrayList<>();
+            for (BlockPos p : def.shellPositions(worldPosition, facing)) {
+                if (p.getY() == top)
+                    starts.add(p.above());
+            }
+            now = SmokestackDraft.best(level, starts, def.tier == GrandTier.BLAZESTEEL);
+        }
+        if (now.pack() != flue.pack()) {
+            flue = now;
+            dirty = true;
+            setChanged();
+        }
+    }
+
+    /** Link Bus: once a second move outputs into the paired structure's inputs (items and fluids, rate per hatch tier). */
+    private void pushLinks() {
+        for (BlockPos busPos : linkBuses) {
+            if (!(level.getBlockEntity(busPos) instanceof MultiblockHatchBlockEntity bus) || bus.linkTarget() == null)
+                continue;
+            BlockPos targetPos = bus.linkTarget();
+            if (!level.isLoaded(targetPos) || !(level.getBlockEntity(targetPos) instanceof MultiblockHatchBlockEntity targetBus)
+                    || targetBus.role != HatchRole.LINK_BUS)
+                continue;
+            MultiblockControllerBlockEntity other = targetBus.controller();
+            if (other == null || other == this || !other.isFormed()
+                    || SableCompat.distanceSqr(level, busPos, targetPos) > (double) LINK_RANGE * LINK_RANGE)
+                continue;
+            int mult = bus.tier().multiplier;
+            int itemBudget = LINK_ITEMS_PER_TIER * mult;
+            for (int slot = 0; slot < outputInv.getSlots() && itemBudget > 0; slot++) {
+                ItemStack out = outputInv.extractItem(slot, itemBudget, true);
+                if (out.isEmpty())
+                    continue;
+                int accepted = out.getCount() - ItemHandlerHelper.insertItemStacked(other.inputInv, out.copy(), true).getCount();
+                if (accepted <= 0)
+                    continue;
+                ItemStack moved = outputInv.extractItem(slot, accepted, false);
+                ItemHandlerHelper.insertItemStacked(other.inputInv, moved, false);
+                itemBudget -= moved.getCount();
+            }
+            int fluidBudget = LINK_FLUID_PER_TIER * mult;
+            for (FluidTank t : new FluidTank[]{fluidOutA, fluidOutB}) {
+                if (t.getFluid().isEmpty() || fluidBudget <= 0)
+                    continue;
+                FluidStack offer = t.drain(Math.min(fluidBudget, t.getFluidAmount()), IFluidHandler.FluidAction.SIMULATE);
+                int accepted = other.fluidInputHandler().fill(offer, IFluidHandler.FluidAction.SIMULATE);
+                if (accepted <= 0)
+                    continue;
+                FluidStack moved = t.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
+                other.fluidInputHandler().fill(moved, IFluidHandler.FluidAction.EXECUTE);
+                fluidBudget -= moved.getAmount();
+            }
+        }
+    }
+
+    /** Combined speed factor of Flue Stack, Lagging Panels and the Catalyst Basket, never above {@link #ADDON_SPEED_CAP}. */
+    private float addonSpeed() {
+        float factor = (def.flueable() ? flue.heat() : 1f)
+            * (1f + LAGGING_PER_PANEL * laggingCount)
+            * (catalystActive() ? 1f + CATALYST_BONUS : 1f);
+        return Math.min(ADDON_SPEED_CAP, factor);
+    }
+
+    private boolean catalystActive() {
+        return catalystBasket && !catalystInv.getStackInSlot(0).isEmpty();
     }
 
     @Override
@@ -506,6 +659,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             speedMult *= Math.max(1f / 15f, (15 - redstoneThrottle) / 15f);
         if (parallelCount > 0)
             speedMult /= 1f + PARALLEL_SLOWDOWN * parallelCount;
+        speedMult *= addonSpeed();
 
         progress += speedMult;
         running = true;
@@ -514,6 +668,10 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         if (progress >= recipeTime) {
             progress -= recipeTime;
             completeRecipe(lastRecipe);
+            if (catalystActive() && ++catalystCycles >= CATALYST_CYCLES) {
+                catalystCycles = 0;
+                catalystInv.extractItem(0, 1, false);
+            }
             if (lubricated && level.getRandom().nextInt(4) == 0)
                 maintenanceTank.drain(5, IFluidHandler.FluidAction.EXECUTE);
             recheck = true;
@@ -661,6 +819,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                     }
                 }
             }
+            if (economizer && def.needsHeat) {
+                var steam = BuiltInRegistries.FLUID.get(STEAM_ID);
+                if (steam != Fluids.EMPTY)
+                    wasteTank.fill(new FluidStack(steam, ECONOMIZER_STEAM_PER_RUN), IFluidHandler.FluidAction.EXECUTE);
+            }
             executed++;
         }
     }
@@ -709,6 +872,27 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             tooltip.add(Component.literal("    Muffler: vents jammed gas after " + VENT_DELAY / 20 + " s")
                 .withStyle(ChatFormatting.AQUA));
         }
+        if (def.flueable() && flue.segments() > 0) {
+            flue.addGoggles(tooltip, true, false);
+        }
+        if (laggingCount > 0) {
+            tooltip.add(Component.literal("    Lagging: " + laggingCount + " panel" + (laggingCount > 1 ? "s" : "")
+                + " (+" + Math.round(LAGGING_PER_PANEL * laggingCount * 100) + "% speed)").withStyle(ChatFormatting.AQUA));
+        }
+        if (catalystBasket) {
+            tooltip.add(Component.literal("    Catalyst: " + (catalystActive()
+                ? catalystInv.getStackInSlot(0).getHoverName().getString() + " x" + catalystInv.getStackInSlot(0).getCount()
+                    + " (+" + Math.round(CATALYST_BONUS * 100) + "% speed)"
+                : "empty")).withStyle(catalystActive() ? ChatFormatting.AQUA : ChatFormatting.GRAY));
+        }
+        if (economizer && def.needsHeat) {
+            tooltip.add(Component.literal("    Economizer: " + wasteTank.getFluidAmount() + " / " + wasteTank.getCapacity()
+                + " mB Steam").withStyle(ChatFormatting.AQUA));
+        }
+        if (!linkBuses.isEmpty()) {
+            tooltip.add(Component.literal("    Link Bus: " + linkBuses.size() + " hatch" + (linkBuses.size() > 1 ? "es" : ""))
+                .withStyle(ChatFormatting.AQUA));
+        }
         if (def.needsHeat && !heatFeeds.isEmpty()) {
             tooltip.add(Component.literal("    Heat: " + heat.key() + " (Heat Input Hatch)")
                 .withStyle(ChatFormatting.AQUA));
@@ -742,6 +926,12 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         tag.putInt("ParallelBonus", parallelBonus);
         tag.putBoolean("Muffler", muffler);
         tag.putBoolean("RecipeLockHatch", recipeLockHatch);
+        tag.putInt("Lagging", laggingCount);
+        tag.putBoolean("CatalystBasket", catalystBasket);
+        tag.putBoolean("Economizer", economizer);
+        tag.putInt("Flue", flue.pack());
+        tag.put("CatalystInv", catalystInv.serializeNBT(registries));
+        tag.put("WasteTank", wasteTank.writeToNBT(registries, new CompoundTag()));
         if (lockedRecipe != null) {
             tag.putString("LockedRecipe", lockedRecipe.toString());
             tag.putString("LockedLabel", lockedLabel);
@@ -751,6 +941,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             for (BlockPos p : heatFeeds)
                 heatList.add(NbtUtils.writeBlockPos(p));
             tag.put("HeatFeeds", heatList);
+            tag.putInt("CatalystCycles", catalystCycles);
+            ListTag linkList = new ListTag();
+            for (BlockPos p : linkBuses)
+                linkList.add(NbtUtils.writeBlockPos(p));
+            tag.put("LinkBuses", linkList);
             tag.put("InputInv", inputInv.serializeNBT(registries));
             tag.put("OutputInv", outputInv.serializeNBT(registries));
             tag.put("FluidInA", fluidInA.writeToNBT(registries, new CompoundTag()));
@@ -787,12 +982,22 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         parallelBonus = tag.getInt("ParallelBonus");
         muffler = tag.getBoolean("Muffler");
         recipeLockHatch = tag.getBoolean("RecipeLockHatch");
+        laggingCount = tag.getInt("Lagging");
+        catalystBasket = tag.getBoolean("CatalystBasket");
+        economizer = tag.getBoolean("Economizer");
+        flue = SmokestackDraft.Draft.unpack(tag.getInt("Flue"));
+        catalystInv.deserializeNBT(registries, tag.getCompound("CatalystInv"));
+        wasteTank.readFromNBT(registries, tag.getCompound("WasteTank"));
         lockedRecipe = tag.contains("LockedRecipe") ? ResourceLocation.tryParse(tag.getString("LockedRecipe")) : null;
         lockedLabel = lockedRecipe == null ? "" : tag.getString("LockedLabel");
         if (!clientPacket) {
             heatFeeds.clear();
             for (Tag t : tag.getList("HeatFeeds", Tag.TAG_COMPOUND))
                 NbtUtils.readBlockPos((CompoundTag) t, "").ifPresent(heatFeeds::add);
+            catalystCycles = tag.getInt("CatalystCycles");
+            linkBuses.clear();
+            for (Tag t : tag.getList("LinkBuses", Tag.TAG_COMPOUND))
+                NbtUtils.readBlockPos((CompoundTag) t, "").ifPresent(linkBuses::add);
             inputInv.deserializeNBT(registries, tag.getCompound("InputInv"));
             outputInv.deserializeNBT(registries, tag.getCompound("OutputInv"));
             fluidInA.readFromNBT(registries, tag.getCompound("FluidInA"));

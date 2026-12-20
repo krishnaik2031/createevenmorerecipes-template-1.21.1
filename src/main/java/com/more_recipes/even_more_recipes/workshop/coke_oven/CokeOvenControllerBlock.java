@@ -4,6 +4,8 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -24,7 +26,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Coke Oven controller: the middle of the door face of the multiblock (see {@link CokeOvenStructure}). FACING is
@@ -93,24 +94,11 @@ public class CokeOvenControllerBlock extends HorizontalDirectionalBlock implemen
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
         withBlockEntityDo(level, pos, oven -> {
-            if (!takeAll(oven.outputInv, player))
-                takeAll(oven.inputInv, player);
+            if (!ItemStackLists.takeAll(oven.outputInv, player))
+                ItemStackLists.takeAll(oven.inputInv, player);
             oven.notifyUpdate();
         });
         return InteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     /** Re-check the structure soon after a neighbour changes. */

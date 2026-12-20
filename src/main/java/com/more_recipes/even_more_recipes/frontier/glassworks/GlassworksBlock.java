@@ -4,6 +4,8 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.simibubi.create.content.kinetics.base.HorizontalAxisKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -18,7 +20,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Glassworks and the Compressed Glassworks (see {@link GlassworksBlockEntity}): a casing turned by a shaft that
@@ -55,27 +56,14 @@ public class GlassworksBlock extends HorizontalAxisKineticBlock implements IBE<G
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
         withBlockEntityDo(level, pos, machine -> {
-            if (!takeAll(machine.outputInv, player))
-                takeAll(machine.inputInv, player);
+            if (!ItemStackLists.takeAll(machine.outputInv, player))
+                ItemStackLists.takeAll(machine.inputInv, player);
             machine.notifyUpdate();
         });
         return ItemInteractionResult.SUCCESS;
     }
 
     /** Moves an inventory into the player's; true if it held anything. */
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
-    }
-
     @Override
     public void updateEntityAfterFallOn(BlockGetter level, Entity entity) {
         super.updateEntityAfterFallOn(level, entity);
