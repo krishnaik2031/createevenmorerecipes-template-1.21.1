@@ -34,10 +34,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class Components {
 
-    /** A component: item id, its kind (`passive`, `active`) and the machine that makes it. */
+    /** A component: item id, its kind (`passive`, `active`, `mechanical`, `drive`, `fluid`) and the machine that makes it. */
     public record Part(String id, String kind, String machine) {}
 
-    public static final List<String> MACHINE_IDS = List.of("component_assembler", "precision_assembler");
+    public static final List<String> MACHINE_IDS = List.of("component_assembler", "precision_assembler", "vacuum_sealer");
 
     public static final List<Part> PARTS = List.of(
         new Part("resistor", "passive", "component_assembler"), new Part("capacitor", "passive", "component_assembler"),
@@ -45,7 +45,17 @@ public final class Components {
         new Part("fuse", "passive", "component_assembler"), new Part("bare_pcb", "passive", "component_assembler"),
         new Part("diode", "active", "precision_assembler"), new Part("transistor", "active", "precision_assembler"),
         new Part("led", "active", "precision_assembler"), new Part("piezo_element", "active", "precision_assembler"),
-        new Part("relay", "active", "precision_assembler"), new Part("circuit_board", "active", "precision_assembler"));
+        new Part("relay", "active", "precision_assembler"), new Part("circuit_board", "active", "precision_assembler"),
+        // chat 2: mechanical (Component Assembler), drive (Precision Assembler), fluid and heat (Vacuum Sealer)
+        new Part("escapement", "mechanical", "component_assembler"), new Part("cam", "mechanical", "component_assembler"),
+        new Part("ratchet", "mechanical", "component_assembler"), new Part("governor_weight", "mechanical", "component_assembler"),
+        new Part("clutch_plate", "mechanical", "component_assembler"),
+        new Part("planetary_gear_set", "drive", "precision_assembler"), new Part("servo_motor", "drive", "precision_assembler"),
+        new Part("stepper_motor", "drive", "precision_assembler"),
+        new Part("check_valve", "fluid", "vacuum_sealer"), new Part("diaphragm", "fluid", "vacuum_sealer"),
+        new Part("nozzle_tip", "fluid", "vacuum_sealer"), new Part("impeller", "fluid", "vacuum_sealer"),
+        new Part("filter_element", "fluid", "vacuum_sealer"), new Part("heating_element", "fluid", "vacuum_sealer"),
+        new Part("pressure_sensor", "fluid", "vacuum_sealer"));
 
     /** Every component (all chats add their kinds to this tag by generator). */
     public static final TagKey<Item> PARTS_TAG = TagKey.create(Registries.ITEM,
@@ -55,6 +65,9 @@ public final class Components {
         params -> new BitsRecipe(Components.COMPONENT_ASSEMBLY, params));
     public static final WorkshopRecipeType PRECISION_ASSEMBLY = WorkshopRecipeType.create("precision_assembly",
         params -> new BitsRecipe(Components.PRECISION_ASSEMBLY, params));
+
+    public static final WorkshopRecipeType VACUUM_SEALING = WorkshopRecipeType.create("vacuum_sealing",
+        params -> new BitsRecipe(Components.VACUUM_SEALING, params));
 
     /** Four input slots (a recipe takes up to four different inputs) and four output slots. */
     public static final MachineLayout LAYOUT = MachineLayout.items(4, 4);
@@ -69,6 +82,7 @@ public final class Components {
     static {
         machine("component_assembler", COMPONENT_ASSEMBLY, 6, MapColor.COLOR_ORANGE);
         machine("precision_assembler", PRECISION_ASSEMBLY, 10, MapColor.COLOR_LIGHT_BLUE);
+        machine("vacuum_sealer", VACUUM_SEALING, 8, MapColor.COLOR_GRAY);
         for (Part part : PARTS)
             ITEMS.put(part.id(), CreateEvenMoreRecipes.ITEMS.registerItem(part.id(), props -> new ComponentPartItem(props, part.machine())));
     }
@@ -89,7 +103,7 @@ public final class Components {
         return TYPES.get(machineId);
     }
 
-    /** Stress per RPM of a machine (6 Component Assembler, 10 Precision Assembler). */
+    /** Stress per RPM of a machine (6 Component Assembler, 10 Precision Assembler, 8 Vacuum Sealer). */
     public static double stressOf(String machineId) {
         return STRESS.get(machineId);
     }
