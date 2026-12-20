@@ -61,7 +61,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
- * Logistics II, chats 1 to 3; chat 4 (package tubes) is in {@code tube/PackageTubes} (chat 2 is the middle of this class: relabeler, scanner, locker, orders; chat 3 the end:
+ * Logistics II, chats 1 to 3; chat 4 (package tubes) is in {@code tube/PackageTubes}, chat 5 in {@code gateway/LogisticsGateways}
+ * (Network Gateway) and {@code cannon/PackageCannons} (Package Cannons, Landing Net) (chat 2 is the middle of this class: relabeler, scanner, locker, orders; chat 3 the end:
  * Fluid Packager, Tank Port, Tank Level Gauge, in {@code fluid/}). Chat 1: Priority Link and Reserve Link (Stock Links that are asked first / last), Stock Sensor (network
  * stock to redstone), Sorting Manifold (a one-block multi-filter splitter). The Switch Node and Balancer Node are
  * Logistics Nodes and live in {@code logistics_node/} ({@code LogisticsNodes.SWITCH_ITEM}, {@code BALANCER_ITEM}).
@@ -296,6 +297,8 @@ public final class Logistics2 {
     /** Called from the mod constructor; loading this class adds the entries above to the shared registers in time. */
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.init();
+        com.more_recipes.even_more_recipes.logistics2.gateway.LogisticsGateways.init();
+        com.more_recipes.even_more_recipes.logistics2.cannon.PackageCannons.init(modEventBus);
         COMPONENTS.register(modEventBus);
         DISPLAY_SOURCES.register(modEventBus);
     }
@@ -309,6 +312,8 @@ public final class Logistics2 {
         DisplaySource.BY_BLOCK.add(TANK_PORT.get(), TANK_LEVEL_SOURCE.get());
         DisplaySource.BY_BLOCK.add(TANK_LEVEL_GAUGE.get(), TANK_LEVEL_SOURCE.get());
         com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.commonSetup();
+        com.more_recipes.even_more_recipes.logistics2.gateway.LogisticsGateways.commonSetup();
+        com.more_recipes.even_more_recipes.logistics2.cannon.PackageCannons.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -319,6 +324,7 @@ public final class Logistics2 {
         ParcelLockerBlockEntity.registerLockerCapabilities(event, PARCEL_LOCKER_BE.get());
         FluidPackagerBlockEntity.registerFluidPackagerCapabilities(event, FLUID_PACKAGER_BE.get());
         TankPortBlockEntity.registerPortCapabilities(event, TANK_PORT_BE.get());
+        com.more_recipes.even_more_recipes.logistics2.cannon.PackageCannons.registerCapabilities(event);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -328,6 +334,8 @@ public final class Logistics2 {
             ADDRESS_RELABELER_ITEM, PACKAGE_SCANNER_ITEM, PARCEL_LOCKER_ITEM, ORDER_SLIP, ORDER_READER_ITEM, ORDER_REMOTE,
             FLUID_PACKAGER_ITEM, TANK_PORT_ITEM, TANK_LEVEL_GAUGE_ITEM));
         items.addAll(com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.tabItems());
+        items.add(com.more_recipes.even_more_recipes.logistics2.gateway.LogisticsGateways.GATEWAY_ITEM);
+        items.addAll(com.more_recipes.even_more_recipes.logistics2.cannon.PackageCannons.tabItems());
         return items;
     }
 }

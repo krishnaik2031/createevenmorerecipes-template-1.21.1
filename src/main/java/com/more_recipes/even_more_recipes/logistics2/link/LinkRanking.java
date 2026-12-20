@@ -16,11 +16,14 @@ import net.minecraft.world.level.block.state.BlockState;
  * <li>{@code LogisticsManager.findPackagersForRequest} picks one random link from each group of links on the same
  * inventory. {@link #pick} keeps that random choice but only among the best-ranked links of the group.</li>
  * </ul>
- * A plain Stock Link is rank 0. The rank never changes which items a link offers, only the order links are asked in.
+ * A plain Stock Link is rank 0; a Network Gateway's stand-in links are rank 2 (after Reserve Links). The rank never changes which items a link offers, only the order links are asked in.
  */
 public final class LinkRanking {
 
     public static int rank(LogisticallyLinkedBehaviour link) {
+        // A Network Gateway's stand-in for a link of another network: after everything the network holds itself.
+        if (link instanceof com.more_recipes.even_more_recipes.logistics2.gateway.GatewayLink)
+            return com.more_recipes.even_more_recipes.logistics2.gateway.GatewayLink.RANK;
         return link.blockEntity != null && link.blockEntity.getBlockState().getBlock() instanceof LinkRank r ? r.rank() : 0;
     }
 

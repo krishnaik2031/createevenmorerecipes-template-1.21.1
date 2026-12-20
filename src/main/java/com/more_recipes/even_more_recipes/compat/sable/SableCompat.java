@@ -35,6 +35,20 @@ public final class SableCompat {
     }
 
     /**
+     * The other way round from {@link #toFrameOf}: a point in the frame of the block at {@code anchor} (inside a
+     * sub-level's plot when the block is on one) as a global world point. Unchanged without Sable or off a sub-level.
+     */
+    public static Vec3 toGlobal(Level level, BlockPos anchor, Vec3 local) {
+        SubLevelAccess subLevel = SableCompanion.INSTANCE.getContaining(level, anchor);
+        return subLevel == null ? local : subLevel.logicalPose().transformPosition(local);
+    }
+
+    /** Whether the block at {@code pos} is on a Sable sub-level (always false without Sable). */
+    public static boolean onSubLevel(Level level, BlockPos pos) {
+        return SableCompanion.INSTANCE.getContaining(level, pos) != null;
+    }
+
+    /**
      * The angle in degrees (0 to 180) between {@code up}, a direction in the block's own frame, and world up, including the
      * rotation of the sub-level the block is on. Returns -1 when the block is not on a sub-level (Sable absent too), so the
      * caller falls back to the plain direction.

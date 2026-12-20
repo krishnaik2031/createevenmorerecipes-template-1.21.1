@@ -18,6 +18,7 @@ public final class Logistics2Client {
     /** Client mod construction, before models load. */
     public static void init() {
         ParcelLockerPartials.init();
+        com.more_recipes.even_more_recipes.logistics2.cannon.client.CannonClient.init();
     }
 
     /** Frog, tongue and package of the Parcel Locker (FrogportVisualMixin picks the recoloured parts). */
@@ -36,6 +37,7 @@ public final class Logistics2Client {
             .factory(PackagerVisual::new)
             .skipVanillaRender(be -> false)
             .apply();
+        com.more_recipes.even_more_recipes.logistics2.cannon.client.CannonClient.registerVisuals();
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -53,6 +55,7 @@ public final class Logistics2Client {
         event.registerBlockEntityRenderer(Logistics2.FLUID_PACKAGER_BE.get(), PackagerRenderer::new);
         event.registerBlockEntityRenderer(Logistics2.TANK_PORT_BE.get(), PackagerRenderer::new);
         event.registerBlockEntityRenderer(Logistics2.TANK_LEVEL_GAUGE_BE.get(), SmartBlockEntityRenderer::new);
+        com.more_recipes.even_more_recipes.logistics2.cannon.client.CannonClient.registerRenderers(event);
     }
 
     private Logistics2Client() {}
