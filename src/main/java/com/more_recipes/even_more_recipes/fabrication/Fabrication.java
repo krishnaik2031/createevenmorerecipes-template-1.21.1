@@ -35,6 +35,7 @@ public final class Fabrication {
         DieCasters.init();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.init();
         com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.init();
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.init(); // Bits & Bobs
         FabricationDisplaySources.init();
     }
 
@@ -53,6 +54,7 @@ public final class Fabrication {
         DieCasters.commonSetup();
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.commonSetup();
         com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.commonSetup();
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.commonSetup(); // Bits & Bobs (needs the Display Source above registered)
         FabricationDisplaySources.commonSetup();
     }
 
@@ -63,6 +65,7 @@ public final class Fabrication {
         DieCasters.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order, after the Industry's. */
@@ -74,6 +77,7 @@ public final class Fabrication {
         items.addAll(DieCasters.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fabrication.extruder.Extruders.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fabrication.sand_caster.SandCasters.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.bitsbobs.BitsBobs.tabItems());
         return items;
     }
 }
