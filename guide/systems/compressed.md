@@ -5,15 +5,15 @@
 - Compressed Spout / Item Drain: `21-24`, 0.6 KB
 - Compressed kinetic machines: `25-35`, 1.9 KB
 - Ultra Glue: `36-39`, 0.4 KB
-- Fluid Expansion Compressed machines (F10a): `40-45`, 1.0 KB
-- Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty): `46-49`, 0.5 KB
-  - Chat 2: the Workshop-base machines (26 machines): `59-60`, 0.1 KB
-  - Chat 3: Fluid Expansion, Oil Works, Fluids II, ore processing and one-offs (22 machines): `68-69`, 0.1 KB
-  - Chat 3b: Nature, Armory, Maintenance and Lubrication (26 machines): `79-80`, 0.1 KB
-  - Chat 4: Item Vacuum, multiblock controllers, JEI pages, Ponder, Ultra Glue (3 machines + 1 item): `90-91`, 0.1 KB
-    - Coke Oven and Blast Furnace controllers: `93-96`, 1.6 KB
-  - Chat 4b: the Fluid Expansion III twins (9 machines): `104-105`, 0.1 KB
-  - Chat 5c: the Cast Iron machines, Fortified Steel line (14 machines): `112-113`, 0.1 KB
+- Fluid Expansion Compressed machines (F10a): `40-47`, 1.5 KB
+- Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty): `48-51`, 0.5 KB
+  - Chat 2: the Workshop-base machines (26 machines): `61-62`, 0.1 KB
+  - Chat 3: Fluid Expansion, Oil Works, Fluids II, ore processing and one-offs (22 machines): `70-71`, 0.1 KB
+  - Chat 3b: Nature, Armory, Maintenance and Lubrication (26 machines): `81-82`, 0.1 KB
+  - Chat 4: Item Vacuum, multiblock controllers, JEI pages, Ponder, Ultra Glue (3 machines + 1 item): `92-93`, 0.1 KB
+    - Coke Oven and Blast Furnace controllers: `95-98`, 1.6 KB
+  - Chat 4b: the Fluid Expansion III twins (9 machines): `106-107`, 0.1 KB
+  - Chat 5c: the Cast Iron machines, Fortified Steel line (14 machines): `114-115`, 0.1 KB
 <!-- /contents -->
 
 Compressed Spout/Item Drain, compressed kinetic machines, the Supercompressed tier above them and Ultra Glue. Moved verbatim from CLAUDE.md's "Cross-file systems" section; keep it up to date when changing these systems.
@@ -42,6 +42,8 @@ Compressed Spout/Item Drain, compressed kinetic machines, the Supercompressed ti
 Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Electrolyzer and Polymerizer (`fluids/<machine>/`, Bronze / Cast Iron / Steel graded sheet block plus Thermal or Chemical Mechanism). 2x speed, 8x tanks, 8x stress on the kinetic ones, up to 16 runs on the Retort, Reactor and Electrolyzer. Details and numbers in `guide/systems/fluid-expansion.md` ("Machine tiers (F10)"); assets from `tools/fluids/gen_compressed_fluids.py`.
 
 Fluid Expansion III Compressed twins (chat 4: Hydro / Binary-Cycle Turbine, Redox Charger / Discharger, Heat Pump, Atmospheric Water Generator, Ozone Generator, Aquifer / Geothermal Well, Rain Barrel): 8x tanks, 8x throughput, 8x stress, same efficiency; `fluids3/Tiered`, `tools/fluids3/gen_fe3_tiers.py`; details in `guide/systems/fluid-expansion-3.md` ("Chat 4 as built"). Their Supercompressed siblings are in "Chat 4b" below (the Rain Barrel has none).
+
+Fluid Expansion IV Compressed gas beds (chat 5: Compressed Air Prepurifier, Compressed Noble Gas Adsorber): 8x tanks (32,000 mB), up to 8 batches per step, no stress (the beds have no shaft); `fluids4/air/GasBedBlock` implements `fluids3/Tiered`, `tools/fluids4/gen_fe4_tiers.py`. Their Supercompressed siblings (`SupercompressedMachines4b.AIR_PREPURIFIER`, `NOBLE_GAS_ADSORBER`, Blazesteel line, 128,000 mB, up to 24 batches) are two `AUTO` rows of `gen_supercompressed.py`; details in `guide/systems/fluid-expansion-4.md` ("Chat 5 as built").
 
 ## Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty)
 
@@ -103,7 +105,7 @@ A third tier: the upgrade of a Compressed machine that has no further tier of it
 
 ### Chat 4b: the Fluid Expansion III twins (9 machines)
 
-- **Where:** `supercompressed/SupercompressedMachines4b` (same `addNoArm` hooks as the others; none of these machines is a Mechanical Arm point). Blazesteel line (Steel-graded): Hydro Turbine, Binary-Cycle Turbine, Redox Discharger, Redox Charger, Heat Pump, Ozone Generator, Aquifer Well, Geothermal Well. Titanium line (Bronze-graded): Atmospheric Water Generator. The Rain Barrel has no Supercompressed version (the check does not ask for one).
+- **Where:** `supercompressed/SupercompressedMachines4b` (same `addNoArm` hooks as the others; none of these machines is a Mechanical Arm point). Blazesteel line (Steel-graded): Hydro Turbine, Binary-Cycle Turbine, Redox Discharger, Redox Charger, Heat Pump, Ozone Generator, Aquifer Well, Geothermal Well. Titanium line (Bronze-graded): Atmospheric Water Generator. The Rain Barrel has no Supercompressed version (the check does not ask for one). Chat 5 of Fluid Expansion IV adds the Supercompressed Air Prepurifier and Noble Gas Adsorber to this class (Blazesteel line, no stress; `SupercompressedMachines4b.all()` now lists 11).
 - **Tier plumbing:** the plain classes already read their tier from the block through `fluids3/Tiered`, now with `Tiered.tier(state)` (via `WorkshopMachines.tierOf`), `Tiered.scale(state)` (throughput: 1 / 8 / **24**) and the new `Tiered.tanks(state)` (1 / 8 / **32**); every block entity builds its tanks with `tanks` and its work with `scale`, and answers `compressionTier()` (goggles "Tier" line). The six block classes wrap `getBlockEntityType()` with `WorkshopMachines.typeOf`.
 - **Numbers (relative to the Compressed twin):** tanks 4x (128,000 mB; wells 256,000 mB), throughput 3x (1.5x speed times 2x batch, as everywhere else), stress 4x (mirrored by `SupercompressedMachines.commonSetup`, 32x the plain machine). Efficiency per stress is therefore a third worse than the Compressed twin, as for every Supercompressed machine. Generators register the plain capacity times `Tiered.SUPER_FLOW` (24): Hydro 3072 SU/RPM at 32 RPM (98,304 SU, 2400 mB/s in, 1800 out), Binary-Cycle 2304 SU/RPM at 64 RPM (480 mB/s brine or 384 steam), Redox Discharger 1680 SU/RPM at 64 RPM (2400 mB/s). Wells pump 4800 (aquifer) / 2880 (geothermal) mB/s at richness 1 and still share the one-per-chunk claim of the plain wells. Numbers in the lang text come from `gen_supercompressed.py` `AUTO`: change both.
 - **Assets:** the Compressed twins' gold frame (`tools/fluids3/gen_fe3_tiers.py`) sits just outside the generator's metal hue range, so `GOLD_FRAME` in `gen_supercompressed.py` maps its three exact colours onto the line's ramp (otherwise the Supercompressed textures would equal the Compressed ones).
