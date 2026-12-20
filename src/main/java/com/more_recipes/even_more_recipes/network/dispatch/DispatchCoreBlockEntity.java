@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.network.dispatch;
 
+import com.more_recipes.even_more_recipes.canister.CanisterItem;
+import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterStock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -135,7 +137,7 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
 
         List<DispatchPlanner.Goal<Item>> planned = new ArrayList<>();
         for (DispatchGoal goal : goals)
-            planned.add(new DispatchPlanner.Goal<>(goal.isEmpty() ? null : goal.stack().getItem(), goal.target()));
+            planned.add(new DispatchPlanner.Goal<>(goal.isEmpty() || goal.isFluid() ? null : goal.stack().getItem(), goal.target()));
 
         DispatchPlanner.Plan<Item> plan = DispatchPlanner.plan(planned, views, item -> stock.getOrDefault(item, 0));
         for (Map.Entry<String, Integer> entry : plan.demand().entrySet())
@@ -144,7 +146,9 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
         boolean changed = false;
         for (int i = 0; i < DispatchGoal.MAX_GOALS; i++) {
             DispatchPlanner.Result<Item> result = plan.results().get(i);
-            GoalStatus status = goals.get(i).isEmpty() ? GoalStatus.NONE
+            DispatchGoal goal = goals.get(i);
+            GoalStatus status = goal.isEmpty() ? GoalStatus.NONE
+                : goal.isFluid() ? fluidStatus(goal, summary)
                 : new GoalStatus(result.kind(), result.stock(), result.ports(),
                     result.missing() == null ? ItemStack.EMPTY : new ItemStack(result.missing()));
             if (!status.same(statuses.get(i))) {
@@ -154,6 +158,12 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
         }
         if (changed)
             sendData();
+    }
+
+    /** A fluid goal: buckets of its fluid in the network's canisters against the target. */
+    private static GoalStatus fluidStatus(DispatchGoal goal, InventorySummary summary) {
+        int buckets = CanisterStock.buckets(CanisterStock.amountOf(summary, CanisterItem.contents(goal.stack())));
+        return new GoalStatus(buckets >= goal.target() ? Kind.SATISFIED : Kind.LOW, buckets, 0, ItemStack.EMPTY);
     }
 
     /** A Production Port as the planner sees it. */
@@ -278,6 +288,7 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
             case MISSING -> Component.translatable("createevenmorerecipes.dispatch_core.status.missing",
                 status.missing().isEmpty() ? Component.literal("?") : status.missing().getHoverName());
             case NO_PORT -> Component.translatable("createevenmorerecipes.dispatch_core.status.no_port");
+            case LOW -> Component.translatable("createevenmorerecipes.dispatch_core.status.low");
         };
     }
 
@@ -287,6 +298,7 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
             case PRODUCING -> ChatFormatting.AQUA;
             case MISSING -> ChatFormatting.GOLD;
             case NO_PORT -> ChatFormatting.RED;
+            case LOW -> ChatFormatting.GOLD;
         };
     }
 
@@ -300,7 +312,7 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
                 continue;
             any = true;
             GoalStatus status = statuses.get(i);
-            tooltip.add(Component.literal("    ").append(goal.stack().getHoverName().copy().withStyle(ChatFormatting.WHITE))
+            tooltip.add(Component.literal("    ").append(goal.label().withStyle(ChatFormatting.WHITE))
                 .append(Component.literal(" " + status.stock() + " / " + goal.target()).withStyle(ChatFormatting.GRAY)));
             tooltip.add(Component.literal("      ").append(statusText(status).withStyle(colour(status.kind()))));
         }

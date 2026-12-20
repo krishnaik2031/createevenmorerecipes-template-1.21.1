@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.logistics2.sensor;
 import java.util.List;
 import java.util.UUID;
 
+import com.more_recipes.even_more_recipes.canister.CanisterItem;
+import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterStock;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import com.simibubi.create.content.logistics.packagerLink.LogisticsManager;
@@ -113,7 +115,11 @@ public class StockSensorBlockEntity extends SmartBlockEntity implements IHaveGog
 
     private void refresh() {
         InventorySummary summary = LogisticsManager.getSummaryOfNetwork(network, false);
-        int count = summary.getTotalOfMatching(filter::test);
+        ItemStack item = filter();
+        // A filled Canister as the filter counts buckets of its fluid over every canister, whatever the size.
+        int count = CanisterStock.isFilledCanister(item)
+            ? CanisterStock.buckets(CanisterStock.amountOf(summary, CanisterItem.contents(item)))
+            : summary.getTotalOfMatching(filter::test);
         int newSignal = mode().signal(count, thresholdValue());
         boolean changed = count != stock || newSignal != signal;
         stock = count;
@@ -153,6 +159,8 @@ public class StockSensorBlockEntity extends SmartBlockEntity implements IHaveGog
         tooltip.add(Component.literal("    ").append(Component.translatable("block.createevenmorerecipes.stock_sensor")));
         ItemStack item = filter();
         Component what = item.isEmpty() ? Component.translatable("createevenmorerecipes.stock_sensor.goggles.everything")
+            : CanisterStock.isFilledCanister(item)
+                ? Component.translatable("createevenmorerecipes.dispatch_core.fluid_goal", CanisterItem.contents(item).getHoverName())
             : item.getHoverName();
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.stock_sensor.goggles.stock",
             Component.literal(String.valueOf(stock)).withStyle(ChatFormatting.GOLD),

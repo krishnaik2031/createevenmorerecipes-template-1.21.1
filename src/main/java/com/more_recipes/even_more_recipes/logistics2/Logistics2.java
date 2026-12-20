@@ -9,6 +9,12 @@ import java.util.UUID;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.advanced_logistics.TooltipBlockItem;
+import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterPackagerBlock;
+import com.more_recipes.even_more_recipes.logistics2.fluid.FluidPackagerBlockEntity;
+import com.more_recipes.even_more_recipes.logistics2.fluid.TankDisplaySource;
+import com.more_recipes.even_more_recipes.logistics2.fluid.TankLevelGaugeBlock;
+import com.more_recipes.even_more_recipes.logistics2.fluid.TankLevelGaugeBlockEntity;
+import com.more_recipes.even_more_recipes.logistics2.fluid.TankPortBlockEntity;
 import com.more_recipes.even_more_recipes.logistics2.inline.InlineBlockEntity;
 import com.more_recipes.even_more_recipes.logistics2.link.RankedLinkBlock;
 import com.more_recipes.even_more_recipes.logistics2.locker.ParcelLockerBlock;
@@ -55,7 +61,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
- * Logistics II, chats 1 and 2 (chat 2 is the second half of this class: relabeler, scanner, locker, orders). Chat 1: Priority Link and Reserve Link (Stock Links that are asked first / last), Stock Sensor (network
+ * Logistics II, chats 1 to 3 (chat 2 is the middle of this class: relabeler, scanner, locker, orders; chat 3 the end:
+ * Fluid Packager, Tank Port, Tank Level Gauge, in {@code fluid/}). Chat 1: Priority Link and Reserve Link (Stock Links that are asked first / last), Stock Sensor (network
  * stock to redstone), Sorting Manifold (a one-block multi-filter splitter). The Switch Node and Balancer Node are
  * Logistics Nodes and live in {@code logistics_node/} ({@code LogisticsNodes.SWITCH_ITEM}, {@code BALANCER_ITEM}).
  * Notes: {@code guide/systems/logistics2.md}.
@@ -226,6 +233,59 @@ public final class Logistics2 {
                 (pos, state) -> new ParcelLockerBlockEntity(Logistics2.PARCEL_LOCKER_BE.get(), pos, state),
                 PARCEL_LOCKER.get()).build(null));
 
+    // ---- Chat 3: fluids on the package network (Canisters as the carrier) ----
+
+    // Fluid Packager: a packager on a tank that offers its fluid as filled Canisters.
+    public static final DeferredBlock<CanisterPackagerBlock> FLUID_PACKAGER = BLOCKS.registerBlock(
+        "fluid_packager",
+        props -> new CanisterPackagerBlock(props, () -> Logistics2.FLUID_PACKAGER_BE.get(), true),
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion().isRedstoneConductor((state, level, pos) -> false)
+            .mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.NETHERITE_BLOCK));
+
+    public static final DeferredItem<TooltipBlockItem> FLUID_PACKAGER_ITEM = ITEMS.registerItem(
+        "fluid_packager", props -> new TooltipBlockItem(FLUID_PACKAGER.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPackagerBlockEntity>> FLUID_PACKAGER_BE =
+        BLOCK_ENTITY_TYPES.register("fluid_packager",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new FluidPackagerBlockEntity(Logistics2.FLUID_PACKAGER_BE.get(), pos, state),
+                FLUID_PACKAGER.get()).build(null));
+
+    // Tank Port: empties received canisters into its tank and sends the empties back.
+    public static final DeferredBlock<CanisterPackagerBlock> TANK_PORT = BLOCKS.registerBlock(
+        "tank_port",
+        props -> new CanisterPackagerBlock(props, () -> Logistics2.TANK_PORT_BE.get(), false),
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion().isRedstoneConductor((state, level, pos) -> false)
+            .mapColor(MapColor.COLOR_ORANGE).sound(SoundType.NETHERITE_BLOCK));
+
+    public static final DeferredItem<TooltipBlockItem> TANK_PORT_ITEM = ITEMS.registerItem(
+        "tank_port", props -> new TooltipBlockItem(TANK_PORT.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TankPortBlockEntity>> TANK_PORT_BE =
+        BLOCK_ENTITY_TYPES.register("tank_port",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new TankPortBlockEntity(Logistics2.TANK_PORT_BE.get(), pos, state),
+                TANK_PORT.get()).build(null));
+
+    // Tank Level Gauge: redstone and a Display Source for a tank; orders an Order Slip while it is low.
+    public static final DeferredBlock<TankLevelGaugeBlock> TANK_LEVEL_GAUGE = BLOCKS.registerBlock(
+        "tank_level_gauge",
+        TankLevelGaugeBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().mapColor(MapColor.COLOR_LIGHT_BLUE)
+            .sound(SoundType.COPPER).lightLevel(state -> state.getValue(TankLevelGaugeBlock.POWERED) ? 5 : 0));
+
+    public static final DeferredItem<LogisticallyLinkedBlockItem> TANK_LEVEL_GAUGE_ITEM = ITEMS.registerItem(
+        "tank_level_gauge", props -> new LogisticallyLinkedBlockItem(TANK_LEVEL_GAUGE.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TankLevelGaugeBlockEntity>> TANK_LEVEL_GAUGE_BE =
+        BLOCK_ENTITY_TYPES.register("tank_level_gauge",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new TankLevelGaugeBlockEntity(Logistics2.TANK_LEVEL_GAUGE_BE.get(), pos, state),
+                TANK_LEVEL_GAUGE.get()).build(null));
+
+    public static final DeferredHolder<DisplaySource, TankDisplaySource> TANK_LEVEL_SOURCE =
+        DISPLAY_SOURCES.register("tank_level", TankDisplaySource::new);
+
     private Logistics2() {}
 
     /** Whether the item places a Priority Link or Reserve Link. */
@@ -244,6 +304,9 @@ public final class Logistics2 {
         DisplaySource.BY_BLOCK.add(STOCK_SENSOR.get(), STOCK_SENSOR_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_SCANNER.get(), PACKAGE_SCANNER_LAST_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_SCANNER.get(), PACKAGE_SCANNER_COUNT_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(FLUID_PACKAGER.get(), TANK_LEVEL_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(TANK_PORT.get(), TANK_LEVEL_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(TANK_LEVEL_GAUGE.get(), TANK_LEVEL_SOURCE.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -252,12 +315,15 @@ public final class Logistics2 {
         InlineBlockEntity.registerCapabilities(event, PACKAGE_SCANNER_BE.get());
         InlineBlockEntity.registerCapabilities(event, ORDER_READER_BE.get());
         ParcelLockerBlockEntity.registerLockerCapabilities(event, PARCEL_LOCKER_BE.get());
+        FluidPackagerBlockEntity.registerFluidPackagerCapabilities(event, FLUID_PACKAGER_BE.get());
+        TankPortBlockEntity.registerPortCapabilities(event, TANK_PORT_BE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(PRIORITY_LINK_ITEM, RESERVE_LINK_ITEM, STOCK_SENSOR_ITEM, SORTING_MANIFOLD_ITEM,
             com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes.SWITCH_ITEM,
             com.more_recipes.even_more_recipes.logistics_node.LogisticsNodes.BALANCER_ITEM,
-            ADDRESS_RELABELER_ITEM, PACKAGE_SCANNER_ITEM, PARCEL_LOCKER_ITEM, ORDER_SLIP, ORDER_READER_ITEM, ORDER_REMOTE);
+            ADDRESS_RELABELER_ITEM, PACKAGE_SCANNER_ITEM, PARCEL_LOCKER_ITEM, ORDER_SLIP, ORDER_READER_ITEM, ORDER_REMOTE,
+            FLUID_PACKAGER_ITEM, TANK_PORT_ITEM, TANK_LEVEL_GAUGE_ITEM);
     }
 }
