@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.revolution.cast_iron;
 import java.util.List;
 import java.util.Optional;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.revolution.RevolutionItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -49,20 +50,8 @@ public class BallMillBlockEntity extends KineticBlockEntity implements ManualMac
             sendData();
         }
     };
-    private final ItemStackHandler input = new ItemStackHandler(1) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(4) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(1, this);
+    private final ItemStackHandler output = new SyncedItemHandler(4, this);
     private final IItemHandler combined = new CombinedInvWrapper(media, input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

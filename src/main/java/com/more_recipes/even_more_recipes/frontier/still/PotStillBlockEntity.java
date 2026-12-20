@@ -33,6 +33,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.util.ThreeTankFluidHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -77,7 +78,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     public final FluidTank outputA;
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
-    private final IFluidHandler fluidHandler = new StillFluidHandler();
+    private final IFluidHandler fluidHandler;
     private final IItemHandler itemHandler = new StillItems();
 
     private float progress;
@@ -105,6 +106,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
         input = tank(capacity, true);
         outputA = tank(capacity, false);
         outputB = tank(capacity, false);
+        fluidHandler = new ThreeTankFluidHandler(input, outputA, outputB, this::isRecipeFluid);
         int outSlots = switch (tier) {
             case BASE -> OUTPUT_SLOTS;
             case CALLOY -> 12;
@@ -456,70 +458,6 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     }
 
     // ---- Capabilities -------------------------------------------------------------------------------------------
-
-    /** Three tanks: [0] input, [1] and [2] outputs. */
-    private class StillFluidHandler implements IFluidHandler {
-
-        private boolean accepts(FluidStack stack) {
-            if (stack.isEmpty())
-                return false;
-            if (!input.isEmpty())
-                return FluidStack.isSameFluidSameComponents(input.getFluid(), stack);
-            return isRecipeFluid(stack);
-        }
-
-        /** Input the Still can't use (no recipe takes it, e.g. after a reload) can be drained so it never jams. */
-        private boolean inputStuck() {
-            return !input.isEmpty() && !isRecipeFluid(input.getFluid());
-        }
-
-        @Override
-        public int getTanks() {
-            return 3;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? input.getFluid() : tank == 1 ? outputA.getFluid() : outputB.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return input.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && accepts(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return accepts(resource) ? input.fill(resource, action) : 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty())
-                return FluidStack.EMPTY;
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(resource, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(resource, action) : FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            for (FluidTank tank : new FluidTank[] {outputA, outputB}) {
-                FluidStack drained = tank.drain(maxDrain, action);
-                if (!drained.isEmpty())
-                    return drained;
-            }
-            return inputStuck() ? input.drain(maxDrain, action) : FluidStack.EMPTY;
-        }
-    }
 
     /** The output buffer: extract only. */
     private class StillItems implements IItemHandler {
