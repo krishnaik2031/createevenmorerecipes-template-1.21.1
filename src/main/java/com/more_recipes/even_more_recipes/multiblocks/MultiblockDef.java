@@ -112,6 +112,11 @@ public enum MultiblockDef {
         this.summary = summary;
     }
 
+    /** True when a Smokestack column on top of the shell speeds the structure up (the combustion and kiln structures). */
+    public boolean flueable() {
+        return !storageOnly && !generator && (needsHeat || tier == GrandTier.FRONTIER);
+    }
+
     public String controllerId() {
         return id + "_controller";
     }

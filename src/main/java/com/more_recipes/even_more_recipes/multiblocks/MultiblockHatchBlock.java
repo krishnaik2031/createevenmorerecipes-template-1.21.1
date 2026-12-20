@@ -54,6 +54,16 @@ public class MultiblockHatchBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             net.minecraft.world.phys.BlockHitResult hit) {
+        if (role == HatchRole.LINK_BUS && player.getMainHandItem().isEmpty()) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch) {
+                BlockPos target = hatch.linkTarget();
+                player.displayClientMessage(target == null
+                    ? net.minecraft.network.chat.Component.translatable("createevenmorerecipes.gm.link.none")
+                    : net.minecraft.network.chat.Component.translatable("createevenmorerecipes.gm.link.to",
+                        target.getX(), target.getY(), target.getZ()), true);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (role != HatchRole.RECIPE_LOCK || !player.getMainHandItem().isEmpty())
             return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch) {
