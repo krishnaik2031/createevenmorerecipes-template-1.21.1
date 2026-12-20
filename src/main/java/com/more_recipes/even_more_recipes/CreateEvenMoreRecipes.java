@@ -855,6 +855,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.commonSetup();
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
+            com.more_recipes.even_more_recipes.culinary.Culinary.commonSetup();
             com.more_recipes.even_more_recipes.transport.Transport.commonSetup();
             com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion.commonSetup();
             Hardware.commonSetup();

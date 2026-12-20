@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -17,10 +18,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 /**
- * Block of the Pressure Cooker and the Rendering Vat: a Workshop machine block (shaft from below) with a horizontal
+ * Block of the Pressure Cooker, the Rendering Vat and the Culinary kitchen stations: a Workshop machine block (shaft from below) with a horizontal
  * {@code facing}; the block against the back (opposite of facing) and the one above are the heat sources.
  */
-public class KitchenMachineBlock<BE extends HeatedKitchenBlockEntity<?>> extends WorkshopMachineBlock<BE> {
+public class KitchenMachineBlock<BE extends WorkshopMachineBlockEntity<?>> extends WorkshopMachineBlock<BE> {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 

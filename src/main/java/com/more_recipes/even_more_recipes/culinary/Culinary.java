@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.crops.Perennials;
 import com.more_recipes.even_more_recipes.culinary.eating.WellFed;
+import com.more_recipes.even_more_recipes.culinary.kitchen.Kitchen;
 import com.more_recipes.even_more_recipes.culinary.spices.Spices;
 
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +16,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 /**
  * Hub of the Culinary update ("A lot more foods and drinks"; guide {@code guide/systems/culinary.md}). One hook line per method
  * in {@code CreateEvenMoreRecipes}, one sub-holder per chat: chat 1 is the crops ({@link CulinaryCrops}, {@link Perennials}),
- * the Well Fed variety bonus ({@link WellFed}) and the spices ({@link Spices}).
+ * the Well Fed variety bonus ({@link WellFed}) and the spices ({@link Spices}); chat 2 is the bakery and kitchen ({@link Kitchen}).
  */
 public final class Culinary {
 
@@ -25,6 +26,12 @@ public final class Culinary {
         CulinaryCrops.init();
         Perennials.init();
         Spices.init();
+        Kitchen.init();
+    }
+
+    /** In {@code commonSetup}'s {@code enqueueWork}: stress values and Display Sources of the kitchen machines. */
+    public static void commonSetup() {
+        Kitchen.commonSetup();
     }
 
     public static void register(IEventBus modEventBus) {
@@ -34,12 +41,14 @@ public final class Culinary {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         Spices.registerCapabilities(event);
+        Kitchen.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>(CulinaryCrops.tabItems());
         items.addAll(Perennials.tabItems());
         items.addAll(Spices.tabItems());
+        items.addAll(Kitchen.tabItems());
         return items;
     }
 }
