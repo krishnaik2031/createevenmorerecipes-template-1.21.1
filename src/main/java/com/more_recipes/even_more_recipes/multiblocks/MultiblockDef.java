@@ -143,7 +143,12 @@ public enum MultiblockDef {
     // Fluid Expansion IV chat 4 (Glass, ceramics and fibre)
     FLOAT_GLASS_PLANT("float_glass_plant", "Float Glass Plant", GrandTier.STEEL,
         5, 4, 5, "float_glass_casing", 36, 150, 30, true, true, false, false,
-        "Heated, shaft-driven plant that floats Molten Glass into Float Panes and draws it into glass filament by the thousand.");
+        "Heated, shaft-driven plant that floats Molten Glass into Float Panes and draws it into glass filament by the thousand."),
+
+    // Culinary chat 5: the kitchen in bulk
+    FOOD_FACTORY("food_factory", "Food Factory", GrandTier.STEEL,
+        5, 4, 5, "food_factory_casing", 36, 120, 24, true, true, false, false,
+        "Heated, shaft-driven kitchen hall that bakes, fries, proofs, presses noodles, cooks sweets and steeps drinks in bulk: the same recipes and ratios as the single kitchen machines, up to four times a batch.");
 
     public final String id;
     public final String displayName;

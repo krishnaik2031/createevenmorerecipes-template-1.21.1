@@ -29,7 +29,12 @@ public class KitchenMachineBlock<BE extends WorkshopMachineBlockEntity<?>> exten
     private final Supplier<BlockEntityType<? extends BE>> beType;
 
     public KitchenMachineBlock(Properties properties, Class<BE> beClass, Supplier<BlockEntityType<? extends BE>> beType) {
-        super(properties, false);
+        this(properties, beClass, beType, false);
+    }
+
+    /** {@code compressed}: a Compressed or Supercompressed twin of a kitchen machine (Culinary chat 5). */
+    public KitchenMachineBlock(Properties properties, Class<BE> beClass, Supplier<BlockEntityType<? extends BE>> beType, boolean compressed) {
+        super(properties, compressed);
         this.beClass = beClass;
         this.beType = beType;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));

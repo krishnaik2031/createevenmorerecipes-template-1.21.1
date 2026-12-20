@@ -45,3 +45,44 @@ def processing(rtype, path, ingredients, results, time=None, heat=None):
     if time:
         data["processing_time"] = time
     recipe(path, data)
+
+
+def jid(i):
+    """Full id of an item or block."""
+    return i if ":" in i else mod(i)
+
+
+def build_advancements(tree, background=None):
+    """Writes `advancement/frontier2/<id>.json` for every entry of `tree` and returns their lang keys.
+    Entry: (id, parent or None, kind "own" | "place", items (str or list; the first is the icon), frame, title, description).
+    The root (parent None) gets `background`."""
+    out = MODID_DATA / "advancement/frontier2"
+    out.mkdir(parents=True, exist_ok=True)
+    lang = {}
+    for adv_id, parent, kind, items, frame, title, desc in tree:
+        items = items if isinstance(items, list) else [items]
+        crit = {}
+        for i in items:
+            if kind == "place":
+                crit[i] = {"trigger": "minecraft:placed_block", "conditions": {"location": [
+                    {"condition": "minecraft:block_state_property", "block": jid(i)}]}}
+            else:
+                crit[i] = {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": jid(i)}]}}
+        data = {
+            "display": {
+                "icon": {"id": jid(items[0])},
+                "title": {"translate": "advancements.%s.frontier2.%s.title" % (MOD, adv_id)},
+                "description": {"translate": "advancements.%s.frontier2.%s.description" % (MOD, adv_id)},
+                "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False,
+            },
+            "criteria": crit,
+            "requirements": [list(crit)],
+        }
+        if parent:
+            data["parent"] = "%s:frontier2/%s" % (MOD, parent)
+        elif background:
+            data["display"]["background"] = background
+        (out / ("%s.json" % adv_id)).write_text(json.dumps(data, indent=2) + "\n")
+        lang["advancements.%s.frontier2.%s.title" % (MOD, adv_id)] = title
+        lang["advancements.%s.frontier2.%s.description" % (MOD, adv_id)] = desc
+    return lang

@@ -20,8 +20,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "frontier"))
 sys.path.insert(0, str(HERE.parent / "workshop"))
-from f2_common import (ASSETS, DATA, MOD, MODID_DATA, append_tag, asset, fluid, fresult, item, item_tag, mod,  # noqa: E402
-                       processing, recipe, result, write_json, write_lang)
+from f2_common import (ASSETS, DATA, MOD, MODID_DATA, append_tag, asset, build_advancements, fluid, fresult, item,  # noqa: E402
+                       mod, processing, recipe, result, write_json, write_lang)
 from f2_table import FIBRE_CROPS  # noqa: E402
 import gen_tanning as tan  # noqa: E402
 from workshop_common import box, write_model  # noqa: E402
@@ -352,7 +352,7 @@ def recipes():
 
 def tags():
     ids = [mod(i) for i in ITEMS + MACHINES]
-    item_tag("frontier2_items", ids)
+    append_tag(MODID_DATA / "tags/item/frontier2_items.json", ids)  # chat 2 appends to the same tag
     plants = [mod(c[0] + "_plant") for c in FIBRE_CROPS]
     append_tag(DATA / "minecraft/tags/block/crops.json", plants)
     append_tag(DATA / "minecraft/tags/block/maintains_farmland.json", plants)
@@ -383,41 +383,8 @@ TREE = [
 ]
 
 
-def jid(i):
-    return i if ":" in i else mod(i)
-
-
 def advancements():
-    out = MODID_DATA / "advancement/frontier2"
-    out.mkdir(parents=True, exist_ok=True)
-    lang = {}
-    for adv_id, parent, kind, items, frame, title, desc in TREE:
-        items = items if isinstance(items, list) else [items]
-        crit = {}
-        for i in items:
-            if kind == "place":
-                crit[i] = {"trigger": "minecraft:placed_block", "conditions": {"location": [
-                    {"condition": "minecraft:block_state_property", "block": jid(i)}]}}
-            else:
-                crit[i] = {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": jid(i)}]}}
-        data = {
-            "display": {
-                "icon": {"id": jid(items[0])},
-                "title": {"translate": "advancements.%s.frontier2.%s.title" % (MOD, adv_id)},
-                "description": {"translate": "advancements.%s.frontier2.%s.description" % (MOD, adv_id)},
-                "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False,
-            },
-            "criteria": crit,
-            "requirements": [list(crit)],
-        }
-        if parent:
-            data["parent"] = "%s:frontier2/%s" % (MOD, parent)
-        else:
-            data["display"]["background"] = "minecraft:textures/block/jungle_planks.png"
-        (out / ("%s.json" % adv_id)).write_text(json.dumps(data, indent=2) + "\n")
-        lang["advancements.%s.frontier2.%s.title" % (MOD, adv_id)] = title
-        lang["advancements.%s.frontier2.%s.description" % (MOD, adv_id)] = desc
-    return lang
+    return build_advancements(TREE, "minecraft:textures/block/jungle_planks.png")
 
 
 # ---- Lang ----------------------------------------------------------------------------------------------------------------
@@ -451,7 +418,7 @@ def lang():
     tip(I + "retted_hemp", "Soaked hemp, ready for the _Spinning Wheel_: 2 give 3 _Hemp Twine_.")
     tip(I + "linen_thread", "Fine thread spun from flax. 3 weave into _Canvas_ in the Mechanical Loom.")
     tip(I + "hemp_twine", "Strong twine spun from hemp. 4 weave into 4 _Rope_ in the Mechanical Loom.")
-    tip(I + "wool_yarn", "Yarn spun from any wool: 1 wool gives 2. Cloth and clothes use it in a later update.")
+    tip(I + "wool_yarn", "Yarn spun from any wool: 1 wool gives 2. 3 weave into _Wool Cloth_ in the Mechanical Loom.")
 
     tip(B + "retting_tank", "Steeps _Flax_ and _Hemp_ in _Water_ until the fibre comes loose, and leaves _Retting Liquor_ behind.",
         ["When powered from below", "When pipes are attached", "When its output is full"],
@@ -481,7 +448,7 @@ def lang():
                                "2 Wool Yarn. The Mechanical Loom weaves 3 Linen Thread into Canvas and 4 Hemp Twine into 4 Rope.")
     L[K + "retted_fibre"] = "Soaked flax or hemp from the Retting Tank. Spin 2 of them into 3 thread or twine at the Spinning Wheel."
     L[K + "thread"] = ("Linen Thread (3 make a Canvas), Hemp Twine (4 make 4 Rope) and Wool Yarn (2 per wool) come from the Spinning Wheel. "
-                       "Yarn has no use yet: cloth and clothes come in a later update.")
+                       "The Mechanical Loom weaves 2 thread or 3 yarn into cloth.")
     L.update(advancements())
     return L
 
