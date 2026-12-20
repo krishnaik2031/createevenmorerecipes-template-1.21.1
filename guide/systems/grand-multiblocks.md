@@ -3,7 +3,7 @@
 Package `multiblocks/` (holder `GrandMultiblocks`, enum `MultiblockDef`, `MultiblockControllerBlock(Entity)`, `MultiblockHatchBlock(Entity)`, `KineticPortBlock(Entity)`, `StructureProjectorItem`, `HatchUpgradeItem`, `GrandDisplaySource`), client `multiblocks/client/GrandMultiblocksClient`, JEI `compat/jei/GrandMultiblockCategory` + `GrandMultiblockJEI`, generator `tools/multiblocks/gen_multiblocks.py`. Leaves `industry3/frame/` (`FrameTier`) completely untouched so Industry IV chat 7 can add its frame tiers without conflicts.
 
 ## Architecture
-- **Passive shells, single ticking controller:** the 16 wall/casing blocks (`MultiblockWallBlock`, plus translucent `greenhouse_frame_glass`) have NO `BlockEntity` and NO ticker. The 13 shared hatches (`MultiblockHatchBlock`, roles in `HatchRole`) also have NO ticker and forward item/fluid capabilities directly to the linked controller. Only the controller ticks (and only while forming or running).
+- **Passive shells, single ticking controller:** the 20 wall/casing blocks (`MultiblockWallBlock`, plus translucent `greenhouse_frame_glass`) have NO `BlockEntity` and NO ticker. The 13 shared hatches (`MultiblockHatchBlock`, roles in `HatchRole`) also have NO ticker and forward item/fluid capabilities directly to the linked controller. Only the controller ticks (and only while forming or running).
 - **Dirty-flag scanning:** controllers scan their exact 3D hollow shell on neighbour change, wrench right-click, `StructureProjectorItem` right-click, or a 20-tick lazy check while unformed. Once formed, hatches and `KineticPortBlock`s are linked and the best `HatchTier` multiplier is cached.
 - **Upgradeable shared hatches:** `gm_item_input_hatch`, `gm_item_output_hatch`, `gm_fluid_input_hatch`, `gm_fluid_output_hatch`, `gm_maintenance_hatch`, `gm_redstone_port`, `gm_kinetic_input_port`. Right-click any placed hatch/port with `steel_hatch_upgrade` (2x), `titanium_hatch_upgrade` (4x), `carbon_steel_hatch_upgrade` (6x) or `blazesteel_hatch_upgrade` (8x) to upgrade it in place without rebuilding the shell.
 - **Extras:** `structure_projector` (marks missing shell positions using `SableCompat.distanceSqr`), Maintenance Lubricant boost (+25% speed when Lubricant is in the maintenance tank), redstone throttle (1–14 slows, 15 pauses), comparator output (0–14 progress, fill % for `bulk_silo_complex`, 15 stalled), goggles readout, Display Source `grand_multiblock_controller`, JEI `grand_multiblock` category + info pages, advancements `advancement/multiblocks/`.
@@ -26,12 +26,19 @@ Package `multiblocks/` (holder `GrandMultiblocks`, enum `MultiblockDef`, `Multib
 - `addonSpeed()` multiplies Flue x Lagging x Catalyst and caps the product at `ADDON_SPEED_CAP` = 1.6. JEI info for each; lang `createevenmorerecipes.gm.link.*`.
 - Not tested in game: link transfer, steam production, flue count on a real column, visuals.
 
-## The 18 multiblocks
-- **Frontier (Pre-Bronze, no Bronze/Cast Iron/Steel/Thermal):** `charcoal_pit_mound` (3×3×3), `brick_lime_kiln` (3×4×3), `timber_dry_kiln` (3×3×5).
-- **Cast Iron:** `rotary_drum_kiln` (3×3×7), `cupola_melt_tower` (3×5×3, 1:1 scrap remelt), `hyperbolic_cooling_tower` (5×6×5), `bulk_silo_complex` (3×6×3, 54-slot bulk storage).
+## The 24 multiblocks
+- **Frontier (Pre-Bronze, no Bronze/Cast Iron/Steel/Thermal):** `charcoal_pit_mound` (3×3×3), `brick_lime_kiln` (3×4×3), `timber_dry_kiln` (3×3×5), `salt_pan_flats` (5×2×5), `rendering_shed` (3×3×5, heated), `pitch_kiln` (3×5×3, heated).
+- **Cast Iron:** `rotary_drum_kiln` (3×3×7), `cupola_melt_tower` (3×5×3, 1:1 scrap remelt), `hyperbolic_cooling_tower` (5×6×5), `bulk_silo_complex` (3×6×3, 54-slot bulk storage), `sawmill_hall` (3×4×7, kinetic), `boiler_house` (3×4×5, heated), `foundry_casting_floor` (7×2×5).
 - **Steel:** `vacuum_degassing_chamber` (3×4×3), `fractionation_column` (3×8×3), `electrolytic_tankhouse` (5×3×7), `greenhouse_dome` (7×5×7), `wastewater_basin` (5×2×7).
 - **Titanium:** `air_separation_plant` (5×7×5), `beneficiation_trommel` (3×3×7), `pressure_autoclave_vat` (3×5×3, Titanium, 1:1 Steel→Fortified Steel nitriding).
 - **Blazesteel:** `rotary_fusion_kiln` (5×4×9, Ultra/Superheated), `steam_turbine_hall` (3×4×9), `deep_core_rig` (5×9×5, **0 metal multiplication**: deep rock, slag, brine, crude traces only).
 
+## Frontier + Cast Iron structures (More Multiblocks, chat 3)
+- Six new `MultiblockDef`s, four new walls (`salt_pan_wall`, `tannery_wall`, `sawmill_hall_casing`, `foundry_floor_casing`, so `WALL_IDS` has 20), everything data-driven from `MultiblockDef` + `gen_multiblocks.py` (no new Java classes).
+- **Every recipe is the single machine's recipe scaled x4 with the same ratios** (nothing is multiplied): Salt Pan Flats = Evaporator (2 Salt per 1000 Seawater, 4 per 1000 Brine) but no fuel and 4000 mB at a time; Rendering Shed = Rendering Vat (bones, beef, pork, mutton, rotten flesh); Sawmill Hall = Sawmill (1 log -> 6 planks + 2 Sawdust, 8 wood types); Foundry Casting Floor = Sand Caster pours of Cast Iron products (pillar, checker plate, flange, bollard: 4 Casting Sand + 4x the metal). If a Sand Caster / Sawmill / Rendering number changes, change the structure recipe too.
+- **Pitch Kiln** trades half the charcoal for Tar (8 logs -> 4 Charcoal + 250 mB Tar; 8 spruce logs -> 400 mB). Tar otherwise needs a superheated Pot Still on Creosote, so the kiln is the early source.
+- **Steam fluid:** `createevenmorerecipes:steam` (row in `tools/fluids3/fe3_fluids.py`, gas, 400 K) did not exist before this chat, so the Economizer Hatch and the Pressure Cooker Boiler looked it up and silently produced nothing; both now work. **Boiler House**: Boiler Feedwater 1000 -> Steam 1000, Water 1000 -> Steam 800 (heated); Steam Turbine Hall and Hyperbolic Cooling Tower condense Steam 1000 -> Water 900, so the loop always loses water. The Turbine Hall has no Stress Unit output yet (it only condenses), so there is no energy loop.
+- Not tested in game: any of the new recipes, the fluid texture/tint of Steam, visuals.
+
 ## Generator
-`python3 tools/multiblocks/gen_multiblocks.py` writes all 44 blocks' textures, blockstates, models, loot tables, mineable tags, crafting recipes, `grand_multiblock` recipes, advancements, and lang keys (via `tools/lang_add.py`). Never hand-edit those files.
+`python3 tools/multiblocks/gen_multiblocks.py` writes all 54 blocks' textures, blockstates, models, loot tables, mineable tags, crafting recipes, `grand_multiblock` recipes, advancements, and lang keys (via `tools/lang_add.py`). Never hand-edit those files.

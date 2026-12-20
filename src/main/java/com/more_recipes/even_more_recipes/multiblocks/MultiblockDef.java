@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * All 18 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium and Blazesteel.
+ * All 24 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium and Blazesteel.
  * Each definition gives its distinct 3D silhouette dimensions, passive wall block id, minimum wall count,
  * and processing/storage/generator role.
  */
@@ -22,6 +22,15 @@ public enum MultiblockDef {
     TIMBER_DRY_KILN("timber_dry_kiln", "Timber Dry-Kiln Shed", GrandTier.FRONTIER,
         3, 3, 5, "slatted_timber_wall", 20, 160, 0, false, false, false, false,
         "Slatted timber shed for bulk drying logs, clay, mud bricks, kelp, and plant bundles."),
+    SALT_PAN_FLATS("salt_pan_flats", "Salt Pan Flats", GrandTier.FRONTIER,
+        5, 2, 5, "salt_pan_wall", 30, 1200, 0, false, false, false, false,
+        "Shallow open pans that bake Seawater and Brine into Salt under the sun, in bulk and without any fuel."),
+    RENDERING_SHED("rendering_shed", "Rendering Shed", GrandTier.FRONTIER,
+        3, 3, 5, "tannery_wall", 20, 200, 0, true, false, false, false,
+        "Heated tannery shed rendering bones, meat and rotten flesh into Tallow, Bone Meal and Leather in bulk."),
+    PITCH_KILN("pitch_kiln", "Pitch Kiln", GrandTier.FRONTIER,
+        3, 5, 3, "kiln_brick_wall", 22, 220, 0, true, false, false, false,
+        "Tall brick retort that cooks logs into Charcoal and Tar; spruce gives the most pitch."),
 
     // Tier 2 — Cast Iron & Brass (Mid Industrial)
     ROTARY_DRUM_KILN("rotary_drum_kiln", "Rotary Drum Kiln", GrandTier.CAST_IRON,
@@ -30,6 +39,15 @@ public enum MultiblockDef {
     CUPOLA_MELT_TOWER("cupola_melt_tower", "Cupola Melt Tower", GrandTier.CAST_IRON,
         3, 5, 3, "refractory_drum_casing", 22, 140, 0, true, false, false, false,
         "Tall Cast Iron shaft furnace for 1:1 early-metal scrap remelting and slag tapping."),
+    SAWMILL_HALL("sawmill_hall", "Sawmill Hall", GrandTier.CAST_IRON,
+        3, 4, 7, "sawmill_hall_casing", 36, 100, 16, false, true, false, false,
+        "Shaft-driven hall that saws logs into planks and sawdust by the stack."),
+    BOILER_HOUSE("boiler_house", "Boiler House", GrandTier.CAST_IRON,
+        3, 4, 5, "refractory_drum_casing", 28, 120, 0, true, false, false, false,
+        "Fired boiler hall turning Water or Boiler Feedwater into Steam for the Turbine Hall; some is always lost."),
+    FOUNDRY_CASTING_FLOOR("foundry_casting_floor", "Foundry Casting Floor", GrandTier.CAST_IRON,
+        7, 2, 5, "foundry_floor_casing", 40, 160, 0, false, false, false, false,
+        "Sand floor pouring Molten Cast Iron into Casting Sand in bulk, at exactly the Sand Caster's ratios."),
     HYPERBOLIC_COOLING_TOWER("hyperbolic_cooling_tower", "Hyperbolic Cooling Tower", GrandTier.CAST_IRON,
         5, 6, 5, "cooling_concrete_shell", 38, 100, 0, false, false, false, false,
         "Tapered concrete condenser tower turning Hot Water and Exhaust Steam back into Water and Brine."),
