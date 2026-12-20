@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The shared block entity of the Bits & Bobs machines (Washer Punch, Cold Header, Thread Roller, Wire Former): a
+ * The shared block entity of the Bits & Bobs machines (Washer Punch, Cold Header, ... Plating Barrel): a
  * Workshop-base machine turned by a shaft from below. One input slot takes the stock (a sheet or an ingot) and one run
  * turns one unit of it into a batch of small parts. Because one metal makes many forms, a <b>filter</b> on the top face
  * picks the product by the recipe's first result; with no filter the recipe that matches first by id runs.
@@ -38,14 +38,15 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class BitsMachineBlockEntity extends WorkshopMachineBlockEntity<BitsRecipe> {
 
-    public static final int INPUT_SLOTS = 2;
-    public static final MachineLayout LAYOUT = MachineLayout.items(INPUT_SLOTS, 6);
+    /** The default layout (two input slots, six output slots); the Kitting Bench has four input slots, see {@link BitsBobs#layoutOf}. */
+    public static final MachineLayout LAYOUT = MachineLayout.items(2, 6);
 
     private final WorkshopRecipeType recipeType;
     private FilteringBehaviour filtering;
 
-    public BitsMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, WorkshopRecipeType recipeType) {
-        super(type, pos, state, false, LAYOUT);
+    public BitsMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, WorkshopRecipeType recipeType,
+                                  MachineLayout layout) {
+        super(type, pos, state, false, layout);
         this.recipeType = recipeType;
     }
 
@@ -126,7 +127,7 @@ public class BitsMachineBlockEntity extends WorkshopMachineBlockEntity<BitsRecip
     /** Server: a click with stock fills the input slots. */
     public void insertFrom(Player player, InteractionHand hand) {
         ItemStack rest = player.getItemInHand(hand).copy();
-        for (int slot = 0; slot < INPUT_SLOTS && !rest.isEmpty(); slot++)
+        for (int slot = 0; slot < inputInv.getSlots() && !rest.isEmpty(); slot++)
             rest = itemHandler().insertItem(slot, rest, false);
         if (!player.isCreative())
             player.setItemInHand(hand, rest);

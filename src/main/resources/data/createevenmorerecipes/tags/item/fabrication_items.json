@@ -29,6 +29,11 @@
     "createevenmorerecipes:bearing_assembler",
     "createevenmorerecipes:sprocket_chain_drive",
     "createevenmorerecipes:titanium_sprocket_chain_drive",
-    "createevenmorerecipes:carbon_steel_sprocket_chain_drive"
+    "createevenmorerecipes:carbon_steel_sprocket_chain_drive",
+    "createevenmorerecipes:micro_moulder",
+    "createevenmorerecipes:kitting_bench",
+    "createevenmorerecipes:plating_barrel",
+    "createevenmorerecipes:parts_hopper",
+    "createevenmorerecipes:parts_cabinet"
   ]
 }

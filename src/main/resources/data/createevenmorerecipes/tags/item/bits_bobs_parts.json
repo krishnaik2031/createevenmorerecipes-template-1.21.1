@@ -175,6 +175,10 @@
     "createevenmorerecipes:steel_thrust_bearing",
     "createevenmorerecipes:stainless_steel_thrust_bearing",
     "createevenmorerecipes:titanium_thrust_bearing",
-    "createevenmorerecipes:carbon_steel_thrust_bearing"
+    "createevenmorerecipes:carbon_steel_thrust_bearing",
+    "createevenmorerecipes:o_ring",
+    "createevenmorerecipes:grommet",
+    "createevenmorerecipes:nylon_washer",
+    "createevenmorerecipes:cable_tie"
   ]
 }

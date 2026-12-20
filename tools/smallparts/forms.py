@@ -109,6 +109,81 @@ SPROCKET_DRIVES = [
 ]
 
 
+# ---- chat 3 ------------------------------------------------------------------------------------------------------------
+# Three more machines on the shared BitsMachine classes (no per-form yield ladder: they work in fixed recipes).
+MACHINES += [
+    dict(id="micro_moulder", type="micro_moulding", name="Micro Moulder", target=None, input="polymer", time=40, stress=6),
+    dict(id="kitting_bench", type="kitting", name="Kitting Bench", target=None, input="parts", time=60, stress=4),
+    dict(id="plating_barrel", type="plating", name="Plating Barrel", target=None, input="parts", time=100, stress=6),
+]
+
+# Soft parts (no metal), made only by the Micro Moulder: one id each, tag `c:<tag>`, in `bits_bobs_parts`. One run eats one
+# `input` item and makes `count` parts (non-metal: the metal rules do not apply, nothing turns them back into the polymer).
+SOFT = [
+    dict(id="o_ring", tag="o_rings", name="O-Ring", input="createevenmorerecipes:rubber", count=12, time=40,
+         look="a thick black rubber ring seen face-on with a round hole in the middle and one bright highlight"),
+    dict(id="grommet", tag="grommets", name="Grommet", input="createevenmorerecipes:rubber", count=8, time=40,
+         look="a rubber grommet: a ring with a flared rim on the top and a groove round its waist"),
+    dict(id="nylon_washer", tag="nylon_washers", name="Nylon Washer", input="createevenmorerecipes:plastic_sheet", count=24,
+         time=60, look="a flat cream-white plastic ring seen face-on"),
+    dict(id="cable_tie", tag="cable_ties", name="Cable Tie", input="createevenmorerecipes:polyethylene_pellets", count=16,
+         time=40, look="a white zip tie: a long ribbed strap with a small square head at one end, bent into a loose curve"),
+]
+
+# Packs (the Kitting Bench): a bundle of parts crafted into one item that the later recipes of the update take. Each input is
+# (tag key, metal id or None for a soft part, count); at most four different inputs (the bench has four slots) and at most
+# 16 items in all. `grade`: standard = iron / brass-class parts, heavy = steel / titanium parts.
+PACKS = [
+    dict(id="fastener_pack", name="Fastener Pack", kind="fastener", grade="standard", time=60,
+         inputs=[("washers", "iron", 4), ("screws", "iron", 4), ("hex_nuts", "iron", 4)]),
+    dict(id="heavy_fastener_pack", name="Heavy Fastener Pack", kind="fastener", grade="heavy", time=80,
+         inputs=[("lock_washers", "steel", 4), ("screws", "steel", 4), ("hex_nuts", "steel", 4), ("blind_rivets", "steel", 2)]),
+    dict(id="bearing_pack", name="Bearing Pack", kind="bearing", grade="standard", time=60,
+         inputs=[("roller_bearings", "iron", 3), ("thrust_bearings", "iron", 3), ("collars", "iron", 2)]),
+    dict(id="heavy_bearing_pack", name="Heavy Bearing Pack", kind="bearing", grade="heavy", time=80,
+         inputs=[("roller_bearings", "steel", 3), ("thrust_bearings", "titanium", 3), ("collars", "steel", 2)]),
+    dict(id="seal_pack", name="Seal Pack", kind="seal", grade="standard", time=60,
+         inputs=[("o_rings", None, 4), ("grommets", None, 4), ("piston_rings", "iron", 2)]),
+    dict(id="heavy_seal_pack", name="Heavy Seal Pack", kind="seal", grade="heavy", time=80,
+         inputs=[("o_rings", None, 4), ("grommets", None, 4), ("piston_rings", "steel", 2), ("collars", "steel", 2)]),
+    dict(id="drive_pack", name="Drive Pack", kind="drive", grade="standard", time=60,
+         inputs=[("helical_gears", "iron", 2), ("sprockets", "iron", 2), ("racks", "iron", 2)]),
+    dict(id="heavy_drive_pack", name="Heavy Drive Pack", kind="drive", grade="heavy", time=80,
+         inputs=[("bevel_gears", "steel", 2), ("worm_gears", "steel", 2), ("sprockets", "titanium", 2)]),
+]
+
+# Plating (the Plating Barrel): 8 parts of one form + 1 zinc nugget -> the same 8 parts with the `plated` component (resists
+# corrosion; a plated Ferrule or Collar armours a pipe or tank). Metals that corrode only; stainless steel, bronze and
+# titanium are already resistant.
+PLATING_FORMS = ["ferrule", "collar", "washer", "lock_washer", "screw", "hex_nut", "blind_rivet", "stud"]
+PLATING_METALS = ["iron", "brass", "cast_iron", "steel", "carbon_steel"]
+PLATING_BATCH = 8
+
+# Kegs: 9 parts <-> 1 plain block, for every form in these metals and for every soft part (`<metal>_<form>_keg`, `<soft>_keg`).
+KEG_METALS = ["iron", "steel"]
+
+
+def metal_by_id(mid):
+    return next(m for m in METALS if m["id"] == mid)
+
+
+def form_by_tag(tag):
+    return next(f for f in FORMS if f["tag"] == tag)
+
+
+def keg_ids():
+    """Every keg block id with (part id, name, metal-or-None, form-or-soft dict)."""
+    out = []
+    for form in FORMS:
+        for mid in KEG_METALS:
+            metal = metal_by_id(mid)
+            out.append(dict(id="%s_%s_keg" % (mid, form["id"]), part=part_id(metal, form), metal=metal, form=form,
+                            name="%s %s Keg" % (metal["name"], form["name"])))
+    for soft in SOFT:
+        out.append(dict(id="%s_keg" % soft["id"], part=soft["id"], metal=None, form=soft, name="%s Keg" % soft["name"]))
+    return out
+
+
 def part_id(metal, form):
     return "%s_%s" % (metal["id"], form["id"])
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bits & Bobs machine assets (stdlib): block / rotor / item models, blockstates, item models and loot tables of the Bits & Bobs machines (chat 1: four, chat 2: three). No new PNGs: the models borrow Create's casings and this mod's sheet-block textures.
+"""Bits & Bobs machine assets (stdlib): block / rotor / item models, blockstates, item models and loot tables of the Bits & Bobs machines (chat 1: four, chat 2: three, chat 3: three). No new PNGs: the models borrow Create's casings and this mod's sheet-block textures.
 
 Run from the repo root:  python3 tools/smallparts/gen_smallparts_assets.py   (a rerun changes nothing)
 Writes models/block/bitsbobs/<id>/{block,rotor,item}.json, models/item/<id>.json, blockstates/<id>.json,
@@ -29,6 +29,10 @@ LOOK = {
     "gear_shaper": (MOD + ":block/steel_casing", MOD + ":block/steel_sheet_block", "hob"),
     "ring_roller": (MOD + ":block/cast_iron_casing", MOD + ":block/cast_iron_sheet_block", "ring"),
     "bearing_assembler": (MOD + ":block/steel_casing", MOD + ":block/stainless_steel_sheet_block", "carousel"),
+    # chat 3
+    "micro_moulder": ("create:block/brass_casing", MOD + ":block/stainless_steel_sheet_block", "cam"),
+    "kitting_bench": ("create:block/brass_casing", MOD + ":block/brass_sheet_block", "carousel"),
+    "plating_barrel": (MOD + ":block/cast_iron_casing", MOD + ":block/copper_sheet_block", "ring"),
 }
 
 

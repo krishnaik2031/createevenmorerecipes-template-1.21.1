@@ -7,7 +7,13 @@ Reads tools/smallparts/forms.py (metals, forms, machines, baselines). Writes (ne
   recipe/<machine type>/<metal>_<form>.json    punching, cold_heading, thread_rolling, wire_forming,
                                                gear_shaping, ring_rolling, bearing_assembly (one run: 1 sheet or 1
                                                ingot -> a batch of parts)
-  tags/item/bits_bobs_parts.json               every part
+  recipe/micro_moulding/<soft>.json            chat 3: one rubber / plastic item -> a batch of soft parts (Micro Moulder)
+  recipe/kitting/<pack>.json                   chat 3: 8 packs, each a bundle of parts (Kitting Bench)
+  recipe/plating/<metal>_<form>.json           chat 3: 8 parts + 1 zinc nugget -> 8 `plated` parts (Plating Barrel)
+  recipe/crafting/bitsbobs/storage/*.json      chat 3: 9 parts <-> 1 keg
+  assets/.../bitsbobs/catalog.json             chat 3: the JEI catalog (one entry per form / soft part)
+  tags/item/bits_bobs_parts.json               every part (soft parts included)
+  tags/item/bits_bobs_packs.json               the eight packs
   data/c/tags/item/<tag>/<metal>.json, data/c/tags/item/<tag>.json (aggregate)
   tags/item/gated/<tag>/<metal>.json           for the gated metals only
 Checks (exit 1 on a violation):
@@ -51,6 +57,13 @@ def stock_tag(metal, kind):
     return "%s:gated/%s/%s" % (MOD, group, metal["id"]) if metal["gated"] else "c:%s/%s" % (group, metal["id"])
 
 
+def part_tag(form, metal):
+    """The recipe input tag of a part: gated for a gated metal, `c:` otherwise, `c:<tag>` for a soft part (metal None)."""
+    if metal is None:
+        return "c:%s" % form["tag"]
+    return "%s:gated/%s/%s" % (MOD, form["tag"], metal["id"]) if metal["gated"] else "c:%s/%s" % (form["tag"], metal["id"])
+
+
 def recipe(metal, form):
     machine = forms.machine_of(form)
     return {
@@ -59,6 +72,64 @@ def recipe(metal, form):
         "ingredients": [{"tag": stock_tag(metal, machine["input"])}],
         "results": [{"id": "%s:%s" % (MOD, forms.part_id(metal, form)), "count": forms.per_run(form)}],
     }
+
+
+ASSETS = ROOT / "src/main/resources/assets" / MOD
+PLATED = "%s:plated" % MOD
+
+
+def soft_recipe(soft):
+    return {"type": "%s:micro_moulding" % MOD, "processing_time": soft["time"],
+            "ingredients": [{"item": soft["input"]}],
+            "results": [{"id": "%s:%s" % (MOD, soft["id"]), "count": soft["count"]}]}
+
+
+def pack_recipe(pack):
+    ingredients = []
+    for tag, metal, count in pack["inputs"]:
+        form = next((f for f in forms.FORMS if f["tag"] == tag), None) or next(f for f in forms.SOFT if f["tag"] == tag)
+        ingredients += [{"tag": part_tag(form, forms.metal_by_id(metal) if metal else None)}] * count
+    return {"type": "%s:kitting" % MOD, "processing_time": pack["time"], "ingredients": ingredients,
+            "results": [{"id": "%s:%s" % (MOD, pack["id"]), "count": 1}]}
+
+
+def plating_recipe(metal, form):
+    ingredients = [{"tag": part_tag(form, metal)}] * forms.PLATING_BATCH + [{"tag": "c:nuggets/zinc"}]
+    return {"type": "%s:plating" % MOD, "processing_time": 100, "ingredients": ingredients,
+            "results": [{"id": "%s:%s" % (MOD, forms.part_id(metal, form)), "count": forms.PLATING_BATCH,
+                         "components": {PLATED: True}}]}
+
+
+def keg_recipes(files):
+    for keg in forms.keg_ids():
+        form, metal = keg["form"], keg["metal"]
+        part = "%s:%s" % (MOD, keg["part"])
+        block = "%s:%s" % (MOD, keg["id"])
+        tag = part_tag(form, metal)
+        files[RECIPES / "crafting/bitsbobs/storage" / (keg["id"] + ".json")] = {
+            "type": "minecraft:crafting_shapeless", "category": "building",
+            "ingredients": [{"tag": tag}] * 9, "result": {"id": block, "count": 1}}
+        files[RECIPES / "crafting/bitsbobs/storage" / (keg["id"] + "_unpack.json")] = {
+            "type": "minecraft:crafting_shapeless", "category": "misc",
+            "ingredients": [{"item": block}], "result": {"id": part, "count": 9}}
+
+
+def catalog():
+    entries = []
+    for form in forms.FORMS:
+        machine = forms.machine_of(form)
+        n = forms.per_run(form)
+        entries.append({
+            "id": form["id"], "name": form["name"], "machine": machine["id"], "input": machine["input"],
+            "per_run": n, "time": machine["time"], "baseline": form["baseline"],
+            "ratio": round(n * form["baseline"] / 9, 3), "target": machine["target"],
+            "stocks": [stock_tag(m, machine["input"]) for m in forms.METALS],
+            "parts": ["%s:%s" % (MOD, forms.part_id(m, form)) for m in forms.METALS]})
+    for soft in forms.SOFT:
+        entries.append({"id": soft["id"], "name": soft["name"], "machine": "micro_moulder", "input": "polymer",
+                        "per_run": soft["count"], "time": soft["time"], "stocks": [soft["input"]],
+                        "parts": ["%s:%s" % (MOD, soft["id"])]})
+    return {"entries": entries}
 
 
 def wanted_files():
@@ -75,7 +146,22 @@ def wanted_files():
                 files[DATA / MOD / "tags/item/gated" / form["tag"] / (metal["id"] + ".json")] = {"values": [pid]}
         files[DATA / "c/tags/item" / (form["tag"] + ".json")] = {
             "values": ["#c:%s/%s" % (form["tag"], metal["id"]) for metal in forms.METALS]}
+    for soft in forms.SOFT:
+        pid = "%s:%s" % (MOD, soft["id"])
+        all_ids.append(pid)
+        files[RECIPES / "micro_moulding" / (soft["id"] + ".json")] = soft_recipe(soft)
+        files[DATA / "c/tags/item" / (soft["tag"] + ".json")] = {"values": [pid]}
+    for pack in forms.PACKS:
+        files[RECIPES / "kitting" / (pack["id"] + ".json")] = pack_recipe(pack)
+    for form_id in forms.PLATING_FORMS:
+        form = next(f for f in forms.FORMS if f["id"] == form_id)
+        for mid in forms.PLATING_METALS:
+            metal = forms.metal_by_id(mid)
+            files[RECIPES / "plating" / (forms.part_id(metal, form) + ".json")] = plating_recipe(metal, form)
+    keg_recipes(files)
     files[DATA / MOD / "tags/item/bits_bobs_parts.json"] = {"values": all_ids}
+    files[DATA / MOD / "tags/item/bits_bobs_packs.json"] = {"values": ["%s:%s" % (MOD, p["id"]) for p in forms.PACKS]}
+    files[ASSETS / "bitsbobs/catalog.json"] = catalog()
     return files
 
 
@@ -85,6 +171,8 @@ def check(files):
     tags = {"c:%s/%s" % (f["tag"], m["id"]) for f in forms.FORMS for m in forms.METALS}
     tags |= {"%s:gated/%s/%s" % (MOD, f["tag"], m["id"]) for f in forms.FORMS for m in forms.METALS}
     tags |= {"c:" + f["tag"] for f in forms.FORMS}
+    part_ids |= {"%s:%s" % (MOD, f["id"]) for f in forms.SOFT}
+    tags |= {"c:" + f["tag"] for f in forms.SOFT}
     tags.add("%s:bits_bobs_parts" % MOD)
     for form in forms.FORMS:
         machine = forms.machine_of(form)
@@ -95,12 +183,35 @@ def check(files):
         if not 1 <= n <= 64:
             errors.append("BATCH %s: %d parts per run does not fit a stack" % (form["id"], n))
     for path, data in files.items():
-        if "recipe" in path.parts:
+        if "recipe" in path.parts and path.parent.name in ("micro_moulding", "kitting", "plating"):
+            kind = path.parent.name
+            if len(data["results"]) != 1:
+                errors.append("SHAPE %s" % path.name)
+            if kind == "micro_moulding" and (len(data["ingredients"]) != 1 or data["results"][0]["count"] > 64):
+                errors.append("SHAPE %s" % path.name)
+            if kind == "kitting":
+                distinct = {json.dumps(i, sort_keys=True) for i in data["ingredients"]}
+                if len(distinct) > 4 or len(data["ingredients"]) > 16:
+                    errors.append("PACK %s: at most 4 different inputs and 16 items" % path.name)
+            if kind == "plating":
+                parts = [i for i in data["ingredients"] if i["tag"] != "c:nuggets/zinc"]
+                if len(parts) != data["results"][0]["count"] or len(data["ingredients"]) != len(parts) + 1:
+                    errors.append("PLATING %s: parts in must equal parts out, one zinc nugget" % path.name)
+            for ing in data["ingredients"]:
+                tag = ing.get("tag", "")
+                if tag.startswith("c:") and any(tag.endswith("/" + m["id"]) and m["gated"] for m in forms.METALS):
+                    errors.append("GATE %s uses %s" % (path.name, tag))
+        elif "recipe" in path.parts and "crafting" not in path.parts:
             if len(data["ingredients"]) != 1 or len(data["results"]) != 1:
                 errors.append("SHAPE %s" % path.name)
             tag = data["ingredients"][0]["tag"]
             if tag.startswith("c:") and any(tag.endswith("/" + m["id"]) and m["gated"] for m in forms.METALS):
                 errors.append("GATE %s uses %s" % (path.name, tag))
+        elif "recipe" in path.parts:
+            for ing in data["ingredients"] if isinstance(data.get("ingredients"), list) else []:
+                tag = ing.get("tag", "") if isinstance(ing, dict) else ""
+                if tag.startswith("c:") and any(tag.endswith("/" + m["id"]) and m["gated"] for m in forms.METALS):
+                    errors.append("GATE %s uses %s" % (path.name, tag))
     own_dirs = {m["type"] for m in forms.MACHINES}
     for path in sorted(RECIPES.rglob("*.json")):
         rel = path.relative_to(RECIPES)
@@ -132,6 +243,11 @@ def main():
                 for path in base.glob("*.json"):
                     if path not in keep:
                         path.unlink()
+    storage = RECIPES / "crafting/bitsbobs/storage"
+    if storage.is_dir():
+        for path in storage.glob("*.json"):
+            if path not in keep:
+                path.unlink()
     errors = check(files)
     for e in errors:
         print(e)
