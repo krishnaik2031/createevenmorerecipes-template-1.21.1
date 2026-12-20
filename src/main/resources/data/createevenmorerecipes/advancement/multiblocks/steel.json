@@ -25,7 +25,9 @@
               "createevenmorerecipes:fractionation_column_controller",
               "createevenmorerecipes:electrolytic_tankhouse_controller",
               "createevenmorerecipes:greenhouse_dome_controller",
-              "createevenmorerecipes:wastewater_basin_controller"
+              "createevenmorerecipes:wastewater_basin_controller",
+              "createevenmorerecipes:desalination_plant_controller",
+              "createevenmorerecipes:polymerization_reactor_controller"
             ]
           }
         ]

@@ -30,8 +30,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Registry holder for the Grand Multiblocks system: 24 distinct 3D multiblock controllers,
- * 20 passive wall/casing blocks (one of them the Lagging Panel), 13 shared upgradeable hatches, 1 Kinetic Port, 4 Hatch Upgrade Kits,
+ * Registry holder for the Grand Multiblocks system: 29 distinct 3D multiblock controllers,
+ * 25 passive wall/casing blocks (one of them the Lagging Panel), 13 shared upgradeable hatches, 1 Kinetic Port, 4 Hatch Upgrade Kits,
  * the Structure Projector, the {@code grand_multiblock} recipe type, and the Display Source.
  */
 public final class GrandMultiblocks {
@@ -88,11 +88,16 @@ public final class GrandMultiblocks {
         "salt_pan_wall",
         "tannery_wall",
         "sawmill_hall_casing",
-        "foundry_floor_casing"
+        "foundry_floor_casing",
+        "desalination_casing",
+        "polymer_reactor_casing",
+        "synthesis_loop_casing",
+        "cleanroom_panel",
+        "plasma_vitrifier_casing"
     };
 
     static {
-        // 20 passive wall/casing blocks (no BlockEntity, no ticker)
+        // 25 passive wall/casing blocks (no BlockEntity, no ticker)
         for (String wallId : WALL_IDS) {
             DeferredBlock<Block> wall;
             if (wallId.equals("greenhouse_frame_glass")) {
@@ -157,7 +162,7 @@ public final class GrandMultiblocks {
                 (pos, state) -> new KineticPortBlockEntity(GrandMultiblocks.KINETIC_PORT_BE.get(), pos, state),
                 KINETIC_PORT.get()).build(null));
 
-        // 24 controllers
+        // 29 controllers
         for (MultiblockDef def : MultiblockDef.values()) {
             DeferredBlock<MultiblockControllerBlock> ctrl = CreateEvenMoreRecipes.BLOCKS.registerBlock(
                 def.controllerId(),
