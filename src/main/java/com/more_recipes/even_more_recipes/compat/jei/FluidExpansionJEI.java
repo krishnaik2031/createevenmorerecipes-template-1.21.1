@@ -70,6 +70,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.oilworks.OilWorksJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids2.FluidExpansion2JEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids3.FluidExpansion3JEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.culinary.CulinaryJEI.register(registration);
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

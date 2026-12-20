@@ -90,7 +90,11 @@ FLUID_BLOCKS = (
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
-NO_ITEM = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", "coffee_bush", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS}
+# Culinary: the planted block of every crop has no item (its seed or cuttings place it).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
+from culinary_table import CROPS as CULINARY_CROPS, PERENNIALS as CULINARY_PERENNIALS  # noqa: E402
+CULINARY_PLANTS = {c[0] + "_plant" for c in CULINARY_CROPS} | {p[0] for p in CULINARY_PERENNIALS}
+NO_ITEM = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", "coffee_bush", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS, *CULINARY_PLANTS}
 NO_LOOT = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
 
 
