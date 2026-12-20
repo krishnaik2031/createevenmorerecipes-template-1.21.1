@@ -312,6 +312,61 @@
           }
         ]
       }
+    },
+    "siemens_reactor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_siemens_reactor_body"
+          }
+        ]
+      }
+    },
+    "photoresist_coater": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_photoresist_coater_body"
+          }
+        ]
+      }
+    },
+    "lithography_cell": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_lithography_cell_body"
+          }
+        ]
+      }
+    },
+    "doping_chamber": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_doping_chamber_body"
+          }
+        ]
+      }
+    },
+    "wet_etch_bench": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_wet_etch_bench_body"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -342,7 +397,12 @@
       "chlor_alkali_hall",
       "oil_expeller",
       "transesterifier",
-      "bioplastic_polymerizer"
+      "bioplastic_polymerizer",
+      "siemens_reactor",
+      "photoresist_coater",
+      "lithography_cell",
+      "doping_chamber",
+      "wet_etch_bench"
     ]
   ]
 }

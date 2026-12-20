@@ -107,6 +107,8 @@
     "createevenmorerecipes:crude_glycerin",
     "createevenmorerecipes:flowing_crude_glycerin",
     "createevenmorerecipes:stillage",
-    "createevenmorerecipes:flowing_stillage"
+    "createevenmorerecipes:flowing_stillage",
+    "createevenmorerecipes:photoresist",
+    "createevenmorerecipes:flowing_photoresist"
   ]
 }
