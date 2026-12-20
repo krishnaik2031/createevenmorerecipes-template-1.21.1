@@ -6,7 +6,7 @@
 - Compressed kinetic machines: `25-35`, 1.9 KB
 - Ultra Glue: `36-39`, 0.4 KB
 - Fluid Expansion Compressed machines (F10a): `40-45`, 1.0 KB
-- Supercompressed tier (chats 1-5c built; left: the Industry IV Steel twins in `PENDING`, see chat 5c): `46-49`, 0.5 KB
+- Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty): `46-49`, 0.5 KB
   - Chat 2: the Workshop-base machines (26 machines): `59-60`, 0.1 KB
   - Chat 3: Fluid Expansion, Oil Works, Fluids II, ore processing and one-offs (22 machines): `68-69`, 0.1 KB
   - Chat 3b: Nature, Armory, Maintenance and Lubrication (26 machines): `79-80`, 0.1 KB
@@ -43,7 +43,7 @@ Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Elect
 
 Fluid Expansion III Compressed twins (chat 4: Hydro / Binary-Cycle Turbine, Redox Charger / Discharger, Heat Pump, Atmospheric Water Generator, Ozone Generator, Aquifer / Geothermal Well, Rain Barrel): 8x tanks, 8x throughput, 8x stress, same efficiency; `fluids3/Tiered`, `tools/fluids3/gen_fe3_tiers.py`; details in `guide/systems/fluid-expansion-3.md` ("Chat 4 as built"). Their Supercompressed siblings are in "Chat 4b" below (the Rain Barrel has none).
 
-## Supercompressed tier (chats 1-5c built; left: the Industry IV Steel twins in `PENDING`, see chat 5c)
+## Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty)
 
 A third tier: the upgrade of a Compressed machine that has no further tier of its own. Plan and split in the memory file `supercompressed-plan`; chat 1 holds the foundation and the kinetic pilot, chat 2 the Workshop-base machines, chat 3 the Fluid Expansion / Oil Works / Fluids II machines, ore processing and the Frontier / Homestead / Millworks one-offs, chat 3b the Nature / Armory / Maintenance machines (below).
 
@@ -117,4 +117,4 @@ A third tier: the upgrade of a Compressed machine that has no further tier of it
 - **Glass Tank Furnace:** own class pair `SupercompressedGlassTankFurnaceBlock/BlockEntity` (tank 256,000 mB = 4x the Compressed 64,000, plain tick run 3 times); no pool renderer (the Compressed one has none either).
 - **Textures:** the Cast Iron machines' textures are flat greys with no copper-red metal to recolour, so every texture of a `compressed_*` file or folder (except glass, quicksilver, coil) gets the 1-pixel Fortified frame (`frame()`, `NO_FRAME`): the visual tell. Visuals never checked in a client.
 - **Client / JEI:** Desalter and Digester shaft renderers (`OilUnitsClient`, `AgroClient`); catalyst twins in the Coker / Desalter / Soul Still / Digester / Pyrolysis / Mercury Still / Industry IV categories. Info pages come from `SupercompressedInfo`.
-- **Not done:** `PENDING` still holds the four Industry IV chat 4 Steel twins (Wire Drawing Bench, Shot Peening Cabinet, Tube Mill, Ultrasonic Flaw Detector): a small chat 4c-style pass. Tested with a temporary game test (deleted): every block has its own block entity type, tier SUPER where the class has one, tank capacities as above; permanent smoke tests pass.
+- **Industry IV chat 8:** the four Steel-line twins (Wire Drawing Bench, Shot Peening Cabinet, Tube Mill, Ultrasonic Flaw Detector) are in `SupercompressedMachines8`; `PENDING` is empty. Tested with a temporary game test (deleted): every block has its own block entity type, tier SUPER where the class has one, tank capacities as above; permanent smoke tests pass.

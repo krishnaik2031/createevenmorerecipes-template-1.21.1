@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.compat.jei;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.canister.Canisters;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgrades;
 import com.more_recipes.even_more_recipes.industry4.Industry4;
 import com.more_recipes.even_more_recipes.industry4.decor.CarbonSteelDecor;
@@ -12,6 +14,7 @@ import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * JEI of Industry IV: a page per machine ({@link Industry4Category}) and an info page per machine plus one on the Carbon
@@ -47,6 +50,10 @@ final class Industry4JEI {
             Component.translatable(KEY + "forge_parts"));
         registration.addItemStackInfo(List.of(MachineUpgrades.CARBON_BEARING_KIT.toStack(), MachineUpgrades.CARBON_GEARSET.toStack()),
             Component.translatable(KEY + "upgrades"));
+        registration.addItemStackInfo(List.of(CreateEvenMoreRecipes.CARBON_STEEL_FLUIDS, CreateEvenMoreRecipes.COMPRESSED_CARBON_STEEL_FLUIDS)
+                .stream().flatMap(set -> set.items().stream()).map(i -> new ItemStack(i.get())).toList(),
+            Component.translatable(KEY + "fluids"));
+        registration.addItemStackInfo(Canisters.CARBON_STEEL.toStack(), Component.translatable(KEY + "canister"));
         registration.addItemStackInfo(CarbonSteelDecor.CARBON_STEEL_CASING.toStack(), Component.translatable(KEY + "casing"));
         registration.addItemStackInfo(List.of(CarbonSteelDecor.CARBON_STEEL_PLATING.toStack(), CarbonSteelDecor.CARBON_STEEL_GRATING.toStack(),
                 CarbonSteelDecor.CARBON_STEEL_CATWALK.toStack(), CarbonSteelDecor.CARBON_STEEL_BARS.toStack(),

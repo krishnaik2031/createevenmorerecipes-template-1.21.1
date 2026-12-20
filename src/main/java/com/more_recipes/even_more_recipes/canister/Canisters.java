@@ -40,6 +40,7 @@ public final class Canisters {
     public static final DeferredItem<CanisterItem> CAST_IRON = canister("cast_iron_canister", 96);
     public static final DeferredItem<CanisterItem> STEEL = canister("steel_canister", 128);
     public static final DeferredItem<CanisterItem> TITANIUM = canister("titanium_canister", 192);
+    public static final DeferredItem<CanisterItem> CARBON_STEEL = canister("carbon_steel_canister", 224);
     public static final DeferredItem<CanisterItem> BLAZESTEEL = canister("blazesteel_canister", 256,
         new Item.Properties().stacksTo(1).fireResistant());
 
@@ -54,7 +55,7 @@ public final class Canisters {
     }
 
     public static List<DeferredItem<CanisterItem>> all() {
-        return List.of(COPPER, IRON, GALVANIZED, BRONZE, CAST_IRON, STEEL, TITANIUM, BLAZESTEEL);
+        return List.of(COPPER, IRON, GALVANIZED, BRONZE, CAST_IRON, STEEL, TITANIUM, CARBON_STEEL, BLAZESTEEL);
     }
 
     /** Called from the mod constructor; also loads this class so the items are added to ITEMS in time. */
