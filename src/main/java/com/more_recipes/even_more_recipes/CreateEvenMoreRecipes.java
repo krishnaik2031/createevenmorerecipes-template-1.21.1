@@ -716,12 +716,14 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.nature.Nature.init();
         com.more_recipes.even_more_recipes.culinary.Culinary.init();
         com.more_recipes.even_more_recipes.traps.Traps.init();
+        com.more_recipes.even_more_recipes.logext.LogExt.init();
         Lubrication.register(modEventBus);
         com.more_recipes.even_more_recipes.maintenance.Maintenance.register(modEventBus);
         com.more_recipes.even_more_recipes.extension.Extensions.register(modEventBus);
         com.more_recipes.even_more_recipes.revolution.Revolution.register(modEventBus);
         com.more_recipes.even_more_recipes.nature.Nature.register(modEventBus);
         com.more_recipes.even_more_recipes.culinary.Culinary.register(modEventBus);
+        com.more_recipes.even_more_recipes.logext.LogExt.register(modEventBus);
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
         com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
@@ -857,6 +859,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.infuser.InfuserTiers.commonSetup();
             com.more_recipes.even_more_recipes.millworks.Millworks.commonSetup();
             com.more_recipes.even_more_recipes.culinary.Culinary.commonSetup();
+            com.more_recipes.even_more_recipes.logext.LogExt.commonSetup();
             com.more_recipes.even_more_recipes.transport.Transport.commonSetup();
             com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion.commonSetup();
             Hardware.commonSetup();
@@ -1059,6 +1062,7 @@ public class CreateEvenMoreRecipes {
             out.accept(Thermal.BOILER_MONITOR_ITEM);
             Workshop.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.culinary.Culinary.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.logext.LogExt.tabItems().forEach(out);
             Industry.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.industry3.frame.Frames.tabItems().forEach(out);
             Fabrication.tabItems().forEach(out);
