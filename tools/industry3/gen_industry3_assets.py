@@ -19,7 +19,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 24, len(MACHINES)
+assert len(MACHINES) == 27, len(MACHINES)
 
 
 def write_json(path, data):
@@ -351,6 +351,23 @@ RECIPES = [
     ("chlor_alkali_hall", "membrane_cell", [], fl(M + "purified_brine", 4000), [fo(M + "chlorine", 1800), fo(M + "crude_hydrogen", 1800)], "heated", 400, 2, 0),
     ("chlor_alkali_hall", "lye_cell", [], fl(M + "purified_brine", 4000), [fo(M + "lye", 1000), fo(M + "chlorine", 800)], "heated", 400, 2, 1),
     ("chlor_alkali_hall", "hcl_burner", [], fl(M + "chlorine", 1000), [fo(M + "hydrochloric_acid", 600)], "heated", 200, 3, 1),
+    # Fluid Expansion IV chat 2 (Biorefinery). Oil Expeller: 10% less oil than the Seed Oil Press per seed, but it also makes Press Cake.
+    ("oil_expeller", "seed_mix", tg("c:seeds", 8), None, [fo(M + "plant_oil", 360), out(M + "press_cake", 2)], "none", 200, 1, 0),
+    ("oil_expeller", "kelp_press", it("minecraft:kelp", 8), None, [fo(M + "plant_oil", 180), out(M + "press_cake", 2)], "none", 240, 1, 0),
+    ("oil_expeller", "sunflower_press", it("minecraft:sunflower", 4), None, [fo(M + "plant_oil", 900), out(M + "press_cake", 3), out("minecraft:green_dye", 2)], "none", 300, 2, 0),
+    ("oil_expeller", "hot_expelled_seeds", tg("c:seeds", 8), None, [fo(M + "plant_oil", 440), out(M + "press_cake", 2)], "heated", 300, 3, 1),
+    # Transesterifier: crude streams that Distillation then splits (1300 mB of mix gives 950 Biodiesel + 175 Glycerin in the end)
+    ("transesterifier", "oil_transesterification", [], fl(M + "oil_methoxide_mix", 1300), [fo(M + "crude_biodiesel", 1000), fo(M + "crude_glycerin", 250)], "heated", 300, 1, 0),
+    ("transesterifier", "tallow_transesterification", it(M + "tallow", 6), fl(M + "methoxide_solution", 300), [fo(M + "crude_biodiesel", 600), fo(M + "crude_glycerin", 150)], "heated", 300, 2, 1),
+    # Fermentation Hall: lactic acid and stillage
+    ("fermentation_hall", "lactic_fermentation", [], fl(M + "glucose_solution", 1000), [fo(M + "lactic_acid", 600), fo(M + "stillage", 250)], "none", 500, 2, 0),
+    ("fermentation_hall", "syrup_lactic_fermentation", [], fl(M + "sugar_syrup", 1000), [fo(M + "lactic_acid", 400), fo(M + "stillage", 200)], "none", 500, 1, 0),
+    ("fermentation_hall", "molasses_stillage", [], fl(M + "molasses", 1000), [fo(M + "ethanol", 350), fo(M + "stillage", 400)], "none", 600, 2, 1),
+    # Soap Works: soap from plant oil (soda ash instead of lye)
+    ("soap_works", "plant_oil_soap", it(SODA, 4), fl(M + "plant_oil", 1000), [out(M + "soap", 10), fo(M + "glycerin", 150)], "heated", 400, 2, 0),
+    # Bioplastic Polymerizer: pellets that Stamping presses into Bioplastic Sheet
+    ("bioplastic_polymerizer", "lactic_polycondensation", [], fl(M + "lactic_acid", 1000), [out(M + "pla_pellets", 8)], "heated", 300, 1, 0),
+    ("bioplastic_polymerizer", "starch_polycondensation", [], fl(M + "starch_slurry", 1000), [out(M + "pla_pellets", 4)], "heated", 300, 2, 1),
 ]
 
 for machine, name, items, fluid, results, heat, time, weight, special in RECIPES:

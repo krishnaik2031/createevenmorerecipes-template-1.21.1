@@ -61,7 +61,14 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         new FrameMachine("soap_works", "Soap Works", FrameShape.HALL, "Saponification Kettle", "Salting-Out Tank",
             "Boils tallow with lye into Soap and Glycerin."),
         new FrameMachine("chlor_alkali_hall", "Chlor-Alkali Hall", FrameShape.HALL, "Membrane Cell", "Brine Polisher",
-            "Splits purified brine into Chlorine, Hydrogen and Lye, and turns Chlorine into Hydrochloric Acid."));
+            "Splits purified brine into Chlorine, Hydrogen and Lye, and turns Chlorine into Hydrochloric Acid."),
+        // Fluid Expansion IV chat 2 (Biorefinery): seed oil, biodiesel and bioplastic.
+        new FrameMachine("oil_expeller", "Oil Expeller", FrameShape.LINE, "Expeller Screw", "Cake Chute",
+            "Screws seeds, kelp and flowers into Plant Oil and Press Cake in bulk."),
+        new FrameMachine("transesterifier", "Transesterifier", FrameShape.TOWER, "Reactor Stage", "Settling Tray",
+            "Reacts oil and fat with Methoxide Solution into Crude Biodiesel and Crude Glycerin."),
+        new FrameMachine("bioplastic_polymerizer", "Bioplastic Polymerizer", FrameShape.LINE, "Polycondensation Vessel", "Pellet Cutter",
+            "Condenses Lactic Acid and Starch Slurry into bioplastic Pellets."));
 
     public static FrameMachine byId(String id) {
         for (FrameMachine machine : ALL)

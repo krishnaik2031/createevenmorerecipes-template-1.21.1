@@ -17,6 +17,7 @@ public final class FluidExpansion4 {
     public static void init() {
         Fluids4.init();
         com.more_recipes.even_more_recipes.fluids4.air.Air.init(); // chat 1
+        com.more_recipes.even_more_recipes.fluids4.bio.Bio.init(); // chat 2
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -31,6 +32,7 @@ public final class FluidExpansion4 {
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.fluids4.air.Air.tabItems()); // chat 1
+        items.addAll(com.more_recipes.even_more_recipes.fluids4.bio.Bio.tabItems()); // chat 2
         return items;
     }
 }

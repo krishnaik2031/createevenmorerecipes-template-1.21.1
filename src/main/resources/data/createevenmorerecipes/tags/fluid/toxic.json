@@ -79,6 +79,8 @@
     "createevenmorerecipes:syngas",
     "createevenmorerecipes:flowing_syngas",
     "createevenmorerecipes:carbon_monoxide",
-    "createevenmorerecipes:flowing_carbon_monoxide"
+    "createevenmorerecipes:flowing_carbon_monoxide",
+    "createevenmorerecipes:methoxide_solution",
+    "createevenmorerecipes:flowing_methoxide_solution"
   ]
 }

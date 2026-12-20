@@ -99,6 +99,14 @@
     "createevenmorerecipes:scale_slurry",
     "createevenmorerecipes:flowing_scale_slurry",
     "createevenmorerecipes:thermal_mud",
-    "createevenmorerecipes:flowing_thermal_mud"
+    "createevenmorerecipes:flowing_thermal_mud",
+    "createevenmorerecipes:oil_methoxide_mix",
+    "createevenmorerecipes:flowing_oil_methoxide_mix",
+    "createevenmorerecipes:crude_biodiesel",
+    "createevenmorerecipes:flowing_crude_biodiesel",
+    "createevenmorerecipes:crude_glycerin",
+    "createevenmorerecipes:flowing_crude_glycerin",
+    "createevenmorerecipes:stillage",
+    "createevenmorerecipes:flowing_stillage"
   ]
 }
