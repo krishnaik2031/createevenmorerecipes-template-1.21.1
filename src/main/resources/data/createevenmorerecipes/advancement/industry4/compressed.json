@@ -50,7 +50,11 @@
               "createevenmorerecipes:compressed_drop_forge",
               "createevenmorerecipes:compressed_plasma_arc_furnace",
               "createevenmorerecipes:compressed_casting_pit",
-              "createevenmorerecipes:compressed_mass_driver"
+              "createevenmorerecipes:compressed_mass_driver",
+              "createevenmorerecipes:compressed_cryogenic_treater",
+              "createevenmorerecipes:compressed_superconductor_winder",
+              "createevenmorerecipes:compressed_freeze_dryer",
+              "createevenmorerecipes:compressed_cryo_shatter_mill"
             ]
           }
         ]

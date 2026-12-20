@@ -56,7 +56,7 @@ public class Industry4Category extends CreateRecipeCategory<Industry4Recipe> {
             builder.catalyst(SupercompressedMachines8.steel(kind).block()::get);
         return builder
             .itemIcon(Industry4.machine(kind).block().get())
-            .emptyBackground(200, kind.heated ? 102 : 78)
+            .emptyBackground(200, kind.heated || kind.needsCold() ? 102 : 78)
             .build(WorkshopJEI.id(kind.recipeName), info -> new Industry4Category(info, kind));
     }
 
@@ -103,6 +103,11 @@ public class Industry4Category extends CreateRecipeCategory<Industry4Recipe> {
         int seconds = Math.max(1, recipe.getProcessingDuration() / 20);
         graphics.drawString(Minecraft.getInstance().font, Component.translatable("createevenmorerecipes.jei.industry4.time", seconds),
             8, 62, 0x808080, false);
+        if (kind.needsCold()) {
+            GuiGameElement.of(com.more_recipes.even_more_recipes.fluids.cold.ColdPlates.COLD_PLATE_ITEM.get()).at(4, 78).render(graphics);
+            graphics.drawString(Minecraft.getInstance().font, Component.translatable("createevenmorerecipes.jei.industry4.cold",
+                Component.translatable("createevenmorerecipes.cold." + kind.cold.key())), 26, 84, 0x4F9FD0, false);
+        }
         if (kind.heated) {
             HeatCondition heat = recipe.getRequiredHeat();
             (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, 80);
