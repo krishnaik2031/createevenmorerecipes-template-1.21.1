@@ -7,6 +7,7 @@
     "#c:racks/steel",
     "#c:racks/stainless_steel",
     "#c:racks/titanium",
-    "#c:racks/carbon_steel"
+    "#c:racks/carbon_steel",
+    "#c:racks/cryosteel"
   ]
 }

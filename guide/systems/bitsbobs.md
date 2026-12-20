@@ -1,7 +1,7 @@
 # Bits & Bobs update (chats 1-4 of 4, complete)
 
 <!-- tldr -->
-**TL;DR** Small parts (washers, screws, studs, staples, ...) in eight metals that ONLY new machines make. Chat 1 built the foundation (13 forms x 8 metals = 104 items, tags, cost reference, generators) and four machines: Washer Punch, Cold Header, Thread Roller, Wire Former. Chat 2 added 9 forms (72 items: bevel / worm / helical gear, rack, sprocket, piston ring, collar, roller / thrust bearing; 22 forms = 176 items), the Gear Shaper, Ring Roller and Bearing Assembler, three Machine Upgrades (Roller Bearing Kit, Worm Gearset, Seal Kit) and the three-tier Sprocket Chain Drive. The forms are MACHINE-ONLY: no crafting-table, Trip Hammer, Stamping Press, Extruder, Hobber, Die Caster, Sand Caster or Coil Winder route. The only consumers are the hand-written crafting recipes in `recipe/crafting/bitsbobs/` (the new machines, upgrades and drives; `ALLOWED_CONSUMERS`), which return no metal.
+**TL;DR** Small parts (washers, screws, studs, staples, ...) in eight metals (nine with Cryosteel, see "Adding a metal or form") that ONLY new machines make. Chat 1 built the foundation (13 forms x 8 metals = 104 items, tags, cost reference, generators) and four machines: Washer Punch, Cold Header, Thread Roller, Wire Former. Chat 2 added 9 forms (72 items: bevel / worm / helical gear, rack, sprocket, piston ring, collar, roller / thrust bearing; 22 forms = 176 items), the Gear Shaper, Ring Roller and Bearing Assembler, three Machine Upgrades (Roller Bearing Kit, Worm Gearset, Seal Kit) and the three-tier Sprocket Chain Drive. The forms are MACHINE-ONLY: no crafting-table, Trip Hammer, Stamping Press, Extruder, Hobber, Die Caster, Sand Caster or Coil Winder route. The only consumers are the hand-written crafting recipes in `recipe/crafting/bitsbobs/` (the new machines, upgrades and drives; `ALLOWED_CONSUMERS`), which return no metal.
 - **Code**: package `bitsbobs/` (holder `BitsBobs`, one shared `BitsMachineBlock` / `BitsMachineBlockEntity` / `BitsRecipe` for all four machines, `BitsPartItem`; client `bitsbobs/client/BitsBobsClient`; JEI `compat/jei/BitsMachineCategory` + `BitsBobsJEI`). Hooked with ONE line per method into `fabrication/Fabrication`, `FabricationClient`, `FabricationJEI` (so no shared mod file changed).
 - **Generated, never hand-edit**: `recipe/{punching,cold_heading,thread_rolling,wire_forming}/`, tags `c:<form>/<metal>`, `c:<form>`, `gated/<form>/<metal>`, `bits_bobs_parts` (`tools/smallparts/gen_smallparts.py`); the 104 part icons + item models (`gen_smallparts_textures.py`); machine models / blockstates / loot (`gen_smallparts_assets.py`); every Bits & Bobs lang key (`gen_smallparts_lang.py`). One table drives all: `tools/smallparts/forms.py`.
 - **Rules that bite**: no infinite metal (the generator FAILS if any recipe of another type takes a part or its tags: `ALLOWED_CONSUMERS`), 2.5x cap (targets: Punch 1.5, Header 1.75, Roller and Former 2.0, Gear Shaper 2.0, Ring Roller 2.25, Bearing Assembler 2.0), Thermal gate (Thread Roller, Wire Former), Frontier (Washer Punch: Andesite Mechanism, no Bronze/Steel/Thermal), gated tags for the six gated metals.
@@ -20,11 +20,11 @@
   - Sprocket Chain Drive: `55-55`, 1.6 KB
 - Chat 3: soft parts, packs, plating, storage: `58-59`, 0.0 KB
 - Chat 4: Riveting Station, Compressed twins, drives: `71-72`, 0.1 KB
-- Adding a metal or form: `81-84`, 0.6 KB
-- Testing: `85-88`, 0.5 KB
-- Not checked in game: `89-92`, 0.4 KB
-- Ponder (chat 4): `93-97`, 2.3 KB
-- Actor review follow-up (v1.0.89): `98-101`, 1.1 KB
+- Adding a metal or form: `81-86`, 1.0 KB
+- Testing: `87-90`, 0.5 KB
+- Not checked in game: `91-94`, 0.4 KB
+- Ponder (chat 4): `95-99`, 2.3 KB
+- Actor review follow-up (v1.0.89): `100-103`, 1.1 KB
 <!-- /contents -->
 
 ## Design
@@ -79,6 +79,8 @@ Assets: no new block textures (Create casings + this mod's sheet blocks); each m
 - **Testing (chat 4)**: a temporary game test (deleted; 5 tests passed): Compressed Gear Shaper + 16 iron ingots -> 48+ parts, Riveting Station + 4 steel sheets + 8 steel blind rivets -> 4 Riveted Tank Plates, Worm Drive with a 16 RPM motor at the worm end -> a shaft at the wheel end turns at a quarter of it, a motor at the wheel end -> `isJammed` and overstressed, `payFrom` credit arithmetic and the jack's pole limit. NOT tested: the Deployer on a real contraption, the Screw Jack lifting, any visuals.
 
 ## Adding a metal or form
+
+Cryosteel (Cryosteel update chat 3) is the ninth metal: a `forms.METALS` row (gated, cost `cryosteel` 1, ice-blue ramp) + `BitsBobs.METAL_IDS`; 22 forms x 9 metals = 198 part items, 22 more machine recipes, tags `gated/<form>/cryosteel`. `part_costs.REFERENCE` is filled from `forms.py`, so it needed no edit (no Cryosteel entry in `part_costs.METALS`: these parts are machine-only). Not in `PLATING_METALS` / `KEG_METALS`.
 
 Metal: a row in `forms.METALS` (+ `BitsBobs.METAL_IDS`, `check_gated_tags.py` METALS if gated), then rerun `gen_smallparts.py`, `gen_smallparts_textures.py`, `gen_smallparts_lang.py`. Form: a row in `forms.FORMS` (+ `BitsBobs.FORMS`, the machine's table, `check_gated_tags.py` FORMS), same reruns. Run order after a merge with other work: `gen_hardware_recipes.py` (chains Fabrication, salvage, Fabrication), then the `gen_smallparts*.py` (`gen_smallparts.py`, `_textures`, `_assets`, `_upgrades`, `_extras`, `_lang`), then `gen_guide_toc.py`; expect `git status` clean.
 

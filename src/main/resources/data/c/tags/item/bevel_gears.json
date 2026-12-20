@@ -7,6 +7,7 @@
     "#c:bevel_gears/steel",
     "#c:bevel_gears/stainless_steel",
     "#c:bevel_gears/titanium",
-    "#c:bevel_gears/carbon_steel"
+    "#c:bevel_gears/carbon_steel",
+    "#c:bevel_gears/cryosteel"
   ]
 }

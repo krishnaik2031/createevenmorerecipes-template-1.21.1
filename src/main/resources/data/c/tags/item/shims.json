@@ -7,6 +7,7 @@
     "#c:shims/steel",
     "#c:shims/stainless_steel",
     "#c:shims/titanium",
-    "#c:shims/carbon_steel"
+    "#c:shims/carbon_steel",
+    "#c:shims/cryosteel"
   ]
 }

@@ -32,6 +32,7 @@ public final class TrolleyInfo {
         add(reg, Trolleys.STEEL_RAIL_ITEM.get(), "steel_overhead_rail");
         add(reg, Trolleys.TITANIUM_RAIL_ITEM.get(), "titanium_overhead_rail");
         add(reg, Trolleys.BLAZESTEEL_RAIL_ITEM.get(), "blazesteel_overhead_rail");
+        add(reg, Trolleys.CRYOSTEEL_RAIL_ITEM.get(), "cryosteel_overhead_rail");
         add(reg, Trolleys.YARD_ITEM.get(), "sorting_yard");
         add(reg, Trolleys.EXPRESS_TROLLEY.get(), "express_trolley");
         add(reg, Trolleys.CRATE_TROLLEY.get(), "cargo_crate_trolley");

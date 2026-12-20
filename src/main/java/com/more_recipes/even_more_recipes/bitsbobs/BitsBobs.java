@@ -45,10 +45,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The Bits & Bobs update: small parts (washers, screws, studs, staples, ...) in eight metals that ONLY new machines make.
+ * The Bits & Bobs update: small parts (washers, screws, studs, staples, ...) in nine metals that ONLY new machines make.
  * This holder (hooked into {@code Fabrication}, one line per method) registers the ten machines (four of chat 1,
  * Gear Shaper, Ring Roller and Bearing Assembler of chat 2, Micro Moulder, Kitting Bench and Plating Barrel of chat 3),
- * their recipe types, the 22 forms x 8 metals = 176 part items, the four soft parts, the eight packs, the `plated`
+ * their recipe types, the 22 forms x 9 metals = 198 part items, the four soft parts, the eight packs, the `plated`
  * data component, the three Machine Upgrades and (through {@link SprocketDrives} and {@link BitsStorage}) the Sprocket
  * Chain Drives, the Parts Hopper, the Parts Cabinet and the 48 kegs. Ids, tags, textures and recipes are generated from
  * {@code tools/smallparts/forms.py}; keep {@link #METAL_IDS}, {@link #FORMS} and the machine table in step with it.
@@ -58,7 +58,7 @@ public final class BitsBobs {
 
     /** Metals with a part of every form (the plan leaves a hook for the alloys: add the id here and in forms.py). */
     public static final List<String> METAL_IDS = List.of("iron", "brass", "bronze", "cast_iron", "steel", "stainless_steel",
-        "titanium", "carbon_steel");
+        "titanium", "carbon_steel", "cryosteel");
 
     /** A form: item-id suffix and the machine that makes it. */
     public record Form(String id, String machine) {}

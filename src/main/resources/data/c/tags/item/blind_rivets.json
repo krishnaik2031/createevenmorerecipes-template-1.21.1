@@ -7,6 +7,7 @@
     "#c:blind_rivets/steel",
     "#c:blind_rivets/stainless_steel",
     "#c:blind_rivets/titanium",
-    "#c:blind_rivets/carbon_steel"
+    "#c:blind_rivets/carbon_steel",
+    "#c:blind_rivets/cryosteel"
   ]
 }

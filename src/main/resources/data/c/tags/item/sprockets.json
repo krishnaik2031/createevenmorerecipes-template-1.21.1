@@ -7,6 +7,7 @@
     "#c:sprockets/steel",
     "#c:sprockets/stainless_steel",
     "#c:sprockets/titanium",
-    "#c:sprockets/carbon_steel"
+    "#c:sprockets/carbon_steel",
+    "#c:sprockets/cryosteel"
   ]
 }

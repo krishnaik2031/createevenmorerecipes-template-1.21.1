@@ -1,6 +1,6 @@
 # Cryosteel
 
-**TL;DR** Cryosteel is the metal above Blazesteel (grade 9, Blazesteel is 8), the cold mirror of Blazesteel. Package `cryosteel/` (holder `Cryosteel`), JEI `compat/jei/CryosteelJEI`, generator `tools/cryosteel/gen_cryosteel.py`, advancements `advancement/cryosteel/` (root `cryosteel/root`). Part set: `UtilityMetal.CRYOSTEEL`. Gate: only the **Cryo Forge** (a Grand Multiblock at **Absolute** cold) may consume a Cryosteel Blend. Plan: memory `cryosteel-plan` (5 chats); built: chat 1 (foundation + gate), chat 2 (fluid, Grand/Hatch and Frame tiers).
+**TL;DR** Cryosteel is the metal above Blazesteel (grade 9, Blazesteel is 8), the cold mirror of Blazesteel. Package `cryosteel/` (holder `Cryosteel`), JEI `compat/jei/CryosteelJEI`, generator `tools/cryosteel/gen_cryosteel.py`, advancements `advancement/cryosteel/` (root `cryosteel/root`). Part set: `UtilityMetal.CRYOSTEEL`. Gate: only the **Cryo Forge** (a Grand Multiblock at **Absolute** cold) may consume a Cryosteel Blend. Plan: memory `cryosteel-plan` (5 chats); built: chat 1 (foundation + gate), chat 2 (fluid, Grand/Hatch and Frame tiers), chat 3 (Overhead Rail, Transport, Trap tiers, Bits & Bobs metal).
 
 ## Metal and part set
 - `UtilityMetal.CRYOSTEEL` (colour `0xFFA8DCF0`, hardness 8, resistance 12, `MapColor.ICE`): ingot, nugget, sheet, rod, gear, bolts, spring, wire, bushing, offcuts, sheet block, bolt keg, rod bundle, gear/spring crates, wire spool, their `c:` and `gated/<form>/cryosteel` tags, part recipes (pressing, Trip Hammer, packing) and the info text all come from `tools/alloys/gen_alloy_{assets,recipes,polish}.py` (ice ramp in the METALS list). `check_gated_tags.py` knows `cryosteel`: recipe inputs use the `gated/` tags.
@@ -43,6 +43,14 @@
 - **Feature 9 (Supercompressed ladder) NOT built.** The Supercompressed tier (`CompressionTier.SUPER`) is the top of the compression ladder and is used in 75 places in 35 Java files; a tier above it would be a new compression tier for every Blazesteel-line machine, not a ladder entry. Left for the user to ask for.
 - Textures of the fluid sets and frame segments are recoloured (ice ramp) and unchecked in a client; no new machines, so no new Display Source or Ponder.
 
+## Chat 3: ladders II + parts (generators `gen_trolley_chat3.py`, `gen_transport.py`, `gen_traps_*.py`, `smallparts/forms.py`)
+- **Overhead Rail tier** (`RailTier.CRYOSTEEL`, 5 blocks per tick, 40 trolleys): details and the `effectiveCap` change in `guide/systems/trolley.md` ("Cryosteel rail"). Recipe uses a Cryo Mechanism.
+- **Transport tier** (`TransportTier.CRYOSTEEL`): chute x12, funnel 1 tick / 64, tunnel 1 tick, belt x3, vault 8x8x24 with 36 slots per block, depot buffer 48 stacks / settle 1 tick; every block, BE, JEI page, tab entry and capability comes from the `values()` loops (Java: the enum row only). Recipes = plates + Create base item like every tier (`gated/plates/cryosteel`); advancement `transport/cryosteel_vault`, the `vault`, `fast_belt` and `filtered_chute` advancements list the new items; tags `needs_iron_tool` + `mineable/pickaxe` by `tag_add.py`. Table in `guide/systems/transport.md`.
+- **Trap tier** (`TrapTier.CRYOSTEEL`, grade 9): 13 blocks, freezing instead of fire, 8-bomblet cluster mines (`guide/systems/traps.md`).
+- **Bits & Bobs ninth metal:** `forms.METALS` row, 22 forms = 22 part items; see `guide/systems/bitsbobs.md` ("Adding a metal or form").
+- Textures of all four are recoloured / generated (ice ramps) and unchecked in a client.
+
 ## Not done / not verified
 - Not checked in a client: textures, the forge forming with a real helium plate, the plate draining only while it works, goggles.
-- No Ponder yet (chat 5). Chats 3-5 add the Cryosteel tiers on every ladder, the Cryo Works machines, upgrades and decor.
+- No new Ponder scene yet (chat 5); the rail, transport and trap tiers only join the existing scenes' item lists. Chats 4-5 add the Cryo Works machines, upgrades and decor.
+- Not flown/tested: trolleys above speed 4 (boosters on a Cryosteel line), the freezing effect on mobs, the 8x8x24 vault forming.

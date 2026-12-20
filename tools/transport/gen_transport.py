@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Transportation and Storage update: textures, models, blockstates, item models, loot tables and recipes of the tiered
-chutes, funnels (and belt funnels) and tunnels (Bronze, Cast Iron, Steel, Titanium, Blazesteel). The Steel Chute itself is
+chutes, funnels (and belt funnels) and tunnels (Bronze, Cast Iron, Steel, Titanium, Blazesteel, Cryosteel). The Steel Chute itself is
 written by tools/millworks/gen_conveyance.py; the other tiers are written here.
 
     python3 tools/transport/gen_transport.py
@@ -25,9 +25,11 @@ STEEL = [(0.0, (32, 34, 38)), (0.25, (53, 57, 63)), (0.5, (69, 74, 82)), (0.75, 
 TITANIUM = [(0.0, (58, 61, 77)), (0.35, (105, 111, 136)), (0.65, (158, 166, 194)), (1.0, (205, 212, 234))]
 BLAZE = [(0.0, (36, 22, 26)), (0.25, (73, 39, 34)), (0.5, (107, 50, 36)), (0.75, (244, 143, 50)), (1.0, (255, 208, 112))]
 
+CRYO = [(0.0, (22, 38, 52)), (0.25, (46, 84, 116)), (0.5, (86, 150, 186)), (0.75, (168, 222, 244)), (1.0, (236, 250, 255))]
+
 LOCKED = [(0.0, (28, 20, 24)), (0.35, (66, 40, 44)), (0.7, (110, 62, 62)), (1.0, (168, 98, 88))]
 
-TIERS = {"bronze": BRONZE, "cast_iron": CAST, "steel": STEEL, "titanium": TITANIUM, "blazesteel": BLAZE}
+TIERS = {"bronze": BRONZE, "cast_iron": CAST, "steel": STEEL, "titanium": TITANIUM, "blazesteel": BLAZE, "cryosteel": CRYO}
 
 
 def tex(name):
