@@ -14,6 +14,9 @@
     },
     "tier=blazesteel": {
       "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_blazesteel"
+    },
+    "tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_catalyst_basket_cryosteel"
     }
   }
 }

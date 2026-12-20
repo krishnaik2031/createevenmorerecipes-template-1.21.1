@@ -41,7 +41,8 @@ public final class GrandMultiblockJEI {
                 GrandMultiblocks.STEEL_HATCH_UPGRADE.toStack(),
                 GrandMultiblocks.TITANIUM_HATCH_UPGRADE.toStack(),
                 GrandMultiblocks.CARBON_STEEL_HATCH_UPGRADE.toStack(),
-                GrandMultiblocks.BLAZESTEEL_HATCH_UPGRADE.toStack()),
+                GrandMultiblocks.BLAZESTEEL_HATCH_UPGRADE.toStack(),
+                GrandMultiblocks.CRYOSTEEL_HATCH_UPGRADE.toStack()),
             Component.translatable("createevenmorerecipes.info.gm.upgrades"));
         registration.addItemStackInfo(
             GrandMultiblocks.WALL_ITEMS.get("lagging_panel").toStack(),

@@ -74,6 +74,21 @@
       "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_blazesteel",
       "x": 90,
       "y": 0
+    },
+    "axis=x,tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cryosteel",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cryosteel",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_cryosteel",
+      "x": 90,
+      "y": 0
     }
   }
 }

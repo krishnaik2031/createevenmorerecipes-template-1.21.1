@@ -14,6 +14,9 @@
     },
     "tier=blazesteel": {
       "model": "createevenmorerecipes:block/multiblocks/gm_redstone_port_blazesteel"
+    },
+    "tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_redstone_port_cryosteel"
     }
   }
 }

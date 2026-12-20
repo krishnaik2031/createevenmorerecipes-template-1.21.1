@@ -98,7 +98,7 @@ public final class FrameScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().centerOf(2, 4, 2))
-            .text("Every body segment adds throughput: more runs per cycle (up to 64) and bigger tanks. Add as many as you like, up to 16 Steel segments. Upgrade to Compressed (32 max, weight 4), Titanium (24 max, weight 6, up to 96 runs), Cast Iron (24 max, weight 8, up to 128 runs) or Carbon Steel (20 max, weight 12, up to 192 runs).");
+            .text("Every body segment adds throughput: more runs per cycle (up to 64) and bigger tanks. Add as many as you like, up to 16 Steel segments. Upgrade to Compressed (32 max, weight 4), Titanium (24 max, weight 6, up to 96 runs), Cast Iron (24 max, weight 8, up to 128 runs), Carbon Steel (20 max, weight 12, up to 192 runs) or Cryosteel (16 max, weight 16, up to 256 runs).");
         scene.idle(120);
 
         scene.world().showSection(special, Direction.DOWN);

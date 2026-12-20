@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * merge with each other, and its engines only run on its own tanks.
  *
  * A tier is a material plus whether it is compressed. Every stat is the material's grade (copper/iron 1,
- * PVC 0.5, galvanized 1.5, bronze 2, PTFE 2, cast iron 3, steel 4, titanium 6, carbon steel 7, blazesteel 8) times the compressed multiplier when compressed, e.g. a Compressed Steel tank
+ * PVC 0.5, galvanized 1.5, bronze 2, PTFE 2, cast iron 3, steel 4, titanium 6, carbon steel 7, blazesteel 8, cryosteel 9) times the compressed multiplier when compressed, e.g. a Compressed Steel tank
  * holds 4 x 10 = 40x Create's tank.
  */
 public enum FluidTier implements StringRepresentable {
@@ -47,7 +47,10 @@ public enum FluidTier implements StringRepresentable {
     COMPRESSED_PTFE("compressed_ptfe_", Material.PTFE, true),
     // Industry IV chat 8: Carbon Steel (grade 7) between Titanium and Blazesteel, appended so ordinals don't move.
     CARBON_STEEL("carbon_steel_", Material.CARBON_STEEL, false),
-    COMPRESSED_CARBON_STEEL("compressed_carbon_steel_", Material.CARBON_STEEL, true);
+    COMPRESSED_CARBON_STEEL("compressed_carbon_steel_", Material.CARBON_STEEL, true),
+    // Cryosteel chat 2: Cryosteel (grade 9) above Blazesteel, appended so ordinals don't move.
+    CRYOSTEEL("cryosteel_", Material.CRYOSTEEL, false),
+    COMPRESSED_CRYOSTEEL("compressed_cryosteel_", Material.CRYOSTEEL, true);
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -76,6 +79,8 @@ public enum FluidTier implements StringRepresentable {
         TITANIUM(6, Blocks.IRON_BLOCK, false, 2),
         CARBON_STEEL(7, Blocks.IRON_BLOCK, false, 2),
         BLAZESTEEL(8, Blocks.IRON_BLOCK, true, 2),
+        // Cryosteel: the cold metal above Blazesteel, grade 9; like Blazesteel its boilers only take Ultra heat.
+        CRYOSTEEL(9, Blocks.IRON_BLOCK, true, 2),
         // Plastic: corrosion resistant, but melts in any fluid at 400 K or hotter (lava 1300, molten metals 1500).
         PVC(0.5, Blocks.WHITE_CONCRETE, false, 2, 400),
         // Fluid Expansion III: fluoropolymer, resists every corrosion level incl. superacids (C3); melts above 590 K.
@@ -89,7 +94,7 @@ public enum FluidTier implements StringRepresentable {
         public final boolean corrosionResistant;
         /**
          * The highest corrosion level (see {@code FluidHazards.corrosionLevel}) this material shrugs off: 0 none (copper,
-         * iron, bronze), 2 mild and strong acids (galvanized, cast iron, steel, titanium, carbon steel, blazesteel, PVC), 3 superacids too (PTFE).
+         * iron, bronze), 2 mild and strong acids (galvanized, cast iron, steel, titanium, carbon steel, blazesteel, cryosteel, PVC), 3 superacids too (PTFE).
          */
         public final int corrosionResistance;
         /** Fluid Expansion: the hottest fluid (FluidType temperature, K) this material carries before it melts. */

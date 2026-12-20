@@ -14,6 +14,9 @@
     },
     "tier=blazesteel": {
       "model": "createevenmorerecipes:block/multiblocks/gm_muffler_hatch_blazesteel"
+    },
+    "tier=cryosteel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_muffler_hatch_cryosteel"
     }
   }
 }

@@ -268,6 +268,9 @@ public class CreateEvenMoreRecipes {
     // Industry IV chat 8: Carbon Steel (7x, between Titanium and Blazesteel) and Compressed Carbon Steel (70x).
     public static final FluidSet CARBON_STEEL_FLUIDS = new FluidSet(FluidTier.CARBON_STEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
     public static final FluidSet COMPRESSED_CARBON_STEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_CARBON_STEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    // Cryosteel chat 2: Cryosteel (9x, above Blazesteel) and Compressed Cryosteel (90x).
+    public static final FluidSet CRYOSTEEL_FLUIDS = new FluidSet(FluidTier.CRYOSTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
+    public static final FluidSet COMPRESSED_CRYOSTEEL_FLUIDS = new FluidSet(FluidTier.COMPRESSED_CRYOSTEEL, BLOCKS, ITEMS, BLOCK_ENTITY_TYPES);
 
     // Extreme Blaze Burner: always Heated; fuel -> Superheated; Blaze Cake -> Ultra-heated (runs compressed boilers).
     public static final DeferredBlock<ExtremeBlazeBurnerBlock> EXTREME_BLAZE_BURNER = BLOCKS.registerBlock(
@@ -1023,9 +1026,10 @@ public class CreateEvenMoreRecipes {
             OreProcessing.tabItems().forEach(out);
             Refinery.tabItems().forEach(out);
             out.accept(ULTRA_GLUE);
-            for (FluidSet set : List.of(IRON_FLUIDS, GALVANIZED_FLUIDS, BRONZE_FLUIDS, CAST_IRON_FLUIDS, STEEL_FLUIDS, TITANIUM_FLUIDS, CARBON_STEEL_FLUIDS, BLAZESTEEL_FLUIDS,
+            for (FluidSet set : List.of(IRON_FLUIDS, GALVANIZED_FLUIDS, BRONZE_FLUIDS, CAST_IRON_FLUIDS, STEEL_FLUIDS, TITANIUM_FLUIDS, CARBON_STEEL_FLUIDS, BLAZESTEEL_FLUIDS, CRYOSTEEL_FLUIDS,
                     COMPRESSED_FLUIDS, COMPRESSED_IRON_FLUIDS, COMPRESSED_GALVANIZED_FLUIDS, COMPRESSED_BRONZE_FLUIDS, COMPRESSED_CAST_IRON_FLUIDS,
-                    COMPRESSED_STEEL_FLUIDS, COMPRESSED_TITANIUM_FLUIDS, COMPRESSED_CARBON_STEEL_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS))
+                    COMPRESSED_STEEL_FLUIDS, COMPRESSED_TITANIUM_FLUIDS, COMPRESSED_CARBON_STEEL_FLUIDS, COMPRESSED_BLAZESTEEL_FLUIDS,
+                    COMPRESSED_CRYOSTEEL_FLUIDS))
                 set.items().forEach(out);
             out.accept(COMPRESSED_SPOUT_ITEM);
             out.accept(COMPRESSED_ITEM_DRAIN_ITEM);

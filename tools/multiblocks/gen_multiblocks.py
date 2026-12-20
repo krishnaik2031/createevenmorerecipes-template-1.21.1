@@ -76,6 +76,7 @@ HATCH_TIERS = [
     ("titanium", "Titanium", (170, 192, 202)),
     ("carbon_steel", "Carbon Steel", (60, 76, 108)),
     ("blazesteel", "Blazesteel", (220, 104, 52)),
+    ("cryosteel", "Cryosteel", (168, 220, 240)),
 ]
 
 # (id, displayName, tier, w, h, d, wallId, summary)
@@ -158,6 +159,7 @@ TIER_COLORS = {
     "titanium": ((157, 176, 184), (96, 116, 126)),
     "carbon_steel": ((60, 76, 108), (34, 44, 66)),
     "blazesteel": ((217, 100, 50), (120, 48, 22)),
+    "cryosteel": ((168, 220, 240), (70, 126, 168)),
 }
 
 
@@ -356,6 +358,7 @@ def gen_items():
         ("titanium_hatch_upgrade", (170, 192, 202), "kit"),
         ("carbon_steel_hatch_upgrade", (60, 76, 108), "kit"),
         ("blazesteel_hatch_upgrade", (220, 104, 52), "kit"),
+        ("cryosteel_hatch_upgrade", (168, 220, 240), "kit"),
     ]
     for iid, color, shape in specs:
         make_item_texture(ASSETS / f"textures/item/{iid}.png", color, shape)
@@ -475,13 +478,14 @@ def gen_crafting_recipes():
         "values": ["minecraft:blaze_powder", "minecraft:glowstone_dust"],
     })
     for tid, metal in (("steel", "steel"), ("titanium", "titanium"), ("carbon_steel", "carbon_steel"),
-                       ("blazesteel", "blazesteel")):
+                       ("blazesteel", "blazesteel"), ("cryosteel", "cryosteel")):
         write_json(DATA / f"recipe/crafting/multiblocks/{tid}_hatch_upgrade.json", {
             "type": "minecraft:crafting_shaped",
             "pattern": [" P ", "PMP", " P "],
             "key": {
                 "P": {"tag": f"{MOD}:gated/plates/{metal}"},
-                "M": {"item": f"{MOD}:thermal_mechanism"},
+                # the Cryosteel kit takes the Cryosteel gate item (chat 2); the others take a Thermal Mechanism
+                "M": {"item": f"{MOD}:{'cryo' if tid == 'cryosteel' else 'thermal'}_mechanism"},
             },
             "result": {"id": f"{MOD}:{tid}_hatch_upgrade", "count": 1},
         })
@@ -864,6 +868,24 @@ def gen_advancements():
                 }
             },
         })
+    # Cryosteel chat 2: the Cryosteel tier has no structure yet, so its advancement is the top Hatch Upgrade Kit (10x).
+    write_json(DATA / "advancement/multiblocks/cryosteel_kit.json", {
+        "parent": f"{MOD}:multiblocks/blazesteel",
+        "display": {
+            "icon": {"id": f"{MOD}:cryosteel_hatch_upgrade"},
+            "title": {"translate": f"advancement.{MOD}.multiblocks.cryosteel_kit"},
+            "description": {"translate": f"advancement.{MOD}.multiblocks.cryosteel_kit.desc"},
+            "frame": "goal",
+            "show_toast": True,
+            "announce_to_chat": True,
+        },
+        "criteria": {
+            "has_kit": {
+                "trigger": "minecraft:inventory_changed",
+                "conditions": {"items": [{"items": [f"{MOD}:cryosteel_hatch_upgrade"]}]},
+            }
+        },
+    })
 
 
 def gen_lang():
@@ -879,9 +901,10 @@ def gen_lang():
     pairs.append(f"item.{MOD}.titanium_hatch_upgrade=Titanium Hatch Upgrade Kit")
     pairs.append(f"item.{MOD}.carbon_steel_hatch_upgrade=Carbon Steel Hatch Upgrade Kit")
     pairs.append(f"item.{MOD}.blazesteel_hatch_upgrade=Blazesteel Hatch Upgrade Kit")
+    pairs.append(f"item.{MOD}.cryosteel_hatch_upgrade=Cryosteel Hatch Upgrade Kit")
     pairs.append(f"{MOD}.recipe.grand_multiblock=Grand Multiblock")
-    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all {len(MULTIBLOCKS)} Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
-    pairs.append(f"{MOD}.info.gm.hatch.gm_parallel_hatch=Adds extra runs to every cycle of the structure: 2 per hatch-tier multiplier (Cast Iron 2, Steel 4, Titanium 8, Carbon Steel 12, Blazesteel 16), up to 4 Parallel Hatches, and each one makes the cycle 8%% longer. The run cap rises by 16 per hatch. Inputs are still used up one recipe per run, so nothing is multiplied for free.")
+    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all {len(MULTIBLOCKS)} Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x, Cryosteel 10x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_parallel_hatch=Adds extra runs to every cycle of the structure: 2 per hatch-tier multiplier (Cast Iron 2, Steel 4, Titanium 8, Carbon Steel 12, Blazesteel 16, Cryosteel 20), up to 4 Parallel Hatches, and each one makes the cycle 8%% longer. The run cap rises by 16 per hatch. Inputs are still used up one recipe per run, so nothing is multiplied for free.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_muffler_hatch=Vents the gas outputs of a structure that has been stalled for 5 seconds, so a full gas tank (Carbon Dioxide, Biogas, Hydrogen and the rest of the gases tag) never jams the machine for good. Liquids and items are never vented.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_heat_input_hatch=Gives the structure the heat of the block below the hatch: put it on top of a Heat Pipe (or a Blaze Burner) and the structure runs without a burner under the controller. The best of the controller's own heat and every Heat Input Hatch counts. A Heat Exchanger at the end of a Heat Pipe chain serves the structure like any heated machine; Ultra heat still needs an Extreme Blaze Burner or an Oxy-Hydrogen Burner directly below.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_recipe_lock_hatch=Right-click with an empty hand while the structure is working on a recipe to lock it to that recipe, so other inputs in the hatches never switch it. Sneak with an empty hand to clear the lock. The lock does nothing without the hatch in the shell.")
@@ -921,6 +944,8 @@ def gen_lang():
     ):
         pairs.append(f"advancement.{MOD}.multiblocks.{tier}={label}")
         pairs.append(f"advancement.{MOD}.multiblocks.{tier}.desc=Craft a {tier.replace('_', ' ').title()}-tier Grand Multiblock Controller.")
+    pairs.append(f"advancement.{MOD}.multiblocks.cryosteel_kit=Ten Times Over")
+    pairs.append(f"advancement.{MOD}.multiblocks.cryosteel_kit.desc=Craft a Cryosteel Hatch Upgrade Kit: the 10x hatch and port tier, with a Cryo Mechanism.")
     for mid, name, tier, w, h, d, wall_id, summary in MULTIBLOCKS:
         pairs.append(f"block.{MOD}.{mid}_controller={name} Controller")
         pairs.append(f"{MOD}.info.gm.{mid}={summary} Dimensions: {w}x{h}x{d}. Shell: {wall_id.replace('_', ' ').title()} or shared hatches/ports.")

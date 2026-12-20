@@ -181,7 +181,7 @@ public final class GrandScenes {
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().centerOf(hatch))
-            .text("Right-click a placed hatch with a Hatch Upgrade to raise it in place: Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x. The Controller uses the best hatch tier it finds, so you never rebuild the shell.");
+            .text("Right-click a placed hatch with a Hatch Upgrade to raise it in place: Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x, Cryosteel 10x. The Controller uses the best hatch tier it finds, so you never rebuild the shell.");
         scene.idle(130);
 
         scene.overlay().showText(110)

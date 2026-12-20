@@ -222,6 +222,24 @@
     "createevenmorerecipes:compressed_carbon_steel_mechanical_pump",
     "createevenmorerecipes:compressed_carbon_steel_smart_fluid_pipe",
     "createevenmorerecipes:compressed_carbon_steel_fluid_valve",
-    "createevenmorerecipes:compressed_carbon_steel_smart_mechanical_pump"
+    "createevenmorerecipes:compressed_carbon_steel_smart_mechanical_pump",
+    "createevenmorerecipes:cryosteel_fluid_tank",
+    "createevenmorerecipes:cryosteel_steam_engine",
+    "createevenmorerecipes:cryosteel_fluid_pipe",
+    "createevenmorerecipes:cryosteel_encased_fluid_pipe",
+    "createevenmorerecipes:cryosteel_glass_fluid_pipe",
+    "createevenmorerecipes:cryosteel_mechanical_pump",
+    "createevenmorerecipes:cryosteel_smart_fluid_pipe",
+    "createevenmorerecipes:cryosteel_fluid_valve",
+    "createevenmorerecipes:cryosteel_smart_mechanical_pump",
+    "createevenmorerecipes:compressed_cryosteel_fluid_tank",
+    "createevenmorerecipes:compressed_cryosteel_steam_engine",
+    "createevenmorerecipes:compressed_cryosteel_fluid_pipe",
+    "createevenmorerecipes:compressed_cryosteel_encased_fluid_pipe",
+    "createevenmorerecipes:compressed_cryosteel_glass_fluid_pipe",
+    "createevenmorerecipes:compressed_cryosteel_mechanical_pump",
+    "createevenmorerecipes:compressed_cryosteel_smart_fluid_pipe",
+    "createevenmorerecipes:compressed_cryosteel_fluid_valve",
+    "createevenmorerecipes:compressed_cryosteel_smart_mechanical_pump"
   ]
 }

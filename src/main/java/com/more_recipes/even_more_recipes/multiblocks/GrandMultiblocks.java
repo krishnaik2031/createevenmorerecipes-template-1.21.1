@@ -62,6 +62,7 @@ public final class GrandMultiblocks {
     public static final DeferredItem<HatchUpgradeItem> TITANIUM_HATCH_UPGRADE;
     public static final DeferredItem<HatchUpgradeItem> CARBON_STEEL_HATCH_UPGRADE;
     public static final DeferredItem<HatchUpgradeItem> BLAZESTEEL_HATCH_UPGRADE;
+    public static final DeferredItem<HatchUpgradeItem> CRYOSTEEL_HATCH_UPGRADE;
 
     public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
         DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
@@ -198,6 +199,8 @@ public final class GrandMultiblocks {
             p -> new HatchUpgradeItem(p, HatchTier.CARBON_STEEL), new Item.Properties());
         BLAZESTEEL_HATCH_UPGRADE = CreateEvenMoreRecipes.ITEMS.registerItem("blazesteel_hatch_upgrade",
             p -> new HatchUpgradeItem(p, HatchTier.BLAZESTEEL), new Item.Properties());
+        CRYOSTEEL_HATCH_UPGRADE = CreateEvenMoreRecipes.ITEMS.registerItem("cryosteel_hatch_upgrade",
+            p -> new HatchUpgradeItem(p, HatchTier.CRYOSTEEL), new Item.Properties());
     }
 
     private GrandMultiblocks() {}
@@ -238,6 +241,7 @@ public final class GrandMultiblocks {
         items.add(new ItemStack(TITANIUM_HATCH_UPGRADE.get()));
         items.add(new ItemStack(CARBON_STEEL_HATCH_UPGRADE.get()));
         items.add(new ItemStack(BLAZESTEEL_HATCH_UPGRADE.get()));
+        items.add(new ItemStack(CRYOSTEEL_HATCH_UPGRADE.get()));
         for (HatchRole role : HatchRole.values())
             items.add(new ItemStack(HATCH_ITEMS.get(role).get()));
         items.add(new ItemStack(KINETIC_PORT_ITEM.get()));
