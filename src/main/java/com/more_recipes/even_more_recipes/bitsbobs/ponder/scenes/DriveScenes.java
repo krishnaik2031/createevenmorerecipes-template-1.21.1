@@ -188,7 +188,7 @@ public final class DriveScenes {
 
         BlockPos piston = util.grid().at(6, 1, 3);
         Selection kinetics = util.select().fromTo(6, 1, 3, 6, 1, 5);
-        Selection wall = util.select().fromTo(0, 1, 3, 1, 1, 3);
+        Selection wall = util.select().fromTo(0, 1, 1, 2, 1, 2);
         Selection rig = util.select().fromTo(3, 1, 1, 5, 1, 1);
 
         scene.world().showSection(util.select().layer(0), Direction.UP);
@@ -206,7 +206,7 @@ public final class DriveScenes {
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP))
-            .text("The Fastener Deployer is a contraption actor. Carry it on a moving contraption, here a piston, with its nozzle facing the way it travels, and give the contraption a chest or barrel with fasteners in it.");
+            .text("The Fastener Deployer is a contraption actor. Carry it on a moving contraption, here a piston, with its nozzle facing sideways at a wall beside the track (not along the way it travels: it would push the wall), and give the contraption a chest or barrel with fasteners in it.");
         scene.idle(120);
 
         scene.world().setKineticSpeed(kinetics, 16);
@@ -217,21 +217,21 @@ public final class DriveScenes {
             scene.world().showIndependentSection(util.select().position(5, 1, 0), Direction.EAST);
         scene.world().moveSection(pole, util.vector().of(0, 0, 3), 0);
         scene.idle(5);
-        scene.overlay().showOutline(PonderPalette.GREEN, "fastened", wall, 70);
-        scene.effects().superGlue(util.grid().at(1, 1, 3), Direction.EAST, true);
+        scene.overlay().showOutline(PonderPalette.GREEN, "fastened", util.select().fromTo(2, 1, 1, 2, 1, 2), 70);
+        scene.effects().superGlue(util.grid().at(2, 1, 2), Direction.NORTH, true);
         scene.overlay().showText(120)
             .attachKeyFrame()
             .placeNearTarget()
             .colored(PonderPalette.GREEN)
-            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 3), Direction.UP))
-            .text("Each new block that comes in front of the nozzle is glued to the block behind it: a 1x1x2 box of Super Glue, the same box a Nail Gun makes.");
+            .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.UP))
+            .text("Each new block that passes in front of the nozzle is glued to the block behind it: a 1x1x2 box of Super Glue, the same box a Nail Gun makes.");
         scene.idle(130);
 
         scene.overlay().showText(140)
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(util.grid().at(4, 1, 3)))
-            .text("It pays from the contraption's storage: a Steel Bolt covers 4 blocks, a Bronze Rivet 2 and an Iron Nail 1, and a leftover is kept as credit. Blocks already glued are skipped, and with no fasteners in storage it does nothing.");
+            .text("It pays from the contraption's storage with the cheapest exact fasteners: 2 Iron Nails, else a Bronze Rivet (2 blocks), else a Steel Bolt (4 blocks, the rest is lost). Blocks already glued are skipped, and with no fasteners in storage it does nothing.");
         scene.idle(150);
         scene.markAsFinished();
     }

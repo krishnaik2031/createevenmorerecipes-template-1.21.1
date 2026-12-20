@@ -139,7 +139,7 @@ public final class NailGuns {
 
     /** True when one existing glue box already holds the whole of {@code box}. */
     public static boolean covered(Level level, AABB box) {
-        for (SuperGlueEntity e : level.getEntitiesOfClass(SuperGlueEntity.class, box.inflate(0.5))) {
+        for (SuperGlueEntity e : level.getEntitiesOfClass(SuperGlueEntity.class, box.inflate(16))) {
             AABB g = e.getBoundingBox().inflate(1.0E-4);
             if (g.contains(box.minX, box.minY, box.minZ) && g.contains(box.maxX, box.maxY, box.maxZ)) {
                 return true;
@@ -188,7 +188,7 @@ public final class NailGuns {
         Level level = player.level();
         int blocks = 0;
         boolean any = false;
-        for (SuperGlueEntity e : level.getEntitiesOfClass(SuperGlueEntity.class, new AABB(pos).inflate(0.1))) {
+        for (SuperGlueEntity e : level.getEntitiesOfClass(SuperGlueEntity.class, new AABB(pos).inflate(16))) {
             if (!e.contains(pos)) {
                 continue;
             }
@@ -249,35 +249,32 @@ public final class NailGuns {
     }
 
     /**
-     * Pays {@code blocks} blocks of glue from an item handler plus carried {@code credit} (the Fastener Deployer on a
-     * contraption): bolts first, whole fasteners only. Returns the credit left over, or -1 when the handler is short
-     * (nothing is taken then).
+     * Pays {@code blocks} blocks of glue from an item handler (the Fastener Deployer on a contraption) with the fastener that
+     * wastes least: nails and rivets that fit exactly first (nails before rivets), a bolt only as a last resort. There is no
+     * leftover credit: a contraption's actor data does not outlive its assembly. False (nothing taken) when the handler is short.
      */
-    public static int payFrom(net.neoforged.neoforge.items.IItemHandler inv, int credit, int blocks) {
-        int needed = blocks - credit;
-        if (needed <= 0)
-            return credit - blocks;
+    public static boolean payExact(net.neoforged.neoforge.items.IItemHandler inv, int blocks) {
         List<Item> items = fasteners();
-        int[] take = new int[3];
-        for (int i = 0; i < 3 && needed > 0; i++) {
+        int best = -1;
+        int bestWaste = Integer.MAX_VALUE;
+        int bestCount = 0;
+        for (int i = 2; i >= 0; i--) {                     // nails, rivets, bolts: cheapest first on a tie
+            int need = (blocks + PAYS[i] - 1) / PAYS[i];
             int have = 0;
             for (int slot = 0; slot < inv.getSlots(); slot++)
                 if (inv.getStackInSlot(slot).is(items.get(i)))
                     have += inv.getStackInSlot(slot).getCount();
-            take[i] = Math.min(have, (needed + PAYS[i] - 1) / PAYS[i]);
-            needed -= take[i] * PAYS[i];
+            int waste = need * PAYS[i] - blocks;
+            if (have >= need && waste < bestWaste) {
+                best = i;
+                bestWaste = waste;
+                bestCount = need;
+            }
         }
-        if (needed > 0)
-            return -1;
-        int gained = 0;
-        for (int i = 0; i < 3; i++) {
-            if (take[i] <= 0)
-                continue;
-            Item item = items.get(i);
-            int taken = com.simibubi.create.foundation.item.ItemHelper.extract(inv, stack -> stack.is(item), take[i], false).getCount();
-            gained += taken * PAYS[i];
-        }
-        return Math.max(-1, credit + gained - blocks);
+        if (best < 0)
+            return false;
+        Item item = items.get(best);
+        return com.simibubi.create.foundation.item.ItemHelper.extract(inv, stack -> stack.is(item), bestCount, false).getCount() == bestCount;
     }
 
     /**

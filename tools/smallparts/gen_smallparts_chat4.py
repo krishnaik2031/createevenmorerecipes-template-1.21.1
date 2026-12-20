@@ -89,7 +89,7 @@ def loot(block_id):
 
 
 def facing_variants(model):
-    """The vanilla piston layout: the model is authored pointing UP."""
+    """x / y rotations of a model authored pointing UP (the nozzle / worm end on +Y): the same layout vanilla uses for directional blocks."""
     return {"variants": {
         "facing=up": {"model": model}, "facing=down": {"model": model, "x": 180},
         "facing=north": {"model": model, "x": 90}, "facing=south": {"model": model, "x": 90, "y": 180},
@@ -244,10 +244,10 @@ BLOCK_TEXT = {
         info="The Screw Jack is a Mechanical Piston turned into a lead screw: it takes the same extension poles and piston head and moves a contraption at half the speed of Create's piston (0.5x) for half the stress (0.5x), and reaches four times Create's pole limit (the Steel piston reaches twice). It is built from a Steel Mechanical Piston, a Reinforced Frame, steel threaded rods, roller bearings and a Thermal Mechanism."),
     "fastener_deployer": dict(
         name="Fastener Deployer",
-        summary="A contraption tool that _glues_ the blocks it passes with nails, rivets and bolts from the contraption's storage.",
-        cond="When carried on a moving contraption",
-        beh="Each new block in front of its nozzle is glued to the one behind it (a Nail Gun's 1x1x2 box). Fasteners come from the contraption's chests and barrels: bolts first (4 blocks), rivets (2), nails (1).",
-        info="The Fastener Deployer is an actor: put it on a contraption facing the way it travels. Every time the block in front of its nozzle changes, it glues that block to the block behind it with Super Glue, paying like a Nail Gun with Steel Bolts (4 blocks each), Bronze Rivets (2) or Iron Nails (1) taken from the contraption's storage; a leftover is kept as credit. Blocks already inside a glue box are skipped. It does nothing without storage holding fasteners. It is a Brass-tier block built from a Nail Gun, a Reinforced Frame, two Precision Mechanisms and two Fastener Packs."),
+        summary="A contraption tool that _glues_ the wall it sweeps past, paying with nails, rivets or bolts from the contraption's storage.",
+        cond="When carried on a moving contraption, nozzle facing _sideways_ at a wall beside the track",
+        beh="Each new block in front of its nozzle is glued to the block behind it (a Nail Gun's 1x1x2 box). Fasteners come from the contraption's chests and barrels: two nails, else a rivet, else a bolt.",
+        info="The Fastener Deployer is an actor: put it on a contraption with its nozzle pointing out of the face you placed it on, sideways to the way the contraption travels, at a wall or floor it passes. Every time the block in front of its nozzle changes, it glues that block to the block behind it with Super Glue (the same 1x1x2 box as a Nail Gun), taking the cheapest exact payment from the contraption's storage: 2 Iron Nails, else 1 Bronze Rivet, else 1 Steel Bolt (a bolt pays 4 blocks but only 2 are needed, so the rest is lost). Pairs already glued are skipped, and it does nothing without fasteners in storage. Pointed along the way it travels, the contraption would push the wall instead of gluing it. It is a Brass-tier block built from a Nail Gun, a Reinforced Frame, two Precision Mechanisms and two Fastener Packs."),
 }
 TWIN_TEXT = dict(
     summary="The Compressed version of %s: _twice as fast_, working _16 runs_ at once.",

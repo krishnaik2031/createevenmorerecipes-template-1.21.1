@@ -6,5 +6,18 @@
   ],
   "tex-orphan": [
     "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_parallel_kinetics/andesite_casing.png"
-  ]
+  ],
+  "actor-unsupportive": [
+    "ParallelDeployerBlock.*",
+    "LiquidSprayerBlock.*",
+    "FoamSprayerBlock.*",
+    "SprayPainterBlock.*",
+    "DripOilerBlock.*",
+    "MineSweeperBlock.*"
+  ],
+  "actor-placement": [
+    "FoamSprayerBlock.*",
+    "SprayPainterBlock.*"
+  ],
+  "_actors_comment": "check_actors findings that predate the check and were NOT reviewed yet (a facing actor without registerNotSupportiveCheck / placing its face into the clicked block); fix and delete the entry."
 }
