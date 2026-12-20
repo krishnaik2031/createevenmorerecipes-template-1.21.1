@@ -159,6 +159,7 @@
     "createevenmorerecipes:cryosteel_spring",
     "createevenmorerecipes:cryosteel_wire",
     "createevenmorerecipes:cryosteel_bushing",
-    "createevenmorerecipes:cryosteel_offcuts"
+    "createevenmorerecipes:cryosteel_offcuts",
+    "#createevenmorerecipes:components"
   ]
 }
