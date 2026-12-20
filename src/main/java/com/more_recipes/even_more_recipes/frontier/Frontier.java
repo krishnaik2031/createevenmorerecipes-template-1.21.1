@@ -115,6 +115,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.register(modEventBus);
         // FR26 Calloy Tools & Armor
         com.more_recipes.even_more_recipes.frontier.calloy_tools.CalloyTools.register(modEventBus);
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.register(modEventBus);
     }
 
     /** Common setup, inside {@code enqueueWork}: stress values, fuels, Display Sources, arm points. */
