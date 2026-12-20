@@ -1,6 +1,9 @@
 {
   "values": [
     "#createevenmorerecipes:components/passive",
-    "#createevenmorerecipes:components/active"
+    "#createevenmorerecipes:components/active",
+    "#createevenmorerecipes:components/mechanical",
+    "#createevenmorerecipes:components/drive",
+    "#createevenmorerecipes:components/fluid"
   ]
 }

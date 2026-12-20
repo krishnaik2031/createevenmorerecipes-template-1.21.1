@@ -20,9 +20,13 @@ MACHINES = [
          casing="create:block/brass_casing", plate=MOD + ":block/copper_sheet_block", rotor="spool"),
     dict(id="precision_assembler", type="precision_assembly", name="Precision Assembler", stress=10, time_note="active parts",
          casing="create:block/copper_casing", plate=MOD + ":block/stainless_steel_sheet_block", rotor="carousel"),
+    # chat 2: Thermal-gated (its crafting recipe holds a Thermal Mechanism); makes the fluid and heat parts
+    dict(id="vacuum_sealer", type="vacuum_sealing", name="Vacuum Sealer", stress=8, time_note="fluid and heat parts",
+         casing="create:block/railway_casing", plate=MOD + ":block/iron_sheet_block", rotor="rollers"),
 ]
 
-KINDS = {"passive": "Passive parts", "active": "Active parts"}
+KINDS = {"passive": "Passive parts", "active": "Active parts", "mechanical": "Mechanical parts", "drive": "Drive parts",
+         "fluid": "Fluid and heat parts"}
 
 
 def it(item, count=1):
@@ -73,6 +77,55 @@ PARTS = [
     dict(id="circuit_board", name="Circuit Board", kind="active", machine="precision_assembler", count=1, time=120,
          inputs=[it(MOD + ":bare_pcb"), it(MOD + ":resistor", 2), it(MOD + ":capacitor", 2), it(MOD + ":transistor", 2)],
          blurb="A Bare PCB populated with resistors, capacitors and transistors."),
+    # ---- mechanical parts (Component Assembler; iron and brass only, so they stay Frontier-safe)
+    dict(id="escapement", name="Escapement", kind="mechanical", machine="component_assembler", count=2, time=80,
+         inputs=[it("create:brass_sheet"), it(MOD + ":iron_spring"), it("minecraft:iron_nugget", 2)],
+         blurb="An anchor and a spring that let a wheel advance one tooth at a time."),
+    dict(id="cam", name="Cam", kind="mechanical", machine="component_assembler", count=4, time=60,
+         inputs=[it("create:iron_sheet"), it(MOD + ":iron_rod")],
+         blurb="An eccentric lobe on a rod that turns a spin into a push."),
+    dict(id="ratchet", name="Ratchet", kind="mechanical", machine="component_assembler", count=2, time=60,
+         inputs=[it("create:iron_sheet"), it(MOD + ":iron_spring"), it("minecraft:iron_nugget", 2)],
+         blurb="A toothed wheel and a sprung pawl that only let it turn one way."),
+    dict(id="governor_weight", name="Governor Weight", kind="mechanical", machine="component_assembler", count=4, time=60,
+         inputs=[it("create:brass_sheet", 2), it(MOD + ":iron_rod")],
+         blurb="A brass bob that swings outwards as a shaft spins faster."),
+    dict(id="clutch_plate", name="Clutch Plate", kind="mechanical", machine="component_assembler", count=4, time=60,
+         inputs=[it("create:brass_sheet"), it(MOD + ":rubber"), it("minecraft:iron_nugget", 2)],
+         blurb="A brass disc faced with rubber, for slipping a drive gently into gear."),
+    # ---- drive parts (Precision Assembler)
+    dict(id="planetary_gear_set", name="Planetary Gear Set", kind="drive", machine="precision_assembler", count=1, time=120,
+         inputs=[it(MOD + ":brass_gear", 2), it(MOD + ":iron_gear"), it(MOD + ":iron_rod")],
+         blurb="A sun gear, planets and a ring in one compact stack, for a big reduction."),
+    dict(id="servo_motor", name="Servo Motor", kind="drive", machine="precision_assembler", count=1, time=160,
+         inputs=[it(MOD + ":inductor_coil", 2), it(MOD + ":ferrite_magnet", 2), it(MOD + ":circuit_board"),
+                 it(MOD + ":planetary_gear_set")],
+         blurb="A small motor with a circuit board and a gearbox, for turning to an exact angle."),
+    dict(id="stepper_motor", name="Stepper Motor", kind="drive", machine="precision_assembler", count=2, time=140,
+         inputs=[it(MOD + ":inductor_coil", 3), it(MOD + ":ferrite_magnet", 2), it(MOD + ":ratchet"), it(MOD + ":diode", 2)],
+         blurb="A motor that turns in fixed steps, one pulse at a time."),
+    # ---- fluid and heat parts (Vacuum Sealer)
+    dict(id="check_valve", name="Check Valve", kind="fluid", machine="vacuum_sealer", count=2, time=60,
+         inputs=[it("create:brass_sheet"), it(MOD + ":iron_spring"), it(MOD + ":rubber")],
+         blurb="A sprung flap that lets a fluid pass one way only."),
+    dict(id="diaphragm", name="Diaphragm", kind="fluid", machine="vacuum_sealer", count=4, time=60,
+         inputs=[it(MOD + ":rubberised_canvas"), it(MOD + ":rubber")],
+         blurb="A flexible sealed membrane that moves with pressure."),
+    dict(id="nozzle_tip", name="Nozzle Tip", kind="fluid", machine="vacuum_sealer", count=4, time=60,
+         inputs=[it("create:brass_sheet"), it(MOD + ":glass_tube")],
+         blurb="A drilled brass tip that shapes a jet of fluid."),
+    dict(id="impeller", name="Impeller", kind="fluid", machine="vacuum_sealer", count=2, time=80,
+         inputs=[it("create:brass_sheet", 2), it(MOD + ":iron_rod"), it(MOD + ":rubber")],
+         blurb="A vaned wheel that throws fluid outwards as it spins."),
+    dict(id="filter_element", name="Filter Element", kind="fluid", machine="vacuum_sealer", count=2, time=60,
+         inputs=[it(MOD + ":iron_mesh"), it(MOD + ":synthetic_fibre", 2), it("minecraft:paper")],
+         blurb="Mesh, fibre and paper pleated into a cartridge that strains out grit."),
+    dict(id="heating_element", name="Heating Element", kind="fluid", machine="vacuum_sealer", count=2, time=80,
+         inputs=[tg(MOD + ":gated/wires/nichrome", 3), it("minecraft:clay_ball"), it("minecraft:iron_nugget")],
+         blurb="Nichrome wire wound on a ceramic former, for turning current into heat."),
+    dict(id="pressure_sensor", name="Pressure Sensor", kind="fluid", machine="vacuum_sealer", count=2, time=100,
+         inputs=[it(MOD + ":piezo_element"), it(MOD + ":diaphragm"), it("create:brass_sheet"), it(MOD + ":copper_wire", 2)],
+         blurb="A diaphragm pressing on a piezo element, so a squeeze becomes a signal."),
 ]
 
 MACHINE_IDS = [m["id"] for m in MACHINES]

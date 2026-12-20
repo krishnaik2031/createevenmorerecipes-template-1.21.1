@@ -62,6 +62,10 @@ def crafting():
         "component_assembler": shaped(["BPB", "WCW", "BRB"], {
             "B": {"tag": "c:plates/brass"}, "P": item("create:precision_mechanism"), "W": comp("copper_wire"),
             "C": item("create:brass_casing"), "R": item("create:mechanical_press")}, "component_assembler"),
+        # Thermal gate (chat 2): a Thermal Mechanism, two Relays (Precision Assembler parts) and a Mechanical Pump
+        "vacuum_sealer": shaped(["BTB", "RCR", "BPB"], {
+            "B": {"tag": "c:plates/brass"}, "T": comp("thermal_mechanism"), "R": comp("relay"),
+            "C": item("create:brass_casing"), "P": item("create:mechanical_pump")}, "vacuum_sealer"),
         # Thermal gate: a Thermal Mechanism, and the passive parts of the Component Assembler
         "precision_assembler": shaped(["RCI", "FTM", "PBP"], {
             "R": comp("resistor"), "C": comp("capacitor"), "I": comp("inductor_coil"), "F": comp("fuse"),
@@ -102,6 +106,7 @@ def advancements():
     root = ({"has_item": {"trigger": "minecraft:inventory_changed",
                           "conditions": {"items": [{"items": "#%s:components_items" % MOD}]}}}, [["has_item"]])
     passive = [p["id"] for p in T.PARTS if p["kind"] == "passive"]
+    fluid = [p["id"] for p in T.PARTS if p["kind"] == "fluid"]
     return {
         "root": advancement("root", "resistor", root, background="minecraft:textures/block/green_concrete.png"),
         "component_assembler": advancement("component_assembler", "component_assembler", placed("component_assembler"), "root"),
@@ -110,6 +115,9 @@ def advancements():
                                            "component_assembler"),
         "circuit_board": advancement("circuit_board", "circuit_board", obtained("circuit_board"), "precision_assembler",
                                      frame="goal"),
+        "servo_motor": advancement("servo_motor", "servo_motor", obtained("servo_motor"), "circuit_board", frame="goal"),
+        "vacuum_sealer": advancement("vacuum_sealer", "vacuum_sealer", placed("vacuum_sealer"), "precision_assembler"),
+        "fluid_set": advancement("fluid_set", "check_valve", obtained_all(fluid), "vacuum_sealer", frame="goal"),
     }
 
 
@@ -148,9 +156,12 @@ def check(files):
             errors.append("ORE LINE %s" % rel)
     gated = ("steel", "bronze", "cast_iron", "blazesteel", "galvanized", "titanium", "cryosteel")
     pa = json.dumps(files[RECIPES / "crafting/components/precision_assembler.json"])
+    vs = json.dumps(files[RECIPES / "crafting/components/vacuum_sealer.json"])
     ca = json.dumps(files[RECIPES / "crafting/components/component_assembler.json"])
     if "thermal_mechanism" not in pa:
         errors.append("the Precision Assembler's crafting recipe must hold a Thermal Mechanism (Thermal gate)")
+    if "thermal_mechanism" not in vs:
+        errors.append("the Vacuum Sealer's crafting recipe must hold a Thermal Mechanism (Thermal gate)")
     if "thermal_mechanism" in ca or any(g in ca for g in gated):
         errors.append("the Component Assembler's crafting recipe must stay Frontier-safe (no gated metal, no Thermal Mechanism)")
     return errors

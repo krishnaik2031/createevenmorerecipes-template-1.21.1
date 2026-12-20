@@ -28,24 +28,34 @@ def batches(mid):
 
 MACHINE_TEXT = {
     "component_assembler": dict(
-        summary="Assembles the _passive parts_ of electronics: resistors, capacitors, coils, ferrite magnets, fuses and bare circuit boards.",
+        summary="Assembles the _passive parts_ of electronics (resistors, capacitors, coils, ferrite magnets, fuses, bare circuit boards) and simple _mechanical parts_ (escapements, cams, ratchets, governor weights, clutch plates).",
         cond="When turned from below (_%d SU_ per RPM)" % T.machine("component_assembler")["stress"],
         beh="Feed it wire, clay, carbon black, copper sheets and the like in its _four input slots_. Set the _filter_ on top to pick the part.",
         adv_title="Parts Department", adv_desc="Place a Component Assembler. Every circuit starts with resistors and capacitors",
-        info="The Component Assembler is the first machine of the Small Items update. It is a Brass machine (a Precision Mechanism, brass plates and a Mechanical Press) and has four input slots, so a recipe can take up to four different inputs. It makes the passive parts: per run, %s. One input makes several parts, so set the filter on top to pick the part, or the first match by recipe id runs. Turn it from below (%d SU per RPM); the times are on the recipe pages. The parts are machine-only: nothing else makes them, and nothing turns them back into metal. They go into new machines and gadgets, starting with the Precision Assembler." % (
+        info="The Component Assembler is the first machine of the Small Items update. It is a Brass machine (a Precision Mechanism, brass plates and a Mechanical Press) and has four input slots, so a recipe can take up to four different inputs. It makes the passive parts (resistors to circuit-board blanks) and the mechanical ones (escapements, cams, ratchets, governor weights, clutch plates): per run, %s. One input makes several parts, so set the filter on top to pick the part, or the first match by recipe id runs. Turn it from below (%d SU per RPM); the times are on the recipe pages. The parts are machine-only: nothing else makes them, and nothing turns them back into metal. They go into new machines and gadgets, starting with the Precision Assembler." % (
             batches("component_assembler"), T.machine("component_assembler")["stress"])),
     "precision_assembler": dict(
-        summary="Assembles the _active parts_: diodes, transistors, LEDs, piezo elements, relays and finished circuit boards.",
+        summary="Assembles the _active parts_ (diodes, transistors, LEDs, piezo elements, relays, circuit boards) and the _drive parts_ (planetary gear sets, servo and stepper motors).",
         cond="When turned from below (_%d SU_ per RPM)" % T.machine("precision_assembler")["stress"],
         beh="Feed it silicon wafers, gold wire and parts from the Component Assembler in its _four input slots_. Set the _filter_ on top to pick the part.",
         adv_title="Fine Assembly", adv_desc="Place a Precision Assembler. Silicon, gold wire and a steady hand",
-        info="The Precision Assembler makes the active parts: per run, %s. It is a Thermal machine: it needs a Thermal Mechanism to build, along with a Resistor, Capacitor, Inductor Coil, Fuse and Ferrite Magnet from the Component Assembler. The semiconductors are cut from Silicon Wafers; the Relay takes an Inductor Coil and an Iron Spring made elsewhere, and the Circuit Board takes a Bare PCB, 2 Resistors, 2 Capacitors and 2 Transistors. It has four input slots; set the filter on top to pick the part. Turn it from below (%d SU per RPM). The parts are machine-only: nothing else makes them, and nothing turns them back into metal." % (
+        info="The Precision Assembler makes the active parts, then the drive parts built from them (planetary gear set, servo and stepper motors): per run, %s. It is a Thermal machine: it needs a Thermal Mechanism to build, along with a Resistor, Capacitor, Inductor Coil, Fuse and Ferrite Magnet from the Component Assembler. The semiconductors are cut from Silicon Wafers; the Relay takes an Inductor Coil and an Iron Spring made elsewhere, and the Circuit Board takes a Bare PCB, 2 Resistors, 2 Capacitors and 2 Transistors. It has four input slots; set the filter on top to pick the part. Turn it from below (%d SU per RPM). The parts are machine-only: nothing else makes them, and nothing turns them back into metal." % (
             batches("precision_assembler"), T.machine("precision_assembler")["stress"])),
 }
+
+VS_INFO = ("The Vacuum Sealer makes the fluid and heat parts: per run, %s. It is a Thermal machine: it needs a Thermal Mechanism to build, along with two Relays from the Precision Assembler, brass plates, a Brass Casing and a Mechanical Pump. It seals rubber, brass, mesh and fibre into the valves, membranes, nozzles, impellers and filters that fluid machines need, and winds the Heating Element from Nichrome wire. It has four input slots; set the filter on top to pick the part. Turn it from below (%d SU per RPM). The parts are machine-only: nothing else makes them, and nothing turns them back into metal.")
+MACHINE_TEXT["vacuum_sealer"] = dict(
+    summary="Seals up the _fluid and heat parts_: check valves, diaphragms, nozzle tips, impellers, filter elements, heating elements and pressure sensors.",
+    cond="When turned from below (_%d SU_ per RPM)" % T.machine("vacuum_sealer")["stress"],
+    beh="Feed it brass sheets, rubber, mesh and the like in its _four input slots_. Set the _filter_ on top to pick the part.",
+    adv_title="Airtight", adv_desc="Place a Vacuum Sealer. A good seal is half of any fluid machine",
+    info=VS_INFO % (batches("vacuum_sealer"), T.machine("vacuum_sealer")["stress"]))
 
 ADV = {
     "root": ("Small Parts, Big Machines", "Obtain a component or a component machine"),
     "passive_set": ("Passive Income", "Obtain every passive part: resistor, capacitor, inductor coil, ferrite magnet, fuse and bare PCB"),
+    "servo_motor": ("Servo Drive", "Obtain a Servo Motor: a circuit board, a gearbox, coils and magnets in one small motor"),
+    "fluid_set": ("Fluid Handling", "Obtain every fluid and heat part: check valve, diaphragm, nozzle tip, impeller, filter element, heating element and pressure sensor"),
     "circuit_board": ("Populated", "Obtain a Circuit Board: a bare PCB with resistors, capacitors and transistors on it"),
 }
 
@@ -71,7 +81,10 @@ def main():
     kv += [("%s.components.made_in" % M, "Made in a %s"),
            ("%s.recipe.component_catalog" % M, "Component Catalog"),
            ("%s.components.catalog.passive" % M, "Passive parts"),
-           ("%s.components.catalog.active" % M, "Active parts")]
+           ("%s.components.catalog.active" % M, "Active parts"),
+           ("%s.components.catalog.mechanical" % M, "Mechanical parts"),
+           ("%s.components.catalog.drive" % M, "Drive parts"),
+           ("%s.components.catalog.fluid" % M, "Fluid and heat parts")]
     cmd = [sys.executable, str(ROOT / "tools/lang_add.py")] + ["%s=%s" % (k, v) for k, v in kv]
     out = subprocess.run(cmd, capture_output=True, text=True)
     print(out.stdout.strip().splitlines()[-1] if out.stdout.strip() else out.stderr.strip())
