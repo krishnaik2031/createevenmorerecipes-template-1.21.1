@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * All 36 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium, Carbon Steel and Blazesteel.
+ * All 37 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium, Carbon Steel and Blazesteel.
  * Each definition gives its distinct 3D silhouette dimensions, passive wall block id, minimum wall count,
  * and processing/storage/generator role.
  */
@@ -138,7 +138,12 @@ public enum MultiblockDef {
     // Fluid Expansion IV chat 3 (Electronics chemistry)
     SEMICONDUCTOR_FAB("semiconductor_fab", "Semiconductor Fab", GrandTier.TITANIUM,
         5, 4, 5, "semiconductor_casing", 40, 120, 40, true, true, false, false,
-        "Sealed Titanium fab: lithography, doping and epitaxy in bulk, and the only machine that dices doped wafers into Microchips and Logic Chips.");
+        "Sealed Titanium fab: lithography, doping and epitaxy in bulk, and the only machine that dices doped wafers into Microchips and Logic Chips."),
+
+    // Fluid Expansion IV chat 4 (Glass, ceramics and fibre)
+    FLOAT_GLASS_PLANT("float_glass_plant", "Float Glass Plant", GrandTier.STEEL,
+        5, 4, 5, "float_glass_casing", 36, 150, 30, true, true, false, false,
+        "Heated, shaft-driven plant that floats Molten Glass into Float Panes and draws it into glass filament by the thousand.");
 
     public final String id;
     public final String displayName;

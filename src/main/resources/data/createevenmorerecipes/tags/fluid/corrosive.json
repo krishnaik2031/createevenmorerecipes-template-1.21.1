@@ -107,6 +107,8 @@
     "createevenmorerecipes:developer_solution",
     "createevenmorerecipes:flowing_developer_solution",
     "createevenmorerecipes:buffered_oxide_etch",
-    "createevenmorerecipes:flowing_buffered_oxide_etch"
+    "createevenmorerecipes:flowing_buffered_oxide_etch",
+    "createevenmorerecipes:mordant",
+    "createevenmorerecipes:flowing_mordant"
   ]
 }

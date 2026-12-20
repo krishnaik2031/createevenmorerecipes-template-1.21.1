@@ -367,6 +367,50 @@
           }
         ]
       }
+    },
+    "glaze_sprayer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_glaze_sprayer_body"
+          }
+        ]
+      }
+    },
+    "fibre_spinneret": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_fibre_spinneret_body"
+          }
+        ]
+      }
+    },
+    "dye_vat": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_dye_vat_body"
+          }
+        ]
+      }
+    },
+    "composite_press": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:compressed_composite_press_body"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -402,7 +446,11 @@
       "photoresist_coater",
       "lithography_cell",
       "doping_chamber",
-      "wet_etch_bench"
+      "wet_etch_bench",
+      "glaze_sprayer",
+      "fibre_spinneret",
+      "dye_vat",
+      "composite_press"
     ]
   ]
 }
