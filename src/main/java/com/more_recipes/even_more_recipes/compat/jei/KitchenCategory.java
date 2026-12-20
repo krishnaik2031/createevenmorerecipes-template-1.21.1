@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -19,6 +20,7 @@ import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
+import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -32,6 +34,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
@@ -77,6 +80,28 @@ public abstract class KitchenCategory<R extends ProcessingRecipe<?, ?>> extends 
                 @Override
                 protected ItemStack machine() {
                     return KitchenWorks.RENDERING_VAT.stack();
+                }
+            });
+    }
+
+    /**
+     * A category for one of the Culinary kitchen stations (Proofing Cabinet, Brick Oven, Deep Fryer, Noodle Press, Plating
+     * Station): the same page as the Pressure Cooker's, with the heat bar and a Blaze Burner catalyst only when {@code heated}.
+     * The title key is {@code createevenmorerecipes.recipe.<id>}.
+     */
+    public static <R extends ProcessingRecipe<?, ?>> CreateRecipeCategory<R> station(Class<R> recipeClass, IRecipeTypeInfo type,
+            String id, Supplier<? extends Block> block, Supplier<ItemStack> machine, boolean heated) {
+        CreateRecipeCategory.Builder<R> builder = new CreateRecipeCategory.Builder<R>(recipeClass)
+            .addTypedRecipes(type)
+            .catalyst(block::get);
+        if (heated)
+            builder.catalyst(AllBlocks.BLAZE_BURNER::get);
+        return builder.itemIcon(block.get())
+            .emptyBackground(190, 90)
+            .build(WorkshopJEI.id(id), info -> new KitchenCategory<>(info) {
+                @Override
+                protected ItemStack machine() {
+                    return machine.get();
                 }
             });
     }
