@@ -143,6 +143,11 @@ public abstract class KitchenCategory<R extends ProcessingRecipe<?, ?>> extends 
                 .addRichTooltipCallback(addStochasticTooltip(output));
         }
 
+        for (int i = 0; i < recipe.getFluidResults().size(); i++) {
+            int slot = items.size() + i;
+            addFluidSlot(builder, 130 + (slot % 2) * 19, 10 + (slot / 2) * 19, recipe.getFluidResults().get(i));
+        }
+
         HeatCondition heat = recipe.getRequiredHeat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 134, 68)

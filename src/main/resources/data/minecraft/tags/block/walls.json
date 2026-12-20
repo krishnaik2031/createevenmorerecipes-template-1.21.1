@@ -53,6 +53,7 @@
     "createevenmorerecipes:cement_wall",
     "createevenmorerecipes:fortified_steel_plating_wall",
     "createevenmorerecipes:carbon_steel_plating_wall",
+    "createevenmorerecipes:cryosteel_plating_wall",
     "createevenmorerecipes:ceramic_tile_wall"
   ]
 }
