@@ -14,8 +14,16 @@ public class OverheadRailBlock extends RailPartBlock<RailPartBlockEntity> {
 
     private static final VoxelShape CORE = Block.box(5, 5, 5, 11, 11, 11);
 
-    public OverheadRailBlock(Properties properties) {
+    private final RailTier tier;
+
+    public OverheadRailBlock(Properties properties, RailTier tier) {
         super(properties);
+        this.tier = tier;
+    }
+
+    @Override
+    public RailTier railTier() {
+        return tier;
     }
 
     @Override
