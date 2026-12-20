@@ -31,6 +31,8 @@ lists every use of a registry name (register line and constant users, assets, re
 `tools/tag_find.py <tag> [regex | --missing id...]` and `tools/tag_add.py <tag> id... [--rm]` search and edit big tag files (`mineable/pickaxe` is 27k tokens whole; a generator may own the block, see `which_gen.py`); `fabrication/yields.json` (23k tokens) is generated, so read `tools/fabrication/gen_fabrication_recipes.py`, not the output. Both files have a Read deny rule.
 `/token` (skill in `.claude/skills/token/`) audits for token waste: `python3 tools/token_audit.py [context|files|guides|sessions]` measures always-loaded context, big files with no helper tool, guide sizes, the costliest calls in past transcripts and "batchable candidates" (consecutive requests whose calls did not need each other's results, by session and turn).
 
+`/checks` (skill in `.claude/skills/checks/`) reviews fix commits, unenforced rules and the checks' own "Not seen" notes, and recommends new `check_*.py` files (each validated against the pre-fix file) or says none are needed.
+
 | Script | Catches |
 | --- | --- |
 | `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles |
@@ -38,7 +40,7 @@ lists every use of a registry name (register line and constant users, assets, re
 | `check_json.py` | invalid JSON, duplicate keys (the parser silently keeps the last), BOM / non-UTF-8 |
 | `check_recipes.py` | dangling own items / fluids / tags, `amount` vs `count` mixups, fluid ingredient shape, shaped pattern vs key, `chance` / `count` range, unregistered recipe types, duplicate files |
 | `check_limits.py` | a recipe that goes over its class's limits and that the game rejects at load (Create's `validate()`): too many item / fluid inputs or outputs (`ReactingRecipe` allows 2 item ingredients), a `processing_time` or `heat_requirement` on a type that cannot take one. Limits come from the Java `getMax…Count` / `canSpecifyDuration` / `canRequireHeat` overrides (and `ChemRecipe.Kind` rows) and a table of Create's own types; the simple `if (...) errors.add(...)` rules of a class's own `validate()` (counts, `isEmpty`, `size() != N`) are evaluated too, and every step of a sequenced assembly is checked against its own type; rules that read other fields are not |
-| `check_registry.py` | mixin config vs files, helper classes in the mixin package, mixin targets missing from the Create jar, `method = "..."` / `@Invoker` / `@Accessor` names missing from the target (`javap`), duplicate registrations, registered ids with no model / blockstate, stale assets |
+| `check_registry.py` | mixin config vs files, helper classes in the mixin package, mixin targets missing from the Create jar, `method = "..."` / `@Invoker` / `@Accessor` names missing from the target (`javap`), duplicate registrations (one id on the same `ITEMS` / `BLOCKS` field, in one file or two), registered ids with no model / blockstate, stale assets |
 | `check_mixins.py` | deep `javap -s` verification of `@Mixin`, `@Shadow`, `@Invoker`, `@Accessor`, `method = "..."` descriptors, and `@At(target = "...")` descriptors across all cached jars (Create, Ponder, Flywheel, Registrate, TaCZ, JEI, Sable, NeoForge); missing `remap = false` |
 | `check_tags.py` | tag entries that do not exist, tag cycles, the hand-listed advancement tags missing a metal / gem |
 | `check_lang.py` | advancement and Java-named lang keys that are missing, Create tooltip `conditionN` / `behaviourN` gaps, `%d`, orphan name keys |

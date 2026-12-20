@@ -11,7 +11,9 @@ Errors:
                  crashes on class load: defaultRequire is 1)
   mixin-member   (--deep, javap) a `method = "..."`, @Invoker / @Accessor / @Shadow name that the target class (or
                  any of its Create ancestors) does not declare
-  reg-duplicate  one literal id registered twice on the same DeferredRegister field
+  reg-duplicate  one literal id registered twice on the same DeferredRegister field, in one file or in two (two update
+                 holders both claiming `cast_iron_fence` on BLOCKS crash the boot with a duplicate registration; only
+                 literal ids on a qualified UPPER_CASE field are seen, ids built by helpers such as `machine("x")` are not)
   reg-assets     an id registered with a literal on an ITEMS / BLOCKS register that has no item model / blockstate
 Warnings:
   reg-orphan     a blockstate or item model whose id no Java string literal could have produced (a stale file after a
@@ -231,6 +233,7 @@ def check_registrations(ctx):
     """Literal-id registrations on ITEMS / BLOCKS DeferredRegisters, and duplicates per register field."""
     pat = re.compile(r'\b([A-Za-z_][\w.]*)\.(register\w*)\(\s*"([a-z0-9_]+)"\s*[,)]')
     seen = {}
+    first_file = {}  # (field, ident) -> the first file that registered it
     produced = set()
     for path, text in ctx.java_files().items():
         for m in pat.finditer(text):
@@ -240,6 +243,10 @@ def check_registrations(ctx):
             if key in seen and field.isupper():
                 ctx.error("reg-duplicate", "%s registered twice on %s in this file" % (ident, field), file=path)
             seen.setdefault(key, path)
+            if field.isupper() and (field, ident) not in first_file:
+                first_file[(field, ident)] = path
+            elif field.isupper() and first_file[(field, ident)] != path:
+                ctx.error("reg-duplicate", "%s is registered on %s here and in %s" % (ident, field, Path(first_file[(field, ident)]).name), file=path)
             produced.add(ident)
             if field.endswith("ITEMS") and ident not in REG_SKIP and "Component" not in method:
                 if ident not in ctx.item_models():
