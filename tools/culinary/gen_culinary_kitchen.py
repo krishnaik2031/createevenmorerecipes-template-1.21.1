@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from culinary_art import draw_dish, draw_ingredient, machine_textures  # noqa: E402
 from culinary_common import ASSETS, DATA, MOD, MODID_DATA, append_tag, asset, item_tag, mod, write_json, write_lang  # noqa: E402
-from culinary_table import DISHES, INGREDIENTS, STATIONS, STATION_RECIPE_TYPES, title  # noqa: E402
+from culinary_table import ALL_INGREDIENTS, DISHES, INGREDIENTS, STATIONS, STATION_RECIPE_TYPES, title  # noqa: E402
 from workshop_common import box, save_texture, write_model  # noqa: E402
 
 RECIPES = MODID_DATA / "recipe"
@@ -96,29 +96,32 @@ def station_elements(sid):
     raise ValueError(sid)
 
 
+def station_model(sid, elements):
+    """Block, shaft and item models, blockstate and loot table of one machine (the kitchen's and the larder's)."""
+    textures_ = {"front": tex(sid + "_front"), "side": tex(sid + "_side"), "top": tex(sid + "_top"), "particle": tex(sid + "_side")}
+    write_model("block/%s/block" % sid, {"parent": "minecraft:block/block", "textures": textures_, "elements": elements})
+    write_model("block/%s/shaft" % sid, {"parent": "minecraft:block/block", "textures": {**SHAFT, "particle": textures_["particle"]},
+                                          "elements": shaft_elements()})
+    write_model("block/%s/item" % sid, {"parent": "minecraft:block/block", "textures": {**textures_, **SHAFT},
+                                        "elements": elements + shaft_elements()})
+    write_model("item/%s" % sid, {"parent": "%s:block/%s/item" % (MOD, sid)})
+    variants = {}
+    for facing, y in TURNS.items():
+        v = {"model": "%s:block/%s/block" % (MOD, sid)}
+        if y:
+            v["y"] = y
+        variants["facing=" + facing] = v
+    write_json(ASSETS / ("blockstates/%s.json" % sid), {"variants": variants})
+    write_json(DATA / MOD / ("loot_table/blocks/%s.json" % sid), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": mod(sid)}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+        "random_sequence": mod("blocks/" + sid)})
+
+
 def models():
     for sid, *_ in STATIONS:
-        textures_ = {"front": tex(sid + "_front"), "side": tex(sid + "_side"), "top": tex(sid + "_top"),
-                     "particle": tex(sid + "_side")}
-        elements = station_elements(sid)
-        write_model("block/%s/block" % sid, {"parent": "minecraft:block/block", "textures": textures_, "elements": elements})
-        write_model("block/%s/shaft" % sid, {"parent": "minecraft:block/block", "textures": {**SHAFT, "particle": textures_["particle"]},
-                                              "elements": shaft_elements()})
-        write_model("block/%s/item" % sid, {"parent": "minecraft:block/block", "textures": {**textures_, **SHAFT},
-                                            "elements": elements + shaft_elements()})
-        write_model("item/%s" % sid, {"parent": "%s:block/%s/item" % (MOD, sid)})
-        variants = {}
-        for facing, y in TURNS.items():
-            v = {"model": "%s:block/%s/block" % (MOD, sid)}
-            if y:
-                v["y"] = y
-            variants["facing=" + facing] = v
-        write_json(ASSETS / ("blockstates/%s.json" % sid), {"variants": variants})
-        write_json(DATA / MOD / ("loot_table/blocks/%s.json" % sid), {
-            "type": "minecraft:block",
-            "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": mod(sid)}],
-                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
-            "random_sequence": mod("blocks/" + sid)})
+        station_model(sid, station_elements(sid))
     for ident in [d[0] for d in DISHES] + [i[0] for i in INGREDIENTS]:
         asset("models/item/%s.json" % ident, {"parent": "minecraft:item/generated", "textures": {"layer0": mod("item/culinary/" + ident)}})
 
@@ -279,7 +282,7 @@ def recipes():
 # ---- Tags ----------------------------------------------------------------------------------------------------------
 
 def tags():
-    item_tag("culinary_ingredients", [mod(i[0]) for i in INGREDIENTS])
+    item_tag("culinary_ingredients", [mod(i[0]) for i in ALL_INGREDIENTS])  # chat 3 adds its own
     append_tag(DATA / "minecraft/tags/block/mineable/pickaxe.json", [mod(s[0]) for s in STATIONS])
 
 

@@ -141,9 +141,81 @@ STATION_RECIPE_TYPES = {
 }
 
 
+# ---- Chat 3: Sweets, dairy, preserves ------------------------------------------------------------------------------
+# Mirrors `culinary/larder/LarderFoods.java` (the foods and ingredients) and the last five rows of `culinary/kitchen/Station.java`.
+
+# Foods: id, nutrition, saturation, shape, (base, accent, topping) colours, group. Group: sweet (Confectionery Kettle), frozen (Ice Cream
+# Churn), aged (Cheese Cave), pickled (Pickling Crock), canned (Canning Line).
+LARDER_DISHES = [
+    ("chocolate_bar", 4, 0.4, "bar", ((98, 58, 34), (66, 38, 22), (136, 86, 52)), "sweet"),
+    ("white_chocolate_bar", 4, 0.4, "bar", ((244, 232, 196), (214, 196, 150), (252, 246, 226)), "sweet"),
+    ("hard_candy", 2, 0.2, "candy", ((214, 60, 84), (246, 124, 144), (250, 222, 228)), "sweet"),
+    ("lollipop", 3, 0.2, "lollipop", ((226, 70, 156), (116, 66, 176), (246, 232, 164)), "sweet"),
+    ("toffee", 4, 0.3, "cube", ((198, 126, 46), (150, 90, 30), (238, 180, 88)), "sweet"),
+    ("caramel_apple", 6, 0.5, "applestick", ((204, 46, 46), (178, 112, 52), (132, 86, 42)), "sweet"),
+    ("fudge", 5, 0.4, "cube", ((112, 66, 38), (80, 46, 26), (152, 98, 62)), "sweet"),
+    ("chocolate_truffle", 4, 0.5, "truffle", ((92, 52, 30), (62, 34, 20), (250, 244, 230)), "sweet"),
+    ("marshmallow", 3, 0.2, "cube", ((250, 246, 240), (226, 220, 212), (255, 255, 255)), "sweet"),
+    ("gummy_bears", 4, 0.3, "bears", ((226, 52, 62), (82, 192, 72), (250, 202, 52)), "sweet"),
+    ("vanilla_ice_cream", 5, 0.5, "scoop", ((250, 240, 202), (226, 190, 120), (252, 250, 236)), "frozen"),
+    ("chocolate_ice_cream", 6, 0.5, "scoop", ((112, 68, 42), (226, 190, 120), (154, 98, 62)), "frozen"),
+    ("berry_ice_cream", 5, 0.5, "scoop", ((228, 112, 162), (226, 190, 120), (250, 172, 202)), "frozen"),
+    ("caramel_ice_cream", 6, 0.5, "scoop", ((214, 152, 72), (226, 190, 120), (246, 198, 112)), "frozen"),
+    ("honey_ice_cream", 6, 0.5, "scoop", ((246, 202, 72), (226, 190, 120), (252, 228, 132)), "frozen"),
+    ("popsicle", 3, 0.3, "popsicle", ((222, 62, 92), (242, 132, 152), (224, 192, 142)), "frozen"),
+    ("sorbet", 4, 0.4, "cupscoop", ((250, 164, 84), (236, 240, 250), (252, 204, 144)), "frozen"),
+    ("aged_cheddar", 5, 0.6, "wedge", ((238, 152, 42), (202, 112, 22), (250, 198, 92)), "aged"),
+    ("gouda", 5, 0.6, "wedge", ((244, 202, 96), (206, 150, 52), (250, 226, 150)), "aged"),
+    ("blue_cheese", 5, 0.5, "wedge", ((244, 240, 226), (92, 122, 172), (62, 92, 142)), "aged"),
+    ("garlic_herb_cheese", 5, 0.6, "wedge", ((250, 244, 216), (82, 152, 62), (232, 228, 202)), "aged"),
+    ("pepper_jack", 5, 0.6, "wedge", ((250, 238, 172), (198, 52, 38), (82, 152, 62)), "aged"),
+    ("salami", 7, 0.8, "sausage", ((178, 62, 62), (122, 38, 38), (246, 222, 212)), "aged"),
+    ("cured_ham", 7, 0.8, "ham", ((216, 122, 112), (246, 228, 216), (152, 72, 66)), "aged"),
+    ("pickles", 3, 0.3, "jarfood", ((110, 162, 72), (198, 216, 226), (82, 122, 52)), "pickled"),
+    ("kimchi", 4, 0.4, "jarfood", ((212, 72, 42), (198, 216, 226), (248, 232, 192)), "pickled"),
+    ("sauerkraut", 3, 0.3, "jarfood", ((198, 216, 152), (198, 216, 226), (232, 242, 202)), "pickled"),
+    ("pickled_onions", 3, 0.3, "jarfood", ((238, 192, 212), (198, 216, 226), (250, 238, 246)), "pickled"),
+    ("pickled_peppers", 3, 0.3, "jarfood", ((212, 62, 38), (198, 216, 226), (246, 192, 62)), "pickled"),
+    ("pickled_carrots", 3, 0.3, "jarfood", ((238, 132, 38), (198, 216, 226), (252, 182, 92)), "pickled"),
+    ("pickled_herring", 6, 0.7, "jarfood", ((178, 192, 208), (198, 216, 226), (232, 238, 246)), "pickled"),
+    ("canned_tomatoes", 4, 0.5, "can", ((208, 52, 42), (192, 198, 208), (252, 232, 222)), "canned"),
+    ("canned_corn", 4, 0.5, "can", ((242, 202, 62), (192, 198, 208), (252, 238, 162)), "canned"),
+    ("canned_fish", 6, 0.7, "can", ((92, 142, 202), (192, 198, 208), (232, 242, 252)), "canned"),
+    ("canned_tomato_soup", 6, 0.6, "can", ((222, 72, 52), (192, 198, 208), (252, 242, 228)), "canned"),
+    ("canned_chili", 8, 0.7, "can", ((152, 52, 32), (192, 198, 208), (238, 192, 82)), "canned"),
+    ("canned_fruit", 5, 0.5, "can", ((228, 152, 72), (192, 198, 208), (252, 228, 192)), "canned"),
+]
+
+# Ingredients (not edible): id, shape, (base, accent), tooltip.
+LARDER_INGREDIENTS = [
+    ("caramel", "jar", ((206, 138, 52), (150, 90, 30)), "Cook _Sugar_ and Butter in a Confectionery Kettle."),
+    ("berry_jam", "jar", ((148, 36, 80), (210, 80, 120)), "Cook _Sweet Berries_ and Sugar in a Confectionery Kettle."),
+    ("grape_jelly", "jar", ((110, 44, 150), (170, 100, 200)), "Cook _Grapes_ and Sugar in a Confectionery Kettle."),
+    ("apple_jam", "jar", ((214, 150, 50), (236, 196, 100)), "Cook _Apples_ and Sugar in a Confectionery Kettle."),
+    ("empty_can", "can", ((190, 196, 208), (120, 126, 140)), "Craft three _Iron Nuggets_; the Canning Line fills it."),
+]
+
+# The larder machines, same columns as STATIONS.
+LARDER_STATIONS = [
+    ("confectionery_kettle", "Confectionery Kettle", True, 4, 3, 3, 0, "orange"),
+    ("ice_cream_churn", "Ice Cream Churn", False, 4, 3, 3, 2000, "snow"),
+    ("cheese_cave", "Cheese Cave", False, 1, 3, 3, 0, "deepslate"),
+    ("pickling_crock", "Pickling Crock", False, 2, 3, 3, 2000, "terracotta"),
+    ("canning_line", "Canning Line", True, 6, 3, 3, 0, "metal"),
+]
+STATION_RECIPE_TYPES.update({
+    "confectionery_kettle": "confectionery", "ice_cream_churn": "ice_cream_churning", "cheese_cave": "cheese_aging",
+    "pickling_crock": "pickling", "canning_line": "canning",
+})
+
+ALL_DISHES = DISHES + LARDER_DISHES
+ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS
+ALL_STATIONS = STATIONS + LARDER_STATIONS
+
+
 def dish_ids():
-    return [d[0] for d in DISHES]
+    return [d[0] for d in ALL_DISHES]
 
 
 def ingredient_ids():
-    return [i[0] for i in INGREDIENTS]
+    return [i[0] for i in ALL_INGREDIENTS]
