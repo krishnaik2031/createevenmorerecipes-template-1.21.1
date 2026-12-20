@@ -135,6 +135,24 @@ TREE = [
      "Decorate a cake in the Decorating Station"),
     ("cake_knife", "first_cake", "own", "cake_knife", "task", "A Cut Above", "Craft a Cake Knife and cut a slice from a placed cake"),
     ("bake_sale", "cake_knife", "all", BAKERY_CAKES, "challenge", "Bake Sale", "Hold every flavour of cake at once"),
+    # Bakery chat 2, Pastry
+    ("pastry_sheeter", "brick_oven", "place", "pastry_sheeter", "task", "Flaky Business", "Place a Pastry Sheeter"),
+    ("laminated", "pastry_sheeter", "own", ["laminated_dough", "danish_dough"], "task", "Layers upon Layers",
+     "Fold Dough and Butter into laminated or Danish dough"),
+    ("patisserie", "laminated", "all", ["pain_au_chocolat", "palmier", "cinnamon_twist", "cheese_danish", "berry_danish", "apple_turnover",
+                                        "ham_and_cheese_croissant"], "challenge", "Patisserie", "Hold every laminated pastry at once"),
+    ("cookie_jar", "brick_oven", "all", ["chocolate_chip_cookie", "oatmeal_raisin_cookie", "sugar_cookie", "snickerdoodle", "shortbread",
+                                         "gingerbread_cookie", "brownie", "blondie", "biscotti", "honey_flapjack"], "challenge",
+     "Cookie Jar", "Hold every cookie and bar at once"),
+    ("glazing_rack", "brick_oven", "place", "glazing_rack", "task", "Glazed and Amazed", "Place a Glazing Rack"),
+    ("donut_shop", "glazing_rack", "all", ["glazed_doughnut", "chocolate_doughnut", "sprinkle_doughnut", "caramel_doughnut",
+                                           "glazed_cinnamon_roll"], "challenge", "Donut Shop", "Hold every glazed doughnut and roll at once"),
+    ("sourdough_crock", "brick_oven", "place", "sourdough_crock", "task", "Mother Dough", "Place a Sourdough Crock"),
+    ("alive", "sourdough_crock", "own", "sourdough_starter", "task", "It's Alive!", "Ferment a Sourdough Starter from flour and water"),
+    ("artisan_bakery", "alive", "all", ["sourdough_loaf", "rye_bread", "brioche", "bagel", "focaccia"], "challenge", "Artisan Bakery",
+     "Hold every sourdough bread at once"),
+    ("filled_pastry", "decorating_station", "own", ["eclair", "cream_puff", "cannoli", "fruit_tart", "chocolate_tart", "apple_strudel",
+                                                    "baklava"], "task", "Filled to the Brim", "Fill a pastry or tart in the Decorating Station"),
 ]
 
 

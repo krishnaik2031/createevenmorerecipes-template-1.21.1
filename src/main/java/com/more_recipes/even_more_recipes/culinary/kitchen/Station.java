@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
@@ -16,7 +17,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The seventeen kitchen machines of Culinary chats 2, 3 and 4 and the Bakery's Decorating Station: id, stress per RPM, layout, recipe type, map colour and whether the
+ * The seventeen kitchen machines of Culinary chats 2, 3 and 4 and the Bakery's Decorating Station, Pastry Sheeter, Glazing Rack and Sourdough Crock: id, stress per RPM, layout, recipe type, map colour and whether the
  * recipes need heat (read from the block at the back or above, as the Pressure Cooker does). Mirrored by
  * {@code STATIONS} in {@code tools/culinary/culinary_table.py}; {@code check_food.py} compares the ids and layouts.
  */
@@ -40,7 +41,11 @@ public enum Station {
     COCKTAIL_SHAKER("cocktail_shaker", false, 2, MachineLayout.items(3, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.SHAKING, MapColor.COLOR_LIGHT_GRAY),
     SODA_FOUNTAIN("soda_fountain", false, 2, MachineLayout.items(2, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.SODA_DISPENSING, MapColor.COLOR_RED),
     // Bakery chat 1: the Decorating Station takes a frosting (input tank) and up to 4 item entries and makes one cake or topping
-    DECORATING_STATION("decorating_station", false, 2, MachineLayout.items(4, 1).withInputTank(2000), () -> Bakery.CAKE_DECORATING, MapColor.COLOR_PINK);
+    DECORATING_STATION("decorating_station", false, 2, MachineLayout.items(4, 1).withInputTank(2000), () -> Bakery.CAKE_DECORATING, MapColor.COLOR_PINK),
+    // Bakery chat 2: three Frontier machines, no heat. The Glazing Rack takes a frosting, the Sourdough Crock Water or Plant Oil
+    PASTRY_SHEETER("pastry_sheeter", false, 2, MachineLayout.items(3, 2), () -> BakeryPastry.LAMINATING, MapColor.COLOR_YELLOW),
+    GLAZING_RACK("glazing_rack", false, 1, MachineLayout.items(2, 3).withInputTank(2000), () -> BakeryPastry.GLAZING, MapColor.COLOR_LIGHT_BLUE),
+    SOURDOUGH_CROCK("sourdough_crock", false, 1, MachineLayout.items(3, 3).withInputTank(2000), () -> BakeryPastry.SOURDOUGH, MapColor.TERRACOTTA_YELLOW);
 
     public final String id;
     public final boolean heated;

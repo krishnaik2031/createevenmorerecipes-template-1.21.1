@@ -39,6 +39,17 @@
     "createevenmorerecipes:fondant_flower",
     "createevenmorerecipes:chocolate_shavings",
     "createevenmorerecipes:cinnamon_sugar",
-    "createevenmorerecipes:honeycomb_crunch"
+    "createevenmorerecipes:honeycomb_crunch",
+    "createevenmorerecipes:laminated_dough",
+    "createevenmorerecipes:danish_dough",
+    "createevenmorerecipes:cookie_dough",
+    "createevenmorerecipes:sourdough_starter",
+    "createevenmorerecipes:sourdough_dough",
+    "createevenmorerecipes:rye_dough",
+    "createevenmorerecipes:brioche_dough",
+    "createevenmorerecipes:bagel_dough",
+    "createevenmorerecipes:focaccia_dough",
+    "createevenmorerecipes:choux_shell",
+    "createevenmorerecipes:cannoli_shell"
   ]
 }
