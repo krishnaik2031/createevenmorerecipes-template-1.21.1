@@ -140,6 +140,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.titanium.client.TitaniumClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fortified.client.FortifiedClient.init(modEventBus);
         com.more_recipes.even_more_recipes.industry4.client.CarbonSteelClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.cryosteel.client.CryosteelClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.bath.client.StabilizingBathClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorClient.init(modEventBus);
         com.more_recipes.even_more_recipes.redstone.amalgamator.client.AmalgamatorTiersClient.init(modEventBus);

@@ -183,6 +183,8 @@
     "createevenmorerecipes:fortified_steel_plating_stairs",
     "createevenmorerecipes:fortified_steel_catwalk_stairs",
     "createevenmorerecipes:carbon_steel_plating_stairs",
-    "createevenmorerecipes:carbon_steel_catwalk_stairs"
+    "createevenmorerecipes:carbon_steel_catwalk_stairs",
+    "createevenmorerecipes:cryosteel_plating_stairs",
+    "createevenmorerecipes:cryosteel_catwalk_stairs"
   ]
 }

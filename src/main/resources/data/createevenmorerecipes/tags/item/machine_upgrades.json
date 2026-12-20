@@ -19,6 +19,10 @@
     "createevenmorerecipes:carbon_steel_gearset",
     "createevenmorerecipes:roller_bearing_kit",
     "createevenmorerecipes:worm_gearset",
-    "createevenmorerecipes:seal_kit"
+    "createevenmorerecipes:seal_kit",
+    "createevenmorerecipes:cryosteel_bearing_kit",
+    "createevenmorerecipes:cryosteel_gearset",
+    "createevenmorerecipes:superconducting_gearset",
+    "createevenmorerecipes:cryo_spring_loader"
   ]
 }
