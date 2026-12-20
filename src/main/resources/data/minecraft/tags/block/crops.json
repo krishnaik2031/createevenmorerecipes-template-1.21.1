@@ -12,6 +12,8 @@
     "createevenmorerecipes:vanilla_plant",
     "createevenmorerecipes:pepper_plant",
     "createevenmorerecipes:tea_bush",
-    "createevenmorerecipes:grape_trellis"
+    "createevenmorerecipes:grape_trellis",
+    "createevenmorerecipes:flax_plant",
+    "createevenmorerecipes:hemp_plant"
   ]
 }

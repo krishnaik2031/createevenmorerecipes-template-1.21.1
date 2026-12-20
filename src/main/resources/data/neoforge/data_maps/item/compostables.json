@@ -68,6 +68,24 @@
     },
     "createevenmorerecipes:grapes": {
       "chance": 0.5
+    },
+    "createevenmorerecipes:flax_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:hemp_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:flax": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:hemp": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:retted_flax": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:retted_hemp": {
+      "chance": 0.4
     }
   }
 }

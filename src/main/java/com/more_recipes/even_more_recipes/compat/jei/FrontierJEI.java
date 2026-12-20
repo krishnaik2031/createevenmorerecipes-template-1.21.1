@@ -49,6 +49,8 @@ public final class FrontierJEI {
         // FR21 Ponder and Advancements
         // FR23 Alloy Crucible
         categories.add(CrucibleAlloyingCategory.create());
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.addCategories(categories);
     }
 
     /** Info pages and extra recipes. */
@@ -86,6 +88,8 @@ public final class FrontierJEI {
         // FR21 Ponder and Advancements
         // FR23 Alloy Crucible
         CrucibleAlloyingCategory.registerInfo(registration);
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.registerRecipes(registration);
     }
 
     /** Frontier machines as catalysts on Create's (or other updates') pages. */

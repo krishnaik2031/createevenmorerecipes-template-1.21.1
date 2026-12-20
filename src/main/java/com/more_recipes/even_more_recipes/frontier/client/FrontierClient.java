@@ -56,6 +56,8 @@ public final class FrontierClient {
         com.more_recipes.even_more_recipes.frontier.crucible.client.AlloyCrucibleClient.init(modEventBus);
         // FR25 Calloy Machines
         com.more_recipes.even_more_recipes.frontier.calloy_machines.client.CalloyMachinesClient.init(modEventBus);
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.client.Frontier2Client.init(modEventBus);
     }
 
     private static void registerFluids(RegisterClientExtensionsEvent event) {

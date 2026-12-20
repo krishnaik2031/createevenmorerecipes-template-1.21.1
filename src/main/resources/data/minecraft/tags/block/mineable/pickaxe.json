@@ -2762,6 +2762,8 @@
     "createevenmorerecipes:yellow_poured_concrete_slab",
     "createevenmorerecipes:yellow_poured_concrete_stairs",
     "createevenmorerecipes:yellow_poured_concrete_wall",
-    "createevenmorerecipes:yellow_shipping_container"
+    "createevenmorerecipes:yellow_shipping_container",
+    "createevenmorerecipes:retting_tank",
+    "createevenmorerecipes:spinning_wheel"
   ]
 }

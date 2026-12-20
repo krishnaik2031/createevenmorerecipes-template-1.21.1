@@ -109,6 +109,16 @@
     "createevenmorerecipes:stillage",
     "createevenmorerecipes:flowing_stillage",
     "createevenmorerecipes:photoresist",
-    "createevenmorerecipes:flowing_photoresist"
+    "createevenmorerecipes:flowing_photoresist",
+    "createevenmorerecipes:linseed_oil",
+    "createevenmorerecipes:flowing_linseed_oil",
+    "createevenmorerecipes:hide_glue",
+    "createevenmorerecipes:flowing_hide_glue",
+    "createevenmorerecipes:molten_beeswax",
+    "createevenmorerecipes:flowing_molten_beeswax",
+    "createevenmorerecipes:molten_tallow",
+    "createevenmorerecipes:flowing_molten_tallow",
+    "createevenmorerecipes:pine_pitch",
+    "createevenmorerecipes:flowing_pine_pitch"
   ]
 }
