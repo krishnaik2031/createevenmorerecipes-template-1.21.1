@@ -45,6 +45,10 @@ WALLS = {
     "synthesis_loop_casing": ((92, 104, 116), (52, 62, 74), "truss"),
     "cleanroom_panel": ((226, 230, 234), (160, 168, 176), "panel"),
     "plasma_vitrifier_casing": ((118, 76, 150), (70, 42, 94), "rivet"),
+    "cementation_hall_casing": ((88, 70, 66), (52, 40, 38), "brick"),
+    "annealing_hall_casing": ((74, 98, 144), (44, 58, 92), "panel"),
+    "isostatic_press_casing": ((70, 76, 88), (40, 44, 54), "rivet"),
+    "heliostat_tower_casing": ((236, 212, 124), (164, 138, 72), "truss"),
 }
 
 HATCH_ROLES = [
@@ -61,6 +65,8 @@ HATCH_ROLES = [
     ("gm_link_bus", "Link Bus", (60, 220, 200)),
     ("gm_economizer_hatch", "Economizer Hatch", (230, 230, 240)),
     ("gm_catalyst_basket", "Catalyst Basket", (230, 190, 70)),
+    ("gm_auto_feeder_hatch", "Auto-Feeder Hatch", (90, 200, 160)),
+    ("gm_ash_trap", "Ash Trap", (140, 128, 120)),
 ]
 
 HATCH_TIERS = [
@@ -125,12 +131,20 @@ MULTIBLOCKS = [
      "Sealed assembly hall fabricating Precision, Logistics and Thermal Mechanisms 1:1 from the same parts as the Mechanism Fabricator."),
     ("plasma_vitrifier", "Plasma Vitrifier", "titanium", 3, 4, 3, "plasma_vitrifier_casing",
      "Plasma-arc crucible melting Slag and Metallic Sludge into inert Slag Glass and Slag Gravel; returns no metal at all."),
+    ("cementation_hall", "Cementation Hall", "carbon_steel", 3, 3, 7, "cementation_hall_casing",
+     "Long Superheated hall packing Degassed Steel Billets in Coke or Carbon Black into Blister Steel Bars, one bar per billet."),
+    ("argon_annealing_hall", "Argon Annealing Hall", "carbon_steel", 5, 4, 7, "annealing_hall_casing",
+     "Heated shaft-driven hall quenching Blister Steel Bars into Carbon Steel and annealing Spring Steel under Argon, strictly 1:1."),
+    ("hot_isostatic_press", "Hot Isostatic Press", "carbon_steel", 3, 5, 3, "isostatic_press_casing",
+     "Argon-filled pressure vessel batch-forging Titanium, Hardened Steel Gears and nitrided blanks at Superheated, 1:1 with the single machines."),
     ("rotary_fusion_kiln", "Rotary Fusion Kiln", "blazesteel", 5, 4, 9, "fusion_sinter_casing",
      "Massive lined furnace for Ultra-heat Bulk Fluxing and high-throughput sintering (Blazesteel gate kept)."),
     ("steam_turbine_hall", "Large Steam Turbine Hall", "blazesteel", 3, 4, 9, "turbine_hall_casing",
      "Long casing hall converting Geothermal Steam into massive power output."),
     ("deep_core_rig", "Deep-Core Material Silo", "blazesteel", 5, 9, 5, "derrick_steel_frame",
      "Steel derrick rig consuming Drill Heads, Coolant, and heavy SU for deep rock, slag, brine, and crude (0 metal mult)."),
+    ("solar_salt_tower", "Solar Salt Tower", "blazesteel", 5, 8, 5, "heliostat_tower_casing",
+     "Heliostat tower that only works in open daylight: Water and Molten Salt become Superheated Steam for the Turbine Hall (never Ultra heat)."),
 ]
 
 TIER_COLORS = {
@@ -384,6 +398,10 @@ def gen_crafting_recipes():
         "synthesis_loop_casing": (["TP", "PT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "P": {"item": "create:fluid_pipe"}}, 4),
         "cleanroom_panel": (["TQ", "QT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "Q": {"item": "minecraft:quartz_block"}}, 4),
         "plasma_vitrifier_casing": (["TO", "OT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "O": {"item": "minecraft:obsidian"}}, 4),
+        "cementation_hall_casing": (["CB", "BC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "B": {"item": "minecraft:blackstone"}}, 4),
+        "annealing_hall_casing": (["CT", "TC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "T": {"item": "minecraft:blue_terracotta"}}, 4),
+        "isostatic_press_casing": (["CA", "AC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "A": {"item": "create:andesite_casing"}}, 4),
+        "heliostat_tower_casing": (["BG", "GB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "G": {"item": "minecraft:glass"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -409,6 +427,8 @@ def gen_crafting_recipes():
         "gm_link_bus": {"item": "minecraft:ender_eye"},
         "gm_economizer_hatch": {"item": "minecraft:cauldron"},
         "gm_catalyst_basket": {"item": "minecraft:composter"},
+        "gm_auto_feeder_hatch": {"item": "create:brass_funnel"},
+        "gm_ash_trap": {"item": "minecraft:smoker"},
     }
     for hid, center in hatch_keys.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{hid}.json", {
@@ -504,6 +524,35 @@ def gm_recipe(machine, name, items=None, fluid_in=None, results=None, fluid_out=
         "heat_requirement": heat,
     }
     write_json(DATA / f"recipe/grand_multiblock/{machine}/{name}.json", data)
+
+
+def scaled_copy(machine, src, name, factor, extra_fluids=None, heat=None, time=None):
+    """A Grand recipe copied from a single-machine recipe `src` (relative to recipe/): every item entry repeated
+    `factor` times, fluid amounts and result counts x factor, so the ratios are exactly the single machine's."""
+    data = json.loads((DATA / f"recipe/{src}.json").read_text())
+    ingredients = []
+    fluids = []
+    for ing in data["ingredients"]:
+        if "fluid" in ing:
+            fluids.append({**ing, "amount": ing["amount"] * factor})
+        else:
+            ingredients.extend([dict(ing) for _ in range(factor)])
+    fluids.extend(extra_fluids or [])
+    results = []
+    for res in data["results"]:
+        if "fluid" in res or "amount" in res:
+            results.append({**res, "amount": res.get("amount", 0) * factor})
+        else:
+            results.append({**res, "count": res.get("count", 1) * factor} if "chance" not in res else dict(res))
+    assert len(ingredients) <= 9 and len(fluids) <= 2, (src, len(ingredients), len(fluids))
+    write_json(DATA / f"recipe/grand_multiblock/{machine}/{name}.json", {
+        "type": f"{MOD}:grand_multiblock",
+        "machine": machine,
+        "ingredients": ingredients + fluids,
+        "results": results,
+        "processing_time": time if time is not None else data.get("processing_time", 100),
+        "heat_requirement": heat if heat is not None else data.get("heat_requirement", "none"),
+    })
 
 
 def gen_processing_recipes():
@@ -696,6 +745,31 @@ def gen_processing_recipes():
               items=[{"item": f"{MOD}:metallic_sludge"}] * 4 + [{"tag": "c:sands"}] * 4,
               results=[{"id": f"{MOD}:slag_glass", "count": 4}], time=200, heat="superheated")
 
+    # More Multiblocks chat 5: Carbon Steel. Everything is the single machine's recipe copied at generation time (items repeated,
+    # fluids and results scaled), so nothing is cheaper and no metal is multiplied: bars/ingots/blanks go in 1:1.
+    for stem in ("coke", "petroleum_coke", "carbon_black"):
+        scaled_copy("cementation_hall", f"cementation/blister_steel_bar_{stem}", f"blister_steel_bar_{stem}", 4)
+    scaled_copy("cementation_hall", "cementation/blister_steel_bar_charcoal", "blister_steel_bar_charcoal", 2)
+    for stem in ("coolant", "brine", "water", "base_oil"):
+        scaled_copy("argon_annealing_hall", f"quench_tempering/carbon_steel_ingot_{stem}", f"carbon_steel_ingot_{stem}", 4)
+    scaled_copy("argon_annealing_hall", "tempering/spring_steel_ingot", "spring_steel_argon_anneal", 4,
+                extra_fluids=[{"type": "neoforge:single", "fluid": f"{MOD}:argon", "amount": 200}], heat="heated", time=160)
+    for src, name in (("isothermal_forging/titanium_forging_argon", "titanium_forging_argon"),
+                      ("isothermal_forging/titanium_forging_molten_salt", "titanium_forging_molten_salt"),
+                      ("pressure_forging/hardened_steel_gear", "hardened_steel_gear"),
+                      ("plasma_nitriding/nitrided_steel_blank_ammonia", "nitrided_steel_blank_ammonia"),
+                      ("plasma_nitriding/nitrided_carbon_steel_blank_ammonia", "nitrided_carbon_steel_blank_ammonia")):
+        scaled_copy("hot_isostatic_press", src, name, 4, heat="heated" if src.startswith("pressure") else None)
+    # Solar Salt Tower: loses 10 percent of the water and burns the Molten Salt, and the Turbine Hall has no power output anyway
+    gm_recipe("solar_salt_tower", "superheated_steam_water",
+              fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 2000},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:molten_salt", "amount": 250}],
+              fluid_out=[{"id": f"{MOD}:superheated_steam", "amount": 1800}], time=200)
+    gm_recipe("solar_salt_tower", "superheated_steam_feedwater",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:boiler_feedwater", "amount": 2000},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:molten_salt", "amount": 250}],
+              fluid_out=[{"id": f"{MOD}:superheated_steam", "amount": 1900}], time=200)
+
     # Tier 5: Blazesteel
     gm_recipe("rotary_fusion_kiln", "sinter_slag_glass",
               items=[{"id": f"{MOD}:slag"} if False else {"item": f"{MOD}:slag"}] * 4,
@@ -708,6 +782,10 @@ def gen_processing_recipes():
               time=60)
     gm_recipe("steam_turbine_hall", "condense_boiler_steam",
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:steam", "amount": 1000}],
+              fluid_out=[{"id": "minecraft:water", "amount": 900}],
+              time=60)
+    gm_recipe("steam_turbine_hall", "condense_superheated_steam",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:superheated_steam", "amount": 1000}],
               fluid_out=[{"id": "minecraft:water", "amount": 900}],
               time=60)
     # 0 metal multiplication: consumes deep rock / coolant, yields stone/slag/brine/crude traces ONLY
@@ -742,6 +820,7 @@ def gen_advancements():
         ("cast_iron", "rotary_drum_kiln_controller", "Heavy Cast Iron Works"),
         ("steel", "fractionation_column_controller", "Chemical Giants"),
         ("titanium", "air_separation_plant_controller", "Cryogenic Titans"),
+        ("carbon_steel", "argon_annealing_hall_controller", "Forge-Grade Works"),
         ("blazesteel", "deep_core_rig_controller", "Endgame Colossi"),
     ):
         tier_items = [f"{MOD}:{m[0]}_controller" for m in MULTIBLOCKS if m[2] == tier]
@@ -778,7 +857,7 @@ def gen_lang():
     pairs.append(f"item.{MOD}.carbon_steel_hatch_upgrade=Carbon Steel Hatch Upgrade Kit")
     pairs.append(f"item.{MOD}.blazesteel_hatch_upgrade=Blazesteel Hatch Upgrade Kit")
     pairs.append(f"{MOD}.recipe.grand_multiblock=Grand Multiblock")
-    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all 29 Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all {len(MULTIBLOCKS)} Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x) without rebuilding the shell.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_parallel_hatch=Adds extra runs to every cycle of the structure: 2 per hatch-tier multiplier (Cast Iron 2, Steel 4, Titanium 8, Carbon Steel 12, Blazesteel 16), up to 4 Parallel Hatches, and each one makes the cycle 8%% longer. The run cap rises by 16 per hatch. Inputs are still used up one recipe per run, so nothing is multiplied for free.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_muffler_hatch=Vents the gas outputs of a structure that has been stalled for 5 seconds, so a full gas tank (Carbon Dioxide, Biogas, Hydrogen and the rest of the gases tag) never jams the machine for good. Liquids and items are never vented.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_heat_input_hatch=Gives the structure the heat of the block below the hatch: put it on top of a Heat Pipe (or a Blaze Burner) and the structure runs without a burner under the controller. The best of the controller's own heat and every Heat Input Hatch counts. A Heat Exchanger at the end of a Heat Pipe chain serves the structure like any heated machine; Ultra heat still needs an Extreme Blaze Burner or an Oxy-Hydrogen Burner directly below.")
@@ -786,6 +865,8 @@ def gen_lang():
     pairs.append(f"{MOD}.info.gm.hatch.gm_link_bus=Pair two Link Buses with the Link Tool (right-click one, then the other, within 48 blocks) and the first structure feeds its finished outputs, items and fluids, into the inputs of the second one every second: up to 8 items and 1000 mB per hatch-tier multiplier. Nothing is created, so chains of structures never multiply anything. Right-click an empty-handed Link Bus to see where it points; sneak with the Link Tool to cut it.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_economizer_hatch=A heated structure (kilns, furnaces, autoclaves) gives its waste heat back as Steam: 5 mB per run into a drain-only tank of 4000 mB per hatch-tier multiplier. Take it with a pipe or hand it to a Steam Turbine Hall. It is far less than a boiler gives for the same fuel, and structures that need no heat make none.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_catalyst_basket=One slot for Blaze Powder or Glowstone Dust. While a catalyst is inside the structure runs 25%% faster, and one item is used up every 8 finished cycles. It only ever speeds things up: the amount of output never changes. Flue Stack, Lagging Panels and the Catalyst together never give more than +60%% speed.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_auto_feeder_hatch=Once a second pulls the items that one of the structure's recipes uses (16 per hatch-tier multiplier) out of any chest, barrel, silo or other item hatch touching it from outside the shell, and puts them into the structure's input slots. It never creates anything and ignores items no recipe of the structure uses, but a bin holding the parts of two different recipes can fill the nine input slots with a mix, so keep one recipe per bin.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_ash_trap=A heated structure drops a little Wood Ash into this hatch: about one per eight runs, into four extract-only slots (a pipe or funnel empties them). The structure's own outputs never change; full slots simply lose the ash.")
     pairs.append(f"{MOD}.item.gm_link_tool.tooltip=Right-click two Link Buses in turn to pair them. Sneak and right-click a Link Bus to cut its link.")
     pairs.append(f"item.{MOD}.gm_link_tool=Link Tool")
     pairs.append(f"{MOD}.info.gm.lagging_panel=A shell block that fits any Grand Multiblock wall position (hatches and walls can sit around it). Each panel in the shell, up to 10, makes the structure 2%% faster. Together with the Flue Stack and the Catalyst Basket the bonus never passes +60%%.")
@@ -806,12 +887,13 @@ def gen_lang():
     pairs.append(f"{MOD}.info.gm.upgrades=Right-click any placed Grand Multiblock hatch or Kinetic Port to upgrade its tier in place, boosting batch size, tank capacity, and speed bonus.")
     pairs.append(f"{MOD}.info.gm.projector=Right-click any Grand Multiblock Controller to validate its structure immediately, show missing block counts, and mark missing shell blocks with particles.")
     pairs.append(f"advancement.{MOD}.multiblocks.root=Grand Multiblocks")
-    pairs.append(f"advancement.{MOD}.multiblocks.root.desc=Craft a Structure Projector to build 29 distinct 3D multiblocks.")
+    pairs.append(f"advancement.{MOD}.multiblocks.root.desc=Craft a Structure Projector to build {len(MULTIBLOCKS)} distinct 3D multiblocks.")
     for tier, label in (
         ("frontier", "Frontier Landmarks"),
         ("cast_iron", "Heavy Cast Iron Works"),
         ("steel", "Chemical Giants"),
         ("titanium", "Cryogenic Titans"),
+        ("carbon_steel", "Forge-Grade Works"),
         ("blazesteel", "Endgame Colossi"),
     ):
         pairs.append(f"advancement.{MOD}.multiblocks.{tier}={label}")

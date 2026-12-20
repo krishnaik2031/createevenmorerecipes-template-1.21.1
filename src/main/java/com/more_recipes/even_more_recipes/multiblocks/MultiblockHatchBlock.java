@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /**
- * Shared hatch/port block for all 29 Grand Multiblocks. Has a {@link HatchTier} property so players
+ * Shared hatch/port block for all 33 Grand Multiblocks. Has a {@link HatchTier} property so players
  * can upgrade hatches in place with a {@link HatchUpgradeItem} without rebuilding the structure.
  * Passive: NO ticker — capabilities delegate straight to the linked controller.
  */

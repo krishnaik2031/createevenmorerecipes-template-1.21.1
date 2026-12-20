@@ -49,4 +49,6 @@ FLUIDS = [
     ('discharged_electrolyte', 'WATERY', 'A8B83C', 'C1', 0, -1, 'Discharged Electrolyte', 'Chemical Reactor (Formaldehyde + Sulfuric Acid + Distilled Water), Redox Discharger', 'Redox Charger'),
     # --- More Multiblocks chat 3: Steam (the id the Pressure Cooker Boiler and the Economizer Hatch already looked up) ---
     ('steam', 'GAS', 'F2F6FA', '', 400, -1, 'Steam', 'Boiler House, Pressure Cooker Boiler, Economizer Hatch', 'Steam Turbine Hall, Hyperbolic Cooling Tower (condensed back to Water)'),
+    # --- More Multiblocks chat 5: Superheated Steam of the Solar Salt Tower (a gas; Steam Turbine Hall condenses it) ---
+    ('superheated_steam', 'GAS', 'DDE8F4', 'H', 700, -1, 'Superheated Steam', 'Solar Salt Tower (daytime, Water + Molten Salt)', 'Steam Turbine Hall (condensed back to Water)'),
 ]

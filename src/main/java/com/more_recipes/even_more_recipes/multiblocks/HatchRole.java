@@ -23,7 +23,11 @@ public enum HatchRole {
     /** Waste heat of a heated structure comes out as a little Steam (drain only). */
     ECONOMIZER("gm_economizer_hatch", "Economizer Hatch", true, false),
     /** One slot for a consumable catalyst: a speed bonus while it lasts, never more output. */
-    CATALYST("gm_catalyst_basket", "Catalyst Basket", false, false);
+    CATALYST("gm_catalyst_basket", "Catalyst Basket", false, false),
+    /** Pulls the ingredients of the structure's recipes out of an adjacent chest, barrel or silo hatch. */
+    AUTO_FEEDER("gm_auto_feeder_hatch", "Auto-Feeder Hatch", false, false),
+    /** Catches a little Wood Ash from the runs of a heated structure (extract only). */
+    ASH_TRAP("gm_ash_trap", "Ash Trap", false, false);
 
     public final String id;
     public final String displayName;
@@ -40,11 +44,11 @@ public enum HatchRole {
     /** True for the hatches that have a job of their own (they get their own JEI info text). */
     public boolean special() {
         return this == PARALLEL || this == MUFFLER || this == HEAT_INPUT || this == RECIPE_LOCK
-            || this == LINK_BUS || this == ECONOMIZER || this == CATALYST;
+            || this == LINK_BUS || this == ECONOMIZER || this == CATALYST || this == AUTO_FEEDER || this == ASH_TRAP;
     }
 
     public boolean acceptsItems() {
-        return this == ITEM_INPUT || this == ITEM_OUTPUT || this == CATALYST;
+        return this == ITEM_INPUT || this == ITEM_OUTPUT || this == CATALYST || this == ASH_TRAP;
     }
 
     public boolean acceptsFluids() {
