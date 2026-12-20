@@ -15,13 +15,12 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * What a Fastener Deployer does on a moving contraption: each time its active area (the block in front of its nozzle) enters a
- * new block, it glues that block to the one beyond it (a Nail Gun's 1x1x2 box), paying with nails, rivets and bolts
- * from the contraption's storage ({@link NailGuns#payFrom}). Leftover credit (a bolt pays four blocks) is kept in the
- * actor's data. Blocks already inside a glue box and boxes with fewer than two solid blocks are skipped. Server only.
+ * new block, it glues that block to the one beyond it (a Nail Gun's 1x1x2 box), paying with nails, rivets or bolts from
+ * the contraption's storage ({@link NailGuns#payExact}). The nozzle must face SIDEWAYS at what it passes (a wall beside the
+ * track): faced along the travel it would only meet the wall once and push it. Pairs already glued (Create's own
+ * {@code isGlued} test) and pairs with fewer than two solid blocks are skipped. Server only.
  */
 public class FastenerDeployerMovement implements MovementBehaviour {
-
-    private static final String CREDIT = "FastenerCredit";
 
     @Override
     public Vec3 getActiveAreaOffset(MovementContext context) {
@@ -36,13 +35,11 @@ public class FastenerDeployerMovement implements MovementBehaviour {
         Vec3 normal = context.rotation.apply(Vec3.atLowerCornerOf(context.state.getValue(DirectionalBlock.FACING).getNormal()));
         Direction face = Direction.getNearest(normal.x, normal.y, normal.z);
         AABB box = SuperGlueEntity.span(pos, pos.relative(face));
-        if (NailGuns.countSolid(level, box) < 2 || NailGuns.covered(level, box))
+        if (NailGuns.countSolid(level, box) < 2 || SuperGlueEntity.isGlued(level, pos, face, null))
             return;
         IItemHandler inventory = context.contraption.getStorage().getAllItems();
-        int left = NailGuns.payFrom(inventory, context.data.getInt(CREDIT), NailGuns.countSolid(level, box));
-        if (left < 0)
+        if (!NailGuns.payExact(inventory, 2))
             return;
-        context.data.putInt(CREDIT, left);
         SuperGlueEntity glue = new SuperGlueEntity(level, box);
         level.addFreshEntity(glue);
         glue.playPlaceSound();

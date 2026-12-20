@@ -15,7 +15,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The Fastener Deployer: a contraption actor (no power, no block entity). Carried on an assembled contraption, it glues the
- * block it moves past to the block behind it, paying with the nails, rivets and bolts in the contraption's storage; see
+ * block its nozzle sweeps past to the block behind that one (the nozzle faces SIDEWAYS at a wall beside the track, out of
+ * the face it was placed on), paying with the nails, rivets and bolts in the contraption's storage; see
  * {@link FastenerDeployerMovement}.
  */
 public class FastenerDeployerBlock extends DirectionalBlock {
@@ -39,7 +40,7 @@ public class FastenerDeployerBlock extends DirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection());
+        return defaultBlockState().setValue(FACING, context.getClickedFace());
     }
 
     @Override

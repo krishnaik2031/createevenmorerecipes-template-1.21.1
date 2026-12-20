@@ -7,8 +7,9 @@ Scenes: bitsbobs/ponder/scenes/*. The structures are `ponder/bitsbobs/<name>.nbt
 - worm_drive: a line along X at y = 1, z = 2: motor (0), shaft (1), speedometer (2), Worm Drive (3, its worm end faces
   west), shaft (4), speedometer (5), shaft (6), second motor (7, facing west, only shown for the jam).
 - screw_jack: the Steel piston rig (steel_piston) with Create's piston; the scene swaps in the Screw Jack.
-- fastener_deployer: the piston rig with a head, a barrel and a Fastener Deployer facing west on row z = 1 (slid onto
-  the piston's row z = 3 by the scene) and a wall of two stone bricks on row z = 3 at x = 0..1 for it to glue (its nozzle starts one block short of them).
+- fastener_deployer: the piston rig with a head, a barrel and a Fastener Deployer facing NORTH (sideways to the travel) on row
+  z = 1 (slid onto the piston's row z = 3 by the scene) and a wall of two rows of stone bricks (z = 1..2) at x = 0..2 beside the
+  track for it to glue (its nozzle starts one block east of the wall's end).
 - sprocket_chain_drive: two Sprocket Chain Drives (axis y) four blocks apart, each on a shaft with a speedometer above;
   the scene writes the link between them from Java (the structure writer has no long arrays).
 - machine_upgrades: a Cold Header on a motor and shaft from below.
@@ -58,11 +59,12 @@ def fastener_deployer():
     s.put(6, 1, 3, "create:mechanical_piston", facing="west", axis_along_first=False, state="moving")
     s.put(5, 1, 1, "create:mechanical_piston_head", facing="west", type="normal")
     s.put(4, 1, 1, "minecraft:barrel", facing="up", open=False)
-    s.put(3, 1, 1, ours("fastener_deployer"), facing="west")
+    s.put(3, 1, 1, ours("fastener_deployer"), facing="north")
     for x in (5, 4, 3):
         s.put(x, 1, 0, "create:piston_extension_pole", facing="west")
-    for x in (0, 1):
-        s.put(x, 1, 3, "minecraft:stone_bricks")
+    for x in (0, 1, 2):
+        for z in (1, 2):
+            s.put(x, 1, z, "minecraft:stone_bricks")
     return s
 
 

@@ -67,6 +67,11 @@ public final class BitsDrives {
         BlockStressValues.IMPACTS.register(SCREW_JACK.get(),
             () -> BlockStressValues.getImpact(AllBlocks.MECHANICAL_PISTON.get()) * ScrewJackBlockEntity.STRESS_FACTOR);
         MovementBehaviour.REGISTRY.register(FASTENER_DEPLOYER.get(), new FastenerDeployerMovement());
+        // Like Create's drill and saw (and our steel ones): a block stuck to the nozzle's face is not pulled into the contraption.
+        com.simibubi.create.api.contraption.BlockMovementChecks.registerNotSupportiveCheck((state, direction) ->
+            state.is(FASTENER_DEPLOYER.get()) && state.getValue(FastenerDeployerBlock.FACING) == direction
+                ? com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.SUCCESS
+                : com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.PASS);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {}
