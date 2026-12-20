@@ -98,6 +98,7 @@ OWN_NATURAL_FLUIDS = {
     # Revolution: made by the Producer Gasifier BE from coal (no recipe JSON); the Fischer-Tropsch Reactor consumes it
     MOD + ":producer_gas",
     MOD + ":charged_electrolyte",  # Redox Charger (no recipe)
+    MOD + ":dry_air",  # Fluid Expansion IV: Air Prepurifier BE (no recipe JSON)
 }
 
 # Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.

@@ -73,6 +73,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.oilworks.OilWorks.init();
         com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.init();
         com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.init();
+        com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.init();
     }
 
     /** Mod constructor: our own registers (fluids ride on OreProcessing's registers, already bound). */
@@ -126,6 +127,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.oilworks.OilWorks.commonSetup();
         com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.commonSetup();
         com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.commonSetup();
+        com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -182,6 +184,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.oilworks.OilWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.registerCapabilities(event);
     }
 
     /** The buckets, for the creative tab. */
@@ -244,6 +247,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.oilworks.OilWorks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids2.FluidExpansion2.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids3.FluidExpansion3.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids4.FluidExpansion4.tabItems());
         return items;
     }
 }
