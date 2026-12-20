@@ -9,6 +9,9 @@
     "tier=titanium": {
       "model": "createevenmorerecipes:block/multiblocks/gm_maintenance_hatch_titanium"
     },
+    "tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_maintenance_hatch_carbon_steel"
+    },
     "tier=blazesteel": {
       "model": "createevenmorerecipes:block/multiblocks/gm_maintenance_hatch_blazesteel"
     }

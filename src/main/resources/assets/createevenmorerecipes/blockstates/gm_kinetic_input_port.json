@@ -45,6 +45,21 @@
       "x": 90,
       "y": 0
     },
+    "axis=x,tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_carbon_steel",
+      "x": 0,
+      "y": 90
+    },
+    "axis=y,tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_carbon_steel",
+      "x": 0,
+      "y": 0
+    },
+    "axis=z,tier=carbon_steel": {
+      "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_carbon_steel",
+      "x": 90,
+      "y": 0
+    },
     "axis=x,tier=blazesteel": {
       "model": "createevenmorerecipes:block/multiblocks/gm_kinetic_input_port_blazesteel",
       "x": 0,

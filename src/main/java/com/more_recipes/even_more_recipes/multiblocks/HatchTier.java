@@ -10,6 +10,7 @@ public enum HatchTier implements StringRepresentable {
     CAST_IRON("cast_iron", "Cast Iron", 1),
     STEEL("steel", "Steel", 2),
     TITANIUM("titanium", "Titanium", 4),
+    CARBON_STEEL("carbon_steel", "Carbon Steel", 6),
     BLAZESTEEL("blazesteel", "Blazesteel", 8);
 
     public final String id;

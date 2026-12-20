@@ -1,12 +1,15 @@
 package com.more_recipes.even_more_recipes.multiblocks;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
@@ -22,12 +25,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -61,9 +68,21 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     public static final int SILO_SLOTS = 54;
     public static final int BASE_TANK = 16000;
     public static final int MAINTENANCE_TANK = 8000;
+    /** Parallel Hatches that count (extra ones do nothing). */
+    public static final int MAX_PARALLEL_HATCHES = 4;
+    /** Extra runs per cycle that one Parallel Hatch gives, per hatch-tier multiplier. */
+    public static final int PARALLEL_RUNS_PER_TIER = 2;
+    /** Each counted Parallel Hatch lengthens the cycle by this fraction, so parallel runs are never free. */
+    public static final float PARALLEL_SLOWDOWN = 0.08f;
+    /** Ticks a stalled structure waits before a Muffler Hatch vents its gas outputs. */
+    public static final int VENT_DELAY = 100;
+    private static final TagKey<Fluid> GASES = TagKey.create(Registries.FLUID,
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gases"));
 
     private static @Nullable RecipeManager cachedManager;
     private static final Map<String, List<GrandMultiblockRecipe>> RECIPE_CACHE = new ConcurrentHashMap<>();
+    private static final Map<GrandMultiblockRecipe, ResourceLocation> RECIPE_IDS =
+        Collections.synchronizedMap(new IdentityHashMap<>());
 
     public enum State {
         UNFORMED, IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_KINETIC, PAUSED
@@ -96,6 +115,14 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     private boolean dirty;
     private boolean recheck = true;
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
+    private int parallelCount;
+    private int parallelBonus;
+    private boolean muffler;
+    private int stalledTicks;
+    private boolean recipeLockHatch;
+    private @Nullable ResourceLocation lockedRecipe;
+    private String lockedLabel = "";
+    private final List<BlockPos> heatFeeds = new ArrayList<>();
     private final List<BlockPos> linkedHatches = new ArrayList<>();
     private final List<BlockPos> kineticPorts = new ArrayList<>();
     private @Nullable GrandMultiblockRecipe lastRecipe;
@@ -314,6 +341,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         int maxRedstone = 0;
         List<BlockPos> foundHatches = new ArrayList<>();
         List<BlockPos> foundKinetic = new ArrayList<>();
+        List<BlockPos> foundHeat = new ArrayList<>();
+        int parallels = 0;
+        int parallelRuns = 0;
+        boolean foundMuffler = false;
+        boolean foundLock = false;
 
         for (BlockPos p : def.shellPositions(worldPosition, facing)) {
             if (!level.isLoaded(p)) {
@@ -331,6 +363,18 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                 bestTier = Math.max(bestTier, h.tier().multiplier);
                 if (h.role.redstone)
                     maxRedstone = Math.max(maxRedstone, h.redstoneSignal());
+                switch (h.role) {
+                    case PARALLEL -> {
+                        if (parallels < MAX_PARALLEL_HATCHES) {
+                            parallels++;
+                            parallelRuns += PARALLEL_RUNS_PER_TIER * h.tier().multiplier;
+                        }
+                    }
+                    case MUFFLER -> foundMuffler = true;
+                    case HEAT_INPUT -> foundHeat.add(p);
+                    case RECIPE_LOCK -> foundLock = true;
+                    default -> { }
+                }
                 continue;
             }
             if (b instanceof KineticPortBlock && level.getBlockEntity(p) instanceof KineticPortBlockEntity k) {
@@ -349,6 +393,12 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         redstoneThrottle = maxRedstone;
         linkedHatches.addAll(foundHatches);
         kineticPorts.addAll(foundKinetic);
+        parallelCount = parallels;
+        parallelBonus = parallelRuns;
+        muffler = foundMuffler;
+        recipeLockHatch = foundLock;
+        heatFeeds.clear();
+        heatFeeds.addAll(foundHeat);
 
         if (formed) {
             int cap = BASE_TANK * def.tier.tankFactor * hatchMultiplier;
@@ -376,7 +426,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         if (scanRequested || !formed)
             scanNow();
         if (def.needsHeat)
-            heat = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+            heat = readHeat();
         if (dirty) {
             dirty = false;
             sendData();
@@ -421,7 +471,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             return;
         }
 
-        heat = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        heat = readHeat();
         if (!lastRecipe.heatSatisfied(heat)) {
             needsHeat = true;
             setRunning(false);
@@ -431,10 +481,16 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
 
         if (!hasOutputSpace(lastRecipe)) {
             stalled = true;
+            if (muffler && ++stalledTicks >= VENT_DELAY) {
+                // Muffler Hatch: vent the gases that jam the output tanks so the structure never stalls for good.
+                stalledTicks = 0;
+                ventGases();
+            }
             setRunning(false);
             return;
         }
         stalled = false;
+        stalledTicks = 0;
 
         // Maintenance Lubricant boost (+25% speed when Lubricant is present)
         FluidStack maint = maintenanceTank.getFluid();
@@ -448,6 +504,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             speedMult *= Math.min(4f, Math.max(0.5f, bestKineticSpeed() / 32f));
         if (redstoneThrottle > 0)
             speedMult *= Math.max(1f / 15f, (15 - redstoneThrottle) / 15f);
+        if (parallelCount > 0)
+            speedMult /= 1f + PARALLEL_SLOWDOWN * parallelCount;
 
         progress += speedMult;
         running = true;
@@ -486,11 +544,79 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     private @Nullable GrandMultiblockRecipe findMatchingRecipe() {
         if (level == null)
             return null;
-        for (GrandMultiblockRecipe recipe : recipesFor(level.getRecipeManager(), def.id)) {
+        List<GrandMultiblockRecipe> all = recipesFor(level.getRecipeManager(), def.id);
+        if (recipeLockHatch && lockedRecipe != null) {
+            for (GrandMultiblockRecipe recipe : all) {
+                if (lockedRecipe.equals(RECIPE_IDS.get(recipe)))
+                    return recipe.matches(inputInv, fluidInA.getFluid(), fluidInB.getFluid()) ? recipe : null;
+            }
+            clearRecipeLock(); // the recipe is gone (data pack reload)
+        }
+        for (GrandMultiblockRecipe recipe : all) {
             if (recipe.matches(inputInv, fluidInA.getFluid(), fluidInB.getFluid()))
                 return recipe;
         }
         return null;
+    }
+
+    /** The best heat of the block under the controller and under every Heat Input Hatch. */
+    private AutoclaveHeat readHeat() {
+        AutoclaveHeat best = AutoclaveHeat.of(level.getBlockState(worldPosition.below()));
+        for (BlockPos p : heatFeeds) {
+            if (!level.isLoaded(p))
+                continue;
+            AutoclaveHeat h = AutoclaveHeat.of(level.getBlockState(p.below()));
+            if (h.ultra() && !best.ultra() || !best.ultra() && h.level().ordinal() > best.level().ordinal())
+                best = h;
+        }
+        return best;
+    }
+
+    private void ventGases() {
+        for (FluidTank t : new FluidTank[]{fluidOutA, fluidOutB}) {
+            if (!t.getFluid().isEmpty() && t.getFluid().getFluid().is(GASES))
+                t.setFluid(FluidStack.EMPTY);
+        }
+        dirty = true;
+        setChanged();
+    }
+
+    /** Recipe Lock Hatch, empty hand: pin the controller to the recipe it is working on right now. */
+    public void lockToCurrentRecipe(Player player) {
+        ResourceLocation id = lastRecipe == null ? null : RECIPE_IDS.get(lastRecipe);
+        if (id == null) {
+            player.displayClientMessage(Component.translatable("createevenmorerecipes.gm.lock.nothing")
+                .withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
+        lockedRecipe = id;
+        lockedLabel = label(lastRecipe);
+        recheck = true;
+        dirty = true;
+        setChanged();
+        player.displayClientMessage(Component.translatable("createevenmorerecipes.gm.lock.set", lockedLabel)
+            .withStyle(ChatFormatting.GREEN), true);
+    }
+
+    public void clearRecipeLock() {
+        lockedRecipe = null;
+        lockedLabel = "";
+        recheck = true;
+        dirty = true;
+        setChanged();
+    }
+
+    /** Short name of what a recipe makes (first item or fluid result). */
+    private static String label(GrandMultiblockRecipe recipe) {
+        for (var out : recipe.getRollableResults()) {
+            if (!out.getStack().isEmpty())
+                return out.getStack().getHoverName().getString();
+        }
+        for (FluidStack f : recipe.getFluidResults()) {
+            if (!f.isEmpty())
+                return f.getHoverName().getString();
+        }
+        return "recipe";
     }
 
     private boolean hasOutputSpace(GrandMultiblockRecipe recipe) {
@@ -509,7 +635,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     }
 
     private void completeRecipe(GrandMultiblockRecipe recipe) {
-        int runs = Math.min(def.tier.batchFactor * hatchMultiplier, 64);
+        // Parallel Hatches add runs and raise the cap (the cycle gets longer for each one, see PARALLEL_SLOWDOWN).
+        int runs = Math.min(def.tier.batchFactor * hatchMultiplier + parallelBonus, 64 + 16 * parallelCount);
         int executed = 0;
         while (executed < runs && recipe.matches(inputInv, fluidInA.getFluid(), fluidInB.getFluid())
                 && hasOutputSpace(recipe)) {
@@ -543,10 +670,12 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         if (manager != cachedManager) {
             cachedManager = manager;
             RECIPE_CACHE.clear();
+            RECIPE_IDS.clear();
             RecipeType<GrandMultiblockRecipe> type = GrandMultiblocks.RECIPE_TYPE.getType();
             for (RecipeHolder<GrandMultiblockRecipe> holder : manager.getAllRecipesFor(type)) {
                 GrandMultiblockRecipe r = holder.value();
                 RECIPE_CACHE.computeIfAbsent(r.machine(), k -> new ArrayList<>()).add(r);
+                RECIPE_IDS.put(r, holder.id());
             }
         }
         return RECIPE_CACHE.getOrDefault(machineId, List.of());
@@ -571,6 +700,23 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         tooltip.add(Component.literal("    Hatch Tier: " + hatchMultiplier + "x"
             + (lubricated ? "  | Lubricated (+25%)" : ""))
             .withStyle(ChatFormatting.AQUA));
+        if (parallelCount > 0) {
+            tooltip.add(Component.literal("    Parallel: +" + parallelBonus + " runs (" + parallelCount + " hatch"
+                + (parallelCount > 1 ? "es" : "") + ", -" + Math.round(PARALLEL_SLOWDOWN * parallelCount * 100)
+                + "% speed)").withStyle(ChatFormatting.AQUA));
+        }
+        if (muffler) {
+            tooltip.add(Component.literal("    Muffler: vents jammed gas after " + VENT_DELAY / 20 + " s")
+                .withStyle(ChatFormatting.AQUA));
+        }
+        if (def.needsHeat && !heatFeeds.isEmpty()) {
+            tooltip.add(Component.literal("    Heat: " + heat.key() + " (Heat Input Hatch)")
+                .withStyle(ChatFormatting.AQUA));
+        }
+        if (recipeLockHatch) {
+            tooltip.add(Component.literal("    Recipe: " + (lockedRecipe == null ? "not locked" : "locked to " + lockedLabel))
+                .withStyle(lockedRecipe == null ? ChatFormatting.GRAY : ChatFormatting.AQUA));
+        }
         if (def.storageOnly) {
             tooltip.add(Component.literal("    Fill: " + storageFillPercent() + "%")
                 .withStyle(ChatFormatting.YELLOW));
@@ -592,7 +738,19 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         tag.putBoolean("NeedsHeat", needsHeat);
         tag.putBoolean("NeedsKinetic", needsKinetic);
         tag.putBoolean("Lubricated", lubricated);
+        tag.putInt("ParallelCount", parallelCount);
+        tag.putInt("ParallelBonus", parallelBonus);
+        tag.putBoolean("Muffler", muffler);
+        tag.putBoolean("RecipeLockHatch", recipeLockHatch);
+        if (lockedRecipe != null) {
+            tag.putString("LockedRecipe", lockedRecipe.toString());
+            tag.putString("LockedLabel", lockedLabel);
+        }
         if (!clientPacket) {
+            ListTag heatList = new ListTag();
+            for (BlockPos p : heatFeeds)
+                heatList.add(NbtUtils.writeBlockPos(p));
+            tag.put("HeatFeeds", heatList);
             tag.put("InputInv", inputInv.serializeNBT(registries));
             tag.put("OutputInv", outputInv.serializeNBT(registries));
             tag.put("FluidInA", fluidInA.writeToNBT(registries, new CompoundTag()));
@@ -625,7 +783,16 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         needsHeat = tag.getBoolean("NeedsHeat");
         needsKinetic = tag.getBoolean("NeedsKinetic");
         lubricated = tag.getBoolean("Lubricated");
+        parallelCount = tag.getInt("ParallelCount");
+        parallelBonus = tag.getInt("ParallelBonus");
+        muffler = tag.getBoolean("Muffler");
+        recipeLockHatch = tag.getBoolean("RecipeLockHatch");
+        lockedRecipe = tag.contains("LockedRecipe") ? ResourceLocation.tryParse(tag.getString("LockedRecipe")) : null;
+        lockedLabel = lockedRecipe == null ? "" : tag.getString("LockedLabel");
         if (!clientPacket) {
+            heatFeeds.clear();
+            for (Tag t : tag.getList("HeatFeeds", Tag.TAG_COMPOUND))
+                NbtUtils.readBlockPos((CompoundTag) t, "").ifPresent(heatFeeds::add);
             inputInv.deserializeNBT(registries, tag.getCompound("InputInv"));
             outputInv.deserializeNBT(registries, tag.getCompound("OutputInv"));
             fluidInA.readFromNBT(registries, tag.getCompound("FluidInA"));

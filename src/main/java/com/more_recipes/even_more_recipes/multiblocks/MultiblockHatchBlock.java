@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.multiblocks;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -46,6 +48,29 @@ public class MultiblockHatchBlock extends Block implements EntityBlock {
                 hatch.notifyControllerDirty();
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    /** Recipe Lock Hatch: an empty hand locks the controller to its current recipe, sneaking clears the lock. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        if (role != HatchRole.RECIPE_LOCK || !player.getMainHandItem().isEmpty())
+            return InteractionResult.PASS;
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch) {
+            MultiblockControllerBlockEntity controller = hatch.controller();
+            if (controller == null || !controller.isFormed()) {
+                player.displayClientMessage(net.minecraft.network.chat.Component
+                    .translatable("createevenmorerecipes.gm.lock.unformed")
+                    .withStyle(net.minecraft.ChatFormatting.RED), true);
+            } else if (player.isShiftKeyDown()) {
+                controller.clearRecipeLock();
+                player.displayClientMessage(net.minecraft.network.chat.Component
+                    .translatable("createevenmorerecipes.gm.lock.cleared"), true);
+            } else {
+                controller.lockToCurrentRecipe(player);
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
