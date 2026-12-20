@@ -8,6 +8,8 @@ import com.more_recipes.even_more_recipes.frontier2.fibre.RettingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.fibre.SpinningRecipe;
 import com.more_recipes.even_more_recipes.frontier2.textile.CobblingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.textile.RopeWalkRecipe;
+import com.more_recipes.even_more_recipes.frontier2.gear.FletchingRecipe;
+import com.more_recipes.even_more_recipes.frontier2.gear.Gear;
 import com.more_recipes.even_more_recipes.frontier2.textile.Textile;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
@@ -32,6 +34,8 @@ public final class Frontier2JEI {
         // chat 2: textiles and cobbler
         categories.add(GridCategory.create(RopeWalkRecipe.class, Textile.ROPE_WALKING, Textile.ROPE_WALK.block()::get, "rope_walking"));
         categories.add(GridCategory.create(CobblingRecipe.class, Textile.COBBLING, Textile.COBBLER_BENCH.block()::get, "cobbling"));
+        // chat 3: gear
+        categories.add(GridCategory.create(FletchingRecipe.class, Gear.FLETCHING, Gear.FLETCHERS_BENCH.block()::get, "fletching"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -63,6 +67,17 @@ public final class Frontier2JEI {
         info(registration, Textile.LEATHER_STRAP.toStack(), "leather_strap");
         info(registration, Textile.LEATHER_BELT.toStack(), "leather_belt");
         info(registration, Textile.HARDENED_LEATHER.toStack(), "hardened_leather");
+        // chat 3: gear
+        info(registration, Gear.FLETCHERS_BENCH.stack(), "fletchers_bench");
+        info(registration, Gear.WATERSKIN.toStack(), "waterskin");
+        info(registration, Gear.SATCHEL.toStack(), "satchel");
+        info(registration, Gear.QUIVER.toStack(), "quiver");
+        for (var arrow : List.of(Gear.COPPER_ARROW, Gear.GALVANIZED_ARROW, Gear.CALLOY_ARROW))
+            info(registration, arrow.toStack(), "metal_arrow");
+        info(registration, Gear.GALVANIZED_SET.pickaxe.toStack(), "galvanized_gear");
+        info(registration, Gear.GALVANIZED_SET.armor.get(net.minecraft.world.item.ArmorItem.Type.HELMET).toStack(), "galvanized_gear");
+        info(registration, Gear.BRASS_SET.pickaxe.toStack(), "brass_gear");
+        info(registration, Gear.BRASS_SET.armor.get(net.minecraft.world.item.ArmorItem.Type.HELMET).toStack(), "brass_gear");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

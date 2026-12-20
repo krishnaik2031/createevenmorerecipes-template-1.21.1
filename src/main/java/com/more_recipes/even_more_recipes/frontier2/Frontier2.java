@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.frontier2.fibre.Fibre;
+import com.more_recipes.even_more_recipes.frontier2.gear.Gear;
 import com.more_recipes.even_more_recipes.frontier2.textile.Textile;
 
 import net.minecraft.world.item.ItemStack;
@@ -23,12 +24,14 @@ public final class Frontier2 {
     /** From {@code Frontier.register}, on the mod bus: deferred registers of the chats (chat 2: the armor material). */
     public static void register(IEventBus modEventBus) {
         Textile.register(modEventBus); // chat 2
+        Gear.register(modEventBus); // chat 3
     }
 
     public static void init() {
         Frontier2Fluids.init();
         Fibre.init(); // chat 1
         Textile.init(); // chat 2
+        Gear.init(); // chat 3
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -36,17 +39,20 @@ public final class Frontier2 {
     public static void commonSetup() {
         Fibre.commonSetup(); // chat 1
         Textile.commonSetup(); // chat 2
+        Gear.commonSetup(); // chat 3
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         Fibre.registerCapabilities(event); // chat 1
         Textile.registerCapabilities(event); // chat 2
+        Gear.registerCapabilities(event); // chat 3
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(Fibre.tabItems()); // chat 1
         items.addAll(Textile.tabItems()); // chat 2
+        items.addAll(Gear.tabItems()); // chat 3
         return items;
     }
 }
