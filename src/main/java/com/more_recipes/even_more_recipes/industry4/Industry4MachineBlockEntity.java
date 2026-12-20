@@ -6,6 +6,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import com.more_recipes.even_more_recipes.fluids.cold.ColdDemander;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.oilworks.vacuum.VacuumPumpBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
@@ -47,7 +49,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * same everywhere. Heat and vacuum are rescanned on lazy ticks and neighbour changes only; without them the machine sits
  * in {@code NEEDS_HEAT}: no progress and nothing consumed.
  */
-public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Industry4Recipe> implements HeatDemander {
+public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Industry4Recipe> implements HeatDemander, ColdDemander {
 
     private record Sorted(RecipeManager manager, List<RecipeHolder<Industry4Recipe>> recipes) {}
 
@@ -57,6 +59,8 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
     private FilteringBehaviour filtering;
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
     private boolean vacuum;
+    /** The best Cold Plate on the 6 sides, cached (server; synced for the goggles). */
+    private ColdLevel cold = ColdLevel.NONE;
     private boolean scanRequested = true;
     private Industry4Kind kind;
 
@@ -186,9 +190,27 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
         return needed == HeatCondition.NONE || heat.satisfies(needed);
     }
 
-    /** True if the heat and, on a vacuum kind, a running Vacuum Pump are there. */
+    /** The Cold Plate level beside the machine, as last scanned (always NONE on kinds without a cold need). */
+    public ColdLevel cold() {
+        return cold;
+    }
+
+    /** True if the kind's cold is there (always, on kinds without a cold need). */
+    public boolean coldMet() {
+        return cold.satisfies(kind().cold);
+    }
+
+    /** The cold the kind needs while it has a recipe running or waiting; idle, stalled or no cold need: NONE. */
+    @Override
+    public ColdLevel coldDemand() {
+        if (!kind().needsCold() || currentRecipe == null || stalled || workingSpeed() == 0)
+            return ColdLevel.NONE;
+        return kind().cold;
+    }
+
+    /** True if the heat, the cold and, on a vacuum kind, a running Vacuum Pump are there. */
     public boolean ready() {
-        return heated() && (!kind().vacuum || vacuum);
+        return heated() && coldMet() && (!kind().vacuum || vacuum);
     }
 
     public void requestScan() {
@@ -208,6 +230,13 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
             if (!found.equals(heat)) {
                 heat = found;
+                changed = true;
+            }
+        }
+        if (k.needsCold()) {
+            ColdLevel found = ColdLevel.around(level, worldPosition);
+            if (found != cold) {
+                cold = found;
                 changed = true;
             }
         }
@@ -236,7 +265,7 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
 
     @Override
     public void tick() {
-        if (level != null && !level.isClientSide && (kind().heated || kind().vacuum)) {
+        if (level != null && !level.isClientSide && (kind().heated || kind().vacuum || kind().needsCold())) {
             if (scanRequested) {
                 scanRequested = false;
                 scan();
@@ -263,6 +292,9 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
 
     @Override
     protected MutableComponent needsHeatText() {
+        if (!coldMet())
+            return Component.translatable("createevenmorerecipes.industry4.needs_cold",
+                Component.translatable("createevenmorerecipes.cold." + kind().cold.key()));
         if (kind().vacuum && !vacuum)
             return Component.translatable("createevenmorerecipes.industry4.needs_vacuum");
         return Component.translatable("createevenmorerecipes.industry4.needs_heat",
@@ -291,6 +323,11 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             case CASTING_CONVEYOR -> machineSound(SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.4f, 0.9f * pitch);
             case BELT_GRINDER -> machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4f, 1.3f * pitch);
             case DRILL_PRESS -> machineSound(SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.3f, 0.5f * pitch);
+            case CRYOGENIC_TREATER -> machineSound(SoundEvents.POWDER_SNOW_BREAK, SoundSource.BLOCKS, 0.6f, 0.8f * pitch);
+            case SUPERCONDUCTOR_WINDER -> machineSound(SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.25f, 1.9f);
+            case FREEZE_DRYER -> machineSound(SoundEvents.POWDER_SNOW_STEP, SoundSource.BLOCKS, 0.5f, 1.2f * pitch);
+            case CRYO_SHATTER_MILL -> machineSound(SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.5f, 1.3f * pitch);
+            default -> {}
         }
     }
 
@@ -331,6 +368,11 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             }
             case BELT_GRINDER, DRILL_PRESS -> level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y - 0.1, z,
                 (random.nextDouble() - 0.5) * 0.1, 0.04, (random.nextDouble() - 0.5) * 0.1);
+            case CRYOGENIC_TREATER, FREEZE_DRYER -> level.addParticle(ParticleTypes.SNOWFLAKE, x, y + 0.2, z, 0, 0.02, 0);
+            case SUPERCONDUCTOR_WINDER -> level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0, 0.03, 0);
+            case CRYO_SHATTER_MILL -> level.addParticle(ParticleTypes.ITEM_SNOWBALL, x, y - 0.1, z,
+                (random.nextDouble() - 0.5) * 0.1, 0.04, (random.nextDouble() - 0.5) * 0.1);
+            default -> {}
         }
     }
 
@@ -341,6 +383,7 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
         compound.putInt("HeatLevel", heat.level().ordinal());
         compound.putBoolean("HeatUltra", heat.ultra());
         compound.putBoolean("Vacuum", vacuum);
+        compound.putInt("Cold", cold.ordinal());
         super.write(compound, registries, clientPacket);
     }
 
@@ -350,6 +393,7 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
         heat = new AutoclaveHeat(levels[Math.max(0, Math.min(levels.length - 1, compound.getInt("HeatLevel")))],
             compound.getBoolean("HeatUltra"));
         vacuum = compound.getBoolean("Vacuum");
+        cold = ColdLevel.byOrdinal(compound.getInt("Cold"));
         scanRequested = true;
         super.read(compound, registries, clientPacket);
     }
@@ -363,6 +407,11 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.crucible.heat",
                 Component.translatable("createevenmorerecipes.crucible.heat." + heat.key())))
                 .withStyle(heated() ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        if (k.needsCold())
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.industry4.cold",
+                Component.translatable("createevenmorerecipes.cold." + cold.key()),
+                Component.translatable("createevenmorerecipes.cold." + k.cold.key())))
+                .withStyle(coldMet() ? ChatFormatting.AQUA : ChatFormatting.GOLD));
         if (k.vacuum)
             tooltip.add(Component.literal("    ").append(Component.translatable(vacuum
                 ? "createevenmorerecipes.industry4.vacuum_on" : "createevenmorerecipes.industry4.needs_vacuum"))

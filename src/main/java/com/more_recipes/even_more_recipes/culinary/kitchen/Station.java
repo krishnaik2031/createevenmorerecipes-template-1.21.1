@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -13,7 +14,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The five kitchen machines of Culinary chat 2: id, stress per RPM, layout, recipe type, map colour and whether the
+ * The ten kitchen machines of Culinary chats 2 and 3: id, stress per RPM, layout, recipe type, map colour and whether the
  * recipes need heat (read from the block at the back or above, as the Pressure Cooker does). Mirrored by
  * {@code STATIONS} in {@code tools/culinary/culinary_table.py}; {@code check_food.py} compares the ids and layouts.
  */
@@ -22,7 +23,13 @@ public enum Station {
     BRICK_OVEN("brick_oven", true, 4, MachineLayout.items(3, 4), () -> Kitchen.BAKING, MapColor.TERRACOTTA_RED),
     DEEP_FRYER("deep_fryer", true, 4, MachineLayout.items(3, 4).withInputTank(2000), () -> Kitchen.FRYING, MapColor.COLOR_GRAY),
     NOODLE_PRESS("noodle_press", false, 4, MachineLayout.items(2, 4), () -> Kitchen.NOODLE_PRESSING, MapColor.STONE),
-    PLATING_STATION("plating_station", false, 2, MachineLayout.items(5, 2), () -> Kitchen.PLATING, MapColor.GOLD);
+    PLATING_STATION("plating_station", false, 2, MachineLayout.items(5, 2), () -> Kitchen.PLATING, MapColor.GOLD),
+    // chat 3, the larder (sweets, dairy, preserves); the Ice Cream Churn needs a Cold Plate instead of heat
+    CONFECTIONERY_KETTLE("confectionery_kettle", true, 4, MachineLayout.items(3, 3), () -> Larder.CONFECTIONERY, MapColor.COLOR_ORANGE),
+    ICE_CREAM_CHURN("ice_cream_churn", false, 4, MachineLayout.items(3, 3).withInputTank(2000), () -> Larder.ICE_CREAM_CHURNING, MapColor.SNOW),
+    CHEESE_CAVE("cheese_cave", false, 1, MachineLayout.items(3, 3), () -> Larder.CHEESE_AGING, MapColor.DEEPSLATE),
+    PICKLING_CROCK("pickling_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Larder.PICKLING, MapColor.TERRACOTTA_ORANGE),
+    CANNING_LINE("canning_line", true, 6, MachineLayout.items(3, 3), () -> Larder.CANNING, MapColor.METAL);
 
     public final String id;
     public final boolean heated;

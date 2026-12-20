@@ -131,6 +131,20 @@ public final class Industry4 {
     public static final DeferredItem<Item> IMPACT_BONDED_ARMOR_PLATE =
         CreateEvenMoreRecipes.ITEMS.registerSimpleItem("impact_bonded_armor_plate");
 
+    // ---- Cryosteel chat 4: the Cryo Works (Cryogenic Treater, Superconductor Winder, Freeze Dryer, Cryo Shatter Mill)
+    /** Cryogenic Treater: a Case-Hardened Gear soaked in Liquid Nitrogen or Helium. */
+    public static final DeferredItem<Item> CRYO_TREATED_GEAR = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cryo_treated_gear");
+    /** Cryogenic Treater: a Case-Hardened Bearing Race, cold-stabilised; the core of a Superconducting Coil. */
+    public static final DeferredItem<Item> CRYO_TREATED_BEARING_RACE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cryo_treated_bearing_race");
+    /** Cryogenic Treater: a Carbon Steel Saw Blade, cold-stabilised. */
+    public static final DeferredItem<Item> CRYO_TREATED_SAW_BLADE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cryo_treated_saw_blade");
+    /** Cryogenic Treater: a Heavy Coil Spring, cold-stabilised. */
+    public static final DeferredItem<Item> CRYO_TREATED_SPRING = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cryo_treated_spring");
+    /** Freeze Dryer: freeze-dried slime foam that insulates a superconductor. */
+    public static final DeferredItem<Item> CRYO_INSULATION_PANEL = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cryo_insulation_panel");
+    /** Superconductor Winder: Cryosteel Wire wound on a Cryo-Treated Race, cooled by Liquid Helium. */
+    public static final DeferredItem<Item> SUPERCONDUCTING_COIL = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("superconducting_coil");
+
     /** Molten Carbon Steel (90 mB = 1 ingot): remelts from ingots, casts in the Slag Molds. */
     public static final OreProcessing.Slurry MOLTEN_CARBON_STEEL = OreProcessing.molten("molten_carbon_steel", 0xFF5A6E96);
 
@@ -219,6 +233,12 @@ public final class Industry4 {
             HEAVY_CARBON_STEEL_CASTING, IMPACT_BONDED_ARMOR_PLATE);
     }
 
+    /** The Cryosteel chat 4 parts of the Cryo Works, in tab order (also the JEI info page's items). */
+    public static List<DeferredItem<Item>> cryoParts() {
+        return List.of(CRYO_TREATED_GEAR, CRYO_TREATED_BEARING_RACE, CRYO_TREATED_SAW_BLADE, CRYO_TREATED_SPRING,
+            CRYO_INSULATION_PANEL, SUPERCONDUCTING_COIL);
+    }
+
     /** The chain's intermediates and the machine parts, then the machines (base then Compressed, per kind). */
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
@@ -233,6 +253,8 @@ public final class Industry4 {
         for (DeferredItem<Item> part : heavyParts())
             items.add(part.toStack());
         for (DeferredItem<Item> part : forgeParts())
+            items.add(part.toStack());
+        for (DeferredItem<Item> part : cryoParts())
             items.add(part.toStack());
         items.addAll(com.more_recipes.even_more_recipes.industry4.decor.CarbonSteelDecor.tabItems());
         for (Industry4Kind kind : Industry4Kind.values()) {

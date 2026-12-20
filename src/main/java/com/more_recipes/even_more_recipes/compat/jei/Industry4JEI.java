@@ -48,6 +48,8 @@ final class Industry4JEI {
             Component.translatable(KEY + "heavy_parts"));
         registration.addItemStackInfo(Industry4.forgeParts().stream().map(part -> part.toStack()).toList(),
             Component.translatable(KEY + "forge_parts"));
+        registration.addItemStackInfo(Industry4.cryoParts().stream().map(part -> part.toStack()).toList(),
+            Component.translatable(KEY + "cryo_parts"));
         registration.addItemStackInfo(List.of(MachineUpgrades.CARBON_BEARING_KIT.toStack(), MachineUpgrades.CARBON_GEARSET.toStack()),
             Component.translatable(KEY + "upgrades"));
         registration.addItemStackInfo(List.of(CreateEvenMoreRecipes.CARBON_STEEL_FLUIDS, CreateEvenMoreRecipes.COMPRESSED_CARBON_STEEL_FLUIDS)

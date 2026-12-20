@@ -36,13 +36,13 @@ public class Industry4MachineBlock extends WorkshopMachineBlock<Industry4Machine
 
     @Override
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
-        return kind.heated ? face == Direction.UP : super.hasShaftTowards(world, pos, state, face);
+        return kind.heated || kind.needsCold() ? face == Direction.UP : super.hasShaftTowards(world, pos, state, face);
     }
 
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
-        if ((kind.heated || kind.vacuum) && !level.isClientSide)
+        if ((kind.heated || kind.vacuum || kind.needsCold()) && !level.isClientSide)
             withBlockEntityDo(level, pos, Industry4MachineBlockEntity::requestScan);
     }
 

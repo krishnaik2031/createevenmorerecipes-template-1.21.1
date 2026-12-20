@@ -43,6 +43,7 @@ DARK = ramp((10, 12, 18), (34, 40, 56), (96, 110, 138))
 CAST = ramp((24, 24, 28), (80, 80, 88), (170, 170, 180))  # graphite grey, the Foundry's Cast Iron look
 STEEL = ramp((34, 36, 42), (112, 116, 126), (198, 202, 212))  # plain steel grey
 BLAZE = ramp((42, 16, 10), (146, 58, 30), (244, 168, 96))  # Blazesteel's scorched red-orange
+ICE = ramp((14, 34, 54), (104, 164, 202), (222, 244, 255))  # Cryosteel's pale ice-blue
 
 # id -> (name, casing ramp, accent rgb, top-centre ingredient of the base recipe, summary, condition, behaviour)
 MACHINES = {
@@ -201,6 +202,27 @@ MACHINES = {
         "Accelerates a _Nitrided Blank_ down a vacuum tube into a _Brazed Plate Pack_ and a _Blazesteel Sheet_, impact-bonding an _Armor Plate_.",
         "When powered from below, with a running Vacuum Pump beside it",
         "Without a pump nothing runs and nothing is used."),
+    # ---- Cryosteel chat 4: the Cryo Works (Cryo Forge Casing, Cryosteel sheet blocks and gears, a Cryo Mechanism)
+    "cryogenic_treater": (
+        "Cryogenic Treater", ICE, (150, 220, 255), {"item": f"{MOD}:cryo_chiller"},
+        "Soaks _case-hardened parts_ and _Carbon Steel blades and springs_ in Liquid Nitrogen or Liquid Helium until the grain is stable: _Cryo-Treated parts_.",
+        "When powered from the top, with a Cryogenic Cold Plate beside it",
+        "Takes _Liquid Nitrogen_ or the faster _Liquid Helium_ from pipes. Without the cold nothing runs and nothing is used."),
+    "superconductor_winder": (
+        "Superconductor Winder", ICE, (120, 200, 255), {"item": f"{MOD}:coil_winder"},
+        "Winds _Cryosteel Wire_ round a _Cryo-Treated Bearing Race_ in an insulating panel, cooled with Liquid Helium, into a _Superconducting Coil_.",
+        "When powered from below",
+        "Takes _Liquid Helium_ from pipes. One coil needs 4 wires, a race and an insulation panel."),
+    "freeze_dryer": (
+        "Freeze Dryer", ICE, (200, 235, 255), {"item": f"{MOD}:vacuum_pump"},
+        "Sublimates the water out of _frozen things_ under vacuum: _sponges_, _kelp_ and _slime foam_ come out dry and light.",
+        "When powered from the top, with a Frozen Cold Plate and a running Vacuum Pump beside it",
+        "Without the cold or the pump nothing runs and nothing is used. Up to _4 batches_ per cycle."),
+    "cryo_shatter_mill": (
+        "Cryo Shatter Mill", ICE, (170, 235, 255), {"item": "create:crushing_wheel"},
+        "Chills _brittle non-metal items_ to Cryogenic cold and shatters them: _ice_ into _Rime Dust_, _bone_ into _Bone Meal_.",
+        "When powered from the top, with a Cryogenic Cold Plate beside it",
+        "Works on non-metal items only. Without the cold nothing runs and nothing is used."),
 }
 KINDS = list(MACHINES)
 CHAT1 = ("vacuum_arc_remelter", "cementation_furnace", "quench_temper_line", "rail_mill")
@@ -209,13 +231,16 @@ CHAT4_STEEL = ("wire_drawing_bench", "shot_peening_cabinet", "tube_mill", "ultra
 CHAT5_TITANIUM = ("anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine")
 CHAT5_BLAZESTEEL = ("radiant_heat_wall", "soaking_pit")
 CHAT6 = ("drop_forge", "plasma_arc_furnace", "casting_pit", "mass_driver")
+CRYO = ("cryogenic_treater", "superconductor_winder", "freeze_dryer", "cryo_shatter_mill")
+# Industry4Kind.cold: a Cold Plate beside the machine, the shaft comes in from the top like a heated kind
+COLD = {"cryogenic_treater": "cryogenic", "freeze_dryer": "frozen", "cryo_shatter_mill": "cryogenic"}
 HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "core_oven", "isothermal_forge",
           "radiant_heat_wall", "soaking_pit", "plasma_arc_furnace")
 # Industry4Kind.tankMb > 0
 TANKED = ("vacuum_arc_remelter", "quench_temper_line", "edge_grinder", "wire_rope_walk", "case_hardening_bath", "gun_barrel_drill",
           "core_oven", "sand_reclaimer", "casting_conveyor", "drill_press", "wire_drawing_bench", "tube_mill",
           "ultrasonic_flaw_detector", "isothermal_forge", "anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine",
-          "plasma_arc_furnace", "casting_pit")
+          "plasma_arc_furnace", "casting_pit", "cryogenic_treater", "superconductor_winder")
 # kind -> (recipe dir, JEI title)
 RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Remelting"),
                 "cementation_furnace": ("cementation", "Cementation"),
@@ -246,7 +271,11 @@ RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Reme
                 "drop_forge": ("drop_forging", "Drop Forging"),
                 "plasma_arc_furnace": ("plasma_nitriding", "Plasma Nitriding"),
                 "casting_pit": ("pit_casting", "Pit Casting"),
-                "mass_driver": ("mass_driving", "Mass Driving")}
+                "mass_driver": ("mass_driving", "Mass Driving"),
+                "cryogenic_treater": ("cryo_treating", "Cryo Treating"),
+                "superconductor_winder": ("superconductor_winding", "Superconductor Winding"),
+                "freeze_dryer": ("freeze_drying", "Freeze Drying"),
+                "cryo_shatter_mill": ("cryo_shattering", "Cryo Shattering")}
 # chat 2: the part 2 of which go into the kind's Compressed twin (instead of the bolts the chat 1 twins take)
 SIGNATURE = {"rebar_mill": "case_hardened_gear", "spring_coiler": "heavy_coil_spring", "edge_grinder": "carbon_steel_saw_blade",
              "wire_rope_walk": "wire_rope", "case_hardening_bath": "case_hardened_bearing_race",
@@ -256,7 +285,9 @@ SIGNATURE = {"rebar_mill": "case_hardened_gear", "spring_coiler": "heavy_coil_sp
              "plate_heat_exchanger": "stacked_plate_pack", "electrical_discharge_machine": "forging_die_insert",
              "radiant_heat_wall": "brazed_plate_pack", "soaking_pit": "soaked_carbon_steel_billet",
              "drop_forge": "drop_forged_carbon_steel_blank", "plasma_arc_furnace": "nitrided_carbon_steel_blank",
-             "casting_pit": "heavy_carbon_steel_casting", "mass_driver": "impact_bonded_armor_plate"} | {k: "machined_cast_iron_housing" for k in CHAT3}
+             "casting_pit": "heavy_carbon_steel_casting", "mass_driver": "impact_bonded_armor_plate",
+             "cryogenic_treater": "cryo_treated_gear", "superconductor_winder": "superconducting_coil",
+             "freeze_dryer": "cryo_insulation_panel", "cryo_shatter_mill": "supercooled_frost_quartz"} | {k: "machined_cast_iron_housing" for k in CHAT3}
 # Industry IV chat 2 parts: id -> name
 PARTS = {"rebar": "Rebar", "heavy_coil_spring": "Heavy Coil Spring", "carbon_steel_blade": "Carbon Steel Blade",
          "carbon_steel_saw_blade": "Carbon Steel Saw Blade", "wire_rope": "Wire Rope", "case_hardened_gear": "Case-Hardened Gear",
@@ -279,6 +310,10 @@ HEAVY_PARTS = {"anodized_titanium_sheet": "Anodized Titanium Sheet", "anodized_t
 FORGE_PARTS = {"drop_forged_steel_blank": "Drop-Forged Steel Blank", "drop_forged_carbon_steel_blank": "Drop-Forged Carbon Steel Blank",
                "nitrided_steel_blank": "Nitrided Steel Blank", "nitrided_carbon_steel_blank": "Nitrided Carbon Steel Blank",
                "heavy_carbon_steel_casting": "Heavy Carbon Steel Casting", "impact_bonded_armor_plate": "Impact-Bonded Armor Plate"}
+# Cryosteel chat 4 parts (the Cryo Works): id -> name
+CRYO_PARTS = {"cryo_treated_gear": "Cryo-Treated Gear", "cryo_treated_bearing_race": "Cryo-Treated Bearing Race",
+              "cryo_treated_saw_blade": "Cryo-Treated Saw Blade", "cryo_treated_spring": "Cryo-Treated Spring",
+              "cryo_insulation_panel": "Cryo Insulation Panel", "superconducting_coil": "Superconducting Coil"}
 # UtilityMetal ids (utility_alloys/materials/UtilityMetal.java): rods and springs of each, gated/ tags for all of them
 UTILITY_METALS = ("wrought_iron", "pewter", "babbitt_metal", "brazing_alloy", "silicon_bronze", "spring_steel", "tool_steel",
                   "ferrosilicon", "nichrome", "invar", "constantan", "titanium_carbide", "ductile_iron", "gunmetal",
@@ -324,7 +359,7 @@ def fluid(f, amount):
 # ---------------------------------------------------------------- machines
 
 def machine_models(kind_id: str):
-    heat = kind_id in HEATED
+    heat = kind_id in HEATED or kind_id in COLD  # a heater or Cold Plate below: the shaft is on top
     for compressed in (False, True):
         name = f"compressed_{kind_id}" if compressed else kind_id
         e = [box([0, 0, 0], [16, 3, 6], "#casing", faces=("north", "east", "west", "up", "down"), name="footing_n"),
@@ -516,6 +551,28 @@ def machine_models(kind_id: str):
                             box([4, 8, 7], [12, 10, 9], "#casing", name="tube")]
                            + [box([x, 7, 6], [x + 1, 11, 10], "#panel", name=f"coil{i}") for i, x in enumerate((5, 7, 9, 11))]
                            + [box([12, 6, 5], [14, 12, 11], "#panel", name="target")],
+            # an insulated soak tank under a hinged lid with a frost-rimmed fill port on the south face
+            "cryogenic_treater": [box([3, 5, 3], [13, 6, 13], "#casing", name="base"),
+                                  box([4, 6, 4], [12, 11, 12], "#panel", name="dewar"),
+                                  box([3, 11, 3], [13, 12, 13], "#casing", name="lid"),
+                                  box([6, 8, 12], [10, 10, 15], "#casing", name="fill_port")],
+            # a spool winder: two end plates, a core drum with a cold-wound coil and a feed arm
+            "superconductor_winder": [box([2, 5, 5], [4, 12, 11], "#casing", name="plate_w"),
+                                      box([12, 5, 5], [14, 12, 11], "#casing", name="plate_e"),
+                                      box([4, 7, 6], [12, 10, 10], "#panel", name="coil"),
+                                      box([7, 5, 3], [9, 12, 5], "#casing", name="feed_arm"),
+                                      box([5, 10, 10], [11, 12, 13], "#casing", name="spool")],
+            # a bell-jar vacuum chamber on a cold shelf with a pump port on the east face
+            "freeze_dryer": [box([3, 5, 3], [13, 7, 13], "#casing", name="shelf"),
+                             box([4, 7, 4], [12, 12, 12], "#panel", name="chamber"),
+                             box([6, 12, 6], [10, 13, 10], "#casing", name="cap"),
+                             box([12, 8, 7], [16, 10, 9], "#casing", name="pump_port")],
+            # a hopper over a pair of shatter hammers in a frosted pit
+            "cryo_shatter_mill": [box([3, 5, 3], [13, 8, 13], "#panel", name="pit"),
+                                  box([5, 8, 5], [11, 11, 11], "#casing", name="hopper"),
+                                  box([7, 11, 7], [9, 12, 9], "#panel", name="chute"),
+                                  box([2, 8, 6], [5, 12, 10], "#casing", name="hammer_w"),
+                                  box([11, 8, 6], [14, 12, 10], "#casing", name="hammer_e")],
         }[kind_id]
         if compressed:
             for i, (x, z) in enumerate([(0.5, 0.5), (14.5, 0.5), (0.5, 14.5), (14.5, 14.5)]):
@@ -552,7 +609,7 @@ def machines():
         name, casing_ramp, accent, centre, summary, cond, behaviour = MACHINES[kind_id]
         machine_textures(kind_id, casing_ramp, accent)
         machine_models(kind_id)
-        metal = ("titanium" if kind_id in ("vacuum_arc_remelter", "isothermal_forge") + CHAT5_TITANIUM
+        metal = ("cryosteel" if kind_id in CRYO else "titanium" if kind_id in ("vacuum_arc_remelter", "isothermal_forge") + CHAT5_TITANIUM
                  else "blazesteel" if kind_id in CHAT5_BLAZESTEEL + CHAT6 else "cast_iron" if kind_id in CHAT3
                  else "steel" if kind_id in CHAT4_STEEL else "carbon_steel")
         gear_metal = "carbon_steel" if metal == "blazesteel" else metal  # no Blazesteel gear exists
@@ -570,22 +627,22 @@ def machines():
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["GMG", "SXS", "BSB"],
                           "key": {"S": {"item": m(f"{metal}_sheet_block")}, "X": {"item": m(kind_id)},
-                                  "M": {"item": m("thermal_mechanism")}, "G": {"tag": f"{MOD}:gated/gears/{gear_metal}"},
-                                  "B": corner},
+                                  "M": {"item": m("cryo_mechanism" if kind_id in CRYO else "thermal_mechanism")},
+                                  "G": {"tag": f"{MOD}:gated/gears/{gear_metal}"}, "B": corner},
                           "result": {"count": 1, "id": m(mid)}}
             else:
                 # The Cementation Furnace and the Quench & Temper Line come before the first Carbon Steel Ingot, so they
                 # are Titanium machines like the Remelter; the Rail Mill and every later kind need Carbon Steel.
-                metal_base = ("cast_iron" if kind_id in CHAT3 else "steel" if kind_id in CHAT4_STEEL
+                metal_base = ("cryosteel" if kind_id in CRYO else "cast_iron" if kind_id in CHAT3 else "steel" if kind_id in CHAT4_STEEL
                               else "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" or kind_id == "isothermal_forge"
                               or kind_id in CHAT5_TITANIUM else "blazesteel" if kind_id in CHAT5_BLAZESTEEL + CHAT6 else "carbon_steel")
-                casing = ("create:brass_casing" if kind_id in CHAT3 else m("steel_casing") if kind_id in CHAT4_STEEL
+                casing = (m("cryo_forge_casing") if kind_id in CRYO else "create:brass_casing" if kind_id in CHAT3 else m("steel_casing") if kind_id in CHAT4_STEEL
                           else m("titanium_casing"))
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["BRB", "GMG", "BCB"],
                           "key": {"B": {"item": m(f"{metal_base}_sheet_block")}, "R": centre,
                                   "G": {"tag": f"{MOD}:gated/gears/{'carbon_steel' if metal_base == 'blazesteel' else metal_base}"},
-                                  "M": {"item": m("thermal_mechanism")},
+                                  "M": {"item": m("cryo_mechanism" if kind_id in CRYO else "thermal_mechanism")},
                                   "C": {"item": casing}},
                           "result": {"count": 1, "id": m(mid)}}
             write_json(REC / "crafting" / "industry4" / f"{mid}.json", recipe)
@@ -601,6 +658,9 @@ def machines():
     LANG[f"{MOD}.industry4.needs_heat"] = "Needs %s heat below"
     LANG[f"{MOD}.industry4.needs_vacuum"] = "Needs a running Vacuum Pump beside it"
     LANG[f"{MOD}.industry4.vacuum_on"] = "Vacuum: pump running"
+    LANG[f"{MOD}.industry4.needs_cold"] = "Needs a %s Cold Plate beside it"
+    LANG[f"{MOD}.industry4.cold"] = "Cold: %s (needs %s)"
+    LANG[f"{MOD}.jei.industry4.cold"] = "Cold Plate: %s"
     LANG[f"{MOD}.industry4.heat.none"] = "no"
     LANG[f"{MOD}.industry4.heat.heated"] = "Heated"
     LANG[f"{MOD}.industry4.heat.superheated"] = "Superheated"
@@ -686,6 +746,7 @@ def parts():
     steel_parts()
     heavy_parts()
     forge_parts()
+    cryo_parts()
     # The Formwork's rebar slot (FormworkBlockEntity.REBAR) takes a Steel Rod or a Rebar.
     write_json(DATA / "tags" / "item" / "rebar.json", {"replace": False, "values": [f"#{MOD}:gated/rods/steel", m("rebar")]})
 
@@ -944,6 +1005,56 @@ def forge_parts():
         LANG[f"item.{MOD}.{i}"] = name
 
 
+def cryo_parts():
+    """Cryosteel chat 4 parts: the Cryo-Treated parts are the Carbon Steel originals recoloured pale ice-blue with frost
+    flecks; the insulation panel and the coil are drawn."""
+    from PIL import Image
+
+    def frost(img, spots):
+        px = img.load()
+        for x, y in spots:
+            if px[x, y][3]:
+                px[x, y] = (236, 248, 255, 255)
+        return img
+
+    for src, dst, spots in (("case_hardened_gear", "cryo_treated_gear", ((4, 5), (9, 4), (11, 9), (6, 11), (3, 8))),
+                            ("case_hardened_bearing_race", "cryo_treated_bearing_race", ((3, 6), (8, 3), (12, 8), (7, 12))),
+                            ("carbon_steel_saw_blade", "cryo_treated_saw_blade", ((5, 5), (8, 8), (10, 4), (6, 10), (11, 11))),
+                            ("heavy_coil_spring", "cryo_treated_spring", ((5, 4), (9, 7), (6, 11), (10, 12), (7, 8)))):
+        img = recolour(Image.open(TEXTURES / f"item/{src}.png").convert("RGBA"), ICE)
+        save_texture(f"item/{dst}", frost(img, spots))
+
+    panel = Image.new("RGBA", (16, 16), (0, 0, 0, 0))  # a light, porous slab with a frosted rim
+    px = panel.load()
+    for y in range(4, 13):
+        for x in range(2, 14):
+            light = 0.62 + 0.3 * (7.5 - x - (y - 8)) / 14
+            if (x * 5 + y * 9) % 7 == 0:
+                light -= 0.22  # the pores
+            px[x, y] = _blend(ICE, max(0.0, min(1.0, light)))
+    for x in range(2, 14):
+        px[x, 4] = (236, 248, 255, 255)
+        px[x, 12] = _blend(ICE, 0.25)
+    save_texture("item/cryo_insulation_panel", panel)
+
+    coil = Image.new("RGBA", (16, 16), (0, 0, 0, 0))  # a wound ring seen at an angle, a cyan glow along the windings
+    px = coil.load()
+    import math
+    for y in range(16):
+        for x in range(16):
+            dx, dy = (x - 7.5) / 6.5, (y - 7.5) / 5.0
+            d = math.hypot(dx, dy)
+            if 0.45 <= d <= 1.0:
+                wind = (x + y) % 3
+                px[x, y] = (120, 232, 255, 255) if wind == 0 else _blend(ICE, 0.35 + 0.4 * (1.0 - d) + 0.12 * wind)
+    for x, y in ((7, 1), (8, 1), (7, 14), (8, 14)):
+        px[x, y] = (236, 248, 255, 255)
+    save_texture("item/superconducting_coil", coil)
+    for i, name in CRYO_PARTS.items():
+        write_json(ASSETS / "models" / "item" / f"{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:item/{i}"}})
+        LANG[f"item.{MOD}.{i}"] = name
+
+
 # ---------------------------------------------------------------- recipes
 
 def proc(rtype, ingredients, results, time=None, heat=None):
@@ -996,7 +1107,7 @@ def machine_recipes():
             "metal_girder": (tag("c:plates/iron") + item("create:andesite_alloy"), [out("create:metal_girder", 4)], 60, None),
             "steel_girder": (tag(f"{MOD}:gated/plates/steel", 2) + tag(steel, 2), [out(m("steel_girder"))], 100, None),
         },
-    } | chat2_recipes() | chat3_recipes() | chat4_recipes() | chat5_recipes() | chat6_recipes()
+    } | chat2_recipes() | chat3_recipes() | chat4_recipes() | chat5_recipes() | chat6_recipes() | chat8_recipes()
 
 
 def cooled(entries, name, ings, res, time, fluids, heat=None):
@@ -1143,6 +1254,28 @@ def chat6_recipes():
     return {"drop_forging": forge, "plasma_nitriding": plasma, "pit_casting": pit, "mass_driving": driver}
 
 
+def chat8_recipes():
+    """The Cryo Works (Cryosteel chat 4). Every product is a NEW part no Salvager price or Fabrication ratio knows (nothing is
+    in part_costs.ROUTE_DIRS), metal 1:1 or fewer, and nothing gives metal back. Nothing here consumes a Cryosteel Blend; the
+    Shatter Mill and the Freeze Dryer take non-metal items only."""
+    temper = {}
+    coolants = ((m("liquid_nitrogen"), 50, 1.0), (m("liquid_helium"), 25, 0.5))
+    cooled(temper, "cryo_treated_gear", item(m("case_hardened_gear")), [out(m("cryo_treated_gear"))], 300, coolants)
+    cooled(temper, "cryo_treated_bearing_race", item(m("case_hardened_bearing_race")), [out(m("cryo_treated_bearing_race"))], 300, coolants)
+    cooled(temper, "cryo_treated_saw_blade", item(m("carbon_steel_saw_blade")), [out(m("cryo_treated_saw_blade"))], 360, coolants)
+    cooled(temper, "cryo_treated_spring", item(m("heavy_coil_spring")), [out(m("cryo_treated_spring"))], 360, coolants)
+    winder = {"superconducting_coil": (tag(f"{MOD}:gated/wires/cryosteel", 4) + item(m("cryo_treated_bearing_race"))
+                                       + item(m("cryo_insulation_panel")) + fluid(m("liquid_helium"), 100),
+                                       [out(m("superconducting_coil"))], 400, None)}
+    dryer = {"sponge": (item("minecraft:wet_sponge"), [out("minecraft:sponge")], 200, None),
+             "dried_kelp": (item("minecraft:kelp", 4), [out("minecraft:dried_kelp", 4)], 160, None),
+             "cryo_insulation_panel": (item("minecraft:slime_ball", 2), [out(m("cryo_insulation_panel"))], 300, None)}
+    shatter = {"rime_dust_blue_ice": (item("minecraft:blue_ice"), [out(m("rime_dust"), 3)], 200, None),
+               "rime_dust_packed_ice": (item("minecraft:packed_ice"), [out(m("rime_dust"), 2)], 160, None),
+               "bone_meal": (item("minecraft:bone"), [out("minecraft:bone_meal", 4)], 120, None)}
+    return {"cryo_treating": temper, "superconductor_winding": winder, "freeze_drying": dryer, "cryo_shattering": shatter}
+
+
 def check_inputs():
     """Every tag and item a recipe here names exists (a typo would only show as an empty JEI slot)."""
     missing = []
@@ -1155,7 +1288,7 @@ def check_inputs():
                         missing.append(ing["tag"])
             for r in res:
                 ns, path = r["id"].split(":")
-                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and path not in HEAVY_PARTS and path not in FORGE_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
+                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and path not in HEAVY_PARTS and path not in FORGE_PARTS and path not in CRYO_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
                     missing.append(r["id"])
     if missing:
         sys.exit("gen_industry4: missing tags/items: " + ", ".join(sorted(set(missing))))
@@ -1269,6 +1402,28 @@ def advancements():
          "carbon_steel_door", "carbon_steel_lamp"], parent="carbon_steel")
     adv("carbon_upgrade", "carbon_steel_gearset", "Case Hardened Drive", "Craft a Carbon Steel Bearing Kit or Gearset for your Workshop machines.",
         ["carbon_steel_bearing_kit", "carbon_steel_gearset"], parent="case_hardened", frame="goal")
+
+    # Cryosteel chat 4: the Cryo Works (parents are the cryosteel advancements of gen_cryosteel.py)
+    def cadv(name, icon, title, desc, items_, parent, frame="task"):
+        display = {"icon": {"id": m(icon)},
+                   "title": {"translate": f"advancements.{MOD}.cryosteel.{name}.title"},
+                   "description": {"translate": f"advancements.{MOD}.cryosteel.{name}.description"},
+                   "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False}
+        write_json(DATA / "advancement" / "cryosteel" / f"{name}.json", {
+            "display": display, "parent": f"{MOD}:cryosteel/{parent}",
+            "criteria": {"has_item": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [m(i) for i in items_]}]}}}})
+        LANG[f"advancements.{MOD}.cryosteel.{name}.title"] = title
+        LANG[f"advancements.{MOD}.cryosteel.{name}.description"] = desc
+
+    cadv("cryo_treated", "cryo_treated_gear", "Cold Stabilised", "Soak a case-hardened part in a Cryogenic Treater into a Cryo-Treated part.",
+         ["cryogenic_treater", "compressed_cryogenic_treater", "cryo_treated_gear", "cryo_treated_bearing_race", "cryo_treated_saw_blade",
+          "cryo_treated_spring"], "cryo_mechanism")
+    cadv("superconducting", "superconducting_coil", "Zero Resistance", "Wind a Superconducting Coil in a Superconductor Winder.",
+         ["superconductor_winder", "compressed_superconductor_winder", "superconducting_coil"], "cryo_treated", frame="goal")
+    cadv("freeze_dried", "freeze_dryer", "Dry as a Bone", "Build a Freeze Dryer and dry something under vacuum.",
+         ["freeze_dryer", "compressed_freeze_dryer", "cryo_insulation_panel"], "cryo_mechanism")
+    cadv("shattered", "cryo_shatter_mill", "Brittle Fracture", "Build a Cryo Shatter Mill.",
+         ["cryo_shatter_mill", "compressed_cryo_shatter_mill"], "cryo_mechanism")
 
 
 # ---------------------------------------------------------------- JEI info
@@ -1429,6 +1584,31 @@ def info6():
         "the Steel blanks are spare parts no recipe uses yet.")
 
 
+def info7():
+    LANG[f"{MOD}.info.industry4.cryogenic_treater"] = (
+        "The Cryogenic Treater needs a Cryogenic (or Absolute) Cold Plate beside it and is turned from the top. It soaks a "
+        "Case-Hardened Gear or Bearing Race (15 s with 50 mB of Liquid Nitrogen, 7.5 s with 25 mB of Liquid Helium) or a Carbon "
+        "Steel Saw Blade or Heavy Coil Spring (18 s, 9 s) into the Cryo-Treated part, one for one, up to 2 per cycle, times at "
+        "16 RPM. Set the filter to pick the product.")
+    LANG[f"{MOD}.info.industry4.superconductor_winder"] = (
+        "The Superconductor Winder winds 4 Cryosteel Wires round a Cryo-Treated Bearing Race with a Cryo Insulation Panel, cooled "
+        "by 100 mB of Liquid Helium from pipes, into a Superconducting Coil in 20 s at 16 RPM. It needs no Cold Plate.")
+    LANG[f"{MOD}.info.industry4.freeze_dryer"] = (
+        "The Freeze Dryer needs a Frozen (or colder) Cold Plate beside it, a running Vacuum Pump (32 RPM or more) on a side, and is "
+        "turned from the top. It dries a Wet Sponge into a Sponge (10 s), 4 Kelp into 4 Dried Kelp (8 s) and 2 Slime Balls into a "
+        "Cryo Insulation Panel (15 s), up to 4 batches per cycle, times at 16 RPM. Set the filter to pick the product.")
+    LANG[f"{MOD}.info.industry4.cryo_shatter_mill"] = (
+        "The Cryo Shatter Mill needs a Cryogenic (or Absolute) Cold Plate beside it and is turned from the top. It shatters brittle "
+        "non-metal items: Blue Ice into 3 Rime Dust (10 s), Packed Ice into 2 Rime Dust (8 s) and a Bone into 4 Bone Meal (6 s), "
+        "up to 4 per cycle, times at 16 RPM. Metal is never shattered.")
+    LANG[f"{MOD}.info.industry4.cryo_parts"] = (
+        "Parts of the Cryo Works. The Cryogenic Treater makes the Cryo-Treated Gear, Bearing Race, Saw Blade and Spring; the "
+        "Freeze Dryer makes the Cryo Insulation Panel; the Superconductor Winder winds a Superconducting Coil from Cryosteel Wire, "
+        "a Cryo-Treated Bearing Race and a panel. The Compressed Treater takes 2 Cryo-Treated Gears, the Winder 2 Coils, the "
+        "Dryer 2 panels and the Shatter Mill 2 Supercooled Frost Quartz. The other Cryo-Treated parts are spare parts for the "
+        "machine upgrades of a later chat.")
+
+
 def write_lang():
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang_add.py"), "-f", "-"],
                    input=json.dumps(LANG), text=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -1445,6 +1625,7 @@ def main():
     info4()
     info5()
     info6()
+    info7()
     write_lang()
     print(f"Generated Industry IV: {len(KINDS) * 2} machines, {sum(len(v) for v in machine_recipes().values())} machine recipes, "
           f"{len(LANG)} lang keys.")
