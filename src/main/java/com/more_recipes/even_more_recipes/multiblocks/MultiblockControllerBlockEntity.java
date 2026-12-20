@@ -2,9 +2,11 @@ package com.more_recipes.even_more_recipes.multiblocks;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.jetbrains.annotations.Nullable;
@@ -48,6 +50,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -96,6 +99,13 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     public static final int LINK_RANGE = 48;
     public static final int LINK_ITEMS_PER_TIER = 8;
     public static final int LINK_FLUID_PER_TIER = 1000;
+    /** Ash Trap: one Wood Ash per this many executed runs of a heated structure (on average), into a buffer of ASH_SLOTS slots. */
+    public static final int ASH_ONE_IN = 8;
+    public static final int ASH_SLOTS = 4;
+    /** Auto-Feeder Hatch: items pulled per second per hatch-tier multiplier. */
+    public static final int FEEDER_ITEMS_PER_TIER = 16;
+    private static final ResourceLocation WOOD_ASH_ID =
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "wood_ash");
     private static final TagKey<Item> CATALYSTS = TagKey.create(Registries.ITEM,
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gm_catalysts"));
     private static final ResourceLocation STEAM_ID =
@@ -109,7 +119,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         Collections.synchronizedMap(new IdentityHashMap<>());
 
     public enum State {
-        UNFORMED, IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_KINETIC, PAUSED
+        UNFORMED, IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_KINETIC, NEEDS_SUN, PAUSED
     }
 
     private final MultiblockDef def;
@@ -122,10 +132,12 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     public final FluidTank maintenanceTank;
     public final ItemStackHandler catalystInv;
     public final FluidTank wasteTank;
+    public final ItemStackHandler ashInv;
 
     private final IFluidHandler fluidInHandler;
     private final IFluidHandler fluidOutHandler;
     private final IFluidHandler wasteHandler;
+    private final IItemHandler ashHandler;
 
     private boolean formed;
     private boolean scanRequested = true;
@@ -150,6 +162,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     private int laggingCount;
     private boolean catalystBasket;
     private boolean economizer;
+    private boolean ashTrap;
+    private boolean needsSun;
+    private boolean sunny;
+    private int feederCount;
+    private final List<BlockPos> feeders = new ArrayList<>();
     private int catalystCycles;
     private SmokestackDraft.Draft flue = SmokestackDraft.Draft.NONE;
     private final List<BlockPos> linkBuses = new ArrayList<>();
@@ -201,6 +218,45 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         };
         wasteTank = tank(WASTE_TANK, false);
         wasteHandler = new DrainOnlyHandler(wasteTank);
+        ashInv = new ItemStackHandler(ASH_SLOTS) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                dirty = true;
+                setChanged();
+            }
+        };
+        ashHandler = new IItemHandler() {
+            @Override
+            public int getSlots() {
+                return ashInv.getSlots();
+            }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+                return ashInv.getStackInSlot(slot);
+            }
+
+            @Override
+            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                return stack;
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                return ashInv.extractItem(slot, amount, simulate);
+            }
+
+            @Override
+            public int getSlotLimit(int slot) {
+                return ashInv.getSlotLimit(slot);
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return false;
+            }
+        };
+        sunny = !def.requiresSun();
 
         fluidInHandler = new CombinedFluidHandler(new FluidTank[]{fluidInA, fluidInB}, true, false);
         fluidOutHandler = new CombinedFluidHandler(new FluidTank[]{fluidOutA, fluidOutB}, false, true);
@@ -261,6 +317,10 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         return catalystInv;
     }
 
+    public IItemHandler ashHandler() {
+        return ashHandler;
+    }
+
     public IFluidHandler wasteHandler() {
         return wasteHandler;
     }
@@ -290,6 +350,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             return State.STALLED;
         if (needsKinetic)
             return State.NEEDS_KINETIC;
+        if (needsSun)
+            return State.NEEDS_SUN;
         if (needsHeat)
             return State.NEEDS_HEAT;
         return running ? State.RUNNING : State.IDLE;
@@ -337,6 +399,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         ItemHelper.dropContents(level, worldPosition, inputInv);
         ItemHelper.dropContents(level, worldPosition, outputInv);
         ItemHelper.dropContents(level, worldPosition, catalystInv);
+        ItemHelper.dropContents(level, worldPosition, ashInv);
     }
 
     public void unlinkHatches() {
@@ -406,6 +469,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         int lagging = 0;
         boolean foundCatalyst = false;
         boolean foundEconomizer = false;
+        boolean foundAsh = false;
+        List<BlockPos> foundFeeders = new ArrayList<>();
         List<BlockPos> foundLinks = new ArrayList<>();
         Block laggingBlock = GrandMultiblocks.WALLS.get("lagging_panel").get();
 
@@ -441,6 +506,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                     case RECIPE_LOCK -> foundLock = true;
                     case LINK_BUS -> foundLinks.add(p);
                     case ECONOMIZER -> foundEconomizer = true;
+                    case ASH_TRAP -> foundAsh = true;
+                    case AUTO_FEEDER -> foundFeeders.add(p);
                     case CATALYST -> foundCatalyst = true;
                     default -> { }
                 }
@@ -469,6 +536,10 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         laggingCount = Math.min(lagging, MAX_LAGGING_PANELS);
         catalystBasket = foundCatalyst;
         economizer = foundEconomizer;
+        ashTrap = foundAsh;
+        feeders.clear();
+        feeders.addAll(foundFeeders);
+        feederCount = feeders.size();
         linkBuses.clear();
         linkBuses.addAll(foundLinks);
         heatFeeds.clear();
@@ -502,8 +573,17 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             scanNow();
         if (def.needsHeat)
             heat = readHeat();
+        if (def.requiresSun()) {
+            boolean now = sunVisible();
+            if (now != sunny) {
+                sunny = now;
+                dirty = true;
+            }
+        }
         if (formed) {
             updateFlue();
+            if (!feeders.isEmpty())
+                pullFeeders();
             if (!linkBuses.isEmpty())
                 pushLinks();
         }
@@ -511,6 +591,61 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             dirty = false;
             sendData();
         }
+    }
+
+    /** Solar Salt Tower: daytime (the overworld sky) and nothing above the top of the shell. */
+    private boolean sunVisible() {
+        return level.isDay() && level.canSeeSky(worldPosition.above(def.height));
+    }
+
+    /**
+     * Auto-Feeder Hatch: once a second pull items that one of this structure's recipes uses out of the inventories
+     * (chests, barrels, another structure's output hatch) touching the hatch from outside the shell. Nothing is created.
+     */
+    private void pullFeeders() {
+        List<GrandMultiblockRecipe> recipes = recipesFor(level.getRecipeManager(), def.id);
+        if (recipes.isEmpty())
+            return;
+        Direction facing = getBlockState().getValue(MultiblockControllerBlock.FACING);
+        Set<BlockPos> shell = new HashSet<>(def.shellPositions(worldPosition, facing));
+        shell.add(worldPosition);
+        for (BlockPos feeder : feeders) {
+            if (!level.isLoaded(feeder) || !(level.getBlockEntity(feeder) instanceof MultiblockHatchBlockEntity hatch))
+                continue;
+            int budget = FEEDER_ITEMS_PER_TIER * hatch.tier().multiplier;
+            for (Direction d : Direction.values()) {
+                BlockPos from = feeder.relative(d);
+                if (budget <= 0)
+                    break;
+                if (shell.contains(from) || !level.isLoaded(from))
+                    continue;
+                IItemHandler source = level.getCapability(Capabilities.ItemHandler.BLOCK, from, d.getOpposite());
+                if (source == null)
+                    continue;
+                for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
+                    ItemStack peek = source.extractItem(slot, budget, true);
+                    if (peek.isEmpty() || recipes.stream().noneMatch(r -> r.usesItem(peek)))
+                        continue;
+                    int room = peek.getCount() - ItemHandlerHelper.insertItemStacked(inputInv, peek.copy(), true).getCount();
+                    if (room <= 0)
+                        continue;
+                    ItemStack moved = source.extractItem(slot, room, false);
+                    if (moved.isEmpty())
+                        continue;
+                    ItemStack rest = ItemHandlerHelper.insertItemStacked(inputInv, moved, false);
+                    budget -= moved.getCount() - rest.getCount();
+                    if (!rest.isEmpty())
+                        Block.popResource(level, from, rest);
+                }
+            }
+        }
+    }
+
+    /** Ash Trap: a little Wood Ash from a run of a heated structure, into the extract-only buffer (full: the ash is lost). */
+    private void trapAsh() {
+        Item ash = BuiltInRegistries.ITEM.get(WOOD_ASH_ID);
+        if (ash != net.minecraft.world.item.Items.AIR)
+            ItemHandlerHelper.insertItemStacked(ashInv, new ItemStack(ash), false);
     }
 
     /** Flue Stack: the best Smokestack column standing on the top layer of the shell (compressed ones on a Blazesteel structure). */
@@ -609,6 +744,13 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             }
         } else {
             needsKinetic = false;
+        }
+        if (def.requiresSun()) {
+            needsSun = !sunny;
+            if (needsSun) {
+                setRunning(false);
+                return;
+            }
         }
 
         if (recheck || lastRecipe == null) {
@@ -824,6 +966,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                 if (steam != Fluids.EMPTY)
                     wasteTank.fill(new FluidStack(steam, ECONOMIZER_STEAM_PER_RUN), IFluidHandler.FluidAction.EXECUTE);
             }
+            if (ashTrap && def.needsHeat && level.getRandom().nextInt(ASH_ONE_IN) == 0)
+                trapAsh();
             executed++;
         }
     }
@@ -889,6 +1033,20 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             tooltip.add(Component.literal("    Economizer: " + wasteTank.getFluidAmount() + " / " + wasteTank.getCapacity()
                 + " mB Steam").withStyle(ChatFormatting.AQUA));
         }
+        if (ashTrap && def.needsHeat) {
+            int ash = 0;
+            for (int i = 0; i < ashInv.getSlots(); i++)
+                ash += ashInv.getStackInSlot(i).getCount();
+            tooltip.add(Component.literal("    Ash Trap: " + ash + " Wood Ash").withStyle(ChatFormatting.AQUA));
+        }
+        if (feederCount > 0) {
+            tooltip.add(Component.literal("    Auto-Feeder: " + feederCount + " hatch" + (feederCount > 1 ? "es" : ""))
+                .withStyle(ChatFormatting.AQUA));
+        }
+        if (def.requiresSun()) {
+            tooltip.add(Component.literal("    Sunlight: " + (sunny ? "open sky, daytime" : "needs open sky and daytime"))
+                .withStyle(sunny ? ChatFormatting.YELLOW : ChatFormatting.RED));
+        }
         if (!linkBuses.isEmpty()) {
             tooltip.add(Component.literal("    Link Bus: " + linkBuses.size() + " hatch" + (linkBuses.size() > 1 ? "es" : ""))
                 .withStyle(ChatFormatting.AQUA));
@@ -929,6 +1087,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         tag.putInt("Lagging", laggingCount);
         tag.putBoolean("CatalystBasket", catalystBasket);
         tag.putBoolean("Economizer", economizer);
+        tag.putBoolean("AshTrap", ashTrap);
+        tag.putBoolean("NeedsSun", needsSun);
+        tag.putBoolean("Sunny", sunny);
+        tag.putInt("Feeders", feederCount);
+        tag.put("AshInv", ashInv.serializeNBT(registries));
         tag.putInt("Flue", flue.pack());
         tag.put("CatalystInv", catalystInv.serializeNBT(registries));
         tag.put("WasteTank", wasteTank.writeToNBT(registries, new CompoundTag()));
@@ -985,6 +1148,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         laggingCount = tag.getInt("Lagging");
         catalystBasket = tag.getBoolean("CatalystBasket");
         economizer = tag.getBoolean("Economizer");
+        ashTrap = tag.getBoolean("AshTrap");
+        feederCount = tag.getInt("Feeders");
+        needsSun = tag.getBoolean("NeedsSun");
+        sunny = tag.contains("Sunny") ? tag.getBoolean("Sunny") : !def.requiresSun();
+        ashInv.deserializeNBT(registries, tag.getCompound("AshInv"));
         flue = SmokestackDraft.Draft.unpack(tag.getInt("Flue"));
         catalystInv.deserializeNBT(registries, tag.getCompound("CatalystInv"));
         wasteTank.readFromNBT(registries, tag.getCompound("WasteTank"));

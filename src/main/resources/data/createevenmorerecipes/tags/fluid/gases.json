@@ -71,6 +71,8 @@
     "createevenmorerecipes:carbon_monoxide",
     "createevenmorerecipes:flowing_carbon_monoxide",
     "createevenmorerecipes:steam",
-    "createevenmorerecipes:flowing_steam"
+    "createevenmorerecipes:flowing_steam",
+    "createevenmorerecipes:superheated_steam",
+    "createevenmorerecipes:flowing_superheated_steam"
   ]
 }

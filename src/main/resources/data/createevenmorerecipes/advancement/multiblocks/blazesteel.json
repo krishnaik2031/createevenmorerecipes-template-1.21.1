@@ -23,7 +23,8 @@
             "items": [
               "createevenmorerecipes:rotary_fusion_kiln_controller",
               "createevenmorerecipes:steam_turbine_hall_controller",
-              "createevenmorerecipes:deep_core_rig_controller"
+              "createevenmorerecipes:deep_core_rig_controller",
+              "createevenmorerecipes:solar_salt_tower_controller"
             ]
           }
         ]
