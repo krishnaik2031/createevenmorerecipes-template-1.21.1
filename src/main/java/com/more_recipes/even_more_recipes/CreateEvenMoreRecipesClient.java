@@ -104,6 +104,7 @@ public class CreateEvenMoreRecipesClient {
         GaugeTierPartials.init();
         AdvancedLogisticsClient.init();
         NetworkClient.init();
+        com.more_recipes.even_more_recipes.indlog.client.IndLogClient.init(); // Industrial Logistics
         com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.init();
         com.more_recipes.even_more_recipes.transport.client.RouterPartials.init();
         KineticClient.init();

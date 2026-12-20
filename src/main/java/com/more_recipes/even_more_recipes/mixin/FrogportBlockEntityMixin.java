@@ -4,7 +4,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlock;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity;
 
@@ -19,6 +18,6 @@ public abstract class FrogportBlockEntityMixin {
         target = "Lnet/createmod/catnip/animation/LerpedFloat;chase(DDLnet/createmod/catnip/animation/LerpedFloat$Chaser;)Lnet/createmod/catnip/animation/LerpedFloat;"),
         index = 1, remap = false)
     private double createevenmorerecipes$cargoSpeed(double speed) {
-        return (Object) this instanceof CargoFrogportBlockEntity ? speed * CargoFrogportBlock.SPEED_MULTIPLIER : speed;
+        return (Object) this instanceof CargoFrogportBlockEntity cargo ? speed * cargo.throwSpeed() : speed;
     }
 }
