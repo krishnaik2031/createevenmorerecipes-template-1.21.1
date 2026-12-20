@@ -2,8 +2,9 @@
 """Culinary update: the advancement tree `culinary/` (data/createevenmorerecipes/advancement/culinary/*.json) and its lang keys
 (`advancements.createevenmorerecipes.culinary.<id>.title` / `.description`, written through culinary_common.write_lang).
 
-Each advancement is a `place` (placed_block), an `own` (inventory_changed holding one of the items) or an `effect`
-(effects_changed with Well Fed at a minimum amplifier). Ids never change, only parents. Later chats append their rows to TREE.
+Each advancement is a `place` (placed_block), an `own` (inventory_changed holding one of the items), an `all` (holding
+every one of the items), a `stack` (64 of one of the items) or an `effect` (effects_changed with Well Fed at a minimum
+amplifier). Ids never change, only parents. Later chats append their rows to TREE.
 A run leaves git status clean.
 """
 import json
@@ -16,6 +17,8 @@ from culinary_table import CROPS, PERENNIALS, seed_ids  # noqa: E402
 
 OUT = MODID_DATA / "advancement/culinary"
 PRODUCE = [c[2] for c in CROPS if c[3] > 0 or c[1] == c[2] and c[0] in ("rice", "onion", "garlic")]
+
+ICON_OF_BLOCK = {"tea_bush": "tea_cuttings", "grape_trellis": "grape_cuttings"}
 
 # id, parent (or None), kind, items (str or list), frame, title, description
 TREE = [
@@ -62,6 +65,7 @@ TREE = [
     ("tea_press", "tea_bush", "place", "tea_press", "task", "Steep Success", "Place a Tea Press and heat it with a Blaze Burner"),
     ("cuppa", "tea_press", "own", ["mug_of_green_tea", "mug_of_black_tea", "mug_of_herbal_tea", "mug_of_matcha", "mug_of_chai_tea"],
      "goal", "A Proper Cuppa", "Steep a tea and pour it with a Beverage Tap or a Spout"),
+    ("withering_rack", "tea_press", "place", "withering_rack", "task", "Wilt and Wither", "Place a Withering Rack for Tea Leaves"),
     ("coffee_roaster", "brick_oven", "place", "coffee_roaster", "task", "Fresh Roast", "Place a Coffee Roaster and roast some Coffee Beans"),
     ("espresso_machine", "coffee_roaster", "place", "espresso_machine", "task", "Under Pressure", "Place an Espresso Machine"),
     ("barista", "espresso_machine", "own", ["mug_of_espresso", "mug_of_latte", "mug_of_cappuccino", "mug_of_mocha"], "goal", "Barista",
@@ -84,7 +88,42 @@ TREE = [
     ("pantry_cabinet", "first_harvest", "place", "pantry_cabinet", "task", "Well Stocked", "Place a Pantry Cabinet for your food"),
     ("food_display_case", "pantry_cabinet", "place", "food_display_case", "goal", "On Display", "Place a Food Display Case and show off a dish"),
     ("well_fed", "first_harvest", "effect", 0, "task", "Variety Is the Spice", "Eat three different foods for the Well Fed bonus"),
-    ("well_fed_max", "well_fed", "effect", 3, "challenge", "Gourmand", "Reach Well Fed IV: eat many different foods, with a Feast among them"),
+    ("well_fed_2", "well_fed", "effect", 1, "task", "Seconds, Please", "Reach Well Fed II: five different foods in a row"),
+    ("well_fed_3", "well_fed_2", "effect", 2, "goal", "Hearty Appetite", "Reach Well Fed III: seven different foods in a row"),
+    ("well_fed_max", "well_fed_3", "effect", 3, "challenge", "Gourmand", "Reach Well Fed IV: eat many different foods, with a Feast among them"),
+    # chat 6: collections and "make it" goals
+    ("harvest_festival", "first_harvest", "all", PRODUCE, "challenge", "Harvest Festival",
+     "Hold every new crop at once: tomato, rice, corn, onion, chili, lettuce, garlic and cucumber"),
+    ("spice_collector", "curry_powder", "all", ["black_pepper", "chili_powder", "garlic_powder", "cinnamon_stick", "vanilla_extract", "curry_powder"],
+     "goal", "Well-Stocked Spice Rack", "Hold all six spices at once"),
+    ("daily_bread", "brick_oven", "own", ["baguette", "croissant", "pretzel", "flatbread", "cornbread"], "task", "Daily Bread",
+     "Bake a loaf or a flatbread in the Brick Oven"),
+    ("easy_as_pie", "brick_oven", "own", ["apple_pie", "berry_pie", "chicken_pot_pie"], "task", "Easy as Pie", "Bake a pie"),
+    ("golden_crispy", "deep_fryer", "own", ["french_fries", "onion_rings", "fried_chicken", "spicy_fried_chicken", "fried_fish",
+                                            "tempura_vegetables", "doughnut", "churro"], "task", "Golden and Crispy", "Fry something in the Deep Fryer"),
+    ("slurp", "noodle_press", "own", ["pasta", "ramen_noodles", "rice_noodles"], "task", "Slurp!", "Press pasta or noodles"),
+    ("sticky_fingers", "confectionery_kettle", "own", ["caramel", "toffee", "caramel_apple"], "task", "Sticky Fingers",
+     "Cook caramel, toffee or a caramel apple"),
+    ("jam_session", "confectionery_kettle", "own", ["berry_jam", "grape_jelly", "apple_jam"], "task", "Jam Session", "Boil down a jam or jelly"),
+    ("candy_store", "chocolate_bar", "all", ["hard_candy", "lollipop", "toffee", "caramel_apple", "fudge", "chocolate_truffle", "marshmallow",
+                                             "gummy_bears"], "challenge", "Candy Store", "Hold every sweet from the Confectionery Kettle at once"),
+    ("sour_power", "pickling_crock", "own", ["pickles", "kimchi", "sauerkraut", "pickled_onions", "pickled_peppers", "pickled_carrots",
+                                             "pickled_herring"], "task", "Sour Power", "Pickle something in the Pickling Crock"),
+    ("charcuterie", "cheese_cave", "own", ["salami", "cured_ham"], "task", "Charcuterie", "Cure a salami or a ham"),
+    ("wake_up", "coffee_roaster", "own", ["light_roast_beans", "dark_roast_beans"], "task", "Wake Up and Smell the Coffee", "Roast Coffee Beans"),
+    ("matcha_made", "tea_press", "own", "matcha_powder", "task", "Matcha Made in Heaven", "Grind Matcha Powder"),
+    ("blended", "cuppa", "own", ["berry_smoothie_bottle", "green_smoothie_bottle"], "task", "Blended", "Blend a smoothie and bottle it"),
+    ("mothers_ruin", "happy_hour", "own", "gin_bottle", "task", "Mother's Ruin", "Distil and bottle a gin"),
+    ("master_mixologist", "happy_hour", "all", ["old_fashioned_bottle", "bloody_mary_bottle", "white_russian_bottle", "mug_of_irish_coffee",
+                                                "berry_daiquiri_bottle", "apple_martini_bottle"], "challenge", "Master Mixologist",
+     "Hold every cocktail of the Cocktail Shaker at once"),
+    ("supercompressed_kitchen", "compressed_twin", "own", ["supercompressed_" + t for t in ("brick_oven", "deep_fryer", "noodle_press",
+                                                          "confectionery_kettle", "ice_cream_churn", "tea_press", "coffee_roaster")],
+     "goal", "Industrial Kitchen", "Craft a Supercompressed twin of a kitchen machine"),
+    ("mass_production", "food_factory", "stack", ["baguette", "pizza_margherita", "meat_pizza", "veggie_pizza", "french_fries", "pasta",
+                                                  "hard_candy", "chocolate_bar"], "challenge", "Mass Production",
+     "Hold a full stack of a food the Food Factory turns out"),
+    ("market_day", "dining_decor", "place", "market_stall", "task", "Market Day", "Place a Market Stall"),
 ]
 
 
@@ -97,6 +136,9 @@ def criteria(kind, items):
         return {"well_fed": {"trigger": "minecraft:effects_changed", "conditions": {"effects": {
             jid("well_fed"): {"amplifier": {"min": items}}}}}}
     items = items if isinstance(items, list) else [items]
+    if kind == "stack":
+        return {item: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": jid(item), "count": {"min": 64}}]}}
+                for item in items}
     out = {}
     for item in items:
         if kind == "place":
@@ -113,6 +155,7 @@ def main():
     for adv_id, parent, kind, items, frame, title, desc in TREE:
         crit = criteria(kind, items)
         icon = {"effect": "tomato"}.get(kind) or (items if isinstance(items, list) else [items])[0]
+        icon = ICON_OF_BLOCK.get(icon, icon)  # a planted block has no item: show its cuttings
         data = {
             "display": {
                 "icon": {"id": jid(icon)},
@@ -121,7 +164,7 @@ def main():
                 "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False,
             },
             "criteria": crit,
-            "requirements": [list(crit)],
+            "requirements": [[k] for k in crit] if kind == "all" else [list(crit)],
         }
         if parent:
             data["parent"] = "%s:culinary/%s" % (MOD, parent)

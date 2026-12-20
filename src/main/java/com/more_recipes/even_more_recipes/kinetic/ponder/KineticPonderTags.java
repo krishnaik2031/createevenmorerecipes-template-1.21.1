@@ -123,5 +123,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.fluids4.ponder.Fluids4PonderTags.register(helper);
         // The Overhead Trolley update's tag (same plugin)
         com.more_recipes.even_more_recipes.trolley.ponder.TrolleyPonderTags.register(helper);
+        // The Culinary update's tag (same plugin)
+        com.more_recipes.even_more_recipes.culinary.ponder.CulinaryPonderTags.register(helper);
     }
 }

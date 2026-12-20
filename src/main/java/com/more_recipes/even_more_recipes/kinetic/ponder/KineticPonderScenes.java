@@ -151,5 +151,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.fluids4.ponder.Fluids4PonderScenes.register(helper);
         // The Overhead Trolley update's scenes (same plugin)
         com.more_recipes.even_more_recipes.trolley.ponder.TrolleyPonderScenes.register(helper);
+        // The Culinary update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.culinary.ponder.CulinaryPonderScenes.register(helper);
     }
 }
