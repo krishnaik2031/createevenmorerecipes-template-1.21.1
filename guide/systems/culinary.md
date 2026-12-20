@@ -1,22 +1,23 @@
 # Culinary update ("A lot more foods and drinks")
 
 <!-- tldr -->
-**TL;DR** New crops, bakery / sweets / dairy / preserve machines, about 30 new drinks, a Food Factory Grand Multiblock and a Well Fed variety bonus, built in 6 sequential chats (plan: memory `culinary-plan`). Chat 1: 10 new crops, the Tea Bush and Grape Trellis, spices and the Spice Rack, the Well Fed variety bonus and `tools/check_food.py`. Chat 2: five kitchen machines (Proofing Cabinet, Brick Oven, Deep Fryer, Noodle Press, Plating Station), 45 dishes and 12 kitchen ingredients. Chat 3: five larder machines (Confectionery Kettle, Ice Cream Churn, Cheese Cave, Pickling Crock, Canning Line), 37 foods and 5 ingredients. Chat 4: six drink machines (Tea Press, Withering Rack, Coffee Roaster, Espresso Machine, Cocktail Shaker, Soda Fountain), 36 drink fluids + items and 7 ingredients. Chat 5: the Food Factory (Steel Grand Multiblock, 20 bulk recipes), seven Compressed and seven Supercompressed kitchen twins, eight dining decor blocks, the Pantry Cabinet (36 food slots, GUI) and the Food Display Case.
+**TL;DR** New crops, bakery / sweets / dairy / preserve machines, about 30 new drinks, a Food Factory Grand Multiblock and a Well Fed variety bonus, built in 6 sequential chats (plan: memory `culinary-plan`; all built). Chat 1: 10 new crops, the Tea Bush and Grape Trellis, spices and the Spice Rack, the Well Fed variety bonus and `tools/check_food.py`. Chat 2: five kitchen machines (Proofing Cabinet, Brick Oven, Deep Fryer, Noodle Press, Plating Station), 45 dishes and 12 kitchen ingredients. Chat 3: five larder machines (Confectionery Kettle, Ice Cream Churn, Cheese Cave, Pickling Crock, Canning Line), 37 foods and 5 ingredients. Chat 4: six drink machines (Tea Press, Withering Rack, Coffee Roaster, Espresso Machine, Cocktail Shaker, Soda Fountain), 36 drink fluids + items and 7 ingredients. Chat 5: the Food Factory (Steel Grand Multiblock, 20 bulk recipes), seven Compressed and seven Supercompressed kitchen twins, eight dining decor blocks, the Pantry Cabinet (36 food slots, GUI) and the Food Display Case. Chat 6: nine Ponder scenes (tag `culinary`), 21 more advancements (60 in all) and `check_food.py`'s final `food-final` check.
 - **Code**: `culinary/` (hub `Culinary`; `crops/` `CulinaryCrops`, `CulinaryCropBlock`, `Perennials`, `PerennialBlock`, `CulinarySeedsLootModifier`, `CulinaryTrades`; `eating/` `WellFed`, `FoodTier`, `FoodEvents`; `spices/` `Spices`, `SpiceRackBlock`; `client/CulinaryClient`; chat 2 `kitchen/` `Kitchen`, `Station`, `Dishes`, `KitchenRecipes`, `StationBlockEntity`, `HeatedStationBlockEntity`; chat 3 `larder/` `Larder`, `LarderFoods`, `LarderRecipes`, `ChilledStationBlockEntity`, plus five more rows in `Station`; chat 4 `drinks/` `Drinks`, `DrinkRecipes`, generated `CulinaryFluids` + `CulinaryDrinkTable`, six more `Station` rows; chat 5 `twins/CulinaryTwins`, `decor/` `DiningDecor`, `DiningBlock`, generated `DiningPieces`, `pantry/` `Pantry`, `PantryCabinetBlock` + BE + Menu, `FoodDisplayCaseBlock` + BE, `PantryDisplaySource`, `client/PantryClient`; `supercompressed/SupercompressedMachines9`); JEI `compat/jei/culinary/CulinaryJEI` (+ `KitchenCategory.station`).
 - **Generated (never hand-edit)**: `tools/culinary/gen_culinary_core.py` (textures, models, blockstates, loot, recipes, tags, lang), `gen_culinary_advancements.py` (`advancement/culinary/`), chat 2 `gen_culinary_kitchen.py` (art in `culinary_art.py`), chat 3 `gen_culinary_larder.py` (art in `culinary_larder_art.py`), chat 4 `gen_culinary_drinks.py` (table `culinary_drinks_table.py`, art `culinary_drinks_art.py`; also writes the generated Java), chat 5 `gen_culinary_twins.py` (Compressed twins; `tools/supercompressed/gen_supercompressed.py` then makes the Supercompressed ones) and `gen_culinary_decor.py` (decor + pantry assets, recipes, lang, generated `DiningPieces.java`; the Food Factory recipes are `tools/multiblocks/gen_multiblocks.py`'s); the shared table is `tools/culinary/culinary_table.py`. One run each leaves `git status` clean. Debarking recipes are `tools/frontier/gen_tanning.py`'s (jungle log and wood also give Cinnamon).
 - **Rules**: no mixin, no new gate, Sonnet only. No recipe may turn food back into an ingredient and nothing but loot tables, grass drops and trades makes seeds or produce (`tools/check_food.py`, `food-source` / `food-loop`). Crops must stay `CropBlock` (plants) or `SweetBerryBushBlock` (Tea Bush, Grape Trellis) so the Crop Harvester / Planter and Create's Mechanical Harvester work.
 - **Gotchas**: the Coffee Bush is Fluid Expansion II's (`fluids2/coffee`), not rebuilt; the planted block of every crop has no item (`check_assets.py` `NO_ITEM`); seeds count as natural sources in `check_progression.py`.
-- **Start with**: "Chat 1 as built", "Chat 2 as built", "Chat 3 as built", "Chat 4 as built", "Chat 5 as built".
+- **Start with**: "Chat 6 as built" (Ponder, advancements, final checks), "Chat 1 as built", "Chat 2 as built", "Chat 3 as built", "Chat 4 as built", "Chat 5 as built".
 <!-- /tldr -->
 
 <!-- contents: generated by tools/gen_guide_toc.py, do not edit -->
 **Contents** (lines `start-end`, size; Read only the range you need):
-- Chat plan (the saved plan lives in memory `culinary-plan`): `22-25`, 0.6 KB
-- Chat 1 as built: `26-58`, 5.1 KB
-- Chat 2 as built (Bakery and kitchen): `59-84`, 4.0 KB
-- Chat 3 as built (Sweets, dairy, preserves): `85-108`, 4.1 KB
-- Chat 4 as built (Drinks): `109-133`, 3.8 KB
-- Chat 5 as built (Factory, tiers, decor): `134-151`, 5.0 KB
+- Chat plan (the saved plan lives in memory `culinary-plan`): `23-26`, 0.6 KB
+- Chat 1 as built: `27-59`, 5.1 KB
+- Chat 2 as built (Bakery and kitchen): `60-85`, 4.0 KB
+- Chat 3 as built (Sweets, dairy, preserves): `86-109`, 4.1 KB
+- Chat 4 as built (Drinks): `110-134`, 3.8 KB
+- Chat 5 as built (Factory, tiers, decor): `135-152`, 5.0 KB
+- Chat 6 as built (Ponder, advancements, audit): `153-165`, 2.4 KB
 <!-- /contents -->
 
 ## Chat plan (the saved plan lives in memory `culinary-plan`)
@@ -148,3 +149,16 @@ The heat of the Brick Oven and the Deep Fryer is the Pressure Cooker's (`HeatedK
 **Checks**: `check_food.py` adds `food-twins` (CulinaryTwins vs the generated files, Thermal Mechanism in the recipes, the Food Factory recipes) and `food-decor` (DiningPieces boxes inside the block, assets, loot, recipes, lang, Pantry menu registration); `check_supercompressed.py` covers the Supercompressed twins.
 
 **Not done / not verified**: all art and every model (never seen in game: decor box proportions, the awning slope, the display case glass), machine processing of the twins, the Food Factory structure and its runs, the display-case renderer's item placement, the pantry GUI; Ponder (chat 6).
+
+## Chat 6 as built (Ponder, advancements, audit)
+
+**Ponder** (`culinary/ponder/`: `CulinaryPonderScenes`, `CulinaryPonderTags`, `scenes/CulinaryScenes` + `CulinaryBarScenes` + `CulinarySceneKit` (on top of `Fluids3SceneKit`); structures `tools/ponder/culinary.py` -> `ponder/culinary/<name>.nbt`; hooked from `KineticPonderScenes` / `KineticPonderTags`; text read by `gen_ponder_lang.py` from `CulinaryPonderTags.java`). Tag `culinary` (icon Brick Oven). Nine scenes, ids `culinary/` + `crops` (registered on the seeds and cuttings, Spice Rack: the planted Tea Bush / Grape Trellis have no item), `bakery`, `fryer_plating`, `sweets_dairy`, `preserves`, `tea_coffee`, `bar`, `food_factory` (the Cryo Forge scene's shell / hatch / Kinetic Input Port layout, burner under the controller), `twins_pantry` (Compressed Brick Oven, Pantry Cabinet, Display Case, the eight decor blocks). Every plain machine, Compressed and Supercompressed twin is registered on its scene (twins also on `twins_pantry`). Machine state, tanks and slot contents are set by hand (`CulinarySceneKit`); scene text quotes numbers from the guide and recipe JSON, so change them together.
+
+**Advancements**: 60 in `culinary/` (`gen_culinary_advancements.py`). New kinds: `all` (hold every item: Harvest Festival, Well-Stocked Spice Rack, Candy Store, Master Mixologist) and `stack` (a full stack: Mass Production). The Well Fed chain is now I -> II -> III -> IV (`well_fed_2`, `well_fed_3`); the Withering Rack got its own. Advancement icons of the planted blocks use the cuttings (`ICON_OF_BLOCK`): a block without an item shows nothing.
+
+**JEI / Display Sources**: nothing new was needed; every station already has a category, an info page and the `workshop_machine` Display Source (kitchen, larder, drinks, twins; the Supercompressed twins through `SupercompressedMachines`), the Food Factory its Grand Multiblock category and `info.gm.food_factory`.
+
+**Audit** (`check_food.py` `food-final`): every culinary advancement has a parent, lang and item models (planted blocks excepted); every dish and ingredient is the result of some recipe; every machine has a JEI info page, an advancement and an entry in `CulinaryPonderTags`.
+
+**Not verified**: every Ponder scene (positions, camera, hand-set block entity data, the Display Case insert in the scene world), all art and machine behaviour listed in the earlier chats. Chairs and stools are still not sittable.
+

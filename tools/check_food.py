@@ -510,6 +510,55 @@ def check_chat5(ctx):
         ctx.error("food-decor", "Pantry.java must register its menu type (MENUS.register(modEventBus))")
 
 
+NO_ITEM_BLOCKS = {"%s:%s" % (MOD, p[0]) for p in PERENNIALS}  # planted blocks that only a place trigger names
+
+
+def check_final(ctx):
+    """Chat 6: the finished update. Every advancement has a parent, lang and existing items; every kitchen food and ingredient has a
+    recipe that makes it; every machine has an info page, an advancement and a Ponder scene entry."""
+    import json
+    adv_dir = DATA / "advancement/culinary"
+    lang = ctx.lang()
+    known = {p.stem for p in adv_dir.glob("*.json")}
+    for path in sorted(adv_dir.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        parent = data.get("parent")
+        if parent and parent.split("/", 1)[-1] not in known:
+            ctx.error("food-final", "%s: parent %s does not exist" % (path.name, parent), file=str(path))
+        for key in ("title", "description"):
+            if data["display"][key].get("translate") not in lang:
+                ctx.error("food-final", "%s: missing lang key %s" % (path.name, data["display"][key].get("translate")))
+        items = [data["display"]["icon"]["id"]]
+        for crit in data["criteria"].values():
+            cond = crit.get("conditions", {})
+            for entry in cond.get("items", []):
+                items.append(entry.get("items"))
+            for loc in cond.get("location", []):
+                items.append(loc.get("block"))
+        for item in items[:1] + [i for i in items[1:] if i not in NO_ITEM_BLOCKS]:
+            if isinstance(item, str) and item.startswith(MOD + ":") and not (ASSETS / ("models/item/%s.json" % item.split(":", 1)[1])).exists():
+                ctx.error("food-final", "%s: item %s has no item model" % (path.name, item), file=str(path))
+    made = set()
+    for path, data in ctx.recipes():
+        made |= recipe_io(data)[1]
+    for item in [d[0] for d in ALL_DISHES] + [i[0] for i in ALL_INGREDIENTS]:
+        if item not in made:
+            ctx.error("food-final", "%s: no recipe makes it" % item)
+    ponder = read(JAVA + "ponder/CulinaryPonderTags.java")
+    for station in ALL_STATIONS:
+        sid = station[0] if isinstance(station, (list, tuple)) else station
+        if "createevenmorerecipes.info.culinary.%s" % sid not in lang:
+            ctx.error("food-final", "%s: missing JEI info page" % sid)
+        if sid not in known:
+            ctx.error("food-final", "%s: no advancement" % sid)
+        if not ponder:
+            continue
+        if '"%s"' % sid not in ponder:
+            ctx.error("food-final", "%s: not listed in CulinaryPonderTags" % sid)
+    if not ponder:
+        ctx.error("food-final", "culinary/ponder/CulinaryPonderTags.java is missing")
+
+
 def run(ctx):
     check_java(ctx)
     check_kitchen_java(ctx)
@@ -521,6 +570,7 @@ def run(ctx):
     check_larder(ctx)
     check_drinks(ctx)
     check_chat5(ctx)
+    check_final(ctx)
 
 
 if __name__ == "__main__":

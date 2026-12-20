@@ -60,6 +60,7 @@ PONDERS = [
     (JAVA / "transport/ponder", "TransportPonderTags.java"),  # no tags class: the scenes are in the Infrastructure tag
     (JAVA / "fluids3/ponder", "Fluids3PonderTags.java"),
     (JAVA / "fluids4/ponder", "Fluids4PonderTags.java"),
+    (JAVA / "culinary/ponder", "CulinaryPonderTags.java"),
     (JAVA / "industry4/ponder", "Industry4PonderTags.java"),  # no tags class: the scenes are in the Industry tag
     (JAVA / "fortified/ponder", "FortifiedPonderTags.java"),  # no tags class: the scenes are in the Industry and Infrastructure tags
     (JAVA / "trolley/ponder", "TrolleyPonderTags.java"),
