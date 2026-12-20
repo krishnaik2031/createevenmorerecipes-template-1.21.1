@@ -3,9 +3,10 @@ package com.more_recipes.even_more_recipes.foundry.bessemer;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Bessemer Converter: a pear-shaped vessel on trunnions. FACING is the side the vessel tips towards when it pours
@@ -107,16 +107,7 @@ public class BessemerConverterBlock extends Block implements IBE<BessemerConvert
                                                                    BlockHitResult hitResult) {
         if (level.isClientSide)
             return net.minecraft.world.InteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, converter -> {
-            ItemStackHandler inv = converter.outputInv;
-            for (int slot = 0; slot < inv.getSlots(); slot++) {
-                ItemStack inSlot = inv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                inv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, converter -> ItemStackLists.takeAll(converter.outputInv, player));
         return net.minecraft.world.InteractionResult.SUCCESS;
     }
 

@@ -9,6 +9,8 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.crusher.AbstractCrushingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +33,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * Ball Mill BE: requires Cast Iron or Steel Grinding Balls in its media slot to grind crushing/milling recipes
  * at 1.5x (Cast Iron) or 2.0x (Steel) speed.
  */
-public class BallMillBlockEntity extends KineticBlockEntity {
+public class BallMillBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 8.0;
 

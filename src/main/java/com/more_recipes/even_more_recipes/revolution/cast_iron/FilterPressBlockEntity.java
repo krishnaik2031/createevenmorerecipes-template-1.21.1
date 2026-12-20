@@ -8,6 +8,8 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.press.PressingRecipe;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -30,7 +32,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 /**
  * Filter Press BE: squeezes items (pressing recipes) and recovers 25 mB of water filtrate per press.
  */
-public class FilterPressBlockEntity extends KineticBlockEntity {
+public class FilterPressBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 6.0;
 
