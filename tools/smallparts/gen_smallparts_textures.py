@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bits & Bobs: draws the 16x16 item icons and item models of every small part (13 forms x 8 metals).
+"""Bits & Bobs: draws the 16x16 item icons and item models of every small part (22 forms x 8 metals).
 
 One pixel-art shape per FORM (shade index 0 = darkest outline ... 4 = highlight); each metal renders the same shape
 through its own 5-colour ramp (`forms.METALS[i]["ramp"]`), so only the colours tell the metals apart.
@@ -7,7 +7,7 @@ through its own 5-colour ramp (`forms.METALS[i]["ramp"]`), so only the colours t
 Writes (deterministic; a rerun changes nothing):
   src/main/resources/assets/createevenmorerecipes/textures/item/<metal>_<form>.png
   src/main/resources/assets/createevenmorerecipes/models/item/<metal>_<form>.json
-`python3 tools/smallparts/gen_smallparts_textures.py --sheet PATH` also writes a contact sheet (13 x 8, 6x) for a look.
+`python3 tools/smallparts/gen_smallparts_textures.py --sheet PATH` also writes a contact sheet (22 x 8, 6x) for a look.
 Pillow is the only non-stdlib dependency.
 
 How a shape is drawn: a canvas maps (x, y) -> shade (int) or AUTO ('#'). Auto pixels get a darkest outline where they touch
@@ -314,6 +314,127 @@ def hook_and_eye():
     return c
 
 
+# ---------------------------------------------------------------- chat 2: gears, rings, bearings
+def toothed(c, cx, cy, r_body, r_out, teeth, sharp=0.2, v=AUTO):
+    """A toothed wheel: a body disc of radius `r_body` plus `teeth` teeth reaching `r_out` (a tooth is where cos(teeth x
+    angle) beats `sharp`, so a higher `sharp` makes thinner teeth)."""
+    for y in range(SIZE):
+        for x in range(SIZE):
+            dx, dy = x + 0.5 - cx, y + 0.5 - cy
+            r = math.hypot(dx, dy)
+            if r <= r_body or (r <= r_out and math.cos(teeth * math.atan2(dy, dx)) > sharp):
+                c[(x, y)] = v
+
+
+def bevel_gear():
+    c = {}
+    toothed(c, 8, 8, 5.6, 7.5, 8, -0.15)
+    disc(c, 8, 8, 4.2, 3)                          # the lighter conical face
+    disc(c, 8, 8, 2.6, 2)
+    erase_ellipse(c, 8, 8, 1.2, 1.2)
+    return c
+
+
+def worm_gear():
+    c = {}
+    toothed(c, 8, 8, 6.1, 7.5, 12, 0.35)
+    disc(c, 8, 8, 4.0, 1)                          # a recessed web, then a raised hub
+    disc(c, 8, 8, 3.1, AUTO)
+    erase_ellipse(c, 8, 8, 1.4, 1.4)
+    return c
+
+
+def helical_gear():
+    c = {}
+    rect(c, 1, 4, 11, 12)                          # the gear body seen from the side
+    rect(c, 12, 7, 15, 9)                          # shaft stub
+    out = finish(c)
+    for y in range(5, 12):                         # slanted tooth grooves
+        for x in range(2, 11):
+            if (x + y) % 3 == 0:
+                out[(x, y)] = 0
+            elif (x + y) % 3 == 1:
+                out[(x, y)] = 3
+    for y in range(4, 13):
+        out[(11, y)] = 0
+        out[(1, y)] = 0
+    return out
+
+
+def rack():
+    c = {}
+    rect(c, 0, 8, 15, 12)                          # the bar
+    for x in range(0, 16, 4):                      # square teeth along the top
+        rect(c, x, 4, x + 1, 7)
+    out = finish(c)
+    for x in range(0, 16):
+        out[(x, 12)] = 0
+    return out
+
+
+def sprocket():
+    c = {}
+    toothed(c, 8, 8, 5.4, 7.6, 10, 0.0)
+    erase_ellipse(c, 8, 8, 1.7, 1.7)               # hub hole
+    return c
+
+
+def piston_ring():
+    c = {}
+    ellipse(c, 8, 8.5, 7.2, 5.0)
+    erase_ellipse(c, 8, 8.5, 3.9, 2.0)
+    for y in range(8, 15):                         # the gap, cut in the right front
+        for x in range(11, 16):
+            if x - 11 <= 1 + (y - 8) // 3:
+                c.pop((x, y), None)
+    return c
+
+
+def collar():
+    c = {}
+    rect(c, 2, 7, 13, 12)                          # the band
+    ellipse(c, 8, 6.5, 6.0, 3.4)                   # the top face with its bore
+    ellipse(c, 8, 12.5, 6.0, 2.6)
+    out = finish(c)
+    for y in range(16):                            # the bore reads as a dark hole
+        for x in range(16):
+            if ((x + 0.5 - 8) / 3.0) ** 2 + ((y + 0.5 - 6.2) / 1.6) ** 2 <= 1.0:
+                out[(x, y)] = 0
+    out[(10, 11)] = 0                              # the set screw
+    out[(11, 11)] = 0
+    out[(10, 10)] = 4
+    out[(11, 10)] = 3
+    return out
+
+
+def roller_bearing():
+    c = {}
+    disc(c, 8, 8, 7.0)
+    erase_ellipse(c, 8, 8, 1.9, 1.9)
+    out = finish(c)
+    for k in range(8):                             # the ring of rollers between the races
+        ang = k * math.pi / 4
+        px, py = 8 + 4.3 * math.cos(ang), 8 + 4.3 * math.sin(ang)
+        for ox, oy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            x, y = int(px - 0.5) + ox, int(py - 0.5) + oy
+            if (x, y) in out:
+                out[(x, y)] = 4 if ox + oy else 3
+    return out
+
+
+def thrust_bearing():
+    c = {}
+    ellipse(c, 8, 10.4, 7.0, 3.6)                  # the lower race
+    erase_ellipse(c, 8, 10.4, 3.2, 1.2)
+    ellipse(c, 8, 6.0, 7.0, 3.6)                   # the upper race
+    erase_ellipse(c, 8, 6.0, 3.2, 1.2)
+    out = finish(c)
+    for x in (2, 4, 6, 9, 11, 13):                 # balls between the races
+        out[(x, 8)] = 4
+        out[(x, 9)] = 3
+    return out
+
+
 FORM_SHAPES = {
     "washer": washer,
     "lock_washer": lock_washer,
@@ -328,6 +449,15 @@ FORM_SHAPES = {
     "staple": staple,
     "cotter_pin": cotter_pin,
     "hook_and_eye": hook_and_eye,
+    "bevel_gear": bevel_gear,
+    "worm_gear": worm_gear,
+    "helical_gear": helical_gear,
+    "rack": rack,
+    "sprocket": sprocket,
+    "piston_ring": piston_ring,
+    "collar": collar,
+    "roller_bearing": roller_bearing,
+    "thrust_bearing": thrust_bearing,
 }
 
 
@@ -359,7 +489,7 @@ def png_bytes(im):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sheet", help="write a contact sheet PNG here (13 columns x 8 rows, 6x)")
+    ap.add_argument("--sheet", help="write a contact sheet PNG here (one column per form x 8 rows, 6x)")
     args = ap.parse_args()
     assert set(FORM_SHAPES) == {f["id"] for f in forms.FORMS}, "FORM_SHAPES must cover forms.FORMS"
     TEX_DIR.mkdir(parents=True, exist_ok=True)
@@ -369,7 +499,7 @@ def main():
         bad = [p for p in sh if not (0 <= p[0] < SIZE and 0 <= p[1] < SIZE)]
         assert not bad, "%s draws outside the 16x16 canvas: %s" % (fid, bad)
     n = 0
-    sheet = Image.new("RGB", (13 * 16 * 6 + 14 * 4, 8 * 16 * 6 + 9 * 4), (128, 128, 128)) if args.sheet else None
+    sheet = Image.new("RGB", (len(forms.FORMS) * 100 + 4, 8 * 100 + 4), (128, 128, 128)) if args.sheet else None
     for row, metal in enumerate(forms.METALS):
         for col, form in enumerate(forms.FORMS):
             pid = forms.part_id(metal, form)

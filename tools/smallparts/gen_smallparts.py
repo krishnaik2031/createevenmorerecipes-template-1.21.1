@@ -4,7 +4,8 @@
 Run from the repo root:  python3 tools/smallparts/gen_smallparts.py   (a rerun leaves `git status` clean)
 
 Reads tools/smallparts/forms.py (metals, forms, machines, baselines). Writes (never hand-edit):
-  recipe/<machine type>/<metal>_<form>.json    punching, cold_heading, thread_rolling, wire_forming (one run: 1 sheet or 1
+  recipe/<machine type>/<metal>_<form>.json    punching, cold_heading, thread_rolling, wire_forming,
+                                               gear_shaping, ring_rolling, bearing_assembly (one run: 1 sheet or 1
                                                ingot -> a batch of parts)
   tags/item/bits_bobs_parts.json               every part
   data/c/tags/item/<tag>/<metal>.json, data/c/tags/item/<tag>.json (aggregate)
@@ -31,8 +32,10 @@ DATA = ROOT / "src/main/resources/data"
 MOD = "createevenmorerecipes"
 RECIPES = DATA / MOD / "recipe"
 CAP = 2.5
-#: Directories (under recipe/) of recipes allowed to consume a part; empty in chat 1.
-ALLOWED_CONSUMERS = ()
+#: Directories (under recipe/) of recipes allowed to consume a part: chat 2 builds its machines, upgrades and Sprocket Chain
+#: Drives from chat-1 parts (hand-written crafting recipes). None of them returns metal (the Salvager only takes tools and
+#: armor), so nothing here can loop.
+ALLOWED_CONSUMERS = ("crafting/bitsbobs",)
 
 
 def write_json(path, data):
@@ -101,7 +104,7 @@ def check(files):
     own_dirs = {m["type"] for m in forms.MACHINES}
     for path in sorted(RECIPES.rglob("*.json")):
         rel = path.relative_to(RECIPES)
-        if rel.parts[0] in own_dirs or rel.parts[0] in ALLOWED_CONSUMERS:
+        if rel.parts[0] in own_dirs or any(rel.as_posix().startswith(a + "/") for a in ALLOWED_CONSUMERS):
             continue
         text = path.read_text()
         hits = [t for t in part_ids | tags if '"%s"' % t in text or '"#%s"' % t in text]

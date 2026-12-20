@@ -86,7 +86,7 @@ public class BitsMachineCategory extends CreateRecipeCategory<BitsRecipe> {
                 String.format("%.1f", ticks / 40f)), 6, 64, 0x808080, false);
     }
 
-    /** Info pages of the four machines and a note on the parts. */
+    /** Info pages of the Bits & Bobs machines. */
     static void registerInfo(IRecipeRegistration registration) {
         BitsBobs.MACHINES.forEach((id, machine) -> registration.addItemStackInfo(machine.stack(),
             Component.translatable("createevenmorerecipes.info.bitsbobs." + id)));

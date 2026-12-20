@@ -23,6 +23,12 @@
     "createevenmorerecipes:washer_punch",
     "createevenmorerecipes:cold_header",
     "createevenmorerecipes:thread_roller",
-    "createevenmorerecipes:wire_former"
+    "createevenmorerecipes:wire_former",
+    "createevenmorerecipes:gear_shaper",
+    "createevenmorerecipes:ring_roller",
+    "createevenmorerecipes:bearing_assembler",
+    "createevenmorerecipes:sprocket_chain_drive",
+    "createevenmorerecipes:titanium_sprocket_chain_drive",
+    "createevenmorerecipes:carbon_steel_sprocket_chain_drive"
   ]
 }

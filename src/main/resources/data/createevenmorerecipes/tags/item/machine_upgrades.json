@@ -16,6 +16,9 @@
     "createevenmorerecipes:fortified_steel_bearing_kit",
     "createevenmorerecipes:fortified_steel_gearset",
     "createevenmorerecipes:carbon_steel_bearing_kit",
-    "createevenmorerecipes:carbon_steel_gearset"
+    "createevenmorerecipes:carbon_steel_gearset",
+    "createevenmorerecipes:roller_bearing_kit",
+    "createevenmorerecipes:worm_gearset",
+    "createevenmorerecipes:seal_kit"
   ]
 }

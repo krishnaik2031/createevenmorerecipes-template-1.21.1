@@ -73,7 +73,9 @@
       "^(steel_)?hydraulic_(power_unit|motor|accumulator)$",
       "^(compressed_)?hydrostatic_press$",
       "^thread_roller$",
-      "^wire_former$"
+      "^wire_former$",
+      "^(gear_shaper|ring_roller|bearing_assembler)$",
+      "^(titanium_|carbon_steel_)?sprocket_chain_drive$"
     ],
     "_comment": "Targets only. An input counts as gated when it is the mechanism, matches these patterns, or is itself made only by gated recipes (computed)."
   },

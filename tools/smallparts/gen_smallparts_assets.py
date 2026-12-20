@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Bits & Bobs machine assets (stdlib): block / rotor / item models, blockstates, item models and loot tables of the four
-chat-1 machines. No new PNGs: the models borrow Create's casings and this mod's sheet-block textures.
+"""Bits & Bobs machine assets (stdlib): block / rotor / item models, blockstates, item models and loot tables of the Bits & Bobs machines (chat 1: four, chat 2: three). No new PNGs: the models borrow Create's casings and this mod's sheet-block textures.
 
 Run from the repo root:  python3 tools/smallparts/gen_smallparts_assets.py   (a rerun changes nothing)
 Writes models/block/bitsbobs/<id>/{block,rotor,item}.json, models/item/<id>.json, blockstates/<id>.json,
@@ -27,6 +26,9 @@ LOOK = {
     "cold_header": ("create:block/brass_casing", MOD + ":block/brass_sheet_block", "cam"),
     "thread_roller": ("create:block/copper_casing", MOD + ":block/bronze_sheet_block", "rollers"),
     "wire_former": ("create:block/copper_casing", MOD + ":block/copper_sheet_block", "spool"),
+    "gear_shaper": (MOD + ":block/steel_casing", MOD + ":block/steel_sheet_block", "hob"),
+    "ring_roller": (MOD + ":block/cast_iron_casing", MOD + ":block/cast_iron_sheet_block", "ring"),
+    "bearing_assembler": (MOD + ":block/steel_casing", MOD + ":block/stainless_steel_sheet_block", "carousel"),
 }
 
 
@@ -85,10 +87,52 @@ def rotor_elements(kind):
         els.append(box("roller_a", (2, 4, 6), (6, 10, 10), "plate"))
         els.append(box("roller_b", (10, 4, 6), (14, 10, 10), "plate"))
         els.append(box("hub", (5, 6, 5), (11, 8, 11), "plate"))
+    elif kind == "hob":
+        for i, y in enumerate((4, 6, 8)):          # a stack of cutter discs, each a little smaller
+            els.append(box("disc%d" % i, (4 + i, y, 4 + i), (12 - i, y + 1, 12 - i), "plate"))
+        els.append(box("tooth_a", (2, 6, 7), (4, 8, 9), "plate"))
+        els.append(box("tooth_b", (12, 6, 7), (14, 8, 9), "plate"))
+    elif kind == "ring":
+        els.append(box("hub", (5, 6, 5), (11, 8, 11), "plate"))
+        els.append(box("rim_n", (3, 5, 2), (13, 9, 4), "plate"))
+        els.append(box("rim_s", (3, 5, 12), (13, 9, 14), "plate"))
+        els.append(box("rim_w", (2, 5, 4), (4, 9, 12), "plate"))
+        els.append(box("rim_e", (12, 5, 4), (14, 9, 12), "plate"))
+    elif kind == "carousel":
+        els.append(box("lower", (3, 4, 3), (13, 5, 13), "plate"))
+        els.append(box("upper", (3, 9, 3), (13, 10, 13), "plate"))
+        for i, (x, z) in enumerate(((3, 3), (11, 3), (3, 11), (11, 11))):
+            els.append(box("ball%d" % i, (x, 5, z), (x + 2, 9, z + 2), "plate"))
     else:  # spool
         els.append(box("flange_lo", (3, 4, 3), (13, 5, 13), "plate"))
         els.append(box("reel", (5, 5, 5), (11, 10, 11), "plate"))
         els.append(box("flange_hi", (3, 10, 3), (13, 11, 13), "plate"))
+    return els
+
+
+def wheel_elements():
+    """The Sprocket Chain Drive's moving part, authored along Z (Create's `ofZ` visual / `partialFacing` turn it to the axis):
+    a shaft through the block, an octagonal plate (two plates, one turned 45 degrees), eight teeth and a hub."""
+    els = []
+    shaft = box("shaft", (6, 6, 0), (10, 10, 16), "axis")
+    for side in ("up", "down", "east", "west"):
+        shaft["faces"][side] = {"uv": [6, 0, 10, 16], "texture": "#axis"}
+    for side in ("north", "south"):
+        shaft["faces"][side] = {"uv": [6, 6, 10, 10], "texture": "#axis_top"}
+    els.append(shaft)
+    els.append(box("plate_a", (3, 3, 6), (13, 13, 10), "plate"))
+    turned = box("plate_b", (3, 3, 6), (13, 13, 10), "plate")
+    turned["rotation"] = {"angle": 45, "axis": "z", "origin": [8, 8, 8]}
+    els.append(turned)
+    teeth = (((6, 12.5, 6.5), (10, 15, 9.5)), ((6, 1, 6.5), (10, 3.5, 9.5)),
+             ((12.5, 6, 6.5), (15, 10, 9.5)), ((1, 6, 6.5), (3.5, 10, 9.5)))
+    for i, (a, b) in enumerate(teeth):
+        els.append(box("tooth%d" % i, a, b, "plate"))
+        diagonal = box("diag%d" % i, a, b, "plate")          # the same tooth turned 45 degrees: the four diagonal teeth
+        diagonal["rotation"] = {"angle": 45, "axis": "z", "origin": [8, 8, 8]}
+        els.append(diagonal)
+    hub = box("hub", (5, 5, 5), (11, 11, 11), "casing")
+    els.append(hub)
     return els
 
 
@@ -98,7 +142,31 @@ def textures(mid):
             "particle": casing}
 
 
+def main_sprockets():
+    for drive in forms.SPROCKET_DRIVES:
+        did = drive["id"]
+        base = ASSETS / "models/block/bitsbobs" / did
+        tex = {"plate": MOD + ":block/" + drive["plate"], "casing": MOD + ":block/" + drive["plate"],
+               "axis": "create:block/axis", "axis_top": "create:block/axis_top", "particle": MOD + ":block/" + drive["plate"]}
+        write_json(base / "block.json", {"parent": "minecraft:block/block", "textures": tex, "elements": []})
+        write_json(base / "wheel.json", {"parent": "minecraft:block/block", "textures": tex, "elements": wheel_elements()})
+        write_json(base / "item.json", {"parent": "minecraft:block/block", "textures": tex, "elements": wheel_elements(),
+                   "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.7, 0.7, 0.7]}, "fixed": {"scale": [0.6, 0.6, 0.6]}}})
+        write_json(ASSETS / "models/item" / (did + ".json"), {"parent": "%s:block/bitsbobs/%s/item" % (MOD, did)})
+        model = {"model": "%s:block/bitsbobs/%s/block" % (MOD, did)}
+        write_json(ASSETS / "blockstates" / (did + ".json"),
+                   {"variants": {"axis=x": model, "axis=y": model, "axis=z": model}})
+        write_json(DATA / "loot_table/blocks" / (did + ".json"), {
+            "type": "minecraft:block",
+            "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+                       "entries": [{"type": "minecraft:item", "name": "%s:%s" % (MOD, did)}],
+                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+            "random_sequence": "%s:blocks/%s" % (MOD, did)})
+    print("gen_smallparts_assets: %d sprocket drives" % len(forms.SPROCKET_DRIVES))
+
+
 def main():
+    main_sprockets()
     for machine in forms.MACHINES:
         mid = machine["id"]
         base = ASSETS / "models/block/bitsbobs" / mid
