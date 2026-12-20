@@ -213,6 +213,9 @@ AUTO = [
     # Industry IV chat 3's foundry twins: the generic text
     ("compressed_core_oven", True), ("compressed_sand_reclaimer", True), ("compressed_pattern_shop_bench", False),
     ("compressed_casting_conveyor", True), ("compressed_belt_grinder", False), ("compressed_drill_press", True),
+    # Industry IV chat 8: the four Steel-line twins (Blazesteel)
+    ("compressed_wire_drawing_bench", True), ("compressed_shot_peening_cabinet", False), ("compressed_tube_mill", True),
+    ("compressed_ultrasonic_flaw_detector", True),
 ]
 OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in ("bronze", "steel", "cast_iron"))
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel"}

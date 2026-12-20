@@ -7,6 +7,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.industry4.Industry4;
 import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines5c;
+import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines8;
 import com.more_recipes.even_more_recipes.industry4.Industry4Kind;
 import com.more_recipes.even_more_recipes.industry4.Industry4Recipe;
 import com.more_recipes.even_more_recipes.oilworks.vacuum.Vacuums;
@@ -51,6 +52,8 @@ public class Industry4Category extends CreateRecipeCategory<Industry4Recipe> {
             .catalyst(Industry4.compressedMachine(kind).block()::get);
         if (SupercompressedMachines5c.FOUNDRY_KINDS.contains(kind))
             builder.catalyst(SupercompressedMachines5c.foundry(kind).block()::get);
+        if (SupercompressedMachines8.STEEL_KINDS.contains(kind))
+            builder.catalyst(SupercompressedMachines8.steel(kind).block()::get);
         return builder
             .itemIcon(Industry4.machine(kind).block().get())
             .emptyBackground(200, kind.heated ? 102 : 78)

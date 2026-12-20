@@ -966,6 +966,16 @@
         ]
       }
     },
+    "supercompressed_shot_peening_cabinet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_shot_peening_cabinet"
+          }
+        ]
+      }
+    },
     "supercompressed_sluice_box": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1046,12 +1056,42 @@
         ]
       }
     },
+    "supercompressed_tube_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tube_mill"
+          }
+        ]
+      }
+    },
+    "supercompressed_ultrasonic_flaw_detector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ultrasonic_flaw_detector"
+          }
+        ]
+      }
+    },
     "supercompressed_water_tower": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_water_tower"
+          }
+        ]
+      }
+    },
+    "supercompressed_wire_drawing_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wire_drawing_bench"
           }
         ]
       }
@@ -1154,6 +1194,7 @@
       "supercompressed_service_bay",
       "supercompressed_sewage_digester",
       "supercompressed_shearer",
+      "supercompressed_shot_peening_cabinet",
       "supercompressed_sluice_box",
       "supercompressed_smokehouse",
       "supercompressed_solar_pan",
@@ -1162,7 +1203,10 @@
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",
       "supercompressed_tree_planter",
-      "supercompressed_water_tower"
+      "supercompressed_tube_mill",
+      "supercompressed_ultrasonic_flaw_detector",
+      "supercompressed_water_tower",
+      "supercompressed_wire_drawing_bench"
     ]
   ]
 }
