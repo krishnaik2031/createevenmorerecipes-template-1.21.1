@@ -22,6 +22,7 @@
     "#c:rods/stainless_steel",
     "#c:rods/calloy",
     "#c:rods/carbon_steel",
-    "#c:rods/fortified_steel"
+    "#c:rods/fortified_steel",
+    "#c:rods/cryosteel"
   ]
 }

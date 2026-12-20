@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.multiblocks;
 
+import com.more_recipes.even_more_recipes.fluids.cold.ColdDemander;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -69,7 +72,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * </ul>
  */
 public class MultiblockControllerBlockEntity extends SmartBlockEntity
-        implements IHaveGoggleInformation, HeatDemander {
+        implements IHaveGoggleInformation, HeatDemander, ColdDemander {
 
     public static final int BASE_INPUT_SLOTS = 9;
     public static final int BASE_OUTPUT_SLOTS = 12;
@@ -119,7 +122,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         Collections.synchronizedMap(new IdentityHashMap<>());
 
     public enum State {
-        UNFORMED, IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_KINETIC, NEEDS_SUN, PAUSED
+        UNFORMED, IDLE, RUNNING, STALLED, NEEDS_HEAT, NEEDS_KINETIC, NEEDS_SUN, PAUSED, NEEDS_COLD
     }
 
     private final MultiblockDef def;
@@ -165,6 +168,9 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     private boolean ashTrap;
     private boolean needsSun;
     private boolean sunny;
+    private boolean needsCold;
+    /** Best Cold Plate level beside the controller or a Heat Input Hatch, cached on lazy tick (cold structures only). */
+    private ColdLevel cold = ColdLevel.NONE;
     private int feederCount;
     private final List<BlockPos> feeders = new ArrayList<>();
     private int catalystCycles;
@@ -352,6 +358,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             return State.NEEDS_KINETIC;
         if (needsSun)
             return State.NEEDS_SUN;
+        if (needsCold)
+            return State.NEEDS_COLD;
         if (needsHeat)
             return State.NEEDS_HEAT;
         return running ? State.RUNNING : State.IDLE;
@@ -384,6 +392,15 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         if (!running)
             return 0;
         return Math.min(14, Math.max(1, progressPercent() * 14 / 100));
+    }
+
+    /** The Cryo Forge asks its Cold Plates for cold only while it has a recipe it can work on, so helium boils off only then. */
+    @Override
+    public ColdLevel coldDemand() {
+        ColdLevel need = def.coldRequirement();
+        if (need == ColdLevel.NONE || !formed || stalled || redstoneThrottle >= 15 || lastRecipe == null)
+            return ColdLevel.NONE;
+        return need;
     }
 
     @Override
@@ -573,6 +590,13 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             scanNow();
         if (def.needsHeat)
             heat = readHeat();
+        if (def.coldRequirement() != ColdLevel.NONE) {
+            ColdLevel now = readCold();
+            if (now != cold) {
+                cold = now;
+                dirty = true;
+            }
+        }
         if (def.requiresSun()) {
             boolean now = sunVisible();
             if (now != sunny) {
@@ -591,6 +615,19 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             dirty = false;
             sendData();
         }
+    }
+
+    /** Cryo Forge: the best Cold Plate on the 6 sides of the controller and of every Heat Input Hatch (no area scan). */
+    private ColdLevel readCold() {
+        ColdLevel best = ColdLevel.around(level, worldPosition);
+        for (BlockPos p : heatFeeds) {
+            if (!level.isLoaded(p))
+                continue;
+            ColdLevel c = ColdLevel.around(level, p);
+            if (c.ordinal() > best.ordinal())
+                best = c;
+        }
+        return best;
     }
 
     /** Solar Salt Tower: daytime (the overworld sky) and nothing above the top of the shell. */
@@ -761,6 +798,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             running = false;
             stalled = false;
             needsHeat = false;
+            needsCold = false;
             progress = 0f;
             setRunning(false);
             return;
@@ -773,6 +811,13 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             return;
         }
         needsHeat = false;
+
+        ColdLevel coldNeed = def.coldRequirement();
+        needsCold = coldNeed != ColdLevel.NONE && !cold.satisfies(coldNeed);
+        if (needsCold) {
+            setRunning(false);
+            return;
+        }
 
         if (!hasOutputSpace(lastRecipe)) {
             stalled = true;
@@ -1043,6 +1088,13 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             tooltip.add(Component.literal("    Auto-Feeder: " + feederCount + " hatch" + (feederCount > 1 ? "es" : ""))
                 .withStyle(ChatFormatting.AQUA));
         }
+        if (def.coldRequirement() != ColdLevel.NONE) {
+            boolean ok = cold.satisfies(def.coldRequirement());
+            tooltip.add(Component.literal("    Cold: ").append(Component.translatable("createevenmorerecipes.cold." + cold.key()))
+                .append(ok ? Component.empty() : Component.literal(" (needs ")
+                    .append(Component.translatable("createevenmorerecipes.cold." + def.coldRequirement().key())).append(")"))
+                .withStyle(ok ? ChatFormatting.AQUA : ChatFormatting.RED));
+        }
         if (def.requiresSun()) {
             tooltip.add(Component.literal("    Sunlight: " + (sunny ? "open sky, daytime" : "needs open sky and daytime"))
                 .withStyle(sunny ? ChatFormatting.YELLOW : ChatFormatting.RED));
@@ -1090,6 +1142,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         tag.putBoolean("AshTrap", ashTrap);
         tag.putBoolean("NeedsSun", needsSun);
         tag.putBoolean("Sunny", sunny);
+        tag.putBoolean("NeedsCold", needsCold);
+        tag.putInt("Cold", cold.ordinal());
         tag.putInt("Feeders", feederCount);
         tag.put("AshInv", ashInv.serializeNBT(registries));
         tag.putInt("Flue", flue.pack());
@@ -1151,6 +1205,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         ashTrap = tag.getBoolean("AshTrap");
         feederCount = tag.getInt("Feeders");
         needsSun = tag.getBoolean("NeedsSun");
+        needsCold = tag.getBoolean("NeedsCold");
+        cold = ColdLevel.byOrdinal(tag.getInt("Cold"));
         sunny = tag.contains("Sunny") ? tag.getBoolean("Sunny") : !def.requiresSun();
         ashInv.deserializeNBT(registries, tag.getCompound("AshInv"));
         flue = SmokestackDraft.Draft.unpack(tag.getInt("Flue"));

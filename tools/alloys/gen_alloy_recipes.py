@@ -34,6 +34,7 @@ METALS = [
     "stainless_steel",
     "carbon_steel",
     "fortified_steel",
+    "cryosteel",
 ]
 
 

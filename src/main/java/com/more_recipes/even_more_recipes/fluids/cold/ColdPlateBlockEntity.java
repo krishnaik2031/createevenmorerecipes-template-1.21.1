@@ -27,7 +27,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 /**
  * The Cold Plate's tanks and work. A fill-only 4000 mB input tank takes the three cold fluids of {@link #COOLINGS}
- * (Coolant: chilled, Chilled Brine: frozen, Liquid Nitrogen: cryogenic) and a drain-only 4000 mB output tank holds
+ * (Coolant: chilled, Chilled Brine: frozen, Liquid Nitrogen: cryogenic, Liquid Helium: absolute) and a drain-only 4000 mB output tank holds
  * what they turn into (Spent Coolant, Brine, Nitrogen gas). The block's {@code cold} state is the level of the fluid in
  * the input tank (at least {@value #DRAIN} mB of it), working or not. While a neighbouring {@link ColdDemander} asks
  * for cold the fluid gives, {@value #DRAIN} mB are drained every {@value #INTERVAL} ticks and the return goes into the
@@ -60,7 +60,7 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
         // Fluid Expansion II (X7)
         new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.ANTIFREEZE.source().get(), ColdLevel.CHILLED,
             () -> ExpansionFluids.SPENT_COOLANT.source().get(), DRAIN),
-        new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.LIQUID_HELIUM.source().get(), ColdLevel.CRYOGENIC,
+        new Cooling(() -> com.more_recipes.even_more_recipes.fluids2.Fluids2.LIQUID_HELIUM.source().get(), ColdLevel.ABSOLUTE,
             () -> ExpansionFluids.HELIUM.source().get(), DRAIN * 4),
         // Fluid Expansion III (chat 3): the Heat Pump's Chilled Water comes back as Warm Water, which the Heat Pump heats with
         new Cooling(() -> com.more_recipes.even_more_recipes.fluids3.Fluids3.CHILLED_WATER.source().get(), ColdLevel.CHILLED,

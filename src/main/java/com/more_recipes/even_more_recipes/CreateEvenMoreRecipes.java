@@ -662,6 +662,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.init(modEventBus);
         // Fortified Steel: Molten Fortified Steel (the part set comes from UtilityMetal)
         com.more_recipes.even_more_recipes.fortified.Fortified.init();
+        // Cryosteel: the Cryo Core line, Blend, Cryo Mechanism, Molten Cryosteel (the part set comes from UtilityMetal)
+        com.more_recipes.even_more_recipes.cryosteel.Cryosteel.init();
         com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
@@ -1020,6 +1022,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.industry4.Industry4.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.tabItems().forEach(out);
             Blazesteel.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.cryosteel.Cryosteel.tabItems().forEach(out);
             Canisters.all().forEach(out);
             OreProcessing.tabItems().forEach(out);
             Refinery.tabItems().forEach(out);

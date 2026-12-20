@@ -49,6 +49,7 @@ WALLS = {
     "annealing_hall_casing": ((74, 98, 144), (44, 58, 92), "panel"),
     "isostatic_press_casing": ((70, 76, 88), (40, 44, 54), "rivet"),
     "heliostat_tower_casing": ((236, 212, 124), (164, 138, 72), "truss"),
+    "cryo_forge_casing": ((168, 220, 240), (78, 132, 168), "rivet"),
 }
 
 HATCH_ROLES = [
@@ -145,6 +146,9 @@ MULTIBLOCKS = [
      "Steel derrick rig consuming Drill Heads, Coolant, and heavy SU for deep rock, slag, brine, and crude (0 metal mult)."),
     ("solar_salt_tower", "Solar Salt Tower", "blazesteel", 5, 8, 5, "heliostat_tower_casing",
      "Heliostat tower that only works in open daylight: Water and Molten Salt become Superheated Steam for the Turbine Hall (never Ultra heat)."),
+    # Cryosteel chat 1: the only machine that may consume a Cryosteel Blend (MultiblockDef.coldRequirement: ABSOLUTE)
+    ("cryo_forge", "Cryo Forge", "blazesteel", 5, 4, 5, "cryo_forge_casing",
+     "Helium-chilled, shaft-driven forge: the only machine that turns Cryosteel Blends into Cryosteel, 4 ingots per Blend. Needs Absolute cold: a Cold Plate with Liquid Helium under or in front of the controller, or beside a Heat Input Hatch."),
 ]
 
 TIER_COLORS = {
@@ -402,6 +406,7 @@ def gen_crafting_recipes():
         "annealing_hall_casing": (["CT", "TC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "T": {"item": "minecraft:blue_terracotta"}}, 4),
         "isostatic_press_casing": (["CA", "AC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "A": {"item": "create:andesite_casing"}}, 4),
         "heliostat_tower_casing": (["BG", "GB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "G": {"item": "minecraft:glass"}}, 4),
+        "cryo_forge_casing": (["BI", "IB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "I": {"item": "minecraft:blue_ice"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -788,6 +793,24 @@ def gen_processing_recipes():
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:superheated_steam", "amount": 1000}],
               fluid_out=[{"id": "minecraft:water", "amount": 900}],
               time=60)
+    # Cryo Forge (Cryosteel chat 1): the ONLY consumer of a Cryosteel Blend (tools/gates.json "cryosteel"). One Blend holds
+    # 4 Blazesteel Ingots and gives 4 Cryosteel Ingots or Sheets: strictly 1:1, no metal gained. Liquid Nitrogen quenches and
+    # boils off 1:2 (the Cold Plates give the Absolute cold, MultiblockDef.coldRequirement).
+    blend = {"item": f"{MOD}:cryosteel_blend"}
+    ln2 = {"type": "fluid_stack", "fluid": f"{MOD}:liquid_nitrogen", "amount": 1000}
+    gm_recipe("cryo_forge", "cryosteel_ingots", items=[blend] * 4, fluid_in=[ln2],
+              results=[{"id": f"{MOD}:cryosteel_ingot", "count": 16}],
+              fluid_out=[{"id": f"{MOD}:nitrogen", "amount": 2000}], time=240)
+    gm_recipe("cryo_forge", "cryosteel_sheets", items=[blend] * 4, fluid_in=[ln2],
+              results=[{"id": f"{MOD}:cryosteel_sheet", "count": 16}],
+              fluid_out=[{"id": f"{MOD}:nitrogen", "amount": 2000}], time=320)
+    # Bulk casting: 4 sheet blocks from 3240 mB Molten Cryosteel (810 mB each, as in a Block Mold)
+    gm_recipe("cryo_forge", "cryosteel_sheet_block_cast",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:molten_cryosteel", "amount": 3240},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:liquid_nitrogen", "amount": 500}],
+              results=[{"id": f"{MOD}:cryosteel_sheet_block", "count": 4}],
+              fluid_out=[{"id": f"{MOD}:nitrogen", "amount": 1000}], time=200)
+
     # 0 metal multiplication: consumes deep rock / coolant, yields stone/slag/brine/crude traces ONLY
     gm_recipe("deep_core_rig", "deep_core_extraction",
               items=[{"item": "minecraft:cobblestone"}] * 2,
