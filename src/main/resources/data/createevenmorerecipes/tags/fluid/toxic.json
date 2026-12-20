@@ -91,6 +91,8 @@
     "createevenmorerecipes:diborane",
     "createevenmorerecipes:flowing_diborane",
     "createevenmorerecipes:buffered_oxide_etch",
-    "createevenmorerecipes:flowing_buffered_oxide_etch"
+    "createevenmorerecipes:flowing_buffered_oxide_etch",
+    "createevenmorerecipes:retting_liquor",
+    "createevenmorerecipes:flowing_retting_liquor"
   ]
 }
