@@ -1,5 +1,17 @@
 {
   "values": [
-    "createevenmorerecipes:coffee_bush"
+    "createevenmorerecipes:coffee_bush",
+    "createevenmorerecipes:tomato_plant",
+    "createevenmorerecipes:rice_plant",
+    "createevenmorerecipes:corn_plant",
+    "createevenmorerecipes:onion_plant",
+    "createevenmorerecipes:chili_plant",
+    "createevenmorerecipes:lettuce_plant",
+    "createevenmorerecipes:garlic_plant",
+    "createevenmorerecipes:cucumber_plant",
+    "createevenmorerecipes:vanilla_plant",
+    "createevenmorerecipes:pepper_plant",
+    "createevenmorerecipes:tea_bush",
+    "createevenmorerecipes:grape_trellis"
   ]
 }

@@ -27,6 +27,9 @@ from pathlib import Path
 from _check_common import DATA, MOD, RES, ROOT, TOOLS, cli, own, walk
 from check_gates import item_tag_members
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
+from culinary_table import CROPS as CULINARY_CROPS, PERENNIALS as CULINARY_PERENNIALS  # noqa: E402
+
 NAME = "check_progression"
 PREFIXES = ("prog-",)
 
@@ -73,6 +76,11 @@ OWN_NATURAL_SOURCES = {
     MOD + ":coffee_cherries",
     MOD + ":epoxy_block",
 }
+# Culinary: grass drops and farmer trades give every seed; crops and bushes give the produce (tools/culinary/culinary_table.py).
+for _c in CULINARY_CROPS:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c[1], _c[2]))
+for _p in CULINARY_PERENNIALS:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_p[1], _p[2]))
 
 OWN_NATURAL_FLUIDS = {
     MOD + ":crude_oil",
