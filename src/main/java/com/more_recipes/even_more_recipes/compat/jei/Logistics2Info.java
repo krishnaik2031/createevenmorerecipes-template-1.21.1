@@ -40,6 +40,14 @@ public final class Logistics2Info {
             "createevenmorerecipes.info.logistics2.tube_port");
         addInfo(reg, com.more_recipes.even_more_recipes.logistics2.tube.PackageTubes.BOOSTER_ITEM.get(),
             "createevenmorerecipes.info.logistics2.tube_booster");
+        // Chat 5. Numbers copied from NetworkGatewayBlockEntity (STEPS, 10-tick refresh), CannonTier and LandingNetBlockEntity.
+        addInfo(reg, com.more_recipes.even_more_recipes.logistics2.gateway.LogisticsGateways.GATEWAY_ITEM.get(),
+            "createevenmorerecipes.info.logistics2.network_gateway");
+        for (var tier : com.more_recipes.even_more_recipes.logistics2.cannon.CannonTier.values())
+            addInfo(reg, com.more_recipes.even_more_recipes.logistics2.cannon.PackageCannons.CANNONS.get(tier).item().get(),
+                "createevenmorerecipes.info.logistics2." + tier.id);
+        addInfo(reg, com.more_recipes.even_more_recipes.logistics2.cannon.PackageCannons.NET_ITEM.get(),
+            "createevenmorerecipes.info.logistics2.landing_net");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String key) {
