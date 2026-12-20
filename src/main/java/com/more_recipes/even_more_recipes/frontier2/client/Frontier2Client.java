@@ -10,5 +10,6 @@ public final class Frontier2Client {
     /** From {@code FrontierClient.init}, during client mod construction. */
     public static void init(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.frontier2.fibre.client.FibreClient.init(modEventBus); // chat 1
+        com.more_recipes.even_more_recipes.frontier2.textile.client.TextileClient.init(modEventBus); // chat 2
     }
 }
