@@ -39,6 +39,11 @@ MACHINES = [
     dict(id="cold_header", type="cold_heading", name="Cold Header", target=1.75, input="ingot", time=60, stress=8),
     dict(id="thread_roller", type="thread_rolling", name="Thread Roller", target=2.0, input="ingot", time=80, stress=8),
     dict(id="wire_former", type="wire_forming", name="Wire Former", target=2.0, input="ingot", time=60, stress=6),
+    # chat 2
+    dict(id="gear_shaper", type="gear_shaping", name="Gear Shaper", target=2.0, input="ingot", time=100, stress=12),
+    dict(id="ring_roller", type="ring_rolling", name="Ring Roller", target=2.25, input="ingot", time=80, stress=10),
+    dict(id="bearing_assembler", type="bearing_assembly", name="Bearing Assembler", target=2.0, input="ingot", time=120,
+         stress=12),
 ]
 
 # Forms. `baseline`: reference nuggets of metal one piece would cost by hand (no hand route exists; part_costs.REFERENCE);
@@ -70,6 +75,37 @@ FORMS = [
          look="a cotter pin: a looped eye at the top and two parallel legs, one slightly longer, bent apart at the bottom"),
     dict(id="hook_and_eye", tag="hooks_and_eyes", name="Hook and Eye", machine="wire_former", baseline=1.0,
          look="two small wire pieces side by side: a hook (a J shape) and an eye (a closed loop)"),
+    # chat 2
+    dict(id="bevel_gear", tag="bevel_gears", name="Bevel Gear", machine="gear_shaper", baseline=3.0,
+         look="a toothed wheel with eight chunky teeth and a conical lighter inner face, with a round hole in the middle"),
+    dict(id="worm_gear", tag="worm_gears", name="Worm Gear", machine="gear_shaper", baseline=2.5,
+         look="a worm wheel: a round wheel with twelve fine teeth, a raised hub ring and a round hole in the middle"),
+    dict(id="helical_gear", tag="helical_gears", name="Helical Gear", machine="gear_shaper", baseline=3.5,
+         look="a gear seen from the side: a short cylinder with slanted diagonal teeth grooves and a short shaft stub"),
+    dict(id="rack", tag="racks", name="Rack", machine="gear_shaper", baseline=2.0,
+         look="a straight toothed bar: a flat bar with square teeth along its top edge"),
+    dict(id="sprocket", tag="sprockets", name="Sprocket", machine="gear_shaper", baseline=2.5,
+         look="a chain sprocket: a wheel with ten pointed hooked teeth, three lightening holes and a round hub hole"),
+    dict(id="piston_ring", tag="piston_rings", name="Piston Ring", machine="ring_roller", baseline=1.0,
+         look="an open ring seen at an angle: a flat elliptical ring with a small gap cut in the right front"),
+    dict(id="collar", tag="collars", name="Collar", machine="ring_roller", baseline=1.5,
+         look="a shaft collar: a short thick ring with a visible top face with hole, a band side and a small set screw dot"),
+    dict(id="roller_bearing", tag="roller_bearings", name="Roller Bearing", machine="bearing_assembler", baseline=2.5,
+         look="a ring bearing seen face-on: an outer race, a ring of bright rollers and an inner race round a central hole"),
+    dict(id="thrust_bearing", tag="thrust_bearings", name="Thrust Bearing", machine="bearing_assembler", baseline=3.0,
+         look="two stacked flat race rings seen at an angle with a row of bright balls between them"),
+]
+
+
+# Sprocket Chain Drives (chat 2; Java: `bitsbobs/SprocketDrives.Tier`, keep the numbers in step): id = block / item id, `plate` =
+# the sheet-block texture of its model, range in blocks, links per sprocket, stress per RPM, the sprocket metal.
+SPROCKET_DRIVES = [
+    dict(id="sprocket_chain_drive", name="Sprocket Chain Drive", plate="steel_sheet_block", range=8, links=2, stress=2.0,
+         metal="Steel"),
+    dict(id="titanium_sprocket_chain_drive", name="Titanium Sprocket Chain Drive", plate="titanium_sheet_block", range=16,
+         links=3, stress=1.5, metal="Titanium"),
+    dict(id="carbon_steel_sprocket_chain_drive", name="Carbon Steel Sprocket Chain Drive", plate="carbon_steel_sheet_block",
+         range=32, links=4, stress=1.0, metal="Carbon Steel"),
 ]
 
 

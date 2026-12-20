@@ -90,6 +90,7 @@
     "RedstoneLinkNetworkHandlerMixin",
     "RedstoneRequesterBlockMixin",
     "KineticNetworkBuffMixin",
+    "KineticNetworkSealMixin",
     "KineticNetworkLubricationMixin",
     "KineticNetworkStressReducerMixin",
     "SailBlockSteelMixin",

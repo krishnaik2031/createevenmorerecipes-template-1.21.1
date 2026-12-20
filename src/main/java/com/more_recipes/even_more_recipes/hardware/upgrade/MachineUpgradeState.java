@@ -45,6 +45,8 @@ public final class MachineUpgradeState {
     private float stressFactor = 1;
     /** Bit {@code 1 << effect.ordinal()} per {@link CrystalEffect} some fitted crystal gives (Prismatic counted); see {@link #recompute}. */
     private int effectMask;
+    /** A Seal Kit is fitted (see {@link #recompute}). */
+    private boolean sealed;
 
     // Flywheel (server, saved with the list): momentum left in ticks, ticks of continuous running since the last stop,
     // and the last speed (RPM, absolute value) the machine ran at. Never generates stress or rotation.
@@ -164,7 +166,9 @@ public final class MachineUpgradeState {
     private void recompute() {
         float speed = 1, stress = 1;
         int mask = 0;
+        boolean seal = false;
         for (Entry entry : entries) {
+            seal |= entry.item.kind() == MachineUpgradeItem.Kind.SEAL;
             speed *= entry.item.speedFactor();
             stress *= entry.item.stressFactor();
             if (entry.item instanceof TuningCrystalItem crystal)
@@ -175,6 +179,12 @@ public final class MachineUpgradeState {
         speedFactor = speed;
         stressFactor = stress;
         effectMask = mask;
+        sealed = seal;
+    }
+
+    /** Whether a Seal Kit is fitted: the machine draws no stress while it has nothing to do. */
+    public boolean hasSeal() {
+        return sealed;
     }
 
     // ---- Flywheel -----------------------------------------------------------------------------------------------
@@ -360,6 +370,7 @@ public final class MachineUpgradeState {
                     : "createevenmorerecipes.upgrade.goggles.loader", item.pushPerPulse(), MachineUpgradeItem.PULL_PER_PULSE,
                     entry.face.getName());
                 case FLYWHEEL -> Component.translatable("createevenmorerecipes.upgrade.goggles.flywheel", flywheelPercent());
+                case SEAL -> Component.translatable("createevenmorerecipes.upgrade.goggles.seal");
                 case CRYSTAL -> Component.translatable("createevenmorerecipes.upgrade.goggles.crystal", item.getDescription());
             };
             tooltip.add(Component.literal("    ").append(item.getDescription().copy().withStyle(ChatFormatting.AQUA))

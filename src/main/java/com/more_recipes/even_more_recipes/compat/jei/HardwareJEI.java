@@ -45,6 +45,7 @@ public final class HardwareJEI {
                 case GEARSET -> "gearset";
                 case LOADER -> "loader";
                 case FLYWHEEL -> "flywheel";
+                case SEAL -> "seal";
                 case CRYSTAL -> "crystal";
             })));
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems().forEach(crystal ->

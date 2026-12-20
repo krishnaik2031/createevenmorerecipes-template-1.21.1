@@ -128,6 +128,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     // heat seen, whether it is still what the heater gives, and when a drop was noticed.
     private boolean signalPaused;
     private int lastComparator;
+    /** Seal Kit: the machine is idle (no recipe), so the network counts none of its stress ({@link #isSealedIdle}). */
+    private boolean sealedIdle;
     private AutoclaveHeat heldHeat = AutoclaveHeat.NONE;
     private boolean heldLive;
     private long heldSince;
@@ -529,8 +531,24 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             markDirty();
         }
         processTick();
+        sealTick();
         if (lastComparator != 0 || upgrades.hasEffect(CrystalEffect.SIGNAL))
             updateComparator();
+    }
+
+    /** Server: a fitted Seal Kit makes the idle machine (no recipe) draw no stress; the network re-counts when that flips. */
+    private void sealTick() {
+        boolean now = upgrades.hasSeal() && currentRecipe == null;
+        if (now == sealedIdle)
+            return;
+        sealedIdle = now;
+        if (hasNetwork())
+            getOrCreateNetwork().updateStress();
+    }
+
+    /** Whether the network counts none of this machine's stress (Seal Kit fitted and nothing to do); read by the stress mixin. */
+    public boolean isSealedIdle() {
+        return sealedIdle;
     }
 
     /** Tells neighbouring comparators when {@link #comparatorSignal} changed (and once more when the crystal is removed). */
