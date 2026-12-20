@@ -223,6 +223,10 @@
     "createevenmorerecipes:chloroform_bucket",
     "createevenmorerecipes:synthetic_crude_bucket",
     "createevenmorerecipes:charged_electrolyte_bucket",
-    "createevenmorerecipes:discharged_electrolyte_bucket"
+    "createevenmorerecipes:discharged_electrolyte_bucket",
+    "createevenmorerecipes:liquid_argon_bucket",
+    "createevenmorerecipes:liquid_neon_bucket",
+    "createevenmorerecipes:liquid_krypton_bucket",
+    "createevenmorerecipes:liquid_xenon_bucket"
   ]
 }
