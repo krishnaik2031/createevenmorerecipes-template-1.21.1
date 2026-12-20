@@ -1,0 +1,33 @@
+package com.more_recipes.even_more_recipes.compat.jei;
+
+import com.more_recipes.even_more_recipes.indlog.IndLog;
+
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+
+/**
+ * JEI info pages for Industrial Logistics. Numbers copied from LineFeederBlockEntity (Batches to 64),
+ * FluidProductionPortBlockEntity (18 empties), ProductionPlannerBlockEntity (4 levels, 60 ticks), ProductionPortBlockEntity
+ * (BLOCKED_AFTER 200 ticks, WINDOW 24000 ticks), AndonTowerBlockEntity and ShiftTimerBlockEntity (1 to 24 hours, 1 to 7 days).
+ */
+public final class IndLogInfo {
+
+    private IndLogInfo() {}
+
+    public static void register(IRecipeRegistration reg) {
+        addInfo(reg, IndLog.LINE_FEEDER_ITEM.get(), "line_feeder");
+        addInfo(reg, IndLog.FLUID_PRODUCTION_PORT_ITEM.get(), "fluid_production_port");
+        addInfo(reg, IndLog.PRODUCTION_PLANNER_ITEM.get(), "production_planner");
+        addInfo(reg, IndLog.LINE_METER_ITEM.get(), "line_efficiency_meter");
+        addInfo(reg, IndLog.ANDON_TOWER_ITEM.get(), "andon_tower");
+        addInfo(reg, IndLog.SHIFT_TIMER_ITEM.get(), "shift_timer");
+    }
+
+    private static void addInfo(IRecipeRegistration reg, ItemLike item, String id) {
+        reg.addIngredientInfo(new ItemStack(item), VanillaTypes.ITEM_STACK,
+            Component.translatable("createevenmorerecipes.info.indlog." + id));
+    }
+}

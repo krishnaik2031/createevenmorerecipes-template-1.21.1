@@ -747,6 +747,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.logistics2.Logistics2.register(modEventBus);
         com.more_recipes.even_more_recipes.smart_pump.SmartPumps.register(modEventBus); // Smart Mechanical Pump
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
+        com.more_recipes.even_more_recipes.indlog.IndLog.register(modEventBus); // Industrial Logistics
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         // Extension / Pressurized Nozzle: loading the class adds the blocks; its particle and Display Source registers
@@ -863,6 +864,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.logistics2.Logistics2.commonSetup();
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.commonSetup(); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
+            com.more_recipes.even_more_recipes.indlog.IndLog.commonSetup(); // Industrial Logistics
             KineticTier.commonSetup();
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.commonSetup();
             Nozzles.commonSetup();
@@ -910,6 +912,7 @@ public class CreateEvenMoreRecipes {
         ParallelMachines.registerCapabilities(event);
         NetworkTier.registerCapabilities(event);
         com.more_recipes.even_more_recipes.logistics2.Logistics2.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.indlog.IndLog.registerCapabilities(event); // Industrial Logistics
         KineticTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.registerCapabilities(event);
@@ -1110,6 +1113,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.logistics2.Logistics2.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(out); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
+            com.more_recipes.even_more_recipes.indlog.IndLog.tabItems().forEach(out); // Industrial Logistics
             KineticTier.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(out);
             out.accept(MECHANICAL_GUNSMITH_ITEM);
