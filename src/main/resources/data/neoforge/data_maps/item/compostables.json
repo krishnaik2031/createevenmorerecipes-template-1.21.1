@@ -8,6 +8,66 @@
     },
     "createevenmorerecipes:wood_pulp": {
       "chance": 0.3
+    },
+    "createevenmorerecipes:tomato_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:tomato": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:rice": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:corn_kernels": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:corn_cob": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:onion": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:chili_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:chili_pepper": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:lettuce_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:lettuce": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:garlic": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:cucumber_seeds": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cucumber": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:vanilla_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:vanilla_pod": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:peppercorns": {
+      "chance": 0.4
+    },
+    "createevenmorerecipes:tea_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:tea_leaves": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:grape_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:grapes": {
+      "chance": 0.5
     }
   }
 }

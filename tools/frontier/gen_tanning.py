@@ -236,10 +236,13 @@ BARK = "%s:bark" % MOD
 
 
 def debarking(name, source, stripped, bark):
+    results = [{"id": stripped}, {"id": BARK, "count": bark}]
+    if name.startswith("jungle_"):  # Culinary chat 1: jungle logs give a cinnamon stick as well
+        results.append({"id": "%s:cinnamon_stick" % MOD})
     write_json(DATA / "recipe" / "debarking" / (name + ".json"), {
         "type": "%s:debarking" % MOD,
         "ingredients": [{"item": source}],
-        "results": [{"id": stripped}, {"id": BARK, "count": bark}],
+        "results": results,
         "processing_time": 60,
     })
 
