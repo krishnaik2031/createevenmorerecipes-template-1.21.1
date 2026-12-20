@@ -1,0 +1,26 @@
+---
+name: chat
+description: Start the next chat of a saved update plan in this repo - read the plan memory, orient, create the worktree and begin building. Use when the user types /chat (optionally with a plan name and chat number) or asks to continue or start the next chat of a plan.
+---
+
+Argument: `<plan> [N]` (e.g. `logistics-2 5`). No plan: take the one in `MEMORY.md` with a "next" chat; if several, ask. No N: the first chat not marked DONE.
+
+## 1. Orient (batch in one message)
+
+- Read `memory/<plan>-plan.md` and its `MEMORY.md` line: the chat's features, the user decisions, the VERIFY items, the model + effort suggested.
+- `git log --oneline -n 8; git status --short | head; git worktree list; grep -n '^mod_version' gradle.properties`. All earlier chats of the plan must be merged into `main`; if not, stop and say which one is missing. If you are already in the chat's worktree or branch, do not create another.
+- `python3 tools/ctx.py <block / system names of this chat> --head <guide>` and `guide_section.py` for the sections it needs; the system's guide `guide/systems/<name>.md` holds what earlier chats built (reuse their base classes, generators and patterns; do not redo them).
+- Model: if the plan suggests a different model or effort than this session runs, say so in one line and let the user switch (you cannot); do not stall on it.
+
+## 2. Set up
+
+- A larger multi-file chat gets a worktree (tell the user): `git worktree add -q ../<plan>-chat<N> -b <plan>-chat<N>` (the `-q` matters), then work there with absolute paths. A small chat stays on the current branch.
+- Verify every VERIFY item from the plan before building on it (`create_src.py` for Create internals, `javap -c -p` for mixin descriptors); if one is false, tell the user and adjust the plan note.
+
+## 3. Build
+
+Follow CLAUDE.md and the system guide. Do the chat's features plus the extras listed for it (JEI info, advancement, lang, guide, Ponder where the plan says so). Main agent by default; a large chat may use 2-4 subagents per `guide/workflow.md` (haiku for bulk JSON copied from named siblings, sonnet for independent Java chunks; never generated files, balance or mixins), briefed with the guide file and section names, not pasted text. Never hand-edit generated files (`which_gen.py <path>` first); `lang_add.py` for lang keys; `build_quiet.py` to compile; `check_all.py --fast --changed --no-warn` while iterating. Mixins: also run with Sable (`-Pwith_sable=true`). Do not bump `mod_version` yet: `/finish` picks the number after merging `main`.
+
+## 4. Hand over
+
+When the chat's features are built and compile, tell the user in a few lines what is done and what is not (visuals unseen, Ponder skipped) and suggest `/finish`.

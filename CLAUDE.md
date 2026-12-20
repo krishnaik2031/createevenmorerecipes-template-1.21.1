@@ -1,16 +1,10 @@
 # CLAUDE.md
 
-## Planning updates
-The user loves extra content: when planning an update (not for bug fixes or one-line edits), suggest extras that would make the features better (e.g. for a new heater: tiers, a compressed version) and favour 15 features over 5, even if it means more work. Optimize performance.
-
-If an update looks big (many features, several systems, more than one session), recommend sequential chats of about 4-6 features each (foundation and gates first, each merged into `main` before the next; say why if it can't be split) and name the model + effort for each chat. Full rules: `guide/workflow.md`.
-
-## Models, subagents and worktrees
-- **Planning:** Sonnet. Opus only for large cross-system updates, mixin design against Create internals, and final review of large merges.
-- **Main agent by default** for bug fixes, single machines, tier variants, recipe/lang passes, Ponder and other small/medium work: each subagent re-pays CLAUDE.md, guide sections, the brief and the review.
-- **Large updates only: 2-4 subagents** (`haiku` for bulk asset/recipe JSON copied from named siblings, `sonnet` for independent Java chunks or generator scripts), never one per block and never for generated files, balance or mixins; the main agent keeps those and reviews the results. Briefing and parallel-worktree rules: `guide/workflow.md`.
-- **Worktrees:** one per larger multi-file feature branch (tell the user), created with `git worktree add -q ../<name> -b <name>` (without `-q` the progress lines cost ~1-2k tokens); small tasks on the current branch.
-- **When a task is finished** (build and checks pass): commit it, merge it into `main` (if it was on a branch or worktree), and delete the worktree and branch that are no longer needed. Only remove worktrees and branches you created; leave other tools' worktrees alone.
+## Planning, models and finishing
+- **Planning an update** (not bug fixes or one-line edits): the user loves extra content, so suggest extras (tiers, a compressed version, ...) and favour 15 features over 5; big ones are split into sequential chats of about 4-6 features with model + effort named for each. Use `/plan-update`; later chats start with `/chat <plan>`; a single feature is scoped with `/ask`. Full rules: `guide/workflow.md`. Optimize performance.
+- **Models:** planning on Sonnet; Opus only for large cross-system updates, mixins against Create internals and final review of large merges. Main agent by default (each subagent re-pays CLAUDE.md, the brief and the review); large updates only: 2-4 subagents (`haiku` bulk JSON copied from named siblings, `sonnet` independent Java chunks or generators), never one per block or for generated files, balance or mixins. Briefing rules: `guide/workflow.md`.
+- **Worktrees:** one per larger multi-file feature branch (tell the user): `git worktree add -q ../<name> -b <name>` (without `-q` the progress lines cost ~1-2k tokens); small tasks on the current branch.
+- **When a task is finished** (build and checks pass): `/finish` (full checks, guide and memory, version, commit, merge into `main`, delete the worktree and branch). Only remove worktrees and branches you created; leave other tools' worktrees alone.
 
 ## What this is
 
