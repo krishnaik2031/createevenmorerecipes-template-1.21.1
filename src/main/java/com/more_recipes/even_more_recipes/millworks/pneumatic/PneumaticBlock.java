@@ -71,11 +71,15 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
 
     /**
      * The lane this part belongs to: parts only connect to parts of the same lane, so two tube systems built on this
-     * class never join. 0 = Millworks item tubes, 1 = Logistics II package tubes. Air Compressors power every lane.
+     * class never join. 0 = Millworks item tubes, 1 = Logistics II package tubes, 2 = Overhead Rails (trolleys). Air
+     * Compressors power lanes 0 and 1 ({@link AirCompressorBlock#powersLane}); the trolley Drive Wheel powers lane 2.
      */
     public int lane() {
         return 0;
     }
+
+    /** The lane of the trolley rails (Overhead Rail, Rail Switch, Trolley Depot, Loading Station); see {@code trolley/}. */
+    public static final int TROLLEY_LANE = 2;
 
     /** Most stacks in flight in a network of this lane (read from the part a network is built from). */
     public int maxInFlight() {
@@ -86,7 +90,8 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
         Block block = neighbour.getBlock();
         if (block instanceof PneumaticBlock<?> part)
             return part.lane() == lane() && part.canConnect(neighbour, sideOfNeighbour);
-        return block instanceof AirCompressorBlock && neighbour.getValue(AirCompressorBlock.FACING) == sideOfNeighbour;
+        return block instanceof AirCompressorBlock compressor && compressor.powersLane(lane())
+            && neighbour.getValue(AirCompressorBlock.FACING) == sideOfNeighbour;
     }
 
     /** The state with its connections worked out from the surroundings. */

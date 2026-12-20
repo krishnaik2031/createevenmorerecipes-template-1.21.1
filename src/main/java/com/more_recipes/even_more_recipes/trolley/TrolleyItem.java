@@ -1,0 +1,113 @@
+package com.more_recipes.even_more_recipes.trolley;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.ChatFormatting;
+
+/**
+ * A trolley: the car that rides an Overhead Rail. It is an item (stack size 1) whose cargo is the vanilla
+ * {@code container} data component, so a trolley that is dropped, stored in a Trolley Depot or carried in flight keeps
+ * what is in it. {@link #slots} is the number of cargo slots. The static helpers read and fill the cargo.
+ */
+public class TrolleyItem extends Item {
+
+    private final int slots;
+
+    public TrolleyItem(Properties properties, int slots) {
+        super(properties.stacksTo(1));
+        this.slots = slots;
+    }
+
+    public int slots() {
+        return slots;
+    }
+
+    public static int slotsOf(ItemStack trolley) {
+        return trolley.getItem() instanceof TrolleyItem item ? item.slots : 0;
+    }
+
+    /** The cargo, one entry per slot (empty stacks for free slots). */
+    public static NonNullList<ItemStack> cargo(ItemStack trolley) {
+        NonNullList<ItemStack> list = NonNullList.withSize(slotsOf(trolley), ItemStack.EMPTY);
+        trolley.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(list);
+        return list;
+    }
+
+    public static void setCargo(ItemStack trolley, List<ItemStack> cargo) {
+        boolean any = cargo.stream().anyMatch(stack -> !stack.isEmpty());
+        if (any)
+            trolley.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(cargo));
+        else
+            trolley.remove(DataComponents.CONTAINER);
+    }
+
+    public static boolean isEmpty(ItemStack trolley) {
+        return trolley.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().findAny().isEmpty();
+    }
+
+    /** Whether no slot has room for more (every slot holds a full stack). */
+    public static boolean isFull(ItemStack trolley) {
+        for (ItemStack stack : cargo(trolley))
+            if (stack.isEmpty() || stack.getCount() < stack.getMaxStackSize())
+                return false;
+        return true;
+    }
+
+    /** Items carried (the sum of the stack sizes). */
+    public static int count(ItemStack trolley) {
+        return trolley.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream()
+            .mapToInt(ItemStack::getCount).sum();
+    }
+
+    /** Puts {@code stack} into the cargo (merging, then free slots); returns what did not fit. With {@code simulate} nothing changes. */
+    public static ItemStack insert(ItemStack trolley, ItemStack stack, boolean simulate) {
+        if (stack.isEmpty() || !(trolley.getItem() instanceof TrolleyItem))
+            return stack;
+        NonNullList<ItemStack> cargo = cargo(trolley);
+        ItemStack rest = stack.copy();
+        for (int i = 0; i < cargo.size() && !rest.isEmpty(); i++) {
+            ItemStack slot = cargo.get(i);
+            if (slot.isEmpty() || !ItemStack.isSameItemSameComponents(slot, rest))
+                continue;
+            int move = Math.min(rest.getCount(), slot.getMaxStackSize() - slot.getCount());
+            if (move > 0) {
+                slot.grow(move);
+                rest.shrink(move);
+            }
+        }
+        for (int i = 0; i < cargo.size() && !rest.isEmpty(); i++) {
+            if (!cargo.get(i).isEmpty())
+                continue;
+            int move = Math.min(rest.getCount(), rest.getMaxStackSize());
+            cargo.set(i, rest.copyWithCount(move));
+            rest.shrink(move);
+        }
+        if (!simulate)
+            setCargo(trolley, cargo);
+        return rest;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        List<ItemStack> shown = new ArrayList<>();
+        for (ItemStack slot : cargo(stack))
+            if (!slot.isEmpty())
+                shown.add(slot);
+        tooltip.add(Component.translatable("createevenmorerecipes.trolley.slots", slots).withStyle(ChatFormatting.GRAY));
+        for (int i = 0; i < Math.min(5, shown.size()); i++)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.cargo_line", shown.get(i).getCount(),
+                shown.get(i).getHoverName()).withStyle(ChatFormatting.DARK_GRAY));
+        if (shown.size() > 5)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.cargo_more", shown.size() - 5)
+                .withStyle(ChatFormatting.DARK_GRAY));
+    }
+}

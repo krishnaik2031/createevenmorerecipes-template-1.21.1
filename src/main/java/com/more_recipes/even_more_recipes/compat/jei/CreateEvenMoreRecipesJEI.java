@@ -222,6 +222,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         InfrastructureInfo.register(registration);
         TrapsInfo.register(registration);
         Logistics2Info.register(registration);
+        TrolleyInfo.register(registration);
         IndLogInfo.register(registration);
         FabricationJEI.registerRecipes(registration);
         HardwareJEI.registerRecipes(registration);
