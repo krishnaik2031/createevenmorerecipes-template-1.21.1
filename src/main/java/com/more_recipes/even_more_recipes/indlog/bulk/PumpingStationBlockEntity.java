@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.indlog.bulk;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.fluids.mechanics.FluidHazards;
+import com.more_recipes.even_more_recipes.indlog.twins.TieredLogistics;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
@@ -65,7 +66,7 @@ public class PumpingStationBlockEntity extends KineticBlockEntity {
                 now = Status.NO_TARGET;
             else {
                 FluidStack probe = source.drain(1, IFluidHandler.FluidAction.SIMULATE);
-                int rate = Math.max(1, (int) (speed * PER_RPM / Math.max(1, FluidHazards.viscosityDivisor(probe))));
+                int rate = Math.max(1, (int) (speed * PER_RPM * TieredLogistics.throughput(TieredLogistics.of(getBlockState())) / Math.max(1, FluidHazards.viscosityDivisor(probe))));
                 FluidStack transferred = probe.isEmpty() ? FluidStack.EMPTY : FluidUtil.tryFluidTransfer(target, source, rate, true);
                 moved = transferred.getAmount();
                 now = moved > 0 ? Status.PUMPING : Status.IDLE;
@@ -104,6 +105,7 @@ public class PumpingStationBlockEntity extends KineticBlockEntity {
         if (status == Status.PUMPING)
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.pumping_station.rate",
                 lastRate * 20)).withStyle(ChatFormatting.AQUA));
+        TieredLogistics.of(getBlockState()).addGoggleLine(tooltip);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }

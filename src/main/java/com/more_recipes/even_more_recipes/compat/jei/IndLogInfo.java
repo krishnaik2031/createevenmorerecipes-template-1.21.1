@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.indlog.IndLog;
+import com.more_recipes.even_more_recipes.indlog.twins.IndTwins;
 import com.more_recipes.even_more_recipes.indlog.bulk.IndBulk;
 import com.more_recipes.even_more_recipes.indlog.floor.IndFloor;
 
@@ -49,6 +50,12 @@ public final class IndLogInfo {
         addInfo(reg, IndFloor.COMPRESSED_RACKING_BAY.item().get(), "compressed_racking_bay");
         addInfo(reg, IndFloor.PICKING_DISPLAY.item().get(), "picking_display");
         addInfo(reg, IndFloor.CROSS_DOCK_GATE.item().get(), "cross_dock_gate");
+        addInfo(reg, IndTwins.COMPRESSED_LINE_FEEDER_ITEM.get(), "compressed_line_feeder");
+        addInfo(reg, IndTwins.SUPERCOMPRESSED_LINE_FEEDER_ITEM.get(), "supercompressed_line_feeder");
+        addInfo(reg, IndTwins.COMPRESSED_CONTAINER_PACKAGER_ITEM.get(), "compressed_container_packager");
+        addInfo(reg, IndTwins.SUPERCOMPRESSED_CONTAINER_PACKAGER_ITEM.get(), "supercompressed_container_packager");
+        addInfo(reg, IndTwins.COMPRESSED_PUMPING_STATION.item().get(), "compressed_pumping_station");
+        addInfo(reg, IndTwins.SUPERCOMPRESSED_PUMPING_STATION.item().get(), "supercompressed_pumping_station");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String id) {

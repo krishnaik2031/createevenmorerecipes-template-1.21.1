@@ -135,6 +135,11 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         recipeChoice.setValue(1);
     }
 
+    /** Ticks between two orders of ingredients (a Compressed Line Feeder is faster). */
+    protected int requestInterval() {
+        return REQUEST_INTERVAL;
+    }
+
     /** The most crafts' worth {@code Batches} can be set to (read while the behaviours are built: a constant). */
     protected int maxBatches() {
         return MAX_BATCHES;
@@ -282,7 +287,7 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         timer++;
         if (timer % SEND_INTERVAL == 0)
             sendOutputs();
-        if (timer % REQUEST_INTERVAL == 0)
+        if (timer % requestInterval() == 0)
             requestIngredients();
     }
 

@@ -64,7 +64,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class IndLog {
 
-    private static BlockBehaviour.Properties packager(MapColor colour) {
+    public static BlockBehaviour.Properties packager(MapColor colour) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion()
             .isRedstoneConductor((state, level, pos) -> false).mapColor(colour).sound(SoundType.NETHERITE_BLOCK);
     }
@@ -231,6 +231,7 @@ public final class IndLog {
         DISPLAY_SOURCES.register(modEventBus);
         IndBulk.init();
         IndFloor.init();
+        com.more_recipes.even_more_recipes.indlog.twins.IndTwins.init();
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -241,6 +242,7 @@ public final class IndLog {
         DisplaySource.BY_BLOCK.add(SHIFT_TIMER.get(), SHIFT_TIMER_SOURCE.get());
         IndBulk.commonSetup();
         IndFloor.commonSetup(RACKING_BAY_SOURCE.get());
+        com.more_recipes.even_more_recipes.indlog.twins.IndTwins.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -252,6 +254,7 @@ public final class IndLog {
         CargoPostboxBlockEntity.registerCargoCapabilities(event, FREIGHT_POSTBOX_BE.get());
         IndBulk.registerCapabilities(event);
         IndFloor.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.indlog.twins.IndTwins.registerCapabilities(event);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -260,6 +263,7 @@ public final class IndLog {
             FREIGHT_POSTBOX_ITEM));
         items.addAll(IndBulk.tabItems());
         items.addAll(IndFloor.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.indlog.twins.IndTwins.tabItems());
         return items;
     }
 }
