@@ -212,6 +212,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         RefineryInfo.register(registration);
         ThermalInfo.register(registration);
         ExtensionInfo.register(registration);
+        LogExtInfo.register(registration);
         TaczArsenalInfo.register(registration);
         FrontlineInfo.register(registration);
         NozzleInfo.register(registration);
