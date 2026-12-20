@@ -34,10 +34,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class Components {
 
-    /** A component: item id, its kind (`passive`, `active`, `mechanical`, `drive`, `fluid`) and the machine that makes it. */
+    /** A component: item id, its kind (`passive`, `active`, `mechanical`, `drive`, `fluid`, `optical`, `sensor`, `industrial`, `precision`) and the machine that makes it. */
     public record Part(String id, String kind, String machine) {}
 
-    public static final List<String> MACHINE_IDS = List.of("component_assembler", "precision_assembler", "vacuum_sealer");
+    public static final List<String> MACHINE_IDS = List.of("component_assembler", "precision_assembler", "vacuum_sealer", "photonics_bench");
 
     public static final List<Part> PARTS = List.of(
         new Part("resistor", "passive", "component_assembler"), new Part("capacitor", "passive", "component_assembler"),
@@ -55,7 +55,20 @@ public final class Components {
         new Part("check_valve", "fluid", "vacuum_sealer"), new Part("diaphragm", "fluid", "vacuum_sealer"),
         new Part("nozzle_tip", "fluid", "vacuum_sealer"), new Part("impeller", "fluid", "vacuum_sealer"),
         new Part("filter_element", "fluid", "vacuum_sealer"), new Part("heating_element", "fluid", "vacuum_sealer"),
-        new Part("pressure_sensor", "fluid", "vacuum_sealer"));
+        new Part("pressure_sensor", "fluid", "vacuum_sealer"),
+        // chat 3: optical (Photonics Bench), sensors (Precision Assembler), industrial grade (Precision Assembler), precision grade (Photonics Bench)
+        new Part("mirror", "optical", "photonics_bench"), new Part("photodiode", "optical", "photonics_bench"),
+        new Part("laser_diode", "optical", "photonics_bench"), new Part("beam_splitter", "optical", "photonics_bench"),
+        new Part("fibre_optic_strand", "optical", "photonics_bench"),
+        new Part("hall_sensor", "sensor", "precision_assembler"), new Part("radio_antenna", "sensor", "precision_assembler"),
+        new Part("accelerometer", "sensor", "precision_assembler"), new Part("thermopile", "sensor", "precision_assembler"),
+        new Part("crystal_resonator", "sensor", "precision_assembler"), new Part("gyroscope", "sensor", "precision_assembler"),
+        new Part("industrial_resistor", "industrial", "precision_assembler"),
+        new Part("industrial_capacitor", "industrial", "precision_assembler"),
+        new Part("industrial_inductor", "industrial", "precision_assembler"),
+        new Part("industrial_servo", "industrial", "precision_assembler"),
+        new Part("precision_resistor", "precision", "photonics_bench"), new Part("precision_capacitor", "precision", "photonics_bench"),
+        new Part("precision_inductor", "precision", "photonics_bench"), new Part("precision_servo", "precision", "photonics_bench"));
 
     /** Every component (all chats add their kinds to this tag by generator). */
     public static final TagKey<Item> PARTS_TAG = TagKey.create(Registries.ITEM,
@@ -68,6 +81,9 @@ public final class Components {
 
     public static final WorkshopRecipeType VACUUM_SEALING = WorkshopRecipeType.create("vacuum_sealing",
         params -> new BitsRecipe(Components.VACUUM_SEALING, params));
+
+    public static final WorkshopRecipeType PHOTONIC_ASSEMBLY = WorkshopRecipeType.create("photonic_assembly",
+        params -> new BitsRecipe(Components.PHOTONIC_ASSEMBLY, params));
 
     /** Four input slots (a recipe takes up to four different inputs) and four output slots. */
     public static final MachineLayout LAYOUT = MachineLayout.items(4, 4);
@@ -83,6 +99,7 @@ public final class Components {
         machine("component_assembler", COMPONENT_ASSEMBLY, 6, MapColor.COLOR_ORANGE);
         machine("precision_assembler", PRECISION_ASSEMBLY, 10, MapColor.COLOR_LIGHT_BLUE);
         machine("vacuum_sealer", VACUUM_SEALING, 8, MapColor.COLOR_GRAY);
+        machine("photonics_bench", PHOTONIC_ASSEMBLY, 12, MapColor.COLOR_CYAN);
         for (Part part : PARTS)
             ITEMS.put(part.id(), CreateEvenMoreRecipes.ITEMS.registerItem(part.id(), props -> new ComponentPartItem(props, part.machine())));
     }
@@ -103,7 +120,7 @@ public final class Components {
         return TYPES.get(machineId);
     }
 
-    /** Stress per RPM of a machine (6 Component Assembler, 10 Precision Assembler, 8 Vacuum Sealer). */
+    /** Stress per RPM of a machine (6 Component Assembler, 10 Precision Assembler, 8 Vacuum Sealer, 12 Photonics Bench). */
     public static double stressOf(String machineId) {
         return STRESS.get(machineId);
     }

@@ -462,6 +462,187 @@ ICONS = {"resistor": resistor, "capacitor": capacitor, "inductor_coil": inductor
          "pressure_sensor": pressure_sensor}
 
 
+# ---------------------------------------------------------------- chat 3 icons: optical, sensor, graded parts
+CYAN = [(0x0C, 0x3A, 0x48), (0x16, 0x6A, 0x80), (0x2A, 0xA4, 0xC0), (0x62, 0xD2, 0xE8), (0xB4, 0xF2, 0xFF)]
+BEAM = [(0x6A, 0x08, 0x10), (0xB0, 0x14, 0x20), (0xFF, 0x30, 0x30), (0xFF, 0x7A, 0x7A), (0xFF, 0xD8, 0xD8)]
+
+
+def mirror():
+    im = X.new()
+    box(im, 2, 1, 13, 14, STEEL)                                      # the frame
+    for y in range(3, 13):                                            # the bright glass, a streak of light across it
+        for x in range(4, 12):
+            X.put(im, x, y, GLASS[4] if abs((x - 4) - (12 - y)) <= 0 else GLASS[3] if abs((x - 4) - (12 - y)) <= 2 else GLASS[2])
+    rect(im, 4, 12, 11, 12, GLASS[1])
+    return im
+
+
+def photodiode():
+    im = X.new()
+    leads(im, [(5, 11, 5, 15), (10, 11, 10, 15)])
+    box(im, 3, 5, 12, 11, BLACK)
+    disc(im, 7.5, 6.5, 3.4, 0, GLASS)                                 # the lens window
+    rect(im, 6, 5, 8, 5, GLASS[4])
+    for x, y in ((0, 0), (1, 1), (2, 2)):                             # light arriving
+        X.put(im, x, y, BEAM[3] if (x + y) % 2 == 0 else BEAM[2])
+    X.put(im, 3, 3, BEAM[4])
+    return im
+
+
+def laser_diode():
+    im = X.new()
+    leads(im, [(5, 11, 5, 15), (9, 11, 9, 15)])
+    box(im, 1, 5, 9, 11, STEEL)                                       # the can
+    rect(im, 9, 7, 9, 9, GLASS[3])                                    # the exit window
+    rect(im, 10, 8, 15, 8, BEAM[2])                                   # the beam
+    rect(im, 10, 7, 15, 7, BEAM[1])
+    rect(im, 10, 9, 15, 9, BEAM[1])
+    X.put(im, 15, 8, BEAM[4])
+    rect(im, 3, 6, 7, 6, STEEL[4])
+    return im
+
+
+def beam_splitter():
+    im = X.new()
+    box(im, 4, 4, 11, 11, GLASS)                                      # the glass cube
+    for i in range(7):                                                # the half-silvered diagonal
+        X.put(im, 4 + i, 11 - i, STEEL[4] if i % 2 == 0 else STEEL[3])
+    rect(im, 0, 7, 3, 8, BEAM[2])                                     # beam in, and out two ways
+    rect(im, 12, 7, 15, 8, BEAM[2])
+    rect(im, 7, 12, 8, 15, BEAM[2])
+    X.put(im, 0, 7, BEAM[4])
+    return im
+
+
+def fibre_optic_strand():
+    im = X.new()
+    for x in range(0, 16):                                            # a curved bundle of glass hairs
+        y = int(round(8 + 4 * math.sin(x / 15 * math.pi * 1.4)))
+        X.put(im, x, y - 1, OUT)
+        X.put(im, x, y, GLASS[3])
+        X.put(im, x, y + 1, GLASS[1])
+        X.put(im, x, y + 2, OUT)
+    rect(im, 0, 5, 1, 12, OUT)                                        # sleeve ends
+    rect(im, 14, 5, 15, 12, OUT)
+    rect(im, 0, 6, 1, 11, BLACK[3])
+    rect(im, 14, 6, 15, 11, BLACK[3])
+    X.put(im, 15, 8, BEAM[4])
+    X.put(im, 15, 9, BEAM[2])
+    return im
+
+
+def hall_sensor():
+    im = X.new()
+    leads(im, [(4, 11, 4, 15), (7, 11, 7, 15), (10, 11, 10, 15)])
+    box(im, 2, 3, 12, 11, BLACK)
+    rect(im, 4, 5, 6, 9, RED[2])                                      # a little magnet pole pair
+    rect(im, 7, 5, 9, 9, BLUE[2])
+    rect(im, 4, 5, 9, 5, WHITE[3])
+    rect(im, 13, 5, 14, 5, STEEL[3])                                  # field lines
+    rect(im, 14, 6, 14, 8, STEEL[3])
+    rect(im, 13, 9, 14, 9, STEEL[3])
+    return im
+
+
+def radio_antenna():
+    im = X.new()
+    rect(im, 7, 3, 8, 14, OUT)                                        # the mast
+    rect(im, 7, 4, 7, 13, STEEL[3])
+    rect(im, 8, 4, 8, 13, STEEL[1])
+    for y, half in ((4, 6), (7, 4), (10, 2)):                         # the dipole elements
+        rect(im, 7 - half, y, 8 + half, y, OUT)
+        rect(im, 8 - half, y, 7 + half, y, STEEL[3])
+    rect(im, 5, 14, 10, 15, OUT)
+    rect(im, 6, 14, 9, 14, BRASS[2])
+    for x, y in ((2, 1), (13, 1), (1, 3), (14, 3)):                   # signal waves
+        X.put(im, x, y, CYAN[3])
+    return im
+
+
+def accelerometer():
+    im = X.new()
+    leads(im, [(3, 12, 3, 15), (7, 12, 7, 15), (11, 12, 11, 15)])
+    box(im, 1, 3, 14, 12, GREEN)
+    disc(im, 7.5, 7.5, 3.2, 0, BRASS)                                 # the proof mass
+    rect(im, 6, 6, 7, 6, BRASS[4])
+    for x1, y1, x2, y2 in ((3, 7, 3, 8), (12, 7, 12, 8), (7, 4, 8, 4), (7, 11, 8, 11)):   # the sprung arms
+        rect(im, x1, y1, x2, y2, COPPER[3])
+    return im
+
+
+def thermopile():
+    im = X.new()
+    box(im, 2, 6, 13, 12, STEEL)                                      # a metal can with a window
+    rect(im, 4, 7, 11, 8, GLASS[3])
+    rect(im, 4, 7, 11, 7, GLASS[4])
+    rect(im, 4, 10, 11, 10, COPPER[3])                                # the junction strips under it
+    rect(im, 5, 11, 10, 11, BRASS[3])
+    leads(im, [(5, 13, 5, 15), (10, 13, 10, 15)])
+    for x in (4, 7, 10):                                              # heat arriving
+        rect(im, x, 1, x, 3, RED[3] if x == 7 else ORANGE[3])
+        X.put(im, x, 4, RED[4])
+    return im
+
+
+def crystal_resonator():
+    im = X.new()
+    leads(im, [(5, 11, 5, 15), (10, 11, 10, 15)])
+    box(im, 3, 3, 12, 11, STEEL)                                      # a metal can
+    rect(im, 5, 4, 10, 4, STEEL[4])
+    for i in range(5):                                                # the quartz blade inside, as a diamond
+        w = i if i < 3 else 4 - i
+        rect(im, 7 - w, 5 + i, 8 + w, 5 + i, GLASS[3] if i < 3 else GLASS[2])
+    X.put(im, 7, 6, GLASS[4])
+    X.put(im, 1, 6, CYAN[3])
+    X.put(im, 14, 6, CYAN[3])
+    X.put(im, 0, 8, CYAN[2])
+    X.put(im, 15, 8, CYAN[2])
+    return im
+
+
+def gyroscope():
+    im = X.new()
+    ring(im, 7.5, 7.5, 7.2, 5.8, BRASS)                               # the outer gimbal
+    ring(im, 7.5, 7.5, 5.0, 3.8, STEEL)                               # the inner gimbal
+    disc(im, 7.5, 7.5, 2.6, 0, BLUE)                                  # the spinning rotor
+    rect(im, 7, 7, 8, 8, BLUE[4])
+    rect(im, 7, 0, 8, 1, STEEL[3])                                    # the pivots
+    rect(im, 7, 14, 8, 15, STEEL[3])
+    rect(im, 0, 7, 1, 8, STEEL[3])
+    rect(im, 14, 7, 15, 8, STEEL[3])
+    return im
+
+
+def graded(base, grade):
+    """A graded part: the base part's picture with a badge in the corner (industrial = gold tabs, precision = a cyan stripe pair)."""
+    def draw():
+        im = base()
+        ramp = GOLD if grade == "industrial" else CYAN
+        rect(im, 11, 0, 15, 4, OUT)
+        rect(im, 12, 1, 14, 3, ramp[3] if grade == "industrial" else ramp[2])
+        X.put(im, 12, 1, ramp[4])
+        if grade == "precision":
+            rect(im, 13, 2, 14, 2, ramp[4])
+            X.put(im, 13, 3, ramp[4])
+        else:
+            rect(im, 12, 2, 14, 2, ramp[1])
+        return im
+    return draw
+
+
+ORANGE = [(0x6A, 0x30, 0x08), (0xB0, 0x58, 0x14), (0xEE, 0x84, 0x22), (0xFF, 0xA8, 0x44), (0xFF, 0xD0, 0x8C)]
+
+ICONS.update({
+    "mirror": mirror, "photodiode": photodiode, "laser_diode": laser_diode, "beam_splitter": beam_splitter,
+    "fibre_optic_strand": fibre_optic_strand, "hall_sensor": hall_sensor, "radio_antenna": radio_antenna,
+    "accelerometer": accelerometer, "thermopile": thermopile, "crystal_resonator": crystal_resonator, "gyroscope": gyroscope,
+    "industrial_resistor": graded(resistor, "industrial"), "industrial_capacitor": graded(capacitor, "industrial"),
+    "industrial_inductor": graded(inductor_coil, "industrial"), "industrial_servo": graded(servo_motor, "industrial"),
+    "precision_resistor": graded(resistor, "precision"), "precision_capacitor": graded(capacitor, "precision"),
+    "precision_inductor": graded(inductor_coil, "precision"), "precision_servo": graded(servo_motor, "precision"),
+})
+
+
 # ---------------------------------------------------------------- machines
 def machine_textures(machine):
     return {"casing": machine["casing"], "plate": machine["plate"], "axis": "create:block/axis",

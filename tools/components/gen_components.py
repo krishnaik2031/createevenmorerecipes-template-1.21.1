@@ -66,6 +66,11 @@ def crafting():
         "vacuum_sealer": shaped(["BTB", "RCR", "BPB"], {
             "B": {"tag": "c:plates/brass"}, "T": comp("thermal_mechanism"), "R": comp("relay"),
             "C": item("create:brass_casing"), "P": item("create:mechanical_pump")}, "vacuum_sealer"),
+        # Titanium + Thermal gate (chat 3): titanium plates, a Thermal Mechanism, a Microchip and a Logic Chip (FE4 chips) and
+        # an Optic Lens (the armory's lens grinding)
+        "photonics_bench": shaped(["TXT", "LCM", "TOT"], {
+            "T": {"tag": MOD + ":gated/plates/titanium"}, "X": comp("thermal_mechanism"), "L": comp("logic_chip"),
+            "C": item("create:brass_casing"), "M": comp("microchip"), "O": comp("optic_lens")}, "photonics_bench"),
         # Thermal gate: a Thermal Mechanism, and the passive parts of the Component Assembler
         "precision_assembler": shaped(["RCI", "FTM", "PBP"], {
             "R": comp("resistor"), "C": comp("capacitor"), "I": comp("inductor_coil"), "F": comp("fuse"),
@@ -107,6 +112,8 @@ def advancements():
                           "conditions": {"items": [{"items": "#%s:components_items" % MOD}]}}}, [["has_item"]])
     passive = [p["id"] for p in T.PARTS if p["kind"] == "passive"]
     fluid = [p["id"] for p in T.PARTS if p["kind"] == "fluid"]
+    optical = [p["id"] for p in T.PARTS if p["kind"] == "optical"]
+    sensor = [p["id"] for p in T.PARTS if p["kind"] == "sensor"]
     return {
         "root": advancement("root", "resistor", root, background="minecraft:textures/block/green_concrete.png"),
         "component_assembler": advancement("component_assembler", "component_assembler", placed("component_assembler"), "root"),
@@ -118,6 +125,11 @@ def advancements():
         "servo_motor": advancement("servo_motor", "servo_motor", obtained("servo_motor"), "circuit_board", frame="goal"),
         "vacuum_sealer": advancement("vacuum_sealer", "vacuum_sealer", placed("vacuum_sealer"), "precision_assembler"),
         "fluid_set": advancement("fluid_set", "check_valve", obtained_all(fluid), "vacuum_sealer", frame="goal"),
+        "photonics_bench": advancement("photonics_bench", "photonics_bench", placed("photonics_bench"), "precision_assembler"),
+        "optical_set": advancement("optical_set", "laser_diode", obtained_all(optical), "photonics_bench", frame="goal"),
+        "sensor_suite": advancement("sensor_suite", "gyroscope", obtained_all(sensor), "precision_assembler", frame="goal"),
+        "precision_servo": advancement("precision_servo", "precision_servo", obtained("precision_servo"), "photonics_bench",
+                                       frame="challenge"),
     }
 
 
@@ -158,6 +170,9 @@ def check(files):
     pa = json.dumps(files[RECIPES / "crafting/components/precision_assembler.json"])
     vs = json.dumps(files[RECIPES / "crafting/components/vacuum_sealer.json"])
     ca = json.dumps(files[RECIPES / "crafting/components/component_assembler.json"])
+    pb = json.dumps(files[RECIPES / "crafting/components/photonics_bench.json"])
+    if "thermal_mechanism" not in pb or "gated/plates/titanium" not in pb:
+        errors.append("the Photonics Bench's crafting recipe must hold a Thermal Mechanism and titanium plates")
     if "thermal_mechanism" not in pa:
         errors.append("the Precision Assembler's crafting recipe must hold a Thermal Mechanism (Thermal gate)")
     if "thermal_mechanism" not in vs:
