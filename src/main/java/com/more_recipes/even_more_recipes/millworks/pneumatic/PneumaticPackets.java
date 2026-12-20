@@ -96,7 +96,7 @@ public final class PneumaticPackets {
         TubeItem item = new TubeItem(packet.id(), packet.stack(), packet.route(), packet.origin(), packet.speed(), packet.d());
         context.enqueueWork(() -> {
             if (context.player().level() != null)
-                ClientFlights.sync(item, context.player().level().getGameTime());
+                ClientFlights.replace(item, context.player().level().getGameTime());
         });
     }
 

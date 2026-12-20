@@ -161,7 +161,8 @@ public final class PneumaticNetwork {
      * whether it carries the stack at all; a stack never runs more than {@code maxRun} parts after the source or the
      * last part that {@link PneumaticNodeBlockEntity#resetsRange() resets the range} (only the first, shortest way to
      * each part is tried). A fallback terminal ({@link PneumaticNodeBlockEntity#isFallback()}) is used only when no
-     * other terminal takes the stack (the nearest one). Ties go to the exit the part's round robin counter points at
+     * other terminal takes the stack (the nearest one). A terminal that {@link PneumaticNodeBlockEntity#passThrough() passes through} lets the search
+     * (and the stack) go on beyond it when it does not take the stack. Ties go to the exit the part's round robin counter points at
      * (the counters of the source and the junctions on the chosen route advance). Null when nothing takes the stack.
      */
     public Plan plan(Level level, PneumaticNodeBlockEntity source, ItemStack stack, int maxRun) {
@@ -197,7 +198,8 @@ public final class PneumaticNetwork {
                             fallbackAccepted = accepted;
                         }
                     }
-                    continue;
+                    if (found != null || !node.passThrough())
+                        continue;
                 }
                 from = Direction.from3DDataValue(via.get(key)).getOpposite();
             }

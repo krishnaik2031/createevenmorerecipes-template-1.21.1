@@ -3,6 +3,8 @@ package com.more_recipes.even_more_recipes.trolley;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.simibubi.create.content.logistics.box.PackageItem;
+
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -51,6 +53,30 @@ public class TrolleyItem extends Item {
 
     public static boolean isEmpty(ItemStack trolley) {
         return trolley.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().findAny().isEmpty();
+    }
+
+    /**
+     * Where the trolley is going: its name when it was renamed (an anvil), else the address of the first package in its
+     * cargo that has one; "" when it has none (it then goes to a plain Unload station).
+     */
+    public static String address(ItemStack trolley) {
+        String named = trolley.has(DataComponents.CUSTOM_NAME) ? trolley.getHoverName().getString().trim() : "";
+        if (!named.isEmpty())
+            return named;
+        for (ItemStack stack : cargo(trolley))
+            if (PackageItem.isPackage(stack) && !PackageItem.getAddress(stack).isBlank())
+                return PackageItem.getAddress(stack);
+        return "";
+    }
+
+    /** The address one cargo stack is going to: a package's own address, else the trolley's. */
+    public static String cargoAddress(ItemStack trolley, ItemStack cargo) {
+        if (PackageItem.isPackage(cargo)) {
+            String own = PackageItem.getAddress(cargo);
+            if (!own.isBlank())
+                return own;
+        }
+        return trolley.has(DataComponents.CUSTOM_NAME) ? trolley.getHoverName().getString().trim() : "";
     }
 
     /** Whether no slot has room for more (every slot holds a full stack). */
