@@ -182,6 +182,10 @@
     "createevenmorerecipes:fortified_steel_plating_slab",
     "createevenmorerecipes:carbon_steel_plating_slab",
     "createevenmorerecipes:cryosteel_plating_slab",
-    "createevenmorerecipes:ceramic_tile_slab"
+    "createevenmorerecipes:ceramic_tile_slab",
+    "createevenmorerecipes:thatch_slab",
+    "createevenmorerecipes:plywood_slab",
+    "createevenmorerecipes:ashlar_slab",
+    "createevenmorerecipes:ashlar_brick_slab"
   ]
 }

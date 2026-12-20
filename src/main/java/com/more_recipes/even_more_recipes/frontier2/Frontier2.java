@@ -6,6 +6,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.frontier2.fibre.Fibre;
 import com.more_recipes.even_more_recipes.frontier2.gear.Gear;
 import com.more_recipes.even_more_recipes.frontier2.textile.Textile;
+import com.more_recipes.even_more_recipes.frontier2.wood.Woodworks;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -25,6 +26,7 @@ public final class Frontier2 {
     public static void register(IEventBus modEventBus) {
         Textile.register(modEventBus); // chat 2
         Gear.register(modEventBus); // chat 3
+        Woodworks.register(modEventBus); // chat 4
     }
 
     public static void init() {
@@ -32,6 +34,7 @@ public final class Frontier2 {
         Fibre.init(); // chat 1
         Textile.init(); // chat 2
         Gear.init(); // chat 3
+        Woodworks.init(); // chat 4
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -40,12 +43,14 @@ public final class Frontier2 {
         Fibre.commonSetup(); // chat 1
         Textile.commonSetup(); // chat 2
         Gear.commonSetup(); // chat 3
+        Woodworks.commonSetup(); // chat 4
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         Fibre.registerCapabilities(event); // chat 1
         Textile.registerCapabilities(event); // chat 2
         Gear.registerCapabilities(event); // chat 3
+        Woodworks.registerCapabilities(event); // chat 4
     }
 
     public static List<ItemStack> tabItems() {
@@ -53,6 +58,7 @@ public final class Frontier2 {
         items.addAll(Fibre.tabItems()); // chat 1
         items.addAll(Textile.tabItems()); // chat 2
         items.addAll(Gear.tabItems()); // chat 3
+        items.addAll(Woodworks.tabItems()); // chat 4
         return items;
     }
 }
