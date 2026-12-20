@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
-/** JEI info pages for Logistics II chats 1 and 2. */
+/** JEI info pages for Logistics II chats 1 to 3. */
 public final class Logistics2Info {
 
     private Logistics2Info() {}
@@ -27,6 +27,9 @@ public final class Logistics2Info {
         addInfo(reg, Logistics2.ORDER_SLIP.get(), "createevenmorerecipes.info.logistics2.order_slip");
         addInfo(reg, Logistics2.ORDER_READER_ITEM.get(), "createevenmorerecipes.info.logistics2.order_reader");
         addInfo(reg, Logistics2.ORDER_REMOTE.get(), "createevenmorerecipes.info.logistics2.order_remote");
+        addInfo(reg, Logistics2.FLUID_PACKAGER_ITEM.get(), "createevenmorerecipes.info.logistics2.fluid_packager");
+        addInfo(reg, Logistics2.TANK_PORT_ITEM.get(), "createevenmorerecipes.info.logistics2.tank_port");
+        addInfo(reg, Logistics2.TANK_LEVEL_GAUGE_ITEM.get(), "createevenmorerecipes.info.logistics2.tank_level_gauge");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String key) {

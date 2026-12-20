@@ -1,12 +1,12 @@
 # Logistics II
 
-New logistics machines that plug into Create's package, Stock Link and chain conveyor systems (not more gauge tiers or faster packagers). Planned as 5 chats; this file grows with each. Existing systems: `logistics.md` (nodes, gauges, Compressed Packager/Frogport, Advanced logistics), `network.md` (Network tier). Generators: `tools/logistics2/gen_logistics2_chat1.py`, `gen_logistics2_chat2.py`.
+New logistics machines that plug into Create's package, Stock Link and chain conveyor systems (not more gauge tiers or faster packagers). Planned as 5 chats; this file grows with each. Existing systems: `logistics.md` (nodes, gauges, Compressed Packager/Frogport, Advanced logistics), `network.md` (Network tier). Generators: `tools/logistics2/gen_logistics2_chat1.py`, `gen_logistics2_chat2.py`, `gen_logistics2_chat3.py`.
 
 | Chat | Content | State |
 | :--- | :--- | :--- |
 | 1 (v1.0.78) | Priority Link, Reserve Link, Stock Sensor, Switch Node, Balancer Node, Sorting Manifold | built |
 | 2 (v1.0.79) | Address Relabeler, Package Scanner, Parcel Locker, Order Slip / Reader / Remote | built |
-| 3 | Fluid Packager and Unpacker (Canister packages), Tank Level Gauge, Network Monitor / Dispatch Core canister modes | planned |
+| 3 (v1.0.81) | Fluid Packager, Tank Port, Tank Level Gauge, Network Monitor Fluids mode, Dispatch Core / Stock Sensor fluid goals | built |
 | 4 | Pneumatic Package Tubes (Tube, Junction, Port, Booster; Cargo Tube) | planned |
 | 5 | Network Gateway, Package Cannon + Landing Net (stretch) | planned |
 
@@ -61,3 +61,29 @@ Gating: none of these needs a Thermal gate (brass, paper, a Package Filter, a Lo
 
 ### Tested
 A temporary game test (deleted; 12 game tests passed together with the smoke tests, also with `--sable`): `AddressRules` (capture, prefix, suffix, clear, glob match), relabeler (relabel, leave others, items pass, blank clears, full output refuses, no handler on the front), scanner (pulse, count, address, contents, lens, pulse end), locker (claim, address locked, owner only, destroy progress, outbound-only), slip encode (stack split, written slip), Reader (refuses non-slips, forwards a slip, failed order gives signal 1) and a stocked network (chest + Packager + Stock Link built in the test): the order made a package with the slip's address and took the items. Not tested in a client: models, textures and the locker's green partials (never checked by eye), the Remote's bank screen, the Stock Ticker "Configure" screen with a slip, the Package Filter screen on the new value boxes. No Ponder scenes for chat 1 or 2.
+
+
+## Chat 3
+
+Fluids travel as Fluid Canisters (`canister/`, `Canisters.FLUID_CONTENT`) inside ordinary packages; nothing new is added to the package system. Gating: none (gold / copper / Create parts and the Logistics Mechanism; no Bronze, Steel or Cast Iron). No mixins. Recipes (`recipe/crafting/logistics2/`): Fluid Packager = Compressed Packager + Fluid Tank + Spout + Logistics Mechanism; Tank Port = Packager + Item Drain + Fluid Pipe + Logistics Mechanism; Tank Level Gauge = Stock Link + Comparator + Fluid Valve + Copper Casing. Advancement `kinetic/liquid_logistics` (parent `parcel_service`).
+
+### Fluid Packager / Tank Port (`logistics2/fluid/`)
+- `CanisterPackagerBlockEntity extends CompressedPackagerBlockEntity` (so every widened Packager check, the Packager Drive and Create's renderer / visual apply; own BE types `FLUID_PACKAGER_BE`, `TANK_PORT_BE`). The tank is the block behind it (`FACING.getOpposite()`, `Capabilities.FluidHandler.BLOCK`; a Packager there is ignored). `CanisterPackagerBlock.getStateForPlacement` turns the back to a neighbour with a fluid handler.
+- A buffer of `BUFFER_SLOTS` = 18 empty canisters (slot limit 1, `"Canisters"` tag; dropped on break). `addBehaviours` swaps Create's `targetInventory` for `TankTarget`, whose `getInventory()` is the subclass's `canisterView()` while a tank is there (Production Port pattern). `addBehaviours` runs inside the super constructor: the buffer is created lazily.
+- `unwrapBox` override (both blocks): a package is taken only if every stack is a filled canister, all of one fluid, `tank.fill(total, SIMULATE)` takes all of it and the buffer has room for the empties; then it fills the tank, stores the empties and plays Create's unpack animation. Anything else is refused whole (as Create refuses a full inventory).
+- Fluid Packager: `FilledView` shows each buffered empty as the same canister filled with the tank's fluid (`drain(MAX, SIMULATE)`) while the tank still has a full canister's worth left after the earlier slots; cached per game tick and `bufferVersion`. Create's `attemptToSend` simulates the extract, checks `isSameItemSameComponents`, then extracts for real: that drains the tank and empties the buffer slot. So Stock Tickers list "Copper Canister (Water)" and orders, Order Slips, Production Port ingredients and the Dispatch Core all work unchanged. Item capability `BufferedHandler extends PackagerItemHandler` (slot 0 is Create's, slots 1-18 insert-only for empties; Frogports still see a `PackagerItemHandler`); right-click with an empty also adds one.
+- Tank Port: its view is the buffer of empties (extract only), so its network shows empties, not its tank. Every `SEND_INTERVAL` = 10 ticks, when idle with empties waiting and a sign address, it runs `attemptToSend(null)`, which packs the empties to the sign. Redstone `activate` is off.
+- `CanisterItem.getName` adds the fluid: "Copper Canister (Water)" (`createevenmorerecipes.canister.filled_name`), so the Stock Ticker search finds fluids by name.
+
+### Tank Level Gauge (`logistics2/fluid/TankLevelGauge*`)
+- Horizontal block placed on the side of a tank (clicked face; otherwise facing the player), tuned by `Freq` like the Stock Sensor (`LogisticallyLinkedBlockItem`). Value boxes: Order Slip filter (top), threshold (front, 1-19 steps = 5-95 %, default 25 %), `TankGaugeMode` (sides): Level (0-15 with the fill, at least 1 when not empty), Low (15 below), High (15 at or above). Signal on every side and to comparators; `POWERED` (lamp, light 5) = below the threshold.
+- Reads the tank every `READ_INTERVAL` = 10 ticks. With a slip, every `ORDER_INTERVAL` = 40 ticks, if tank + in transit is below the threshold and `MIN_GAP` = 200 ticks have passed, `OrderSlips.send(network, data, true, RESTOCK)`. In transit = canister capacity x min(ordered, network stock) for canister lines; it shrinks as the tank rises and is forgotten after `TRANSIT_EXPIRY` = 6000 ticks. Status (goggles): no tank / no slip / enough / ordered / not in stock.
+
+### Readouts
+- `TankDisplaySource` ("Tank Level", `display_source.tank_level`): fluid, amount / capacity mB and percent; bound to all three blocks (`TankReadout` interface).
+- Network Monitor mode 3 "Fluids in Canisters": buckets per fluid across the network's canisters (`CanisterStock.fluids`, largest first); the summary gained a "buckets of fluid in Canisters" line.
+- Dispatch Core: a filled canister as a goal is a fluid goal (`DispatchGoal.isFluid`, label "Water (buckets)"): its target is in buckets, it reads `CanisterStock.amountOf` and shows Satisfied or the new `Kind.LOW` (gold); it never starts ports (a fluid has no Production Port). Pair it with a Tank Level Gauge for refills.
+- Stock Sensor: a filled canister as the filter counts buckets of that fluid in the network's canisters.
+
+### Tested (chat 3)
+A temporary game test (deleted; 3 tests passed with the smoke tests) on a Steel Fluid Tank: Fluid Packager buffer (empties in, dirt refused), view (1 of 2 canisters ready at 1.5 canisters of water, named "Copper Canister (Water)"), a real extract drains the tank and empties a buffer slot, packages of dirt or lava (into water) refused, a canister package poured back; Tank Port packs the empties to its sign address; gauge defaults (25 %, Level), signal 1 at 10 % with the lamp lit, 15 when full. Not tested: the live order path from a Stock Ticker, the gauge's restock order, Display Sources, models and textures (never checked by eye). No Ponder.

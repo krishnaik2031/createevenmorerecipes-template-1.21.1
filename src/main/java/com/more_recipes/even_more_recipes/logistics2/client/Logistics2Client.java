@@ -4,6 +4,8 @@ import com.more_recipes.even_more_recipes.logistics2.Logistics2;
 import com.more_recipes.even_more_recipes.logistics2.locker.client.ParcelLockerPartials;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
+import com.simibubi.create.content.logistics.packager.PackagerRenderer;
+import com.simibubi.create.content.logistics.packager.PackagerVisual;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import com.simibubi.create.content.redstone.displayLink.LinkBulbRenderer;
 import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
@@ -25,6 +27,15 @@ public final class Logistics2Client {
             .factory(FrogportVisual::new)
             .skipVanillaRender(be -> false)
             .apply();
+        // Hatch and package of the two tank packagers, as for the Production Port.
+        SimpleBlockEntityVisualizer.builder(Logistics2.FLUID_PACKAGER_BE.get())
+            .factory(PackagerVisual::new)
+            .skipVanillaRender(be -> false)
+            .apply();
+        SimpleBlockEntityVisualizer.builder(Logistics2.TANK_PORT_BE.get())
+            .factory(PackagerVisual::new)
+            .skipVanillaRender(be -> false)
+            .apply();
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -39,6 +50,9 @@ public final class Logistics2Client {
         event.registerBlockEntityRenderer(Logistics2.PACKAGE_SCANNER_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(Logistics2.ORDER_READER_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(Logistics2.PARCEL_LOCKER_BE.get(), FrogportRenderer::new);
+        event.registerBlockEntityRenderer(Logistics2.FLUID_PACKAGER_BE.get(), PackagerRenderer::new);
+        event.registerBlockEntityRenderer(Logistics2.TANK_PORT_BE.get(), PackagerRenderer::new);
+        event.registerBlockEntityRenderer(Logistics2.TANK_LEVEL_GAUGE_BE.get(), SmartBlockEntityRenderer::new);
     }
 
     private Logistics2Client() {}

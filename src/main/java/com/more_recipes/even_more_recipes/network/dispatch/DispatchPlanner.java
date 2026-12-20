@@ -53,7 +53,7 @@ public final class DispatchPlanner<K> {
         List<Need<K>> needs();
     }
 
-    public enum Kind { SATISFIED, PRODUCING, MISSING, NO_PORT }
+    public enum Kind { SATISFIED, PRODUCING, MISSING, NO_PORT, LOW }
 
     /** {@code ports}: ports given crafts for this goal, sub-goals included. {@code missing}: the item short, when MISSING. */
     public record Result<K>(Kind kind, int stock, int ports, @Nullable K missing) {}
