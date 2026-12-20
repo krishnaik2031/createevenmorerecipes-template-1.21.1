@@ -190,6 +190,7 @@ public class CreateEvenMoreRecipesClient {
         ParallelClient.registerRenderers(event);
         AdvancedLogisticsClient.registerRenderers(event);
         NetworkClient.registerRenderers(event);
+        com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.registerRenderers(event);
         KineticClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);

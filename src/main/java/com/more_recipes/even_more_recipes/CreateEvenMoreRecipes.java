@@ -743,6 +743,8 @@ public class CreateEvenMoreRecipes {
         LogisticsNodes.register(modEventBus);
         // Network tier (Network Mechanism): loading the class adds its blocks, items and block entities
         NetworkTier.register(modEventBus);
+        // Logistics II: Priority / Reserve Link, Stock Sensor, Sorting Manifold; loading the class registers them
+        com.more_recipes.even_more_recipes.logistics2.Logistics2.register(modEventBus);
         com.more_recipes.even_more_recipes.smart_pump.SmartPumps.register(modEventBus); // Smart Mechanical Pump
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
@@ -858,6 +860,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.commonSetup();
             com.more_recipes.even_more_recipes.quartz.ender.Ender.commonSetup(); // Q9 Ender
             NetworkTier.commonSetup();
+            com.more_recipes.even_more_recipes.logistics2.Logistics2.commonSetup();
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.commonSetup(); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
             KineticTier.commonSetup();
@@ -906,6 +909,7 @@ public class CreateEvenMoreRecipes {
         Canisters.registerCapabilities(event);
         ParallelMachines.registerCapabilities(event);
         NetworkTier.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.logistics2.Logistics2.registerCapabilities(event);
         KineticTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.registerCapabilities(event);
@@ -1103,6 +1107,7 @@ public class CreateEvenMoreRecipes {
             out.accept(LogisticsNodes.FILTER);
             AdvancedLogistics.tabItems().forEach(out);
             NetworkTier.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.logistics2.Logistics2.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(out); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
             KineticTier.tabItems().forEach(out);

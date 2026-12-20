@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.advanced_gauge.AdvancedFactoryGauge;
+import com.more_recipes.even_more_recipes.logistics2.Logistics2;
 import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.simibubi.create.content.logistics.packager.PackagerBlock;
 
@@ -31,7 +32,9 @@ public abstract class PackagerBlockMixin {
                                                     InteractionHand hand, BlockHitResult hitResult,
                                                     CallbackInfoReturnable<ItemInteractionResult> cir) {
         if (stack.is(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_ITEM.get()) || stack.is(NetworkTier.CARGO_FROGPORT_ITEM.get())
-            || stack.is(CreateEvenMoreRecipes.PACKAGER_DRIVE_ITEM.get()) || AdvancedFactoryGauge.isTieredItem(stack))
+            || stack.is(CreateEvenMoreRecipes.PACKAGER_DRIVE_ITEM.get()) || AdvancedFactoryGauge.isTieredItem(stack)
+            // Priority and Reserve Links, like Create's Stock Link, only while the packager has no link yet.
+            || Logistics2.isRankedLinkItem(stack) && !(state.hasProperty(PackagerBlock.LINKED) && state.getValue(PackagerBlock.LINKED)))
             cir.setReturnValue(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
     }
 }
