@@ -7,6 +7,16 @@ import com.more_recipes.even_more_recipes.advanced_logistics.TooltipBlockItem;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonLight;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonTowerBlock;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonTowerBlockEntity;
+import com.more_recipes.even_more_recipes.indlog.freight.ContainerPackagerBlock;
+import com.more_recipes.even_more_recipes.indlog.freight.ContainerPackagerBlockEntity;
+import com.more_recipes.even_more_recipes.indlog.freight.FreightFrogportBlock;
+import com.more_recipes.even_more_recipes.indlog.freight.FreightFrogportBlockEntity;
+import com.more_recipes.even_more_recipes.indlog.freight.FreightPostboxBlock;
+import com.more_recipes.even_more_recipes.indlog.freight.FreightPostboxBlockEntity;
+import com.more_recipes.even_more_recipes.indlog.freight.PalletItem;
+import com.more_recipes.even_more_recipes.indlog.freight.PalletWrapperBlock;
+import com.more_recipes.even_more_recipes.indlog.freight.PalletWrapperBlockEntity;
+import com.more_recipes.even_more_recipes.indlog.freight.FreightContainerItem;
 import com.more_recipes.even_more_recipes.indlog.feeder.FluidProductionPortBlock;
 import com.more_recipes.even_more_recipes.indlog.feeder.FluidProductionPortBlockEntity;
 import com.more_recipes.even_more_recipes.indlog.feeder.LineFeederBlock;
@@ -19,11 +29,16 @@ import com.more_recipes.even_more_recipes.indlog.planner.ProductionPlannerBlockE
 import com.more_recipes.even_more_recipes.indlog.shift.ShiftTimerBlock;
 import com.more_recipes.even_more_recipes.indlog.shift.ShiftTimerBlockEntity;
 import com.more_recipes.even_more_recipes.indlog.shift.ShiftTimerDisplaySource;
+import com.more_recipes.even_more_recipes.network.crate.CargoPackagerBlockEntity;
+import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
 import com.more_recipes.even_more_recipes.network.port.ProductionPortBlockEntity;
+import com.more_recipes.even_more_recipes.network.postbox.CargoPostboxBlockEntity;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.registry.CreateRegistries;
+import com.simibubi.create.content.logistics.packagePort.PackagePortItem;
 import com.simibubi.create.content.logistics.packagerLink.LogisticallyLinkedBlockItem;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -40,7 +55,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Industrial Logistics (see {@code guide/systems/industrial-logistics.md}): demand-driven industry on top of the
  * Network tier. Chat 1: Line Feeder, Fluid Production Port, Production Planner, Line Efficiency Meter, Andon Tower,
- * Shift Timer. Its own holder so the shared files only carry one-line hooks ({@link #register}, {@link #commonSetup},
+ * Shift Timer. Chat 2: Freight Container, Container Packager, Freight Frogport / Postbox, Pallet, Pallet Wrapper.
+ * Its own holder so the shared files only carry one-line hooks ({@link #register}, {@link #commonSetup},
  * {@link #registerCapabilities}, {@link #tabItems}).
  */
 public final class IndLog {
@@ -133,6 +149,66 @@ public final class IndLog {
                 (pos, state) -> new ShiftTimerBlockEntity(IndLog.SHIFT_TIMER_BE.get(), pos, state),
                 SHIFT_TIMER.get()).build(null));
 
+    // --- Chat 2: freight (heavy packages above the Cargo Crate; see freight/ and network/crate/CargoCrates) ---
+
+    public static final DeferredItem<FreightContainerItem> FREIGHT_CONTAINER = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "freight_container", FreightContainerItem::new, new Item.Properties().stacksTo(1));
+
+    public static final DeferredItem<PalletItem> PALLET = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "pallet", PalletItem::new, new Item.Properties().stacksTo(1));
+
+    // Container Packager: packs 81 stacks into a Freight Container.
+    public static final DeferredBlock<ContainerPackagerBlock> CONTAINER_PACKAGER = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "container_packager", ContainerPackagerBlock::new, packager(MapColor.COLOR_ORANGE));
+
+    public static final DeferredItem<BlockItem> CONTAINER_PACKAGER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CONTAINER_PACKAGER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ContainerPackagerBlockEntity>> CONTAINER_PACKAGER_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("container_packager",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new ContainerPackagerBlockEntity(IndLog.CONTAINER_PACKAGER_BE.get(), pos, state),
+                CONTAINER_PACKAGER.get()).build(null));
+
+    // Pallet Wrapper: wraps one item type at a time into a 108-slot Pallet.
+    public static final DeferredBlock<PalletWrapperBlock> PALLET_WRAPPER = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "pallet_wrapper", PalletWrapperBlock::new, packager(MapColor.COLOR_BROWN));
+
+    public static final DeferredItem<BlockItem> PALLET_WRAPPER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(PALLET_WRAPPER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PalletWrapperBlockEntity>> PALLET_WRAPPER_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("pallet_wrapper",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new PalletWrapperBlockEntity(IndLog.PALLET_WRAPPER_BE.get(), pos, state),
+                PALLET_WRAPPER.get()).build(null));
+
+    // Freight Frogport: a Cargo Frogport that also holds freight, 32 blocks reach, 3x throw.
+    public static final DeferredBlock<FreightFrogportBlock> FREIGHT_FROGPORT = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "freight_frogport", FreightFrogportBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.NETHERITE_BLOCK));
+
+    public static final DeferredItem<PackagePortItem> FREIGHT_FROGPORT_ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "freight_frogport", props -> new PackagePortItem(FREIGHT_FROGPORT.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FreightFrogportBlockEntity>> FREIGHT_FROGPORT_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("freight_frogport",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new FreightFrogportBlockEntity(IndLog.FREIGHT_FROGPORT_BE.get(), pos, state),
+                FREIGHT_FROGPORT.get()).build(null));
+
+    // Freight Postbox: a Cargo Postbox whose station port also takes freight.
+    public static final DeferredBlock<FreightPostboxBlock> FREIGHT_POSTBOX = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "freight_postbox", FreightPostboxBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_WOOD).mapColor(MapColor.COLOR_ORANGE));
+
+    public static final DeferredItem<PackagePortItem> FREIGHT_POSTBOX_ITEM = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "freight_postbox", props -> new PackagePortItem(FREIGHT_POSTBOX.get(), props));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FreightPostboxBlockEntity>> FREIGHT_POSTBOX_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("freight_postbox",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new FreightPostboxBlockEntity(IndLog.FREIGHT_POSTBOX_BE.get(), pos, state),
+                FREIGHT_POSTBOX.get()).build(null));
+
     public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
         DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
 
@@ -160,10 +236,15 @@ public final class IndLog {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         ProductionPortBlockEntity.registerPortCapabilities(event, LINE_FEEDER_BE.get());
         ProductionPortBlockEntity.registerPortCapabilities(event, FLUID_PRODUCTION_PORT_BE.get());
+        CargoPackagerBlockEntity.registerCargoCapabilities(event, CONTAINER_PACKAGER_BE.get());
+        CargoPackagerBlockEntity.registerCargoCapabilities(event, PALLET_WRAPPER_BE.get());
+        CargoFrogportBlockEntity.registerCargoCapabilities(event, FREIGHT_FROGPORT_BE.get());
+        CargoPostboxBlockEntity.registerCargoCapabilities(event, FREIGHT_POSTBOX_BE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(LINE_FEEDER_ITEM, FLUID_PRODUCTION_PORT_ITEM, PRODUCTION_PLANNER_ITEM, LINE_METER_ITEM,
-            ANDON_TOWER_ITEM, SHIFT_TIMER_ITEM);
+            ANDON_TOWER_ITEM, SHIFT_TIMER_ITEM, CONTAINER_PACKAGER_ITEM, PALLET_WRAPPER_ITEM, FREIGHT_FROGPORT_ITEM,
+            FREIGHT_POSTBOX_ITEM);
     }
 }

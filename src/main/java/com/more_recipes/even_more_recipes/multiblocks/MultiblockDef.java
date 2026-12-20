@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * All 29 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium and Blazesteel.
+ * All 33 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium, Carbon Steel and Blazesteel.
  * Each definition gives its distinct 3D silhouette dimensions, passive wall block id, minimum wall count,
  * and processing/storage/generator role.
  */
@@ -98,6 +98,17 @@ public enum MultiblockDef {
         3, 4, 3, "plasma_vitrifier_casing", 22, 180, 0, true, false, false, false,
         "Plasma-arc crucible melting Slag and Metallic Sludge into inert Slag Glass and Slag Gravel; returns no metal at all."),
 
+    // Tier 4b — Carbon Steel (More Multiblocks chat 5)
+    CEMENTATION_HALL("cementation_hall", "Cementation Hall", GrandTier.CARBON_STEEL,
+        3, 3, 7, "cementation_hall_casing", 30, 300, 0, true, false, false, false,
+        "Long Superheated hall packing Degassed Steel Billets in Coke or Carbon Black into Blister Steel Bars, one bar per billet."),
+    ARGON_ANNEALING_HALL("argon_annealing_hall", "Argon Annealing Hall", GrandTier.CARBON_STEEL,
+        5, 4, 7, "annealing_hall_casing", 48, 160, 40, true, true, false, false,
+        "Heated shaft-driven hall quenching Blister Steel Bars into Carbon Steel and annealing Spring Steel under Argon, strictly 1:1."),
+    HOT_ISOSTATIC_PRESS("hot_isostatic_press", "Hot Isostatic Press", GrandTier.CARBON_STEEL,
+        3, 5, 3, "isostatic_press_casing", 24, 220, 56, true, true, false, false,
+        "Argon-filled pressure vessel batch-forging Titanium, Hardened Steel Gears and nitrided blanks at Superheated, 1:1 with the single machines."),
+
     // Tier 5 — Blazesteel & Endgame
     ROTARY_FUSION_KILN("rotary_fusion_kiln", "Rotary Fusion Kiln", GrandTier.BLAZESTEEL,
         5, 4, 9, "fusion_sinter_casing", 52, 160, 64, true, true, false, false,
@@ -107,7 +118,10 @@ public enum MultiblockDef {
         "Long casing hall converting Steam and Superheated Steam into massive Stress Units."),
     DEEP_CORE_RIG("deep_core_rig", "Deep-Core Material Silo", GrandTier.BLAZESTEEL,
         5, 9, 5, "derrick_steel_frame", 48, 200, 96, false, true, false, false,
-        "Steel derrick rig consuming Drill Heads, Coolant, and heavy SU for deep rock, slag, brine, and crude (0 metal mult).");
+        "Steel derrick rig consuming Drill Heads, Coolant, and heavy SU for deep rock, slag, brine, and crude (0 metal mult)."),
+    SOLAR_SALT_TOWER("solar_salt_tower", "Solar Salt Tower", GrandTier.BLAZESTEEL,
+        5, 8, 5, "heliostat_tower_casing", 44, 200, 0, false, false, false, false,
+        "Heliostat tower that only works in open daylight: Water and Molten Salt become Superheated Steam for the Turbine Hall (never Ultra heat).");
 
     public final String id;
     public final String displayName;
@@ -143,6 +157,11 @@ public enum MultiblockDef {
         this.storageOnly = storageOnly;
         this.generator = generator;
         this.summary = summary;
+    }
+
+    /** The Solar Salt Tower only runs while the sky is open and it is daytime (checked by the controller once a second). */
+    public boolean requiresSun() {
+        return this == SOLAR_SALT_TOWER;
     }
 
     /** True when a Smokestack column on top of the shell speeds the structure up (the combustion and kiln structures). */
