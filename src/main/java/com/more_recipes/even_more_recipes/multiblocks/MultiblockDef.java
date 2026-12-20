@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * All 24 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium and Blazesteel.
+ * All 29 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium and Blazesteel.
  * Each definition gives its distinct 3D silhouette dimensions, passive wall block id, minimum wall count,
  * and processing/storage/generator role.
  */
@@ -71,6 +71,12 @@ public enum MultiblockDef {
     WASTEWATER_BASIN("wastewater_basin", "Biological Wastewater Basin", GrandTier.STEEL,
         5, 2, 7, "cooling_concrete_shell", 30, 180, 16, false, true, false, false,
         "Sunken aerated basin converting Sewage, Black Liquor, and Acid Mine Drainage into Water, Sludge, and Biogas."),
+    DESALINATION_PLANT("desalination_plant", "Desalination Plant", GrandTier.STEEL,
+        5, 3, 5, "desalination_casing", 28, 140, 24, false, true, false, false,
+        "Pumped membrane and flash-boil hall splitting Seawater and Brine into Water and Salt, at exactly the Osmosis and Evaporator ratios."),
+    POLYMERIZATION_REACTOR("polymerization_reactor", "Polymerization Reactor", GrandTier.STEEL,
+        3, 5, 3, "polymer_reactor_casing", 24, 160, 0, true, false, false, false,
+        "Tall heated reactor turning Ethylene or Naphtha into Polyethylene Pellets, Plastic Sheet and PVC Resin in bulk."),
 
     // Tier 4 — Titanium (High Tech)
     AIR_SEPARATION_PLANT("air_separation_plant", "Cryogenic Air Separation Plant", GrandTier.TITANIUM,
@@ -82,6 +88,15 @@ public enum MultiblockDef {
     PRESSURE_AUTOCLAVE_VAT("pressure_autoclave_vat", "Pressure Autoclave Vat", GrandTier.TITANIUM,
         3, 5, 3, "vacuum_vessel_casing", 24, 140, 40, true, false, false, false,
         "Thick-walled Titanium vessel for high-pressure leaching, curing, vulcanizing, and nitriding at scale."),
+    AMMONIA_LOOP("ammonia_loop", "Ammonia Loop", GrandTier.TITANIUM,
+        3, 6, 3, "synthesis_loop_casing", 28, 200, 0, true, false, false, false,
+        "Superheated Haber loop turning Liquid Nitrogen from the Air Separation Plant and Crude Hydrogen into Ammonia."),
+    CLEANROOM_FAB("cleanroom_fab", "Cleanroom Fab", GrandTier.TITANIUM,
+        5, 4, 5, "cleanroom_panel", 40, 100, 32, false, true, false, false,
+        "Sealed assembly hall fabricating Precision, Logistics and Thermal Mechanisms 1:1 from the same parts as the Mechanism Fabricator."),
+    PLASMA_VITRIFIER("plasma_vitrifier", "Plasma Vitrifier", GrandTier.TITANIUM,
+        3, 4, 3, "plasma_vitrifier_casing", 22, 180, 0, true, false, false, false,
+        "Plasma-arc crucible melting Slag and Metallic Sludge into inert Slag Glass and Slag Gravel; returns no metal at all."),
 
     // Tier 5 — Blazesteel & Endgame
     ROTARY_FUSION_KILN("rotary_fusion_kiln", "Rotary Fusion Kiln", GrandTier.BLAZESTEEL,
