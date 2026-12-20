@@ -1,5 +1,8 @@
 {
   "values": [
+    "createevenmorerecipes:brass_chestplate",
+    "createevenmorerecipes:calloy_chestplate",
+    "createevenmorerecipes:galvanized_iron_chestplate",
     "createevenmorerecipes:hardened_leather_chestplate"
   ]
 }
