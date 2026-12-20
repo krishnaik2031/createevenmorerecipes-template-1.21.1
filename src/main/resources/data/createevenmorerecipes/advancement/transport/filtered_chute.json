@@ -25,7 +25,8 @@
               "createevenmorerecipes:cast_iron_filtered_chute",
               "createevenmorerecipes:steel_filtered_chute",
               "createevenmorerecipes:titanium_filtered_chute",
-              "createevenmorerecipes:blazesteel_filtered_chute"
+              "createevenmorerecipes:blazesteel_filtered_chute",
+              "createevenmorerecipes:cryosteel_filtered_chute"
             ]
           }
         ]

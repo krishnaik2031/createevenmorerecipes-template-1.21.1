@@ -7,6 +7,7 @@
     "#c:piston_rings/steel",
     "#c:piston_rings/stainless_steel",
     "#c:piston_rings/titanium",
-    "#c:piston_rings/carbon_steel"
+    "#c:piston_rings/carbon_steel",
+    "#c:piston_rings/cryosteel"
   ]
 }

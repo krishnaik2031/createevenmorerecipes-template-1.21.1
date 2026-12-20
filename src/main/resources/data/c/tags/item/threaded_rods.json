@@ -7,6 +7,7 @@
     "#c:threaded_rods/steel",
     "#c:threaded_rods/stainless_steel",
     "#c:threaded_rods/titanium",
-    "#c:threaded_rods/carbon_steel"
+    "#c:threaded_rods/carbon_steel",
+    "#c:threaded_rods/cryosteel"
   ]
 }

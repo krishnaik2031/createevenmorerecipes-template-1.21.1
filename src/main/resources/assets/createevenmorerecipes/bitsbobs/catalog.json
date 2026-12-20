@@ -18,7 +18,8 @@
         "createevenmorerecipes:gated/plates/steel",
         "createevenmorerecipes:gated/plates/stainless_steel",
         "createevenmorerecipes:gated/plates/titanium",
-        "createevenmorerecipes:gated/plates/carbon_steel"
+        "createevenmorerecipes:gated/plates/carbon_steel",
+        "createevenmorerecipes:gated/plates/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_washer",
@@ -28,7 +29,8 @@
         "createevenmorerecipes:steel_washer",
         "createevenmorerecipes:stainless_steel_washer",
         "createevenmorerecipes:titanium_washer",
-        "createevenmorerecipes:carbon_steel_washer"
+        "createevenmorerecipes:carbon_steel_washer",
+        "createevenmorerecipes:cryosteel_washer"
       ]
     },
     {
@@ -49,7 +51,8 @@
         "createevenmorerecipes:gated/plates/steel",
         "createevenmorerecipes:gated/plates/stainless_steel",
         "createevenmorerecipes:gated/plates/titanium",
-        "createevenmorerecipes:gated/plates/carbon_steel"
+        "createevenmorerecipes:gated/plates/carbon_steel",
+        "createevenmorerecipes:gated/plates/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_lock_washer",
@@ -59,7 +62,8 @@
         "createevenmorerecipes:steel_lock_washer",
         "createevenmorerecipes:stainless_steel_lock_washer",
         "createevenmorerecipes:titanium_lock_washer",
-        "createevenmorerecipes:carbon_steel_lock_washer"
+        "createevenmorerecipes:carbon_steel_lock_washer",
+        "createevenmorerecipes:cryosteel_lock_washer"
       ]
     },
     {
@@ -80,7 +84,8 @@
         "createevenmorerecipes:gated/plates/steel",
         "createevenmorerecipes:gated/plates/stainless_steel",
         "createevenmorerecipes:gated/plates/titanium",
-        "createevenmorerecipes:gated/plates/carbon_steel"
+        "createevenmorerecipes:gated/plates/carbon_steel",
+        "createevenmorerecipes:gated/plates/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_shim",
@@ -90,7 +95,8 @@
         "createevenmorerecipes:steel_shim",
         "createevenmorerecipes:stainless_steel_shim",
         "createevenmorerecipes:titanium_shim",
-        "createevenmorerecipes:carbon_steel_shim"
+        "createevenmorerecipes:carbon_steel_shim",
+        "createevenmorerecipes:cryosteel_shim"
       ]
     },
     {
@@ -111,7 +117,8 @@
         "createevenmorerecipes:gated/plates/steel",
         "createevenmorerecipes:gated/plates/stainless_steel",
         "createevenmorerecipes:gated/plates/titanium",
-        "createevenmorerecipes:gated/plates/carbon_steel"
+        "createevenmorerecipes:gated/plates/carbon_steel",
+        "createevenmorerecipes:gated/plates/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_circlip",
@@ -121,7 +128,8 @@
         "createevenmorerecipes:steel_circlip",
         "createevenmorerecipes:stainless_steel_circlip",
         "createevenmorerecipes:titanium_circlip",
-        "createevenmorerecipes:carbon_steel_circlip"
+        "createevenmorerecipes:carbon_steel_circlip",
+        "createevenmorerecipes:cryosteel_circlip"
       ]
     },
     {
@@ -142,7 +150,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_screw",
@@ -152,7 +161,8 @@
         "createevenmorerecipes:steel_screw",
         "createevenmorerecipes:stainless_steel_screw",
         "createevenmorerecipes:titanium_screw",
-        "createevenmorerecipes:carbon_steel_screw"
+        "createevenmorerecipes:carbon_steel_screw",
+        "createevenmorerecipes:cryosteel_screw"
       ]
     },
     {
@@ -173,7 +183,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_hex_nut",
@@ -183,7 +194,8 @@
         "createevenmorerecipes:steel_hex_nut",
         "createevenmorerecipes:stainless_steel_hex_nut",
         "createevenmorerecipes:titanium_hex_nut",
-        "createevenmorerecipes:carbon_steel_hex_nut"
+        "createevenmorerecipes:carbon_steel_hex_nut",
+        "createevenmorerecipes:cryosteel_hex_nut"
       ]
     },
     {
@@ -204,7 +216,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_blind_rivet",
@@ -214,7 +227,8 @@
         "createevenmorerecipes:steel_blind_rivet",
         "createevenmorerecipes:stainless_steel_blind_rivet",
         "createevenmorerecipes:titanium_blind_rivet",
-        "createevenmorerecipes:carbon_steel_blind_rivet"
+        "createevenmorerecipes:carbon_steel_blind_rivet",
+        "createevenmorerecipes:cryosteel_blind_rivet"
       ]
     },
     {
@@ -235,7 +249,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_ferrule",
@@ -245,7 +260,8 @@
         "createevenmorerecipes:steel_ferrule",
         "createevenmorerecipes:stainless_steel_ferrule",
         "createevenmorerecipes:titanium_ferrule",
-        "createevenmorerecipes:carbon_steel_ferrule"
+        "createevenmorerecipes:carbon_steel_ferrule",
+        "createevenmorerecipes:cryosteel_ferrule"
       ]
     },
     {
@@ -266,7 +282,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_stud",
@@ -276,7 +293,8 @@
         "createevenmorerecipes:steel_stud",
         "createevenmorerecipes:stainless_steel_stud",
         "createevenmorerecipes:titanium_stud",
-        "createevenmorerecipes:carbon_steel_stud"
+        "createevenmorerecipes:carbon_steel_stud",
+        "createevenmorerecipes:cryosteel_stud"
       ]
     },
     {
@@ -297,7 +315,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_threaded_rod",
@@ -307,7 +326,8 @@
         "createevenmorerecipes:steel_threaded_rod",
         "createevenmorerecipes:stainless_steel_threaded_rod",
         "createevenmorerecipes:titanium_threaded_rod",
-        "createevenmorerecipes:carbon_steel_threaded_rod"
+        "createevenmorerecipes:carbon_steel_threaded_rod",
+        "createevenmorerecipes:cryosteel_threaded_rod"
       ]
     },
     {
@@ -328,7 +348,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_staple",
@@ -338,7 +359,8 @@
         "createevenmorerecipes:steel_staple",
         "createevenmorerecipes:stainless_steel_staple",
         "createevenmorerecipes:titanium_staple",
-        "createevenmorerecipes:carbon_steel_staple"
+        "createevenmorerecipes:carbon_steel_staple",
+        "createevenmorerecipes:cryosteel_staple"
       ]
     },
     {
@@ -359,7 +381,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_cotter_pin",
@@ -369,7 +392,8 @@
         "createevenmorerecipes:steel_cotter_pin",
         "createevenmorerecipes:stainless_steel_cotter_pin",
         "createevenmorerecipes:titanium_cotter_pin",
-        "createevenmorerecipes:carbon_steel_cotter_pin"
+        "createevenmorerecipes:carbon_steel_cotter_pin",
+        "createevenmorerecipes:cryosteel_cotter_pin"
       ]
     },
     {
@@ -390,7 +414,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_hook_and_eye",
@@ -400,7 +425,8 @@
         "createevenmorerecipes:steel_hook_and_eye",
         "createevenmorerecipes:stainless_steel_hook_and_eye",
         "createevenmorerecipes:titanium_hook_and_eye",
-        "createevenmorerecipes:carbon_steel_hook_and_eye"
+        "createevenmorerecipes:carbon_steel_hook_and_eye",
+        "createevenmorerecipes:cryosteel_hook_and_eye"
       ]
     },
     {
@@ -421,7 +447,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_bevel_gear",
@@ -431,7 +458,8 @@
         "createevenmorerecipes:steel_bevel_gear",
         "createevenmorerecipes:stainless_steel_bevel_gear",
         "createevenmorerecipes:titanium_bevel_gear",
-        "createevenmorerecipes:carbon_steel_bevel_gear"
+        "createevenmorerecipes:carbon_steel_bevel_gear",
+        "createevenmorerecipes:cryosteel_bevel_gear"
       ]
     },
     {
@@ -452,7 +480,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_worm_gear",
@@ -462,7 +491,8 @@
         "createevenmorerecipes:steel_worm_gear",
         "createevenmorerecipes:stainless_steel_worm_gear",
         "createevenmorerecipes:titanium_worm_gear",
-        "createevenmorerecipes:carbon_steel_worm_gear"
+        "createevenmorerecipes:carbon_steel_worm_gear",
+        "createevenmorerecipes:cryosteel_worm_gear"
       ]
     },
     {
@@ -483,7 +513,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_helical_gear",
@@ -493,7 +524,8 @@
         "createevenmorerecipes:steel_helical_gear",
         "createevenmorerecipes:stainless_steel_helical_gear",
         "createevenmorerecipes:titanium_helical_gear",
-        "createevenmorerecipes:carbon_steel_helical_gear"
+        "createevenmorerecipes:carbon_steel_helical_gear",
+        "createevenmorerecipes:cryosteel_helical_gear"
       ]
     },
     {
@@ -514,7 +546,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_rack",
@@ -524,7 +557,8 @@
         "createevenmorerecipes:steel_rack",
         "createevenmorerecipes:stainless_steel_rack",
         "createevenmorerecipes:titanium_rack",
-        "createevenmorerecipes:carbon_steel_rack"
+        "createevenmorerecipes:carbon_steel_rack",
+        "createevenmorerecipes:cryosteel_rack"
       ]
     },
     {
@@ -545,7 +579,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_sprocket",
@@ -555,7 +590,8 @@
         "createevenmorerecipes:steel_sprocket",
         "createevenmorerecipes:stainless_steel_sprocket",
         "createevenmorerecipes:titanium_sprocket",
-        "createevenmorerecipes:carbon_steel_sprocket"
+        "createevenmorerecipes:carbon_steel_sprocket",
+        "createevenmorerecipes:cryosteel_sprocket"
       ]
     },
     {
@@ -576,7 +612,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_piston_ring",
@@ -586,7 +623,8 @@
         "createevenmorerecipes:steel_piston_ring",
         "createevenmorerecipes:stainless_steel_piston_ring",
         "createevenmorerecipes:titanium_piston_ring",
-        "createevenmorerecipes:carbon_steel_piston_ring"
+        "createevenmorerecipes:carbon_steel_piston_ring",
+        "createevenmorerecipes:cryosteel_piston_ring"
       ]
     },
     {
@@ -607,7 +645,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_collar",
@@ -617,7 +656,8 @@
         "createevenmorerecipes:steel_collar",
         "createevenmorerecipes:stainless_steel_collar",
         "createevenmorerecipes:titanium_collar",
-        "createevenmorerecipes:carbon_steel_collar"
+        "createevenmorerecipes:carbon_steel_collar",
+        "createevenmorerecipes:cryosteel_collar"
       ]
     },
     {
@@ -638,7 +678,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_roller_bearing",
@@ -648,7 +689,8 @@
         "createevenmorerecipes:steel_roller_bearing",
         "createevenmorerecipes:stainless_steel_roller_bearing",
         "createevenmorerecipes:titanium_roller_bearing",
-        "createevenmorerecipes:carbon_steel_roller_bearing"
+        "createevenmorerecipes:carbon_steel_roller_bearing",
+        "createevenmorerecipes:cryosteel_roller_bearing"
       ]
     },
     {
@@ -669,7 +711,8 @@
         "createevenmorerecipes:gated/ingots/steel",
         "createevenmorerecipes:gated/ingots/stainless_steel",
         "createevenmorerecipes:gated/ingots/titanium",
-        "createevenmorerecipes:gated/ingots/carbon_steel"
+        "createevenmorerecipes:gated/ingots/carbon_steel",
+        "createevenmorerecipes:gated/ingots/cryosteel"
       ],
       "parts": [
         "createevenmorerecipes:iron_thrust_bearing",
@@ -679,7 +722,8 @@
         "createevenmorerecipes:steel_thrust_bearing",
         "createevenmorerecipes:stainless_steel_thrust_bearing",
         "createevenmorerecipes:titanium_thrust_bearing",
-        "createevenmorerecipes:carbon_steel_thrust_bearing"
+        "createevenmorerecipes:carbon_steel_thrust_bearing",
+        "createevenmorerecipes:cryosteel_thrust_bearing"
       ]
     },
     {

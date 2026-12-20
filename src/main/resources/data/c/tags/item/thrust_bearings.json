@@ -7,6 +7,7 @@
     "#c:thrust_bearings/steel",
     "#c:thrust_bearings/stainless_steel",
     "#c:thrust_bearings/titanium",
-    "#c:thrust_bearings/carbon_steel"
+    "#c:thrust_bearings/carbon_steel",
+    "#c:thrust_bearings/cryosteel"
   ]
 }

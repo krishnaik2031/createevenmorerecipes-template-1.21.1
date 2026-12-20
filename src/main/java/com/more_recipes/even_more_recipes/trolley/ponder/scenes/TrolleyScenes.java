@@ -33,7 +33,7 @@ public final class TrolleyScenes {
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         helper.forComponents(id("overhead_rail"), id("bronze_overhead_rail"), id("steel_overhead_rail"),
-                id("titanium_overhead_rail"), id("blazesteel_overhead_rail"), id("trolley"), id("express_trolley"),
+                id("titanium_overhead_rail"), id("blazesteel_overhead_rail"), id("cryosteel_overhead_rail"), id("trolley"), id("express_trolley"),
                 id("cargo_crate_trolley"), id("compressed_trolley"), id("trolley_depot"), id("drive_wheel"))
             .addStoryBoard("trolley/overhead_line", TrolleyScenes::overheadLine, AllCreatePonderTags.LOGISTICS, TROLLEYS);
         helper.forComponents(id("loading_station"), id("addressed_station"), id("package_stop"), id("trolley_buffer"))

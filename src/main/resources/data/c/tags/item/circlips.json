@@ -7,6 +7,7 @@
     "#c:circlips/steel",
     "#c:circlips/stainless_steel",
     "#c:circlips/titanium",
-    "#c:circlips/carbon_steel"
+    "#c:circlips/carbon_steel",
+    "#c:circlips/cryosteel"
   ]
 }
