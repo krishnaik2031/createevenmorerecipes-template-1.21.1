@@ -11,6 +11,9 @@
     "createevenmorerecipes:damascus_katana",
     "createevenmorerecipes:forge_war_hammer",
     "createevenmorerecipes:chain_whip",
-    "createevenmorerecipes:masterwork_carbide_saber"
+    "createevenmorerecipes:masterwork_carbide_saber",
+    "createevenmorerecipes:galvanized_iron_sword",
+    "createevenmorerecipes:brass_sword",
+    "createevenmorerecipes:calloy_sword"
   ]
 }
