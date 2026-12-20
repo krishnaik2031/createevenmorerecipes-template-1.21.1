@@ -9,6 +9,7 @@ Argument: `<plan> [N]` (e.g. `logistics-2 5`). No plan: take the one in `MEMORY.
 
 - Read `memory/<plan>-plan.md` and its `MEMORY.md` line: the chat's features, the user decisions, the VERIFY items, the model + effort suggested.
 - `git log --oneline -n 8; git status --short | head; git worktree list; grep -n '^mod_version' gradle.properties`. All earlier chats of the plan must be merged into `main`; if not, stop and say which one is missing. If you are already in the chat's worktree or branch, do not create another.
+- Never `cat` a whole guide or Java file (a guide is 4k+ tokens): `guide_section.py` for guide sections, `java_outline.py` plus a line range for Java.
 - `python3 tools/ctx.py <block / system names of this chat> --head <guide>` and `guide_section.py` for the sections it needs; the system's guide `guide/systems/<name>.md` holds what earlier chats built (reuse their base classes, generators and patterns; do not redo them).
 - Model: if the plan suggests a different model or effort than this session runs, say so in one line and let the user switch (you cannot); do not stall on it.
 

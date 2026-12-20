@@ -1,7 +1,5 @@
 package com.more_recipes.even_more_recipes.thermal;
 
-import java.util.List;
-
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.thermal.controller.BurnerControllerBlock;
 import com.more_recipes.even_more_recipes.thermal.controller.BurnerControllerBlockEntity;
@@ -21,7 +19,6 @@ import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -137,9 +134,4 @@ public final class Thermal {
 
     /** Called from the mod constructor: loading the class adds the items and block to our registers. */
     public static void init() {}
-
-    public static List<ItemStack> tabItems() {
-        return List.of(FORGED_BRONZE_SHEET.toStack(), FORGED_BRONZE_SHEET_BLOCK_ITEM.toStack(),
-            THERMAL_MECHANISM.toStack());
-    }
 }
