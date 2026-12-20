@@ -249,6 +249,38 @@ public final class NailGuns {
     }
 
     /**
+     * Pays {@code blocks} blocks of glue from an item handler plus carried {@code credit} (the Fastener Deployer on a
+     * contraption): bolts first, whole fasteners only. Returns the credit left over, or -1 when the handler is short
+     * (nothing is taken then).
+     */
+    public static int payFrom(net.neoforged.neoforge.items.IItemHandler inv, int credit, int blocks) {
+        int needed = blocks - credit;
+        if (needed <= 0)
+            return credit - blocks;
+        List<Item> items = fasteners();
+        int[] take = new int[3];
+        for (int i = 0; i < 3 && needed > 0; i++) {
+            int have = 0;
+            for (int slot = 0; slot < inv.getSlots(); slot++)
+                if (inv.getStackInSlot(slot).is(items.get(i)))
+                    have += inv.getStackInSlot(slot).getCount();
+            take[i] = Math.min(have, (needed + PAYS[i] - 1) / PAYS[i]);
+            needed -= take[i] * PAYS[i];
+        }
+        if (needed > 0)
+            return -1;
+        int gained = 0;
+        for (int i = 0; i < 3; i++) {
+            if (take[i] <= 0)
+                continue;
+            Item item = items.get(i);
+            int taken = com.simibubi.create.foundation.item.ItemHelper.extract(inv, stack -> stack.is(item), take[i], false).getCount();
+            gained += taken * PAYS[i];
+        }
+        return Math.max(-1, credit + gained - blocks);
+    }
+
+    /**
      * Tops the gun's credit up to the 64 maximum from a block's inventory (the Bits & Bobs Parts Hopper and Parts Cabinet):
      * bolts first, whole fasteners only. Returns the credit gained.
      */

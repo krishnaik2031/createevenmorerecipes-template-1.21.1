@@ -34,6 +34,17 @@
     "createevenmorerecipes:kitting_bench",
     "createevenmorerecipes:plating_barrel",
     "createevenmorerecipes:parts_hopper",
-    "createevenmorerecipes:parts_cabinet"
+    "createevenmorerecipes:parts_cabinet",
+    "createevenmorerecipes:riveting_station",
+    "createevenmorerecipes:worm_drive",
+    "createevenmorerecipes:screw_jack",
+    "createevenmorerecipes:fastener_deployer",
+    "createevenmorerecipes:compressed_washer_punch",
+    "createevenmorerecipes:compressed_cold_header",
+    "createevenmorerecipes:compressed_thread_roller",
+    "createevenmorerecipes:compressed_wire_former",
+    "createevenmorerecipes:compressed_gear_shaper",
+    "createevenmorerecipes:compressed_ring_roller",
+    "createevenmorerecipes:compressed_bearing_assembler"
   ]
 }

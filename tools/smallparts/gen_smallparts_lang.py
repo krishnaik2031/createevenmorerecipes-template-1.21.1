@@ -84,7 +84,13 @@ MACHINE_TEXT.update({
         adv_title="Zinc Coating", adv_desc="Place a Plating Barrel. A thin layer of zinc keeps the rust away",
         info="The Plating Barrel tumbles eight parts of one form in a zinc bath and gives back the same eight parts marked as plated (they glint). It takes one Zinc Nugget a run and works on ferrules, collars, washers, lock washers, screws, hex nuts, blind rivets and studs in iron, brass, cast iron, steel and carbon steel (stainless steel, bronze and titanium resist corrosion already). A plated Ferrule or Collar right-clicked on a pipe, pump, valve or tank armours that block against corrosion for good, until the block breaks; any corrosion it already has is cleared. Plated parts work in every recipe the plain ones do. It is a Steel machine and needs a Thermal Mechanism, a Heavy Seal Pack and a Heavy Fastener Pack to build. Turn it from below (6 SU per RPM)."),
 })
-TITLES = {"punching": "Punching", "cold_heading": "Cold Heading", "thread_rolling": "Thread Rolling", "wire_forming": "Wire Forming",
+MACHINE_TEXT["riveting_station"] = dict(
+    summary="Rivets steel plates and parts into _Riveted Tank Plates_ and _Reinforced Frames_, the heavy components of the Bits & Bobs drives.",
+    cond="When turned from below (_8 SU_ per RPM)",
+    beh="Four input slots hold the plates and parts of one recipe. Set the _filter_ on top to pick the product.",
+    adv_title="Rivet Fever", adv_desc="Place a Riveting Station. Plates and rivets in, armour plating out",
+    info="The Riveting Station takes steel plates and parts in its four input slots and rivets them together: 4 Steel Plates and 8 Steel Blind Rivets make 4 Riveted Tank Plates; 4 each of Steel Threaded Rod, Stud, Hex Nut and Collar make 1 Reinforced Frame. Both are components, not parts: nothing turns them back into metal. They go into the Compressed twins of the Bits & Bobs machines, the Screw Jack and the Fastener Deployer. It is a Steel machine and needs a Thermal Mechanism, a Heavy Fastener Pack and a Mechanical Press to build. Turn it from below (8 SU per RPM).")
+TITLES = {"riveting": "Riveting", "punching": "Punching", "cold_heading": "Cold Heading", "thread_rolling": "Thread Rolling", "wire_forming": "Wire Forming",
           "gear_shaping": "Gear Shaping", "ring_rolling": "Ring Rolling", "bearing_assembly": "Bearing Assembly",
           "micro_moulding": "Micro Moulding", "kitting": "Kitting", "plating": "Plating"}
 

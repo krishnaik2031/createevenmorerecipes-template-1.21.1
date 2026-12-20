@@ -163,6 +163,29 @@ PLATING_BATCH = 8
 KEG_METALS = ["iron", "steel"]
 
 
+# ---- chat 4 ------------------------------------------------------------------------------------------------------------
+# The Riveting Station (shared BitsMachine classes, 4 input slots like the Kitting Bench) and what it makes. Inputs are
+# explicit gated tags (a plate or part form, count); results are components, not small parts (in no hardware tag).
+MACHINES += [
+    dict(id="riveting_station", type="riveting", name="Riveting Station", target=None, input="parts", time=80, stress=8),
+]
+RIVETED = [
+    dict(id="riveted_tank_plate", name="Riveted Tank Plate", time=80, count=4,
+         inputs=[("plates", 4), ("blind_rivets", 8)],
+         look="a dark grey steel plate seen face-on with a row of round rivet heads along every edge"),
+    dict(id="reinforced_frame", name="Reinforced Frame", time=120, count=1,
+         inputs=[("threaded_rods", 4), ("studs", 4), ("hex_nuts", 4), ("collars", 4)],
+         look="a square steel frame of four bars with a stud and a nut in every corner"),
+]
+
+# Compressed twins (`compressed_<id>`) of the seven form machines: same recipes, 2x speed, 8x stress, batches of 16 runs
+# and 12 output slots (Java: `BitsBobs.TWIN_BASES`).
+TWIN_BASES = ["washer_punch", "cold_header", "thread_roller", "wire_former", "gear_shaper", "ring_roller", "bearing_assembler"]
+
+# Drives (blocks, not Workshop machines): Worm Drive, Screw Jack, Fastener Deployer (Java: `BitsDrives`).
+DRIVES = ["worm_drive", "screw_jack", "fastener_deployer"]
+
+
 def metal_by_id(mid):
     return next(m for m in METALS if m["id"] == mid)
 

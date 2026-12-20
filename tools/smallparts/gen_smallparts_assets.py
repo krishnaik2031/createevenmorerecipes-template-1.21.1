@@ -33,6 +33,8 @@ LOOK = {
     "micro_moulder": ("create:block/brass_casing", MOD + ":block/stainless_steel_sheet_block", "cam"),
     "kitting_bench": ("create:block/brass_casing", MOD + ":block/brass_sheet_block", "carousel"),
     "plating_barrel": (MOD + ":block/cast_iron_casing", MOD + ":block/copper_sheet_block", "ring"),
+    # chat 4
+    "riveting_station": (MOD + ":block/steel_casing", MOD + ":block/steel_sheet_block", "cam"),
 }
 
 

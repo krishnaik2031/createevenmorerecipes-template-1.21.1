@@ -103,6 +103,8 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.tacz.armory.ponder.ArmoryPonderScenes.register(helper);
         // The Hardware update's scenes (same plugin)
         com.more_recipes.even_more_recipes.hardware.ponder.HardwarePonderScenes.register(helper);
+        // The Bits & Bobs update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.bitsbobs.ponder.BitsBobsPonderScenes.register(helper);
         // The Foundry update's scenes (same plugin)
         com.more_recipes.even_more_recipes.foundry.ponder.FoundryPonderScenes.register(helper);
         // The Frontier update's scenes (same plugin)

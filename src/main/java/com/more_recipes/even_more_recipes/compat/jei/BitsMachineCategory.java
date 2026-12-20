@@ -43,9 +43,13 @@ public class BitsMachineCategory extends CreateRecipeCategory<BitsRecipe> {
     public static CreateRecipeCategory<BitsRecipe> create(String machineId, String typeName) {
         var machine = BitsBobs.MACHINES.get(machineId);
         var type = BitsBobs.recipeTypeOf(machineId);
-        return new CreateRecipeCategory.Builder<BitsRecipe>(BitsRecipe.class)
+        var builder = new CreateRecipeCategory.Builder<BitsRecipe>(BitsRecipe.class)
             .addTypedRecipes(type)
-            .catalyst(machine.block()::get)
+            .catalyst(machine.block()::get);
+        var twin = BitsBobs.MACHINES.get("compressed_" + machineId);
+        if (twin != null)
+            builder.catalyst(twin.block()::get);
+        return builder
             .itemIcon(machine.block().get())
             .emptyBackground(178, 78)
             .build(FabricationJEI.id(typeName), info -> new BitsMachineCategory(info, machineId));

@@ -38,7 +38,9 @@ NO_CHANGE = {
 
 # Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b; every Industry IV
 # chat that adds a Compressed twin lists it here until its Supercompressed sibling lands (the Steel twins landed in Industry IV chat 8). Delete a name here when its sibling lands.
-PENDING = set()
+PENDING = {"compressed_" + base for base in (
+    # Bits & Bobs chat 4: the seven Compressed form machines; Supercompressed twins are a possible follow-up.
+    "washer_punch", "cold_header", "thread_roller", "wire_former", "gear_shaper", "ring_roller", "bearing_assembler")}
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")
