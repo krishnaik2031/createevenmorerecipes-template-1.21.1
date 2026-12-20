@@ -77,8 +77,11 @@ public final class PneumaticNetwork {
         LongOpenHashSet seen = new LongOpenHashSet();
         queue.add(start);
         seen.add(start.asLong());
-        if (level.getBlockState(start).getBlock() instanceof PneumaticBlock<?> startBlock)
+        int lane = 0;
+        if (level.getBlockState(start).getBlock() instanceof PneumaticBlock<?> startBlock) {
             network.maxInFlight = startBlock.maxInFlight();
+            lane = startBlock.lane();
+        }
         while (!queue.isEmpty() && network.connections.size() < MAX_NODES) {
             BlockPos pos = queue.poll();
             PneumaticNodeBlockEntity node = PneumaticNodeBlockEntity.at(level, pos);
@@ -94,13 +97,14 @@ public final class PneumaticNetwork {
                     continue;
                 if (!PneumaticBlock.connected(state, dir)) {
                     // An open end next to a fan: the fan powers the network when it blows into it.
-                    if (level.getBlockEntity(next) instanceof EncasedFanBlockEntity)
+                    if (lane != PneumaticBlock.TROLLEY_LANE && level.getBlockEntity(next) instanceof EncasedFanBlockEntity)
                         network.fans.add(new FanSource(next, dir.getOpposite()));
                     continue;
                 }
                 BlockState nextState = level.getBlockState(next);
-                if (nextState.getBlock() instanceof AirCompressorBlock) {
-                    network.compressors.add(next.asLong());
+                if (nextState.getBlock() instanceof AirCompressorBlock compressor) {
+                    if (compressor.powersLane(lane))
+                        network.compressors.add(next.asLong());
                 } else if (nextState.getBlock() instanceof PneumaticBlock<?> && PneumaticBlock.connected(nextState, dir.getOpposite())) {
                     mask |= 1 << dir.get3DDataValue();
                     if (seen.add(next.asLong())) {

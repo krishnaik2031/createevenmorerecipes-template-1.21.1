@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.TubeItem;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.ClientFlights;
+import com.more_recipes.even_more_recipes.trolley.TrolleyItem;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -72,7 +73,11 @@ public final class PneumaticsClient {
                 continue;
             ms.pushPose();
             ms.translate(at.x - camera.x, at.y - camera.y, at.z - camera.z);
-            if (PackageItem.isPackage(flight.item().stack)) {
+            if (flight.item().stack.getItem() instanceof TrolleyItem) {
+                // Trolleys hang from the rail: drawn lower, along the way they travel.
+                ms.translate(0, -0.3, 0);
+                ms.mulPose(Axis.YP.rotationDegrees(heading(flight.item(), d)));
+            } else if (PackageItem.isPackage(flight.item().stack)) {
                 // Packages (Logistics II package tubes) ride upright at box size, turned the way they travel.
                 ms.mulPose(Axis.YP.rotationDegrees(heading(flight.item(), d)));
                 ms.scale(0.6f, 0.6f, 0.6f);

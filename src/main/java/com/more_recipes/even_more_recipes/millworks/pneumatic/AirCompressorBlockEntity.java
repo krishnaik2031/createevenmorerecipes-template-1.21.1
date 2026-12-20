@@ -35,7 +35,20 @@ public class AirCompressorBlockEntity extends KineticBlockEntity implements IHav
     /** Blocks per tick this compressor gives the tubes in front of it. */
     public float provided() {
         float rpm = Math.abs(getSpeed());
-        return rpm < MIN_RPM ? 0 : Math.min(MAX_SPEED, rpm / RPM_PER_SPEED);
+        return rpm < minRpm() ? 0 : Math.min(maxSpeed(), rpm / rpmPerSpeed());
+    }
+
+    /** Slowest RPM that gives any speed (the trolley Drive Wheel changes these three). */
+    protected float minRpm() {
+        return MIN_RPM;
+    }
+
+    protected float rpmPerSpeed() {
+        return RPM_PER_SPEED;
+    }
+
+    protected float maxSpeed() {
+        return MAX_SPEED;
     }
 
     @Override
@@ -91,7 +104,7 @@ public class AirCompressorBlockEntity extends KineticBlockEntity implements IHav
             netFlight, netMax)).withStyle(ChatFormatting.GRAY));
         if (provided() <= 0)
             tooltip.add(Component.literal("    ").append(Component.translatable(
-                "createevenmorerecipes.millworks.air_compressor.too_slow", (int) MIN_RPM)).withStyle(ChatFormatting.GOLD));
+                "createevenmorerecipes.millworks.air_compressor.too_slow", (int) minRpm())).withStyle(ChatFormatting.GOLD));
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }

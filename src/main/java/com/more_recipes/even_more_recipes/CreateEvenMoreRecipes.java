@@ -745,6 +745,8 @@ public class CreateEvenMoreRecipes {
         NetworkTier.register(modEventBus);
         // Logistics II: Priority / Reserve Link, Stock Sensor, Sorting Manifold; loading the class registers them
         com.more_recipes.even_more_recipes.logistics2.Logistics2.register(modEventBus);
+        // Overhead Trolleys (trolley rails on the Pneumatic Tube engine): loading the class registers the blocks, items and block entities
+        com.more_recipes.even_more_recipes.trolley.Trolleys.init();
         com.more_recipes.even_more_recipes.smart_pump.SmartPumps.register(modEventBus); // Smart Mechanical Pump
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
@@ -861,6 +863,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.ender.Ender.commonSetup(); // Q9 Ender
             NetworkTier.commonSetup();
             com.more_recipes.even_more_recipes.logistics2.Logistics2.commonSetup();
+            com.more_recipes.even_more_recipes.trolley.Trolleys.commonSetup();
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.commonSetup(); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
             KineticTier.commonSetup();
@@ -1108,6 +1111,7 @@ public class CreateEvenMoreRecipes {
             AdvancedLogistics.tabItems().forEach(out);
             NetworkTier.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.logistics2.Logistics2.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.trolley.Trolleys.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(out); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
             KineticTier.tabItems().forEach(out);
