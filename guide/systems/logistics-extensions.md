@@ -1,0 +1,37 @@
+# Logistics Extensions
+
+Passive plates that bolt onto a vault, a Stock Link or a Factory Gauge and change what it does (plan memory `logistics-extensions-plan`, 6 chats; chat 1 built the framework and the vault extensions). Package `logext/` (holder `LogExt`, vault parts in `logext/vault/`), generator `tools/logext/gen_logext.py`, mixin `ItemVaultBlockEntityMixin`, JEI `compat/jei/LogExtInfo`. No shaft, no stress, no RPM: unlike the machine `extension/` framework this one has no stages.
+
+## Framework (chat 1)
+- `LogExtKind` (VAULT / LINK / GAUGE): `isHostBlock(state)` (placement), `isHost(be)`, `hostAt(level, pos, towards)`, `acceptsFace` (always true so far), `hasHost`. Host classes: Create's `ItemVaultBlock(Entity)` (so every tier vault and the Locked Vault), `PackagerLinkBlock(Entity)` (Priority / Reserve Links), `FactoryPanelBlock(Entity)` (Advanced / Parallel gauges). LINK and GAUGE are declared but nothing uses them until chats 3 and 4.
+- `LogExtBlock` (a plate, whole host face, 3 deep, `FACING` = towards the host like the machine extensions; placement prefers the clicked block, then any host touching the spot, else unattached) and `LogExtLockBlock` (adds `POWERED`, set from `hasNeighborSignal`). One `BlockEntityType` per block, registered by `LogExt.add(id, kind, lock, factory)`.
+- `LogExtBlockEntity` (SmartBlockEntity + goggles): finds the host with `hostAt`, `resolve(host)` turns it into the thing it registers on (a vault's controller), `attach` / `detach` hooks. The lookup is cached and refreshed on neighbour change, on the first ticks and every 20 ticks (staggered by position): no area scan. `readout()` feeds the generic Display Source (`LogExtDisplaySource`, "On: host" plus the readout), `addDetails` the goggles, `comparatorSignal()` the block's own comparator.
+- Not done: goggles on the host itself ("Extension: ..."); the extension's own goggles show the host and the reading instead.
+
+## Vault extensions (`logext/vault/`)
+- How it hooks in: `ItemVaultBlockEntityMixin` (MixinExtras, remap false) implements `VaultExtHolder` (a `VaultExt` per controller block entity holding the attached extensions), wraps `new VersionedInventoryWrapper(...)` in `initCapability` so the multiblock's combined inventory goes through `LogExtVaultInv` (inside Create's version wrapper, so `instanceof VersionedInventoryWrapper` and the version counter keep working; tier vaults and the Locked Vault share the code), and wraps `ItemStackHandler.serializeNBT` / `deserializeNBT` in `write` / `read` for `VaultInvIO`. `ItemVaultBlockEntityAccessor.itemCapability` lets `VaultExt.changed()` bump the version when an extension comes, goes or switches (a Packager that waits for a change looks again).
+- `VaultExtBlockEntity` (base): registers with the controller's `VaultExt` on attach; hooks `stackMultiplier()`, `isFilter()` / `filterAccepts(stack)`, `locks()`. `VaultExt` combines them: best Stack wins, filters are a union (none or an empty one = accept everything), any powered lock locks.
+- `LogExtVaultInv`: insert refused when the filter says no; with a Stack multiplier the insert is done by hand (limit = item max x multiplier, items with max 1 stay single; a slot already above the limit takes nothing more but keeps its items); extract returns empty while locked; `getSlotLimit` x multiplier. Only the capability is wrapped: dropping contents, wrenching and merging see the real handlers.
+- Counts past 99: Minecraft's item codec only writes 1 to 99 (`ItemStack.CODEC`), so `VaultInvIO` saves a stack above 99 with count 99 plus a `BigCount` int and puts it back after loading (checked by a temporary game test: 256 survives a save/load). Handlers without such a stack use the normal NeoForge save.
+
+| Block | id | What | Numbers |
+| --- | --- | --- | --- |
+| Vault Stack I / II / III | `vault_stack_i/ii/iii` | slots hold x2 / x4 / x8 of the item's stack size | `VaultStackBlockEntity.MULTIPLIERS` |
+| Vault Filter | `vault_filter` | ghost filter slot (Create's `FilteringBehaviour` on the plate's outer face): the vault only takes in what passes | empty = everything, several = union |
+| Vault Lock | `vault_lock` | powered = nothing can be taken out (the block state `powered` shows a closed padlock) | any vault |
+| Vault Magnet I / II / III | `vault_magnet_i/ii/iii` | takes item entities within 3 / 5 / 8 blocks into the vault, `SableCompat` for positions | scan every 10 ticks, 8 entities, nearest first |
+| Vault Ledger | `vault_ledger` | counts the vault every 20 ticks: top 8 kinds (`VaultLedgerDisplaySource`, a `ValueListDisplaySource`), fill % (goggles), comparator = fill against the Stack's real slot size | synced only when it changes |
+
+`VaultDisplaySource` (the plain vault source) counts a Stack's bigger slots as full only when really full.
+
+## Recipes, gating and assets
+- Every block: Logistics Mechanism + Brass Casing + one more (barrel, Filter, iron bars + redstone, ender pearl + iron ingot, comparator + electron tube). Stack II / Magnet II add `gated/plates/steel` x2 and the previous tier; III adds `gated/plates/titanium` x2 (and an Ender Eye for the Magnet). No Thermal Mechanism on a base block (the plates carry the Thermal gate for the upper tiers).
+- Assets, recipes (`recipe/crafting/logext/`), loot, the `advancement/logext/` tab (root, Deep Pockets, Keyholder, Spring Cleaning, Counting the Stock; all inventory-based), pickaxe tag entries and the lang block come from `tools/logext/gen_logext.py`. Textures are a framed 16x16 plate with a symbol and tier pips; `models/block/logext/block.json` is the shared plate model (host to the north); item models are the front texture as a flat icon.
+- Hand-copied numbers (lang, JEI `info.logext.*`): stack x2 / x4 / x8, magnet radius 3 / 5 / 8 (every 10 ticks, 8 items), ledger 8 rows every 20 ticks. Change them with the Java constants.
+
+## Not verified in a client
+Plate models and textures, the filter ghost slot's position on the plate, goggles text, the Display Link readouts and the advancement toasts were never seen by eye. Tested without a client: a temporary game test (deleted) placed a Create vault, a Vault Stack II (256 per slot, swords single, 256 saved and loaded, overfull slot refuses after removal), a Filter (iron yes, cobblestone no), a Lock (powered holds, removed lets go), a Magnet II and a Ledger (gold ingots collected and listed).
+Comparator edge: Create's own vault comparator (`ItemHelper.calcRedstoneFromInventory`) caps each slot at the item's normal stack size, so a Stack-extended vault reads full as soon as every slot has 64; use a Vault Ledger for the real fill.
+
+## Later chats (plan memory)
+Chat 2 vault extras (Label, Void, Tidy, Ejector, Overflow stretch, Extension Copier), chat 3 Stock Link extensions, chat 4 Factory Gauge extensions (Opus), chat 5 cross-host + Compressed Hub, chat 6 polish + Ponder.

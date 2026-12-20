@@ -4,6 +4,7 @@ How to use the guides without reading them whole: find a topic with `python3 too
 
 Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_more_recipes/`; each guide lists its mixins):
 
+- `logistics-extensions.md`: Logistics Extensions: passive plates for vaults, Stock Links and Factory Gauges (`logext/`; chat 1: framework + Vault Stack, Filter, Lock, Magnet, Ledger; `ItemVaultBlockEntityMixin`)
 - `extensions.md`: Extensions: the Fan Extension's framework for other hosts (Press, Mixer, Millstone, Deployer, Saw/Drill, Crushing Wheel, Arm, Pump, Burner Bellows, Crafter and Workshop Machine Extensions, the Compressed Extension, Extension Clutch and Gauge; boost inside the Maintenance speed cap; `extension/`)
 - `fan.md`: Fan Extension, Nozzles, Bulk Sweetening/Growing/Sanding/Melting/Fluxing (`fan_extension/`, `nozzle/`, `sweetening/`, `growing/`, `sanding/`, `bulk_processing/`)
 - `fluids-and-metals.md`: fluid tiers, Bronze/Steel, Blazesteel, Canisters, Extreme Blaze Burner, Smart Pump (`tiered_fluids/`, `blazesteel/`, `canister/`, `extreme_burner/`, `smart_pump/`)
