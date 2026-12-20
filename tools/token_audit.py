@@ -124,6 +124,7 @@ COVER = [  # (path regex, what already covers it)
     (r"guide/.*\.md$", "tools/guide_find.py / guide_section.py"),
     (r"/tags/.*\.json$", "tools/tag_find.py / tag_add.py"),
     (r"\.java$", "tools/java_outline.py (read a line range)"),
+    (r"(^|/)tools/.*\.py$", "tools/py_outline.py (outline, then read a line range)"),
     (r"/ponder/.*\.java$", "tools/java_outline.py; scenes are generated/lang via gen_ponder_lang.py"),
 ]
 
