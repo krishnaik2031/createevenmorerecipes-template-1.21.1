@@ -122,7 +122,7 @@ public final class MetalDecorSet<S extends EncasedShaftBlock, C extends EncasedC
     }
 
     /** A block entity type whose factory needs the type itself (resolved lazily through the holder). */
-    private static <T extends KineticBlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> beType(
+    static <T extends KineticBlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> beType(
             String name, Supplier<? extends Block> block, BeFactory<T> factory) {
         var ref = new AtomicReference<DeferredHolder<BlockEntityType<?>, BlockEntityType<T>>>();
         var holder = CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.<BlockEntityType<T>>register(name,
@@ -132,7 +132,7 @@ public final class MetalDecorSet<S extends EncasedShaftBlock, C extends EncasedC
     }
 
     @FunctionalInterface
-    private interface BeFactory<T extends KineticBlockEntity> {
+    interface BeFactory<T extends KineticBlockEntity> {
         T create(BlockEntityType<T> type, BlockPos pos, BlockState state);
     }
 
