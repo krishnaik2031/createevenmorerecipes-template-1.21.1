@@ -2,8 +2,9 @@
 """Measure where tokens go in this repo (stdlib only; backs the /optimize skill, token area).
 
 Usage (repo root):
-    python3 tools/token_audit.py [context|files|guides|sessions|batching|all] [-n N] [--sessions K]
+    python3 tools/token_audit.py [context|files|guides|sessions|batching|window|all] [-n N] [--sessions K]
     python3 tools/token_audit.py batching [--since ISO_DATETIME] [--before K] [--sessions K]
+    python3 tools/token_audit.py window [--sessions K]
 
     context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings
     files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
@@ -18,7 +19,11 @@ Usage (repo root):
               "Batch calls" reminder) vs from then on; tool calls per request, requests per session, mergeable runs, the
               tools most often called alone, ctx.py use, sessions that open with serial lookups, and a verdict against
               the recorded baseline (92% single-call / 7% multi-call, 53 requests per session)
-    all       everything (default; does not include batching, which sessions already summarises)
+    window    auto-compact window per model: peak context per session (p50/p90/p95/max) from the last K transcripts (default
+              300), the `autoCompactWindow` set in settings (per model, else top-level, else the ~400k auto default), how
+              many sessions came within 10% of it, what each candidate window (250k-450k) would touch and save (an upper
+              bound: assumes a restart at ~80k), and a suggestion near p95. Read-only: never edits settings
+    all       everything (default; does not include batching, which sessions already summarises, nor window)
 
 Token counts are estimates: bytes / 4 (code and JSON run closer to 3.5, prose to 4.5). Good enough to rank, not to bill.
 """
@@ -661,9 +666,103 @@ def audit_sessions(n, k):
             print(f"    {fmt(t):>7} {c:>3}x  {key}")
 
 
+COMPACT_AUTO = 400_000  # documented default window on native 1M models (compacts near 367k)
+COMPACT_RESTART = 80_000  # assumed context right after a compaction (summary + always-loaded context)
+COMPACT_CANDIDATES = (250_000, 300_000, 350_000, 400_000, 450_000)
+
+
+def compact_settings():
+    """(top-level autoCompactWindow or None, {model: autoCompactWindow}) from ~/.claude and the repo's .claude settings files."""
+    top, per = None, {}
+    for f in [HOME / ".claude" / "settings.json", ROOT / ".claude" / "settings.json", ROOT / ".claude" / "settings.local.json"]:
+        try:
+            j = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(j.get("autoCompactWindow"), int):
+            top = j["autoCompactWindow"]
+        for m, v in (j.get("modelSettings") or {}).items():
+            if isinstance(v, dict) and isinstance(v.get("autoCompactWindow"), int):
+                per[m] = v["autoCompactWindow"]
+    return top, per
+
+
+def quantile(xs, q):
+    return xs[max(0, min(len(xs) - 1, int(round(q * (len(xs) - 1)))))]
+
+
+def audit_window(k):
+    section(f"AUTO-COMPACT WINDOW (last {k} sessions of this project)")
+    d = project_memory_dir()
+    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)[:k]
+    if not files:
+        print("  no transcripts found at", d)
+        return
+    peaks = defaultdict(list)  # model -> peak context of each session
+    turns = defaultdict(list)  # model -> context of every request
+    for f in files:
+        seen, pk = set(), {}
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                msg = o.get("message")
+                if o.get("type") != "assistant" or o.get("isSidechain") or not isinstance(msg, dict) or not msg.get("usage"):
+                    continue
+                m = str(msg.get("model", ""))
+                mid = msg.get("id")
+                if not m.startswith("claude") or (mid is not None and mid in seen):
+                    continue  # one request is one id (a transcript line per content block repeats the usage)
+                seen.add(mid)
+                u = msg["usage"]
+                c = u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
+                pk[m] = max(pk.get(m, 0), c)
+                turns[m].append(c)
+        for m, c in pk.items():
+            peaks[m].append(c)
+    top, per = compact_settings()
+    print("  Peak context of a session = the most tokens one request carried (a session that compacted peaks near its window).")
+    print(f"  Set in settings: top-level {fmt(top) if top else 'none'}; per model "
+          + (", ".join(f"{m} {fmt(v)}" for m, v in sorted(per.items())) or "none") + f". Default when unset: auto, about {fmt(COMPACT_AUTO)}.")
+    for m, ps in sorted(peaks.items(), key=lambda kv: -len(kv[1])):
+        if len(ps) < 5:
+            continue
+        ps = sorted(ps)
+        win = per.get(m, top)
+        eff = win or COMPACT_AUTO
+        hit = sum(1 for p in ps if p >= 0.9 * eff)
+        p95 = quantile(ps, 0.95)
+        print(f"\n  {m}: {len(ps)} sessions; peak p50 {fmt(quantile(ps, .5))}, p90 {fmt(quantile(ps, .9))}, p95 {fmt(p95)}, max {fmt(ps[-1])}")
+        print(f"    window now: {fmt(win) if win else 'auto (~' + fmt(COMPACT_AUTO) + ')'}; {hit} sessions ({100 * hit // len(ps)}%) came within 10% of it")
+        reads = sum(turns[m])
+        print("    candidate window: sessions it touches, upper-bound cache-read saving (restart at ~" + fmt(COMPACT_RESTART) + ")")
+        for w in COMPACT_CANDIDATES:
+            n = sum(1 for p in ps if p > w)
+            sav = sum(c - COMPACT_RESTART for c in turns[m] if c > w)
+            print(f"      {fmt(w):>6}: {n:>3} sessions ({100 * n // len(ps)}%), {100 * sav // max(reads, 1)}% of this model's context reads")
+        sug = max(150_000, int(round(p95 / 50_000)) * 50_000)
+        share = 100 * hit // len(ps)
+        at_stake = 100 * sum(c - COMPACT_RESTART for c in turns[m] if c > sug) // max(reads, 1)
+        if share > 25 or share < 5:
+            how = "reached by " + (f"{share}% of sessions" if share else "almost no session")
+            if at_stake < 3:
+                print(f"    verdict: window {how}, but under 3% of reads sit above {fmt(sug)} (p95 rounded to 50k): nothing at stake, leave it.")
+            else:
+                if sug > eff:
+                    print(f"    verdict: window {how}; raising it to about {fmt(sug)} (p95 rounded to 50k) would keep more context per session"
+                          " (costs more cache reads, loses less detail).")
+                else:
+                    print(f"    verdict: window {how}; consider lowering it to about {fmt(sug)} (p95 rounded to 50k, up to ~{at_stake}% of"
+                          " reads). Trade-off: compacting mid-feature loses exact file contents.")
+        else:
+            print(f"    verdict: window reached by {share}% of sessions: fine (p95 suggests about {fmt(sug)}); no change needed.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "batching", "all"])
+    ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "batching", "window", "all"])
     ap.add_argument("-n", type=int, default=12, help="rows per list")
     ap.add_argument("--sessions", type=int, default=12, help="transcripts to scan (batching: cap on sessions after --since, default 200)")
     ap.add_argument("--since", help="batching: split moment, UTC ISO (default: when tools/ctx.py was added)")
@@ -679,6 +778,8 @@ def main():
         audit_sessions(a.n, a.sessions)
     if a.what == "batching":
         audit_batching(a.n, a.since, a.before, a.sessions if "--sessions" in sys.argv else 200)
+    if a.what == "window":
+        audit_window(a.sessions if "--sessions" in sys.argv else 300)
     return 0
 
 

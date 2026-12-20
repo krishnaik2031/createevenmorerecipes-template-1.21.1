@@ -19,6 +19,7 @@ Area IDs used in the report: **T** (token), **C** (checks), **E** (efficiency). 
 ```bash
 cd <repo root>
 echo '== TOKEN'; python3 tools/token_audit.py context 2>&1 | head -45; python3 tools/token_audit.py files -n 8 2>&1 | grep -E '!!|NO TOOL' | head -12; python3 tools/token_audit.py guides -n 6 2>&1 | head -20; python3 tools/token_audit.py sessions --sessions 5 -n 6 2>&1 | grep -E 'Cadence|Models|Batchable|whole-file|3\+|Read [0-9]+x|big output' | head -20
+python3 tools/token_audit.py window 2>&1 | grep -E '^  claude|window now|verdict' | head -12
 echo '== CHECKS'; C=$(git log -1 --no-merges --format=%h -- 'tools/check_*.py'); echo "last check commit: $C"; echo "fixes since:"; git log $C..HEAD -i --grep='^fix' --format='%h %s' | grep -v -i 'fix(tools)' | head -12; echo "rule edits since:"; git log $C..HEAD --format='%h %s' -- guide/rules.md | head -8; echo "NOT verified notes: $(grep -rn 'NOT verified' guide --include='*.md' --exclude-dir=archive | wc -l)"; ls tools/check_*.py | wc -l
 echo '== EFFICIENCY'; python3 tools/dup_find.py -n 8 --min-files 2 2>&1 | sed 's#src/main/java/com/more_recipes/even_more_recipes/#~/#' | head -45; E=$(git log -1 --no-merges --format=%h -i --grep='efficiency\|dedup'); echo "last dedup commit: $E"; git diff --shortstat $E..HEAD -- src/main/java | tail -1
 ```
@@ -31,6 +32,7 @@ echo '== EFFICIENCY'; python3 tools/dup_find.py -n 8 --min-files 2 2>&1 | sed 's
 - always-loaded context (CLAUDE.md + MEMORY.md + skill descriptions) grew past ~4k tokens, or a CLAUDE.md line over 600 chars is a list a guide already holds (`guide_find.py <term>`);
 - a `!!` / `NO TOOL` big file, a guide with no contents block, or a guide past ~20k tokens that is not split;
 - an index line over ~200 chars, a finished plan still big in memory, or a memory line the git log contradicts (says "not built" while the merge exists);
+- the `window` verdict for a model you use says "consider" (window reached by under 5% or over 25% of sessions, with over 3% of reads above the suggestion);
 - the sessions sample shows a whole-file Read of a file over 6k tokens, the same file Read 3+ times in one session, a Bash command with big output and no quiet wrapper, or a Batchable mix repeated across 3+ sessions.
 
 **Checks need work** if ANY of these shows:
@@ -68,7 +70,8 @@ Per-session cost is what matters most (CLAUDE.md, MEMORY.md index, skill descrip
 6. **Guides**: contents blocks (`gen_guide_toc.py`), splits past ~20k tokens, finished one-off plans to `guide/archive/`.
 7. **Habits** in transcripts: whole-file Reads where `java_outline.py` / `py_outline.py` + a range would do, subagents for small work, reading generated output instead of the generator, full 40 s check where `--fast --changed` was enough.
 8. **Model/effort**: compare the `Models:` line with `guide/model-choice.md`; only suggest what the guide already allows.
-9. **Skills**: count real use (`grep -oh '<command-name>/[a-z-]*' ~/.claude/projects/<slug>/*.jsonl | sort | uniq -c | sort -rn`, and the `"name":"Skill"` calls). Add a skill only for a repeated sequence whose body would exceed ~500 tokens and run in several sessions; remove or shorten one with no use in ~20 transcripts (rare audits excepted) or a description over ~80 tokens.
+9. **Auto-compact window** (`token_audit.py window`): per model, peak context percentiles vs the `autoCompactWindow` in settings (per-model entries in `~/.claude/settings.json` `modelSettings`, top-level key, or the ~400k auto default). Report the numbers and the script's suggestion (about p95); say the trade-off (a lower window cuts cache reads, but compacting mid-feature loses exact file contents). The saving is an upper bound: label it. Apply only if the user picks it, by editing that model's `autoCompactWindow` (or `/autocompact <n>`); never edit settings unasked.
+10. **Skills**: count real use (`grep -oh '<command-name>/[a-z-]*' ~/.claude/projects/<slug>/*.jsonl | sort | uniq -c | sort -rn`, and the `"name":"Skill"` calls). Add a skill only for a repeated sequence whose body would exceed ~500 tokens and run in several sessions; remove or shorten one with no use in ~20 transcripts (rare audits excepted) or a description over ~80 tokens.
 
 Never suggest weakening a gate, a validation or "generated files: never hand-edit" to save tokens.
 
