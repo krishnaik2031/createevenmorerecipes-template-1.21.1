@@ -6,6 +6,8 @@ import com.more_recipes.even_more_recipes.maintenance.CuttingMachine;
 import com.more_recipes.even_more_recipes.revolution.RevolutionItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,7 +32,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * CNC Milling Center BE: uses a slotted Machining Blueprint to assemble mechanisms in a single machine.
  * Implements {@link CuttingMachine} for Maintenance Cutting Fluid buffs.
  */
-public class CncMillBlockEntity extends KineticBlockEntity implements CuttingMachine {
+public class CncMillBlockEntity extends KineticBlockEntity implements CuttingMachine, ManualMachine {
 
     public static final double STRESS_IMPACT = 12.0;
 

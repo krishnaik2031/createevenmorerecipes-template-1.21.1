@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.redstone.still;
 
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.parallel.LaneRules;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -28,6 +30,7 @@ public class StillLaneBlock extends MercuryStillBlock {
     public static final EnumProperty<Direction.Axis> ROW = ParallelStillBlock.ROW;
     /** True when this lane is on the positive side of its master along {@link #ROW}. */
     public static final BooleanProperty POSITIVE = BooleanProperty.create("positive");
+    private static final LaneRules LANE = new LaneRules(ROW, POSITIVE, ParallelStillBlock.class);
 
     private final boolean routed;
 
@@ -43,30 +46,20 @@ public class StillLaneBlock extends MercuryStillBlock {
     }
 
     public static BlockPos masterPos(BlockState state, BlockPos pos) {
-        return pos.relative(state.getValue(ROW), state.getValue(POSITIVE) ? -1 : 1);
-    }
-
-    private static boolean hasMaster(LevelReader level, BlockState state, BlockPos pos) {
-        return level.getBlockState(masterPos(state, pos)).getBlock() instanceof ParallelStillBlock;
+        return LANE.masterPos(state, pos);
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level,
                                      BlockPos pos, BlockPos neighborPos) {
-        if (neighborPos.equals(masterPos(state, pos)) && !(neighborState.getBlock() instanceof ParallelStillBlock))
+        if (LANE.masterLost(state, pos, neighborPos, neighborState))
             return Blocks.AIR.defaultBlockState();
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && hasMaster(level, state, pos)) {
-            BlockPos master = masterPos(state, pos);
-            if (player.isCreative())
-                level.removeBlock(master, false);
-            else
-                level.destroyBlock(master, true, player);
-        }
+        LANE.removeMaster(level, pos, state, player);
         return super.playerWillDestroy(level, pos, state, player);
     }
 
@@ -77,7 +70,7 @@ public class StillLaneBlock extends MercuryStillBlock {
 
     @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-        if (routed && hasMaster(context.getLevel(), state, context.getClickedPos()))
+        if (routed && LANE.hasMaster(context.getLevel(), state, context.getClickedPos()))
             return ParallelStillBlockEntity.wrenchOutputSide(context, context.getClickedPos());
         return InteractionResult.PASS;
     }
@@ -90,6 +83,6 @@ public class StillLaneBlock extends MercuryStillBlock {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        return new ItemStack(level.getBlockState(masterPos(state, pos)).getBlock());
+        return LANE.masterStack(level, pos, state);
     }
 }

@@ -6,6 +6,8 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.item.ItemHelper;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -97,15 +99,7 @@ public class CinnabarRetortBlock extends Block implements IBE<CinnabarRetortBloc
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, retort -> {
-            for (int slot = 0; slot < retort.outputInv.getSlots(); slot++) {
-                ItemStack inSlot = retort.outputInv.getStackInSlot(slot);
-                if (inSlot.isEmpty())
-                    continue;
-                player.getInventory().placeItemBackInInventory(inSlot.copy());
-                retort.outputInv.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        });
+        withBlockEntityDo(level, pos, retort -> ItemStackLists.takeAll(retort.outputInv, player));
         return InteractionResult.SUCCESS;
     }
 

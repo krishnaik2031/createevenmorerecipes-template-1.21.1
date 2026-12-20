@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import com.more_recipes.even_more_recipes.frontier.FrontierTier;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.ItemStackLists;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -31,7 +33,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The Pottery Kiln and the Compressed Pottery Kiln (see {@link PotteryKilnBlockEntity}). {@code facing} is the
@@ -109,24 +110,11 @@ public class PotteryKilnBlock extends HorizontalDirectionalBlock implements IBE<
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
         withBlockEntityDo(level, pos, kiln -> {
-            if (!takeAll(kiln.outputInv, player) && !takeAll(kiln.inputInv, player))
-                takeAll(kiln.fuelInv, player);
+            if (!ItemStackLists.takeAll(kiln.outputInv, player) && !ItemStackLists.takeAll(kiln.inputInv, player))
+                ItemStackLists.takeAll(kiln.fuelInv, player);
             kiln.notifyUpdate();
         });
         return InteractionResult.SUCCESS;
-    }
-
-    private static boolean takeAll(ItemStackHandler inv, Player player) {
-        boolean any = false;
-        for (int slot = 0; slot < inv.getSlots(); slot++) {
-            ItemStack inSlot = inv.getStackInSlot(slot);
-            if (inSlot.isEmpty())
-                continue;
-            any = true;
-            player.getInventory().placeItemBackInInventory(inSlot.copy());
-            inv.setStackInSlot(slot, ItemStack.EMPTY);
-        }
-        return any;
     }
 
     /** Items dropped onto the kiln go in through its item handler. */

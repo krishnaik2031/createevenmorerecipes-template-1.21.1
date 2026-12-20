@@ -8,6 +8,8 @@ import com.more_recipes.even_more_recipes.revolution.RevolutionItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +35,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 /**
  * Industrial Welding Station BE: uses Fuel Gas / Producer Gas + a Machining Blueprint to weld casings and bulk pipes.
  */
-public class WeldingStationBlockEntity extends KineticBlockEntity {
+public class WeldingStationBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 10.0;
 

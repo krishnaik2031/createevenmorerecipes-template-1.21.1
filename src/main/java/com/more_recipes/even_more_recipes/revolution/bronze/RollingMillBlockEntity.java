@@ -9,6 +9,8 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.press.PressingRecipe;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
+import com.more_recipes.even_more_recipes.revolution.ManualMachine;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +35,7 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
  * Rolling Mill BE: continuously rolls ingots into sheets/plates using Create pressing recipes.
  * Optional 1000 mB Coolant tank doubles rolling speed (drains 1 mB per operation).
  */
-public class RollingMillBlockEntity extends KineticBlockEntity {
+public class RollingMillBlockEntity extends KineticBlockEntity implements ManualMachine {
 
     public static final double STRESS_IMPACT = 6.0;
     public static final int COOLANT_CAPACITY = 1000;
