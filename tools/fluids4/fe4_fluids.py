@@ -15,4 +15,11 @@ FLUIDS = [
     ('liquid_neon', 'CRYO', 'F8A078', '', 27, -1, 'Liquid Neon', 'Chilling (Neon, cold: cryogenic)', 'Cold Plate (Cryogenic coolant)'),
     ('liquid_krypton', 'CRYO', 'C0A8F0', '', 120, -1, 'Liquid Krypton', 'Chilling (Krypton, cold: cryogenic)', 'Cold Plate (Cryogenic coolant)'),
     ('liquid_xenon', 'CRYO', '9078D8', '', 165, -1, 'Liquid Xenon', 'Chilling (Xenon, cold: cryogenic)', 'Cold Plate (Cryogenic coolant)'),
+    # --- Chat 2: Biorefinery ---
+    ('methoxide_solution', 'WATERY', 'E4D8A4', 'C1,T', 0, -1, 'Methoxide Solution', 'Mixer (Methanol + Lye)', 'Mixer (Oil-Methoxide Mix), Transesterifier (tallow)'),
+    ('oil_methoxide_mix', 'OILY', 'D8B04C', 'C1,V2', 0, -1, 'Oil-Methoxide Mix', 'Mixer (Plant Oil or Algae Oil + Methoxide Solution)', 'Transesterifier, Biorefinery Complex'),
+    ('crude_biodiesel', 'OILY', 'B89438', 'F,V2', 0, -1, 'Crude Biodiesel', 'Transesterifier', 'Distillation (Biodiesel, Methanol)'),
+    ('crude_glycerin', 'OILY', '8C6C44', 'V4', 0, -1, 'Crude Glycerin', 'Transesterifier', 'Distillation (Glycerin, Distilled Water)'),
+    ('stillage', 'OILY', '7C5C34', 'V2', 0, -1, 'Stillage', 'Fermentation Hall (Lactic Acid, Molasses)', 'Sewage Digester (Biogas, Digestate)'),
+    ('lactic_acid', 'WATERY', 'F0ECCC', 'C1', 0, -1, 'Lactic Acid', 'Fermentation Hall (Glucose Solution, Sugar Syrup)', 'Bioplastic Polymerizer, Biorefinery Complex'),
 ]

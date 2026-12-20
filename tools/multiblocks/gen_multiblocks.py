@@ -50,6 +50,7 @@ WALLS = {
     "isostatic_press_casing": ((70, 76, 88), (40, 44, 54), "rivet"),
     "heliostat_tower_casing": ((236, 212, 124), (164, 138, 72), "truss"),
     "cryo_forge_casing": ((168, 220, 240), (78, 132, 168), "rivet"),
+    "biorefinery_casing": ((104, 148, 86), (58, 92, 52), "panel"),
 }
 
 HATCH_ROLES = [
@@ -150,6 +151,9 @@ MULTIBLOCKS = [
     # Cryosteel chat 1: the only machine that may consume a Cryosteel Blend (MultiblockDef.coldRequirement: ABSOLUTE)
     ("cryo_forge", "Cryo Forge", "blazesteel", 5, 4, 5, "cryo_forge_casing",
      "Helium-chilled, shaft-driven forge: the only machine that turns Cryosteel Blends into Cryosteel, 4 ingots per Blend. Needs Absolute cold: a Cold Plate with Liquid Helium under or in front of the controller, or beside a Heat Input Hatch."),
+    # Fluid Expansion IV chat 2 (Biorefinery)
+    ("biorefinery_complex", "Biorefinery Complex", "steel", 5, 5, 5, "biorefinery_casing",
+     "Heated, shaft-driven plant chaining oil pressing, transesterification, fermentation and polycondensation: Plant Oil mix to Biodiesel and Glycerin, Glucose to Lactic Acid and Bioplastic, in bulk."),
 ]
 
 TIER_COLORS = {
@@ -410,6 +414,7 @@ def gen_crafting_recipes():
         "isostatic_press_casing": (["CA", "AC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "A": {"item": "create:andesite_casing"}}, 4),
         "heliostat_tower_casing": (["BG", "GB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "G": {"item": "minecraft:glass"}}, 4),
         "cryo_forge_casing": (["BI", "IB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "I": {"item": "minecraft:blue_ice"}}, 4),
+        "biorefinery_casing": (["SM", "MS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "M": {"item": "minecraft:mossy_stone_bricks"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -822,6 +827,31 @@ def gen_processing_recipes():
               results=[{"id": "minecraft:deepslate", "count": 4}, {"id": f"{MOD}:slag", "count": 2}],
               fluid_out=[{"id": f"{MOD}:crude_oil", "amount": 250}, {"id": f"{MOD}:brine", "amount": 250}],
               time=200)
+
+    # Biorefinery Complex (Fluid Expansion IV chat 2): the frame chain (Oil Expeller, Transesterifier, Distillation, Fermentation Hall,
+    # Bioplastic Polymerizer) x4, with the Distillation steps folded in; nothing is multiplied and no metal is involved.
+    # Biodiesel: 4 x (1300 mix -> 950 Biodiesel + 175 Glycerin). Tallow: 8 Tallow + 400 Methoxide -> 760 Biodiesel + 140 Glycerin
+    # (the frame chain's 8 x (100 crude Biodiesel + 25 crude Glycerin), distilled). Seeds: one Oil Expeller batch (an item recipe holds 9 inputs).
+    gm_recipe("biorefinery_complex", "biodiesel_bulk",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:oil_methoxide_mix", "amount": 5200}],
+              fluid_out=[{"id": f"{MOD}:biodiesel", "amount": 3800}, {"id": f"{MOD}:glycerin", "amount": 700}],
+              time=300, heat="heated")
+    gm_recipe("biorefinery_complex", "tallow_biodiesel_bulk",
+              items=[{"item": f"{MOD}:tallow"}] * 8,
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:methoxide_solution", "amount": 400}],
+              fluid_out=[{"id": f"{MOD}:biodiesel", "amount": 760}, {"id": f"{MOD}:glycerin", "amount": 140}],
+              time=240, heat="heated")
+    gm_recipe("biorefinery_complex", "seed_press_bulk",
+              items=[{"tag": "c:seeds"}] * 8,
+              results=[{"id": f"{MOD}:press_cake", "count": 2}],
+              fluid_out=[{"id": f"{MOD}:plant_oil", "amount": 360}], time=120)
+    gm_recipe("biorefinery_complex", "lactic_fermentation_bulk",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:glucose_solution", "amount": 4000}],
+              fluid_out=[{"id": f"{MOD}:lactic_acid", "amount": 2400}, {"id": f"{MOD}:stillage", "amount": 1000}],
+              time=400)
+    gm_recipe("biorefinery_complex", "pla_bulk",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:lactic_acid", "amount": 4000}],
+              results=[{"id": f"{MOD}:pla_pellets", "count": 32}], time=300, heat="heated")
 
 
 def gen_advancements():

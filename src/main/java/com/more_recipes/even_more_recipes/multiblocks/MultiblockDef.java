@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * All 33 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium, Carbon Steel and Blazesteel.
+ * All 35 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium, Carbon Steel and Blazesteel.
  * Each definition gives its distinct 3D silhouette dimensions, passive wall block id, minimum wall count,
  * and processing/storage/generator role.
  */
@@ -128,7 +128,12 @@ public enum MultiblockDef {
     // Cryosteel (chat 1): the only machine that may consume a Cryosteel Blend; needs Absolute cold (Liquid Helium Cold Plates)
     CRYO_FORGE("cryo_forge", "Cryo Forge", GrandTier.BLAZESTEEL,
         5, 4, 5, "cryo_forge_casing", 40, 240, 96, false, true, false, false,
-        "Helium-chilled forge: the only machine that turns Cryosteel Blends into Cryosteel, 4 ingots per Blend. Needs Absolute cold from a Cold Plate with Liquid Helium.");
+        "Helium-chilled forge: the only machine that turns Cryosteel Blends into Cryosteel, 4 ingots per Blend. Needs Absolute cold from a Cold Plate with Liquid Helium."),
+
+    // Fluid Expansion IV chat 2 (Biorefinery)
+    BIOREFINERY_COMPLEX("biorefinery_complex", "Biorefinery Complex", GrandTier.STEEL,
+        5, 5, 5, "biorefinery_casing", 36, 180, 28, true, true, false, false,
+        "Heated, shaft-driven plant chaining oil pressing, transesterification, fermentation and polycondensation: Plant Oil mix to Biodiesel and Glycerin, Glucose to Lactic Acid and Bioplastic, in bulk.");
 
     public final String id;
     public final String displayName;

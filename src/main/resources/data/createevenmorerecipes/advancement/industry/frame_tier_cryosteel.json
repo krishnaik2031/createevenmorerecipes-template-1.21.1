@@ -279,6 +279,39 @@
           }
         ]
       }
+    },
+    "oil_expeller": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_oil_expeller_body"
+          }
+        ]
+      }
+    },
+    "transesterifier": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_transesterifier_body"
+          }
+        ]
+      }
+    },
+    "bioplastic_polymerizer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cryosteel_bioplastic_polymerizer_body"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -306,7 +339,10 @@
       "ostwald_nitric_tower",
       "coal_washery",
       "soap_works",
-      "chlor_alkali_hall"
+      "chlor_alkali_hall",
+      "oil_expeller",
+      "transesterifier",
+      "bioplastic_polymerizer"
     ]
   ]
 }

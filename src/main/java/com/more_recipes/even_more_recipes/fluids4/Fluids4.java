@@ -15,6 +15,12 @@ public final class Fluids4 {
     public static final ExpansionFluid LIQUID_NEON = ExpansionFluids.def("liquid_neon:CRYO:F8A078:K27");
     public static final ExpansionFluid LIQUID_KRYPTON = ExpansionFluids.def("liquid_krypton:CRYO:C0A8F0:K120");
     public static final ExpansionFluid LIQUID_XENON = ExpansionFluids.def("liquid_xenon:CRYO:9078D8:K165");
+    public static final ExpansionFluid METHOXIDE_SOLUTION = ExpansionFluids.def("methoxide_solution:WATERY:E4D8A4:C1,T");
+    public static final ExpansionFluid OIL_METHOXIDE_MIX = ExpansionFluids.def("oil_methoxide_mix:OILY:D8B04C:C1,V2");
+    public static final ExpansionFluid CRUDE_BIODIESEL = ExpansionFluids.def("crude_biodiesel:OILY:B89438:F,V2");
+    public static final ExpansionFluid CRUDE_GLYCERIN = ExpansionFluids.def("crude_glycerin:OILY:8C6C44:V4");
+    public static final ExpansionFluid STILLAGE = ExpansionFluids.def("stillage:OILY:7C5C34:V2");
+    public static final ExpansionFluid LACTIC_ACID = ExpansionFluids.def("lactic_acid:WATERY:F0ECCC:C1");
 
     /** Loading the class registers the fluids. */
     public static void init() {}
