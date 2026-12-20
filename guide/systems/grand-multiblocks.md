@@ -61,5 +61,8 @@ Package `multiblocks/` (holder `GrandMultiblocks`, enum `MultiblockDef`, `Multib
 - **Dropped:** Rocket Assembly Hangar (plan stretch): even one rocket motor needs 4 Steel Plates + 2 Smokeless Powder + a Bushing = 7 item entries, so no recipe fits the 9-entry limit as a bulk run.
 - Not tested in game: any of the new recipes, the sun check on a real tower, Auto-Feeder against a real chest or silo, Ash Trap output, visuals.
 
+## Ponder (More Multiblocks, chat 7)
+Five scenes in `multiblocks/ponder/scenes/GrandScenes` (registered by `GrandPonderScenes` from `KineticPonderScenes`, tag `infrastructure`): `multiblocks/shell` (every controller, wall and hatch: shell, hatches, forming), `multiblocks/tiers` (the hatch upgrades and plain hatches), `multiblocks/hatches` (Parallel, Muffler, Recipe Lock, Auto-Feeder, Heat Input), `multiblocks/addons` (Lagging Panel, Catalyst Basket, Economizer, Flue Stack) and `multiblocks/links` (Link Bus + Link Tool). Structures `tools/ponder/multiblocks.py` -> `ponder/multiblocks_{shell,hatches,addons,links}.nbt` (small Frontier structures, built by hand per scene); text numbered by `gen_ponder_lang.py`. The text quotes the hatch/add-on numbers above: update it with them. Not checked in a client (camera, hatch tier swap).
+
 ## Generator
 `python3 tools/multiblocks/gen_multiblocks.py` writes all 78 blocks' textures, blockstates, models, loot tables, mineable tags, crafting recipes, `grand_multiblock` recipes, advancements, and lang keys (via `tools/lang_add.py`). Never hand-edit those files.
