@@ -23,7 +23,10 @@
             "items": [
               "createevenmorerecipes:charcoal_pit_mound_controller",
               "createevenmorerecipes:brick_lime_kiln_controller",
-              "createevenmorerecipes:timber_dry_kiln_controller"
+              "createevenmorerecipes:timber_dry_kiln_controller",
+              "createevenmorerecipes:salt_pan_flats_controller",
+              "createevenmorerecipes:rendering_shed_controller",
+              "createevenmorerecipes:pitch_kiln_controller"
             ]
           }
         ]

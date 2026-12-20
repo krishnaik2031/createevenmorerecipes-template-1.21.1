@@ -47,4 +47,6 @@ FLUIDS = [
     # --- Chat 3: Power and Thermal (Redox Flow Battery) ---
     ('charged_electrolyte', 'WATERY', '8A3CD8', 'P,C1', 0, -1, 'Charged Electrolyte', 'Redox Charger (Discharged Electrolyte, spends kinetic stress)', 'Redox Discharger (turns it back into rotation at 70 percent efficiency), Canisters (portable power)'),
     ('discharged_electrolyte', 'WATERY', 'A8B83C', 'C1', 0, -1, 'Discharged Electrolyte', 'Chemical Reactor (Formaldehyde + Sulfuric Acid + Distilled Water), Redox Discharger', 'Redox Charger'),
+    # --- More Multiblocks chat 3: Steam (the id the Pressure Cooker Boiler and the Economizer Hatch already looked up) ---
+    ('steam', 'GAS', 'F2F6FA', '', 400, -1, 'Steam', 'Boiler House, Pressure Cooker Boiler, Economizer Hatch', 'Steam Turbine Hall, Hyperbolic Cooling Tower (condensed back to Water)'),
 ]
