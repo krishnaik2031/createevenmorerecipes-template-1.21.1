@@ -20,7 +20,7 @@ public class PackageTubeBlockEntity extends PackagePartBlockEntity {
 
     @Override
     protected boolean carries(ItemStack stack) {
-        return super.carries(stack) && (tier().crates || !CargoCrates.isCrate(stack));
+        return super.carries(stack) && !CargoCrates.isFreight(stack) && (tier().crates || !CargoCrates.isCrate(stack));
     }
 
     @Override

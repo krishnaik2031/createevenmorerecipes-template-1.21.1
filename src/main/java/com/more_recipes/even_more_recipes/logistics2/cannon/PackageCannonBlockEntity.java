@@ -106,7 +106,7 @@ public class PackageCannonBlockEntity extends KineticBlockEntity {
     }
 
     boolean canLoad(ItemStack stack) {
-        return PackageItem.isPackage(stack) && (tier.crates || !CargoCrates.isCrate(stack));
+        return PackageItem.isPackage(stack) && !CargoCrates.isFreight(stack) && (tier.crates || !CargoCrates.isCrate(stack));
     }
 
     int loaded() {
