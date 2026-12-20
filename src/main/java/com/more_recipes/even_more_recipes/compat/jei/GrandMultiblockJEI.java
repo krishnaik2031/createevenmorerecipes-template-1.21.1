@@ -44,6 +44,17 @@ public final class GrandMultiblockJEI {
                 GrandMultiblocks.BLAZESTEEL_HATCH_UPGRADE.toStack()),
             Component.translatable("createevenmorerecipes.info.gm.upgrades"));
         registration.addItemStackInfo(
+            GrandMultiblocks.WALL_ITEMS.get("lagging_panel").toStack(),
+            Component.translatable("createevenmorerecipes.info.gm.lagging_panel"));
+        registration.addItemStackInfo(
+            GrandMultiblocks.LINK_TOOL.toStack(),
+            Component.translatable("createevenmorerecipes.info.gm.hatch.gm_link_bus"));
+        registration.addItemStackInfo(
+            List.of(
+                com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.SMOKESTACK.get().asItem().getDefaultInstance(),
+                com.more_recipes.even_more_recipes.infrastructure.smokestack.Smokestacks.COMPRESSED_SMOKESTACK.get().asItem().getDefaultInstance()),
+            Component.translatable("createevenmorerecipes.info.gm.flue"));
+        registration.addItemStackInfo(
             GrandMultiblocks.STRUCTURE_PROJECTOR.toStack(),
             Component.translatable("createevenmorerecipes.info.gm.projector"));
     }
