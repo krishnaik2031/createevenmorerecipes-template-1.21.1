@@ -1,6 +1,7 @@
 {
   "values": [
     "createevenmorerecipes:acid_etcher",
+    "createevenmorerecipes:address_relabeler",
     "createevenmorerecipes:advanced_display_link",
     "createevenmorerecipes:advanced_mechanical_arm",
     "createevenmorerecipes:advanced_redstone_link",
@@ -1411,6 +1412,7 @@
     "createevenmorerecipes:orange_poured_concrete_stairs",
     "createevenmorerecipes:orange_poured_concrete_wall",
     "createevenmorerecipes:orange_shipping_container",
+    "createevenmorerecipes:order_reader",
     "createevenmorerecipes:ordnance_filling_station",
     "createevenmorerecipes:overclock_governor",
     "createevenmorerecipes:overdrive_coil",
@@ -1420,6 +1422,7 @@
     "createevenmorerecipes:oxygen_injector",
     "createevenmorerecipes:oxygen_lance",
     "createevenmorerecipes:ozone_generator",
+    "createevenmorerecipes:package_scanner",
     "createevenmorerecipes:packager_drive",
     "createevenmorerecipes:pallet_rack",
     "createevenmorerecipes:paper_mill_line_body",
@@ -1473,6 +1476,7 @@
     "createevenmorerecipes:parallel_stabilizing_bath_lane",
     "createevenmorerecipes:parallel_stamping_press",
     "createevenmorerecipes:parallel_trip_hammer",
+    "createevenmorerecipes:parcel_locker",
     "createevenmorerecipes:parts_tumbler",
     "createevenmorerecipes:pattern_shop_bench",
     "createevenmorerecipes:petroleum_coke_block",

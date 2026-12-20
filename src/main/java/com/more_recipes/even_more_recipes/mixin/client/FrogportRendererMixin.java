@@ -7,6 +7,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.more_recipes.even_more_recipes.compressed_frogport.CompressedFrogportBlock;
 import com.more_recipes.even_more_recipes.compressed_frogport.client.CompressedFrogportPartials;
+import com.more_recipes.even_more_recipes.logistics2.locker.ParcelLockerBlock;
+import com.more_recipes.even_more_recipes.logistics2.locker.client.ParcelLockerPartials;
 import com.more_recipes.even_more_recipes.network.client.CargoFrogportPartials;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlock;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
@@ -25,7 +27,9 @@ public abstract class FrogportRendererMixin {
         remap = false)
     private SuperByteBuffer createevenmorerecipes$compressedParts(PartialModel partial, BlockState state,
                                                                  Operation<SuperByteBuffer> original) {
-        if (state.getBlock() instanceof CargoFrogportBlock)
+        if (state.getBlock() instanceof ParcelLockerBlock)
+            partial = ParcelLockerPartials.swap(partial);
+        else if (state.getBlock() instanceof CargoFrogportBlock)
             partial = CargoFrogportPartials.swap(partial);
         else if (state.getBlock() instanceof CompressedFrogportBlock)
             partial = CompressedFrogportPartials.swap(partial);

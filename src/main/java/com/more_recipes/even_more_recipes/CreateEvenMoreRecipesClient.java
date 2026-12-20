@@ -104,6 +104,7 @@ public class CreateEvenMoreRecipesClient {
         GaugeTierPartials.init();
         AdvancedLogisticsClient.init();
         NetworkClient.init();
+        com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.init();
         com.more_recipes.even_more_recipes.transport.client.RouterPartials.init();
         KineticClient.init();
         CentrifugeClient.init();
@@ -256,6 +257,7 @@ public class CreateEvenMoreRecipesClient {
         ParallelClient.registerVisuals();
         AdvancedLogisticsClient.registerVisuals(event);
         NetworkClient.registerVisuals();
+        com.more_recipes.even_more_recipes.logistics2.client.Logistics2Client.registerVisuals();
         KineticClient.registerVisuals(event);
         com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerVisuals();
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerVisuals();

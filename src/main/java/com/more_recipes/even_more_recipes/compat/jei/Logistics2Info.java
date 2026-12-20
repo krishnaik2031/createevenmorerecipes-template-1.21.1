@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
-/** JEI info pages for Logistics II chat 1. */
+/** JEI info pages for Logistics II chats 1 and 2. */
 public final class Logistics2Info {
 
     private Logistics2Info() {}
@@ -21,6 +21,12 @@ public final class Logistics2Info {
         addInfo(reg, Logistics2.SORTING_MANIFOLD_ITEM.get(), "createevenmorerecipes.info.logistics2.sorting_manifold");
         addInfo(reg, LogisticsNodes.SWITCH_ITEM.get(), "createevenmorerecipes.info.logistics2.switch_node");
         addInfo(reg, LogisticsNodes.BALANCER_ITEM.get(), "createevenmorerecipes.info.logistics2.balancer_node");
+        addInfo(reg, Logistics2.ADDRESS_RELABELER_ITEM.get(), "createevenmorerecipes.info.logistics2.address_relabeler");
+        addInfo(reg, Logistics2.PACKAGE_SCANNER_ITEM.get(), "createevenmorerecipes.info.logistics2.package_scanner");
+        addInfo(reg, Logistics2.PARCEL_LOCKER_ITEM.get(), "createevenmorerecipes.info.logistics2.parcel_locker");
+        addInfo(reg, Logistics2.ORDER_SLIP.get(), "createevenmorerecipes.info.logistics2.order_slip");
+        addInfo(reg, Logistics2.ORDER_READER_ITEM.get(), "createevenmorerecipes.info.logistics2.order_reader");
+        addInfo(reg, Logistics2.ORDER_REMOTE.get(), "createevenmorerecipes.info.logistics2.order_remote");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String key) {
