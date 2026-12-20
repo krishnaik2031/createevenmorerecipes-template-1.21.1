@@ -11,7 +11,8 @@ import net.minecraft.world.level.ItemLike;
 /**
  * JEI info pages for Industrial Logistics. Numbers copied from LineFeederBlockEntity (Batches to 64),
  * FluidProductionPortBlockEntity (18 empties), ProductionPlannerBlockEntity (4 levels, 60 ticks), ProductionPortBlockEntity
- * (BLOCKED_AFTER 200 ticks, WINDOW 24000 ticks), AndonTowerBlockEntity and ShiftTimerBlockEntity (1 to 24 hours, 1 to 7 days).
+ * (BLOCKED_AFTER 200 ticks, WINDOW 24000 ticks), AndonTowerBlockEntity and ShiftTimerBlockEntity (1 to 24 hours, 1 to 7 days), FreightContainerItem (81 slots), PalletItem (108 slots),
+ * FreightFrogportBlock (reach 32, 3x throw, 27 slots).
  */
 public final class IndLogInfo {
 
@@ -24,6 +25,12 @@ public final class IndLogInfo {
         addInfo(reg, IndLog.LINE_METER_ITEM.get(), "line_efficiency_meter");
         addInfo(reg, IndLog.ANDON_TOWER_ITEM.get(), "andon_tower");
         addInfo(reg, IndLog.SHIFT_TIMER_ITEM.get(), "shift_timer");
+        addInfo(reg, IndLog.CONTAINER_PACKAGER_ITEM.get(), "container_packager");
+        addInfo(reg, IndLog.PALLET_WRAPPER_ITEM.get(), "pallet_wrapper");
+        addInfo(reg, IndLog.FREIGHT_FROGPORT_ITEM.get(), "freight_frogport");
+        addInfo(reg, IndLog.FREIGHT_POSTBOX_ITEM.get(), "freight_postbox");
+        addInfo(reg, IndLog.FREIGHT_CONTAINER.get(), "freight_container");
+        addInfo(reg, IndLog.PALLET.get(), "pallet");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String id) {

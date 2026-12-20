@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "createevenmorerecipes:cargo_crate"
+    "createevenmorerecipes:cargo_crate",
+    "createevenmorerecipes:freight_container",
+    "createevenmorerecipes:pallet"
   ]
 }
