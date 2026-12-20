@@ -28,9 +28,16 @@ public abstract class RailPartBlock<T extends PneumaticNodeBlockEntity> extends 
         return TROLLEY_LANE;
     }
 
+    /** The tier of an Overhead Rail; null for every other part (they cap neither speed nor trolleys). */
+    public RailTier railTier() {
+        return null;
+    }
+
+    /** A rail limits the trolleys of its line to its tier's number; other parts do not limit (the line takes the lowest value). */
     @Override
     public int maxInFlight() {
-        return Trolleys.MAX_TROLLEYS;
+        RailTier tier = railTier();
+        return tier != null ? tier.trolleys : Integer.MAX_VALUE;
     }
 
     @Override

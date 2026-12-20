@@ -14,6 +14,7 @@ import com.simibubi.create.api.stress.BlockStressValues;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -32,10 +33,12 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class Trolleys {
 
-    /** Most trolleys in flight on one line (Frontier rail). */
-    public static final int MAX_TROLLEYS = 8;
+    /** Most trolleys in flight on one line (Frontier rail; the other tiers are in {@link RailTier}). */
+    public static final int MAX_TROLLEYS = RailTier.FRONTIER.trolleys;
     /** Fastest a trolley runs on a Frontier rail, in blocks per tick (a Create chain at 256 RPM moves 0.71). */
-    public static final float FRONTIER_SPEED = 1.0f;
+    public static final float FRONTIER_SPEED = RailTier.FRONTIER.speed;
+    /** No trolley runs faster than this (the Drive Wheel's cap, a Blazesteel rail), even the Express Trolley. */
+    public static final float HARD_SPEED = 4.0f;
     /** Speed of a trolley rolling downhill with no Drive Wheel running, in blocks per tick. */
     public static final float GRAVITY_SPEED = 0.3f;
     /** A gravity route must lose at least one block of height per this many parts (and never climb). */
@@ -44,6 +47,13 @@ public final class Trolleys {
     public static final double WHEEL_STRESS = 4.0;
     /** Cargo slots of the Frontier trolley. */
     public static final int FRONTIER_SLOTS = 9;
+    /** Express Trolley: few slots, {@code EXPRESS_FACTOR} times the rail's speed cap (never above {@link #HARD_SPEED}). */
+    public static final int EXPRESS_SLOTS = 3;
+    public static final float EXPRESS_FACTOR = 1.5f;
+    /** Cargo Crate Trolley: slots that take packages and Cargo Crates only. */
+    public static final int CRATE_SLOTS = 6;
+    /** Compressed Trolley: slots. */
+    public static final int COMPRESSED_SLOTS = 27;
 
     /** Ticks a Signal Block keeps between two trolleys. */
     public static final int HEADWAY = 20;
@@ -59,8 +69,18 @@ public final class Trolleys {
             .requiresCorrectToolForDrops();
     }
 
-    public static final DeferredBlock<OverheadRailBlock> RAIL =
-        BLOCKS.registerBlock("overhead_rail", OverheadRailBlock::new, props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<OverheadRailBlock> RAIL = BLOCKS.registerBlock("overhead_rail",
+        props -> new OverheadRailBlock(props, RailTier.FRONTIER), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<OverheadRailBlock> BRONZE_RAIL = BLOCKS.registerBlock("bronze_overhead_rail",
+        props -> new OverheadRailBlock(props, RailTier.BRONZE), props(MapColor.COLOR_ORANGE, SoundType.COPPER));
+    public static final DeferredBlock<OverheadRailBlock> STEEL_RAIL = BLOCKS.registerBlock("steel_overhead_rail",
+        props -> new OverheadRailBlock(props, RailTier.STEEL), props(MapColor.COLOR_LIGHT_GRAY, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<OverheadRailBlock> TITANIUM_RAIL = BLOCKS.registerBlock("titanium_overhead_rail",
+        props -> new OverheadRailBlock(props, RailTier.TITANIUM), props(MapColor.COLOR_LIGHT_BLUE, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<OverheadRailBlock> BLAZESTEEL_RAIL = BLOCKS.registerBlock("blazesteel_overhead_rail",
+        props -> new OverheadRailBlock(props, RailTier.BLAZESTEEL), props(MapColor.COLOR_RED, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<SortingYardBlock> YARD =
+        BLOCKS.registerBlock("sorting_yard", SortingYardBlock::new, props(MapColor.COLOR_GRAY, SoundType.COPPER));
     public static final DeferredBlock<RailSwitchBlock> SWITCH =
         BLOCKS.registerBlock("rail_switch", RailSwitchBlock::new, props(MapColor.COLOR_GRAY, SoundType.COPPER));
     public static final DeferredBlock<TrolleyDepotBlock> DEPOT =
@@ -86,6 +106,11 @@ public final class Trolleys {
         props -> new RailControlBlock(props, ControlKind.DETECTOR), props(MapColor.COLOR_GRAY, SoundType.COPPER));
 
     public static final DeferredItem<BlockItem> RAIL_ITEM = ITEMS.registerSimpleBlockItem(RAIL);
+    public static final DeferredItem<BlockItem> BRONZE_RAIL_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_RAIL);
+    public static final DeferredItem<BlockItem> STEEL_RAIL_ITEM = ITEMS.registerSimpleBlockItem(STEEL_RAIL);
+    public static final DeferredItem<BlockItem> TITANIUM_RAIL_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_RAIL);
+    public static final DeferredItem<BlockItem> BLAZESTEEL_RAIL_ITEM = ITEMS.registerSimpleBlockItem(BLAZESTEEL_RAIL);
+    public static final DeferredItem<BlockItem> YARD_ITEM = ITEMS.registerSimpleBlockItem(YARD);
     public static final DeferredItem<BlockItem> SWITCH_ITEM = ITEMS.registerSimpleBlockItem(SWITCH);
     public static final DeferredItem<BlockItem> DEPOT_ITEM = ITEMS.registerSimpleBlockItem(DEPOT);
     public static final DeferredItem<BlockItem> STATION_ITEM = ITEMS.registerSimpleBlockItem(STATION);
@@ -99,10 +124,17 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(DETECTOR);
     public static final DeferredItem<TrolleyItem> TROLLEY =
         ITEMS.registerItem("trolley", props -> new TrolleyItem(props, FRONTIER_SLOTS));
+    public static final DeferredItem<TrolleyItem> EXPRESS_TROLLEY = ITEMS.registerItem("express_trolley",
+        props -> new TrolleyItem(props, EXPRESS_SLOTS, RailTier.BRONZE, EXPRESS_FACTOR, TrolleyItem.Kind.GENERAL));
+    public static final DeferredItem<TrolleyItem> CRATE_TROLLEY = ITEMS.registerItem("cargo_crate_trolley",
+        props -> new TrolleyItem(props, CRATE_SLOTS, RailTier.STEEL, 1.0f, TrolleyItem.Kind.PACKAGES));
+    public static final DeferredItem<TrolleyItem> COMPRESSED_TROLLEY = ITEMS.registerItem("compressed_trolley",
+        props -> new TrolleyItem(props, COMPRESSED_SLOTS, RailTier.TITANIUM, 1.0f, TrolleyItem.Kind.GENERAL));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailPartBlockEntity>> RAIL_BE =
         BLOCK_ENTITY_TYPES.register("overhead_rail", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new RailPartBlockEntity(Trolleys.RAIL_BE.get(), pos, state), RAIL.get()).build(null));
+            (pos, state) -> new RailPartBlockEntity(Trolleys.RAIL_BE.get(), pos, state), RAIL.get(), BRONZE_RAIL.get(),
+            STEEL_RAIL.get(), TITANIUM_RAIL.get(), BLAZESTEEL_RAIL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailSwitchBlockEntity>> SWITCH_BE =
         BLOCK_ENTITY_TYPES.register("rail_switch", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailSwitchBlockEntity(Trolleys.SWITCH_BE.get(), pos, state), SWITCH.get()).build(null));
@@ -122,6 +154,9 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyBufferBlockEntity>> BUFFER_BE =
         BLOCK_ENTITY_TYPES.register("trolley_buffer", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TrolleyBufferBlockEntity(Trolleys.BUFFER_BE.get(), pos, state), BUFFER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SortingYardBlockEntity>> YARD_BE =
+        BLOCK_ENTITY_TYPES.register("sorting_yard", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new SortingYardBlockEntity(Trolleys.YARD_BE.get(), pos, state), YARD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailControlBlockEntity>> CONTROL_BE =
         BLOCK_ENTITY_TYPES.register("rail_control", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailControlBlockEntity(Trolleys.CONTROL_BE.get(), pos, state), SIGNAL.get(), BOOSTER.get(),
@@ -146,18 +181,21 @@ public final class Trolleys {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(RAIL_ITEM, SWITCH_ITEM, DEPOT_ITEM, STATION_ITEM, WHEEL_ITEM, TROLLEY, ADDRESSED_ITEM, PACKAGE_STOP_ITEM,
-            BUFFER_ITEM, SIGNAL_ITEM, BOOSTER_ITEM, BRAKE_ITEM, DETECTOR_ITEM);
+            BUFFER_ITEM, SIGNAL_ITEM, BOOSTER_ITEM, BRAKE_ITEM, DETECTOR_ITEM, BRONZE_RAIL_ITEM, STEEL_RAIL_ITEM, TITANIUM_RAIL_ITEM,
+            BLAZESTEEL_RAIL_ITEM, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, YARD_ITEM);
     }
 
     /**
      * Blocks per tick a trolley launches at: the line's Drive Wheel (|RPM| / 64, cap 4) or, with none running, gravity
      * ({@link #GRAVITY_SPEED}) on a route that never climbs and drops at least one block per {@link #GRAVITY_SLOPE}
-     * parts; never above the lowest rail cap on the route. 0 = it cannot move.
+     * parts; never above the lowest rail cap on the route (times the trolley's {@link TrolleyItem#speedFactor()}, at most
+     * {@link #HARD_SPEED}). 0 = it cannot move.
      */
-    static float launchSpeed(Level level, PneumaticNetwork network, PneumaticNetwork.Plan plan) {
+    static float launchSpeed(Level level, PneumaticNetwork network, PneumaticNetwork.Plan plan, ItemStack trolley) {
+        float cap = effectiveCap(plan.cap(), trolley);
         float drive = network.speed(level);
         if (drive > 0)
-            return Math.min(drive, plan.cap());
+            return Math.min(drive, cap);
         int ups = 0;
         int downs = 0;
         for (byte step : plan.route()) {
@@ -168,7 +206,15 @@ public final class Trolleys {
                 downs++;
         }
         if (ups == 0 && downs > 0 && downs * GRAVITY_SLOPE >= plan.route().length)
-            return Math.min(GRAVITY_SPEED, plan.cap());
+            return Math.min(GRAVITY_SPEED, cap);
         return 0;
+    }
+
+    /** A route's rail cap for one trolley: no rail on the route = Frontier speed; the trolley's factor applies; never above {@link #HARD_SPEED}. */
+    public static float effectiveCap(float railCap, ItemStack trolley) {
+        float cap = railCap == Float.MAX_VALUE ? FRONTIER_SPEED : railCap;
+        if (trolley.getItem() instanceof TrolleyItem item)
+            cap *= item.speedFactor();
+        return Math.min(cap, HARD_SPEED);
     }
 }

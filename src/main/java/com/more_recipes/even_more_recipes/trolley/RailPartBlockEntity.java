@@ -34,14 +34,35 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
-    @Override
-    protected boolean carries(ItemStack stack) {
-        return stack.getItem() instanceof TrolleyItem;
+    /** The tier of this part when it is an Overhead Rail, else null. */
+    protected RailTier railTier() {
+        return getBlockState().getBlock() instanceof RailPartBlock<?> block ? block.railTier() : null;
     }
 
+    /** Trolleys only; a rail also refuses a trolley that needs a higher tier than itself. */
+    @Override
+    protected boolean carries(ItemStack stack) {
+        if (!(stack.getItem() instanceof TrolleyItem trolley))
+            return false;
+        RailTier tier = railTier();
+        return tier == null || tier.atLeast(trolley.minTier());
+    }
+
+    /** A rail caps its line at its tier's speed; every other part does not cap. */
     @Override
     protected float speedCap() {
-        return Trolleys.FRONTIER_SPEED;
+        RailTier tier = railTier();
+        return tier != null ? tier.speed : Float.MAX_VALUE;
+    }
+
+    /** The fastest a part may speed a trolley up to: the best rail next to it (a Frontier rail when none). */
+    protected float localCap() {
+        float best = 0;
+        for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values())
+            if (level != null && RailPartBlock.connected(getBlockState(), dir)
+                && level.getBlockEntity(worldPosition.relative(dir)) instanceof RailPartBlockEntity rail && rail.railTier() != null)
+                best = Math.max(best, rail.railTier().speed);
+        return best > 0 ? best : Trolleys.FRONTIER_SPEED;
     }
 
     /** Marks a trolley as on its way here for {@code ticks} ticks. */
@@ -71,7 +92,7 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
         PneumaticNetwork.Plan plan = network.plan(level, this, trolley);
         if (plan == null || !accept.test(plan.destination()))
             return false;
-        float speed = Trolleys.launchSpeed(level, network, plan);
+        float speed = Trolleys.launchSpeed(level, network, plan, trolley);
         if (speed <= 0)
             return false;
         if (level.getBlockEntity(plan.destination()) instanceof RailPartBlockEntity target)

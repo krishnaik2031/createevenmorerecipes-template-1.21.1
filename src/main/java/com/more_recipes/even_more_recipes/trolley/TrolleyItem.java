@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.trolley;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.network.crate.CargoCrates;
 import com.simibubi.create.content.logistics.box.PackageItem;
 
 import net.minecraft.core.NonNullList;
@@ -22,14 +23,50 @@ import net.minecraft.ChatFormatting;
 public class TrolleyItem extends Item {
 
     private final int slots;
+    private final RailTier minTier;
+    private final float speedFactor;
+    private final Kind kind;
+
+    /** What a trolley variant accepts: anything but Cargo Crates, or packages and Cargo Crates only. */
+    public enum Kind {
+        GENERAL, PACKAGES
+    }
 
     public TrolleyItem(Properties properties, int slots) {
+        this(properties, slots, RailTier.FRONTIER, 1.0f, Kind.GENERAL);
+    }
+
+    public TrolleyItem(Properties properties, int slots, RailTier minTier, float speedFactor, Kind kind) {
         super(properties.stacksTo(1));
         this.slots = slots;
+        this.minTier = minTier;
+        this.speedFactor = speedFactor;
+        this.kind = kind;
     }
 
     public int slots() {
         return slots;
+    }
+
+    /** The lowest rail tier this trolley rides (a weaker rail part on the route stops it). */
+    public RailTier minTier() {
+        return minTier;
+    }
+
+    /** Multiplies the rail's speed cap at launch (the Express Trolley). */
+    public float speedFactor() {
+        return speedFactor;
+    }
+
+    public Kind kind() {
+        return kind;
+    }
+
+    /** Whether {@code stack} may go into this trolley: Cargo Crates only into the crate trolley, which takes packages only. */
+    public boolean accepts(ItemStack stack) {
+        if (kind == Kind.PACKAGES)
+            return PackageItem.isPackage(stack);
+        return !CargoCrates.isCrate(stack);
     }
 
     public static int slotsOf(ItemStack trolley) {
@@ -95,7 +132,7 @@ public class TrolleyItem extends Item {
 
     /** Puts {@code stack} into the cargo (merging, then free slots); returns what did not fit. With {@code simulate} nothing changes. */
     public static ItemStack insert(ItemStack trolley, ItemStack stack, boolean simulate) {
-        if (stack.isEmpty() || !(trolley.getItem() instanceof TrolleyItem))
+        if (stack.isEmpty() || !(trolley.getItem() instanceof TrolleyItem item) || !item.accepts(stack))
             return stack;
         NonNullList<ItemStack> cargo = cargo(trolley);
         ItemStack rest = stack.copy();
@@ -129,6 +166,15 @@ public class TrolleyItem extends Item {
             if (!slot.isEmpty())
                 shown.add(slot);
         tooltip.add(Component.translatable("createevenmorerecipes.trolley.slots", slots).withStyle(ChatFormatting.GRAY));
+        if (minTier != RailTier.FRONTIER)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.min_tier",
+                Component.translatable("createevenmorerecipes.trolley.tier." + minTier.name().toLowerCase(java.util.Locale.ROOT)))
+                .withStyle(ChatFormatting.GOLD));
+        if (speedFactor != 1.0f)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.speed_factor", Math.round(speedFactor * 100))
+                .withStyle(ChatFormatting.AQUA));
+        if (kind == Kind.PACKAGES)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.packages_only").withStyle(ChatFormatting.GRAY));
         for (int i = 0; i < Math.min(5, shown.size()); i++)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.cargo_line", shown.get(i).getCount(),
                 shown.get(i).getHoverName()).withStyle(ChatFormatting.DARK_GRAY));

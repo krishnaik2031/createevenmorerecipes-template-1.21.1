@@ -80,6 +80,8 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
 
     /** The lane of the trolley rails (Overhead Rail, Rail Switch, Trolley Depot, Loading Station); see {@code trolley/}. */
     public static final int TROLLEY_LANE = 2;
+    /** Trolleys in flight on a trolley line that has no rail (a Frontier rail's number; rails of a higher tier raise it). */
+    public static final int TROLLEY_BASE_IN_FLIGHT = 8;
 
     /** Most stacks in flight in a network of this lane (read from the part a network is built from). */
     public int maxInFlight() {

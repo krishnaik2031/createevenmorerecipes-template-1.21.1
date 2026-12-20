@@ -81,8 +81,9 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 }
             }
             case BOOSTER -> {
-                if (powered() && item.speed < speedCap()) {
-                    item.speed = Math.min(speedCap(), item.speed + Trolleys.BOOST);
+                float cap = Trolleys.effectiveCap(localCap(), item.stack);
+                if (powered() && item.speed < cap) {
+                    item.speed = Math.min(cap, item.speed + Trolleys.BOOST);
                     resend(item);
                     light(true);
                     pulseUntil = now + 10;
