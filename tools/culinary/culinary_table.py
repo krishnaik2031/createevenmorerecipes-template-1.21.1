@@ -208,9 +208,39 @@ STATION_RECIPE_TYPES.update({
     "pickling_crock": "pickling", "canning_line": "canning",
 })
 
+# ---- Chat 4: Drinks ------------------------------------------------------------------------------------------------
+# Mirrors `culinary/drinks/Drinks.java` (machines, ingredients) and the last six rows of `culinary/kitchen/Station.java`. The drinks
+# (fluids, items, effects) are in `culinary_drinks_table.py`; they write the generated `CulinaryFluids.java` / `CulinaryDrinkTable.java`.
+
+# Ingredients (not edible): id, shape, (base, accent), tooltip.
+DRINK_INGREDIENTS = [
+    ("withered_tea_leaves", "leaves", ((120, 148, 72), (86, 112, 50)), "Wither _Tea Leaves_ on a Withering Rack."),
+    ("black_tea_leaves", "leaves", ((86, 52, 34), (58, 34, 22)), "Wither Tea Leaves on a Withering Rack, twice."),
+    ("dried_herbs", "leaves", ((150, 160, 84), (190, 120, 150)), "Dry _Dandelions_ or Ferns on a Withering Rack."),
+    ("matcha_powder", "powder", ((104, 164, 72), (146, 204, 104)), "Mill _Withered Tea Leaves_ in a Millstone."),
+    ("light_roast_beans", "beans", ((140, 92, 56), (100, 62, 36)), "Roast _Coffee Beans_ in a Coffee Roaster."),
+    ("dark_roast_beans", "beans", ((70, 42, 28), (44, 26, 18)), "Roast Light Roast Beans again in a Coffee Roaster."),
+    ("cocoa_nibs", "beans", ((110, 66, 40), (78, 44, 26)), "Roast _Cocoa Beans_ in a Coffee Roaster."),
+]
+
+# The drink machines, same columns as STATIONS (the Station enum puts the tanks in `MachineLayout`: output tank 2000 mB on the four
+# that pour a drink).
+DRINK_STATIONS = [
+    ("tea_press", "Tea Press", True, 2, 3, 0, 2000, "green"),
+    ("withering_rack", "Withering Rack", False, 1, 3, 3, 0, "wood"),
+    ("coffee_roaster", "Coffee Roaster", True, 4, 3, 3, 0, "brown"),
+    ("espresso_machine", "Espresso Machine", True, 4, 3, 0, 2000, "brass"),
+    ("cocktail_shaker", "Cocktail Shaker", False, 2, 3, 0, 2000, "metal"),
+    ("soda_fountain", "Soda Fountain", False, 2, 2, 0, 2000, "red"),
+]
+STATION_RECIPE_TYPES.update({
+    "tea_press": "tea_pressing", "withering_rack": "withering", "coffee_roaster": "roasting", "espresso_machine": "espresso",
+    "cocktail_shaker": "shaking", "soda_fountain": "soda_dispensing",
+})
+
 ALL_DISHES = DISHES + LARDER_DISHES
-ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS
-ALL_STATIONS = STATIONS + LARDER_STATIONS
+ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS + DRINK_INGREDIENTS
+ALL_STATIONS = STATIONS + LARDER_STATIONS + DRINK_STATIONS
 
 
 def dish_ids():

@@ -37,8 +37,8 @@ public final class UpgradeScenes {
     /** Called from {@code HardwarePonderScenes.register}. */
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         helper.forComponents(id("bronze_bearing_kit"), id("steel_bearing_kit"), id("steel_gearset"),
-                id("hardened_gearset"), id("fortified_steel_bearing_kit"), id("fortified_steel_gearset"), id("carbon_steel_bearing_kit"), id("carbon_steel_gearset"), id("spring_loader"),
-                id("advanced_spring_loader"))
+                id("hardened_gearset"), id("fortified_steel_bearing_kit"), id("fortified_steel_gearset"), id("carbon_steel_bearing_kit"), id("carbon_steel_gearset"), id("cryosteel_bearing_kit"), id("cryosteel_gearset"),
+                id("superconducting_gearset"), id("spring_loader"), id("advanced_spring_loader"), id("cryo_spring_loader"))
             .addStoryBoard("hardware/machine_upgrades", UpgradeScenes::machineUpgrades, HardwarePonderTags.HARDWARE);
     }
 

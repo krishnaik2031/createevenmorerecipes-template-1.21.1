@@ -833,6 +833,7 @@ public class CreateEvenMoreRecipes {
             Fabrication.commonSetup();
             Armory.commonSetup();
             com.more_recipes.even_more_recipes.industry4.Industry4.commonSetup();
+            com.more_recipes.even_more_recipes.cryosteel.Cryosteel.commonSetup();
             com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.commonSetup();
             com.more_recipes.even_more_recipes.foundry.Foundry.commonSetup();
             com.more_recipes.even_more_recipes.frontier.Frontier.commonSetup();

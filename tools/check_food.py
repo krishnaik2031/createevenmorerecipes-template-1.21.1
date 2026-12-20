@@ -25,6 +25,12 @@ Errors:
   food-larder     (chat 3) a Canning Line recipe has no Empty Can, an Ice Cream Churn recipe takes a fluid other than Milk / Water, a Pickling Crock
                   recipe takes anything but Water, a Kettle / Canning recipe lacks `heated`, an Empty Can is made by anything but the three-nugget
                   crafting recipe, or the Churn / Kettle / Canning Line crafting recipe lacks its gate (Cold Plate, gated Bronze, gated Cast Iron)
+  food-drinks     (chat 4) CulinaryDrinkTable.java / CulinaryFluids.java disagree with culinary_drinks_table.py, a drink lacks its item texture /
+                  model / lang keys / bucket / `drinks` fluid tag entry / filling recipe, no recipe makes a drink fluid, a drink machine recipe has
+                  the wrong fluids (Tea Press and Espresso Machine take Water or Milk, the Soda Fountain Sparkling Water, every drink recipe has one
+                  fluid in and one 250 mB fluid out) or lacks `heated` (Tea Press, Coffee Roaster, Espresso Machine), or a machine's crafting recipe
+                  lacks its gate (Andesite Mechanism without Bronze / Cast Iron / Steel / Thermal on the Tea Press and Withering Rack, gated Cast Iron
+                  on the Coffee Roaster, Precision Mechanism on the Espresso Machine and Cocktail Shaker, a Cold Plate on the Soda Fountain)
 Later chats extend the Java and table checks as they add machines and foods.
 """
 
@@ -35,6 +41,7 @@ from pathlib import Path
 from _check_common import ASSETS, DATA, MOD, RES, ROOT, cli, own, walk
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
+from culinary_drinks_table import DRINKS, drink_items  # noqa: E402
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
                             edible_ids, seed_ids)
 
@@ -144,7 +151,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -339,6 +346,94 @@ def check_recipes(ctx):
             visit(node, [])
 
 
+DRINK_ROW = re.compile(r'Fluids2Drinks\.register\("(\w+)",\s*"(\w+)",\s*(true|false),\s*(true|false),\s*(\d+),\s*([\d.]+)f')
+FLUID_DEF = re.compile(r'ExpansionFluids\.def\("(\w+):(\w+):(\w+)')
+DRINK_MACHINES = {"tea_pressing": ({"minecraft:water", "minecraft:milk"}, True), "espresso": ({"minecraft:water", "minecraft:milk"}, True),
+                  "shaking": (None, False), "soda_dispensing": ({MOD + ":sparkling_water"}, False)}
+
+
+def check_drinks(ctx):
+    """Chat 4: the drink table against the generated Java, the drinks' assets and sources, the drink machines' recipe rules and gates."""
+    table = read(JAVA + "drinks/CulinaryDrinkTable.java")
+    rows = {m.group(1): m.groups() for m in DRINK_ROW.finditer(table)}
+    fluids = {m.group(1): m.groups() for m in FLUID_DEF.finditer(read(JAVA + "drinks/CulinaryFluids.java"))}
+    lang = ctx.lang()
+    drinks_tag = set((ctx.load(DATA / "tags/fluid/drinks.json") or {}).get("values", []))
+    buckets = tag_values("culinary_drink_buckets") or set()
+    made = set()
+    for _, data in ctx.recipes():
+        for r in data.get("results", []) if isinstance(data.get("results"), list) else []:
+            if isinstance(r, dict) and "amount" in r:
+                made.add(r.get("id"))
+    for row in DRINKS:
+        fid, name, tint, container, alcoholic, nutrition, saturation = row[:7]
+        item = fid + "_bottle" if container == "bottle" else "mug_of_" + fid
+        java = rows.get(fid)
+        want = (fid, item, "true" if container == "mug" else "false", "true" if alcoholic else "false", str(nutrition), str(saturation))
+        if java is None:
+            ctx.error("food-drinks", "drink %s is in culinary_drinks_table.py but not in CulinaryDrinkTable.java (run gen_culinary_drinks.py)" % fid)
+        elif (java[0], java[1], java[2], java[3], java[4], str(float(java[5]))) != want[:5] + (str(float(want[5])),):
+            ctx.error("food-drinks", "drink %s differs: Java %s, table %s" % (fid, java, want), file=JAVA + "drinks/CulinaryDrinkTable.java")
+        if fid not in fluids or fluids[fid][2].upper() != tint.upper():
+            ctx.error("food-drinks", "fluid %s is missing from CulinaryFluids.java or has another tint" % fid, file=JAVA + "drinks/CulinaryFluids.java")
+        if nutrition > 20 or saturation > 1.2:
+            ctx.error("food-cap", "%s: nutrition %s / saturation %s is above the cap (20 / 1.2)" % (fid, nutrition, saturation))
+        for need in ("textures/item/culinary/%s.png" % item, "models/item/%s.json" % item, "textures/item/fluid_expansion/%s_bucket.png" % fid):
+            if not (ASSETS / need).exists():
+                ctx.error("food-drinks", "drink %s has no %s" % (fid, need))
+        for key in ("item.%s.%s" % (MOD, item), "item.%s.%s_bucket" % (MOD, fid), "fluid_type.%s.%s" % (MOD, fid),
+                    "%s.info.fluids.%s" % (MOD, fid)):
+            if key not in lang:
+                ctx.error("food-drinks", "drink %s: lang key %s is missing" % (fid, key))
+        for fluid in (fid, "flowing_" + fid):
+            if "%s:%s" % (MOD, fluid) not in drinks_tag:
+                ctx.error("food-drinks", "fluid %s is not in the fluid tag drinks (the Beverage Tap would ignore it)" % fluid)
+        if "%s:%s_bucket" % (MOD, fid) not in buckets:
+            ctx.error("food-drinks", "%s_bucket is not in the item tag culinary_drink_buckets" % fid)
+        filling = DATA / "recipe/filling/culinary" / (item + ".json")
+        if not filling.exists():
+            ctx.error("food-drinks", "drink %s has no Spout recipe %s" % (fid, filling.relative_to(ROOT)))
+        if "%s:%s" % (MOD, fid) not in made:
+            ctx.error("food-drinks", "no recipe makes the fluid %s" % fid)
+    if set(rows) - {d[0] for d in DRINKS}:
+        ctx.error("food-drinks", "CulinaryDrinkTable.java has drinks missing from culinary_drinks_table.py: %s" % sorted(set(rows) - {d[0] for d in DRINKS}))
+    for path, data in ctx.recipes():
+        kind = str(data.get("type", "")).replace(MOD + ":", "")
+        if kind not in DRINK_MACHINES and kind not in ("roasting", "withering"):
+            continue
+        heat = data.get("heat_requirement")
+        if kind in ("tea_pressing", "espresso", "roasting") and heat != "heated":
+            ctx.error("food-drinks", "%s: this machine's recipes need heat_requirement heated" % path, file=path)
+        if kind in ("withering", "shaking", "soda_dispensing") and heat:
+            ctx.error("food-drinks", "%s: this machine takes no heat requirement" % path, file=path)
+        if kind in DRINK_MACHINES:
+            allowed, _ = DRINK_MACHINES[kind]
+            fluids_in = [i for i in data.get("ingredients", []) if "fluid" in i]
+            fluids_out = [r for r in data.get("results", []) if "amount" in r]
+            if len(fluids_in) != 1 or len(fluids_out) != 1 or len(data.get("results", [])) != 1:
+                ctx.error("food-drinks", "%s: a %s recipe takes exactly one fluid and pours exactly one fluid" % (path, kind), file=path)
+                continue
+            if allowed is not None and fluids_in[0]["fluid"] not in allowed:
+                ctx.error("food-drinks", "%s: a %s recipe takes %s, not %s" % (path, kind, sorted(allowed), fluids_in[0]["fluid"]), file=path)
+            if fluids_out[0]["amount"] != 250 or fluids_in[0]["amount"] != 250:
+                ctx.error("food-drinks", "%s: a %s recipe moves 250 mB in and 250 mB out" % (path, kind), file=path)
+    gates = {"tea_press": ("createevenmorerecipes:andesite_mechanism", True), "withering_rack": ("createevenmorerecipes:andesite_mechanism", True),
+             "coffee_roaster": ("createevenmorerecipes:gated/plates/cast_iron", False), "espresso_machine": ("create:precision_mechanism", False),
+             "cocktail_shaker": ("create:precision_mechanism", False), "soda_fountain": ("%s:cold_plate" % MOD, False)}
+    for sid, (needle, frontier) in gates.items():
+        path = DATA / "recipe/crafting/culinary" / (sid + ".json")
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if needle not in text:
+            ctx.error("food-drinks", "%s: the crafting recipe must contain %s" % (sid, needle), file=path)
+        if frontier and any(w in text for w in ("bronze", "cast_iron", "steel", "blazesteel", "thermal_mechanism")):
+            ctx.error("food-drinks", "%s is Frontier tier: no Bronze, Cast Iron, Steel, Blazesteel or Thermal Mechanism" % sid, file=path)
+    for _, item, _, _ in drink_items():
+        if item not in (ctx.item_models() or ()):
+            ctx.error("food-drinks", "%s has no item model" % item)
+
+
 def run(ctx):
     check_java(ctx)
     check_kitchen_java(ctx)
@@ -348,6 +443,7 @@ def run(ctx):
     check_recipes(ctx)
     check_kitchen_recipes(ctx)
     check_larder(ctx)
+    check_drinks(ctx)
 
 
 if __name__ == "__main__":

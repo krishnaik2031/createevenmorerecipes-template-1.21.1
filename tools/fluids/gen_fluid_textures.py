@@ -78,6 +78,13 @@ from fe4_fluids import FLUIDS as FE4_FLUIDS  # noqa: E402
 for _f in FE4_FLUIDS:
     FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
 
+# Culinary chat 4 drink fluids (tools/culinary/culinary_drinks_table.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary"))
+from culinary_drinks_table import FLUIDS as CULINARY_FLUIDS  # noqa: E402
+
+for _f in CULINARY_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
 # Frontier + Workshop expansion fluids (tools/frontier2/f2_fluids.py)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "frontier2"))
 from f2_fluids import FLUIDS as F2_FLUIDS  # noqa: E402

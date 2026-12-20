@@ -105,6 +105,11 @@ Steel is made in a superheated mixer (or, the hard way, in the Bessemer Converte
 - **Transportation and Storage** (built): chutes, funnels, tunnels, belts, vaults and depots in Bronze, Cast Iron, Steel, Titanium and Blazesteel, each gated by its metal's plates (Bronze tier from stage 2, Blazesteel from stage 6), plus routers, Vault Interface / Sorter, Locked Vault and the Stack Counter Sensor. See `guide/systems/transport.md`.
 - **Sable** (optional): sub-level physics support. See `guide/systems/sable.md`.
 
+## Stage 9: Cryosteel and Absolute cold (past Blazesteel)
+
+- **Cryosteel** (grade 9) is the cold mirror of Blazesteel: a Cryo Core (Rime Dust, Supercooled Frost Quartz, Liquid Helium, on a Blazesteel Sheet) and 4 Blazesteel Ingots make a Cryosteel Blend, which only the **Cryo Forge** (a Grand Multiblock at **Absolute cold**, a Cold Plate with Liquid Helium) turns into 4 Cryosteel. The **Cryo Mechanism** gates every Cryosteel machine. Nothing turns Cryosteel back into Blazesteel. See `guide/systems/cryosteel.md`.
+- Everything in the earlier ladders gets a Cryosteel tier: fluid tank set and Compressed set, Grand/Hatch tier, Frame tier, Overhead Rail, Transport, Trap tier, a Bits & Bobs metal, plus the Cryo Works machines (Treater, Winder, Freeze Dryer, Shatter Mill), four Machine Upgrades, the Cryosteel decor and Frost Glass.
+
 ## Infrastructure (across stages 2 to 6)
 
 The Infrastructure update adds working blocks to the metal tiers you already have, not a new tier. Advancement root `infrastructure/root`. Details in `guide/systems/infrastructure.md`.
@@ -141,6 +146,8 @@ Renewable redstone from red rock (Crimsite, Netherrack, Red Sand, Granite, Red S
 ## Caveats
 
 - The Redstone Synthesis update was checked on the game-test server only (recipes, machines and their tiers, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
+
+- The Cryosteel update (all five chats) was checked on the game-test server only (recipes, gates, machines, datapack load), not by eye: textures, models, renderers, the Cold Plate's Absolute look and its Ponder scenes are unchecked.
 
 - The Quartz update was checked on the game-test server only (recipes, loot, advancements, budding growth, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.
 
