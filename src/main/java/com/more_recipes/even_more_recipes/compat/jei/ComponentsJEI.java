@@ -15,6 +15,7 @@ final class ComponentsJEI {
         // machine id -> its recipe type (the JEI category id)
         categories.add(ComponentMachineCategory.create("component_assembler", "component_assembly"));
         categories.add(ComponentMachineCategory.create("precision_assembler", "precision_assembly"));
+        categories.add(ComponentMachineCategory.create("vacuum_sealer", "vacuum_sealing"));
         categories.add(ComponentCatalogCategory.create());
     }
 

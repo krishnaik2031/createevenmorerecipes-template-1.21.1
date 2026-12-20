@@ -233,9 +233,233 @@ def circuit_board():
     return im
 
 
+# ---------------------------------------------------------------- chat 2 icons: mechanical, drive, fluid and heat parts
+BRASS = [(0x5A, 0x44, 0x12), (0x9A, 0x7A, 0x24), (0xD0, 0xA8, 0x40), (0xEC, 0xCC, 0x62), (0xFF, 0xEC, 0x9C)]
+ALUM = STEEL
+RUBBER = [(0x10, 0x10, 0x12), (0x24, 0x24, 0x2A), (0x3A, 0x3A, 0x44), (0x58, 0x58, 0x64), (0x7C, 0x7C, 0x8A)]
+
+
+def ring(im, cx, cy, r_out, r_in, ramp):
+    disc(im, cx, cy, r_out, r_in, ramp)
+
+
+def teeth(im, cx, cy, r, n, ramp):
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        x, y = int(round(cx + math.cos(a) * r)), int(round(cy + math.sin(a) * r))
+        X.put(im, x, y, ramp[3])
+
+
+def escapement():
+    im = X.new()
+    disc(im, 7.5, 9.5, 5.2, 2.0, STEEL)
+    teeth(im, 7.5, 9.5, 6.4, 10, STEEL)
+    # the anchor on top: a brass arc with two pallets
+    rect(im, 3, 1, 12, 2, OUT)
+    rect(im, 4, 2, 11, 2, BRASS[3])
+    rect(im, 3, 3, 4, 5, OUT)
+    rect(im, 11, 3, 12, 5, OUT)
+    rect(im, 3, 3, 3, 4, BRASS[2])
+    rect(im, 12, 3, 12, 4, BRASS[1])
+    X.put(im, 7, 9, BRASS[3])
+    X.put(im, 8, 9, BRASS[2])
+    return im
+
+
+def cam():
+    im = X.new()
+    # an eccentric lobed disc on a rod
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 6.0, y - 8.0
+            d = math.hypot(dx, dy)
+            reach = 3.6 + 3.2 * max(0.0, math.cos(math.atan2(dy, dx)))
+            if d <= reach and d > 1.2:
+                edge = d > reach - 1.0
+                X.put(im, x, y, OUT if edge else STEEL[3] if dx + dy < -1 else STEEL[1] if dx + dy > 3 else STEEL[2])
+    rect(im, 5, 7, 6, 8, OUT)
+    X.put(im, 6, 7, BRASS[3])
+    rect(im, 13, 7, 15, 8, STEEL[3])
+    return im
+
+
+def ratchet():
+    im = X.new()
+    disc(im, 7.5, 8.5, 5.0, 1.8, STEEL)
+    for i, (x, y) in enumerate(((7, 2), (11, 4), (13, 8), (11, 12), (7, 14), (3, 12), (1, 8), (3, 4))):
+        X.put(im, x, y, STEEL[3])
+        X.put(im, x + (1 if x < 8 else -1) * 0, y + (1 if y < 8 else 0), OUT)
+    rect(im, 11, 1, 14, 2, OUT)                                       # the pawl
+    rect(im, 11, 1, 13, 1, BRASS[3])
+    X.put(im, 14, 2, BRASS[1])
+    X.put(im, 10, 3, OUT)
+    return im
+
+
+def governor_weight():
+    im = X.new()
+    rect(im, 7, 0, 8, 6, STEEL[3])                                    # the arm
+    X.put(im, 7, 0, OUT)
+    X.put(im, 8, 0, OUT)
+    disc(im, 7.5, 10.0, 5.0, 0, BRASS)                                # the bob
+    rect(im, 5, 8, 6, 9, BRASS[4])
+    X.put(im, 7, 7, OUT)
+    X.put(im, 8, 7, OUT)
+    X.put(im, 7, 6, STEEL[2])
+    X.put(im, 8, 6, STEEL[1])
+    return im
+
+
+def clutch_plate():
+    im = X.new()
+    disc(im, 7.5, 7.5, 7.0, 2.4, RUBBER)
+    disc(im, 7.5, 7.5, 5.2, 3.6, BRASS)
+    for i in range(8):                                                # radial friction slots
+        a = 2 * math.pi * i / 8
+        X.put(im, int(round(7.5 + math.cos(a) * 6)), int(round(7.5 + math.sin(a) * 6)), OUT)
+    for x, y in ((7, 7), (8, 7), (7, 8), (8, 8)):
+        X.put(im, x, y, STEEL[2])
+    return im
+
+
+def planetary_gear_set():
+    im = X.new()
+    disc(im, 7.5, 7.5, 7.0, 5.4, STEEL)                               # the ring gear
+    teeth(im, 7.5, 7.5, 5.0, 14, STEEL)
+    disc(im, 7.5, 7.5, 2.0, 0, BRASS)                                 # the sun
+    for x, y in ((7, 3), (11, 9), (3, 9)):                            # three planets
+        disc(im, x + 0.5, y + 0.5, 1.6, 0, COPPER)
+    return im
+
+
+def servo_motor():
+    im = X.new()
+    box(im, 1, 4, 11, 12, BLUE)                                       # the can
+    rect(im, 3, 5, 9, 5, BLUE[4])
+    box(im, 11, 6, 13, 10, STEEL)                                     # the end bell
+    rect(im, 14, 8, 15, 8, STEEL[4])                                  # the output shaft
+    rect(im, 14, 7, 15, 7, OUT)
+    rect(im, 14, 9, 15, 9, OUT)
+    rect(im, 3, 1, 8, 3, GREEN[2])                                    # the controller board on top
+    rect(im, 3, 1, 8, 1, OUT)
+    rect(im, 4, 2, 5, 2, GOLD[3])
+    X.put(im, 7, 2, RED[3])
+    rect(im, 3, 7, 8, 8, BLUE[3])
+    return im
+
+
+def stepper_motor():
+    im = X.new()
+    box(im, 3, 3, 12, 12, BLACK)                                      # a square frame with a round bore
+    disc(im, 7.5, 7.5, 3.2, 0, STEEL)
+    disc(im, 7.5, 7.5, 1.2, 0, BRASS)
+    for x, y in ((4, 4), (11, 4), (4, 11), (11, 11)):
+        X.put(im, x, y, STEEL[3])
+    rect(im, 13, 7, 15, 8, STEEL[3])
+    rect(im, 0, 6, 2, 6, COPPER[3])                                   # winding leads
+    rect(im, 0, 9, 2, 9, RED[3])
+    return im
+
+
+def check_valve():
+    im = X.new()
+    box(im, 1, 5, 14, 11, BRASS)                                      # the body
+    rect(im, 0, 6, 0, 10, STEEL[2])
+    rect(im, 15, 6, 15, 10, STEEL[2])
+    rect(im, 6, 6, 6, 10, OUT)                                        # the seat
+    for y in range(6, 11):                                            # the flap and its spring
+        X.put(im, 8 + (y - 6) // 2, y, STEEL[3])
+    for x in (10, 12):
+        X.put(im, x, 7, STEEL[2])
+        X.put(im, x + 1, 9, STEEL[2])
+    X.put(im, 3, 8, GREEN[3])
+    X.put(im, 4, 8, GREEN[3])
+    return im
+
+
+def diaphragm():
+    im = X.new()
+    disc(im, 7.5, 7.5, 7.0, 0, RUBBER)
+    disc(im, 7.5, 7.5, 5.0, 0, BLACK)
+    disc(im, 7.5, 7.5, 3.0, 0, RUBBER)
+    rect(im, 6, 6, 9, 9, STEEL[2])
+    rect(im, 6, 6, 7, 6, STEEL[4])
+    return im
+
+
+def nozzle_tip():
+    im = X.new()
+    rows = {3: (1, 7), 4: (1, 9), 5: (1, 11), 6: (1, 12), 7: (1, 13), 8: (1, 13), 9: (1, 12), 10: (1, 11), 11: (1, 9), 12: (1, 7)}
+    for y, (x1, x2) in rows.items():
+        for x in range(x1, x2 + 1):
+            edge = x in (x1, x2) or y in (3, 12)
+            X.put(im, x, y, OUT if edge else BRASS[4] if y <= 5 else BRASS[1] if y >= 10 else BRASS[2])
+    rect(im, 13, 7, 14, 8, BLACK[0])                                  # the bore
+    for x, y in ((15, 7), (15, 8), (15, 6), (15, 9)):
+        X.put(im, x, y, GLASS[2])
+    return im
+
+
+def impeller():
+    im = X.new()
+    cx = cy = 7.5
+    for blade in range(6):                                            # curved vanes
+        for r in range(2, 7):
+            a = 2 * math.pi * blade / 6 + r * 0.18
+            X.put(im, int(round(cx + math.cos(a) * r)), int(round(cy + math.sin(a) * r)), BRASS[3] if blade % 2 else BRASS[2])
+            X.put(im, int(round(cx + math.cos(a + 0.35) * r)), int(round(cy + math.sin(a + 0.35) * r)), BRASS[1])
+    disc(im, cx, cy, 7.0, 6.0, STEEL)
+    disc(im, cx, cy, 2.2, 0, STEEL)
+    X.put(im, 7, 7, OUT)
+    X.put(im, 8, 8, OUT)
+    return im
+
+
+def filter_element():
+    im = X.new()
+    box(im, 3, 2, 12, 13, WHITE, shade=False)                         # a pleated cartridge
+    for x in range(4, 12, 2):
+        rect(im, x, 3, x, 12, WHITE[0])
+    rect(im, 2, 1, 13, 2, STEEL[2])                                   # end caps
+    rect(im, 2, 13, 13, 14, STEEL[1])
+    rect(im, 2, 1, 13, 1, OUT)
+    rect(im, 2, 14, 13, 14, OUT)
+    return im
+
+
+def heating_element():
+    im = X.new()
+    box(im, 1, 6, 14, 9, TAN)                                         # the ceramic former
+    for x in range(2, 14, 2):                                         # nichrome turns
+        rect(im, x, 5, x, 10, RED[3] if x % 4 == 0 else RED[2])
+    rect(im, 0, 7, 0, 8, STEEL[3])
+    rect(im, 15, 7, 15, 8, STEEL[3])
+    rect(im, 4, 3, 5, 3, RED[4])                                      # a glow
+    rect(im, 10, 12, 11, 12, RED[4])
+    return im
+
+
+def pressure_sensor():
+    im = X.new()
+    box(im, 2, 5, 13, 13, BRASS)
+    disc(im, 7.5, 6.5, 3.6, 0, RUBBER)                                # the diaphragm on top
+    rect(im, 6, 6, 9, 7, STEEL[3])
+    rect(im, 5, 0, 5, 3, STEEL[3])                                    # signal leads
+    rect(im, 10, 0, 10, 3, COPPER[3])
+    X.put(im, 7, 11, OUT)
+    X.put(im, 8, 11, OUT)
+    return im
+
+
+
 ICONS = {"resistor": resistor, "capacitor": capacitor, "inductor_coil": inductor_coil, "ferrite_magnet": ferrite_magnet,
          "fuse": fuse, "bare_pcb": bare_pcb, "diode": diode, "transistor": transistor, "led": led,
-         "piezo_element": piezo_element, "relay": relay, "circuit_board": circuit_board}
+         "piezo_element": piezo_element, "relay": relay, "circuit_board": circuit_board,
+         "escapement": escapement, "cam": cam, "ratchet": ratchet, "governor_weight": governor_weight,
+         "clutch_plate": clutch_plate, "planetary_gear_set": planetary_gear_set, "servo_motor": servo_motor,
+         "stepper_motor": stepper_motor, "check_valve": check_valve, "diaphragm": diaphragm, "nozzle_tip": nozzle_tip,
+         "impeller": impeller, "filter_element": filter_element, "heating_element": heating_element,
+         "pressure_sensor": pressure_sensor}
 
 
 # ---------------------------------------------------------------- machines

@@ -2,6 +2,7 @@
   "values": [
     "createevenmorerecipes:component_assembler",
     "createevenmorerecipes:precision_assembler",
+    "createevenmorerecipes:vacuum_sealer",
     "#createevenmorerecipes:components"
   ]
 }
