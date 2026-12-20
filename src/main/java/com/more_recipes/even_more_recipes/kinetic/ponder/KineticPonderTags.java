@@ -118,5 +118,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.revolution.ponder.RevolutionPonderTags.register(helper);
         // The Fluid Expansion III update's scenes (same plugin)
         com.more_recipes.even_more_recipes.fluids3.ponder.Fluids3PonderTags.register(helper);
+        // The Overhead Trolley update's tag (same plugin)
+        com.more_recipes.even_more_recipes.trolley.ponder.TrolleyPonderTags.register(helper);
     }
 }
