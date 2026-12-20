@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
+import com.more_recipes.even_more_recipes.trolley.TrolleyDecor;
 import com.more_recipes.even_more_recipes.trolley.Trolleys;
 
 import mezz.jei.api.constants.VanillaTypes;
@@ -35,6 +36,10 @@ public final class TrolleyInfo {
         add(reg, Trolleys.EXPRESS_TROLLEY.get(), "express_trolley");
         add(reg, Trolleys.CRATE_TROLLEY.get(), "cargo_crate_trolley");
         add(reg, Trolleys.COMPRESSED_TROLLEY.get(), "compressed_trolley");
+        add(reg, TrolleyDecor.GANTRY_SUPPORT_ITEM.get(), "gantry_support");
+        add(reg, TrolleyDecor.PLATFORM_CANOPY_ITEM.get(), "platform_canopy");
+        add(reg, TrolleyDecor.STATION_SIGN_ITEM.get(), "station_sign");
+        add(reg, TrolleyDecor.HANGING_LANTERN_ITEM.get(), "hanging_lantern");
     }
 
     private static void add(IRecipeRegistration reg, ItemLike item, String id) {
