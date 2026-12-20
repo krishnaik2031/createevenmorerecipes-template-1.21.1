@@ -160,6 +160,7 @@
     "createevenmorerecipes:thatch_stairs",
     "createevenmorerecipes:plywood_stairs",
     "createevenmorerecipes:ashlar_stairs",
-    "createevenmorerecipes:ashlar_brick_stairs"
+    "createevenmorerecipes:ashlar_brick_stairs",
+    "createevenmorerecipes:mine_timber_stairs"
   ]
 }
