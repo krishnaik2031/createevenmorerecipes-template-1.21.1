@@ -6,6 +6,8 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.advanced_logistics.TooltipBlockItem;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonLight;
 import com.more_recipes.even_more_recipes.indlog.bulk.IndBulk;
+import com.more_recipes.even_more_recipes.indlog.floor.IndFloor;
+import com.more_recipes.even_more_recipes.indlog.floor.RackingBayDisplaySource;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonTowerBlock;
 import com.more_recipes.even_more_recipes.indlog.andon.AndonTowerBlockEntity;
 import com.more_recipes.even_more_recipes.indlog.freight.ContainerPackagerBlock;
@@ -219,12 +221,16 @@ public final class IndLog {
     public static final DeferredHolder<DisplaySource, ShiftTimerDisplaySource> SHIFT_TIMER_SOURCE =
         DISPLAY_SOURCES.register("shift_timer", ShiftTimerDisplaySource::new);
 
+    public static final DeferredHolder<DisplaySource, RackingBayDisplaySource> RACKING_BAY_SOURCE =
+        DISPLAY_SOURCES.register("racking_bay", RackingBayDisplaySource::new);
+
     private IndLog() {}
 
     /** Called from the mod constructor: loading the class registers the blocks, items and block entities. */
     public static void register(IEventBus modEventBus) {
         DISPLAY_SOURCES.register(modEventBus);
         IndBulk.init();
+        IndFloor.init();
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -234,6 +240,7 @@ public final class IndLog {
         DisplaySource.BY_BLOCK.add(LINE_METER.get(), LINE_METER_SOURCE.get());
         DisplaySource.BY_BLOCK.add(SHIFT_TIMER.get(), SHIFT_TIMER_SOURCE.get());
         IndBulk.commonSetup();
+        IndFloor.commonSetup(RACKING_BAY_SOURCE.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -244,6 +251,7 @@ public final class IndLog {
         CargoFrogportBlockEntity.registerCargoCapabilities(event, FREIGHT_FROGPORT_BE.get());
         CargoPostboxBlockEntity.registerCargoCapabilities(event, FREIGHT_POSTBOX_BE.get());
         IndBulk.registerCapabilities(event);
+        IndFloor.registerCapabilities(event);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -251,6 +259,7 @@ public final class IndLog {
             ANDON_TOWER_ITEM, SHIFT_TIMER_ITEM, CONTAINER_PACKAGER_ITEM, PALLET_WRAPPER_ITEM, FREIGHT_FROGPORT_ITEM,
             FREIGHT_POSTBOX_ITEM));
         items.addAll(IndBulk.tabItems());
+        items.addAll(IndFloor.tabItems());
         return items;
     }
 }
