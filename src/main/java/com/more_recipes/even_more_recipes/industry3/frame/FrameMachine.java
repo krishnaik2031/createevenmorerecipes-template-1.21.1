@@ -68,7 +68,18 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         new FrameMachine("transesterifier", "Transesterifier", FrameShape.TOWER, "Reactor Stage", "Settling Tray",
             "Reacts oil and fat with Methoxide Solution into Crude Biodiesel and Crude Glycerin."),
         new FrameMachine("bioplastic_polymerizer", "Bioplastic Polymerizer", FrameShape.LINE, "Polycondensation Vessel", "Pellet Cutter",
-            "Condenses Lactic Acid and Starch Slurry into bioplastic Pellets."));
+            "Condenses Lactic Acid and Starch Slurry into bioplastic Pellets."),
+        // Fluid Expansion IV chat 3 (Electronics chemistry): silicon, wafers and their wet and gas steps.
+        new FrameMachine("siemens_reactor", "Siemens Reactor", FrameShape.TOWER, "Bell Jar", "Rod Heater",
+            "Reduces sand to Silicon, makes Trichlorosilane and grows Polysilicon Rods."),
+        new FrameMachine("photoresist_coater", "Photoresist Coater", FrameShape.LINE, "Spin Coater", "Soft Bake Oven",
+            "Spins a thin layer of Photoresist onto Silicon Wafers."),
+        new FrameMachine("lithography_cell", "Lithography Cell", FrameShape.LINE, "Stepper Stage", "Laser Chamber",
+            "Exposes coated wafers with a noble-gas excimer laser."),
+        new FrameMachine("doping_chamber", "Doping Chamber", FrameShape.TOWER, "Diffusion Furnace", "Gas Cabinet",
+            "Grows epitaxial silicon with Silane and dopes etched wafers with Phosphine or Diborane."),
+        new FrameMachine("wet_etch_bench", "Wet Etch Bench", FrameShape.HALL, "Etch Sink", "Rinse Station",
+            "Develops exposed wafers and etches the pattern with a buffered oxide etch."));
 
     public static FrameMachine byId(String id) {
         for (FrameMachine machine : ALL)

@@ -18,6 +18,7 @@ public final class FluidExpansion4 {
         Fluids4.init();
         com.more_recipes.even_more_recipes.fluids4.air.Air.init(); // chat 1
         com.more_recipes.even_more_recipes.fluids4.bio.Bio.init(); // chat 2
+        com.more_recipes.even_more_recipes.fluids4.chips.Chips.init(); // chat 3
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -33,6 +34,7 @@ public final class FluidExpansion4 {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(com.more_recipes.even_more_recipes.fluids4.air.Air.tabItems()); // chat 1
         items.addAll(com.more_recipes.even_more_recipes.fluids4.bio.Bio.tabItems()); // chat 2
+        items.addAll(com.more_recipes.even_more_recipes.fluids4.chips.Chips.tabItems()); // chat 3
         return items;
     }
 }

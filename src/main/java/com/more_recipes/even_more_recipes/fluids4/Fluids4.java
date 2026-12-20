@@ -21,6 +21,13 @@ public final class Fluids4 {
     public static final ExpansionFluid CRUDE_GLYCERIN = ExpansionFluids.def("crude_glycerin:OILY:8C6C44:V4");
     public static final ExpansionFluid STILLAGE = ExpansionFluids.def("stillage:OILY:7C5C34:V2");
     public static final ExpansionFluid LACTIC_ACID = ExpansionFluids.def("lactic_acid:WATERY:F0ECCC:C1");
+    public static final ExpansionFluid TRICHLOROSILANE = ExpansionFluids.def("trichlorosilane:WATERY:E4E8D0:C2,T");
+    public static final ExpansionFluid SILANE = ExpansionFluids.def("silane:GAS:E8F4E8:F,T");
+    public static final ExpansionFluid PHOSPHINE = ExpansionFluids.def("phosphine:GAS:C8DC88:F,T");
+    public static final ExpansionFluid DIBORANE = ExpansionFluids.def("diborane:GAS:88B4DC:F,T");
+    public static final ExpansionFluid PHOTORESIST = ExpansionFluids.def("photoresist:OILY:B04C34:F,V4");
+    public static final ExpansionFluid DEVELOPER_SOLUTION = ExpansionFluids.def("developer_solution:WATERY:ECE0A0:C1");
+    public static final ExpansionFluid BUFFERED_OXIDE_ETCH = ExpansionFluids.def("buffered_oxide_etch:WATERY:C8E0E8:C3,T");
 
     /** Loading the class registers the fluids. */
     public static void init() {}

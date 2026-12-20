@@ -19,7 +19,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 27, len(MACHINES)
+assert len(MACHINES) == 32, len(MACHINES)
 
 
 def write_json(path, data):
@@ -382,6 +382,30 @@ RECIPES = [
     # Bioplastic Polymerizer: pellets that Stamping presses into Bioplastic Sheet
     ("bioplastic_polymerizer", "lactic_polycondensation", [], fl(M + "lactic_acid", 1000), [out(M + "pla_pellets", 8)], "heated", 300, 1, 0),
     ("bioplastic_polymerizer", "starch_polycondensation", [], fl(M + "starch_slurry", 1000), [out(M + "pla_pellets", 4)], "heated", 300, 2, 1),
+    # Fluid Expansion IV chat 3 (Electronics chemistry): silicon -> wafer -> doped wafer. Chips only come from the Semiconductor Fab.
+    # Borax pan: the boron for Diborane (a frame recipe has one fluid input)
+    ("evaporation_hall", "borax_pan", [], fl(M + "deep_brine", 4000), [out(M + "borax", 2), fo(M + "distilled_water", 800)], "none", 700, 2, 1),
+    # Siemens Reactor: sand to silicon, silicon to Trichlorosilane, Trichlorosilane to polysilicon rods (and Hydrochloric Acid back)
+    ("siemens_reactor", "sand_reduction", tg("minecraft:sand", 5) + it(COKE, 4), None, [out(M + "silicon_lump", 3), fo(M + "carbon_monoxide", 300)], "superheated", 400, 2, 0),
+    ("siemens_reactor", "silica_sol_reduction", it(COKE, 2), fl(M + "silica_sol", 1000), [out(M + "silicon_lump", 2), fo(M + "carbon_monoxide", 200)], "superheated", 300, 2, 0),
+    ("siemens_reactor", "trichlorosilane_synthesis", it(M + "silicon_lump", 4), fl(M + "hydrochloric_acid", 1000), [fo(M + "trichlorosilane", 1000)], "heated", 300, 1, 0),
+    ("siemens_reactor", "siemens_deposition", [], fl(M + "trichlorosilane", 1000), [out(M + "polysilicon_rod", 2), fo(M + "hydrochloric_acid", 600)], "superheated", 500, 2, 0),
+    ("siemens_reactor", "fluidized_bed_deposition", [], fl(M + "trichlorosilane", 1000), [out(M + "polysilicon_rod", 3), fo(M + "hydrochloric_acid", 500)], "superheated", 400, 3, 1),
+    # Photoresist Coater: 8 wafers per batch
+    ("photoresist_coater", "spin_coat", it(M + "silicon_wafer", 8), fl(M + "photoresist", 400), [out(M + "coated_wafer", 8)], "heated", 200, 1, 0),
+    ("photoresist_coater", "thin_film_coat", it(M + "silicon_wafer", 8), fl(M + "photoresist", 300), [out(M + "coated_wafer", 8)], "heated", 160, 2, 1),
+    # Lithography Cell: the rarer the excimer gas, the faster
+    ("lithography_cell", "neon_excimer_exposure", it(M + "coated_wafer", 8), fl(M + "neon", 200), [out(M + "exposed_wafer", 8)], "none", 300, 1, 0),
+    ("lithography_cell", "krypton_excimer_exposure", it(M + "coated_wafer", 8), fl(M + "krypton", 100), [out(M + "exposed_wafer", 8)], "none", 200, 2, 0),
+    ("lithography_cell", "xenon_excimer_exposure", it(M + "coated_wafer", 8), fl(M + "xenon", 100), [out(M + "exposed_wafer", 8)], "none", 120, 3, 1),
+    # Wet Etch Bench: develop, then etch (the buffered oxide etch is a superacid mix: PTFE only)
+    ("wet_etch_bench", "develop_pattern", it(M + "exposed_wafer", 8), fl(M + "developer_solution", 400), [out(M + "patterned_wafer", 8)], "none", 200, 1, 0),
+    ("wet_etch_bench", "oxide_etch", it(M + "patterned_wafer", 8), fl(M + "buffered_oxide_etch", 400), [out(M + "etched_wafer", 8)], "none", 300, 2, 0),
+    ("wet_etch_bench", "hf_dip_etch", it(M + "patterned_wafer", 8), fl(M + "hydrofluoric_acid", 600), [out(M + "etched_wafer", 8)], "none", 240, 3, 1),
+    # Doping Chamber: n-type, p-type and an epitaxial layer
+    ("doping_chamber", "n_type_diffusion", it(M + "etched_wafer", 8), fl(M + "phosphine", 200), [out(M + "n_doped_wafer", 8)], "heated", 300, 1, 0),
+    ("doping_chamber", "p_type_diffusion", it(M + "etched_wafer", 8), fl(M + "diborane", 200), [out(M + "p_doped_wafer", 8)], "heated", 300, 1, 0),
+    ("doping_chamber", "silane_epitaxy", it(M + "silicon_wafer", 8), fl(M + "silane", 400), [out(M + "epitaxial_wafer", 8)], "heated", 400, 2, 1),
 ]
 
 for machine, name, items, fluid, results, heat, time, weight, special in RECIPES:

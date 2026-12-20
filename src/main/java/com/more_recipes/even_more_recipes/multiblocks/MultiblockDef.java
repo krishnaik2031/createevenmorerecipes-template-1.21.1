@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * All 35 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium, Carbon Steel and Blazesteel.
+ * All 36 Grand Multiblocks across Frontier, Cast Iron, Steel, Titanium, Carbon Steel and Blazesteel.
  * Each definition gives its distinct 3D silhouette dimensions, passive wall block id, minimum wall count,
  * and processing/storage/generator role.
  */
@@ -133,7 +133,12 @@ public enum MultiblockDef {
     // Fluid Expansion IV chat 2 (Biorefinery)
     BIOREFINERY_COMPLEX("biorefinery_complex", "Biorefinery Complex", GrandTier.STEEL,
         5, 5, 5, "biorefinery_casing", 36, 180, 28, true, true, false, false,
-        "Heated, shaft-driven plant chaining oil pressing, transesterification, fermentation and polycondensation: Plant Oil mix to Biodiesel and Glycerin, Glucose to Lactic Acid and Bioplastic, in bulk.");
+        "Heated, shaft-driven plant chaining oil pressing, transesterification, fermentation and polycondensation: Plant Oil mix to Biodiesel and Glycerin, Glucose to Lactic Acid and Bioplastic, in bulk."),
+
+    // Fluid Expansion IV chat 3 (Electronics chemistry)
+    SEMICONDUCTOR_FAB("semiconductor_fab", "Semiconductor Fab", GrandTier.TITANIUM,
+        5, 4, 5, "semiconductor_casing", 40, 120, 40, true, true, false, false,
+        "Sealed Titanium fab: lithography, doping and epitaxy in bulk, and the only machine that dices doped wafers into Microchips and Logic Chips.");
 
     public final String id;
     public final String displayName;

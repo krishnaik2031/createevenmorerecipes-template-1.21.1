@@ -100,7 +100,8 @@ public final class GrandMultiblocks {
         "isostatic_press_casing",
         "heliostat_tower_casing",
         "cryo_forge_casing",
-        "biorefinery_casing"
+        "biorefinery_casing",
+        "semiconductor_casing"
     };
 
     static {

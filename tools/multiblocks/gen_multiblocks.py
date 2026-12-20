@@ -51,6 +51,7 @@ WALLS = {
     "heliostat_tower_casing": ((236, 212, 124), (164, 138, 72), "truss"),
     "cryo_forge_casing": ((168, 220, 240), (78, 132, 168), "rivet"),
     "biorefinery_casing": ((104, 148, 86), (58, 92, 52), "panel"),
+    "semiconductor_casing": ((214, 222, 232), (126, 140, 160), "panel"),
 }
 
 HATCH_ROLES = [
@@ -154,6 +155,9 @@ MULTIBLOCKS = [
     # Fluid Expansion IV chat 2 (Biorefinery)
     ("biorefinery_complex", "Biorefinery Complex", "steel", 5, 5, 5, "biorefinery_casing",
      "Heated, shaft-driven plant chaining oil pressing, transesterification, fermentation and polycondensation: Plant Oil mix to Biodiesel and Glycerin, Glucose to Lactic Acid and Bioplastic, in bulk."),
+    # Fluid Expansion IV chat 3 (Electronics chemistry)
+    ("semiconductor_fab", "Semiconductor Fab", "titanium", 5, 4, 5, "semiconductor_casing",
+     "Sealed Titanium fab: lithography, doping and epitaxy in bulk, and the only machine that dices doped wafers into Microchips and Logic Chips."),
 ]
 
 TIER_COLORS = {
@@ -415,6 +419,7 @@ def gen_crafting_recipes():
         "heliostat_tower_casing": (["BG", "GB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "G": {"item": "minecraft:glass"}}, 4),
         "cryo_forge_casing": (["BI", "IB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "I": {"item": "minecraft:blue_ice"}}, 4),
         "biorefinery_casing": (["SM", "MS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "M": {"item": "minecraft:mossy_stone_bricks"}}, 4),
+        "semiconductor_casing": (["TQ", "QT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "Q": {"item": "minecraft:smooth_quartz"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -852,6 +857,34 @@ def gen_processing_recipes():
     gm_recipe("biorefinery_complex", "pla_bulk",
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:lactic_acid", "amount": 4000}],
               results=[{"id": f"{MOD}:pla_pellets", "count": 32}], time=300, heat="heated")
+
+    # Semiconductor Fab (Fluid Expansion IV chat 3): the frame chain (Coater, Lithography Cell, Wet Etch Bench, Doping Chamber) folded
+    # into single steps at 8 wafers a batch, plus the only two chip recipes. No metal comes out (a golden sheet goes in).
+    wafer = lambda n: [{"item": f"{MOD}:" + n}] * 8
+    gm_recipe("semiconductor_fab", "lithography_bulk", items=wafer("silicon_wafer"),
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:photoresist", "amount": 400},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:neon", "amount": 200}],
+              results=[{"id": f"{MOD}:patterned_wafer", "count": 8}], time=300)
+    gm_recipe("semiconductor_fab", "n_well_bulk", items=wafer("patterned_wafer"),
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:buffered_oxide_etch", "amount": 400},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:phosphine", "amount": 200}],
+              results=[{"id": f"{MOD}:n_doped_wafer", "count": 8}], time=400, heat="heated")
+    gm_recipe("semiconductor_fab", "p_well_bulk", items=wafer("patterned_wafer"),
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:buffered_oxide_etch", "amount": 400},
+                        {"type": "fluid_stack", "fluid": f"{MOD}:diborane", "amount": 200}],
+              results=[{"id": f"{MOD}:p_doped_wafer", "count": 8}], time=400, heat="heated")
+    gm_recipe("semiconductor_fab", "epitaxy_bulk", items=wafer("silicon_wafer"),
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:silane", "amount": 400}],
+              results=[{"id": f"{MOD}:epitaxial_wafer", "count": 8}], time=400, heat="heated")
+    gm_recipe("semiconductor_fab", "microchip_dicing",
+              items=[{"item": f"{MOD}:n_doped_wafer"}] * 4 + [{"item": f"{MOD}:p_doped_wafer"}] * 4 + [{"item": "create:golden_sheet"}],
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:argon", "amount": 300}],
+              results=[{"id": f"{MOD}:microchip", "count": 16}], time=300)
+    gm_recipe("semiconductor_fab", "logic_chip_dicing",
+              items=[{"item": f"{MOD}:epitaxial_wafer"}] * 2 + [{"item": f"{MOD}:n_doped_wafer"}] * 3
+              + [{"item": f"{MOD}:p_doped_wafer"}] * 3 + [{"item": "create:golden_sheet"}],
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:argon", "amount": 300}],
+              results=[{"id": f"{MOD}:logic_chip", "count": 4}], time=400)
 
 
 def gen_advancements():

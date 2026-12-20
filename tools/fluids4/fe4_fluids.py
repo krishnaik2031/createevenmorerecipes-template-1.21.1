@@ -22,4 +22,12 @@ FLUIDS = [
     ('crude_glycerin', 'OILY', '8C6C44', 'V4', 0, -1, 'Crude Glycerin', 'Transesterifier', 'Distillation (Glycerin, Distilled Water)'),
     ('stillage', 'OILY', '7C5C34', 'V2', 0, -1, 'Stillage', 'Fermentation Hall (Lactic Acid, Molasses)', 'Sewage Digester (Biogas, Digestate)'),
     ('lactic_acid', 'WATERY', 'F0ECCC', 'C1', 0, -1, 'Lactic Acid', 'Fermentation Hall (Glucose Solution, Sugar Syrup)', 'Bioplastic Polymerizer, Biorefinery Complex'),
+    # --- Chat 3: Electronics chemistry ---
+    ('trichlorosilane', 'WATERY', 'E4E8D0', 'C2,T', 0, -1, 'Trichlorosilane', 'Siemens Reactor (Silicon Lump + Hydrochloric Acid)', 'Siemens Reactor (polysilicon), Mixer (Silane)'),
+    ('silane', 'GAS', 'E8F4E8', 'F,T', 0, -1, 'Silane', 'Mixer (Trichlorosilane + Dry Hydrogen)', 'Doping Chamber (epitaxy), Semiconductor Fab'),
+    ('phosphine', 'GAS', 'C8DC88', 'F,T', 0, -1, 'Phosphine', 'Mixer (Phosphoric Acid + Dry Hydrogen)', 'Doping Chamber (n-type), Semiconductor Fab'),
+    ('diborane', 'GAS', '88B4DC', 'F,T', 0, -1, 'Diborane', 'Mixer (Borax + Dry Hydrogen)', 'Doping Chamber (p-type), Semiconductor Fab'),
+    ('photoresist', 'OILY', 'B04C34', 'F,V4', 0, -1, 'Photoresist', 'Mixer (Epoxy Resin + Acetone)', 'Photoresist Coater, Semiconductor Fab'),
+    ('developer_solution', 'WATERY', 'ECE0A0', 'C1', 0, -1, 'Developer Solution', 'Mixer (Lye + Distilled Water)', 'Wet Etch Bench (develop)'),
+    ('buffered_oxide_etch', 'WATERY', 'C8E0E8', 'C3,T', 0, -1, 'Buffered Oxide Etch', 'Mixer (Hydrofluoric Acid + Ammonia)', 'Wet Etch Bench, Semiconductor Fab'),
 ]
