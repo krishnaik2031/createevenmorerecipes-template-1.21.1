@@ -8,16 +8,14 @@
     "src/main/resources/assets/createevenmorerecipes/textures/block/compressed_parallel_kinetics/andesite_casing.png"
   ],
   "actor-unsupportive": [
-    "ParallelDeployerBlock.*",
-    "LiquidSprayerBlock.*",
-    "FoamSprayerBlock.*",
-    "SprayPainterBlock.*",
-    "DripOilerBlock.*",
-    "MineSweeperBlock.*"
+    "FoamSprayerBlock.*"
   ],
   "actor-placement": [
-    "FoamSprayerBlock.*",
+    "LiquidSprayerBlock.*",
     "SprayPainterBlock.*"
   ],
-  "_actors_comment": "check_actors findings that predate the check and were NOT reviewed yet (a facing actor without registerNotSupportiveCheck / placing its face into the clicked block); fix and delete the entry."
+  "_actors_reasons": {
+    "FoamSprayerBlock": "acts on AIR only (fillLine stops at the first solid block): a pushed solid block means there was nothing to foam; a check would end the sprayer inside that block and destroy it at disassembly",
+    "LiquidSprayerBlock.placement / SprayPainterBlock.placement": "deliberate: the nozzle points at the block you click (Bitumen, Varnish, a Painter against a wall); sneak flips it for mounting on a contraption"
+  }
 }

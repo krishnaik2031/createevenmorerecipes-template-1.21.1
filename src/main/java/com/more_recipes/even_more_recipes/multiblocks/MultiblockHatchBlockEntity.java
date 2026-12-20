@@ -2,6 +2,9 @@ package com.more_recipes.even_more_recipes.multiblocks;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -16,7 +19,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * Passive hatch block entity (zero ticker!). Simply remembers its linked controller position and
  * forwards item/fluid capabilities and redstone signals directly to the controller.
  */
-public class MultiblockHatchBlockEntity extends BlockEntity {
+public class MultiblockHatchBlockEntity extends BlockEntity implements HeatDemander {
 
     public final HatchRole role;
     private @Nullable BlockPos controllerPos;
@@ -68,6 +71,18 @@ public class MultiblockHatchBlockEntity extends BlockEntity {
 
     public int redstoneSignal() {
         return redstoneSignal;
+    }
+
+    /**
+     * Heat Input Hatch only: tells a Heat Exchanger whose Heat Pipe chain ends under this hatch what the structure needs,
+     * the same way a heated machine does (the exchanger only serves a {@link HeatDemander} above the chain).
+     */
+    @Override
+    public HeatCondition heatDemand() {
+        if (role != HatchRole.HEAT_INPUT)
+            return HeatCondition.NONE;
+        MultiblockControllerBlockEntity c = controller();
+        return c == null ? HeatCondition.NONE : c.heatDemand();
     }
 
     public @Nullable IItemHandler itemCapability() {

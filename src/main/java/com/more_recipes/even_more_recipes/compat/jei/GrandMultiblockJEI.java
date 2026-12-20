@@ -31,13 +31,16 @@ public final class GrandMultiblockJEI {
         for (HatchRole role : HatchRole.values()) {
             registration.addItemStackInfo(
                 GrandMultiblocks.HATCH_ITEMS.get(role).toStack(),
-                Component.translatable("createevenmorerecipes.info.gm.hatches"));
+                Component.translatable(role.special()
+                    ? "createevenmorerecipes.info.gm.hatch." + role.id
+                    : "createevenmorerecipes.info.gm.hatches"));
         }
         registration.addItemStackInfo(
             List.of(
                 GrandMultiblocks.KINETIC_PORT_ITEM.toStack(),
                 GrandMultiblocks.STEEL_HATCH_UPGRADE.toStack(),
                 GrandMultiblocks.TITANIUM_HATCH_UPGRADE.toStack(),
+                GrandMultiblocks.CARBON_STEEL_HATCH_UPGRADE.toStack(),
                 GrandMultiblocks.BLAZESTEEL_HATCH_UPGRADE.toStack()),
             Component.translatable("createevenmorerecipes.info.gm.upgrades"));
         registration.addItemStackInfo(

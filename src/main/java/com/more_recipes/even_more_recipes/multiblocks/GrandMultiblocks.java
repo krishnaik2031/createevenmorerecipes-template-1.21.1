@@ -31,7 +31,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Registry holder for the Grand Multiblocks system: 18 distinct 3D multiblock controllers,
- * 14 passive wall/casing blocks, 6 shared upgradeable hatches, 1 Kinetic Port, 3 Hatch Upgrade Kits,
+ * 15 passive wall/casing blocks, 10 shared upgradeable hatches, 1 Kinetic Port, 4 Hatch Upgrade Kits,
  * the Structure Projector, the {@code grand_multiblock} recipe type, and the Display Source.
  */
 public final class GrandMultiblocks {
@@ -59,6 +59,7 @@ public final class GrandMultiblocks {
     public static final DeferredItem<StructureProjectorItem> STRUCTURE_PROJECTOR;
     public static final DeferredItem<HatchUpgradeItem> STEEL_HATCH_UPGRADE;
     public static final DeferredItem<HatchUpgradeItem> TITANIUM_HATCH_UPGRADE;
+    public static final DeferredItem<HatchUpgradeItem> CARBON_STEEL_HATCH_UPGRADE;
     public static final DeferredItem<HatchUpgradeItem> BLAZESTEEL_HATCH_UPGRADE;
 
     public static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
@@ -80,11 +81,12 @@ public final class GrandMultiblocks {
         "trommel_drum_casing",
         "fusion_sinter_casing",
         "turbine_hall_casing",
-        "derrick_steel_frame"
+        "derrick_steel_frame",
+        "carbon_forge_casing"
     };
 
     static {
-        // 14 passive wall/casing blocks (no BlockEntity, no ticker)
+        // 15 passive wall/casing blocks (no BlockEntity, no ticker)
         for (String wallId : WALL_IDS) {
             DeferredBlock<Block> wall;
             if (wallId.equals("greenhouse_frame_glass")) {
@@ -117,7 +119,7 @@ public final class GrandMultiblocks {
             WALL_ITEMS.put(wallId, CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(wall));
         }
 
-        // 6 shared passive hatches (no ticker)
+        // 10 shared passive hatches (no ticker)
         for (HatchRole role : HatchRole.values()) {
             DeferredBlock<MultiblockHatchBlock> hatch = CreateEvenMoreRecipes.BLOCKS.registerBlock(
                 role.id,
@@ -174,6 +176,8 @@ public final class GrandMultiblocks {
             p -> new HatchUpgradeItem(p, HatchTier.STEEL), new Item.Properties());
         TITANIUM_HATCH_UPGRADE = CreateEvenMoreRecipes.ITEMS.registerItem("titanium_hatch_upgrade",
             p -> new HatchUpgradeItem(p, HatchTier.TITANIUM), new Item.Properties());
+        CARBON_STEEL_HATCH_UPGRADE = CreateEvenMoreRecipes.ITEMS.registerItem("carbon_steel_hatch_upgrade",
+            p -> new HatchUpgradeItem(p, HatchTier.CARBON_STEEL), new Item.Properties());
         BLAZESTEEL_HATCH_UPGRADE = CreateEvenMoreRecipes.ITEMS.registerItem("blazesteel_hatch_upgrade",
             p -> new HatchUpgradeItem(p, HatchTier.BLAZESTEEL), new Item.Properties());
     }
@@ -213,6 +217,7 @@ public final class GrandMultiblocks {
         items.add(new ItemStack(STRUCTURE_PROJECTOR.get()));
         items.add(new ItemStack(STEEL_HATCH_UPGRADE.get()));
         items.add(new ItemStack(TITANIUM_HATCH_UPGRADE.get()));
+        items.add(new ItemStack(CARBON_STEEL_HATCH_UPGRADE.get()));
         items.add(new ItemStack(BLAZESTEEL_HATCH_UPGRADE.get()));
         for (HatchRole role : HatchRole.values())
             items.add(new ItemStack(HATCH_ITEMS.get(role).get()));
