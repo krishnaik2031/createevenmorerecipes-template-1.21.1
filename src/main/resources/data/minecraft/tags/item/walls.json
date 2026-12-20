@@ -28,6 +28,7 @@
     "createevenmorerecipes:rose_quartz_wall",
     "createevenmorerecipes:rose_quartz_brick_wall",
     "createevenmorerecipes:plaster_wall",
-    "createevenmorerecipes:cement_wall"
+    "createevenmorerecipes:cement_wall",
+    "createevenmorerecipes:ceramic_tile_wall"
   ]
 }
