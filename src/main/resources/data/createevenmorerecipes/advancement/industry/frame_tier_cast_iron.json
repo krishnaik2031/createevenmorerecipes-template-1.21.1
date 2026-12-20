@@ -213,6 +213,72 @@
           }
         ]
       }
+    },
+    "solvay_soda_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_solvay_soda_tower_body"
+          }
+        ]
+      }
+    },
+    "contact_sulfuric_line": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_contact_sulfuric_line_body"
+          }
+        ]
+      }
+    },
+    "ostwald_nitric_tower": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_ostwald_nitric_tower_body"
+          }
+        ]
+      }
+    },
+    "coal_washery": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_coal_washery_body"
+          }
+        ]
+      }
+    },
+    "soap_works": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_soap_works_body"
+          }
+        ]
+      }
+    },
+    "chlor_alkali_hall": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "createevenmorerecipes:cast_iron_chlor_alkali_hall_body"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -234,7 +300,13 @@
       "hydroponics_hall",
       "water_treatment_tower",
       "gasifier",
-      "fischer_tropsch_reactor"
+      "fischer_tropsch_reactor",
+      "solvay_soda_tower",
+      "contact_sulfuric_line",
+      "ostwald_nitric_tower",
+      "coal_washery",
+      "soap_works",
+      "chlor_alkali_hall"
     ]
   ]
 }

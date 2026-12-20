@@ -48,7 +48,20 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         new FrameMachine("gasifier", "Gasifier", FrameShape.TOWER, "Gasifier Shaft", "Oxygen Tuyere",
             "Cooks coal, coke, charcoal, wood and heavy residues with steam into Syngas."),
         new FrameMachine("fischer_tropsch_reactor", "Fischer-Tropsch Reactor", FrameShape.LINE, "Catalyst Tube Bundle", "Slurry Bed",
-            "Grows Syngas, Producer Gas or Wood Gas over a hot catalyst into Synthetic Crude and water."));
+            "Grows Syngas, Producer Gas or Wood Gas over a hot catalyst into Synthetic Crude and water."),
+        // More Multiblocks chat 6: bulk chemistry (soda, sulfuric and nitric acid, chlorine), coal and soap.
+        new FrameMachine("solvay_soda_tower", "Solvay Soda Tower", FrameShape.TOWER, "Carbonation Stage", "Ammonia Still",
+            "Salt and ammonia pass through the tower and settle out as Soda Ash, recycling most of the ammonia."),
+        new FrameMachine("contact_sulfuric_line", "Contact Sulfuric Line", FrameShape.LINE, "Converter Pass", "Vanadium Bed",
+            "Burns sulfur and passes sulfur dioxide over a catalyst bed into strong Sulfuric Acid."),
+        new FrameMachine("ostwald_nitric_tower", "Ostwald Nitric Tower", FrameShape.TOWER, "Absorption Stage", "Platinum Gauze",
+            "Burns ammonia over a gauze and absorbs the fumes into Nitric Acid."),
+        new FrameMachine("coal_washery", "Coal Washery", FrameShape.HALL, "Washing Table", "Jig Bed",
+            "Washes coal, coke and charcoal on running water and skims off ash and sulfur."),
+        new FrameMachine("soap_works", "Soap Works", FrameShape.HALL, "Saponification Kettle", "Salting-Out Tank",
+            "Boils tallow with lye into Soap and Glycerin."),
+        new FrameMachine("chlor_alkali_hall", "Chlor-Alkali Hall", FrameShape.HALL, "Membrane Cell", "Brine Polisher",
+            "Splits purified brine into Chlorine, Hydrogen and Lye, and turns Chlorine into Hydrochloric Acid."));
 
     public static FrameMachine byId(String id) {
         for (FrameMachine machine : ALL)

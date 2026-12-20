@@ -19,7 +19,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 18, len(MACHINES)
+assert len(MACHINES) == 24, len(MACHINES)
 
 
 def write_json(path, data):
@@ -197,6 +197,25 @@ block("control_console", "Control Console", "Place it against a controller: reds
 shaped("control_console", ["PRP", "CMC", "PPP"], {"P": gate("plates"), "R": {"item": "minecraft:redstone"},
        "C": {"item": "minecraft:comparator"}, "M": MECH})
 
+block("status_lamp", "Status Lamp", "Place it against a framework or Grand Multiblock controller: green when running, red when stalled or missing heat, structure, power or sun, blue when paused, dark when idle.",
+      (0x3A, 0x44, 0x3A), (0x40, 0xE0, 0x60), "lamp")
+shaped("status_lamp", ["PLP", "CMC", "PPP"], {"P": gate("plates"), "L": {"item": "minecraft:redstone_lamp"},
+       "C": {"item": "minecraft:comparator"}, "M": MECH})
+# four lamp states: off, green, red, blue (model per state; the block state is `status`)
+for st, col in enumerate([(0x30, 0x34, 0x30), (0x40, 0xE0, 0x60), (0xE8, 0x38, 0x30), (0x40, 0x90, 0xF0)]):
+    tex = ASSETS / f"textures/block/status_lamp_{st}.png"
+    img = Image.new("RGBA", (16, 16), (0x3A, 0x44, 0x3A, 255))
+    dr = ImageDraw.Draw(img)
+    dr.rectangle([0, 0, 15, 15], outline=(0x20, 0x28, 0x20, 255))
+    dr.rectangle([3, 3, 12, 12], fill=(*col, 255), outline=(0x20, 0x28, 0x20, 255))
+    if st:
+        dr.rectangle([5, 5, 7, 7], fill=(255, 255, 255, 200))
+    img.save(tex)
+    write_json(ASSETS / f"models/block/status_lamp_{st}.json", {"parent": "minecraft:block/cube_all",
+               "textures": {"all": f"{MOD}:block/status_lamp_{st}"}})
+write_json(ASSETS / "blockstates/status_lamp.json", {"variants": {f"status={st}": {"model": f"{MOD}:block/status_lamp_{st}"} for st in range(4)}})
+write_json(ASSETS / "models/item/status_lamp.json", {"parent": f"{MOD}:block/status_lamp_1"})
+
 # ---- frame_processing recipes -------------------------------------------------------------------------------------
 
 
@@ -223,6 +242,7 @@ def fo(fluid, amount):
 M = MOD + ":"
 COKE = M + "coke"
 SALT = M + "salt"
+SODA = M + "soda_ash"
 # (machine, name, items, fluid_in, results, heat, time, min_weight, special)
 RECIPES = [
     ("coke_battery", "coal_to_coke", it("minecraft:coal", 4), None, [out(COKE, 4), fo(M + "tar", 100)], "heated", 400, 2, 0),
@@ -308,6 +328,29 @@ RECIPES = [
     ("fischer_tropsch_reactor", "syngas_synthesis", [], fl(M + "syngas", 2000), [fo(M + "synthetic_crude", 500), fo(M + "distilled_water", 300)], "heated", 400, 1, 0),
     ("fischer_tropsch_reactor", "producer_gas_synthesis", [], fl(M + "producer_gas", 4000), [fo(M + "synthetic_crude", 400), fo(M + "distilled_water", 200)], "heated", 400, 2, 1),
     ("fischer_tropsch_reactor", "wood_gas_synthesis", [], fl(M + "wood_gas", 3000), [fo(M + "synthetic_crude", 400), fo(M + "distilled_water", 300)], "heated", 400, 2, 1),
+    # More Multiblocks chat 6: bulk chemistry. Fluids only flow in the one direction (no recipe turns an acid back into its feed).
+    # Solvay Soda Tower: salt and ammonia (a frame recipe has one fluid input, so no brine/CO2 pair), 80-85% of the ammonia comes back
+    ("solvay_soda_tower", "soda_ash_brine", it(SALT, 2), fl(M + "ammonia", 500), [out(SODA, 4), fo(M + "ammonia", 400)], "heated", 300, 1, 0),
+    ("solvay_soda_tower", "soda_ash_bulk", it(SALT, 8), fl(M + "ammonia", 2000), [out(SODA, 16), fo(M + "ammonia", 1700)], "heated", 400, 3, 1),
+    # Contact Sulfuric Line
+    ("contact_sulfuric_line", "burn_sulfur", it(M + "sulfur", 2), fl(M + "oxygen", 1000), [fo(M + "sulfur_dioxide", 2000)], "heated", 200, 1, 0),
+    ("contact_sulfuric_line", "contact_acid", [], fl(M + "sulfur_dioxide", 2000), [fo(M + "sulfuric_acid", 1000)], "heated", 200, 2, 0),
+    ("contact_sulfuric_line", "double_contact_acid", [], fl(M + "sulfur_dioxide", 4000), [fo(M + "sulfuric_acid", 2200)], "superheated", 300, 3, 1),
+    # Ostwald Nitric Tower
+    ("ostwald_nitric_tower", "ostwald_nitric", [], fl(M + "ammonia", 1000), [fo(M + "nitric_acid", 900)], "superheated", 200, 2, 0),
+    ("ostwald_nitric_tower", "ostwald_nitric_bulk", [], fl(M + "ammonia", 4000), [fo(M + "nitric_acid", 4200)], "superheated", 300, 4, 1),
+    # Coal Washery: washes fuel on running water, same fuel back plus a little ash/sulfur
+    ("coal_washery", "wash_coal", it("minecraft:coal", 8), fl("minecraft:water", 1000), [out("minecraft:coal", 8), out(M + "sulfur")], "none", 300, 1, 0),
+    ("coal_washery", "wash_coke", it(COKE, 8), fl("minecraft:water", 1000), [out(COKE, 8), out(M + "wood_ash")], "none", 300, 1, 0),
+    ("coal_washery", "wash_charcoal", it("minecraft:charcoal", 8), fl("minecraft:water", 1000), [out("minecraft:charcoal", 8), out(M + "wood_ash")], "none", 300, 1, 0),
+    ("coal_washery", "jig_coal", it("minecraft:coal", 8), fl("minecraft:water", 2000), [out("minecraft:coal", 8), out(M + "sulfur", 3), out(M + "wood_ash", 2)], "none", 400, 3, 1),
+    # Soap Works
+    ("soap_works", "boil_soap", it(M + "tallow", 4) + it("minecraft:kelp", 2), fl(M + "lye", 500), [out(M + "soap", 6)], "heated", 300, 1, 0),
+    ("soap_works", "salted_soap", it(M + "tallow", 6) + it(SALT, 2), fl(M + "lye", 1000), [out(M + "soap", 10), fo(M + "glycerin", 300)], "heated", 400, 3, 1),
+    # Chlor-Alkali Hall: 10% worse than the powered Electrolyzer (no stress needed, so it must lose something)
+    ("chlor_alkali_hall", "membrane_cell", [], fl(M + "purified_brine", 4000), [fo(M + "chlorine", 1800), fo(M + "crude_hydrogen", 1800)], "heated", 400, 2, 0),
+    ("chlor_alkali_hall", "lye_cell", [], fl(M + "purified_brine", 4000), [fo(M + "lye", 1000), fo(M + "chlorine", 800)], "heated", 400, 2, 1),
+    ("chlor_alkali_hall", "hcl_burner", [], fl(M + "chlorine", 1000), [fo(M + "hydrochloric_acid", 600)], "heated", 200, 3, 1),
 ]
 
 for machine, name, items, fluid, results, heat, time, weight, special in RECIPES:
@@ -397,6 +440,7 @@ lang[f"{MOD}.info.frame.casing"] = "Insulated Casing and Glass Roof join a frame
 lang[f"fluid_type.{MOD}.black_liquor"] = "Black Liquor"
 lang[f"{MOD}.info.industry.black_liquor"] = ("Black Liquor is the spent cooking liquor of the Paper Mill Line (200 to 600 mB per pulp run). "
     "A Recovery Boiler burns 1000 mB back into 700 mB of Lye and 300 mB of Fuel Gas; a Spray Dryer Tower dries it to Wood Ash.")
+lang[f"{MOD}.info.frame.status_lamp"] = "Place it against a framework or Grand Multiblock controller (any side). It checks every half second: dark when idle or unformed, green when running, red when stalled or short of heat, structure, kinetic power or sun, blue when a Control Console pauses the machine. It glows, so it also works as a light."
 lang[f"{MOD}.info.frame.relief_hatch"] = "Fits into any framework structure. A machine stalled on full output for 10 seconds vents its output fluids, so the unit never jams for good. Items are never vented."
 lang[f"{MOD}.info.frame.control_console"] = "Place it against a controller. A redstone signal of 1 to 14 slows the machine (14 = one fifteenth speed); 15 pauses it. The controller also gives a comparator signal: progress, or 15 while stalled."
 LANG_PATH.write_text(json.dumps(lang, indent=2) + "\n")
