@@ -51,11 +51,22 @@ MACHINE_TEXT["vacuum_sealer"] = dict(
     adv_title="Airtight", adv_desc="Place a Vacuum Sealer. A good seal is half of any fluid machine",
     info=VS_INFO % (batches("vacuum_sealer"), T.machine("vacuum_sealer")["stress"]))
 
+PB_INFO = ("The Photonics Bench is the Titanium machine of the Small Items update: it needs titanium plates, a Thermal Mechanism, a Microchip, a Logic Chip, a Brass Casing and an Optic Lens to build. It makes the optical parts (mirrors, photodiodes, laser diodes, beam splitters, fibre optic strands) and the precision-grade parts (a laser-trimmed Precision Resistor, Precision Capacitor and Precision Inductor, and the Precision Servo): per run, %s. The optical parts take Silicon Wafers, glass and gold wire, plus Optic Lenses from the Optics Bench and Prisms from the quartz line; the precision grades refine the industrial grades the Precision Assembler makes. It has four input slots; set the filter on top to pick the part. Turn it from below (%d SU per RPM). The parts are machine-only: nothing else makes them, and nothing turns them back into metal.")
+MACHINE_TEXT["photonics_bench"] = dict(
+    summary="Builds the _optical parts_ (mirrors, photodiodes, laser diodes, beam splitters, fibre optic strands) and trims the _precision-grade_ resistors, capacitors, inductors and servos.",
+    cond="When turned from below (_%d SU_ per RPM)" % T.machine("photonics_bench")["stress"],
+    beh="Feed it glass, silicon wafers, gold wire and industrial-grade parts in its _four input slots_. Set the _filter_ on top to pick the part.",
+    adv_title="Light Work", adv_desc="Place a Photonics Bench. Glass, silicon and a steady beam",
+    info=PB_INFO % (batches("photonics_bench"), T.machine("photonics_bench")["stress"]))
+
 ADV = {
     "root": ("Small Parts, Big Machines", "Obtain a component or a component machine"),
     "passive_set": ("Passive Income", "Obtain every passive part: resistor, capacitor, inductor coil, ferrite magnet, fuse and bare PCB"),
     "servo_motor": ("Servo Drive", "Obtain a Servo Motor: a circuit board, a gearbox, coils and magnets in one small motor"),
     "fluid_set": ("Fluid Handling", "Obtain every fluid and heat part: check valve, diaphragm, nozzle tip, impeller, filter element, heating element and pressure sensor"),
+    "optical_set": ("Let There Be Light", "Obtain every optical part: mirror, photodiode, laser diode, beam splitter and fibre optic strand"),
+    "sensor_suite": ("Sense of Direction", "Obtain every sensor: hall sensor, radio antenna, accelerometer, thermopile, crystal resonator and gyroscope"),
+    "precision_servo": ("Exactly Where It Points", "Obtain a Precision Servo: a servo with a gyroscope and a logic chip"),
     "circuit_board": ("Populated", "Obtain a Circuit Board: a bare PCB with resistors, capacitors and transistors on it"),
 }
 
@@ -84,7 +95,11 @@ def main():
            ("%s.components.catalog.active" % M, "Active parts"),
            ("%s.components.catalog.mechanical" % M, "Mechanical parts"),
            ("%s.components.catalog.drive" % M, "Drive parts"),
-           ("%s.components.catalog.fluid" % M, "Fluid and heat parts")]
+           ("%s.components.catalog.fluid" % M, "Fluid and heat parts"),
+           ("%s.components.catalog.optical" % M, "Optical parts"),
+           ("%s.components.catalog.sensor" % M, "Sensors"),
+           ("%s.components.catalog.industrial" % M, "Industrial grade"),
+           ("%s.components.catalog.precision" % M, "Precision grade")]
     cmd = [sys.executable, str(ROOT / "tools/lang_add.py")] + ["%s=%s" % (k, v) for k, v in kv]
     out = subprocess.run(cmd, capture_output=True, text=True)
     print(out.stdout.strip().splitlines()[-1] if out.stdout.strip() else out.stderr.strip())

@@ -4,6 +4,10 @@
     "#createevenmorerecipes:components/active",
     "#createevenmorerecipes:components/mechanical",
     "#createevenmorerecipes:components/drive",
-    "#createevenmorerecipes:components/fluid"
+    "#createevenmorerecipes:components/fluid",
+    "#createevenmorerecipes:components/optical",
+    "#createevenmorerecipes:components/sensor",
+    "#createevenmorerecipes:components/industrial",
+    "#createevenmorerecipes:components/precision"
   ]
 }
