@@ -97,7 +97,7 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
             goals.set(i, i < updated.size() ? updated.get(i) : DispatchGoal.EMPTY);
             statuses.set(i, GoalStatus.NONE);
         }
-        timer = INTERVAL - 1; // plan on the next tick
+        timer = Math.max(INTERVAL, interval()); // plan on the next tick
         notifyUpdate();
     }
 
@@ -108,10 +108,20 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
         super.tick();
         if (level == null || level.isClientSide)
             return;
-        if (++timer < INTERVAL)
+        if (++timer < interval())
             return;
         timer = 0;
         plan();
+    }
+
+    /** How many levels of sub-goals the planner follows (the Production Planner goes one deeper). */
+    protected int planDepth() {
+        return DispatchPlanner.MAX_DEPTH;
+    }
+
+    /** Ticks between two planning cycles. */
+    protected int interval() {
+        return INTERVAL;
     }
 
     private void plan() {
@@ -139,7 +149,7 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
         for (DispatchGoal goal : goals)
             planned.add(new DispatchPlanner.Goal<>(goal.isEmpty() || goal.isFluid() ? null : goal.stack().getItem(), goal.target()));
 
-        DispatchPlanner.Plan<Item> plan = DispatchPlanner.plan(planned, views, item -> stock.getOrDefault(item, 0));
+        DispatchPlanner.Plan<Item> plan = DispatchPlanner.plan(planned, views, item -> stock.getOrDefault(item, 0), planDepth());
         for (Map.Entry<String, Integer> entry : plan.demand().entrySet())
             byId.get(entry.getKey()).dispatch(entry.getValue());
 
@@ -304,7 +314,7 @@ public class DispatchCoreBlockEntity extends SmartBlockEntity implements IHaveGo
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    ").append(Component.translatable("block.createevenmorerecipes.dispatch_core")));
+        tooltip.add(Component.literal("    ").append(Component.translatable(getBlockState().getBlock().getDescriptionId())));
         boolean any = false;
         for (int i = 0; i < DispatchGoal.MAX_GOALS; i++) {
             DispatchGoal goal = goals.get(i);
