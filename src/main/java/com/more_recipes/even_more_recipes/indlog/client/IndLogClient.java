@@ -4,6 +4,9 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.indlog.IndLog;
 import com.more_recipes.even_more_recipes.indlog.bulk.IndBulk;
 import com.more_recipes.even_more_recipes.indlog.bulk.PumpingStationBlockEntity;
+import com.more_recipes.even_more_recipes.indlog.floor.FreightLiftBlockEntity;
+import com.more_recipes.even_more_recipes.indlog.floor.IndFloor;
+import com.more_recipes.even_more_recipes.indlog.floor.client.PickingDisplayRenderer;
 import com.more_recipes.even_more_recipes.network.crate.CargoCrateItem;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.Create;
@@ -46,6 +49,9 @@ public final class IndLogClient {
         event.registerBlockEntityRenderer(IndLog.FREIGHT_POSTBOX_BE.get(), PostboxRenderer::new);
         // Pumping Station: the vertical shaft through its body; Fluid Router / racks need no renderer.
         event.registerBlockEntityRenderer(IndBulk.PUMPING_STATION.type().get(), ShaftRenderer<PumpingStationBlockEntity>::new);
+        // Freight Lift: the vertical shaft through the cabin; Picking Display: the slip lines.
+        event.registerBlockEntityRenderer(IndFloor.FREIGHT_LIFT.type().get(), ShaftRenderer<FreightLiftBlockEntity>::new);
+        event.registerBlockEntityRenderer(IndFloor.PICKING_DISPLAY.type().get(), PickingDisplayRenderer::new);
         // The Shift Timer's value boxes.
         event.registerBlockEntityRenderer(IndLog.SHIFT_TIMER_BE.get(), SmartBlockEntityRenderer::new);
     }
@@ -69,6 +75,10 @@ public final class IndLogClient {
             .apply();
         SimpleBlockEntityVisualizer.builder(IndBulk.PUMPING_STATION.type().get())
             .factory(ShaftVisual<PumpingStationBlockEntity>::new)
+            .skipVanillaRender(be -> true)
+            .apply();
+        SimpleBlockEntityVisualizer.builder(IndFloor.FREIGHT_LIFT.type().get())
+            .factory(ShaftVisual<FreightLiftBlockEntity>::new)
             .skipVanillaRender(be -> true)
             .apply();
         // Like Create, keep the vanilla renderer on: it draws the address nameplate.
