@@ -89,11 +89,15 @@ public abstract class KitchenCategory<R extends ProcessingRecipe<?, ?>> extends 
      * Station): the same page as the Pressure Cooker's, with the heat bar and a Blaze Burner catalyst only when {@code heated}.
      * The title key is {@code createevenmorerecipes.recipe.<id>}.
      */
+    @SafeVarargs
     public static <R extends ProcessingRecipe<?, ?>> CreateRecipeCategory<R> station(Class<R> recipeClass, IRecipeTypeInfo type,
-            String id, Supplier<? extends Block> block, Supplier<ItemStack> machine, boolean heated) {
+            String id, Supplier<? extends Block> block, Supplier<ItemStack> machine, boolean heated,
+            Supplier<? extends Block>... twins) {
         CreateRecipeCategory.Builder<R> builder = new CreateRecipeCategory.Builder<R>(recipeClass)
             .addTypedRecipes(type)
             .catalyst(block::get);
+        for (Supplier<? extends Block> twin : twins)  // the Compressed / Supercompressed twins (Culinary chat 5)
+            builder.catalyst(twin::get);
         if (heated)
             builder.catalyst(AllBlocks.BLAZE_BURNER::get);
         return builder.itemIcon(block.get())

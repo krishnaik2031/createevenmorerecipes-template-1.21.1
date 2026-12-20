@@ -146,6 +146,16 @@
         ]
       }
     },
+    "supercompressed_brick_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_brick_oven"
+          }
+        ]
+      }
+    },
     "supercompressed_cane_cutter": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -216,6 +226,16 @@
         ]
       }
     },
+    "supercompressed_coffee_roaster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_coffee_roaster"
+          }
+        ]
+      }
+    },
     "supercompressed_coil_winder": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -252,6 +272,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_concrete_mixer"
+          }
+        ]
+      }
+    },
+    "supercompressed_confectionery_kettle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_confectionery_kettle"
           }
         ]
       }
@@ -382,6 +412,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_dairy_churn"
+          }
+        ]
+      }
+    },
+    "supercompressed_deep_fryer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_deep_fryer"
           }
         ]
       }
@@ -616,6 +656,16 @@
         ]
       }
     },
+    "supercompressed_ice_cream_churn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ice_cream_churn"
+          }
+        ]
+      }
+    },
     "supercompressed_injection_molder": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -762,6 +812,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_noble_gas_adsorber"
+          }
+        ]
+      }
+    },
+    "supercompressed_noodle_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_noodle_press"
           }
         ]
       }
@@ -1066,6 +1126,16 @@
         ]
       }
     },
+    "supercompressed_tea_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tea_press"
+          }
+        ]
+      }
+    },
     "supercompressed_tree_planter": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1132,6 +1202,7 @@
       "supercompressed_binary_cycle_turbine",
       "supercompressed_blast_furnace_controller",
       "supercompressed_brewing_kettle",
+      "supercompressed_brick_oven",
       "supercompressed_cane_cutter",
       "supercompressed_casting_conveyor",
       "supercompressed_catalytic_reformer",
@@ -1139,10 +1210,12 @@
       "supercompressed_charge_infuser",
       "supercompressed_chemical_reactor",
       "supercompressed_cinnabar_retort",
+      "supercompressed_coffee_roaster",
       "supercompressed_coil_winder",
       "supercompressed_coke_oven_controller",
       "supercompressed_composter_drum",
       "supercompressed_concrete_mixer",
+      "supercompressed_confectionery_kettle",
       "supercompressed_coolant_jacket",
       "supercompressed_copper_kettle",
       "supercompressed_core_oven",
@@ -1156,6 +1229,7 @@
       "supercompressed_crystal_growth_chamber",
       "supercompressed_cutting_fluid_nozzle",
       "supercompressed_dairy_churn",
+      "supercompressed_deep_fryer",
       "supercompressed_delayed_coker",
       "supercompressed_desalter",
       "supercompressed_dip_tank",
@@ -1179,6 +1253,7 @@
       "supercompressed_horse_gin",
       "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",
+      "supercompressed_ice_cream_churn",
       "supercompressed_injection_molder",
       "supercompressed_irrigation_pump",
       "supercompressed_irrigation_sprinkler",
@@ -1194,6 +1269,7 @@
       "supercompressed_millstone",
       "supercompressed_mushroom_cellar",
       "supercompressed_noble_gas_adsorber",
+      "supercompressed_noodle_press",
       "supercompressed_optics_bench",
       "supercompressed_ordnance_filling_station",
       "supercompressed_oxygen_lance",
@@ -1224,6 +1300,7 @@
       "supercompressed_soul_still",
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",
+      "supercompressed_tea_press",
       "supercompressed_tree_planter",
       "supercompressed_tube_mill",
       "supercompressed_ultrasonic_flaw_detector",

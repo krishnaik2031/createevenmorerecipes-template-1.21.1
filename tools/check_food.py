@@ -31,6 +31,12 @@ Errors:
                   fluid in and one 250 mB fluid out) or lacks `heated` (Tea Press, Coffee Roaster, Espresso Machine), or a machine's crafting recipe
                   lacks its gate (Andesite Mechanism without Bronze / Cast Iron / Steel / Thermal on the Tea Press and Withering Rack, gated Cast Iron
                   on the Coffee Roaster, Precision Mechanism on the Espresso Machine and Cocktail Shaker, a Cold Plate on the Soda Fountain)
+  food-twins      (chat 5) CulinaryTwins.STATIONS and the Compressed twin files disagree (blockstate, loot table, three textures, lang name,
+                  `mineable/pickaxe` entry, crafting recipe), a twin recipe lacks the Thermal Mechanism or the plain machine, or a Food Factory
+                  recipe has the wrong `machine`, a result that is no Culinary food or ingredient, or a result count above 16
+  food-decor      (chat 5) a dining piece of DiningPieces.java has a box outside 0..16, or lacks its blockstate, model, item model, loot table,
+                  recipe or lang name; the Pantry Cabinet / Food Display Case lack their assets, recipe (a Dinner Plate) or lang, or the
+                  Pantry's menu is not registered
 Later chats extend the Java and table checks as they add machines and foods.
 """
 
@@ -434,6 +440,76 @@ def check_drinks(ctx):
             ctx.error("food-drinks", "%s has no item model" % item)
 
 
+def check_chat5(ctx):
+    """Chat 5: the Compressed twins, the Food Factory recipes, the dining decor and the Pantry."""
+    java = read(JAVA + "twins/CulinaryTwins.java")
+    stations = re.search(r"STATIONS = List\.of\((.*?)\);", java, re.S)
+    ids = [m.lower() for m in re.findall(r"Station\.(\w+)", stations.group(1))] if stations else []
+    if not ids:
+        ctx.error("food-twins", "CulinaryTwins.java: STATIONS not found")
+    lang = ctx.lang()
+    pick = set((ctx.load(RES / "data/minecraft/tags/block/mineable/pickaxe.json") or {}).get("values", []))
+    food = (tag_values("culinary_foods") or set()) | (tag_values("culinary_ingredients") or set())
+    for sid in ids:
+        twin = "compressed_" + sid
+        for rel in ("blockstates/%s.json" % twin, "models/item/%s.json" % twin):
+            if not (ASSETS / rel).exists():
+                ctx.error("food-twins", "%s: missing %s" % (twin, rel), file=str(ASSETS / rel))
+        for face in ("front", "side", "top"):
+            if not (ASSETS / ("textures/block/culinary/%s_%s.png" % (twin, face))).exists():
+                ctx.error("food-twins", "%s: missing texture %s" % (twin, face))
+        if not (DATA / ("loot_table/blocks/%s.json" % twin)).exists():
+            ctx.error("food-twins", "%s: missing loot table" % twin)
+        if "%s:%s" % (MOD, twin) not in pick:
+            ctx.error("food-twins", "%s: missing from mineable/pickaxe" % twin)
+        recipe = DATA / ("recipe/crafting/culinary/twins/%s.json" % twin)
+        text = recipe.read_text(encoding="utf-8") if recipe.exists() else ""
+        if not text:
+            ctx.error("food-twins", "%s: missing crafting recipe" % twin)
+        elif "%s:thermal_mechanism" % MOD not in text or '"%s:%s"' % (MOD, sid) not in text:
+            ctx.error("food-twins", "%s: the recipe needs a Thermal Mechanism (Thermal gate) and the plain %s" % (twin, sid), file=str(recipe))
+        if not ("block.%s.%s" % (MOD, twin)) in lang:
+            ctx.error("food-twins", "%s: missing lang name" % twin)
+    for path, data in ctx.recipes():
+        if data.get("type") != "%s:grand_multiblock" % MOD or data.get("machine") != "food_factory":
+            if "/food_factory/" in path.replace("\\", "/") and data.get("machine") != "food_factory":
+                ctx.error("food-twins", "%s: a Food Factory recipe needs machine food_factory" % path, file=path)
+            continue
+        for res in data.get("results", []):
+            if "amount" in res:  # a drink (fluid result)
+                continue
+            name = res.get("id", "")
+            if name not in food:
+                ctx.error("food-twins", "%s: result %s is not a Culinary food or ingredient" % (path, name), file=path)
+            if res.get("count", 1) > 16:
+                ctx.error("food-twins", "%s: result count %s is above 16" % (path, res.get("count")), file=path)
+    pieces = read(JAVA + "decor/DiningPieces.java")
+    for pid in re.findall(r'new Piece\("(\w+)"', pieces):
+        for rel in ("blockstates/%s.json" % pid, "models/block/culinary/decor/%s.json" % pid, "models/item/%s.json" % pid):
+            if not (ASSETS / rel).exists():
+                ctx.error("food-decor", "%s: missing %s" % (pid, rel))
+        for rel in ("loot_table/blocks/%s.json" % pid, "recipe/crafting/culinary/decor/%s.json" % pid):
+            if not (DATA / rel).exists():
+                ctx.error("food-decor", "%s: missing %s" % (pid, rel))
+        if not ("block.%s.%s" % (MOD, pid)) in lang:
+            ctx.error("food-decor", "%s: missing lang name" % pid)
+    for row in re.findall(r"\{([\d., ]+)\}", pieces):
+        vals = [float(v) for v in row.split(",")]
+        if len(vals) == 6 and (min(vals) < 0 or max(vals) > 16 or vals[0] >= vals[3] or vals[1] >= vals[4] or vals[2] >= vals[5]):
+            ctx.error("food-decor", "DiningPieces.java: box {%s} is empty or outside 0..16" % row)
+    for pid in ("pantry_cabinet", "food_display_case"):
+        for rel in ("blockstates/%s.json" % pid, "models/block/culinary/decor/%s.json" % pid, "models/item/%s.json" % pid):
+            if not (ASSETS / rel).exists():
+                ctx.error("food-decor", "%s: missing %s" % (pid, rel))
+        recipe = DATA / ("recipe/crafting/culinary/decor/%s.json" % pid)
+        if not recipe.exists() or "%s:dinner_plate" % MOD not in recipe.read_text(encoding="utf-8"):
+            ctx.error("food-decor", "%s: the crafting recipe needs a Dinner Plate" % pid)
+        if not (DATA / ("loot_table/blocks/%s.json" % pid)).exists() or not ("block.%s.%s" % (MOD, pid)) in lang:
+            ctx.error("food-decor", "%s: missing loot table or lang name" % pid)
+    if "MENUS.register(modEventBus)" not in read(JAVA + "pantry/Pantry.java"):
+        ctx.error("food-decor", "Pantry.java must register its menu type (MENUS.register(modEventBus))")
+
+
 def run(ctx):
     check_java(ctx)
     check_kitchen_java(ctx)
@@ -444,6 +520,7 @@ def run(ctx):
     check_kitchen_recipes(ctx)
     check_larder(ctx)
     check_drinks(ctx)
+    check_chat5(ctx)
 
 
 if __name__ == "__main__":

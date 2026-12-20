@@ -401,6 +401,7 @@ public final class SupercompressedMachines {
         SupercompressedMachines4b.init();
         SupercompressedMachines5c.init();
         SupercompressedMachines8.init();
+        SupercompressedMachines9.init();
     }
 
     /** Inside enqueueWork: stress and Display Sources follow the Compressed twin. */

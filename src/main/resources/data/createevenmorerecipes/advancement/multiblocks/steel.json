@@ -29,7 +29,8 @@
               "createevenmorerecipes:desalination_plant_controller",
               "createevenmorerecipes:polymerization_reactor_controller",
               "createevenmorerecipes:biorefinery_complex_controller",
-              "createevenmorerecipes:float_glass_plant_controller"
+              "createevenmorerecipes:float_glass_plant_controller",
+              "createevenmorerecipes:food_factory_controller"
             ]
           }
         ]

@@ -21,7 +21,12 @@ public class StationBlockEntity extends WorkshopMachineBlockEntity<StandardProce
     private final Station station;
 
     public StationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Station station) {
-        super(type, pos, state, false, station.layout);
+        this(type, pos, state, station, false);
+    }
+
+    /** {@code compressed}: a Compressed twin (chat 5); a Supercompressed block builds this too and the tier is read from the block. */
+    public StationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Station station, boolean compressed) {
+        super(type, pos, state, compressed, compressed ? station.layout.compressed() : station.layout);
         this.station = station;
     }
 
