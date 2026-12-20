@@ -29,7 +29,7 @@ tokens whole and ~0.8k as an outline; a script name under `tools/` is enough), `
 says which script writes a file (guide/generated-files.md entry, else the scripts that mention the name) and `tools/reg_find.py <name>`
 lists every use of a registry name (register line and constant users, assets, recipes and tags, lang keys, scripts, guides).
 `tools/tag_find.py <tag> [regex | --missing id...]` and `tools/tag_add.py <tag> id... [--rm]` search and edit big tag files (`mineable/pickaxe` is 27k tokens whole; a generator may own the block, see `which_gen.py`); `fabrication/yields.json` (23k tokens) is generated, so read `tools/fabrication/gen_fabrication_recipes.py`, not the output. Both files have a Read deny rule.
-`/token` (skill in `.claude/skills/token/`) audits for token waste: `python3 tools/token_audit.py [context|files|guides|sessions]` measures always-loaded context, big files with no helper tool, guide sizes and the costliest calls in past transcripts.
+`/token` (skill in `.claude/skills/token/`) audits for token waste: `python3 tools/token_audit.py [context|files|guides|sessions]` measures always-loaded context, big files with no helper tool, guide sizes, the costliest calls in past transcripts and "batchable candidates" (consecutive requests whose calls did not need each other's results, by session and turn).
 
 | Script | Catches |
 | --- | --- |

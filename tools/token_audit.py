@@ -9,8 +9,10 @@ Usage (repo root):
     guides    guide files by size, with the ones that are big and not split / have no contents block
     sessions  cadence of all transcripts (sessions per day and per week: multiply a per-session saving by these), then the
               last K transcripts (default 12): turns per session, model mix and cache-read volume, the tool results that cost
-              the most, whole-file Reads of big files, repeated Reads of the same file, noisy Bash commands, and "carry cost"
-              (result tokens x assistant turns that came after it, because a result stays in context)
+              the most, whole-file Reads of big files, repeated Reads of the same file, noisy Bash commands, "carry cost"
+              (result tokens x assistant turns that came after it, because a result stays in context), and "batchable
+              candidates": consecutive requests whose calls did not need each other's results (session, turn, calls, saved
+              cache-read tokens), so the weak spots in batching show up by name
     all       everything (default)
 
 Token counts are estimates: bytes / 4 (code and JSON run closer to 3.5, prose to 4.5). Good enough to rank, not to bill.
@@ -236,6 +238,113 @@ def key_of(name, inp):
     return name
 
 
+READ_ONLY_PY = re.compile(r"^python3 tools/(ctx|guide_find|guide_section|java_outline|py_outline|which_gen|reg_find|tag_find|lang_find|token_audit|check_\w+)\.py\b")
+READ_ONLY_CMD = {"ls", "cat", "head", "tail", "wc", "grep", "rg", "find", "pwd", "echo", "stat", "file", "du", "tree", "diff"}
+READ_ONLY_GIT = {"status", "diff", "log", "show", "branch", "rev-parse", "ls-files", "grep", "worktree list", "remote", "blame"}
+BATCH_TOOLS = {"Read", "Grep", "Glob", "Bash", "Edit", "Write"}
+
+
+def call_kind(name, inp):
+    """'read' (no side effects), 'write' (changes files / state) or None (not mergeable: Agent, Skill, questions, ...)."""
+    if name in ("Read", "Grep", "Glob"):
+        return "read"
+    if name in ("Edit", "Write"):
+        return "write"
+    if name != "Bash" or inp.get("run_in_background"):
+        return None
+    cmd = re.sub(r"^cd [^&;]+(&&|;)\s*", "", (inp.get("command") or "").strip())
+    segs = [x.strip() for x in re.split(r"&&|;|\|\|", cmd) if x.strip()]
+    for sg in segs:
+        sg = re.sub(r"\|.*$", "", sg).strip()  # a pipe into tail / head / grep is still a read
+        if ">" in sg.replace("2>&1", "").replace("2>/dev/null", ""):
+            return "write"
+        w = sg.split()
+        if not w:
+            continue
+        if w[0] == "git":
+            if " ".join(w[1:3]) in READ_ONLY_GIT or w[1:2] and w[1] in READ_ONLY_GIT:
+                continue
+            return "write"
+        if w[0] in READ_ONLY_CMD or READ_ONLY_PY.match(sg):
+            continue
+        return "write"
+    return "read"
+
+
+def call_tokens(name, inp):
+    """Distinctive strings a call names; if one shows up in an earlier result of the same group, the call needed that result."""
+    toks_ = set()
+    for f in ("file_path", "path"):
+        v = inp.get(f)
+        if v:
+            toks_.add(v.replace(str(ROOT) + "/", ""))
+            toks_.add(os.path.basename(v))
+    if name == "Bash":
+        for w in (inp.get("command") or "").split():
+            w = w.strip("'\"")
+            if len(w) >= 6 and not w.startswith("-") and ("/" in w or "." in w):
+                toks_.add(w)
+    return {t for t in toks_ if len(t) >= 6}
+
+
+def call_label(name, inp):
+    if name == "Bash":
+        cmd = re.sub(r"^cd [^&;]+(&&|;)\s*", "", (inp.get("command") or "").strip())
+        w = cmd.split()
+        if w[:1] == ["python3"] and len(w) > 1:
+            return "Bash " + os.path.basename(w[1])
+        return "Bash " + " ".join(w[:2])
+    return name
+
+
+def mergeable(req, group):
+    """Could every call of `req` have been sent in the same message as the calls of `group` (no call needs another's result)?"""
+    gcalls = [c for r in group for c in r["calls"]]
+    gtext = "".join(r["results"].get(c[0], "") for r in group for c in r["calls"])
+    gpaths = {c[2].get("file_path") for c in gcalls if c[1] in ("Edit", "Write", "Read") and c[2].get("file_path")}
+    gwrites = [c for c in gcalls if call_kind(c[1], c[2]) == "write"]
+    gkeys = {key_of(c[1], c[2]) for c in gcalls}
+    for _, name, inp in req["calls"]:
+        kind = call_kind(name, inp)
+        if kind is None or name not in BATCH_TOOLS:
+            return False
+        if name in ("Bash", "Read", "Grep", "Glob") and key_of(name, inp) in gkeys:
+            return False  # the same call again is a re-run after a fix, not a missed batch
+        if any(t in gtext for t in call_tokens(name, inp)):
+            return False  # it names something the earlier results printed
+        if name in ("Read", "Edit", "Write") and inp.get("file_path") in {c[2].get("file_path") for c in gwrites}:
+            return False
+        if name in ("Edit", "Write") and inp.get("file_path") in gpaths:
+            return False  # edit after reading / editing the same file
+        if name == "Bash" and gwrites:
+            return False  # a command may check or build what an earlier call changed
+        if kind == "write" and name == "Bash" and any(call_kind(c[1], c[2]) == "write" for c in gcalls):
+            return False
+    for _, name, inp in (c for r in group for c in r["calls"]):
+        if call_kind(name, inp) is None:
+            return False
+    return True
+
+
+def find_batchable(seq):
+    """seq: requests in order (dict with calls, results, cache), None where the user typed. Returns runs of consecutive requests
+    that could have been one message, as lists of requests (len >= 2)."""
+    runs, group = [], None
+    for r in seq + [None]:
+        if r is None or not r["calls"]:
+            if group and len(group) >= 2:
+                runs.append(group)
+            group = None
+            continue
+        if group and mergeable(r, group):
+            group.append(r)
+        else:
+            if group and len(group) >= 2:
+                runs.append(group)
+            group = [r]
+    return runs
+
+
 TS_RX = re.compile(r'"timestamp"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 ASSISTANT_RX = re.compile(r'"type"\s*:\s*"assistant"')
 
@@ -267,6 +376,30 @@ def audit_cadence(d):
     print("    use these to turn a per-session saving into a per-day and per-week one\n")
 
 
+def audit_batchable(runs_all, turns_total, reads_total, n):
+    """Consecutive requests whose calls did not need each other's results: one message would have saved the later requests."""
+    if not runs_all:
+        print("\n  Batchable candidates: none found")
+        return
+    saved = sum(len(r) - 1 for _, r in runs_all)
+    cache = sum(q["cache"] for _, r in runs_all for q in r[1:])
+    print(f"\n  Batchable candidates (heuristic: consecutive requests whose calls name nothing the earlier results printed, with no edit/build dependency):")
+    print(f"    {len(runs_all)} runs, {saved} requests could have been merged = {100 * saved // max(turns_total, 1)}% of all requests,"
+          f" ~{fmt(cache)} cache-read tokens ({100 * cache // max(reads_total, 1)}% of the total). An upper bound: the model often chose the next call after seeing a result.")
+    kinds = Counter()
+    for _, r in runs_all:
+        labs = [call_label(c[1], c[2]) for q in r for c in q["calls"]]
+        kinds[" + ".join(sorted(set(labs)))[:80]] += len(r) - 1
+    print("    Most common mixes (requests saved):")
+    for k, v in kinds.most_common(min(n, 8)):
+        print(f"      {v:>3}  {k}")
+    print("    Biggest runs (session, first turn, requests saved, calls):")
+    for sid, r in sorted(runs_all, key=lambda x: -sum(q["cache"] for q in x[1][1:]))[:n]:
+        calls = [key_of(c[1], c[2]) for q in r for c in q["calls"]]
+        shown = "; ".join(x[:60] for x in calls[:4]) + (f"; +{len(calls) - 4} more" if len(calls) > 4 else "")
+        print(f"      {sid} turn {r[0]['turn']:>3}  save {len(r) - 1} ({fmt(sum(q['cache'] for q in r[1:]))} cache-read)  {shown}")
+
+
 def audit_sessions(n, k):
     section(f"TRANSCRIPTS (last {k} sessions of this project)")
     d = project_memory_dir()
@@ -281,6 +414,7 @@ def audit_sessions(n, k):
     by_key = defaultdict(lambda: [0, 0, 0])  # tokens, calls, carry
     reads = defaultdict(list)
     whole_big = []
+    runs_all = []  # (session id, [requests]) that could have been one message
     total = 0
     turns_total = 0
     for f in files:
@@ -288,6 +422,9 @@ def audit_sessions(n, k):
         order = []
         seen_ids = set()
         calls = Counter()  # message id -> tool calls it made
+        seq = []  # requests in order, None where the user typed (for the batchable-candidates part)
+        byid = {}
+        callreq = {}  # tool_use id -> request
         with open(f, encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 try:
@@ -306,20 +443,32 @@ def audit_sessions(n, k):
                     if mid is None or mid not in seen_ids:
                         seen_ids.add(mid)
                         order.append("a")
+                        byid[mid] = {"calls": [], "results": {}, "cache": (msg.get("usage") or {}).get("cache_read_input_tokens", 0), "turn": len(seq) + 1}
+                        seq.append(byid[mid])
                         if str(msg.get("model", "")).startswith("claude"):
                             models[msg["model"]][0] += 1
                             models[msg["model"]][1] += (msg.get("usage") or {}).get("cache_read_input_tokens", 0)
                     for b in c:
                         if b.get("type") == "tool_use":
                             uses[b["id"]] = (b["name"], b.get("input") or {}, len(order))
+                            if mid in byid:
+                                byid[mid]["calls"].append((b["id"], b["name"], b.get("input") or {}))
+                                callreq[b["id"]] = byid[mid]
                 elif t == "user" and isinstance(c, list):
+                    if not any(b.get("type") == "tool_result" for b in c):
+                        seq.append(None)  # the user typed: a new turn starts
                     for b in c:
                         if b.get("type") == "tool_result" and b.get("tool_use_id") in uses:
                             name, inp, at = uses[b["tool_use_id"]]
-                            size = toks(len(result_text(b.get("content")).encode("utf-8", "replace")))
+                            rt = result_text(b.get("content"))
+                            if b["tool_use_id"] in callreq:
+                                callreq[b["tool_use_id"]]["results"][b["tool_use_id"]] = rt[:30000]
+                            size = toks(len(rt.encode("utf-8", "replace")))
                             order.append(("r", name, inp, size, at))
         turns = sum(1 for x in order if x == "a")
         turns_total += turns
+        for run in find_batchable(seq):
+            runs_all.append((os.path.basename(f)[:8], run))
         for v in calls.values():
             if v:
                 batch[min(v, 2)] += 1
@@ -356,6 +505,7 @@ def audit_sessions(n, k):
         print(f"  Tool calls per request: {100 * batch[1] // with_calls}% of the requests that call a tool make exactly one call, "
               f"{100 * batch[2] // with_calls}% make two or more (independent calls in one message share one request;"
               " each extra request re-reads the whole context)")
+    audit_batchable(runs_all, turns_total, reads_total, n)
     print("\n  Tool results by tool:")
     for name, v in by_tool.most_common(8):
         print(f"    {fmt(v):>8}  {name}")
