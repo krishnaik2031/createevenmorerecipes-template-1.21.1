@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.compat.jei.fluids4;
 import com.more_recipes.even_more_recipes.fluids4.air.Air;
 import com.more_recipes.even_more_recipes.fluids4.bio.Bio;
 import com.more_recipes.even_more_recipes.fluids4.chips.Chips;
+import com.more_recipes.even_more_recipes.fluids4.glass.Glass;
 
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
@@ -18,6 +19,7 @@ public final class FluidExpansion4JEI {
         Air.registerInfo((stack, id) -> info(registration, stack, id)); // chat 1
         Bio.registerInfo((stack, id) -> info(registration, stack, id)); // chat 2
         Chips.registerInfo((stack, id) -> info(registration, stack, id)); // chat 3
+        Glass.registerInfo((stack, id) -> info(registration, stack, id)); // chat 4
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

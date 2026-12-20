@@ -30,4 +30,8 @@ FLUIDS = [
     ('photoresist', 'OILY', 'B04C34', 'F,V4', 0, -1, 'Photoresist', 'Mixer (Epoxy Resin + Acetone)', 'Photoresist Coater, Semiconductor Fab'),
     ('developer_solution', 'WATERY', 'ECE0A0', 'C1', 0, -1, 'Developer Solution', 'Mixer (Lye + Distilled Water)', 'Wet Etch Bench (develop)'),
     ('buffered_oxide_etch', 'WATERY', 'C8E0E8', 'C3,T', 0, -1, 'Buffered Oxide Etch', 'Mixer (Hydrofluoric Acid + Ammonia)', 'Wet Etch Bench, Semiconductor Fab'),
+    # --- Chat 4: Glass, ceramics and fibre ---
+    ('porcelain_slip', 'OILY', 'F2EEE2', 'V2', 0, -1, 'Porcelain Slip', 'Mixer (Clay Balls + Water + Soda Ash)', 'Compacting (Bisque Tile)'),
+    ('glaze_slip', 'OILY', 'DCE6EC', 'V1', 0, -1, 'Glaze Slip', 'Mixer (Silica Sol + Borax + Distilled Water)', 'Glaze Sprayer'),
+    ('mordant', 'WATERY', 'E8D8B0', 'C1', 0, -1, 'Mordant', 'Mixer (Salt + Soda Ash + Distilled Water)', 'Dye Vat'),
 ]
