@@ -52,6 +52,7 @@ WALLS = {
     "cryo_forge_casing": ((168, 220, 240), (78, 132, 168), "rivet"),
     "biorefinery_casing": ((104, 148, 86), (58, 92, 52), "panel"),
     "semiconductor_casing": ((214, 222, 232), (126, 140, 160), "panel"),
+    "float_glass_casing": ((178, 214, 214), (88, 128, 132), "panel"),
 }
 
 HATCH_ROLES = [
@@ -158,6 +159,9 @@ MULTIBLOCKS = [
     # Fluid Expansion IV chat 3 (Electronics chemistry)
     ("semiconductor_fab", "Semiconductor Fab", "titanium", 5, 4, 5, "semiconductor_casing",
      "Sealed Titanium fab: lithography, doping and epitaxy in bulk, and the only machine that dices doped wafers into Microchips and Logic Chips."),
+    # Fluid Expansion IV chat 4 (Glass, ceramics and fibre)
+    ("float_glass_plant", "Float Glass Plant", "steel", 5, 4, 5, "float_glass_casing",
+     "Heated, shaft-driven plant that floats Molten Glass into Float Panes and draws it into glass filament by the thousand."),
 ]
 
 TIER_COLORS = {
@@ -420,6 +424,7 @@ def gen_crafting_recipes():
         "cryo_forge_casing": (["BI", "IB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "I": {"item": "minecraft:blue_ice"}}, 4),
         "biorefinery_casing": (["SM", "MS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "M": {"item": "minecraft:mossy_stone_bricks"}}, 4),
         "semiconductor_casing": (["TQ", "QT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "Q": {"item": "minecraft:smooth_quartz"}}, 4),
+        "float_glass_casing": (["SG", "GS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "G": {"item": "minecraft:glass"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -885,6 +890,18 @@ def gen_processing_recipes():
               + [{"item": f"{MOD}:p_doped_wafer"}] * 3 + [{"item": "create:golden_sheet"}],
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:argon", "amount": 300}],
               results=[{"id": f"{MOD}:logic_chip", "count": 4}], time=400)
+
+    # Float Glass Plant (Fluid Expansion IV chat 4): the Float Glass Line and the Fibre Spinneret in bulk. Slightly under the frame rates
+    # per bucket (nothing is multiplied); the Plant's gain is one big batch with no segments to build.
+    mg = lambda fluid, amount: [{"type": "fluid_stack", "fluid": f"{MOD}:{fluid}", "amount": amount}]
+    gm_recipe("float_glass_plant", "float_pane_bulk", fluid_in=mg("molten_glass", 8000),
+              results=[{"id": f"{MOD}:float_pane", "count": 30}], time=300, heat="heated")
+    gm_recipe("float_glass_plant", "glass_filament_bulk", fluid_in=mg("molten_glass", 4000),
+              results=[{"id": f"{MOD}:glass_filament", "count": 40}], time=400, heat="heated")
+    gm_recipe("float_glass_plant", "nylon_filament_bulk", fluid_in=mg("nylon_melt", 4000),
+              results=[{"id": f"{MOD}:nylon_filament", "count": 40}], time=400, heat="heated")
+    gm_recipe("float_glass_plant", "polyester_filament_bulk", fluid_in=mg("polyester_melt", 4000),
+              results=[{"id": f"{MOD}:polyester_filament", "count": 40}], time=400, heat="heated")
 
 
 def gen_advancements():

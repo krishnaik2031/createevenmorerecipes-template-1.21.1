@@ -79,7 +79,16 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
         new FrameMachine("doping_chamber", "Doping Chamber", FrameShape.TOWER, "Diffusion Furnace", "Gas Cabinet",
             "Grows epitaxial silicon with Silane and dopes etched wafers with Phosphine or Diborane."),
         new FrameMachine("wet_etch_bench", "Wet Etch Bench", FrameShape.HALL, "Etch Sink", "Rinse Station",
-            "Develops exposed wafers and etches the pattern with a buffered oxide etch."));
+            "Develops exposed wafers and etches the pattern with a buffered oxide etch."),
+        // Fluid Expansion IV chat 4 (Glass, ceramics and fibre): glaze, filaments, textile dye and composites.
+        new FrameMachine("glaze_sprayer", "Glaze Sprayer", FrameShape.LINE, "Spray Booth", "Drying Rack",
+            "Sprays Glaze Slip onto Bisque Tiles before they go into the Tunnel Kiln."),
+        new FrameMachine("fibre_spinneret", "Fibre Spinneret", FrameShape.LINE, "Spin Pack", "Draw Roller",
+            "Draws Nylon, Polyester and Molten Glass through a spinneret into continuous filaments."),
+        new FrameMachine("dye_vat", "Dye Vat", FrameShape.HALL, "Dye Vessel", "Mordant Rack",
+            "Rows of vessels that dye wool and carpet in bulk with Mordant and dye or with Paint."),
+        new FrameMachine("composite_press", "Composite Press", FrameShape.LINE, "Press Platen", "Autoclave Bay",
+            "Presses Fiberglass Sheets and cloth with Epoxy Resin into Composite Panels."));
 
     public static FrameMachine byId(String id) {
         for (FrameMachine machine : ALL)
