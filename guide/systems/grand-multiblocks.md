@@ -36,6 +36,7 @@ Package `multiblocks/` (holder `GrandMultiblocks`, enum `MultiblockDef`, `Multib
 - **Carbon Steel:** `cementation_hall` (3×3×7, heated), `argon_annealing_hall` (5×4×7, heated, kinetic), `hot_isostatic_press` (3×5×3, heated, kinetic).
 - **Steel, Fluid Expansion IV chat 2:** `biorefinery_complex` (5×5×5, heated, kinetic; see `fluid-expansion-4.md`).
 - **Titanium, Fluid Expansion IV chat 3:** `semiconductor_fab` (5×4×5, heated, kinetic; casing `semiconductor_casing` = Titanium plates + smooth quartz; see `fluid-expansion-4.md`).
+- **Steel, Fluid Expansion IV chat 4:** `float_glass_plant` (5×4×5, heated, kinetic; casing `float_glass_casing` = Steel plates + glass; Molten Glass, Nylon and Polyester Melt into Float Panes and filaments; see `fluid-expansion-4.md`).
 - **Blazesteel:** `rotary_fusion_kiln` (5×4×9, Ultra/Superheated), `steam_turbine_hall` (3×4×9), `deep_core_rig` (5×9×5, **0 metal multiplication**: deep rock, slag, brine, crude traces only), `solar_salt_tower` (5×8×5, daylight only). `cryo_forge` (5×4×5, kinetic, Absolute cold, the only Cryosteel Blend consumer).
 
 ## Frontier + Cast Iron structures (More Multiblocks, chat 3)
@@ -73,4 +74,4 @@ Package `multiblocks/` (holder `GrandMultiblocks`, enum `MultiblockDef`, `Multib
 Five scenes in `multiblocks/ponder/scenes/GrandScenes` (registered by `GrandPonderScenes` from `KineticPonderScenes`, tag `infrastructure`): `multiblocks/shell` (every controller, wall and hatch: shell, hatches, forming), `multiblocks/tiers` (the hatch upgrades and plain hatches), `multiblocks/hatches` (Parallel, Muffler, Recipe Lock, Auto-Feeder, Heat Input), `multiblocks/addons` (Lagging Panel, Catalyst Basket, Economizer, Flue Stack) and `multiblocks/links` (Link Bus + Link Tool). Structures `tools/ponder/multiblocks.py` -> `ponder/multiblocks_{shell,hatches,addons,links}.nbt` (small Frontier structures, built by hand per scene); text numbered by `gen_ponder_lang.py`. The text quotes the hatch/add-on numbers above: update it with them. Not checked in a client (camera, hatch tier swap).
 
 ## Generator
-`python3 tools/multiblocks/gen_multiblocks.py` writes all 82 blocks' textures, blockstates, models, loot tables, mineable tags, crafting recipes, `grand_multiblock` recipes, advancements, and lang keys (via `tools/lang_add.py`). Never hand-edit those files.
+`python3 tools/multiblocks/gen_multiblocks.py` writes all 84 blocks' textures, blockstates, models, loot tables, mineable tags, crafting recipes, `grand_multiblock` recipes, advancements, and lang keys (via `tools/lang_add.py`). Never hand-edit those files.
