@@ -76,6 +76,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.calloy_tools.CalloyTools.init();
         // FR27 Calloy Decor
         com.more_recipes.even_more_recipes.frontier.calloy_decor.CalloyDecor.init();
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -154,6 +156,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.commonSetup();
         // FR25 Calloy Machines
         com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.commonSetup();
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -192,6 +196,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.crucible.AlloyCrucibles.registerCapabilities(event);
         // FR25 Calloy Machines
         com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.registerCapabilities(event);
+        // Frontier + Workshop expansion (frontier2/)
+        com.more_recipes.even_more_recipes.frontier2.Frontier2.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -244,6 +250,8 @@ public final class Frontier {
         items.addAll(com.more_recipes.even_more_recipes.frontier.calloy_tools.CalloyTools.tabItems());
         // FR27 Calloy Decor
         items.addAll(com.more_recipes.even_more_recipes.frontier.calloy_decor.CalloyDecor.tabItems());
+        // Frontier + Workshop expansion (frontier2/)
+        items.addAll(com.more_recipes.even_more_recipes.frontier2.Frontier2.tabItems());
         return items;
     }
 }

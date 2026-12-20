@@ -82,6 +82,12 @@ for _c in CULINARY_CROPS:
 for _p in CULINARY_PERENNIALS:
     OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_p[1], _p[2]))
 
+# Frontier + Workshop expansion: grass drops and farmer trades give the fibre seeds, the plants give the stalks (tools/frontier2/f2_table.py).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "frontier2"))
+from f2_table import FIBRE_CROPS  # noqa: E402
+for _c in FIBRE_CROPS:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c[1], _c[2]))
+
 OWN_NATURAL_FLUIDS = {
     MOD + ":crude_oil",
     MOD + ":heavy_crude",
