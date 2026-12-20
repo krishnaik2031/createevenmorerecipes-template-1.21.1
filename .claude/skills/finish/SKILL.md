@@ -45,7 +45,7 @@ python3 tools/check_all.py --no-warn 2>&1 | tail -40; python3 tools/check_boot.p
 2. Commit: `feat(<system>): chat N - <features, comma separated>; JEI, advancement, guide, <version>` (small work: `fix(<system>): ...`, `docs(...)`, `chore(...)`). End with the Co-Authored-By line from the system reminder.
 3. On a branch or worktree: from the main checkout, `git -C <main-checkout> merge --no-ff <branch> -m "Merge <branch> (v<version>)"`.
 4. Clean up: `git worktree remove <path>` then `git branch -d <branch>`; only worktrees and branches you created (never the `kilo/worktree-pool` ones or another chat's).
-5. Push: `git -C <main-checkout> push origin main` (with `--no-merge` on `main`, push the current branch: `git push -u origin <branch>`). If the push is rejected, `git pull --rebase` and retry once; never force-push. Report a failed push instead of hiding it.
+5. Push: `git -C <main-checkout> push fork main` (with `--no-merge` on `main`, push the current branch: `git push -u fork <branch>`). If the push is rejected, `git pull --rebase` and retry once; never force-push. Report a failed push instead of hiding it.
 
 ## 6. Report (under 12 lines)
 
