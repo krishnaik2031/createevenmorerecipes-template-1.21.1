@@ -5,6 +5,8 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.crops.Perennials;
+import com.more_recipes.even_more_recipes.culinary.drinks.DrinkRecipes;
+import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Dishes;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Kitchen;
 import com.more_recipes.even_more_recipes.culinary.kitchen.KitchenRecipes;
@@ -12,6 +14,7 @@ import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderFoods;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderRecipes;
 import com.more_recipes.even_more_recipes.culinary.spices.Spices;
+import com.more_recipes.even_more_recipes.fluids2.drinks.Fluids2Drinks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -24,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
  * {@code FluidExpansionJEI.register}. Chat 2 adds the five kitchen categories (the Pressure Cooker's page: ingredients, an
  * arrow over the machine, results, and the heat bar for the Brick Oven and the Deep Fryer) and the info pages of the machines
  * and dishes. Chat 3 adds the five larder categories (the Ice Cream Churn's shows no bar: its page says it needs a Cold Plate) and info pages.
+ * Chat 4 adds the six drink categories (fluid results are drawn as fluid slots) and info pages for the machines, ingredients and the 36 drinks.
  * Later chats add their machines' categories here.
  */
 public final class CulinaryJEI {
@@ -52,6 +56,18 @@ public final class CulinaryJEI {
             Larder.PICKLING_CROCK.block(), Larder.PICKLING_CROCK::stack, false));
         categories.add(KitchenCategory.station(LarderRecipes.Canning.class, Larder.CANNING, "canning",
             Larder.CANNING_LINE.block(), Larder.CANNING_LINE::stack, true));
+        categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
+            Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true));
+        categories.add(KitchenCategory.station(DrinkRecipes.Withering.class, Drinks.WITHERING, "withering",
+            Drinks.WITHERING_RACK.block(), Drinks.WITHERING_RACK::stack, false));
+        categories.add(KitchenCategory.station(DrinkRecipes.Roasting.class, Drinks.ROASTING, "roasting",
+            Drinks.COFFEE_ROASTER.block(), Drinks.COFFEE_ROASTER::stack, true));
+        categories.add(KitchenCategory.station(DrinkRecipes.Espresso.class, Drinks.ESPRESSO, "espresso",
+            Drinks.ESPRESSO_MACHINE.block(), Drinks.ESPRESSO_MACHINE::stack, true));
+        categories.add(KitchenCategory.station(DrinkRecipes.Shaking.class, Drinks.SHAKING, "shaking",
+            Drinks.COCKTAIL_SHAKER.block(), Drinks.COCKTAIL_SHAKER::stack, false));
+        categories.add(KitchenCategory.station(DrinkRecipes.SodaDispensing.class, Drinks.SODA_DISPENSING, "soda_dispensing",
+            Drinks.SODA_FOUNTAIN.block(), Drinks.SODA_FOUNTAIN::stack, false));
     }
 
     public static void register(IRecipeRegistration registration) {
@@ -86,6 +102,21 @@ public final class CulinaryJEI {
         info(registration, Larder.CANNING_LINE.stack(), "canning_line");
         for (ItemStack stack : LarderFoods.tabItems())
             info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "larder");
+        info(registration, Drinks.TEA_PRESS.stack(), "tea_press");
+        info(registration, Drinks.WITHERING_RACK.stack(), "withering_rack");
+        info(registration, Drinks.COFFEE_ROASTER.stack(), "coffee_roaster");
+        info(registration, Drinks.ESPRESSO_MACHINE.stack(), "espresso_machine");
+        info(registration, Drinks.COCKTAIL_SHAKER.stack(), "cocktail_shaker");
+        info(registration, Drinks.SODA_FOUNTAIN.stack(), "soda_fountain");
+        info(registration, Drinks.WITHERED_TEA_LEAVES.toStack(), "tea");
+        info(registration, Drinks.BLACK_TEA_LEAVES.toStack(), "tea");
+        info(registration, Drinks.DRIED_HERBS.toStack(), "tea");
+        info(registration, Drinks.MATCHA_POWDER.toStack(), "tea");
+        info(registration, Drinks.LIGHT_ROAST_BEANS.toStack(), "coffee");
+        info(registration, Drinks.DARK_ROAST_BEANS.toStack(), "coffee");
+        info(registration, Drinks.COCOA_NIBS.toStack(), "coffee");
+        for (Fluids2Drinks.Drink drink : Drinks.drinks())
+            info(registration, Fluids2Drinks.ITEMS.get(drink.item()).toStack(), "drinks");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

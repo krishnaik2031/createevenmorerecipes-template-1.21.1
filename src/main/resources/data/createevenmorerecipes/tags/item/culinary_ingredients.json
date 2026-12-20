@@ -16,6 +16,13 @@
     "createevenmorerecipes:berry_jam",
     "createevenmorerecipes:grape_jelly",
     "createevenmorerecipes:apple_jam",
-    "createevenmorerecipes:empty_can"
+    "createevenmorerecipes:empty_can",
+    "createevenmorerecipes:withered_tea_leaves",
+    "createevenmorerecipes:black_tea_leaves",
+    "createevenmorerecipes:dried_herbs",
+    "createevenmorerecipes:matcha_powder",
+    "createevenmorerecipes:light_roast_beans",
+    "createevenmorerecipes:dark_roast_beans",
+    "createevenmorerecipes:cocoa_nibs"
   ]
 }
