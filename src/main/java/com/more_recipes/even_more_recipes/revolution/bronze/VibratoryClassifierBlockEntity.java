@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.revolution.bronze;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.revolution.ManualMachine;
 
 import net.minecraft.core.BlockPos;
@@ -26,20 +27,8 @@ public class VibratoryClassifierBlockEntity extends KineticBlockEntity implement
 
     public static final double STRESS_IMPACT = 4.0;
 
-    private final ItemStackHandler input = new ItemStackHandler(4) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler outputs = new ItemStackHandler(3) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(4, this);
+    private final ItemStackHandler outputs = new SyncedItemHandler(3, this);
     private final IItemHandler combined = new CombinedInvWrapper(input, outputs) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

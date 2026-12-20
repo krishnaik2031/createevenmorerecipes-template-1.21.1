@@ -8,6 +8,7 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.press.PressingRecipe;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
+import com.more_recipes.even_more_recipes.util.SyncedItemHandler;
 import com.more_recipes.even_more_recipes.revolution.ManualMachine;
 
 import net.minecraft.ChatFormatting;
@@ -36,20 +37,8 @@ public class HydraulicHammerBlockEntity extends KineticBlockEntity implements Ma
 
     public static final double STRESS_IMPACT = 12.0;
 
-    private final ItemStackHandler input = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
-    private final ItemStackHandler output = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-            sendData();
-        }
-    };
+    private final ItemStackHandler input = new SyncedItemHandler(2, this);
+    private final ItemStackHandler output = new SyncedItemHandler(2, this);
     private final IItemHandler combined = new CombinedInvWrapper(input, output) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
