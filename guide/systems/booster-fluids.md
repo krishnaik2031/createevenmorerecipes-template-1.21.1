@@ -2,7 +2,7 @@
 
 <!-- tldr -->
 **TL;DR** A late-game booster tier on top of Lubrication and Maintenance: the **Hyper** buff channel (speed that lifts the hard ceiling past x6, up to x8), the pipe-fed **Booster Injector** (+ Compressed) that takes any booster fluid, and (later chats) signature machine / fluid pairs. Package `booster/` (holder `Boosters`, `BoosterFluids`, `BoosterAdvancements`, client `booster/client/BoosterClient`); the channel, grades and ceiling live in `maintenance/`. Generator `tools/booster/gen_booster.py`. Plan: memory `booster-fluids-plan` (6 chats, 26 features).
-- **Built:** chat 1 (Hyper foundation).
+- **Built:** chat 1 (Hyper foundation), chat 2 (signature fluids A).
 - **Rules:** boosters change speed, wear, stress, fuel or chance on non-metal recipes only, never output (no infinite metal); Thermal gate (the Injector holds a Thermal Mechanism and gated Steel; the Cryo Mechanism makes it Hyper-capable); Cryosteel gate (no recipe consumes a Cryosteel Blend); gated metal tags only; hand-copied numbers go into lang, JEI and this file together.
 - **Gotchas:** Hyper never needs a new buff system: it is `BuffChannel.HYPER` in `MachineBuffs`. One shared block entity class (`BuffAttachmentBlockEntity`) serves Jackets, Nozzles, Lances and Injectors; the Injector is the one with a null channel.
 
@@ -18,6 +18,28 @@
 - **Tested** (temporary game test, deleted): a Millstone with a Steel Heat Sink + Cryo Coolant + Governor has cap 6 without Hyper, 7 with Liquid Helium, 8 with Superfluid Coolant (Superfluid replaces Helium), 6 again after `clear`; an Injector filled with Liquid Helium (lava refused) on a Millstone driven by a Creative Motor gave it the Hyper grade, drained the tank and returned Helium gas.
 - **Not seen in a client:** the Injector models / textures, the Hyper goggles line and particles, the JEI pages.
 
+## Chat 2: Signature fluids A (built)
+
+All five go through the Booster Injector (`BuffGrades.isBooster` now lists them) and the shared Maintenance framework; no new block, no mixin, no new recipe except Perfluoro Oil.
+
+| Pair | Channel / grade | Effect | Lasts | Gives back |
+|---|---|---|---|---|
+| Hydraulic Fluid | `ASSIST` | x1.5 speed on strokes | 1 mB / 30 ticks | Spent Oil 0.5 |
+| Synthetic Hydraulic Fluid | `ASSIST` | x2 speed on strokes | 1 mB / 45 ticks | Spent Oil 0.5 |
+| Silicone Oil | `DAMPING` (first fluid grade) | stress x0.5 (generators x1.5 capacity), better than Rubber Isolator x0.6; Arms, Pumps, Fans and every other `Lubrications.isMachine` machine | 1 mB / 40 ticks | nothing |
+| Liquid Argon | `CUTTING` | tool wear x0.1 (+ the Cutting x1.15 on cutting machines) | 1 mB / 90 ticks | Argon gas 2:1 (Chiller makes 0.4 liquid per gas, so the loop loses) |
+| Hydrogen Peroxide | `CATALYSIS` | x1.25 speed | 1 mB / 30 ticks | Water 1:1 |
+| Fluorosulfuric Acid | `CATALYSIS` | x1.5 speed | 1 mB / 40 ticks | Spent Superacid 1:1 |
+| Perfluoro Oil (new) | `Lubricant.PERFLUORO_OIL` (Lubrication, not a Maintenance channel) | x2.5, Trip Hammer x3.25 | 1 mB / 90 ticks | Spent Oil (oiler rule) |
+
+- **Hydraulic Assist** (`BuffChannel.ASSIST`, 36,000 ticks max): accepted by `MachineBuffs.isHydraulicMachine` = marker `HydraulicMachine` (Trip Hammer, Stamping Presses incl. Parallel) or Create's `MechanicalPressBlockEntity`. Multiplied in `MachineBuffs.product`, so it reaches `hammerFactor`, the Press mixin and the Stamping Press; it stops at the cap and counts toward nothing else.
+- **Catalysis** (`BuffChannel.CATALYSIS`): accepted by marker `ChemicalMachine`, on Autoclave, Centrifuge, Reactor (their `Lubrications.speedFactor`), Flotation Cell (new `* MachineBuffs.speedFactor(this)` and a goggles line) and every `ChemMachine` (`ChemMachine extends ChemicalMachine`: `ChemKineticBlockEntity` and `ChemMachineBlockEntity` multiply their rate by `MachineBuffs.speedFactor(this)`: Hydrotreater, Polymerizer, Reformer, Desalter, Catalytic Cracker, Blending Tank, Steam Cracker, Prilling Tower, Coker, Amine Treater, Chem Row). Output never changes. Particles: Catalysis `WITCH`, Assist `CRIT`.
+- **Perfluoro Oil**: slurry in `BoosterFluids`, tinted by `BoosterClient`. Recipe `reacting/booster/perfluoro_oil` needs a Titanium Chemical Reactor, so the Fluid Expansion III PTFE chain (Tetrafluoroethylene) gates it. The Central Lubricator's network-stress job takes it like Gear Oil. Not a Booster Injector fluid (it is a Lubrication grade; oilers, Oil Cans and tanks feed it).
+- **Advancements** (`advancement/booster/`, generated): `assist`, `catalysis`, `shield`, all awarded by `BoosterAdvancements.granted` when an Injector within 12 blocks of a player gives the grade.
+- **JEI:** info pages `info.maintenance.assist` / `catalysis` on the fluids, `damping` / `cutting` texts extended, `info.lubrication.perfluoro_oil`; `MachineBuffsCategory` lists the new grades and the Perfluoro lubricant with a machine-family line.
+- **Tested** (temporary game test, deleted): see the chat's report in the plan memory.
+- **Not seen in a client:** the new particles, goggles lines, JEI cards.
+
 ## Later chats (planned, see the plan memory)
 
-2 Signature fluids A (Hydraulic Assist, Perfluoro Oil, Silicone Oil, Liquid Argon, Catalysis); 3 Burst and nature fluids (Afterburner, Ozone, Liquid Experience / Light, Booster Cell); 4 Booster Bay and cap raisers (Titanium / Cryosteel Heat Sink, Cryo Governor); 5 Twins and decor; 6 Polish (Ponder, JEI, audit).
+3 Burst and nature fluids (Afterburner, Ozone, Liquid Experience / Light, Booster Cell); 4 Booster Bay and cap raisers (Titanium / Cryosteel Heat Sink, Cryo Governor); 5 Twins and decor; 6 Polish (Ponder, JEI, audit).

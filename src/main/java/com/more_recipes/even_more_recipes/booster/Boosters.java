@@ -5,6 +5,13 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.fluids2.Fluids2;
+import com.more_recipes.even_more_recipes.fluids3.Fluids3;
+import com.more_recipes.even_more_recipes.fluids4.Fluids4;
+import com.more_recipes.even_more_recipes.lubrication.LubricationFluids;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import net.minecraft.world.level.material.Fluids;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
 import com.more_recipes.even_more_recipes.maintenance.BuffReturns;
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachmentBlock;
@@ -84,8 +91,28 @@ public final class Boosters {
             () -> com.more_recipes.even_more_recipes.fluids.ExpansionFluids.HELIUM.source().get(), 4);
         BuffReturns.register(BuffGrades.SUPERFLUID_COOLANT,
             () -> com.more_recipes.even_more_recipes.fluids.ExpansionFluids.SPENT_COOLANT.source().get(), 1);
+        // Chat 2 signature fluids: grade per fluid, and what each gives back.
+        fluid(Fluids2.HYDRAULIC_FLUID, BuffGrades.HYDRAULIC_FLUID);
+        fluid(Fluids2.SYNTHETIC_HYDRAULIC_FLUID, BuffGrades.SYNTHETIC_HYDRAULIC_FLUID);
+        fluid(Fluids2.SILICONE_OIL, BuffGrades.SILICONE_OIL);
+        fluid(Fluids4.LIQUID_ARGON, BuffGrades.LIQUID_ARGON);
+        fluid(Fluids2.HYDROGEN_PEROXIDE, BuffGrades.HYDROGEN_PEROXIDE);
+        fluid(Fluids3.FLUOROSULFURIC_ACID, BuffGrades.FLUOROSULFURIC_ACID);
+        // Hydraulic fluids leave half as Spent Oil (as the cutting fluids); Liquid Argon boils off 2:1 (the Chiller makes
+        // 0.4 liquid from 1 gas, so the loop loses); peroxide falls apart into Water; the superacid into Spent Superacid.
+        java.util.function.Supplier<Fluid> spentOil = () -> LubricationFluids.SPENT_OIL.source().get();
+        BuffReturns.register(BuffGrades.HYDRAULIC_FLUID, spentOil, Lubrications.SPENT_OIL_FRACTION);
+        BuffReturns.register(BuffGrades.SYNTHETIC_HYDRAULIC_FLUID, spentOil, Lubrications.SPENT_OIL_FRACTION);
+        BuffReturns.register(BuffGrades.LIQUID_ARGON, () -> ExpansionFluids.ARGON.source().get(), 2);
+        BuffReturns.register(BuffGrades.HYDROGEN_PEROXIDE, () -> Fluids.WATER, 1);
+        BuffReturns.register(BuffGrades.FLUOROSULFURIC_ACID, () -> Fluids3.SPENT_SUPERACID.source().get(), 1);
         DisplaySource.BY_BLOCK.add(BOOSTER_INJECTOR.get(), BuffAttachments.DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPRESSED_BOOSTER_INJECTOR.get(), BuffAttachments.DISPLAY_SOURCE.get());
+    }
+
+    private static void fluid(com.more_recipes.even_more_recipes.fluids.ExpansionFluid fluid,
+                              com.more_recipes.even_more_recipes.maintenance.BuffGrade grade) {
+        fluid(fluid.source().get(), fluid.flowing().get(), grade);
     }
 
     private static void fluid(Fluid source, Fluid flowing, com.more_recipes.even_more_recipes.maintenance.BuffGrade grade) {

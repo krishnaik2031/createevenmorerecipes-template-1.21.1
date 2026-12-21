@@ -60,7 +60,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <p>
  * The {@code compressed} flag (for the later Compressed tier): 8x tanks, 2x speed, 18 output slots, 16 runs per cycle.
  */
-public class ReactorBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander, LubricatedMachine {
+public class ReactorBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander, LubricatedMachine, com.more_recipes.even_more_recipes.maintenance.ChemicalMachine {
 
     public static final int MIN_RPM = 32;
     /** Progress is RPM / this, so recipe times are in ticks at 64 RPM. */

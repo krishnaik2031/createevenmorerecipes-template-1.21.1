@@ -15,15 +15,18 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * The block entity of the Signal Block, Rail Booster, Rail Brake, Trolley Detector, Fill Detector, Merge Gate, Cargo
- * Detector and Line Monitor (the kind comes from the block). It acts when a trolley is handed into it
+ * Detector, Line Monitor and Fluid Detector (the kind comes from the block). It acts when a trolley is handed into it
  * ({@link #onEnter}): changes its speed, holds it, or counts it. The Line Monitor reads its network every
  * {@value Trolleys#MONITOR_REFRESH} ticks instead.
  */
@@ -39,6 +42,9 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
     /** Fill Detector: the comparator strength of the trolley that just passed (transient) and the percent it showed (saved, for goggles and Display Links). */
     private int fillSignal;
     private int lastFill;
+    /** Fluid Detector: the fluid (registry id, empty = none) and mB of the last Tanker Trolley (saved, for goggles and Display Links). */
+    private String lastFluid = "";
+    private int lastMb;
     /** Merge Gate: the side the last trolley came in on (transient) and what each held trolley waits for (transient). */
     private Direction mergeLast;
     private record Waiting(Direction side, long since) {}
@@ -124,6 +130,21 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         return lastFill;
     }
 
+    /** Fluid Detector: mB in the last Tanker Trolley that passed. */
+    public int lastMb() {
+        return lastMb;
+    }
+
+    /** Fluid Detector: the name of the fluid the last Tanker Trolley carried ("empty" for none). */
+    public Component lastFluidName() {
+        if (!lastFluid.isEmpty()) {
+            ResourceLocation id = ResourceLocation.tryParse(lastFluid);
+            if (id != null && BuiltInRegistries.FLUID.containsKey(id))
+                return new FluidStack(BuiltInRegistries.FLUID.get(id), 1).getHoverName();
+        }
+        return Component.translatable("createevenmorerecipes.trolley.fluid_detector.none");
+    }
+
     /** Trolleys a signal holds right now. */
     public int holding() {
         int held = 0;
@@ -179,6 +200,22 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 pulseUntil = now + Trolleys.FILL_HOLD;
                 setChanged();
                 sendData();
+            }
+            case FLUID -> {
+                // Only Tanker Trolleys are read; any other trolley runs through unnoticed.
+                if (TankerTrolleyItem.is(item.stack)) {
+                    FluidStack fluid = TankerTrolleyItem.fluid(item.stack);
+                    passed++;
+                    lastMb = fluid.getAmount();
+                    lastFluid = fluid.isEmpty() ? "" : BuiltInRegistries.FLUID.getKey(fluid.getFluid()).toString();
+                    lastFill = Math.round(TrolleyItem.fill(item.stack) * 100);
+                    fillSignal = TrolleyItem.fillSignal(item.stack);
+                    light(true);
+                    level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+                    pulseUntil = now + Trolleys.FILL_HOLD;
+                    setChanged();
+                    sendData();
+                }
             }
             case MERGE -> {
                 Direction side = entrySide(item);
@@ -299,6 +336,10 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         tag.putString("LastAddress", lastAddress);
         tag.putInt("LastItems", lastItems);
         tag.putInt("LastFill", lastFill);
+        if (kind() == ControlKind.FLUID) {
+            tag.putString("LastFluid", lastFluid);
+            tag.putInt("LastMb", lastMb);
+        }
         if (kind() == ControlKind.MONITOR) {
             tag.putInt("Flight", flight);
             tag.putInt("MaxFlight", maxFlight);
@@ -313,6 +354,8 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         lastAddress = tag.getString("LastAddress");
         lastItems = tag.getInt("LastItems");
         lastFill = tag.getInt("LastFill");
+        lastFluid = tag.getString("LastFluid");
+        lastMb = tag.getInt("LastMb");
         flight = tag.getInt("Flight");
         maxFlight = Math.max(1, tag.getInt("MaxFlight"));
         rate = tag.getInt("Rate");
@@ -326,6 +369,12 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         if (kind() == ControlKind.FILL) {
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.fill_last",
                 lastFill)).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
+                passed)).withStyle(ChatFormatting.GRAY));
+        }
+        if (kind() == ControlKind.FLUID) {
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.fluid_detector.last",
+                lastMb, lastFluidName())).withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
                 passed)).withStyle(ChatFormatting.GRAY));
         }

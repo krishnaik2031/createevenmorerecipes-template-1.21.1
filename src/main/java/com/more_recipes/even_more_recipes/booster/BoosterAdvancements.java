@@ -3,8 +3,13 @@ package com.more_recipes.even_more_recipes.booster;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.industry.distillation.PlayerTrigger;
 
+import com.more_recipes.even_more_recipes.maintenance.BuffChannel;
+import com.more_recipes.even_more_recipes.maintenance.BuffGrade;
+import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
+
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -20,6 +25,28 @@ public final class BoosterAdvancements {
     /** {@code booster/hyper}: a Booster Injector near the player gave a machine a Hyper grade (ceiling past x6). */
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> HYPER =
         TRIGGERS.register("booster_hyper", PlayerTrigger::new);
+
+    /** {@code booster/assist}: a Booster Injector fed a machine Hydraulic Assist. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> ASSIST =
+        TRIGGERS.register("booster_assist", PlayerTrigger::new);
+    /** {@code booster/catalysis}: a Booster Injector fed a chemical machine Catalysis. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> CATALYSIS =
+        TRIGGERS.register("booster_catalysis", PlayerTrigger::new);
+    /** {@code booster/shield}: a Booster Injector shielded a machine with Liquid Argon. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> SHIELD =
+        TRIGGERS.register("booster_shield", PlayerTrigger::new);
+
+    /** Awards the advancement of a signature grade that a Booster Injector has just given a machine. */
+    public static void granted(ServerPlayer player, BuffGrade grade) {
+        if (grade.channel() == BuffChannel.HYPER)
+            HYPER.get().trigger(player);
+        else if (grade.channel() == BuffChannel.ASSIST)
+            ASSIST.get().trigger(player);
+        else if (grade.channel() == BuffChannel.CATALYSIS)
+            CATALYSIS.get().trigger(player);
+        else if (grade == BuffGrades.LIQUID_ARGON)
+            SHIELD.get().trigger(player);
+    }
 
     static void register(IEventBus modEventBus) {
         TRIGGERS.register(modEventBus);

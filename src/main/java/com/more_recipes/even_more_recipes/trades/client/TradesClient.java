@@ -13,5 +13,6 @@ public final class TradesClient {
         com.more_recipes.even_more_recipes.trades.leather.client.LeathercraftClient.init(modEventBus); // chat 2
         com.more_recipes.even_more_recipes.trades.clay.client.ClaycraftClient.init(modEventBus); // chat 3
         com.more_recipes.even_more_recipes.trades.farm.client.FarmcraftClient.init(modEventBus); // chat 4
+        com.more_recipes.even_more_recipes.trades.forage.client.ForagecraftClient.init(modEventBus); // chat 5
     }
 }
