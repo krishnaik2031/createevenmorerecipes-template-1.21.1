@@ -21,6 +21,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -127,6 +128,13 @@ public final class Trolleys {
     public static final DeferredBlock<RailControlBlock> DETECTOR = BLOCKS.registerBlock("trolley_detector",
         props -> new RailControlBlock(props, ControlKind.DETECTOR), props(MapColor.COLOR_GRAY, SoundType.COPPER));
 
+    public static final DeferredBlock<WaypointPostBlock> WAYPOINT =
+        BLOCKS.registerBlock("waypoint_post", WaypointPostBlock::new, props(MapColor.COLOR_RED, SoundType.COPPER));
+    public static final DeferredBlock<TimetableDepotBlock> TIMETABLE =
+        BLOCKS.registerBlock("timetable_depot", TimetableDepotBlock::new, props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RailCallButtonBlock> CALL_BUTTON = BLOCKS.registerBlock("rail_call_button",
+        RailCallButtonBlock::new, props(MapColor.COLOR_YELLOW, SoundType.STONE).strength(1.0f, 3.0f));
+
     public static final DeferredItem<BlockItem> RAIL_ITEM = ITEMS.registerSimpleBlockItem(RAIL);
     public static final DeferredItem<BlockItem> BRONZE_RAIL_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_RAIL);
     public static final DeferredItem<BlockItem> STEEL_RAIL_ITEM = ITEMS.registerSimpleBlockItem(STEEL_RAIL);
@@ -145,6 +153,10 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> BOOSTER_ITEM = ITEMS.registerSimpleBlockItem(BOOSTER);
     public static final DeferredItem<BlockItem> BRAKE_ITEM = ITEMS.registerSimpleBlockItem(BRAKE);
     public static final DeferredItem<BlockItem> DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(DETECTOR);
+    public static final DeferredItem<BlockItem> WAYPOINT_ITEM = ITEMS.registerSimpleBlockItem(WAYPOINT);
+    public static final DeferredItem<BlockItem> TIMETABLE_ITEM = ITEMS.registerSimpleBlockItem(TIMETABLE);
+    public static final DeferredItem<BlockItem> CALL_BUTTON_ITEM = ITEMS.registerSimpleBlockItem(CALL_BUTTON);
+    public static final DeferredItem<RouteCardItem> ROUTE_CARD = ITEMS.registerItem("route_card", RouteCardItem::new);
     public static final DeferredItem<TrolleyItem> TROLLEY =
         ITEMS.registerItem("trolley", props -> new TrolleyItem(props, FRONTIER_SLOTS));
     public static final DeferredItem<TrolleyItem> EXPRESS_TROLLEY = ITEMS.registerItem("express_trolley",
@@ -170,6 +182,10 @@ public final class Trolleys {
         DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> UPGRADES =
         COMPONENTS.registerComponentType("trolley_upgrades", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** The stops of a Route Card, or the stops a trolley still has to visit. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<RouteData>> ROUTE =
+        COMPONENTS.registerComponentType("trolley_route", b -> b.persistent(RouteData.CODEC).networkSynchronized(RouteData.STREAM_CODEC));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailPartBlockEntity>> RAIL_BE =
         BLOCK_ENTITY_TYPES.register("overhead_rail", () -> BlockEntityType.Builder.of(
@@ -202,6 +218,15 @@ public final class Trolleys {
             (pos, state) -> new RailControlBlockEntity(Trolleys.CONTROL_BE.get(), pos, state), SIGNAL.get(), BOOSTER.get(),
             BRAKE.get(), DETECTOR.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaypointPostBlockEntity>> WAYPOINT_BE =
+        BLOCK_ENTITY_TYPES.register("waypoint_post", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new WaypointPostBlockEntity(Trolleys.WAYPOINT_BE.get(), pos, state), WAYPOINT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TimetableDepotBlockEntity>> TIMETABLE_BE =
+        BLOCK_ENTITY_TYPES.register("timetable_depot", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TimetableDepotBlockEntity(Trolleys.TIMETABLE_BE.get(), pos, state), TIMETABLE.get()).build(null));
+
+    public static final DeferredHolder<DisplaySource, RouteDisplaySource> ROUTE_SOURCE =
+        Logistics2.DISPLAY_SOURCES.register("route", RouteDisplaySource::new);
     public static final DeferredHolder<DisplaySource, TrolleyDisplaySource> DISPLAY_SOURCE =
         Logistics2.DISPLAY_SOURCES.register("trolley", TrolleyDisplaySource::new);
 
@@ -220,6 +245,8 @@ public final class Trolleys {
         DisplaySource.BY_BLOCK.add(STATION.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ADDRESSED.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_STOP.get(), DISPLAY_SOURCE.get());
+        for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT))
+            DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
     }
 
@@ -227,7 +254,7 @@ public final class Trolleys {
         return List.of(RAIL_ITEM, SWITCH_ITEM, DEPOT_ITEM, STATION_ITEM, WHEEL_ITEM, TROLLEY, ADDRESSED_ITEM, PACKAGE_STOP_ITEM,
             BUFFER_ITEM, SIGNAL_ITEM, BOOSTER_ITEM, BRAKE_ITEM, DETECTOR_ITEM, BRONZE_RAIL_ITEM, STEEL_RAIL_ITEM, TITANIUM_RAIL_ITEM,
             BLAZESTEEL_RAIL_ITEM, CRYOSTEEL_RAIL_ITEM, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
-            BEARING_UPGRADE, RACK_UPGRADE, LOCK_UPGRADE, YARD_ITEM,
+            BEARING_UPGRADE, RACK_UPGRADE, LOCK_UPGRADE, YARD_ITEM, ROUTE_CARD, WAYPOINT_ITEM, TIMETABLE_ITEM, CALL_BUTTON_ITEM,
             TrolleyDecor.GANTRY_SUPPORT_ITEM, TrolleyDecor.PLATFORM_CANOPY_ITEM, TrolleyDecor.STATION_SIGN_ITEM,
             TrolleyDecor.HANGING_LANTERN_ITEM);
     }

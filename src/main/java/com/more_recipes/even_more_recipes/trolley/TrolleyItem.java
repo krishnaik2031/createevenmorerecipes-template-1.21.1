@@ -200,6 +200,9 @@ public class TrolleyItem extends Item {
         for (TrolleyUpgrade upgrade : TrolleyUpgrade.values())
             if (hasUpgrade(stack, upgrade))
                 tooltip.add(Component.translatable("createevenmorerecipes.trolley.upgrade." + upgrade.id()).withStyle(ChatFormatting.GREEN));
+        RouteData route = Routes.of(stack);
+        if (route != null && !route.isEmpty())
+            RouteCards.appendRoute(tooltip, route, true);
         if (kind == Kind.PACKAGES)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.packages_only").withStyle(ChatFormatting.GRAY));
         for (int i = 0; i < Math.min(5, shown.size()); i++)
