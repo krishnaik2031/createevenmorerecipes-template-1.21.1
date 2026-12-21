@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
@@ -56,6 +57,8 @@ public final class Bakery {
         BakeryFoods.init();
         BakeryCakes.init();
         BakeryPastry.init();
+        BakeryShowpieces.init();
+        BakeryShowpieceFoods.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress per RPM and a Display Link source for each machine. */
@@ -66,7 +69,13 @@ public final class Bakery {
             DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
     }
 
+    /** On the mod event bus: the Sugar Rush effect. */
+    public static void register(IEventBus modEventBus) {
+        SugarRush.register(modEventBus);
+    }
+
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        BakeryShowpieces.registerCapabilities(event);
         for (Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>> machine : machines())
             WorkshopMachineBlockEntity.registerCapabilities(event, machine.type().get());
     }
@@ -79,6 +88,8 @@ public final class Bakery {
         items.addAll(BakeryCakes.tabItems());
         items.addAll(BakeryFoods.tabItems());
         items.addAll(BakeryPastryFoods.tabItems());
+        items.addAll(BakeryShowpieces.tabItems());
+        items.addAll(BakeryShowpieceFoods.tabItems());
         return items;
     }
 }

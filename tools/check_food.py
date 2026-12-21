@@ -51,7 +51,8 @@ from _check_common import ASSETS, DATA, MOD, RES, ROOT, cli, own, walk
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
 from culinary_drinks_table import DRINKS, drink_items  # noqa: E402
-from culinary_bakery_table import BAKERY_RANKS, CAKES, FROSTINGS  # noqa: E402
+from culinary_bakery_table import (BAKERY_RANKS, CAKES, FROSTED_CUPCAKES, FROSTINGS, SHOWPIECE_CAKES, SHOWPIECE_DISHES,  # noqa: E402
+                                   SHOWPIECE_INGREDIENTS)
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
 from culinary2_table import RANKS2  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
@@ -166,7 +167,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -622,6 +623,52 @@ def check_bakery(ctx):
             ctx.error("food-bakery", "%s: rank %d is below 4 (a Chocolate Bar is rank 3)" % (ident, rank))
 
 
+def check_showpieces(ctx):
+    """Bakery chat 3: the Wedding / Birthday Cake files, the Cake Stand, Cake Dome and Cupcake Tower, Sugar Rush capped at level I with
+    the dessert tag, the Number Candle stonecutting recipes and the cupcake tag."""
+    java = read(JAVA + "bakery/BakeryShowpieces.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java")
+    lang = ctx.lang()
+    for cid, _, slice_id, *_ in SHOWPIECE_CAKES:
+        if 'registerBlock("%s"' % cid not in java:
+            ctx.error("food-bakery", "showpiece cake %s is in culinary_bakery_table.py but not in BakeryShowpieces.java" % cid)
+        for rel in ["blockstates/%s.json" % cid, "models/item/%s.json" % cid]:
+            if not (ASSETS / rel).exists():
+                ctx.error("food-bakery", "showpiece cake %s: missing %s" % (cid, rel))
+        for face in ("top", "side", "inside", "bottom"):
+            if not (ASSETS / ("textures/block/culinary/%s_%s.png" % (cid, face))).exists():
+                ctx.error("food-bakery", "showpiece cake %s: missing texture %s" % (cid, face))
+        for rel in ("loot_table/blocks/%s.json" % cid, "recipe/cake_decorating/culinary/%s.json" % cid, "recipe/cutting/culinary/%s.json" % slice_id):
+            if not (DATA / rel).exists():
+                ctx.error("food-bakery", "showpiece cake %s: missing %s" % (cid, rel))
+        if "block.%s.%s" % (MOD, cid) not in lang:
+            ctx.error("food-bakery", "showpiece cake %s: missing lang name" % cid)
+    for tiers in (1, 2, 3):
+        for bites in range(7):
+            if not (ASSETS / ("models/block/culinary/cake/wedding_cake_%d_%d.json" % (tiers, bites))).exists():
+                ctx.error("food-bakery", "wedding_cake: missing model for tiers %d bites %d (run gen_culinary_showpieces.py)" % (tiers, bites))
+    for d in range(10):
+        if not (DATA / ("recipe/stonecutting/culinary/number_candle_%d.json" % d)).exists():
+            ctx.error("food-bakery", "number_candle_%d: missing stonecutting recipe" % d)
+    for ident in [d[0] for d in SHOWPIECE_DISHES] + [i[0] for i in SHOWPIECE_INGREDIENTS]:
+        if 'dish("%s"' % ident not in java and 'ingredient("%s"' % ident not in java:
+            ctx.error("food-bakery", "%s is in culinary_bakery_table.py but not in BakeryShowpieceFoods.java" % ident)
+    for block in ("cake_stand", "cupcake_tower"):
+        for rel in ("blockstates/%s.json" % block, "models/item/%s.json" % block):
+            if not (ASSETS / rel).exists():
+                ctx.error("food-bakery", "%s: missing %s" % (block, rel))
+        if "block.%s.%s" % (MOD, block) not in lang:
+            ctx.error("food-bakery", "%s: missing lang name" % block)
+    rush = read(JAVA + "bakery/SugarRush.java")
+    if not re.search(r"new MobEffectInstance\(SUGAR_RUSH, DURATION, 0,", rush) or "DURATION = 400" not in rush:
+        ctx.error("food-bakery", "SugarRush must stay level I (amplifier 0) and 400 ticks: no stacking")
+    desserts = DATA / "tags/item/culinary_desserts.json"
+    if not desserts.exists() or len((ctx.load(desserts) or {}).get("values", [])) < 20:
+        ctx.error("food-bakery", "tags/item/culinary_desserts.json is missing or short (run gen_culinary_showpieces.py)")
+    cupcakes = {v.split(":")[1] for v in (ctx.load(DATA / "tags/item/cupcakes.json") or {}).get("values", [])} if (DATA / "tags/item/cupcakes.json").exists() else set()
+    if cupcakes != {"vanilla_cupcake"} | {c[0] for c in FROSTED_CUPCAKES}:
+        ctx.error("food-bakery", "tags/item/cupcakes.json differs from the cupcake table: %s" % sorted(cupcakes))
+
+
 def run(ctx):
     check_java(ctx)
     check_kitchen_java(ctx)
@@ -633,6 +680,7 @@ def run(ctx):
     check_larder(ctx)
     check_drinks(ctx)
     check_bakery(ctx)
+    check_showpieces(ctx)
     check_chat5(ctx)
     check_final(ctx)
 

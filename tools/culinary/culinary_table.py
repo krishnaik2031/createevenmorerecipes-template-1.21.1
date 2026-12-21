@@ -244,12 +244,12 @@ STATION_RECIPE_TYPES.update({
 # ---- Bakery chat 1: Cakes ------------------------------------------------------------------------------------------
 # The bakery tables are in `culinary_bakery_table.py` (cakes, frostings, batters, sponges, toppings, the Decorating Station).
 from culinary_bakery_table import (BAKERY_DISHES, BAKERY_INGREDIENTS, BAKERY_STATION_RECIPE_TYPES, BAKERY_STATIONS,  # noqa: E402
-                                   PASTRY_DISHES, PASTRY_INGREDIENTS, PASTRY_STATIONS)
+                                   PASTRY_DISHES, PASTRY_INGREDIENTS, PASTRY_STATIONS, SHOWPIECE_DISHES, SHOWPIECE_INGREDIENTS)
 
 STATION_RECIPE_TYPES.update(BAKERY_STATION_RECIPE_TYPES)
 
-ALL_DISHES = DISHES + LARDER_DISHES + BAKERY_DISHES + PASTRY_DISHES
-ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS + DRINK_INGREDIENTS + BAKERY_INGREDIENTS + PASTRY_INGREDIENTS
+ALL_DISHES = DISHES + LARDER_DISHES + BAKERY_DISHES + PASTRY_DISHES + SHOWPIECE_DISHES
+ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS + DRINK_INGREDIENTS + BAKERY_INGREDIENTS + PASTRY_INGREDIENTS + SHOWPIECE_INGREDIENTS
 ALL_STATIONS = STATIONS + LARDER_STATIONS + DRINK_STATIONS + BAKERY_STATIONS + PASTRY_STATIONS
 
 # ---- Culinary II: the table is tools/culinary2/culinary2_table.py (one hook; its crops, bushes and spices have their own lists there) ----
