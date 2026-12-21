@@ -116,6 +116,11 @@ public abstract class CropAreaBlockEntity extends KineticBlockEntity {
      * Entities of {@code type} within reach: a box of the radius horizontally and 3 blocks up and down, measured in world
      * space (the machine is projected out of a Sable sub-level, distances go through {@code SableCompat}).
      */
+    /** Whether this farming machine works animals (Liquid Experience boosts these, Liquid Light the others). */
+    public boolean isAnimalMachine() {
+        return false;
+    }
+
     protected <T extends net.minecraft.world.entity.Entity> List<T> entitiesInReach(ServerLevel server, int radius, Class<T> type) {
         net.minecraft.world.phys.Vec3 centre = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
         net.minecraft.world.phys.Vec3 world = dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.projectOutOfSubLevel(server, centre);

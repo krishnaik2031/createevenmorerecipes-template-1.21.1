@@ -10,6 +10,10 @@ crafting recipes and the advancement tab `advancement/booster/` are written here
 the pickaxe tag with `tools/tag_add.py`, hand-written recipes (chilling) are not touched. Drawing helpers come from
 tools/lubrication/gen_lubrication_assets.py. Deterministic, so a rerun changes nothing.
 
+Chat 3 (Burst and nature fluids): block afterburner (cube_bottom_top, powered variants; steel casing with a flame-orange
+nozzle band), item booster_cell (an Oil Can in steel with cryo-violet bands), their crafting recipes and loot table,
+advancements afterburner, ozone, bloom, cell.
+
 Chat 1 (Hyper foundation): blocks booster_injector (steel plate, a violet-white cryo sight slot and a ceramic-white nozzle
 tip; facing like the Coolant Jacket) and compressed_booster_injector (cube_bottom_top, titanium plating, a frosted cryo
 window); crafting recipes of both; loot tables; advancements root, injector, compressed_injector, hyper, assist, catalysis, shield.
@@ -21,8 +25,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lubrication"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "maintenance"))
-from gen_lubrication_assets import (MOD, ROOT, STEEL, cube_element, new, oiler_item_display, pick, plate, ramp,  # noqa: E402
-                                    rect, save, write_json)
+from gen_lubrication_assets import (MOD, ROOT, STEEL, cube_element, new, oil_can, oiler_item_display, outline, pick,  # noqa: E402
+                                    plate, ramp, rect, save, write_json)
 from gen_maintenance_assets import cube_block, facing_blockstate  # noqa: E402
 
 DATA = ROOT / "src/main/resources/data/createevenmorerecipes"
@@ -30,6 +34,7 @@ DATA = ROOT / "src/main/resources/data/createevenmorerecipes"
 CRYO = ramp("#2a1f6e", "#4e3fb0", "#8f7df0", "#c8bfff", "#f4f1ff")
 TITANIUM = ramp("#3a3f4a", "#5f6877", "#8f9aae", "#bcc7da", "#e6edf8")
 CERAMIC = ramp("#8d8a86", "#b4b0a8", "#d6d2c8", "#ece8de", "#faf7ef")
+FLAME = ramp("#5a1408", "#a8340c", "#e8661a", "#ffa43a", "#ffe69a")
 
 
 def write_data(rel, data):
@@ -160,6 +165,101 @@ def gen_injector():
         "result": {"count": 1, "id": "%s:compressed_booster_injector" % MOD}})
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Chat 3: Afterburner and Booster Cell
+# --------------------------------------------------------------------------------------------------------------------
+
+def afterburner_side(lit):
+    """Steel casing with a flame band behind a grille; hotter when powered."""
+    img = plate(STEEL, True)
+    px = img.load()
+    for x in range(3, 13):
+        for y in range(5, 11):
+            heat = 0.35 + 0.1 * ((x + y) % 3) + (0.3 if lit else 0.0) + 0.08 * (y - 5)
+            px[x, y] = pick(FLAME, min(1.0, heat))
+    for x in range(3, 13):                      # grille bars over the band
+        if x % 2 == 0:
+            for y in range(5, 11):
+                px[x, y] = pick(STEEL, 0.15)
+    for x in range(3, 13):
+        px[x, 4] = pick(STEEL, 0.1)
+        px[x, 11] = pick(STEEL, 0.1)
+    return img
+
+
+def afterburner_top(lit):
+    """A round exhaust cone: dark bore ringed with flame."""
+    img = plate(STEEL, True)
+    px = img.load()
+    for y in range(3, 13):
+        for x in range(3, 13):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d < 1.8:
+                px[x, y] = pick(FLAME, 1.0 if lit else 0.55)
+            elif d < 3.0:
+                px[x, y] = pick(STEEL, 0.05)
+            elif d < 4.2:
+                px[x, y] = pick(FLAME, (0.85 if lit else 0.5) - 0.1 * (d - 3.0))
+            elif d < 5.0:
+                px[x, y] = pick(STEEL, 0.2)
+    return img
+
+
+def booster_cell():
+    """The Steel Oil Can with a cryo-violet band on its body, a ceramic cap and a violet drop."""
+    img = oil_can(STEEL, None, False)
+    px = img.load()
+    for y in (10, 12):
+        for x in range(3, 11):
+            px[x, y] = pick(CRYO, 0.8 - 0.4 * (x - 3) / 7)
+    for x in range(5, 9):
+        px[x, 6] = pick(CERAMIC, 0.75)
+    px[15, 1] = pick(CRYO, 0.9)
+    for x, y in outline(img):
+        px[x, y] = pick(STEEL, 0.0)
+    return img
+
+
+def gen_burst():
+    tex = "%s:block/booster/" % MOD
+    for lit in (False, True):
+        suffix = "_on" if lit else ""
+        save(afterburner_side(lit), "block/booster/afterburner_side%s.png" % suffix)
+        save(afterburner_top(lit), "block/booster/afterburner_top%s.png" % suffix)
+        write_json("models/block/afterburner%s.json" % suffix, {
+            "parent": "minecraft:block/cube_bottom_top", "textures": {
+                "side": tex + "afterburner_side" + suffix, "top": tex + "afterburner_top" + suffix,
+                "bottom": tex + "afterburner_top" + suffix}})
+    write_json("models/item/afterburner.json", {"parent": "%s:block/afterburner" % MOD})
+    write_json("blockstates/afterburner.json", {"variants": {
+        "powered=false": {"model": "%s:block/afterburner" % MOD},
+        "powered=true": {"model": "%s:block/afterburner_on" % MOD}}})
+    loot("afterburner")
+    save(booster_cell(), "item/booster/booster_cell.png")
+    write_json("models/item/booster_cell.json", {"parent": "minecraft:item/generated",
+                                                 "textures": {"layer0": "%s:item/booster/booster_cell" % MOD}})
+
+    def item(i):
+        return {"item": "%s:%s" % (MOD, i)}
+
+    def tag(t):
+        return {"tag": "%s:gated/%s" % (MOD, t)}
+
+    # Thermal gate: a Thermal Mechanism and gated Steel in both.
+    write_data("recipe/crafting/booster/afterburner.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc",
+        "pattern": ["STS", "POP", "SNS"],
+        "key": {"S": tag("plates/steel"), "T": item("thermal_mechanism"), "P": {"item": "create:fluid_pipe"},
+                "O": item("overdrive_coil"), "N": item("ceramic_nozzle")},
+        "result": {"count": 1, "id": "%s:afterburner" % MOD}})
+    write_data("recipe/crafting/booster/booster_cell.json", {
+        "type": "minecraft:crafting_shaped", "category": "misc",
+        "pattern": ["SNS", "SXS", " T "],
+        "key": {"S": tag("plates/steel"), "N": item("ceramic_nozzle"), "X": item("steel_oil_can"),
+                "T": item("thermal_mechanism")},
+        "result": {"count": 1, "id": "%s:booster_cell" % MOD}})
+
+
 def advancement(name, icon, parent, criteria, frame="task", background=None):
     adv = {"display": {"icon": {"id": icon}, "title": {"translate": "advancements.%s.booster.%s.title" % (MOD, name)},
                        "description": {"translate": "advancements.%s.booster.%s.description" % (MOD, name)},
@@ -198,8 +298,17 @@ def gen_advancements():
                 {"got_it": {"trigger": "%s:booster_catalysis" % MOD, "conditions": {}}})
     advancement("shield", "%s:liquid_argon_bucket" % MOD, "injector",
                 {"got_it": {"trigger": "%s:booster_shield" % MOD, "conditions": {}}})
+    # chat 3: Afterburner / Ozone / Liquid Light + Experience (granted by BoosterAdvancements.granted) / Booster Cell
+    advancement("afterburner", "%s:afterburner" % MOD, "injector",
+                {"got_it": {"trigger": "%s:booster_afterburner" % MOD, "conditions": {}}})
+    advancement("ozone", "%s:ozone_generator" % MOD, "injector",
+                {"got_it": {"trigger": "%s:booster_ozone" % MOD, "conditions": {}}})
+    advancement("bloom", "%s:liquid_experience_bucket" % MOD, "injector",
+                {"got_it": {"trigger": "%s:booster_bloom" % MOD, "conditions": {}}})
+    advancement("cell", "%s:booster_cell" % MOD, "injector", {"has_it": has("booster_cell")})
 
 
 if __name__ == "__main__":
     gen_injector()
+    gen_burst()
     gen_advancements()

@@ -2,7 +2,7 @@
 
 <!-- tldr -->
 **TL;DR** A late-game booster tier on top of Lubrication and Maintenance: the **Hyper** buff channel (speed that lifts the hard ceiling past x6, up to x8), the pipe-fed **Booster Injector** (+ Compressed) that takes any booster fluid, and (later chats) signature machine / fluid pairs. Package `booster/` (holder `Boosters`, `BoosterFluids`, `BoosterAdvancements`, client `booster/client/BoosterClient`); the channel, grades and ceiling live in `maintenance/`. Generator `tools/booster/gen_booster.py`. Plan: memory `booster-fluids-plan` (6 chats, 26 features).
-- **Built:** chat 1 (Hyper foundation), chat 2 (signature fluids A).
+- **Built:** chat 1 (Hyper foundation), chat 2 (signature fluids A), chat 3 (burst and nature fluids).
 - **Rules:** boosters change speed, wear, stress, fuel or chance on non-metal recipes only, never output (no infinite metal); Thermal gate (the Injector holds a Thermal Mechanism and gated Steel; the Cryo Mechanism makes it Hyper-capable); Cryosteel gate (no recipe consumes a Cryosteel Blend); gated metal tags only; hand-copied numbers go into lang, JEI and this file together.
 - **Gotchas:** Hyper never needs a new buff system: it is `BuffChannel.HYPER` in `MachineBuffs`. One shared block entity class (`BuffAttachmentBlockEntity`) serves Jackets, Nozzles, Lances and Injectors; the Injector is the one with a null channel.
 
@@ -40,6 +40,27 @@ All five go through the Booster Injector (`BuffGrades.isBooster` now lists them)
 - **Tested** (temporary game test, deleted): see the chat's report in the plan memory.
 - **Not seen in a client:** the new particles, goggles lines, JEI cards.
 
+## Chat 3: Burst and nature fluids (built)
+
+| Item | Channel / grade | Effect | Cost | Notes |
+|---|---|---|---|---|
+| Afterburner (block) | `OVERDRIVE` fluid grades | Rocket Kerosene x2.5, Hypergolic Fuel x3 for 20 s | 100 mB / 200 mB per burst | redstone rising edge, every machine on 6 faces |
+| Ozone | `FUEL` | x2.5 burn time | 1 mB / 20 ticks | Oxygen Lance or Injector; gives nothing back |
+| Liquid Experience | `FERTILE` | x2 farm work, **animal machines only** | 1 mB / 40 ticks | Injector or Cell |
+| Liquid Light | `FERTILE` | x1.75 farm work, **crop machines only** | 1 mB / 40 ticks | Injector or Cell |
+| Booster Cell (item) | any `isBooster` grade | boosts one machine for 5 min per click | as an Injector | 4,000 mB |
+
+- **Afterburner** (`booster/AfterburnerBlock`, `AfterburnerBlockEntity`, `AfterburnerDisplaySource`; full block, `powered` blockstate, lit 8 while powered): 2,000 mB tank that only accepts `BuffGrades.isBurst` fluids (fluid `OVERDRIVE` grades: `ROCKET_KEROSENE` ticks 400 / ticksPerMb 4 = 100 mB, `HYPERGOLIC_FUEL` 400 / 2 = 200 mB; `BuffGrades.burstCost`). Fill-only fluid capability on all sides; bucket / canister right-click. `fire()` on the rising edge: each machine on a face that `MachineBuffs.canApply` (so one in Overdrive cooldown is skipped for free) pays `burstCost x Lubrications.costMultiplier` and gets `MachineBuffs.apply(grade, 400)`; Overdrive's own rule then sets the shared COOLDOWN (2,400, halved when Cooling is active). Under the speed cap like a charge. Not an Injector fluid and not accepted by the Service Bay (its tanks filter by Cooling / Cutting channel). Comparator = fluid level, Display Source `afterburner` (fluid, bursts left, cooldown of the first machine), goggles (bursts left, per machine ready / cooling down / active). Award `booster/afterburner` (`BoosterAdvancements.AFTERBURNER`, nearest player within 12). The Coolant Tuning Crystal doubles fluid buff time, so it also doubles a burst on a machine that has one.
+- **Ozone** is `BuffGrades.OZONE` on the FUEL channel, so the Oxygen Lance takes it with no code (it takes any FUEL fluid); it is also in the Injector set. The x4 burn cap with Ember Lining / Burner Bellows still holds. Advancement `booster/ozone` via `BoosterAdvancements.granted` (the grant code awards it for an Injector or for Ozone in any attachment).
+- **Fertile families**: `MachineBuffs.fits(be, grade)` is checked in `check` (so Injector, Cell, Oil Can paths all honour it). `CropAreaBlockEntity.isAnimalMachine()` is true for Animal Breeder, Milker, Shearer, Egg Collector and Apiary; Liquid Light fits every other farming area machine, Liquid Experience only the animal ones; Liquid Fertilizer and the packs still fit all. Outputs per job never change. Advancement `booster/bloom`.
+- **Booster Cell** (`Boosters.BOOSTER_CELL`, an `OilCanItem` with `booster = true`): same use as the Oil Can (5 min per click, `APPLY_TICKS`, partial application when it runs dry, refills from tanks), but its handler (`CanHandler(..., booster=true)`) accepts only `BuffGrades.isBooster` fluids and it applies the held grade to the clicked machine (single target, particle `REVERSE_PORTAL`, bar colour violet). `OilCanItem.handles` lets the right-click listener in `OilCans` run before the machine's own use for any machine the held grade can reach. Recipe: 5 gated Steel plates, Ceramic Nozzle, Steel Oil Can, Thermal Mechanism.
+- **Recipes** (`gen_booster.py`): Afterburner = 4 gated Steel plates, Thermal Mechanism, 2 Fluid Pipes, Overdrive Coil, Ceramic Nozzle (Thermal gate satisfied by the mechanism); Booster Cell as above.
+- **JEI:** `MaintenanceJEI` pages `afterburner`, `ozone`, `bloom`, `booster_cell` (items and fluids) and, missing since chat 1, the `hyper` page on both Injectors and both Hyper fluids; `MachineBuffsCategory` rows for the five new grades (burst line, "Animal machines only" / "Crop machines only") and the Injectors, Afterburner and Cell as catalysts. Info numbers are hand-copied into lang.
+- **Advancements** (`advancement/booster/`, generated): `afterburner`, `ozone`, `bloom`, `cell` (the last by holding the item).
+- **Tested** (temporary game test, deleted): Afterburner burst on a Millstone (x2.5, tank 500 -> 400, second burst refused in cooldown without spending, Hypergolic x3 for 200 mB, 100 mB left = no burst), Ozone refused by the Afterburner, Rocket Kerosene refused by an Injector, Liquid Light / Experience only on their own family and Liquid Fertilizer on both, Ozone accepted by the Oxygen Lance and giving x2.5 burn on a Coke Firebox, the Booster Cell refusing Rocket Kerosene and lava, filling 4,000 of 5,000 Liquid Light and using it on a Crop Harvester (150 mB for 5 min).
+- **Not seen in a client:** Afterburner and Booster Cell textures / models in game (checked only as upscaled PNGs), the goggles lines, the JEI cards, the particles.
+- **Chat 4 must:** teach the Service Gauge, Maintenance Tablet and Service Bay the Hyper / Assist / Catalysis channels (still open) and the Fertile channel for the Cell.
+
 ## Later chats (planned, see the plan memory)
 
-3 Burst and nature fluids (Afterburner, Ozone, Liquid Experience / Light, Booster Cell); 4 Booster Bay and cap raisers (Titanium / Cryosteel Heat Sink, Cryo Governor); 5 Twins and decor; 6 Polish (Ponder, JEI, audit).
+4 Booster Bay and cap raisers (Titanium / Cryosteel Heat Sink, Cryo Governor); 5 Twins and decor; 6 Polish (Ponder, JEI, audit).
