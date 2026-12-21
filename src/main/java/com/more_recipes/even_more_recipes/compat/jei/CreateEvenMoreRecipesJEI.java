@@ -23,6 +23,8 @@ import com.more_recipes.even_more_recipes.ore_processing.flotation.FlotationReci
 import com.more_recipes.even_more_recipes.parallel.ParallelMachines;
 import com.more_recipes.even_more_recipes.growing.Growing;
 import com.more_recipes.even_more_recipes.growing.GrowingRecipe;
+import com.more_recipes.even_more_recipes.pyro.Pyro;
+import com.more_recipes.even_more_recipes.pyro.charring.PyroCharring;
 import com.more_recipes.even_more_recipes.sanding.Sanding;
 import com.more_recipes.even_more_recipes.sanding.SandingRecipe;
 import com.more_recipes.even_more_recipes.sweetening.Sweetening;
@@ -96,6 +98,22 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
             .doubleItemIcon(AllItems.PROPELLER.get(), Items.DEAD_BUSH)
             .emptyBackground(178, 72)
             .build(id("fan_sanding"), FanSandingCategory::new));
+
+        categories.add(new CreateRecipeCategory.Builder<PyroCharring.CharringRecipe>(PyroCharring.CharringRecipe.class)
+            .addTypedRecipes(PyroCharring.CHARRING)
+            .catalystStack(() -> namedFan("fan_charring"))
+            .catalyst(() -> Pyro.FIRE_PIT_ITEM.get())
+            .doubleItemIcon(AllItems.PROPELLER.get(), Pyro.FIRE_PIT_ITEM.get())
+            .emptyBackground(178, 72)
+            .build(id("fan_charring"), info -> new FanPyroCategory<>(info, true)));
+
+        categories.add(new CreateRecipeCategory.Builder<PyroCharring.BulkRoastingRecipe>(PyroCharring.BulkRoastingRecipe.class)
+            .addTypedRecipes(PyroCharring.BULK_ROASTING)
+            .catalystStack(() -> namedFan("fan_bulk_roasting"))
+            .catalyst(() -> Pyro.FIREPLACE_ITEM.get())
+            .doubleItemIcon(AllItems.PROPELLER.get(), Pyro.FIREPLACE_ITEM.get())
+            .emptyBackground(178, 72)
+            .build(id("fan_bulk_roasting"), info -> new FanPyroCategory<>(info, false)));
 
         categories.add(new CreateRecipeCategory.Builder<MeltingRecipe>(MeltingRecipe.class)
             .addTypedRecipes(BulkRecipeTypes.MELTING)
