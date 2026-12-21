@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.still;
 
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.ArrayList;
@@ -79,7 +80,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
     private final IFluidHandler fluidHandler;
-    private final IItemHandler itemHandler = new StillItems();
+    private final IItemHandler itemHandler;
 
     private float progress;
     private int recipeTime;
@@ -118,6 +119,7 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
                 markDirty();
             }
         };
+        itemHandler = new OutputOnlyItemHandler(outputInv);
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -458,38 +460,4 @@ public class PotStillBlockEntity extends SmartBlockEntity implements CompressedM
     }
 
     // ---- Capabilities -------------------------------------------------------------------------------------------
-
-    /** The output buffer: extract only. */
-    private class StillItems implements IItemHandler {
-
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-    }
 }

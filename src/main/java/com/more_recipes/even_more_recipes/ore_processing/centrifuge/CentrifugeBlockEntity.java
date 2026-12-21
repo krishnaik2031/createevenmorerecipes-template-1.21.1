@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.bulk_processing.BulkRecipeTypes;
@@ -88,7 +89,7 @@ public class CentrifugeBlockEntity extends KineticBlockEntity implements Compres
                 setChanged();
             }
         };
-        itemHandler = new OutputOnlyItems();
+        itemHandler = new OutputOnlyItemHandler(outputInv);
     }
 
     private FluidTank tank(int capacity) {
@@ -300,38 +301,4 @@ public class CentrifugeBlockEntity extends KineticBlockEntity implements Compres
     }
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
-
-    /** The output buffer, extract only. */
-    private class OutputOnlyItems implements IItemHandler {
-
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-    }
 }

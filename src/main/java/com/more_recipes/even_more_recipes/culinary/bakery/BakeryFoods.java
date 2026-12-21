@@ -1,11 +1,9 @@
 package com.more_recipes.even_more_recipes.culinary.bakery;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.util.FoodSet;
 
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -19,64 +17,45 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class BakeryFoods {
 
-    private static final List<DeferredItem<Item>> DISH_ITEMS = new ArrayList<>();
-    private static final List<DeferredItem<Item>> INGREDIENT_ITEMS = new ArrayList<>();
+    private static final FoodSet FOODS = new FoodSet();
 
     // slices of the flavour cakes (BakeryCakes)
-    public static final DeferredItem<Item> VANILLA_CAKE_SLICE = dish("vanilla_cake_slice", 4, 0.4f);
-    public static final DeferredItem<Item> CHOCOLATE_CAKE_SLICE = dish("chocolate_cake_slice", 4, 0.4f);
-    public static final DeferredItem<Item> RED_VELVET_CAKE_SLICE = dish("red_velvet_cake_slice", 4, 0.4f);
-    public static final DeferredItem<Item> HONEY_CAKE_SLICE = dish("honey_cake_slice", 4, 0.4f);
-    public static final DeferredItem<Item> CHEESECAKE_SLICE = dish("cheesecake_slice", 4, 0.4f);
-    public static final DeferredItem<Item> STRAWBERRY_CAKE_SLICE = dish("strawberry_cake_slice", 4, 0.4f);
-    public static final DeferredItem<Item> BLACK_FOREST_CAKE_SLICE = dish("black_forest_cake_slice", 5, 0.5f);
+    public static final DeferredItem<Item> VANILLA_CAKE_SLICE = FOODS.dish("vanilla_cake_slice", 4, 0.4f);
+    public static final DeferredItem<Item> CHOCOLATE_CAKE_SLICE = FOODS.dish("chocolate_cake_slice", 4, 0.4f);
+    public static final DeferredItem<Item> RED_VELVET_CAKE_SLICE = FOODS.dish("red_velvet_cake_slice", 4, 0.4f);
+    public static final DeferredItem<Item> HONEY_CAKE_SLICE = FOODS.dish("honey_cake_slice", 4, 0.4f);
+    public static final DeferredItem<Item> CHEESECAKE_SLICE = FOODS.dish("cheesecake_slice", 4, 0.4f);
+    public static final DeferredItem<Item> STRAWBERRY_CAKE_SLICE = FOODS.dish("strawberry_cake_slice", 4, 0.4f);
+    public static final DeferredItem<Item> BLACK_FOREST_CAKE_SLICE = FOODS.dish("black_forest_cake_slice", 5, 0.5f);
 
     // batters (Create Mixer)
-    public static final DeferredItem<Item> VANILLA_BATTER = ingredient("vanilla_batter");
-    public static final DeferredItem<Item> CHOCOLATE_BATTER = ingredient("chocolate_batter");
-    public static final DeferredItem<Item> CARROT_BATTER = ingredient("carrot_batter");
-    public static final DeferredItem<Item> RED_VELVET_BATTER = ingredient("red_velvet_batter");
-    public static final DeferredItem<Item> HONEY_BATTER = ingredient("honey_batter");
+    public static final DeferredItem<Item> VANILLA_BATTER = FOODS.ingredient("vanilla_batter");
+    public static final DeferredItem<Item> CHOCOLATE_BATTER = FOODS.ingredient("chocolate_batter");
+    public static final DeferredItem<Item> CARROT_BATTER = FOODS.ingredient("carrot_batter");
+    public static final DeferredItem<Item> RED_VELVET_BATTER = FOODS.ingredient("red_velvet_batter");
+    public static final DeferredItem<Item> HONEY_BATTER = FOODS.ingredient("honey_batter");
 
     // sponge layers (Brick Oven)
-    public static final DeferredItem<Item> VANILLA_SPONGE = ingredient("vanilla_sponge");
-    public static final DeferredItem<Item> CHOCOLATE_SPONGE = ingredient("chocolate_sponge");
-    public static final DeferredItem<Item> CARROT_SPONGE = ingredient("carrot_sponge");
-    public static final DeferredItem<Item> RED_VELVET_SPONGE = ingredient("red_velvet_sponge");
-    public static final DeferredItem<Item> HONEY_SPONGE = ingredient("honey_sponge");
+    public static final DeferredItem<Item> VANILLA_SPONGE = FOODS.ingredient("vanilla_sponge");
+    public static final DeferredItem<Item> CHOCOLATE_SPONGE = FOODS.ingredient("chocolate_sponge");
+    public static final DeferredItem<Item> CARROT_SPONGE = FOODS.ingredient("carrot_sponge");
+    public static final DeferredItem<Item> RED_VELVET_SPONGE = FOODS.ingredient("red_velvet_sponge");
+    public static final DeferredItem<Item> HONEY_SPONGE = FOODS.ingredient("honey_sponge");
 
     // toppings
-    public static final DeferredItem<Item> SPRINKLES = ingredient("sprinkles");
-    public static final DeferredItem<Item> CANDIED_BERRY = ingredient("candied_berry");
-    public static final DeferredItem<Item> FONDANT_FLOWER = ingredient("fondant_flower");
-    public static final DeferredItem<Item> CHOCOLATE_SHAVINGS = ingredient("chocolate_shavings");
-    public static final DeferredItem<Item> CINNAMON_SUGAR = ingredient("cinnamon_sugar");
-    public static final DeferredItem<Item> HONEYCOMB_CRUNCH = ingredient("honeycomb_crunch");
+    public static final DeferredItem<Item> SPRINKLES = FOODS.ingredient("sprinkles");
+    public static final DeferredItem<Item> CANDIED_BERRY = FOODS.ingredient("candied_berry");
+    public static final DeferredItem<Item> FONDANT_FLOWER = FOODS.ingredient("fondant_flower");
+    public static final DeferredItem<Item> CHOCOLATE_SHAVINGS = FOODS.ingredient("chocolate_shavings");
+    public static final DeferredItem<Item> CINNAMON_SUGAR = FOODS.ingredient("cinnamon_sugar");
+    public static final DeferredItem<Item> HONEYCOMB_CRUNCH = FOODS.ingredient("honeycomb_crunch");
 
     private BakeryFoods() {}
-
-    private static DeferredItem<Item> dish(String id, int nutrition, float saturation) {
-        DeferredItem<Item> item = CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, new Item.Properties()
-            .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
-        DISH_ITEMS.add(item);
-        return item;
-    }
-
-    private static DeferredItem<Item> ingredient(String id) {
-        DeferredItem<Item> item = CreateEvenMoreRecipes.ITEMS.registerSimpleItem(id);
-        INGREDIENT_ITEMS.add(item);
-        return item;
-    }
 
     /** Loading the class registers the items. */
     public static void init() {}
 
     public static List<ItemStack> tabItems() {
-        List<ItemStack> items = new ArrayList<>();
-        for (DeferredItem<Item> item : INGREDIENT_ITEMS)
-            items.add(item.toStack());
-        for (DeferredItem<Item> item : DISH_ITEMS)
-            items.add(item.toStack());
-        return items;
+        return FOODS.tabItems();
     }
 }

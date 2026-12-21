@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.frontier.sprinkler;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import java.util.List;
@@ -137,7 +138,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
     private final FrontierTier tier;
     private final CompressionTier compressionTier;
     private final FluidTank tank;
-    private final IFluidHandler fillOnly = new FillOnly();
+    private final IFluidHandler fillOnly;
     private int cooldown;
     private boolean syncPending;
     /** Quartz update (Q10): a fitted Verdant Nozzle raises the radius cap to {@link VerdantNozzle#MAX_RADIUS} and adds random ticks. */
@@ -160,6 +161,7 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
                 syncPending = true;
             }
         };
+        fillOnly = OneTankFluidHandler.fillOnly(tank, CAPACITY, stack -> modeOf(stack) != null);
     }
 
     private int interval() {
@@ -392,44 +394,5 @@ public class IrrigationSprinklerBlockEntity extends KineticBlockEntity {
 
     private static Component line(Component text, ChatFormatting colour) {
         return Component.literal("    ").append(text).withStyle(colour);
-    }
-
-    /** The tank as seen from outside: fill only. */
-    private class FillOnly implements IFluidHandler {
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return modeOf(stack) != null;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
     }
 }

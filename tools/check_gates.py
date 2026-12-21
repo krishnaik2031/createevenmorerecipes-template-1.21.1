@@ -14,14 +14,14 @@ Errors:
                     melting, freezing, chilling and every other Grand Multiblock included)
   gate-cold-ladder  a cold mechanism (Chilled / Frozen / Ice, Cryo on top) not built by exactly one sequenced assembly on its
                     base item (Thermal -> Chilled -> Frozen -> Ice), or also made by crafting, the Mechanism Fabricator or anything else
-  gate-cold         (warning) a recipe for a cold-gated item (tools/gates.json "cold") without a mechanism of at least its
+  gate-cold         a recipe for a cold-gated item (tools/gates.json "cold") without a mechanism of at least its
                     rung or another cold-gated item among its ingredients
   gate-frontier     a base-tier Frontier recipe (not a Compressed result) with a Bronze, Cast Iron, Steel, Blazesteel,
                     Hardened Steel or Thermal Mechanism ingredient
-  gate-thermal      (warning) a recipe for a Thermal-gated item (tools/gates.json) with neither a Thermal Mechanism nor another gated
+  gate-thermal      a recipe for a Thermal-gated item (tools/gates.json) with neither a Thermal Mechanism nor another gated
                     item among its ingredients
-  gate-fire         (warning) the same for the Fire Mechanism (Pyro; Combustion items inherit it through the Combustion Mechanism)
-  gate-combustion   (warning) the same for the Combustion Mechanism (Pyro; it holds a Thermal Mechanism, so these are Thermal gated too)
+  gate-fire         the same for the Fire Mechanism (Pyro; Combustion items inherit it through the Combustion Mechanism)
+  gate-combustion   the same for the Combustion Mechanism (Pyro; it holds a Thermal Mechanism, so these are Thermal gated too)
   gate-sifting      a sifting result that is metal beyond nuggets (crushed / raw ore, dust, concentrate, crystal, ingot,
                     rough gem, gem); a sifting gravel consumed by anything but sifting
   gate-dust-tag     one of our ore-line intermediates (ore dust, concentrate, crystal, slurry, grit) in a `c:dusts/*` tag
@@ -156,7 +156,7 @@ def run(ctx):
             continue
         if any(rank.get(i, 0) >= need or cold_need(i) for i in items):
             continue
-        ctx.warn("gate-cold", "makes %s with no cold mechanism of rung %d or higher and no cold-gated input" % (
+        ctx.error("gate-cold", "makes %s with no cold mechanism of rung %d or higher and no cold-gated input" % (
             ", ".join(r for r in results if cold_need(r)), need), file=path)
 
     # --- Pre-Bronze Frontier ---
@@ -173,7 +173,8 @@ def run(ctx):
         if direct or via_tag:
             ctx.error("gate-frontier", "base-tier Frontier recipe contains %s" % ", ".join(sorted(direct | via_tag)), file=path)
 
-    # --- Mechanism gates (Thermal, Fire, Combustion): warnings, the pattern lists approximate the prose rules ---
+    # --- Mechanism gates (Thermal, Fire, Combustion). The pattern lists approximate the prose rules: a deliberate
+    # exception goes in tools/check_allow.json ---
     for gate in ("thermal", "fire", "combustion"):
         gcfg = gates[gate]
         gated = [re.compile(p) for p in gcfg["gated_item_patterns"]]
@@ -201,7 +202,7 @@ def run(ctx):
                 continue
             if mech in items or any(is_gated(i) or i in derived for i in items):
                 continue
-            ctx.warn("gate-" + gate, "makes %s with no %s or gated input (review: the pattern list approximates the prose rules)"
+            ctx.error("gate-" + gate, "makes %s with no %s or gated input (a deliberate exception goes in tools/check_allow.json)"
                      % (", ".join(targets), gcfg["mechanism"].replace("_", " ").title()), file=path)
 
     # --- Sifting ---

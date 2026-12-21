@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.components.gadgets;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -41,8 +43,8 @@ public class OneWayValveBlockEntity extends SmartBlockEntity implements IHaveGog
             setChanged();
         }
     };
-    private final IFluidHandler inputHandler = new InputHandler();
-    private final IFluidHandler outputHandler = new OutputHandler();
+    private final IFluidHandler inputHandler = OneTankFluidHandler.fillOnly(tank, CAPACITY);
+    private final IFluidHandler outputHandler = OneTankFluidHandler.drainOnly(tank, CAPACITY);
     private boolean dirty;
 
     public OneWayValveBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -107,81 +109,5 @@ public class OneWayValveBlockEntity extends SmartBlockEntity implements IHaveGog
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.one_way_valve.flows",
             facing().getName()).withStyle(ChatFormatting.GRAY)));
         return true;
-    }
-
-    /** Fills the buffer; nothing can be drained out of the back. */
-    private class InputHandler implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return tank.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-    }
-
-    /** Drains the buffer; nothing can be pushed in from the front. */
-    private class OutputHandler implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return tank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return tank.drain(maxDrain, action);
-        }
     }
 }

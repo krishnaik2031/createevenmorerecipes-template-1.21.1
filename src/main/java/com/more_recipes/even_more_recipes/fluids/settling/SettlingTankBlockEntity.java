@@ -24,6 +24,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import com.more_recipes.even_more_recipes.util.ThreeTankFluidHandler;
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -59,7 +60,7 @@ public class SettlingTankBlockEntity extends SmartBlockEntity implements Compres
     public final FluidTank outputB;
     public final ItemStackHandler outputInv;
     private final IFluidHandler fluidHandler;
-    private final IItemHandler itemHandler = new SettlingItems();
+    private final IItemHandler itemHandler;
 
     private float progress;
     private int recipeTime;
@@ -88,6 +89,7 @@ public class SettlingTankBlockEntity extends SmartBlockEntity implements Compres
                 markDirty();
             }
         };
+        itemHandler = new OutputOnlyItemHandler(outputInv);
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -318,38 +320,4 @@ public class SettlingTankBlockEntity extends SmartBlockEntity implements Compres
     }
 
     // ---- Capabilities -------------------------------------------------------------------------------------------
-
-    /** The output slot: extract only. */
-    private class SettlingItems implements IItemHandler {
-
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-    }
 }

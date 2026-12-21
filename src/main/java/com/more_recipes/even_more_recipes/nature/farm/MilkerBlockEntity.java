@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.nature.farm;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -48,42 +50,7 @@ public class MilkerBlockEntity extends CropAreaBlockEntity {
                 setChanged();
             }
         };
-        drainOnly = new IFluidHandler() {
-            @Override
-            public int getTanks() {
-                return 1;
-            }
-
-            @Override
-            public FluidStack getFluidInTank(int index) {
-                return tank.getFluid();
-            }
-
-            @Override
-            public int getTankCapacity(int index) {
-                return tank.getCapacity();
-            }
-
-            @Override
-            public boolean isFluidValid(int index, FluidStack stack) {
-                return false;
-            }
-
-            @Override
-            public int fill(FluidStack resource, FluidAction action) {
-                return 0;
-            }
-
-            @Override
-            public FluidStack drain(FluidStack resource, FluidAction action) {
-                return tank.drain(resource, action);
-            }
-
-            @Override
-            public FluidStack drain(int maxDrain, FluidAction action) {
-                return tank.drain(maxDrain, action);
-            }
-        };
+        drainOnly = OneTankFluidHandler.drainOnly(tank);
     }
 
     @Override
