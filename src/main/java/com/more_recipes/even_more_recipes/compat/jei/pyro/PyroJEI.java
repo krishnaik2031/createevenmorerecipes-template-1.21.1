@@ -98,6 +98,14 @@ public final class PyroJEI {
         info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.BLOWTORCH.toStack(), "blowtorch");
         info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.SOUL_BRAZIER_ITEM.toStack(), "soul_brazier");
         info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.ROASTED_SEEDS.toStack(), "roasted_seeds");
+        // chat 8: fire safety
+        info(registration, com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.FIRE_EXTINGUISHER.toStack(), "fire_extinguisher");
+        info(registration, com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.HEAT_DETECTOR_ITEM.toStack(), "heat_detector");
+        info(registration, com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.FIREBREAK_ITEM.toStack(), "firebreak");
+        info(registration, com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.FIRE_CONTROL_PANEL_ITEM.toStack(), "fire_control_panel");
+        info(registration, com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.FLARE_GUN.toStack(), "flare_gun");
+        for (var piece : com.more_recipes.even_more_recipes.pyro.safety.FireSuit.pieces())
+            info(registration, piece.toStack(), "fire_suit");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

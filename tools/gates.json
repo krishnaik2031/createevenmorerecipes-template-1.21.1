@@ -166,6 +166,7 @@
       "^heat_(conduit|vent|detector)$",
       "^blowtorch$",
       "^soul_brazier$",
+      "^firebreak$",
       "^fire_extinguisher$",
       "^flare_gun$",
       "^flame_jet_trap$",
