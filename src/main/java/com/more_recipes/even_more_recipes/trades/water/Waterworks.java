@@ -101,8 +101,12 @@ public final class Waterworks {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PortcullisWinchBlockEntity>> PORTCULLIS_WINCH_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("portcullis_winch", () -> BlockEntityType.Builder.of(
             (pos, state) -> new PortcullisWinchBlockEntity(Waterworks.PORTCULLIS_WINCH_BE.get(), pos, state), PORTCULLIS_WINCH.get()).build(null));
-    public static final DeferredBlock<PortcullisGrilleBlock> PORTCULLIS_GRILLE = block("portcullis_grille", PortcullisGrilleBlock::new,
-        BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.CHAIN).noOcclusion());
+    public static final DeferredBlock<PortcullisGrilleBlock> PORTCULLIS_GRILLE = CreateEvenMoreRecipes.BLOCKS.registerBlock("portcullis_grille",
+        PortcullisGrilleBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.CHAIN).noOcclusion());
+    static {
+        BLOCK_ITEMS.add(CreateEvenMoreRecipes.ITEMS.register("portcullis_grille",
+            () -> new PortcullisGrilleItem(PORTCULLIS_GRILLE.get(), new net.minecraft.world.item.Item.Properties())));
+    }
     public static final DeferredBlock<ShapedBlock> SHIP_WHEEL_BLOCK = block("ship_wheel", p -> new ShapedBlock(p, SHIP_WHEEL),
         BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
     public static final DeferredBlock<ShapedBlock> LIFEBUOY_BLOCK = block("lifebuoy", p -> new ShapedBlock(p, LIFEBUOY),
