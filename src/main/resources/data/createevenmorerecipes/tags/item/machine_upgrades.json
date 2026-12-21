@@ -27,6 +27,10 @@
     "createevenmorerecipes:servo_kit",
     "createevenmorerecipes:precision_servo_kit",
     "createevenmorerecipes:governor_kit",
-    "createevenmorerecipes:precision_governor_kit"
+    "createevenmorerecipes:precision_governor_kit",
+    "createevenmorerecipes:ruby_lens_kit",
+    "createevenmorerecipes:sapphire_lens_kit",
+    "createevenmorerecipes:topaz_lens_kit",
+    "createevenmorerecipes:diamond_lens_kit"
   ]
 }

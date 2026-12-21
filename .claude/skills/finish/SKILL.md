@@ -5,7 +5,9 @@ description: Close out finished work in this repo - sync with main, bump the ver
 
 The work is built. Bump the version, verify it, build the jar, record it, commit it, merge it into `main`, clean up. Stop at the first failing step and report it with the output; never merge on red, never weaken a check to get green. Once committed (and merged), push `main` to its remote.
 
-All work is done in a worktree (CLAUDE.md), so the normal path is: commit on the branch, merge into `main`, push `main`, remove the worktree and branch. Optional argument: `--no-merge` (commit and push the branch only, leave `main` alone) or a version number to force. `--no-push` skips the push.
+All work is done in a worktree (CLAUDE.md), so the normal path is: commit on the branch, merge into `main`, push `main`, remove the worktree and branch.
+
+**The main checkout is shared by every concurrent chat: never leave it half-merged.** Conflicts, version bumps, `en_us.json` regeneration and every re-check happen in the branch's worktree; `main` only ever receives a conflict-free `--no-ff` merge made by `tools/finish_merge.sh` (step 5), which takes a lock, checks that the branch already contains `main` and aborts instead of resolving. Never run `git merge <branch>` in the main checkout by hand, never resolve conflicts or run checks, `check_boot` or `gradlew` there, and never use `git worktree remove --force` or `branch -D` to get past a failed merge. Optional argument: `--no-merge` (commit and push the branch only, leave `main` alone) or a version number to force. `--no-push` skips the push.
 
 ## 1. Orient (one Bash call)
 
@@ -17,7 +19,7 @@ The last command is the main checkout's state: if it has uncommitted changes you
 
 ## 2. Sync and bump the version
 
-- On a branch or worktree: `git merge main` into it first (resolve conflicts; if anything non-trivial merged, the checks in step 3 must run again).
+- On a branch or worktree: `git merge main` into it first (resolve conflicts here, in the worktree; if anything non-trivial merged, the checks in step 3 must run again). Note `git rev-parse main` now: step 5 compares against it.
 - **Every `/finish` bumps `mod_version`** in `gradle.properties`, unless a version number was passed as the argument. Set it to the next patch above the larger of `main`'s and the branch's version. Parallel branches collide on the number, so take the number after the merge. If the planned number was taken, say so in the commit (`chore: bump to X (Y took ...)`).
 - The bump is committed with the work in step 5, so the jar name matches the merged version.
 
@@ -43,9 +45,17 @@ python3 tools/check_all.py --no-warn 2>&1 | tail -40; python3 tools/check_boot.p
 
 1. Stage by name (never `git add -A` blindly; no `run/`, `build/`, screenshots, `.claude/settings.local.json`). `gradle.properties` is staged with the bump.
 2. Commit: `feat(<system>): chat N - <features, comma separated>; JEI, advancement, guide, <version>` (small work: `fix(<system>): ...`, `docs(...)`, `chore(...)`). End with the Co-Authored-By line from the system reminder.
-3. On a branch or worktree: from the main checkout, `git -C <main-checkout> merge --no-ff <branch> -m "Merge <branch> (v<version>)"`.
-4. Clean up: `git worktree remove <path>` then `git branch -d <branch>`; only worktrees and branches you created (never the `kilo/worktree-pool` ones or another chat's).
-5. Push: `git -C <main-checkout> push fork main` (with `--no-merge`, push the branch instead: `git push -u fork <branch>`). If the push is rejected, `git pull --rebase` and retry once; never force-push. Report a failed push instead of hiding it.
+3. **Merge, push and clean up with one script**, run from the branch's worktree (it does the merge, the push and the cleanup, and never leaves `main` mid-merge; your shell cwd disappears with the worktree, so `cd` into the main checkout afterwards):
+
+   ```bash
+   tools/finish_merge.sh <branch> "Merge <branch> (v<version>)"        # add --no-push to skip the push
+   ```
+
+   It takes the lock `.git/finish.lock` (other finishers queue; stale after 20 min), refuses if the main checkout is dirty, mid-merge or off `main` (not yours: leave it alone, tell the user), checks that `main` is an ancestor of the branch, runs `git merge --no-ff` in `main`, pushes `main` (one `pull --rebase=merges` retry; never force), then removes the worktree and branch (no `--force`; a dirty worktree is kept and reported). Exit codes:
+   - `0` merged (and pushed).
+   - `5` **main moved while you were verifying** (the usual case with parallel chats): in the worktree run `git merge main`, redo the version bump if the number was taken (`chore: bump to X (Y took ...)`), regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators), rerun the cheap checks (`python3 tools/check_all.py --fast --no-warn` and `python3 tools/build_quiet.py`; the full step 3 again only if the merge brought Java, mixin or registry changes), commit, then rerun the script. Do not hold the lock while re-checking: the script only locks for the merge itself.
+   - `3` lock busy for 10 min, `4` main checkout not clean/mid-merge, `6` merge failed and was aborted, `7` merge done locally but the push failed (report it): stop and tell the user; do not work around it in the main checkout.
+4. With `--no-merge` instead push the branch: `git push -u fork <branch>`.
 
 ## 6. Report (under 12 lines)
 
