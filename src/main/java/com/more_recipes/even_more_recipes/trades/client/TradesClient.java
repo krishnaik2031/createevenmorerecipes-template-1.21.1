@@ -10,5 +10,6 @@ public final class TradesClient {
     /** From {@code FrontierClient.init}, during client mod construction. */
     public static void init(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.trades.fibre.client.FibrecraftClient.init(modEventBus); // chat 1
+        com.more_recipes.even_more_recipes.trades.leather.client.LeathercraftClient.init(modEventBus); // chat 2
     }
 }

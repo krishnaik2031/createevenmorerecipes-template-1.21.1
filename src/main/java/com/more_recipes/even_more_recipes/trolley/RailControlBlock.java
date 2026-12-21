@@ -64,13 +64,14 @@ public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
 
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return kind == ControlKind.SIGNAL;
+        return kind == ControlKind.SIGNAL || kind == ControlKind.FILL;
     }
 
-    /** Signal Block comparator: 15 while it holds a trolley. */
+    /** Signal Block comparator: 15 while it holds a trolley. Fill Detector: how full the trolley that just passed is (1 to 15; 0 when empty or none). */
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return getBlockEntityOptional(level, pos).map(control -> control.holding() > 0 ? 15 : 0).orElse(0);
+        return getBlockEntityOptional(level, pos).map(control -> kind == ControlKind.FILL ? control.fillSignal()
+            : control.holding() > 0 ? 15 : 0).orElse(0);
     }
 
     @Override

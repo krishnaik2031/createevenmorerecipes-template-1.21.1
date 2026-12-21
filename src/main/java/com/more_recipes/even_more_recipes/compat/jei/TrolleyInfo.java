@@ -50,6 +50,13 @@ public final class TrolleyInfo {
         add(reg, Trolleys.SORTER_ITEM.get(), "colour_sorter");
         add(reg, Trolleys.COPIER_ITEM.get(), "route_copier");
         add(reg, Trolleys.BELL_ITEM.get(), "station_bell");
+        add(reg, Trolleys.FILTERED_ITEM.get(), "filtered_station");
+        add(reg, Trolleys.DOCK_ITEM.get(), "transshipment_dock");
+        add(reg, Trolleys.BRONZE_STATION_ITEM.get(), "bronze_loading_station");
+        add(reg, Trolleys.STEEL_STATION_ITEM.get(), "steel_loading_station");
+        add(reg, Trolleys.TITANIUM_STATION_ITEM.get(), "titanium_loading_station");
+        add(reg, Trolleys.HANGAR_ITEM.get(), "trolley_hangar");
+        add(reg, Trolleys.FILL_DETECTOR_ITEM.get(), "fill_detector");
         add(reg, TrolleyDecor.GANTRY_SUPPORT_ITEM.get(), "gantry_support");
         add(reg, TrolleyDecor.PLATFORM_CANOPY_ITEM.get(), "platform_canopy");
         add(reg, TrolleyDecor.STATION_SIGN_ITEM.get(), "station_sign");
