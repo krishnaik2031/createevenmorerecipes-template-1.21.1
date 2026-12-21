@@ -12,6 +12,10 @@ Errors:
                     molten recipes included)
   gate-cryosteel    a Cryosteel Blend consumed by anything but a Cryo Forge `grand_multiblock` recipe (smelting, blasting,
                     melting, freezing, chilling and every other Grand Multiblock included)
+  gate-cold-ladder  a cold mechanism (Chilled / Frozen / Ice, Cryo on top) not built by exactly one sequenced assembly on its
+                    base item (Thermal -> Chilled -> Frozen -> Ice), or also made by crafting, the Mechanism Fabricator or anything else
+  gate-cold         (warning) a recipe for a cold-gated item (tools/gates.json "cold") without a mechanism of at least its
+                    rung or another cold-gated item among its ingredients
   gate-frontier     a base-tier Frontier recipe (not a Compressed result) with a Bronze, Cast Iron, Steel, Blazesteel,
                     Hardened Steel or Thermal Mechanism ingredient
   gate-thermal      (warning) a recipe for a Thermal-gated item (tools/gates.json) with neither a Thermal Mechanism nor another gated
@@ -127,6 +131,33 @@ def run(ctx):
         hit = sorted((items & cz) - set(results))
         if hit:
             ctx.error("gate-cryosteel", "consumes %s in a %s recipe (only the Cryo Forge may)" % (", ".join(hit), rtype), file=path)
+
+    # --- Cold gate (Deep Freeze): Thermal -> Chilled -> Frozen -> Ice, Cryo on top ---
+    cold = gates["cold"]
+    rungs = [(r["id"], r["base"]) for r in cold["ladder"]] + [(cold["top"]["id"], cold["top"]["base"])]
+    rank = {full(r["id"]): i + 1 for i, r in enumerate(cold["ladder"])}
+    rank[full(cold["top"]["id"])] = len(rank) + 1
+    for mech_id, base_id in rungs:
+        makers = [(path, data) for path, data, items, tags, results in parsed if full(mech_id) in results]
+        if len(makers) != 1 or makers[0][1].get("type") != "create:sequenced_assembly":
+            ctx.error("gate-cold-ladder", "%s must be made by exactly one create:sequenced_assembly (found %s)" % (
+                mech_id, ", ".join("%s (%s)" % (rel(p), d.get("type")) for p, d in makers) or "none"))
+            continue
+        base = makers[0][1].get("ingredient") or {}
+        if base.get("item") != full(base_id):
+            ctx.error("gate-cold-ladder", "%s must be assembled on a %s, not %s" % (mech_id, base_id, base), file=makers[0][0])
+    cold_pats = [(re.compile(p), rank[full(low)]) for p, low in cold["gated_item_patterns"].items()]
+
+    def cold_need(ident):
+        return max((r for p, r in cold_pats if ident.startswith(MOD + ":") and p.search(ident.split(":")[-1])), default=0)
+    for path, data, items, tags, results in parsed:
+        need = max((cold_need(r) for r in results), default=0)
+        if not need or data.get("type") == "minecraft:stonecutting":
+            continue
+        if any(rank.get(i, 0) >= need or cold_need(i) for i in items):
+            continue
+        ctx.warn("gate-cold", "makes %s with no cold mechanism of rung %d or higher and no cold-gated input" % (
+            ", ".join(r for r in results if cold_need(r)), need), file=path)
 
     # --- Pre-Bronze Frontier ---
     fr = gates["frontier"]
