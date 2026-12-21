@@ -29,7 +29,9 @@ public enum LogExtKind {
     /** A Stock Link (and the Priority / Reserve Links). */
     LINK,
     /** A Factory Gauge (and the Advanced / Parallel gauges). */
-    GAUGE;
+    GAUGE,
+    /** Any of the three (the Extension Readout Gauge). */
+    ANY;
 
     /** Lang segment: {@code vault}, {@code link}, {@code gauge}. */
     public String key() {
@@ -42,6 +44,7 @@ public enum LogExtKind {
             case VAULT -> state.getBlock() instanceof ItemVaultBlock;
             case LINK -> state.getBlock() instanceof PackagerLinkBlock;
             case GAUGE -> state.getBlock() instanceof FactoryPanelBlock;
+            case ANY -> VAULT.isHostBlock(state) || LINK.isHostBlock(state) || GAUGE.isHostBlock(state);
         };
     }
 
@@ -50,6 +53,7 @@ public enum LogExtKind {
             case VAULT -> be instanceof ItemVaultBlockEntity;
             case LINK -> be instanceof PackagerLinkBlockEntity;
             case GAUGE -> be instanceof FactoryPanelBlockEntity;
+            case ANY -> VAULT.isHost(be) || LINK.isHost(be) || GAUGE.isHost(be);
         };
     }
 

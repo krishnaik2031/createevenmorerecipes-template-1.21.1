@@ -20,7 +20,7 @@ import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntit
 public final class GaugeExt {
 
     private final FactoryPanelBlockEntity gauge;
-    private final List<GaugeExtBlockEntity> extensions = new ArrayList<>();
+    private final List<GaugeExtPart> extensions = new ArrayList<>();
 
     public GaugeExt(FactoryPanelBlockEntity gauge) {
         this.gauge = gauge;
@@ -42,23 +42,23 @@ public final class GaugeExt {
         return gauge;
     }
 
-    public List<GaugeExtBlockEntity> extensions() {
+    public List<GaugeExtPart> extensions() {
         return extensions;
     }
 
-    public void add(GaugeExtBlockEntity extension) {
+    public void add(GaugeExtPart extension) {
         if (!extensions.contains(extension))
             extensions.add(extension);
     }
 
-    public void remove(GaugeExtBlockEntity extension) {
+    public void remove(GaugeExtPart extension) {
         extensions.remove(extension);
     }
 
-    /** Whether a Gauge Gate holds the requests back. */
-    public boolean closed() {
-        for (GaugeExtBlockEntity e : extensions)
-            if (e.closes())
+    /** Whether a Gauge Gate (or Guard, or Hub) holds the requests of {@code panel} back. */
+    public boolean closed(FactoryPanelBehaviour panel) {
+        for (GaugeExtPart e : extensions)
+            if (e.closes(panel))
                 return true;
         return false;
     }
@@ -66,7 +66,7 @@ public final class GaugeExt {
     /** Ticks between stock checks while satisfied (0 = every tick, no Eco). */
     public int ecoTicks() {
         int best = 0;
-        for (GaugeExtBlockEntity e : extensions) {
+        for (GaugeExtPart e : extensions) {
             int ticks = e.ecoTicks();
             if (ticks > 0 && (best == 0 || ticks < best))
                 best = ticks;
@@ -77,7 +77,7 @@ public final class GaugeExt {
     /** Request priority of the panels (0 = a plain gauge). */
     public int priority() {
         int best = 0;
-        for (GaugeExtBlockEntity e : extensions)
+        for (GaugeExtPart e : extensions)
             best = Math.max(best, e.priority());
         return best;
     }
@@ -98,7 +98,7 @@ public final class GaugeExt {
         long offset = (panel.getPos().hashCode() & 0xFF) + panel.slot.ordinal() * 5L;
         if ((panel.getWorld().getGameTime() + offset) % ticks == 0)
             return true;
-        for (GaugeExtBlockEntity e : ext.extensions)
+        for (GaugeExtPart e : ext.extensions)
             e.skipped();
         return false;
     }
@@ -108,7 +108,7 @@ public final class GaugeExt {
         if (redstonePowered)
             return true;
         GaugeExt ext = peek(panel);
-        return ext != null && ext.closed();
+        return ext != null && ext.closed(panel);
     }
 
     public static int priorityOf(FactoryPanelBehaviour panel) {
@@ -121,7 +121,7 @@ public final class GaugeExt {
         GaugeExt ext = peek(panel);
         if (ext == null || promised == null || promised.stack.isEmpty())
             return;
-        for (GaugeExtBlockEntity e : ext.extensions)
+        for (GaugeExtPart e : ext.extensions)
             e.promised(promised.stack, promised.count);
     }
 }

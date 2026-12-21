@@ -24,8 +24,15 @@ public class LogExtSignalBlock extends LogExtBlock {
         return true;
     }
 
+    /**
+     * Not towards the host: {@code direction} is the way from the block asking to this one, so the host asks with the opposite
+     * of {@code FACING}. A Stock Link or Factory Gauge that felt its own plate's signal would switch itself off (a powered
+     * link is disabled, a powered gauge is paused), so the plate never powers the block it is bolted to.
+     */
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        if (direction == state.getValue(FACING).getOpposite())
+            return 0;
         return level.getBlockEntity(pos) instanceof LogExtBlockEntity extension ? extension.redstoneSignal() : 0;
     }
 }

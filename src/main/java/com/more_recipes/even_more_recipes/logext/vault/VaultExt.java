@@ -19,7 +19,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 public final class VaultExt {
 
     private final ItemVaultBlockEntity controller;
-    private final List<VaultExtBlockEntity> extensions = new ArrayList<>(2);
+    private final List<VaultExtPart> extensions = new ArrayList<>(2);
 
     public VaultExt(ItemVaultBlockEntity controller) {
         this.controller = controller;
@@ -34,17 +34,17 @@ public final class VaultExt {
         return extensions.isEmpty();
     }
 
-    public List<VaultExtBlockEntity> extensions() {
+    public List<VaultExtPart> extensions() {
         return extensions;
     }
 
-    public void add(VaultExtBlockEntity extension) {
+    public void add(VaultExtPart extension) {
         if (!extensions.contains(extension))
             extensions.add(extension);
         changed();
     }
 
-    public void remove(VaultExtBlockEntity extension) {
+    public void remove(VaultExtPart extension) {
         extensions.remove(extension);
         changed();
     }
@@ -52,7 +52,7 @@ public final class VaultExt {
     /** Best offer wins: the largest stack multiplier of the attached Vault Stacks (1 without one). */
     public int stackMultiplier() {
         int best = 1;
-        for (VaultExtBlockEntity extension : extensions)
+        for (VaultExtPart extension : extensions)
             if (!extension.isRemoved())
                 best = Math.max(best, extension.stackMultiplier());
         return best;
@@ -61,7 +61,7 @@ public final class VaultExt {
     /** Filters accept as a union; no filter at all (or an empty one) accepts everything. */
     public boolean accepts(ItemStack stack) {
         boolean filtered = false;
-        for (VaultExtBlockEntity extension : extensions) {
+        for (VaultExtPart extension : extensions) {
             if (extension.isRemoved() || !extension.isFilter())
                 continue;
             filtered = true;
@@ -73,7 +73,7 @@ public final class VaultExt {
 
     /** Whether a powered Vault Lock keeps items from coming out. */
     public boolean locked() {
-        for (VaultExtBlockEntity extension : extensions)
+        for (VaultExtPart extension : extensions)
             if (!extension.isRemoved() && extension.locks())
                 return true;
         return false;
@@ -81,7 +81,7 @@ public final class VaultExt {
 
     /** Whether a Vault Overflow or Vault Void is attached (the insert then checks if the vault is full for the item). */
     public boolean hasOverflow() {
-        for (VaultExtBlockEntity extension : extensions)
+        for (VaultExtPart extension : extensions)
             if (!extension.isRemoved() && extension.overflowOrder() > 0)
                 return true;
         return false;
@@ -90,7 +90,7 @@ public final class VaultExt {
     /** Runs the overflow extensions in order (Overflow before Void) on an item the vault has no room for. */
     public ItemStack overflow(ItemStack rest, boolean simulate) {
         for (int order = 1; order <= 2 && !rest.isEmpty(); order++)
-            for (VaultExtBlockEntity extension : List.copyOf(extensions))
+            for (VaultExtPart extension : List.copyOf(extensions))
                 if (!extension.isRemoved() && extension.overflowOrder() == order)
                     rest = extension.overflow(rest, simulate);
         return rest;

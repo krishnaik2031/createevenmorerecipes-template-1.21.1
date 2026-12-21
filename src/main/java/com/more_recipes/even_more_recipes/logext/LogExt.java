@@ -8,11 +8,16 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.logext.gauge.GaugeDialBlockEntity;
 import com.more_recipes.even_more_recipes.logext.gauge.GaugeEcoBlockEntity;
 import com.more_recipes.even_more_recipes.logext.gauge.GaugeGateBlockEntity;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugeGuardBlockEntity;
 import com.more_recipes.even_more_recipes.logext.gauge.GaugeLedgerBlockEntity;
 import com.more_recipes.even_more_recipes.logext.gauge.GaugeOutputBlockEntity;
 import com.more_recipes.even_more_recipes.logext.gauge.GaugePriorities;
 import com.more_recipes.even_more_recipes.logext.gauge.GaugePriorityBlockEntity;
+import com.more_recipes.even_more_recipes.logext.hub.HubDisplaySource;
+import com.more_recipes.even_more_recipes.logext.hub.LogExtHubBlock;
+import com.more_recipes.even_more_recipes.logext.hub.LogExtHubBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkAddressBlockEntity;
+import com.more_recipes.even_more_recipes.logext.link.LinkAlarmBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkFilterBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkGateBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkLedgerBlockEntity;
@@ -36,6 +41,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -52,7 +59,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * vault, a Stock Link or a Factory Gauge and change what it does. Chat 1 registers the framework and the vault
  * extensions: Vault Stack I to III, Vault Filter, Vault Lock, Vault Magnet I to III and Vault Ledger. Chat 2 adds the
  * Vault Label, Void, Tidy, Ejector and Overflow and the Extension Copier item. Chat 3 adds the Stock Link extensions (Link Filter, Reserve, Gate, Quota, Ledger, Address). Chat 4 adds the Factory Gauge
- * extensions (Gauge Gate, Eco, Dial, Output, Ledger, Priority). Each block has its
+ * extensions (Gauge Gate, Eco, Dial, Output, Ledger, Priority). Chat 5 adds the Link Alarm, Gauge Guard, Extension Readout
+ * Gauge, the Compressed Hub (a cube, not a plate: {@link LogExtHubBlock}) and the eight Extension Rack decor blocks. Each plate has its
  * own block entity type (the repo's pattern), registered by {@link #add}.
  */
 public final class LogExt {
@@ -113,6 +121,41 @@ public final class LogExt {
     public static final Entry GAUGE_OUTPUT = add("gauge_output", LogExtKind.GAUGE, Shape.SIGNAL, GaugeOutputBlockEntity::new);
     public static final Entry GAUGE_LEDGER = add("gauge_ledger", LogExtKind.GAUGE, Shape.LOCK, GaugeLedgerBlockEntity::new);
     public static final Entry GAUGE_PRIORITY = add("gauge_priority", LogExtKind.GAUGE, Shape.PLAIN, GaugePriorityBlockEntity::new);
+
+    // Chat 5: cross-host plates, the Compressed Hub and the Extension Rack decor.
+    public static final Entry LINK_ALARM = add("link_alarm", LogExtKind.LINK, Shape.SIGNAL, LinkAlarmBlockEntity::new);
+    public static final Entry GAUGE_GUARD = add("gauge_guard", LogExtKind.GAUGE, Shape.PLAIN, GaugeGuardBlockEntity::new);
+    public static final Entry READOUT_GAUGE = add("readout_gauge", LogExtKind.ANY, Shape.PLAIN, ReadoutBlockEntity::new);
+
+    public static final DeferredHolder<DisplaySource, HubDisplaySource> HUB_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("compressed_hub", HubDisplaySource::new);
+    public static final DeferredBlock<LogExtHubBlock> HUB = CreateEvenMoreRecipes.BLOCKS.registerBlock("compressed_hub",
+        props -> new LogExtHubBlock(props, () -> LogExt.HUB_TYPE.get()),
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.0f, 6.0f).sound(SoundType.METAL));
+    public static final DeferredItem<BlockItem> HUB_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(HUB);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LogExtHubBlockEntity>> HUB_TYPE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("compressed_hub",
+            () -> BlockEntityType.Builder.of(LogExtHubBlockEntity::new, HUB.get()).build(null));
+
+    /** The Extension Rack decor (name part of {@code extension_rack_<name>}). */
+    public static final List<String> RACK = List.of("casing", "plating", "panel", "grate", "vent", "lamp", "pillar", "cabinet");
+    public static final List<DeferredBlock<? extends Block>> RACK_BLOCKS = new ArrayList<>();
+    public static final List<DeferredItem<BlockItem>> RACK_ITEMS = new ArrayList<>();
+
+    static {
+        for (String name : RACK) {
+            String id = "extension_rack_" + name;
+            BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
+                .strength(1.5f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops();
+            if (name.equals("lamp"))
+                props = props.lightLevel(state -> 15);
+            DeferredBlock<? extends Block> block = name.equals("pillar")
+                ? CreateEvenMoreRecipes.BLOCKS.registerBlock(id, RotatedPillarBlock::new, props)
+                : CreateEvenMoreRecipes.BLOCKS.registerBlock(id, Block::new, props);
+            RACK_BLOCKS.add(block);
+            RACK_ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block));
+        }
+    }
 
     public static final DeferredItem<ExtensionCopierItem> EXTENSION_COPIER = CreateEvenMoreRecipes.ITEMS.registerItem(
         "extension_copier", ExtensionCopierItem::new, new Item.Properties().stacksTo(1));
@@ -185,12 +228,16 @@ public final class LogExt {
             DisplaySource.BY_BLOCK.add(entry.block().get(), entry == VAULT_LEDGER ? LEDGER_DISPLAY_SOURCE.get()
                 : entry == LINK_LEDGER ? LINK_LEDGER_DISPLAY_SOURCE.get()
                 : entry == GAUGE_LEDGER ? GAUGE_LEDGER_DISPLAY_SOURCE.get() : DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(HUB.get(), HUB_DISPLAY_SOURCE.get());
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> stacks = new ArrayList<>();
         for (Entry entry : ALL)
             stacks.add(entry.item().toStack());
+        stacks.add(HUB_ITEM.toStack());
+        for (DeferredItem<BlockItem> rack : RACK_ITEMS)
+            stacks.add(rack.toStack());
         stacks.add(EXTENSION_COPIER.toStack());
         return stacks;
     }
