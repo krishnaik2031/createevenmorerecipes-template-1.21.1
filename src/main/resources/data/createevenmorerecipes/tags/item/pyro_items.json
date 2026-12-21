@@ -4,10 +4,13 @@
     "createevenmorerecipes:aerial_shell_2",
     "createevenmorerecipes:aerial_shell_3",
     "createevenmorerecipes:ash_pan",
+    "createevenmorerecipes:blast_blanket",
     "createevenmorerecipes:bonfire",
     "createevenmorerecipes:coal_brick",
     "createevenmorerecipes:colourant_salt",
     "createevenmorerecipes:combustion_mechanism",
+    "createevenmorerecipes:dynamite_roller",
+    "createevenmorerecipes:dynamite_stick",
     "createevenmorerecipes:fire_mechanism",
     "createevenmorerecipes:fire_pit",
     "createevenmorerecipes:firelog",
@@ -25,9 +28,13 @@
     "createevenmorerecipes:oil_sconce",
     "createevenmorerecipes:pitch_brand",
     "createevenmorerecipes:pitch_torch",
+    "createevenmorerecipes:plunger_detonator",
+    "createevenmorerecipes:remote_detonator",
     "createevenmorerecipes:rocket_roller",
     "createevenmorerecipes:soot",
     "createevenmorerecipes:star_roller",
-    "createevenmorerecipes:tinderbox"
+    "createevenmorerecipes:terrace_charge",
+    "createevenmorerecipes:tinderbox",
+    "createevenmorerecipes:trench_charge"
   ]
 }
