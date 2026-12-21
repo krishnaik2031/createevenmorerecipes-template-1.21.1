@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.pyro.Pyro;
+import com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -24,6 +25,10 @@ public final class PyroJEI {
     public static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // chat 1: foundation
         categories.add(GridCategory.create(Pyro.Briquetting.class, Pyro.BRIQUETTING, Pyro.BRIQUETTE_PRESS.block()::get, "briquetting"));
+        // chat 3: fireworks
+        categories.add(GridCategory.create(PyroFireworks.StarRolling.class, PyroFireworks.STAR_ROLLING, PyroFireworks.STAR_ROLLER.block()::get, "star_rolling"));
+        categories.add(GridCategory.create(PyroFireworks.RocketRolling.class, PyroFireworks.ROCKET_ROLLING, PyroFireworks.ROCKET_ROLLER.block()::get,
+            "rocket_rolling"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -49,6 +54,16 @@ public final class PyroJEI {
         info(registration, Pyro.PITCH_TORCH_ITEM.toStack(), "pitch_torch");
         info(registration, Pyro.OIL_SCONCE_ITEM.toStack(), "oil_sconce");
         info(registration, Pyro.HAND_WARMER.toStack(), "hand_warmer");
+        // chat 3: fireworks
+        info(registration, PyroFireworks.STAR_ROLLER.stack(), "star_roller");
+        info(registration, PyroFireworks.ROCKET_ROLLER.stack(), "rocket_roller");
+        info(registration, PyroFireworks.COLOURANT_SALT.toStack(), "colourant_salt");
+        info(registration, PyroFireworks.AERIAL_SHELL_1.toStack(), "aerial_shell_1");
+        info(registration, PyroFireworks.AERIAL_SHELL_2.toStack(), "aerial_shell_2");
+        info(registration, PyroFireworks.AERIAL_SHELL_3.toStack(), "aerial_shell_3");
+        info(registration, PyroFireworks.MORTAR_TUBE_ITEM.toStack(), "mortar_tube");
+        info(registration, PyroFireworks.MORTAR_RACK_ITEM.toStack(), "mortar_rack");
+        info(registration, PyroFireworks.FIRING_BOARD_ITEM.toStack(), "firing_board");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
