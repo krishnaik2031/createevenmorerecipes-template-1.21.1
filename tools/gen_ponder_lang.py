@@ -66,6 +66,7 @@ PONDERS = [
     (JAVA / "industry4/ponder", "Industry4PonderTags.java"),  # no tags class: the scenes are in the Industry tag
     (JAVA / "fortified/ponder", "FortifiedPonderTags.java"),  # no tags class: the scenes are in the Industry and Infrastructure tags
     (JAVA / "trolley/ponder", "TrolleyPonderTags.java"),
+    (JAVA / "logext/ponder", "LogExtPonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
