@@ -14,6 +14,8 @@ import com.more_recipes.even_more_recipes.gemworks.Gemworks;
 import com.more_recipes.even_more_recipes.gemworks.cvd.CvdGrowing;
 import com.more_recipes.even_more_recipes.gemworks.cvd.CvdGrowingRecipe;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressing;
+import com.more_recipes.even_more_recipes.gemworks.lapidary.Faceting;
+import com.more_recipes.even_more_recipes.gemworks.lapidary.FacetingRecipe;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressingRecipe;
 import com.more_recipes.even_more_recipes.gemworks.verneuil.FlameFusion;
 import com.more_recipes.even_more_recipes.gemworks.verneuil.FlameFusionRecipe;
@@ -92,6 +94,17 @@ public class GemworksCategory<R extends GemRecipe> extends CreateRecipeCategory<
                 info -> new GemworksCategory<>(info, machine));
     }
 
+    public static CreateRecipeCategory<FacetingRecipe> lapidary() {
+        Supplier<Block> machine = () -> Gemworks.LAPIDARY_BENCH.block().get();
+        return new CreateRecipeCategory.Builder<FacetingRecipe>(FacetingRecipe.class)
+            .addTypedRecipes(Faceting.TYPE)
+            .catalyst(machine::get)
+            .itemIcon(machine.get())
+            .emptyBackground(178, 100)
+            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "faceting"),
+                info -> new GemworksCategory<>(info, machine));
+    }
+
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, R recipe, IFocusGroup focuses) {
         int i = 0;
@@ -149,5 +162,6 @@ public class GemworksCategory<R extends GemRecipe> extends CreateRecipeCategory<
         registration.addItemStackInfo(Gemworks.HPHT_PRESS.stack(), Component.translatable("createevenmorerecipes.info.gemworks.hpht_press"));
         registration.addItemStackInfo(Gemworks.CVD_REACTOR.stack(), Component.translatable("createevenmorerecipes.info.gemworks.cvd_reactor"));
         registration.addItemStackInfo(Gemworks.VERNEUIL_FURNACE.stack(), Component.translatable("createevenmorerecipes.info.gemworks.verneuil_furnace"));
+        registration.addItemStackInfo(Gemworks.LAPIDARY_BENCH.stack(), Component.translatable("createevenmorerecipes.info.gemworks.lapidary_bench"));
     }
 }

@@ -382,7 +382,7 @@ public final class MachineUpgradeState {
             Component effect = switch (item.kind()) {
                 case BEARING -> Component.translatable("createevenmorerecipes.upgrade.goggles.bearing",
                     percent(item.stressFactor()));
-                case GEARSET -> Component.translatable("createevenmorerecipes.upgrade.goggles.gearset",
+                case GEARSET, LENS -> Component.translatable("createevenmorerecipes.upgrade.goggles.gearset",
                     percent(item.speedFactor()), percent(item.stressFactor()));
                 case LOADER -> Component.translatable(item.pulls() ? "createevenmorerecipes.upgrade.goggles.loader_pull"
                     : "createevenmorerecipes.upgrade.goggles.loader", item.pushPerPulse(), MachineUpgradeItem.PULL_PER_PULSE,

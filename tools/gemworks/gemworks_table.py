@@ -77,6 +77,33 @@ OPAL_FLAWLESS_CHANCE = 0.05
 GEM_FROM_ROUGH = 1                          # polish: lab rough -> 1 gem, flawless -> 2 gems
 GEM_FROM_FLAWLESS = 2
 
+# ---- Chat 3: Lapidary and Uses ---------------------------------------------------------------------------------------------
+# Lapidary Bench (`faceting`, items only, no heat): a gem is cut 1:1 into a Cabochon or a Brilliant, a Brilliant is re-cut into a
+# Flawless Brilliant. Industrial Diamond Grit is the consumable abrasive. Nothing turns a cut back into a gem, grit or graphite.
+VANILLA_CUT_GEMS = ("diamond", "emerald", "amethyst", "quartz")
+CUT_GEMS = VANILLA_CUT_GEMS + GEMS
+CUT_GEM_NAMES = {"diamond": "Diamond", "emerald": "Emerald", "amethyst": "Amethyst", "quartz": "Quartz"} | GEM_NAMES
+CUT_GEM_TAG = {"diamond": "c:gems/diamond", "emerald": "c:gems/emerald", "amethyst": "c:gems/amethyst", "quartz": "c:gems/quartz"}
+LAPIDARY_MIN_RPM = 16
+LAPIDARY_STRESS = 6                         # SU per RPM
+CABOCHON_GRIT, CABOCHON_TIME = 1, 200       # gem + 1 grit -> 1 Cabochon (ticks at 16 RPM)
+BRILLIANT_GRIT, BRILLIANT_TIME = 2, 400     # gem + 2 grit -> 1 Brilliant
+FLAWLESS_GRIT, FLAWLESS_TIME = 3, 600       # Brilliant + 3 grit -> 1 Flawless Brilliant
+
+LAMP_LIGHT = 13                             # light level of a Gem Lamp
+LAMP_PER_CRAFT = 2                          # 1 Brilliant + 1 Glowstone -> 2 Gem Lamps
+GLASS_PER_CRAFT = 8                         # 8 Glass + 1 Cabochon -> 8 Gem Glass
+
+LENS_GEMS = ("ruby", "sapphire", "topaz", "diamond")
+LENS_TIME = 240                             # Optics Bench: Flawless Brilliant + Optic Lens + molten glass -> Gem Lens
+LENS_GLASS_MB = 125
+# Gem Lens Kits (Machine Upgrade kind LENS, one per machine): (speed factor, stress factor)
+LENS_KITS = {"ruby": (1.6, 1.30), "sapphire": (1.2, 0.80), "topaz": (1.4, 1.00), "diamond": (1.8, 0.85)}
+PRECISION_LENS_OUT = 2                      # optics: Sapphire Lens + molten glass -> 2 Precision Lenses
+PRECISION_LENS_TIME = 200
+RUBY_LASER_OUT = 3                          # photonic assembly: LED + 2 Mirrors + Ruby Lens + Gold Wire -> 3 Laser Diodes
+RUBY_LASER_TIME = 120
+
 # Items that only this system's recipes may make (rule check in gen_gemworks_recipes.py).
 LAB_ITEMS = ("graphite", "graphite_block", "industrial_diamond_grit", "diamond_seed_plate", "lab_rough_diamond",
              "flawless_lab_rough_diamond", "diamond_sandpaper", "kaolin", "aluminium_hydroxide", "alumina",
@@ -84,7 +111,7 @@ LAB_ITEMS = ("graphite", "graphite_block", "industrial_diamond_grit", "diamond_s
     prefix + g for g in ("ruby", "sapphire", "topaz", "peridot", "opal") for prefix in ("lab_rough_", "flawless_lab_rough_"))
 # Recipe types that may consume Alumina (never a smelting / blasting / melting type: no aluminium metal exists).
 ALUMINA_CONSUMERS = ("createevenmorerecipes:flame_fusion", "createevenmorerecipes:autoclaving")
-# Recipe types that may consume a lab rough gem (polishing now; Lapidary faceting in chat 3).
+# Recipe types that may consume a lab rough gem (polishing only: the Lapidary Bench cuts polished gems, never roughs).
 LAB_ROUGH_CONSUMERS = ("create:sandpaper_polishing",)
 
 # ---- Lang (item / block names are `item.<MOD>.<id>`; tooltip summaries use _underscores_ for highlights) --------------
@@ -111,3 +138,24 @@ for _g in GEMS:
     NAMES[_g + "_block"] = "Block of " + GEM_NAMES[_g]
 for _g in DOPANT_GEMS:
     NAMES[_g + "_dopant"] = GEM_NAMES[_g] + " Dopant"
+
+# ---- Chat 3 ids and names ---------------------------------------------------------------------------------------------------
+CUT_KINDS = ("cabochon", "brilliant", "flawless_brilliant")
+LAMP_BLOCKS = tuple(g + "_lamp" for g in CUT_GEMS)
+GLASS_BLOCKS = tuple(g + "_glass" for g in CUT_GEMS)
+CUT_ITEMS = tuple(g + "_" + k for g in CUT_GEMS for k in CUT_KINDS)
+LENS_ITEMS = tuple(g + "_lens" for g in LENS_GEMS)
+KIT_ITEMS = tuple(g + "_lens_kit" for g in LENS_GEMS)
+LAB_ITEMS = LAB_ITEMS + CUT_ITEMS + LAMP_BLOCKS + GLASS_BLOCKS + LENS_ITEMS + KIT_ITEMS
+
+NAMES["lapidary_bench"] = "Lapidary Bench"
+for _g in CUT_GEMS:
+    _n = CUT_GEM_NAMES[_g]
+    NAMES[_g + "_cabochon"] = _n + " Cabochon"
+    NAMES[_g + "_brilliant"] = _n + " Brilliant"
+    NAMES[_g + "_flawless_brilliant"] = "Flawless " + _n + " Brilliant"
+    NAMES[_g + "_lamp"] = _n + " Lamp"
+    NAMES[_g + "_glass"] = _n + " Glass"
+for _g in LENS_GEMS:
+    NAMES[_g + "_lens"] = CUT_GEM_NAMES[_g] + " Lens"
+    NAMES[_g + "_lens_kit"] = CUT_GEM_NAMES[_g] + " Lens Kit"

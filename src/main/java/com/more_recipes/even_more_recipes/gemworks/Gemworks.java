@@ -7,6 +7,8 @@ import com.more_recipes.even_more_recipes.gemworks.cvd.CvdGrowing;
 import com.more_recipes.even_more_recipes.gemworks.cvd.CvdReactorBlockEntity;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressBlockEntity;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressing;
+import com.more_recipes.even_more_recipes.gemworks.lapidary.Faceting;
+import com.more_recipes.even_more_recipes.gemworks.lapidary.LapidaryBenchBlockEntity;
 import com.more_recipes.even_more_recipes.gemworks.verneuil.FlameFusion;
 import com.more_recipes.even_more_recipes.gemworks.verneuil.VerneuilFurnaceBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
@@ -93,7 +95,15 @@ public final class Gemworks {
             (type, pos, state) -> new VerneuilFurnaceBlockEntity(type, pos, state),
             WorkshopMachines.properties(MapColor.COLOR_ORANGE));
 
+    /** Chat 3: cuts the gems (Brass tier, no heat); the cuts, lamps, glass and lenses are in {@link GemUses}. */
+    public static final Machine<GemMachineBlock<LapidaryBenchBlockEntity>, LapidaryBenchBlockEntity> LAPIDARY_BENCH =
+        WorkshopMachines.register("lapidary_bench",
+            props -> new GemMachineBlock<>(props, LapidaryBenchBlockEntity.class, () -> Gemworks.LAPIDARY_BENCH.type().get()),
+            (type, pos, state) -> new LapidaryBenchBlockEntity(type, pos, state),
+            WorkshopMachines.properties(MapColor.COLOR_CYAN));
+
     static {
+        WorkshopMachines.armPoint("lapidary_bench", LAPIDARY_BENCH.block());
         WorkshopMachines.armPoint("verneuil_furnace", VERNEUIL_FURNACE.block());
         WorkshopMachines.armPoint("hpht_press", HPHT_PRESS.block());
         WorkshopMachines.armPoint("cvd_reactor", CVD_REACTOR.block());
@@ -107,6 +117,8 @@ public final class Gemworks {
         CvdGrowing.init();
         FlameFusion.init();
         LabGems.init();
+        Faceting.init();
+        GemUses.init();
     }
 
     /** Mod bus hook: the Diamond Sandpaper's durability (Create's constructor fixes 8, so it is patched afterwards). */
@@ -124,6 +136,8 @@ public final class Gemworks {
         WorkshopMachines.stress(HPHT_PRESS.block(), HphtPressBlockEntity.STRESS_IMPACT, false);
         WorkshopMachines.stress(CVD_REACTOR.block(), CvdReactorBlockEntity.STRESS_IMPACT, false);
         WorkshopMachines.stress(VERNEUIL_FURNACE.block(), VerneuilFurnaceBlockEntity.STRESS_IMPACT, false);
+        WorkshopMachines.stress(LAPIDARY_BENCH.block(), LapidaryBenchBlockEntity.STRESS_IMPACT, false);
+        DisplaySource.BY_BLOCK.add(LAPIDARY_BENCH.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(HPHT_PRESS.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(CVD_REACTOR.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(VERNEUIL_FURNACE.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
@@ -133,6 +147,7 @@ public final class Gemworks {
         WorkshopMachineBlockEntity.registerCapabilities(event, HPHT_PRESS.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, CVD_REACTOR.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, VERNEUIL_FURNACE.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, LAPIDARY_BENCH.type().get());
     }
 
     public static List<ItemStack> tabItems() {
@@ -141,6 +156,8 @@ public final class Gemworks {
             FLAWLESS_LAB_ROUGH_DIAMOND.toStack(), DIAMOND_SANDPAPER.toStack(), HPHT_PRESS.stack(), CVD_REACTOR.stack(),
             KAOLIN.toStack(), ALUMINIUM_HYDROXIDE.toStack(), ALUMINA.toStack(), VERNEUIL_FURNACE.stack()));
         out.addAll(LabGems.tabItems());
+        out.add(LAPIDARY_BENCH.stack());
+        out.addAll(GemUses.tabItems());
         return out;
     }
 }
