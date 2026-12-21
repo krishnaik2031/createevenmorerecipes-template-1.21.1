@@ -18,7 +18,9 @@ public enum BuffChannel {
     BYPRODUCT(72_000, false, ChatFormatting.GREEN),
     GOVERNOR(400, false, ChatFormatting.BLUE),
     /** Nature update: work rate of the farming area machines (jobs per pass). */
-    FERTILE(72_000, false, ChatFormatting.GOLD);
+    FERTILE(72_000, false, ChatFormatting.GOLD),
+    /** Booster Fluids update: the Hyper channel (speed that lifts the hard ceiling past 6; only Booster Injectors give it). */
+    HYPER(36_000, false, ChatFormatting.DARK_AQUA);
 
     public static final BuffChannel[] VALUES = values();
 
