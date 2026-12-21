@@ -198,6 +198,18 @@
     "createevenmorerecipes:frosted_cobble_stairs",
     "createevenmorerecipes:permafrost_stairs",
     "createevenmorerecipes:rime_brick_stairs",
-    "createevenmorerecipes:glacial_brick_stairs"
+    "createevenmorerecipes:glacial_brick_stairs",
+    "createevenmorerecipes:straw_bale_stairs",
+    "createevenmorerecipes:fodder_bale_stairs",
+    "createevenmorerecipes:cob_stairs",
+    "createevenmorerecipes:wattle_and_daub_stairs",
+    "createevenmorerecipes:terracotta_mosaic_stairs",
+    "createevenmorerecipes:ceramic_mosaic_stairs",
+    "createevenmorerecipes:smalti_mosaic_stairs",
+    "createevenmorerecipes:harlequin_mosaic_stairs",
+    "createevenmorerecipes:mortared_bricks_stairs",
+    "createevenmorerecipes:mortared_stone_stairs",
+    "createevenmorerecipes:riveted_plate_stairs",
+    "createevenmorerecipes:boiler_plate_stairs"
   ]
 }

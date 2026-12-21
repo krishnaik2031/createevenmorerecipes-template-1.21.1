@@ -164,6 +164,18 @@
     "createevenmorerecipes:ashlar_brick_slab",
     "createevenmorerecipes:circuit_panel_slab",
     "createevenmorerecipes:mine_timber_slab",
-    "createevenmorerecipes:clay_roof_tile_slab"
+    "createevenmorerecipes:clay_roof_tile_slab",
+    "createevenmorerecipes:straw_bale_slab",
+    "createevenmorerecipes:fodder_bale_slab",
+    "createevenmorerecipes:cob_slab",
+    "createevenmorerecipes:wattle_and_daub_slab",
+    "createevenmorerecipes:terracotta_mosaic_slab",
+    "createevenmorerecipes:ceramic_mosaic_slab",
+    "createevenmorerecipes:smalti_mosaic_slab",
+    "createevenmorerecipes:harlequin_mosaic_slab",
+    "createevenmorerecipes:mortared_bricks_slab",
+    "createevenmorerecipes:mortared_stone_slab",
+    "createevenmorerecipes:riveted_plate_slab",
+    "createevenmorerecipes:boiler_plate_slab"
   ]
 }
