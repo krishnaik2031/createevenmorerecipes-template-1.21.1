@@ -42,6 +42,10 @@ public final class TrolleyInfo {
         add(reg, Trolleys.BEARING_UPGRADE.get(), "trolley_bearing");
         add(reg, Trolleys.RACK_UPGRADE.get(), "trolley_rack");
         add(reg, Trolleys.LOCK_UPGRADE.get(), "trolley_lock");
+        add(reg, Trolleys.ROUTE_CARD.get(), "route_card");
+        add(reg, Trolleys.WAYPOINT_ITEM.get(), "waypoint_post");
+        add(reg, Trolleys.TIMETABLE_ITEM.get(), "timetable_depot");
+        add(reg, Trolleys.CALL_BUTTON_ITEM.get(), "rail_call_button");
         add(reg, TrolleyDecor.GANTRY_SUPPORT_ITEM.get(), "gantry_support");
         add(reg, TrolleyDecor.PLATFORM_CANOPY_ITEM.get(), "platform_canopy");
         add(reg, TrolleyDecor.STATION_SIGN_ITEM.get(), "station_sign");
