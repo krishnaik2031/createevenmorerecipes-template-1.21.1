@@ -176,6 +176,42 @@
     },
     "createevenmorerecipes:thyme": {
       "chance": 0.5
+    },
+    "createevenmorerecipes:lemon_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:lemon_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:lemon": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:orange_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:orange_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:orange": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:olive_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:olive_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:olives": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:peach_sapling": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:peach_leaves": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:peach": {
+      "chance": 0.5
     }
   }
 }

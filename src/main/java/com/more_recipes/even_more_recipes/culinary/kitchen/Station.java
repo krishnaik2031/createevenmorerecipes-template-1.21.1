@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
+import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -40,7 +41,10 @@ public enum Station {
     COCKTAIL_SHAKER("cocktail_shaker", false, 2, MachineLayout.items(3, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.SHAKING, MapColor.COLOR_LIGHT_GRAY),
     SODA_FOUNTAIN("soda_fountain", false, 2, MachineLayout.items(2, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.SODA_DISPENSING, MapColor.COLOR_RED),
     // Bakery chat 1: the Decorating Station takes a frosting (input tank) and up to 4 item entries and makes one cake or topping
-    DECORATING_STATION("decorating_station", false, 2, MachineLayout.items(4, 1).withInputTank(2000), () -> Bakery.CAKE_DECORATING, MapColor.COLOR_PINK);
+    DECORATING_STATION("decorating_station", false, 2, MachineLayout.items(4, 1).withInputTank(2000), () -> Bakery.CAKE_DECORATING, MapColor.COLOR_PINK),
+    // Culinary II chat 2: the Cold Press pours a pressed oil or juice into a 2000 mB output tank, the Culturing Crock takes an optional fluid
+    COLD_PRESS("cold_press", false, 3, MachineLayout.items(3, 1).withInputTank(2000).withOutputTanks(1, 2000), () -> Pressing.COLD_PRESSING, MapColor.COLOR_LIGHT_GREEN),
+    CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW);
 
     public final String id;
     public final boolean heated;
