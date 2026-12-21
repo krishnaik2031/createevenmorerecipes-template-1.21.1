@@ -165,12 +165,15 @@ public final class Pyro {
     }
 
     /** Called from {@code Frontier.init()}: loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.init();
+    }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress and Display Sources. */
     public static void commonSetup() {
         WorkshopMachines.stress(BRIQUETTE_PRESS.block(), PRESS_STRESS, false);
         DisplaySource.BY_BLOCK.add(BRIQUETTE_PRESS.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -178,6 +181,7 @@ public final class Pyro {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ASH_PAN_BE.get(), (pan, side) -> pan.items());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, OPEN_FIRE_BE.get(), (fire, side) -> fire.automation());
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new OilLighterItem.Handler(stack), OIL_LIGHTER);
+        com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -188,6 +192,7 @@ public final class Pyro {
             FIRELOG, PITCH_BRAND, COAL_BRICK, FUEL_PELLET, SOOT, FIRE_PIT_ITEM, BONFIRE_ITEM, FIREPLACE_ITEM, MANTEL_ITEM, FLUE_PIPE_ITEM,
             PITCH_TORCH_ITEM, OIL_SCONCE_ITEM, HAND_WARMER))
             items.add(item.toStack());
+        items.addAll(com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.tabItems());
         return items;
     }
 }
