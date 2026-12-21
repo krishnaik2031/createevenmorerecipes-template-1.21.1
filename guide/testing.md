@@ -19,7 +19,7 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 (`python3 tools/check_<name>.py`, same options). Each module docstring lists its rules.
 
 **Iterate cheap, finish full.** The full run is about 40 s (the `generated` check reruns 229 generators in a throwaway copy)
-and prints every long-standing warning. While working use `check_all.py --fast --changed --no-warn` (about 7 s) or `--checks recipes,lang`;
+and prints every long-standing warning. A full run (no `--fast`, `--changed`, `--checks`, `--only`) takes 3-4 min, ends with a `CHECK_ALL: PASS/FAIL` line and, on a pass, writes a stamp (`tools/tree_stamp.py`) that `tools/finish_merge.sh` requires for the exact code it merges (exit 8 without it). While working use `check_all.py --fast --changed --no-warn` (about 7 s) or `--checks recipes,lang`;
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
 `tools/guide_find.py` and `tools/guide_section.py` (several section titles per call) do the same for the guides. `tools/ctx.py <names>` runs `guide_find`, `reg_find`, `which_gen`, `lang_find` and `java_outline` in one call (plus `--head GUIDE`, `--section GUIDE=Title,Title`, `--class X`): the first call of a task. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
