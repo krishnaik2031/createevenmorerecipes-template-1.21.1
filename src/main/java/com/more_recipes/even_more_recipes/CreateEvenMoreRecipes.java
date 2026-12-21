@@ -669,6 +669,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.cryosteel.Cryosteel.init();
         // Deep Freeze: the Chilled / Frozen / Ice Mechanisms (the cold gate)
         com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.init();
+        com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.register(modEventBus);
         com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
@@ -850,6 +851,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.infrastructure.Infrastructure.commonSetup();
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
             com.more_recipes.even_more_recipes.fluids.FluidExpansion.commonSetup();
+            com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorks.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorksB.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorksC.commonSetup();
@@ -982,6 +984,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.gemworks.Gemworks.registerCapabilities(event); // Gemworks
         com.more_recipes.even_more_recipes.quartz.ender.Ender.registerCapabilities(event); // Q9 Ender
         com.more_recipes.even_more_recipes.fluids.FluidExpansion.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorksB.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorksC.registerCapabilities(event);
