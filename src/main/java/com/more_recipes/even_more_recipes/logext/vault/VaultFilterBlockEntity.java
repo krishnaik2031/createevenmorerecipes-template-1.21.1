@@ -27,9 +27,20 @@ public class VaultFilterBlockEntity extends VaultExtBlockEntity {
 
     /** The value box sits on the plate's outer face. */
     public static class PlateSlot extends ValueBoxTransform.Sided {
+        private final double y;
+
+        public PlateSlot() {
+            this(8);
+        }
+
+        /** A box higher or lower on the plate (a plate with two boxes: a filter and a number). */
+        public PlateSlot(double y) {
+            this.y = y;
+        }
+
         @Override
         protected Vec3 getSouthLocation() {
-            return VecHelper.voxelSpace(8, 8, 2.5);
+            return VecHelper.voxelSpace(8, y, 2.5);
         }
 
         @Override

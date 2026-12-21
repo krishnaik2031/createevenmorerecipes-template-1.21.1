@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A Logistics Extension on a Factory Gauge block (also this mod's Advanced and Parallel gauges, which are Create's gauge block
  * with a tier on each panel). It registers with the block's {@link GaugeExt} and acts on every active panel of the block.
  */
-public abstract class GaugeExtBlockEntity extends LogExtBlockEntity {
+public abstract class GaugeExtBlockEntity extends LogExtBlockEntity implements GaugeExtPart {
 
     protected GaugeExtBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state, LogExtKind.GAUGE);
@@ -62,9 +62,15 @@ public abstract class GaugeExtBlockEntity extends LogExtBlockEntity {
 
     protected void detached(FactoryPanelBlockEntity gauge) {}
 
-    /** True while this extension holds the gauge's requests back (Gauge Gate). */
+    /** True while this extension holds the gauge's requests back (Gauge Gate); the whole gauge block. */
     public boolean closes() {
         return false;
+    }
+
+    /** Per panel: by default the same answer for every panel ({@link #closes()}); the Gauge Guard looks at one panel. */
+    @Override
+    public boolean closes(FactoryPanelBehaviour panel) {
+        return closes();
     }
 
     /** Ticks between stock checks while the gauge is satisfied (Gauge Eco); 0 = no change. */
