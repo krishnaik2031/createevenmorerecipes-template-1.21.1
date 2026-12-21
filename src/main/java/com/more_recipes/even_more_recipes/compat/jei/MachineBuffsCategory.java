@@ -55,7 +55,7 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
         "compressed_cutting_fluid_nozzle", "oxygen_lance", "compressed_oxygen_lance", "overdrive_coil", "service_bay", "compressed_service_bay", "maintenance_kit",
         "service_gauge", "maintenance_tablet", "supercompressed_drip_oiler", "supercompressed_coolant_jacket",
         "supercompressed_cutting_fluid_nozzle", "supercompressed_oxygen_lance", "supercompressed_service_bay",
-        "booster_injector", "compressed_booster_injector", "afterburner", "booster_cell");
+        "booster_injector", "compressed_booster_injector", "afterburner", "booster_cell", "booster_bay");
 
     private static final String KEY = "createevenmorerecipes.maintenance.jei.";
 
