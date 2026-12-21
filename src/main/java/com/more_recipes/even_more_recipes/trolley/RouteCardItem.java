@@ -16,7 +16,8 @@ import net.minecraft.world.level.Level;
 
 /**
  * A Route Card: a list of up to {@value RouteData#MAX_STOPS} stops. Sneak + use on a station, depot, buffer or Waypoint
- * Post adds it as the next stop; use in the air switches Loop / One way; sneak + use in the air clears the card. A card
+ * Post adds it as the next stop; use (no sneaking) on a stop that is already on the card cycles that stop's condition
+ * ({@link StopConditions}); use in the air switches Loop / One way; sneak + use in the air clears the card. A card
  * is put on a trolley at an anvil ({@link TrolleyUpgradeEvents}) or into a Timetable Depot.
  */
 public class RouteCardItem extends Item {
@@ -29,9 +30,10 @@ public class RouteCardItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         Level level = context.getLevel();
-        if (player == null || !player.isShiftKeyDown() || !(level.getBlockEntity(context.getClickedPos()) instanceof RailPartBlockEntity part)
-            || !part.isStop())
+        if (player == null || !(level.getBlockEntity(context.getClickedPos()) instanceof RailPartBlockEntity part) || !part.isStop())
             return InteractionResult.PASS;
+        if (!player.isShiftKeyDown())
+            return cycleCondition(context, player, level);
         if (level.isClientSide)
             return InteractionResult.SUCCESS;
         ItemStack stack = context.getItemInHand();
@@ -51,6 +53,29 @@ public class RouteCardItem extends Item {
             player.displayClientMessage(Component.translatable("createevenmorerecipes.trolley.route.added", updated.stops().size(),
                 RouteCards.describe(stop)), true);
         }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Use on a stop that is on the card: its condition moves on one step (see {@link StopConditions}). */
+    private static InteractionResult cycleCondition(UseOnContext context, Player player, Level level) {
+        ItemStack stack = context.getItemInHand();
+        RouteData data = RouteCards.dataOf(stack);
+        int found = -1;
+        for (int i = data.stops().size() - 1; i >= 0 && found < 0; i--)
+            if (data.stops().get(i).pos().equals(context.getClickedPos()))
+                found = i;
+        if (found < 0)
+            return InteractionResult.PASS;
+        if (level.isClientSide)
+            return InteractionResult.SUCCESS;
+        RouteData.Stop stop = StopConditions.cycle(data.stops().get(found));
+        ItemStack target = stack.getCount() > 1 ? stack.split(1) : stack;
+        target.set(Trolleys.ROUTE.get(), data.withStopAt(found, stop));
+        if (target != stack && !player.getInventory().add(target))
+            player.drop(target, false);
+        Component condition = StopConditions.describe(stop);
+        player.displayClientMessage(Component.translatable("createevenmorerecipes.trolley.route.condition", found + 1,
+            condition == null ? Component.translatable("createevenmorerecipes.trolley.cond.none") : condition), true);
         return InteractionResult.SUCCESS;
     }
 

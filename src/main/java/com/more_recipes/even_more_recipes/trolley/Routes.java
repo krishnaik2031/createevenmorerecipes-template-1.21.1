@@ -31,12 +31,17 @@ public final class Routes {
         return data.next().pos().equals(pos) ? 1 : -1;
     }
 
-    /** Called when a trolley arrives at {@code pos}: when this was its next stop, the route moves on (and ends after the last stop unless it loops). */
-    public static void arrived(ItemStack trolley, BlockPos pos) {
+    /**
+     * Called when a trolley arrives at {@code pos}: when this was its next stop, the route moves on (and ends after the last
+     * stop unless it loops). Returns that stop (its condition is the station's to enforce), else null.
+     */
+    public static RouteData.Stop arrived(ItemStack trolley, BlockPos pos) {
         RouteData data = of(trolley);
         if (data == null || data.isEmpty() || !data.next().pos().equals(pos))
-            return;
+            return null;
+        RouteData.Stop reached = data.next();
         set(trolley, data.advanced());
+        return reached;
     }
 
     /** Sets (or, with null / an empty route, removes) the route of a trolley. */
