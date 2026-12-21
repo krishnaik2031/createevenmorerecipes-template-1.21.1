@@ -103,7 +103,8 @@ public final class GrandMultiblocks {
         "biorefinery_casing",
         "semiconductor_casing",
         "float_glass_casing",
-        "food_factory_casing"
+        "food_factory_casing",
+        "dairy_plant_casing"
     };
 
     static {

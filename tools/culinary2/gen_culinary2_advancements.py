@@ -79,6 +79,15 @@ TREE = [
     ("balanced_diet", "food_journal", "balanced", "balanced_diet", "goal", "A Balanced Plate",
      "Eat from four food groups within your last eight foods to get Balanced Diet"),
     ("feast_hall", "feast_table", "all", [f[0] for f in FEASTS], "challenge", "Feast Hall", "Hold all six Feasts at once"),
+    # Chat 6: Industrial Kitchen
+    ("dairy_cannery_plant", "root", "place", "dairy_cannery_plant_controller", "goal", "Industrial Dairy",
+     "Build a Dairy & Cannery Plant: a Steel Grand Multiblock that scales up cheese, culturing, canning, pickling and pressing"),
+    ("compressed_kitchen", "butchers_block", "place", ["compressed_" + n for n in ("cold_press", "culturing_crock", "butchers_block", "sausage_stuffer", "bbq_smoker", "wok_station", "soup_pot", "griddle", "tortilla_press", "tandoor_oven", "sushi_counter", "sandwich_station", "steamer")],
+     "task", "Twice the Kitchen", "Place a Compressed twin of a Culinary II kitchen machine"),
+    ("dishwasher", "feast_table", "place", "dishwasher", "task", "Clean Plate Club", "Place a Dishwasher: it washes the Dirty Plates left by plated meals into Dinner Plates"),
+    ("refrigerator", "root", "place", "refrigerator", "task", "Cold Storage", "Place a Refrigerator: it keeps 27 stacks of food, but only takes them while a Cold Plate chills it"),
+    ("kitchen_decor_ii", "refrigerator", "own", ["range_hood", "stove", "prep_counter", "hanging_pot_rack"], "task", "Pro Kitchen",
+     "Craft a Range Hood, Stove, Prep Counter or Hanging Pot Rack"),
 ]
 
 

@@ -54,6 +54,7 @@ WALLS = {
     "semiconductor_casing": ((214, 222, 232), (126, 140, 160), "panel"),
     "float_glass_casing": ((178, 214, 214), (88, 128, 132), "panel"),
     "food_factory_casing": ((236, 232, 218), (150, 140, 120), "panel"),
+    "dairy_plant_casing": ((206, 226, 236), (112, 142, 160), "rivet"),
 }
 
 HATCH_ROLES = [
@@ -166,6 +167,9 @@ MULTIBLOCKS = [
     # Culinary chat 5: the kitchen's baking, frying, noodle, confectionery and drink machines in one big heated, shaft-driven batch
     ("food_factory", "Food Factory", "steel", 5, 4, 5, "food_factory_casing",
      "Heated, shaft-driven kitchen hall that bakes, fries, proofs, presses noodles, cooks sweets and steeps drinks in bulk: the same recipes and ratios as the single kitchen machines, up to four times a batch."),
+    # Culinary II chat 6: the larder (cheese, pickles, cans) and the pressing / culturing stations in bulk
+    ("dairy_cannery_plant", "Dairy & Cannery Plant", "steel", 5, 4, 5, "dairy_plant_casing",
+     "Heated, shaft-driven plant that ages cheese and cured meats, cultures soy foods, pickles, cans and cold-presses oils and juices in bulk: the same recipes and ratios as the single machines, up to four times a batch."),
 ]
 
 TIER_COLORS = {
@@ -430,6 +434,7 @@ def gen_crafting_recipes():
         "semiconductor_casing": (["TQ", "QT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "Q": {"item": "minecraft:smooth_quartz"}}, 4),
         "float_glass_casing": (["SG", "GS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "G": {"item": "minecraft:glass"}}, 4),
         "food_factory_casing": (["ST", "TS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "T": {"item": "minecraft:white_terracotta"}}, 4),
+        "dairy_plant_casing": (["ST", "TS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "T": {"item": "minecraft:light_blue_terracotta"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -922,6 +927,24 @@ def gen_processing_recipes():
             ("tea_pressing/culinary/green_tea", 4), ("tea_pressing/culinary/hot_chocolate", 3)):
         name = src.split("/")[-1]
         scaled_copy("food_factory", src, name + "_bulk", factor)
+
+    # Dairy & Cannery Plant (Culinary II chat 6): the same copy of the single machines' recipes (cheese cave, culturing crock, pickling crock,
+    # canning line, cold press). 3 item entries -> x3 (9 items), 2 -> x4, 1 -> x4; nothing is multiplied, the Plant only saves runs.
+    for src, factor in (
+            [("cheese_aging/culinary/" + n, 4 if n in ("aged_cheddar", "cured_ham", "gouda", "pepper_jack") else 3)
+             for n in ("aged_cheddar", "blue_cheese", "cured_ham", "garlic_herb_cheese", "gouda", "pepper_jack", "salami")]
+            + [("culturing/culinary2/" + n, 4 if n == "tofu" else 3)
+               for n in ("miso", "natto", "rice_vinegar", "soy_sauce", "tempeh", "tofu")]
+            + [("canning/culinary/" + n, 3) for n in ("canned_chili", "canned_corn", "canned_fish", "canned_fruit",
+                                                      "canned_tomato_soup", "canned_tomatoes")]
+            + [("canning/culinary2/canned_peaches", 3)]
+            + [("pickling/culinary/" + n, 3) for n in ("kimchi", "pickled_carrots", "pickled_herring", "pickled_onions",
+                                                       "pickled_peppers", "pickles", "sauerkraut")]
+            + [("pickling/culinary2/" + n, 3) for n in ("pickled_ginger", "pickled_olives", "preserved_lemon")]
+            + [("cold_pressing/culinary2/" + n, 3) for n in ("lemon_juice", "olive_oil", "orange_juice", "peach_juice", "sesame_oil",
+                                                              "soy_milk")]):
+        name = src.split("/")[-1]
+        scaled_copy("dairy_cannery_plant", src, name + "_bulk", factor)
 
 
 def gen_advancements():

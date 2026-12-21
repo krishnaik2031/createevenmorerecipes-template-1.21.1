@@ -18,14 +18,25 @@ public class PantryCabinetBlockEntity extends BlockEntity implements MenuProvide
 
     public static final int SLOTS = 36;
 
-    private final Pantry.FoodHandler inv = new Pantry.FoodHandler(SLOTS, 64, () -> {
-        setChanged();
-        if (level != null)
-            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-    });
+    private final Pantry.FoodHandler inv;
 
     public PantryCabinetBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        this(type, pos, state, SLOTS);
+    }
+
+    /** A cabinet of another size (the Culinary II Refrigerator has 27 slots). */
+    protected PantryCabinetBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slots) {
         super(type, pos, state);
+        inv = new Pantry.FoodHandler(slots, 64, () -> {
+            setChanged();
+            if (level != null)
+                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        }, this::acceptsInput);
+    }
+
+    /** False while nothing may be put in (a subclass condition; taking out always works). */
+    protected boolean acceptsInput() {
+        return true;
     }
 
     public IItemHandler handler() {
@@ -34,7 +45,7 @@ public class PantryCabinetBlockEntity extends BlockEntity implements MenuProvide
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.createevenmorerecipes.pantry_cabinet");
+        return Component.translatable(getBlockState().getBlock().getDescriptionId());
     }
 
     @Override

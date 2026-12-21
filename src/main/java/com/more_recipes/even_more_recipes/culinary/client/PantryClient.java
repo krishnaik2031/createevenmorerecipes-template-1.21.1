@@ -35,6 +35,7 @@ public final class PantryClient {
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(Pantry.PANTRY_CABINET_MENU.get(), PantryScreen::new);
+        event.register(com.more_recipes.even_more_recipes.culinary2.industrial.Industrial.REFRIGERATOR_MENU.get(), PantryScreen::new); // Culinary II chat 6
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -47,9 +48,9 @@ public final class PantryClient {
         public PantryScreen(PantryCabinetMenu menu, Inventory inventory, Component title) {
             super(menu, inventory, title);
             imageWidth = PantryCabinetMenu.WIDTH;
-            imageHeight = PantryCabinetMenu.HEIGHT;
+            imageHeight = menu.height();
             titleLabelY = 6;
-            inventoryLabelY = PantryCabinetMenu.INV_Y - 11;
+            inventoryLabelY = menu.invY() - 11;
         }
 
         @Override
