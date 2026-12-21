@@ -15,7 +15,8 @@ import gemworks_table as T  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MOD = T.MOD
-BLOCKS = ("graphite_block", "hpht_press", "cvd_reactor", "verneuil_furnace") + tuple(g + "_block" for g in T.GEMS)
+BLOCKS = ("graphite_block", "hpht_press", "cvd_reactor", "verneuil_furnace", "lapidary_bench") + tuple(
+    g + "_block" for g in T.GEMS) + T.LAMP_BLOCKS + T.GLASS_BLOCKS
 
 
 def new_gem_tips(tip):
@@ -86,6 +87,64 @@ def new_gem_info(lang, info):
                                        % (T.VERNEUIL_ALUMINA, T.VERNEUIL_TIME, round(T.VERNEUIL_FLAWLESS_CHANCE * 100)))
 
 
+def uses_tips(tip):
+    """Chat 3: tooltips of the Lapidary Bench, the cuts, lamps, glass, lenses and kits."""
+    tip("lapidary_bench", "Cuts a gem against a grinding wheel into a _Cabochon_, a _Brilliant_ or a _Flawless Brilliant_, one for one.",
+        "block", [
+            ("When powered from the top",
+             "Runs at _%d RPM_ or more for _%d SU_ per RPM. It needs no heater." % (T.LAPIDARY_MIN_RPM, T.LAPIDARY_STRESS)),
+            ("When it is fed",
+             "Funnels and chutes put a _gem_ and _Industrial Diamond Grit_ in and take the cut stones out. The grit is used up; "
+             "a cut never gives more than the one gem it came from."),
+        ])
+    for g in T.CUT_GEMS:
+        n = T.CUT_GEM_NAMES[g]
+        tip(g + "_cabochon", "A smooth domed _%s_, cut at the _Lapidary Bench_. Craft _%s Glass_ from it." % (n, n))
+        tip(g + "_brilliant", "A faceted _%s_, cut at the _Lapidary Bench_. Craft a _%s Lamp_ from it, or cut it further." % (n, n))
+        tip(g + "_flawless_brilliant", "A _%s Brilliant_ re-cut to perfection. The _Optics Bench_ grinds it into a lens." % n)
+        tip(g + "_lamp", "A glowing _%s_ lamp. It needs no power." % n, "block")
+        tip(g + "_glass", "Tinted, see-through _%s_ glass." % n, "block")
+    for g in T.LENS_GEMS:
+        n = T.CUT_GEM_NAMES[g]
+        speed, stress = T.LENS_KITS[g]
+        tip(g + "_lens", "A _%s_ lens, ground in the _Optics Bench_. It makes a _%s Lens Kit_." % (n, n))
+        tip(g + "_lens_kit", "A Machine Upgrade: right-click a Workshop machine to fit it (one lens per machine). "
+            "_%s_ speed, _%s_ stress." % (pct(speed), pct(stress)))
+
+
+def pct(factor):
+    return "x%s" % ("%.2f" % factor).rstrip("0").rstrip(".")
+
+
+def uses_info(lang, info):
+    """Chat 3: JEI info pages, numbers read from the table."""
+    lang[info + "lapidary_bench"] = ("The Lapidary Bench is turned from above (%d RPM or more, %d SU per RPM) and needs no heater. "
+                                     "A gem and %d grit make a Cabochon (%d ticks at 16 RPM), a gem and %d grit a Brilliant (%d), a "
+                                     "Brilliant and %d grit a Flawless Brilliant (%d). Every cut is one for one: it never gives more "
+                                     "than the gem it took. The grit is used up." % (
+                                         T.LAPIDARY_MIN_RPM, T.LAPIDARY_STRESS, T.CABOCHON_GRIT, T.CABOCHON_TIME, T.BRILLIANT_GRIT,
+                                         T.BRILLIANT_TIME, T.FLAWLESS_GRIT, T.FLAWLESS_TIME))
+    lang[info + "cabochon"] = ("A Cabochon is cut at the Lapidary Bench from a gem and %d grit (%d ticks at 16 RPM). Surround one with "
+                               "%d Glass to craft %d Gem Glass." % (T.CABOCHON_GRIT, T.CABOCHON_TIME, 8, T.GLASS_PER_CRAFT))
+    lang[info + "brilliant"] = ("A Brilliant is cut at the Lapidary Bench from a gem and %d grit (%d ticks at 16 RPM). A Brilliant and a "
+                                "Glowstone craft %d Gem Lamps; re-cut with %d grit it becomes a Flawless Brilliant."
+                                % (T.BRILLIANT_GRIT, T.BRILLIANT_TIME, T.LAMP_PER_CRAFT, T.FLAWLESS_GRIT))
+    lang[info + "flawless_brilliant"] = ("A Flawless Brilliant is a Brilliant re-cut with %d grit (%d ticks at 16 RPM). In the Optics Bench "
+                                         "it and an Optic Lens, in %d mB of Molten Glass, grind a Ruby, Sapphire, Topaz or Diamond Lens."
+                                         % (T.FLAWLESS_GRIT, T.FLAWLESS_TIME, T.LENS_GLASS_MB))
+    lang[info + "gem_lamp"] = ("A Gem Lamp shines at light level %d and needs no power. A Brilliant and a Glowstone craft %d lamps."
+                               % (T.LAMP_LIGHT, T.LAMP_PER_CRAFT))
+    lang[info + "gem_glass"] = ("Gem Glass is tinted see-through glass: 8 Glass round a Cabochon craft %d." % T.GLASS_PER_CRAFT)
+    lang[info + "gem_lens"] = ("A gem lens is ground in the Optics Bench from a Flawless Brilliant, an Optic Lens and %d mB of Molten Glass "
+                               "(%d ticks). Four of them make a Lens Kit. A Sapphire Lens and glass also coat %d Precision Lenses, and a "
+                               "Ruby Lens in the Photonics Bench makes %d Laser Diodes in place of an Optic Lens." % (
+                                   T.LENS_GLASS_MB, T.LENS_TIME, T.PRECISION_LENS_OUT, T.RUBY_LASER_OUT))
+    lang["createevenmorerecipes.info.hardware.upgrade.lens"] = (
+        "A Lens Kit is fitted by right-clicking a Workshop machine; a machine takes one lens, which uses the same slot as a bearing "
+        "or gearset (a Compressed machine has two). Ruby: %s speed, %s stress. Sapphire: %s speed, %s stress. Topaz: %s speed, %s "
+        "stress. Diamond: %s speed, %s stress." % tuple(pct(x) for g in ("ruby", "sapphire", "topaz", "diamond") for x in T.LENS_KITS[g]))
+
+
 def build():
     lang = {}
     for ident, name in T.NAMES.items():
@@ -129,7 +188,9 @@ def build():
     ])
 
     new_gem_tips(tip)
+    uses_tips(tip)
 
+    lang["createevenmorerecipes.recipe.faceting"] = "Faceting"
     lang["createevenmorerecipes.recipe.flame_fusion"] = "Flame Fusion"
     lang["createevenmorerecipes.recipe.hpht_pressing"] = "HPHT Pressing"
     lang["createevenmorerecipes.recipe.cvd_growing"] = "CVD Growing"
@@ -161,6 +222,7 @@ def build():
                                   "now and then a Flawless one. Mix the gas from %d mB of Liquid Methane and %d mB of Liquid Hydrogen "
                                   "(1,000 mB)." % (T.CVD_GAS_MB, T.CVD_TIME, T.FEED_GAS_METHANE_MB, T.FEED_GAS_HYDROGEN_MB))
     new_gem_info(lang, info)
+    uses_info(lang, info)
     # Lang text goes through String.format: a literal percent sign is written %%.
     return {k: v.replace("%", "%%") for k, v in lang.items()}
 

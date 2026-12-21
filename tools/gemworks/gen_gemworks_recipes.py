@@ -3,7 +3,7 @@
 
 Usage (from the repo root): python3 tools/gemworks/gen_gemworks_recipes.py
 
-Owns (deletes and rewrites) recipe/{compacting,mixing,crafting,hpht_pressing,cvd_growing,sandpaper_polishing}/gemworks/.
+Owns (deletes and rewrites) recipe/<each type of DIRS>/gemworks/.
 Numbers come from tools/gemworks/gemworks_table.py. A rerun leaves `git status` clean. Exits 1 on a rule violation:
   (a) a lab item (graphite, grit, seed plate, lab rough gems, Diamond Sandpaper) is only ever made by a recipe in a
       gemworks/ directory;
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 MOD = T.MOD
 DIRS = ("compacting", "mixing", "crafting", "hpht_pressing", "cvd_growing", "sandpaper_polishing",
-        "milling", "blasting", "flame_fusion", "autoclaving")
+        "milling", "blasting", "flame_fusion", "autoclaving", "faceting", "optics_grinding", "photonic_assembly")
 
 
 def item(name):
@@ -109,6 +109,7 @@ def build():
            "result": {"count": 1, "id": MOD + ":diamond_sandpaper"}})
 
     build_new_gems()
+    build_uses()
 
     # ---- Machines ------------------------------------------------------------------------------------------------
     write("crafting/gemworks/hpht_press.json",
@@ -190,6 +191,54 @@ def build_new_gems():
                  MOD + ":verneuil_furnace"))
 
 
+def cut_source(gem):
+    """The ingredient of a gem at the Lapidary Bench: the common tag for vanilla gems, the item for the lab gems."""
+    return {"tag": T.CUT_GEM_TAG[gem]} if gem in T.VANILLA_CUT_GEMS else item(gem)
+
+
+def build_uses():
+    """Chat 3: Lapidary Bench cuts, gem lamps and glass, gem lenses (Optics Bench), lens kits, optics tie-ins, the Bench."""
+    grit = item("industrial_diamond_grit")
+    for gem in T.CUT_GEMS:
+        write("faceting/gemworks/%s_cabochon.json" % gem,
+              {"type": MOD + ":faceting", "processing_time": T.CABOCHON_TIME,
+               "ingredients": [cut_source(gem)] + repeated(grit, T.CABOCHON_GRIT), "results": [result(gem + "_cabochon")]})
+        write("faceting/gemworks/%s_brilliant.json" % gem,
+              {"type": MOD + ":faceting", "processing_time": T.BRILLIANT_TIME,
+               "ingredients": [cut_source(gem)] + repeated(grit, T.BRILLIANT_GRIT), "results": [result(gem + "_brilliant")]})
+        write("faceting/gemworks/%s_flawless_brilliant.json" % gem,
+              {"type": MOD + ":faceting", "processing_time": T.FLAWLESS_TIME,
+               "ingredients": [item(gem + "_brilliant")] + repeated(grit, T.FLAWLESS_GRIT),
+               "results": [result(gem + "_flawless_brilliant")]})
+        write("crafting/gemworks/%s_lamp.json" % gem,
+              {"type": "minecraft:crafting_shapeless", "category": "building",
+               "ingredients": [item(gem + "_brilliant"), item("minecraft:glowstone")],
+               "result": {"count": T.LAMP_PER_CRAFT, "id": "%s:%s_lamp" % (MOD, gem)}})
+        write("crafting/gemworks/%s_glass.json" % gem,
+              shaped(["GGG", "GCG", "GGG"], {"G": item("minecraft:glass"), "C": item(gem + "_cabochon")},
+                     "%s:%s_glass" % (MOD, gem), T.GLASS_PER_CRAFT))
+    glass = fluid("molten_glass", T.LENS_GLASS_MB)
+    for gem in T.LENS_GEMS:
+        write("optics_grinding/gemworks/%s_lens.json" % gem,
+              {"type": MOD + ":optics_grinding", "processing_time": T.LENS_TIME,
+               "ingredients": [item(gem + "_flawless_brilliant"), item("optic_lens"), glass],
+               "results": [result(gem + "_lens")]})
+        write("crafting/gemworks/%s_lens_kit.json" % gem,
+              shaped(["BLB", "BMB", " B "], {"B": item("create:brass_sheet"), "L": item(gem + "_lens"),
+                                             "M": item("create:precision_mechanism")}, "%s:%s_lens_kit" % (MOD, gem)))
+    # Optics tie-ins: a Sapphire Lens coats Precision Lenses, a Ruby Lens is the heart of a laser diode.
+    write("optics_grinding/gemworks/sapphire_precision_lens.json",
+          {"type": MOD + ":optics_grinding", "processing_time": T.PRECISION_LENS_TIME,
+           "ingredients": [item("sapphire_lens"), glass], "results": [result("precision_lens", T.PRECISION_LENS_OUT)]})
+    write("photonic_assembly/gemworks/ruby_laser_diode.json",
+          {"type": MOD + ":photonic_assembly", "processing_time": T.RUBY_LASER_TIME,
+           "ingredients": [item("led"), item("mirror"), item("mirror"), item("ruby_lens"), item("gold_wire")],
+           "results": [result("laser_diode", T.RUBY_LASER_OUT)]})
+    write("crafting/gemworks/lapidary_bench.json",
+          shaped(["BPB", "GCG", "BBB"], {"B": item("create:brass_sheet"), "P": item("create:precision_mechanism"),
+                                         "G": grit, "C": item("create:brass_casing")}, MOD + ":lapidary_bench"))
+
+
 def results_of(data):
     out = []
     for r in data.get("results", []) or []:
@@ -231,6 +280,8 @@ def check():
         lab_rough |= {MOD + ":lab_rough_" + g, MOD + ":flawless_lab_rough_" + g}
         new_gems |= {MOD + ":" + g, MOD + ":" + g + "_block"}
     gems = lab_rough | new_gems | {"minecraft:diamond", MOD + ":rough_diamond", MOD + ":flawless_rough_diamond"}
+    # Chat 3: a cut stone is a gem too (nothing turns it back into graphite, grit or a seed plate), and every cut is 1:1.
+    gems |= {MOD + ":" + i for i in T.CUT_ITEMS}
     grit_like = {MOD + ":graphite", MOD + ":graphite_block", MOD + ":industrial_diamond_grit", MOD + ":diamond_seed_plate"}
     # The alumina line and the dopants are feed, never a product of a gem.
     grit_like |= {MOD + ":" + i for i in ("kaolin", "aluminium_hydroxide", "alumina")} | {MOD + ":%s_dopant" % g for g in T.DOPANT_GEMS}
@@ -244,6 +295,10 @@ def check():
         mine = "/gemworks/" in "/" + rel
         res = results_of(data)
         ing = set(ingredients_of(data))
+        if data.get("type") == MOD + ":faceting":
+            for r in data.get("results", []):
+                if r.get("count", 1) != 1:
+                    errors.append("%s: a faceting cut must be 1:1, not %s" % (rel, r.get("count")))
         for r in res:
             if r in lab and not mine:
                 errors.append("%s: makes the lab item %s outside a gemworks/ directory" % (rel, r))

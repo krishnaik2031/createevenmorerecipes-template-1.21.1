@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.compat.jei;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.gemworks.GemworksCategory;
+import com.more_recipes.even_more_recipes.gemworks.GemUses;
 import com.more_recipes.even_more_recipes.gemworks.Gemworks;
 import com.more_recipes.even_more_recipes.gemworks.LabGems;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -27,6 +28,8 @@ public final class GemworksJEI {
         categories.add(GemworksCategory.cvd());
         // Chat 2 New Gems
         categories.add(GemworksCategory.verneuil());
+        // Chat 3 Lapidary and Uses
+        categories.add(GemworksCategory.lapidary());
     }
 
     /** Info pages and extra recipes. */
@@ -51,6 +54,19 @@ public final class GemworksJEI {
             info(registration, LabGems.FLAWLESS.get(id).toStack(), "rough_" + id);
             info(registration, LabGems.CUT.get(id).toStack(), "gem_" + id);
             info(registration, LabGems.BLOCK_ITEM.get(id).toStack(), "gem_" + id);
+        }
+        // Chat 3 Lapidary and Uses
+        for (String id : GemUses.IDS) {
+            info(registration, GemUses.CUTS.get(id + "_cabochon").toStack(), "cabochon");
+            info(registration, GemUses.CUTS.get(id + "_brilliant").toStack(), "brilliant");
+            info(registration, GemUses.CUTS.get(id + "_flawless_brilliant").toStack(), "flawless_brilliant");
+            info(registration, GemUses.LAMP_ITEM.get(id).toStack(), "gem_lamp");
+            info(registration, GemUses.GLASS_ITEM.get(id).toStack(), "gem_glass");
+        }
+        for (String id : GemUses.LENS_IDS) {
+            info(registration, GemUses.LENS.get(id).toStack(), "gem_lens");
+            registration.addItemStackInfo(GemUses.KIT.get(id).toStack(),
+                Component.translatable("createevenmorerecipes.info.hardware.upgrade.lens"));
         }
     }
 
