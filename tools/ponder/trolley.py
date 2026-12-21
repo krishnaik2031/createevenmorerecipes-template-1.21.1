@@ -12,6 +12,18 @@ stations (10x3x5): chest (0,1,2), a Load station (1,1,2) facing west, rails, an 
 signals (11x4x5): Trolley Depot (0,1,2), rail, a Rail Switch (2,1,2) with output north, a branch rail + Buffer north, then
   east: rail, Signal Block (4), Rail Booster (5), Rail Brake (6), Trolley Detector (7), rail (8), Buffer (9).
 sorting_yard (7x3x5): a Sorting Yard (3,1,2) with sorted east, north and west, a rail and a Trolley Depot on all four sides.
+
+Trolley Expansion (scenes in TrolleyExpansionScenes):
+upgrades (12x3x5): Anvil (1,1,2), Trolley Painter (3,1,2), Trolley Display Stand (5,1,2); a Colour Sorter (9,1,2) with
+  painted exits east, north and west, a rail and a Trolley Depot on all four sides (depots at 7, 11, (9,1,0), (9,1,4)).
+routes (9x4x5): Timetable Depot (0,1,2), rails, a Waypoint Post (3,1,2), rails, an unload Loading Station (6,1,2) facing
+  north into a chest (6,1,1) with a Station Bell on top (6,2,2) and a Rail Call Button (6,1,3) on its south face; a
+  filled Route Copier (1,1,4).
+junctions (12x4x6): a line along x at z = 3: Depot (0), rail, Overflow Switch (2), rail, Ratio Switch (4) (each with a
+  rail + Buffer branch north), rail, Fill Detector (6), Cargo Detector (7), Line Monitor (8), Merge Gate (9, second input
+  from a rail + Depot south), rail, Buffer (11).
+tankers (10x3x5): Fluid Tank (0,1,2), Fluid Station (1,1,2) facing west (Load), rails, Fluid Detector (4,1,2), rail, an
+  Addressed Fluid Station (6,1,2) facing north into a Fluid Tank (6,1,1), rail, Trolley Depot (8,1,2).
 """
 
 from gen_ponder_structures import Structure, motor, ours
@@ -96,4 +108,76 @@ def sorting_yard():
     return s
 
 
-STRUCTURES = [overhead_line, stations, signals, sorting_yard]
+def upgrades():
+    s = Structure("trolley/upgrades", 12, 3, 5)
+    s.put(1, 1, 2, "minecraft:anvil", facing="north")
+    s.put(3, 1, 2, ours("trolley_painter"))
+    s.put(5, 1, 2, ours("trolley_display_stand"))
+    put(s, 7, 1, 2, "trolley_depot", "east", auto=False)
+    put(s, 8, 1, 2, "overhead_rail", "west", "east")
+    s.put(9, 1, 2, ours("colour_sorter"), **conn("west", "east", "north", "south"),
+          sorted_north=True, sorted_east=True, sorted_west=True, sorted_south=False, sorted_up=False, sorted_down=False)
+    put(s, 10, 1, 2, "overhead_rail", "west", "east")
+    put(s, 11, 1, 2, "trolley_depot", "west", auto=False)
+    put(s, 9, 1, 1, "overhead_rail", "south", "north")
+    put(s, 9, 1, 0, "trolley_depot", "south", auto=False)
+    put(s, 9, 1, 3, "overhead_rail", "south", "north")
+    put(s, 9, 1, 4, "trolley_depot", "north", auto=False)
+    return s
+
+
+def routes():
+    s = Structure("trolley/routes", 9, 4, 5)
+    put(s, 0, 1, 2, "timetable_depot", "east", auto=False)
+    put(s, 1, 1, 2, "overhead_rail", "west", "east")
+    put(s, 2, 1, 2, "overhead_rail", "west", "east")
+    put(s, 3, 1, 2, "waypoint_post", "west", "east")
+    put(s, 4, 1, 2, "overhead_rail", "west", "east")
+    put(s, 5, 1, 2, "overhead_rail", "west", "east")
+    put(s, 6, 1, 2, "loading_station", "west", facing="north", mode="unload")
+    chest(s, 6, 1, 1, "south")
+    s.put(6, 2, 2, ours("station_bell"), facing="up", powered=False)
+    s.put(6, 1, 3, ours("rail_call_button"), facing="south", powered=False)
+    s.put(1, 1, 4, ours("route_copier"), filled=True)
+    return s
+
+
+def junctions():
+    s = Structure("trolley/junctions", 12, 4, 6)
+    put(s, 0, 1, 3, "trolley_depot", "east", auto=False)
+    put(s, 1, 1, 3, "overhead_rail", "west", "east")
+    put(s, 2, 1, 3, "overflow_switch", "west", "east", "north", output="north", powered=False)
+    put(s, 2, 1, 2, "overhead_rail", "south", "north")
+    put(s, 2, 1, 1, "trolley_buffer", "south", auto=False)
+    put(s, 3, 1, 3, "overhead_rail", "west", "east")
+    put(s, 4, 1, 3, "ratio_switch", "west", "east", "north", output="north", powered=False)
+    put(s, 4, 1, 2, "overhead_rail", "south", "north")
+    put(s, 4, 1, 1, "trolley_buffer", "south", auto=False)
+    put(s, 5, 1, 3, "overhead_rail", "west", "east")
+    put(s, 6, 1, 3, "fill_detector", "west", "east", powered=False, lit=False)
+    put(s, 7, 1, 3, "cargo_detector", "west", "east", powered=False, lit=False)
+    put(s, 8, 1, 3, "line_monitor", "west", "east", powered=False, lit=False)
+    put(s, 9, 1, 3, "merge_gate", "west", "east", "south", powered=False, lit=False)
+    put(s, 9, 1, 4, "overhead_rail", "south", "north")
+    put(s, 9, 1, 5, "trolley_depot", "north", auto=False)
+    put(s, 10, 1, 3, "overhead_rail", "west", "east")
+    put(s, 11, 1, 3, "trolley_buffer", "west", auto=False)
+    return s
+
+
+def tankers():
+    s = Structure("trolley/tankers", 10, 3, 5)
+    s.put(0, 1, 2, "create:fluid_tank", top=True, bottom=True, shape="window")
+    put(s, 1, 1, 2, "fluid_station", "east", facing="west", mode="load")
+    put(s, 2, 1, 2, "overhead_rail", "west", "east")
+    put(s, 3, 1, 2, "overhead_rail", "west", "east")
+    put(s, 4, 1, 2, "fluid_detector", "west", "east", powered=False, lit=False)
+    put(s, 5, 1, 2, "overhead_rail", "west", "east")
+    put(s, 6, 1, 2, "addressed_fluid_station", "west", "east", facing="north", mode="unload")
+    s.put(6, 1, 1, "create:fluid_tank", top=True, bottom=True, shape="window")
+    put(s, 7, 1, 2, "overhead_rail", "west", "east")
+    put(s, 8, 1, 2, "trolley_depot", "west", auto=False)
+    return s
+
+
+STRUCTURES = [overhead_line, stations, signals, sorting_yard, upgrades, routes, junctions, tankers]
