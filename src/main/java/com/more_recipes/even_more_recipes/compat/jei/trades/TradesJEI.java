@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
 import com.more_recipes.even_more_recipes.trades.crafts.Handicrafts;
 import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
+import com.more_recipes.even_more_recipes.trades.fine.Finecraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
@@ -74,6 +75,12 @@ public final class TradesJEI {
         // chat 7: water and rails
         categories.add(GridCategory.create(Waterworks.Filtering.class, Waterworks.FILTERING, Waterworks.SAND_FILTER_BED.block()::get, "filtering"));
         categories.add(GridCategory.create(Waterworks.Boatbuilding.class, Waterworks.BOATBUILDING, Waterworks.BOATWRIGHTS_BENCH.block()::get, "boatbuilding"));
+        // chat 8: precision and music
+        categories.add(GridCategory.create(Finecraft.LensGrinding.class, Finecraft.LENS_GRINDING, Finecraft.LENS_GRINDER.block()::get, "lens_grinding"));
+        categories.add(GridCategory.create(Finecraft.RollPunching.class, Finecraft.ROLL_PUNCHING, Finecraft.ROLL_PUNCH.block()::get, "roll_punching"));
+        categories.add(GridCategory.create(Finecraft.Locksmithing.class, Finecraft.LOCKSMITHING, Finecraft.LOCKSMITHS_BENCH.block()::get, "locksmithing"));
+        categories.add(GridCategory.create(Finecraft.Luthery.class, Finecraft.LUTHERY, Finecraft.LUTHIERS_BENCH.block()::get, "luthery"));
+        categories.add(GridCategory.create(Finecraft.Bookbinding.class, Finecraft.BOOKBINDING, Finecraft.BOOKBINDERS_BENCH.block()::get, "bookbinding"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -195,6 +202,26 @@ public final class TradesJEI {
         info(registration, Waterworks.SHIP_WHEEL_BLOCK.get().asItem().getDefaultInstance(), "water_decor");
         info(registration, Waterworks.LIFEBUOY_BLOCK.get().asItem().getDefaultInstance(), "water_decor");
         info(registration, Waterworks.SHIP_ANCHOR_BLOCK.get().asItem().getDefaultInstance(), "water_decor");
+        // chat 8: precision and music
+        info(registration, Finecraft.LENS_GRINDER.stack(), "lens_grinder");
+        info(registration, Finecraft.ROLL_PUNCH.stack(), "roll_punch");
+        info(registration, Finecraft.LOCKSMITHS_BENCH.stack(), "locksmiths_bench");
+        info(registration, Finecraft.LUTHIERS_BENCH.stack(), "luthiers_bench");
+        info(registration, Finecraft.BOOKBINDERS_BENCH.stack(), "bookbinders_bench");
+        info(registration, Finecraft.BARREL_ORGAN.get().asItem().getDefaultInstance(), "barrel_organ");
+        info(registration, Finecraft.HELIOGRAPH.get().asItem().getDefaultInstance(), "heliograph");
+        info(registration, Finecraft.LOCKED_GATE.get().asItem().getDefaultInstance(), "locked_gate");
+        info(registration, Finecraft.LOUPE.toStack(), "loupe");
+        info(registration, Finecraft.BRASS_MIRROR.toStack(), "brass_mirror");
+        info(registration, Finecraft.BLANK_MUSIC_ROLL.toStack(), "music_rolls");
+        for (var roll : Finecraft.MUSIC_ROLLS)
+            info(registration, roll.toStack(), "music_rolls");
+        info(registration, Finecraft.BRASS_KEY.toStack(), "brass_key");
+        info(registration, Finecraft.PADLOCK.toStack(), "padlock");
+        for (var instrument : List.of(Finecraft.PANPIPES, Finecraft.LUTE, Finecraft.HAND_CHIMES))
+            info(registration, instrument.toStack(), "instruments");
+        info(registration, Finecraft.BOUND_JOURNAL.toStack(), "bound_journal");
+        info(registration, Finecraft.ACCOUNT_LEDGER.toStack(), "account_ledger");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

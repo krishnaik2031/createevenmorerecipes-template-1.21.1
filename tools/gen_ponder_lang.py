@@ -68,6 +68,7 @@ PONDERS = [
     (JAVA / "trolley/ponder", "TrolleyPonderTags.java"),
     (JAVA / "logext/ponder", "LogExtPonderTags.java"),
     (JAVA / "gemworks/ponder", "GemworksPonderTags.java"),
+    (JAVA / "postal/ponder", "PostalPonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
