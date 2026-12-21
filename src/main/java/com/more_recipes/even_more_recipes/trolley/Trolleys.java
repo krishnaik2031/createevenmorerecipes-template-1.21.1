@@ -114,6 +114,8 @@ public final class Trolleys {
         props -> new OverheadRailBlock(props, RailTier.TITANIUM), props(MapColor.COLOR_LIGHT_BLUE, SoundType.NETHERITE_BLOCK));
     public static final DeferredBlock<OverheadRailBlock> BLAZESTEEL_RAIL = BLOCKS.registerBlock("blazesteel_overhead_rail",
         props -> new OverheadRailBlock(props, RailTier.BLAZESTEEL), props(MapColor.COLOR_RED, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<OverheadRailBlock> COMPRESSED_RAIL = BLOCKS.registerBlock("compressed_overhead_rail",
+        props -> new OverheadRailBlock(props, RailTier.COMPRESSED), props(MapColor.COLOR_LIGHT_BLUE, SoundType.NETHERITE_BLOCK));
     public static final DeferredBlock<OverheadRailBlock> CRYOSTEEL_RAIL = BLOCKS.registerBlock("cryosteel_overhead_rail",
         props -> new OverheadRailBlock(props, RailTier.CRYOSTEEL), props(MapColor.ICE, SoundType.NETHERITE_BLOCK));
     public static final DeferredBlock<SortingYardBlock> YARD =
@@ -144,6 +146,14 @@ public final class Trolleys {
 
     public static final DeferredBlock<RailControlBlock> FILL_DETECTOR = BLOCKS.registerBlock("fill_detector",
         props -> new RailControlBlock(props, ControlKind.FILL), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RailControlBlock> FLUID_DETECTOR = BLOCKS.registerBlock("fluid_detector",
+        props -> new RailControlBlock(props, ControlKind.FLUID), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RailCoverBlock> RAIL_COVER = BLOCKS.registerBlock("rail_cover", RailCoverBlock::new,
+        props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<WallHatchBlock> WALL_HATCH = BLOCKS.registerBlock("wall_hatch", WallHatchBlock::new,
+        props(MapColor.COLOR_GRAY, SoundType.STONE));
+    public static final DeferredBlock<TrolleyDisplayStandBlock> DISPLAY_STAND = BLOCKS.registerBlock("trolley_display_stand",
+        TrolleyDisplayStandBlock::new, props(MapColor.COLOR_LIGHT_BLUE, SoundType.COPPER));
     public static final DeferredBlock<RailControlBlock> MERGE_GATE = BLOCKS.registerBlock("merge_gate",
         props -> new RailControlBlock(props, ControlKind.MERGE), props(MapColor.COLOR_GRAY, SoundType.COPPER));
     public static final DeferredBlock<RailControlBlock> CARGO_DETECTOR = BLOCKS.registerBlock("cargo_detector",
@@ -213,6 +223,11 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> SORTER_ITEM = ITEMS.registerSimpleBlockItem(SORTER);
     public static final DeferredItem<BlockItem> COPIER_ITEM = ITEMS.registerSimpleBlockItem(COPIER);
     public static final DeferredItem<BlockItem> BELL_ITEM = ITEMS.registerSimpleBlockItem(BELL);
+    public static final DeferredItem<BlockItem> COMPRESSED_RAIL_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_RAIL);
+    public static final DeferredItem<BlockItem> FLUID_DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(FLUID_DETECTOR);
+    public static final DeferredItem<BlockItem> RAIL_COVER_ITEM = ITEMS.registerSimpleBlockItem(RAIL_COVER);
+    public static final DeferredItem<BlockItem> WALL_HATCH_ITEM = ITEMS.registerSimpleBlockItem(WALL_HATCH);
+    public static final DeferredItem<BlockItem> DISPLAY_STAND_ITEM = ITEMS.registerSimpleBlockItem(DISPLAY_STAND);
     public static final DeferredItem<BlockItem> FILL_DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(FILL_DETECTOR);
     public static final DeferredItem<BlockItem> MERGE_GATE_ITEM = ITEMS.registerSimpleBlockItem(MERGE_GATE);
     public static final DeferredItem<BlockItem> CARGO_DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(CARGO_DETECTOR);
@@ -271,7 +286,13 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailPartBlockEntity>> RAIL_BE =
         BLOCK_ENTITY_TYPES.register("overhead_rail", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailPartBlockEntity(Trolleys.RAIL_BE.get(), pos, state), RAIL.get(), BRONZE_RAIL.get(),
-            STEEL_RAIL.get(), TITANIUM_RAIL.get(), BLAZESTEEL_RAIL.get(), CRYOSTEEL_RAIL.get()).build(null));
+            STEEL_RAIL.get(), TITANIUM_RAIL.get(), COMPRESSED_RAIL.get(), BLAZESTEEL_RAIL.get(), CRYOSTEEL_RAIL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailPartBlockEntity>> COVER_BE =
+        BLOCK_ENTITY_TYPES.register("rail_cover", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new RailPartBlockEntity(Trolleys.COVER_BE.get(), pos, state), RAIL_COVER.get(), WALL_HATCH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyDisplayStandBlockEntity>> STAND_BE =
+        BLOCK_ENTITY_TYPES.register("trolley_display_stand", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TrolleyDisplayStandBlockEntity(Trolleys.STAND_BE.get(), pos, state), DISPLAY_STAND.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailSwitchBlockEntity>> SWITCH_BE =
         BLOCK_ENTITY_TYPES.register("rail_switch", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailSwitchBlockEntity(Trolleys.SWITCH_BE.get(), pos, state), SWITCH.get()).build(null));
@@ -297,7 +318,7 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailControlBlockEntity>> CONTROL_BE =
         BLOCK_ENTITY_TYPES.register("rail_control", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailControlBlockEntity(Trolleys.CONTROL_BE.get(), pos, state), SIGNAL.get(), BOOSTER.get(),
-            BRAKE.get(), DETECTOR.get(), FILL_DETECTOR.get(), MERGE_GATE.get(), CARGO_DETECTOR.get(), LINE_MONITOR.get()).build(null));
+            BRAKE.get(), DETECTOR.get(), FILL_DETECTOR.get(), MERGE_GATE.get(), CARGO_DETECTOR.get(), LINE_MONITOR.get(), FLUID_DETECTOR.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaypointPostBlockEntity>> WAYPOINT_BE =
         BLOCK_ENTITY_TYPES.register("waypoint_post", () -> BlockEntityType.Builder.of(
@@ -349,6 +370,7 @@ public final class Trolleys {
     public static void init(IEventBus modEventBus) {
         COMPONENTS.register(modEventBus);
         TrolleyDecor.init();
+        TrolleyPlatforms.init();
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -358,7 +380,7 @@ public final class Trolleys {
         DisplaySource.BY_BLOCK.add(STATION.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ADDRESSED.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_STOP.get(), DISPLAY_SOURCE.get());
-        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK,
+        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, FLUID_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK,
             FLUID_STATION, ADDRESSED_FLUID_STATION))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
@@ -376,7 +398,8 @@ public final class Trolleys {
             TrolleyDecor.HANGING_LANTERN_ITEM, PAINTER_ITEM, SORTER_ITEM, COPIER_ITEM, BELL_ITEM, FILTERED_ITEM, DOCK_ITEM,
             BRONZE_STATION_ITEM, STEEL_STATION_ITEM, TITANIUM_STATION_ITEM, HANGAR_ITEM, FILL_DETECTOR_ITEM, OVERFLOW_SWITCH_ITEM, RATIO_SWITCH_ITEM, MERGE_GATE_ITEM, CARGO_DETECTOR_ITEM,
             LINE_MONITOR_ITEM, TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FLUID_STATION_ITEM,
-            ADDRESSED_FLUID_STATION_ITEM);
+            ADDRESSED_FLUID_STATION_ITEM, FLUID_DETECTOR_ITEM, COMPRESSED_RAIL_ITEM, RAIL_COVER_ITEM, WALL_HATCH_ITEM, DISPLAY_STAND_ITEM,
+            TrolleyPlatforms.FLOOR_ITEM, TrolleyPlatforms.EDGE_ITEM, TrolleyPlatforms.RAILING_ITEM);
     }
 
     /** Every trolley kind (the client tints them with the trolley's paint). */

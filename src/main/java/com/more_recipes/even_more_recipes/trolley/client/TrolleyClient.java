@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.trolley.Trolleys;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.DyedItemColor;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -21,6 +22,11 @@ public final class TrolleyClient {
 
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(TrolleyClient::registerItemColors);
+        modEventBus.addListener(TrolleyClient::registerRenderers);
+    }
+
+    private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(Trolleys.STAND_BE.get(), TrolleyDisplayStandRenderer::new);
     }
 
     private static void registerItemColors(RegisterColorHandlersEvent.Item event) {

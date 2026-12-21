@@ -10,6 +10,8 @@ public enum RailTier {
     BRONZE("bronze_overhead_rail", 1.5f, 12),
     STEEL("steel_overhead_rail", 2.0f, 16),
     TITANIUM("titanium_overhead_rail", 3.0f, 24),
+    /** Titanium speed, twice the trolleys per line (Trolley Expansion chat 7): a rail for busy lines, not for fast ones. */
+    COMPRESSED("compressed_overhead_rail", 3.0f, 48),
     BLAZESTEEL("blazesteel_overhead_rail", 4.0f, 32),
     CRYOSTEEL("cryosteel_overhead_rail", 5.0f, 40);
 
