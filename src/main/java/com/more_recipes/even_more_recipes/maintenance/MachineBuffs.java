@@ -49,6 +49,8 @@ public final class MachineBuffs {
 
     public static final float BASE_CAP = 4.0f;
     public static final float MAX_CAP = 6.0f;
+    /** The most any Hyper grade lifts the ceiling to (Superfluid Coolant: {@link #MAX_CAP} + 2). */
+    public static final float HYPER_CAP = 8.0f;
     public static final float PRISMATIC_CAP = 0.5f;
     public static final float CUTTING_SPEED = 1.15f;
     public static final float SERVICED_SPEED = 1.1f;
@@ -97,7 +99,7 @@ public final class MachineBuffs {
         if (!(be instanceof Buffed))
             return false;
         return switch (channel) {
-            case COOLING, OVERDRIVE, COOLDOWN, GOVERNOR -> Lubrications.isMachine(be);
+            case COOLING, OVERDRIVE, COOLDOWN, GOVERNOR, HYPER -> Lubrications.isMachine(be);
             case CUTTING -> Lubrications.isProcessingMachine(be) || isWearMachine(be);
             case BYPRODUCT -> Lubrications.isProcessingMachine(be);
             case DAMPING -> Lubrications.isMachine(be) || isGenerator(be);
@@ -204,6 +206,9 @@ public final class MachineBuffs {
             factor *= overdrive.value();
             serviced++;
         }
+        BuffGrade hyper = state.active(BuffChannel.HYPER, now);
+        if (hyper != null)
+            factor *= hyper.value();
         if (state.active(BuffChannel.DAMPING, now) != null)
             serviced++;
         if (state.active(BuffChannel.BYPRODUCT, now) != null)
@@ -218,7 +223,8 @@ public final class MachineBuffs {
 
     /**
      * The speed cap: {@link #BASE_CAP} + the best adjacent {@link CapRaiser} + active grades' cap bonus (Cryo Coolant,
-     * Overclock Governor) + the Prismatic Tuning Crystal, at most {@link #MAX_CAP}. Cached for {@link #CAP_CACHE_TICKS}
+     * Overclock Governor, Hyper grade) + the Prismatic Tuning Crystal, at most {@link #MAX_CAP}, or while a Hyper grade is
+     * active {@link #MAX_CAP} + that grade's cap bonus (at most {@link #HYPER_CAP}). Cached for {@link #CAP_CACHE_TICKS}
      * on machines with buff state; computed fresh for the rest.
      */
     public static float cap(@Nullable BlockEntity be) {
@@ -250,7 +256,8 @@ public final class MachineBuffs {
             }
         if (be instanceof WorkshopMachineBlockEntity<?> machine && machine.upgrades.hasEffect(CrystalEffect.PRISMATIC))
             cap += PRISMATIC_CAP;
-        cap = Math.min(MAX_CAP, cap);
+        BuffGrade hyper = state == null ? null : state.active(BuffChannel.HYPER, now);
+        cap = Math.min(hyper == null ? MAX_CAP : Math.min(HYPER_CAP, MAX_CAP + hyper.capBonus()), cap);
         // Without buff state nothing can reach the cap (only goggles and the Tablet ask), so it is not cached.
         if (state != null) {
             state.capCache = cap;
@@ -697,6 +704,8 @@ public final class MachineBuffs {
             key += ".generator";
             value = 2 - value;
         }
+        if (grade.channel() == BuffChannel.HYPER)
+            return Component.translatable(key, Lubrications.formatFactor(value), Lubrications.formatFactor(grade.capBonus()));
         if (grade.channel() == BuffChannel.GOVERNOR || grade.capBonus() > 0 && grade.channel() != BuffChannel.COOLING)
             return Component.translatable(key, Lubrications.formatFactor(grade.capBonus()));
         return Component.translatable(key, Lubrications.formatFactor(value));
@@ -725,7 +734,9 @@ public final class MachineBuffs {
         double x = pos.getX() + 0.1 + random.nextDouble() * 0.8;
         double y = pos.getY() + 0.2 + random.nextDouble() * 0.7;
         double z = pos.getZ() + 0.1 + random.nextDouble() * 0.8;
-        if (state.active(BuffChannel.OVERDRIVE, now) != null)
+        if (state.active(BuffChannel.HYPER, now) != null)
+            level.addParticle(ParticleTypes.REVERSE_PORTAL, x, y, z, 0, 0.03, 0);
+        else if (state.active(BuffChannel.OVERDRIVE, now) != null)
             level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0, 0.02, 0);
         else if (servicedCount(be) >= SERVICED_CHANNELS)
             level.addParticle(ParticleTypes.END_ROD, x, pos.getY() + 1.05, z, 0, 0.01, 0);
