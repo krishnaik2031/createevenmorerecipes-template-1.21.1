@@ -4,7 +4,8 @@
     "body": "createevenmorerecipes:item/trolley/crate_body",
     "plate": "createevenmorerecipes:item/trolley/crate_plate",
     "wheel": "createevenmorerecipes:item/trolley/trolley_wheel",
-    "particle": "createevenmorerecipes:item/trolley/crate_body"
+    "particle": "createevenmorerecipes:item/trolley/crate_body",
+    "paint": "createevenmorerecipes:item/trolley/trolley_paint"
   },
   "elements": [
     {
@@ -72,6 +73,60 @@
             14
           ],
           "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        2.9,
+        4,
+        1.9
+      ],
+      "to": [
+        13.1,
+        6,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.9,
+            10,
+            13.1,
+            12
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            1.9,
+            10,
+            14.1,
+            12
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            2.9,
+            10,
+            13.1,
+            12
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            1.9,
+            10,
+            14.1,
+            12
+          ],
+          "texture": "#paint",
+          "tintindex": 0
         }
       }
     },

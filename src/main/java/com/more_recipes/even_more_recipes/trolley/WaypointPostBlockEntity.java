@@ -28,6 +28,8 @@ public class WaypointPostBlockEntity extends RailPartBlockEntity implements IHav
     private ItemStack held = ItemStack.EMPTY;
     private Direction cameFrom;
     private int cooldown;
+    /** A wait condition on the post's stop (a minimum, in game time); the other conditions do not apply to a post. */
+    private long waitUntil;
     private long passed;
     private int clientHolds;
 
@@ -76,7 +78,8 @@ public class WaypointPostBlockEntity extends RailPartBlockEntity implements IHav
         }
         cameFrom = Direction.from3DDataValue(item.route[item.route.length - 1]).getOpposite();
         held = item.stack.copy();
-        Routes.arrived(held, worldPosition);
+        RouteData.Stop reached = Routes.arrived(held, worldPosition);
+        waitUntil = reached != null && reached.cond() == StopConditions.WAIT ? level.getGameTime() + reached.seconds() * 20L : 0;
         passed++;
         landed();
         if (!sendOn()) {
@@ -87,6 +90,8 @@ public class WaypointPostBlockEntity extends RailPartBlockEntity implements IHav
     }
 
     private boolean sendOn() {
+        if (level.getGameTime() < waitUntil)
+            return false;
         if (!launchTrolley(held, destination -> true))
             return false;
         held = ItemStack.EMPTY;
@@ -118,6 +123,8 @@ public class WaypointPostBlockEntity extends RailPartBlockEntity implements IHav
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.putLong("Passed", passed);
+        if (waitUntil > 0)
+            tag.putLong("WaitUntil", waitUntil);
         if (!held.isEmpty())
             tag.put("Held", held.save(registries));
         if (clientPacket)
@@ -130,6 +137,7 @@ public class WaypointPostBlockEntity extends RailPartBlockEntity implements IHav
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         passed = tag.getLong("Passed");
+        waitUntil = tag.getLong("WaitUntil");
         held = tag.contains("Held") ? ItemStack.parseOptional(registries, tag.getCompound("Held")) : ItemStack.EMPTY;
         clientHolds = tag.getInt("Holds");
         cameFrom = tag.contains("From") ? Direction.from3DDataValue(tag.getByte("From")) : null;
