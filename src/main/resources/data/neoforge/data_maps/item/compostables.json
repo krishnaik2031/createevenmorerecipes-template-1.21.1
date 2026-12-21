@@ -212,6 +212,18 @@
     },
     "createevenmorerecipes:peach": {
       "chance": 0.5
+    },
+    "createevenmorerecipes:straw": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:chaff": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:fodder": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:bone_char": {
+      "chance": 0.3
     }
   }
 }
