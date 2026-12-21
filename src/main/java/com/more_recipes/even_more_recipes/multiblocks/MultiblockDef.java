@@ -153,7 +153,15 @@ public enum MultiblockDef {
     // Culinary II chat 6: the larder and the pressing / culturing stations in bulk
     DAIRY_CANNERY_PLANT("dairy_cannery_plant", "Dairy & Cannery Plant", GrandTier.STEEL,
         5, 4, 5, "dairy_plant_casing", 36, 120, 24, true, true, false, false,
-        "Heated, shaft-driven plant that ages cheese and cured meats, cultures soy foods, pickles, cans and cold-presses oils and juices in bulk: the same recipes and ratios as the single machines, up to four times a batch.");
+        "Heated, shaft-driven plant that ages cheese and cured meats, cultures soy foods, pickles, cans and cold-presses oils and juices in bulk: the same recipes and ratios as the single machines, up to four times a batch."),
+
+    // Deep Freeze chat 5: the first Cryosteel-tier structure and a bulk Flash Freezer hall
+    SUPERCONDUCTOR_FOUNDRY("superconductor_foundry", "Superconductor Foundry", GrandTier.CRYOSTEEL,
+        5, 5, 5, "superconductor_casing", 44, 300, 128, false, true, false, false, ColdLevel.ABSOLUTE,
+        "Helium-chilled Cryosteel foundry: winds Superconducting Coils and builds Superconducting Magnets from Cryosteel Sheet Blocks, coils, an Ice Mechanism and a Cryo Mechanism. Needs Absolute cold from a Cold Plate with Liquid Helium."),
+    DEEP_FREEZE_HALL("deep_freeze_hall", "Deep Freeze Hall", GrandTier.TITANIUM,
+        5, 4, 7, "deep_freeze_casing", 50, 200, 56, false, true, false, false, ColdLevel.CRYOGENIC,
+        "Shaft-driven freezer hall: the Flash Freezer's recipes and ratios in bulk, up to eight times a batch at Titanium tier. Needs Cryogenic cold from a Cold Plate with Liquid Nitrogen (or Helium).");
 
     public final String id;
     public final String displayName;

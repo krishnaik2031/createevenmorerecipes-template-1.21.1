@@ -42,7 +42,9 @@ PENDING = {"compressed_" + base for base in (
     # Bits & Bobs chat 4: the seven Compressed form machines; Supercompressed twins are a possible follow-up.
     "washer_punch", "cold_header", "thread_roller", "wire_former", "gear_shaper", "ring_roller", "bearing_assembler",
     # Deep Freeze chat 3: the Steel-graded Cryo Works II twins; Supercompressed twins are the chat 6 stretch (or dropped there)
-    "flash_freezer", "cryo_crystallizer", "vacuum_deposition_chamber")}
+    "flash_freezer", "cryo_crystallizer", "vacuum_deposition_chamber",
+    # Deep Freeze chat 5: the Compressed Boil-Off Turbine (a TankGenerator; its Supercompressed twin is the chat 6 stretch)
+    "boil_off_turbine")}
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")

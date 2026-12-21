@@ -104,7 +104,9 @@ public final class GrandMultiblocks {
         "semiconductor_casing",
         "float_glass_casing",
         "food_factory_casing",
-        "dairy_plant_casing"
+        "dairy_plant_casing",
+        "superconductor_casing",
+        "deep_freeze_casing"
     };
 
     static {
