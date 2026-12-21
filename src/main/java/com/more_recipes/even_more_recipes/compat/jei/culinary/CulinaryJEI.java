@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei.culinary;
 
+import com.more_recipes.even_more_recipes.culinary2.pressing.PressRecipes;
+import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
@@ -84,6 +86,10 @@ public final class CulinaryJEI {
             Drinks.COCKTAIL_SHAKER.block(), Drinks.COCKTAIL_SHAKER::stack, false));
         categories.add(KitchenCategory.station(DrinkRecipes.SodaDispensing.class, Drinks.SODA_DISPENSING, "soda_dispensing",
             Drinks.SODA_FOUNTAIN.block(), Drinks.SODA_FOUNTAIN::stack, false));
+        categories.add(KitchenCategory.station(PressRecipes.ColdPressing.class, Pressing.COLD_PRESSING, "cold_pressing",
+            Pressing.COLD_PRESS.block(), Pressing.COLD_PRESS::stack, false));
+        categories.add(KitchenCategory.station(PressRecipes.Culturing.class, Pressing.CULTURING, "culturing",
+            Pressing.CULTURING_CROCK.block(), Pressing.CULTURING_CROCK::stack, false));
         categories.add(KitchenCategory.station(BakeryRecipes.CakeDecorating.class, Bakery.CAKE_DECORATING, "cake_decorating",
             Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false));
     }
