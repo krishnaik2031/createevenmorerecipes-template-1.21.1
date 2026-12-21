@@ -11,7 +11,7 @@ Argument: the idea in a few words (e.g. `pneumatic logistics`). No argument: ask
 
 - `python3 tools/ctx.py <names from the idea> --head <closest guide>`; `python3 tools/guide_find.py <term>` for neighbouring systems so nothing already built is redone.
 - Read `MEMORY.md` (index): is another plan running in parallel (e.g. Bits & Bobs next to Logistics II)? Note shared generator scripts, tag files, lang blocks and the version-number race; parallel is only OK when they share none.
-- Read `guide/rules.md` headings that apply (gates, no infinite metal, pre-Bronze, gated tags, Sable) and `guide/workflow.md` (split and subagent rules), `guide/model-choice.md` (model + effort table).
+- Read `guide/rules.md` headings that apply (gates, no infinite metal, pre-Bronze, gated tags, Sable) and `guide/workflow.md` (split and subagent rules), `guide/model-choice.md` (model + effort table). For every new processing recipe choose a machine and input nobody takes yet (`guide/rules.md` "One input, one recipe per machine": Create's own recipes count, e.g. Charcoal milling is Black Dye); several outputs from one input need a filter-slot machine (`FILTER_TYPES` in `tools/check_recipe_conflicts.py`).
 
 ## 2. Brainstorm
 
