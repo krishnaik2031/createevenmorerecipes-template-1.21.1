@@ -27,7 +27,8 @@
               "createevenmorerecipes:ammonia_loop_controller",
               "createevenmorerecipes:cleanroom_fab_controller",
               "createevenmorerecipes:plasma_vitrifier_controller",
-              "createevenmorerecipes:semiconductor_fab_controller"
+              "createevenmorerecipes:semiconductor_fab_controller",
+              "createevenmorerecipes:deep_freeze_hall_controller"
             ]
           }
         ]

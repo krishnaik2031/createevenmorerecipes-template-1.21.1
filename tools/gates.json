@@ -36,7 +36,10 @@
   "^superconducting_magnet$": "ice_mechanism",
   "^(cryo_grenade|cryo_rocket)$": "chilled_mechanism",
   "^(cryosteel_saber|frost_(helmet|chestplate|leggings|boots))$": "frozen_mechanism",
-  "^(cryo_launcher|superconducting_bearing_kit|cryo_cutting_blade)$": "ice_mechanism"
+  "^(cryo_launcher|superconducting_bearing_kit|cryo_cutting_blade)$": "ice_mechanism",
+  "^(compressed_)?boil_off_turbine$": "ice_mechanism",
+  "^magnetic_collector$": "ice_mechanism",
+  "^(superconductor_foundry|deep_freeze_hall)_controller$": "ice_mechanism"
     }
   },
   "frontier": {
