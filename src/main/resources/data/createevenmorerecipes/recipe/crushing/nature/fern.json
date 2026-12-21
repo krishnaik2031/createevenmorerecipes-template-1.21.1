@@ -1,14 +1,17 @@
 {
-  "type": "create:milling",
+  "type": "create:crushing",
   "ingredients": [
     {
-      "item": "minecraft:sugar_cane"
+      "item": "minecraft:fern"
     }
   ],
   "results": [
     {
+      "id": "createevenmorerecipes:plant_fibre"
+    },
+    {
       "id": "createevenmorerecipes:plant_fibre",
-      "count": 2
+      "chance": 0.5
     }
   ],
   "processing_time": 100

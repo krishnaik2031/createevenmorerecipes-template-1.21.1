@@ -17,7 +17,7 @@ only meets the same tag), so a recipe on `minecraft:charcoal` also meets one on 
 
 Types that are one-to-many on purpose (stonecutting, smithing, crafting_special_*, sequenced_assembly) and shaped crafting are skipped.
 Machines with a FILTER slot (FILTER_TYPES below: Create's Saw, the Trip Hammer, Lathe, Glassworks, Extruder, Stamping Press, Hobber, Die
-Caster, Sand Caster, Loom and the Bits & Bobs machines) pick the recipe by its FIRST result, so there several recipes per input are by
+Caster, Sand Caster, Loom, Butcher's Block and the Bits & Bobs machines) pick the recipe by its FIRST result, so there several recipes per input are by
 design; they only clash when two recipes make the same first result (the filter cannot tell them apart). A new machine with a
 `FilteringBehaviour.forRecipes()` slot goes into FILTER_TYPES.
 
@@ -56,6 +56,7 @@ FILTER_TYPES = {
     "createevenmorerecipes:extruding", "createevenmorerecipes:stamping", "createevenmorerecipes:hobbing",
     "createevenmorerecipes:die_casting", "createevenmorerecipes:sand_casting",  # Fabrication
     "createevenmorerecipes:weaving",  # Loom
+    "createevenmorerecipes:butchering",  # Butcher's Block (StationBlockEntity filter slot on top, only this station)
     # Bits & Bobs (BitsMachineBlockEntity)
     "createevenmorerecipes:wire_forming", "createevenmorerecipes:thread_rolling", "createevenmorerecipes:ring_rolling",
     "createevenmorerecipes:punching", "createevenmorerecipes:gear_shaping", "createevenmorerecipes:cold_heading",
