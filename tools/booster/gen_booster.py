@@ -10,6 +10,10 @@ crafting recipes and the advancement tab `advancement/booster/` are written here
 the pickaxe tag with `tools/tag_add.py`, hand-written recipes (chilling) are not touched. Drawing helpers come from
 tools/lubrication/gen_lubrication_assets.py. Deterministic, so a rerun changes nothing.
 
+Chat 4 (Bay and cap raisers): blocks booster_bay (steel casing with four sight glasses on Create's encased-shaft model),
+cryo_governor (the Governor dial in titanium on the same model), titanium_heat_sink and cryosteel_heat_sink (the Maintenance
+fin drawing, files in block/maintenance/), their crafting recipes and loot tables, advancements bay, cryosteel_sink, cryo_governor.
+
 Chat 3 (Burst and nature fluids): block afterburner (cube_bottom_top, powered variants; steel casing with a flame-orange
 nozzle band), item booster_cell (an Oil Can in steel with cryo-violet bands), their crafting recipes and loot table,
 advancements afterburner, ozone, bloom, cell.
@@ -27,7 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lubrication"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "maintenance"))
 from gen_lubrication_assets import (MOD, ROOT, STEEL, cube_element, new, oil_can, oiler_item_display, outline, pick,  # noqa: E402
                                     plate, ramp, rect, save, write_json)
-from gen_maintenance_assets import cube_block, facing_blockstate  # noqa: E402
+from gen_lubrication_assets import BRASS, COPPER, GUNMETAL  # noqa: E402
+from gen_maintenance_assets import (COOLANT, GLASS, cube_block, facing_blockstate, fin_face, fin_side,  # noqa: E402
+                                    heat_sink_model)
 
 DATA = ROOT / "src/main/resources/data/createevenmorerecipes"
 
@@ -35,6 +41,10 @@ CRYO = ramp("#2a1f6e", "#4e3fb0", "#8f7df0", "#c8bfff", "#f4f1ff")
 TITANIUM = ramp("#3a3f4a", "#5f6877", "#8f9aae", "#bcc7da", "#e6edf8")
 CERAMIC = ramp("#8d8a86", "#b4b0a8", "#d6d2c8", "#ece8de", "#faf7ef")
 FLAME = ramp("#5a1408", "#a8340c", "#e8661a", "#ffa43a", "#ffe69a")
+OIL_AMBER = ramp("#7a4d08", "#b8862b", "#e0a93c", "#f6cd6e", "#fff0b0")
+CRYOSTEEL = ramp("#1f3a4d", "#3a6580", "#6a9cb8", "#a3cfe2", "#e4f6fc")
+GREEN = ramp("#1c5a22", "#2f9a3a", "#5ce06a", "#9ef0a4", "#e0fce2")
+ROT = {"x": {"x": 90, "y": 90}, "y": {}, "z": {"x": 90, "y": 180}}
 
 
 def write_data(rel, data):
@@ -260,6 +270,98 @@ def gen_burst():
         "result": {"count": 1, "id": "%s:booster_cell" % MOD}})
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Chat 4: Booster Bay, Titanium / Cryosteel Heat Sinks, Cryo Governor
+# --------------------------------------------------------------------------------------------------------------------
+
+def casing():
+    from PIL import Image
+    return Image.open(ROOT / "src/main/resources/assets" / MOD / "textures/block/steel_casing.png").convert("RGBA").crop((0, 0, 16, 16))
+
+
+def bay_side():
+    """Steel casing with four sight glasses (Hyper violet, coolant cyan, Assist amber, Nature green) above a vent strip."""
+    img = casing()
+    px = img.load()
+    for i, liquid in enumerate((CRYO, COOLANT, OIL_AMBER, GREEN)):
+        x0 = 2 + i * 3
+        for y in range(3, 10):
+            for x in range(x0, x0 + 2):
+                if y in (3, 9):
+                    px[x, y] = pick(TITANIUM, 0.6)
+                else:
+                    px[x, y] = pick(liquid, 0.85 - 0.08 * (y - 4)) if y >= 5 else pick(GLASS, 0.8)
+    for x in range(2, 14):
+        px[x, 11] = pick(GUNMETAL, 0.1 if x % 2 else 0.35)
+        px[x, 12] = pick(TITANIUM, 0.45)
+    return img
+
+
+def cryo_governor_side():
+    """The Overclock Governor's dial in titanium with a cryo-violet needle past the end of the scale."""
+    img = casing()
+    px = img.load()
+    for y in range(4, 12):
+        for x in range(4, 12):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d <= 4.2:
+                px[x, y] = pick(TITANIUM, 0.55) if d > 3.2 else pick(GLASS, 0.85 - 0.08 * d)
+    for x, y in ((5, 9), (5, 7), (6, 5), (8, 5), (10, 6)):
+        px[x, y] = pick(GUNMETAL, 0.2)
+    for x, y in ((8, 8), (9, 7), (10, 7)):
+        px[x, y] = pick(CRYO, 0.75)
+    px[7, 8] = pick(GUNMETAL, 0.0)
+    return img
+
+
+def shaft_block(name, side_png):
+    tex = "%s:block/booster/" % MOD
+    write_json("models/block/%s.json" % name, {"parent": "create:block/encased_shaft/block", "textures": {
+        "casing": tex + side_png, "opening": "%s:block/steel_casing_opening" % MOD, "particle": tex + side_png}})
+    write_json("models/item/%s.json" % name, {"parent": "%s:block/%s" % (MOD, name)})
+    write_json("blockstates/%s.json" % name, {"variants": {
+        "axis=%s" % a: dict({"model": "%s:block/%s" % (MOD, name), "uvlock": True}, **r) for a, r in ROT.items()}})
+
+
+def gen_bay():
+    save(bay_side(), "block/booster/booster_bay_side.png")
+    shaft_block("booster_bay", "booster_bay_side")
+    save(cryo_governor_side(), "block/booster/cryo_governor_side.png")
+    shaft_block("cryo_governor", "cryo_governor_side")
+    # The two top Heat Sinks reuse the Maintenance fin drawing (textures and models in block/maintenance/ like the others).
+    for metal, r in (("titanium", TITANIUM), ("cryosteel", CRYOSTEEL)):
+        save(fin_face(r), "block/maintenance/%s_heat_sink_fin.png" % metal)
+        save(fin_side(r), "block/maintenance/%s_heat_sink_side.png" % metal)
+        heat_sink_model(metal)
+        loot("%s_heat_sink" % metal)
+    loot("booster_bay")
+    loot("cryo_governor")
+
+    def item(i):
+        return {"item": i if ":" in i else "%s:%s" % (MOD, i)}
+
+    def tag(t):
+        return {"tag": "%s:gated/%s" % (MOD, t)}
+
+    def shaped(name, pattern, key, result):
+        write_data("recipe/crafting/booster/%s.json" % name, {
+            "type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern, "key": key,
+            "result": {"count": 1, "id": "%s:%s" % (MOD, result or name)}})
+
+    # Thermal gate: both sinks chain from the Steel Heat Sink (Thermal gated); the Bay holds a Thermal Mechanism itself.
+    copper = {"tag": "c:plates/copper"}
+    shaped("titanium_heat_sink", ["TCT", "CSC", "TCT"],
+           {"T": tag("plates/titanium"), "C": copper, "S": item("steel_heat_sink")}, None)
+    shaped("cryosteel_heat_sink", ["ICI", "CTC", "IMI"],
+           {"I": tag("plates/cryosteel"), "C": copper, "T": item("titanium_heat_sink"), "M": item("cryo_mechanism")}, None)
+    shaped("cryo_governor", ["SMS", "TGT", " L "],
+           {"S": tag("plates/cryosteel"), "M": item("cryo_mechanism"), "T": tag("plates/titanium"),
+            "G": item("overclock_governor"), "L": item("charged_redstone_lattice")}, None)
+    shaped("booster_bay", ["TMT", "ISI", "TNT"],
+           {"T": tag("plates/titanium"), "M": item("thermal_mechanism"), "I": item("booster_injector"),
+            "S": item("service_bay"), "N": item("cryo_mechanism")}, None)
+
+
 def advancement(name, icon, parent, criteria, frame="task", background=None):
     adv = {"display": {"icon": {"id": icon}, "title": {"translate": "advancements.%s.booster.%s.title" % (MOD, name)},
                        "description": {"translate": "advancements.%s.booster.%s.description" % (MOD, name)},
@@ -306,9 +408,15 @@ def gen_advancements():
     advancement("bloom", "%s:liquid_experience_bucket" % MOD, "injector",
                 {"got_it": {"trigger": "%s:booster_bloom" % MOD, "conditions": {}}})
     advancement("cell", "%s:booster_cell" % MOD, "injector", {"has_it": has("booster_cell")})
+    # chat 4: Booster Bay (code-awarded), Cryosteel Heat Sink, Cryo Governor
+    advancement("bay", "%s:booster_bay" % MOD, "injector",
+                {"got_it": {"trigger": "%s:booster_bay" % MOD, "conditions": {}}})
+    advancement("cryosteel_sink", "%s:cryosteel_heat_sink" % MOD, "hyper", {"placed": placed("cryosteel_heat_sink")})
+    advancement("cryo_governor", "%s:cryo_governor" % MOD, "cryosteel_sink", {"placed": placed("cryo_governor")})
 
 
 if __name__ == "__main__":
     gen_injector()
     gen_burst()
+    gen_bay()
     gen_advancements()
