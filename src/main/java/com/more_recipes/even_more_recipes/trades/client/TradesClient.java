@@ -11,5 +11,6 @@ public final class TradesClient {
     public static void init(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.trades.fibre.client.FibrecraftClient.init(modEventBus); // chat 1
         com.more_recipes.even_more_recipes.trades.leather.client.LeathercraftClient.init(modEventBus); // chat 2
+        com.more_recipes.even_more_recipes.trades.clay.client.ClaycraftClient.init(modEventBus); // chat 3
     }
 }

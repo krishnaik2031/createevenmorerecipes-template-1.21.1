@@ -53,6 +53,7 @@ public final class FrontierJEI {
         com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.addCategories(categories);
         // Trades update (trades/)
         com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.pyro.PyroJEI.addCategories(categories);
     }
 
     /** Info pages and extra recipes. */
@@ -94,6 +95,7 @@ public final class FrontierJEI {
         com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.registerRecipes(registration);
         // Trades update (trades/)
         com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.registerRecipes(registration);
+        com.more_recipes.even_more_recipes.compat.jei.pyro.PyroJEI.registerRecipes(registration);
     }
 
     /** Frontier machines as catalysts on Create's (or other updates') pages. */

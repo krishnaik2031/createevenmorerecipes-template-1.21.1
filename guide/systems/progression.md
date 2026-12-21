@@ -43,6 +43,10 @@ The **Thermal Mechanism** is made by sequenced assembly from a Precision Mechani
 
 Many later recipes need it: the Centrifuge, every Compressed Steam Engine, the Extreme Blaze Burner and the Steel Canister each contain one. The rule is in `guide/systems/thermal.md`.
 
+## Pyro gates (Fire and Combustion)
+
+The **Fire Mechanism** (Precision Mechanism + Flint + Pine Pitch, no Bronze or Thermal) is the Frontier-safe mid gate for fire machines: rollers, mortars, detonators, mid engines, heat conduits, candle and fire-safety tools. The **Combustion Mechanism** (a Fire Mechanism + a Thermal Mechanism + Steel Sheets + Diesel) is the late gate for gas engines, gas burners, heat storage, upgrades and Compressed twins; it sits after Stage 2 because it holds a Thermal Mechanism. Details in `guide/systems/pyro.md`.
+
 ## Stage 2.5: Foundry (Cast Iron)
 
 The middle heat step, between the Thermal gate and Stage 3. Create's heat levels stop at Heated and Superheated, so the Foundry adds a **temperature** inside its own machines (Cold 0, Warm 400, Hot 800, Blasting 1100, White-hot 1400, top 1700). Advancement root: `foundry/root`. Details in `guide/systems/foundry.md`.

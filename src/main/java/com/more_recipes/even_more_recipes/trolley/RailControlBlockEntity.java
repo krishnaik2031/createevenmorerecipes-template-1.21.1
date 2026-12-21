@@ -1,21 +1,31 @@
 package com.more_recipes.even_more_recipes.trolley;
 
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 
+import com.more_recipes.even_more_recipes.millworks.pneumatic.PneumaticNetwork;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.TubeItem;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The block entity of the Signal Block, Rail Booster, Rail Brake and Trolley Detector (the kind comes from the block).
- * It acts when a trolley is handed into it ({@link #onEnter}): changes its speed, holds it, or counts it.
+ * The block entity of the Signal Block, Rail Booster, Rail Brake, Trolley Detector, Fill Detector, Merge Gate, Cargo
+ * Detector and Line Monitor (the kind comes from the block). It acts when a trolley is handed into it
+ * ({@link #onEnter}): changes its speed, holds it, or counts it. The Line Monitor reads its network every
+ * {@value Trolleys#MONITOR_REFRESH} ticks instead.
  */
 public class RailControlBlockEntity extends RailPartBlockEntity implements IHaveGoggleInformation {
 
@@ -29,6 +39,16 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
     /** Fill Detector: the comparator strength of the trolley that just passed (transient) and the percent it showed (saved, for goggles and Display Links). */
     private int fillSignal;
     private int lastFill;
+    /** Merge Gate: the side the last trolley came in on (transient) and what each held trolley waits for (transient). */
+    private Direction mergeLast;
+    private record Waiting(Direction side, long since) {}
+    private final Map<TubeItem, Waiting> waiting = new IdentityHashMap<>();
+    /** Cargo Detector: the filter on the top face (null for the other kinds). */
+    private FilteringBehaviour filtering;
+    /** Line Monitor: the last reading of the network (saved and synced for goggles and Display Links). */
+    private int flight;
+    private int maxFlight = 1;
+    private int rate;
 
     public RailControlBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -36,6 +56,46 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
 
     public ControlKind kind() {
         return ((RailControlBlock) getBlockState().getBlock()).kind();
+    }
+
+    @Override
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+        if (getBlockState().getBlock() instanceof RailControlBlock block && block.kind() == ControlKind.CARGO) {
+            filtering = new FilteringBehaviour(this, new CenteredSideValueBoxTransform((state, side) -> side == Direction.UP));
+            behaviours.add(filtering);
+        }
+    }
+
+    /** Cargo Detector: whether the filter is set (an unset filter accepts any cargo). */
+    public boolean hasFilter() {
+        return filtering != null && !filtering.getFilter().isEmpty();
+    }
+
+    /** Cargo Detector: the items in the trolley's cargo that the filter accepts (all cargo when the filter is unset). */
+    private int matching(ItemStack trolley) {
+        int count = 0;
+        for (ItemStack stack : TrolleyItem.cargo(trolley))
+            if (!stack.isEmpty() && (!hasFilter() || filtering.test(stack)))
+                count += stack.getCount();
+        return count;
+    }
+
+    /** Line Monitor: trolleys in flight on the line, its limit and the arrivals during the last minute. */
+    public int flight() {
+        return flight;
+    }
+
+    public int maxFlight() {
+        return maxFlight;
+    }
+
+    public int rate() {
+        return rate;
+    }
+
+    /** Line Monitor comparator: 15 at the limit, at least 1 with any trolley in flight, 0 with none. */
+    public int monitorSignal() {
+        return flight <= 0 ? 0 : Math.max(1, Math.min(15, flight * 15 / Math.max(1, maxFlight)));
     }
 
     private boolean powered() {
@@ -120,6 +180,30 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 setChanged();
                 sendData();
             }
+            case MERGE -> {
+                Direction side = entrySide(item);
+                if (holding() > 0 || now - lastPass < Trolleys.HEADWAY
+                    || (side != null && side == mergeLast && now - lastPass < Trolleys.MERGE_WAIT)) {
+                    waiting.put(item, new Waiting(side, now));
+                    hold(item);
+                    light(true);
+                } else {
+                    passMerge(item, side, now);
+                }
+            }
+            case CARGO -> {
+                int matching = matching(item.stack);
+                if (matching > 0) {
+                    passed++;
+                    lastAddress = TrolleyItem.address(item.stack);
+                    lastItems = matching;
+                    light(true);
+                    pulseUntil = now + Trolleys.PULSE;
+                    setChanged();
+                    sendData();
+                }
+            }
+            case MONITOR -> {}
             case DETECTOR -> {
                 passed++;
                 lastAddress = TrolleyItem.address(item.stack);
@@ -132,9 +216,38 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         }
     }
 
+    /** Merge Gate: the side {@code item} came in through (the route is searched, since the stack's position is not updated yet). */
+    private Direction entrySide(TubeItem item) {
+        for (int i = 1; i <= item.length(); i++)
+            if (item.nodePos(i).equals(worldPosition))
+                return Direction.from3DDataValue(item.route[i - 1]).getOpposite();
+        return null;
+    }
+
+    /** Merge Gate: a trolley goes through now. */
+    private void passMerge(TubeItem item, Direction side, long now) {
+        mergeLast = side;
+        lastPass = now;
+        passed++;
+        lastAddress = TrolleyItem.address(item.stack);
+        lastItems = TrolleyItem.count(item.stack);
+        setChanged();
+        sendData();
+    }
+
     @Override
     protected boolean canRelease(TubeItem item) {
         long now = level.getGameTime();
+        if (kind() == ControlKind.MERGE) {
+            if (now - lastPass < Trolleys.HEADWAY)
+                return false;
+            Waiting wait = waiting.get(item);
+            if (wait != null && wait.side() != null && wait.side() == mergeLast && now - wait.since() < Trolleys.MERGE_WAIT)
+                return false;
+            waiting.remove(item);
+            passMerge(item, wait == null ? null : wait.side(), now);
+            return true;
+        }
         if (powered() || now - lastPass < Trolleys.HEADWAY)
             return false;
         lastPass = now;
@@ -144,10 +257,13 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
     @Override
     protected void serverTick() {
         super.serverTick();
-        if (kind() == ControlKind.SIGNAL) {
-            boolean red = powered() || holding() > 0;
+        if (kind() == ControlKind.SIGNAL || kind() == ControlKind.MERGE) {
+            boolean red = (kind() == ControlKind.SIGNAL && powered()) || holding() > 0;
             if (red != getBlockState().getValue(RailControlBlock.LIT))
                 light(red);
+        } else if (kind() == ControlKind.MONITOR) {
+            if (level.getGameTime() % Trolleys.MONITOR_REFRESH == 0)
+                refreshMonitor();
         } else if (pulseUntil != 0 && level.getGameTime() >= pulseUntil) {
             pulseUntil = 0;
             light(false);
@@ -158,6 +274,24 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         }
     }
 
+    /** Line Monitor: reads the network's counters (cached, no scan) and tells the comparator and the clients when they changed. */
+    private void refreshMonitor() {
+        PneumaticNetwork network = network();
+        int nowFlight = network.inFlight();
+        int nowMax = Math.min(9999, network.maxInFlight());
+        int nowRate = network.arrivalsPerMinute(level.getGameTime());
+        if (nowFlight == flight && nowMax == maxFlight && nowRate == rate)
+            return;
+        int before = monitorSignal();
+        flight = nowFlight;
+        maxFlight = nowMax;
+        rate = nowRate;
+        if (monitorSignal() != before)
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        setChanged();
+        sendData();
+    }
+
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
@@ -165,6 +299,11 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         tag.putString("LastAddress", lastAddress);
         tag.putInt("LastItems", lastItems);
         tag.putInt("LastFill", lastFill);
+        if (kind() == ControlKind.MONITOR) {
+            tag.putInt("Flight", flight);
+            tag.putInt("MaxFlight", maxFlight);
+            tag.putInt("Rate", rate);
+        }
     }
 
     @Override
@@ -174,6 +313,9 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         lastAddress = tag.getString("LastAddress");
         lastItems = tag.getInt("LastItems");
         lastFill = tag.getInt("LastFill");
+        flight = tag.getInt("Flight");
+        maxFlight = Math.max(1, tag.getInt("MaxFlight"));
+        rate = tag.getInt("Rate");
     }
 
     @Override
@@ -187,7 +329,18 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
                 passed)).withStyle(ChatFormatting.GRAY));
         }
-        if (kind() == ControlKind.DETECTOR) {
+        if (kind() == ControlKind.MONITOR) {
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.monitor.flight",
+                flight, maxFlight)).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.monitor.rate",
+                rate)).withStyle(ChatFormatting.GRAY));
+        }
+        if (kind() == ControlKind.CARGO) {
+            tooltip.add(Component.literal("    ").append(hasFilter()
+                ? Component.translatable("createevenmorerecipes.trolley.control.filter", filtering.getFilter().getHoverName())
+                : Component.translatable("createevenmorerecipes.trolley.control.filter_any")).withStyle(ChatFormatting.GRAY));
+        }
+        if (kind() == ControlKind.DETECTOR || kind() == ControlKind.CARGO || kind() == ControlKind.MERGE) {
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
                 passed)).withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.logistics2.tube.last",

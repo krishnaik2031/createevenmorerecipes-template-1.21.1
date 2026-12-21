@@ -11,5 +11,11 @@ public enum ControlKind {
     /** Counts the trolleys and gives a redstone pulse for each. */
     DETECTOR,
     /** Reads how full a passing trolley is: comparator output for {@value Trolleys#FILL_HOLD} ticks, holds nothing. */
-    FILL
+    FILL,
+    /** Lets two lines join: holds a trolley that came in on the same side as the last one for up to {@value Trolleys#MERGE_WAIT} ticks, so the other side goes first. */
+    MERGE,
+    /** A filter on the top face: redstone pulse when a passing trolley carries something it accepts; holds nothing. */
+    CARGO,
+    /** Reads the line: comparator = trolleys in flight against the limit, goggles and Display Link also give the arrivals per minute. */
+    MONITOR
 }

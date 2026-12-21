@@ -131,6 +131,9 @@ public abstract class PneumaticNodeBlockEntity extends SmartBlockEntity {
         return false;
     }
 
+    /** A route that was just planned passes through this part (called once per planned route, for the parts on it; not for rejected searches). */
+    protected void onRouted() {}
+
     /** Whether the next part of a route may enter this part through its {@code side} face. */
     boolean acceptsFrom(Direction side) {
         return PneumaticBlock.connected(getBlockState(), side);
