@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
+import com.more_recipes.even_more_recipes.trades.crafts.Handicrafts;
 import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
@@ -62,6 +63,13 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Foragecraft.PigeonKeeping.class, Foragecraft.PIGEON_KEEPING, Foragecraft.DOVECOTE.block()::get, "pigeon_keeping"));
         categories.add(GridCategory.create(Foragecraft.Bolting.class, Foragecraft.BOLTING, Foragecraft.FLOUR_BOLTER.block()::get, "bolting"));
         categories.add(GridCategory.create(Foragecraft.Weiring.class, Foragecraft.WEIRING, Foragecraft.FISH_WEIR.block()::get, "weiring"));
+        // chat 6: crafts
+        categories.add(GridCategory.create(Handicrafts.CandleDipping.class, Handicrafts.CANDLE_DIPPING, Handicrafts.CANDLE_DIPPER.block()::get, "candle_dipping"));
+        categories.add(GridCategory.create(Handicrafts.WaxPressing.class, Handicrafts.WAX_PRESSING, Handicrafts.WAX_PRESS.block()::get, "wax_pressing"));
+        categories.add(GridCategory.create(Handicrafts.TincturePressing.class, Handicrafts.TINCTURE_PRESSING, Handicrafts.TINCTURE_PRESS.block()::get, "tincture_pressing"));
+        categories.add(GridCategory.create(Handicrafts.Toolwrighting.class, Handicrafts.TOOLWRIGHTING, Handicrafts.TOOLWRIGHTS_BENCH.block()::get, "toolwrighting"));
+        categories.add(GridCategory.create(Handicrafts.Scribing.class, Handicrafts.SCRIBING, Handicrafts.SCRIBES_DESK.block()::get, "scribing"));
+        categories.add(GridCategory.create(Handicrafts.Watchmaking.class, Handicrafts.WATCHMAKING, Handicrafts.WATCHMAKERS_BENCH.block()::get, "watchmaking"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -150,6 +158,28 @@ public final class TradesJEI {
         info(registration, Foragecraft.PIGEON_DROPPINGS.toStack(), "pigeon_droppings");
         info(registration, Foragecraft.SILAGE_BALE.get().asItem().getDefaultInstance(), "forage_decor");
         info(registration, Foragecraft.BAGASSE_BLOCK.get().asItem().getDefaultInstance(), "forage_decor");
+        // chat 6: crafts
+        info(registration, Handicrafts.CANDLE_DIPPER.stack(), "candle_dipper");
+        info(registration, Handicrafts.WAX_PRESS.stack(), "wax_press");
+        info(registration, Handicrafts.TINCTURE_PRESS.stack(), "tincture_press");
+        info(registration, Handicrafts.TOOLWRIGHTS_BENCH.stack(), "toolwrights_bench");
+        info(registration, Handicrafts.SCRIBES_DESK.stack(), "scribes_desk");
+        info(registration, Handicrafts.WATCHMAKERS_BENCH.stack(), "watchmakers_bench");
+        info(registration, Handicrafts.BEESWAX.toStack(), "beeswax");
+        info(registration, Handicrafts.HERBAL_TINCTURE.toStack(), "herbal_tincture");
+        info(registration, Handicrafts.PARCHMENT.toStack(), "parchment");
+        info(registration, Handicrafts.QUILL.toStack(), "quill");
+        info(registration, Handicrafts.INK_POT.toStack(), "ink_pot");
+        info(registration, Handicrafts.SCROLL.toStack(), "scroll");
+        info(registration, Handicrafts.WATCH_MOVEMENT.toStack(), "watch_movement");
+        info(registration, Handicrafts.POCKET_WATCH.toStack(), "pocket_watch");
+        info(registration, Handicrafts.SCYTHE.toStack(), "scythe");
+        info(registration, Handicrafts.BILLHOOK.toStack(), "billhook");
+        info(registration, Handicrafts.PITCHFORK.toStack(), "pitchfork");
+        info(registration, Handicrafts.CLOCKWORK_TIMER.get().asItem().getDefaultInstance(), "clockwork_timer");
+        info(registration, Handicrafts.BEESWAX_BLOCK.get().asItem().getDefaultInstance(), "craft_decor");
+        info(registration, Handicrafts.HANGING_SCROLL_BLOCK.get().asItem().getDefaultInstance(), "craft_decor");
+        info(registration, Handicrafts.TOOL_RACK_BLOCK.get().asItem().getDefaultInstance(), "craft_decor");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
