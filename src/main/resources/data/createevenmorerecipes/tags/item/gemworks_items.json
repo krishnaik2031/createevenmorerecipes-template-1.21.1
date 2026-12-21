@@ -1,0 +1,13 @@
+{
+  "values": [
+    "createevenmorerecipes:graphite",
+    "createevenmorerecipes:graphite_block",
+    "createevenmorerecipes:industrial_diamond_grit",
+    "createevenmorerecipes:diamond_seed_plate",
+    "createevenmorerecipes:lab_rough_diamond",
+    "createevenmorerecipes:flawless_lab_rough_diamond",
+    "createevenmorerecipes:diamond_sandpaper",
+    "createevenmorerecipes:hpht_press",
+    "createevenmorerecipes:cvd_reactor"
+  ]
+}
