@@ -253,7 +253,11 @@ TOOLS = [  # id, name, metal, gated tag, palette ramp, kind tag
     ("steel_end_mill", "Steel End Mill", "steel", "mill_cutters", STEEL, 512),
     ("tool_steel_end_mill", "Tool-Steel End Mill", "tool_steel", "mill_cutters", [(0.0, (20, 26, 40)), (0.5, (80, 94, 120)), (1.0, (160, 178, 205))], 1536),
     ("carbide_end_mill", "Carbide End Mill", "titanium_carbide", "mill_cutters", [(0.0, (40, 44, 60)), (0.5, (130, 140, 170)), (1.0, (225, 232, 250))], 4096),
+    # Deep Freeze chat 4: made at the Cryogenic Treater from a Carbide tool (tools/deepfreeze/gen_arsenal.py), never crafted
+    ("cryo_treated_rifling_die", "Cryo-Treated Rifling Die", "cryosteel", "rifling_dies", [(0.0, (30, 58, 82)), (0.5, (78, 132, 168)), (1.0, (232, 248, 255))], 8192),
+    ("cryo_treated_end_mill", "Cryo-Treated End Mill", "cryosteel", "mill_cutters", [(0.0, (30, 58, 82)), (0.5, (78, 132, 168)), (1.0, (232, 248, 255))], 8192),
 ]
+NOT_CRAFTED = {"cryo_treated_rifling_die", "cryo_treated_end_mill"}
 
 
 def tool_icon(kind_tag: str, ramp):
@@ -300,6 +304,8 @@ def tools(lang):
     merge_tag(RES / "data" / "minecraft" / "tags" / "item" / "enchantable" / "durability.json", [f"#{MOD}:rifling_dies", f"#{MOD}:mill_cutters"])
     # Crafting: a body of the metal with a bolt of it
     for tid, name, metal, ktag, ramp, uses in TOOLS:
+        if tid in NOT_CRAFTED:
+            continue
         pattern = (["PBP", "PRP", " P "] if ktag == "rifling_dies" else [" P ", "PRP", " R "])
         write_json(DATA / "recipe" / "crafting" / "armory" / f"{tid}.json", {
             "type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern,
