@@ -2,7 +2,7 @@
 
 <!-- tldr -->
 **TL;DR** A late-game booster tier on top of Lubrication and Maintenance: the **Hyper** buff channel (speed that lifts the hard ceiling past x6, up to x8), the pipe-fed **Booster Injector** (+ Compressed) that takes any booster fluid, and (later chats) signature machine / fluid pairs. Package `booster/` (holder `Boosters`, `BoosterFluids`, `BoosterAdvancements`, client `booster/client/BoosterClient`); the channel, grades and ceiling live in `maintenance/`. Generator `tools/booster/gen_booster.py`. Plan: memory `booster-fluids-plan` (6 chats, 26 features).
-- **Built:** chat 1 (Hyper foundation), chat 2 (signature fluids A), chat 3 (burst and nature fluids), chat 4 (Booster Bay and cap raisers), chat 5 (Injector Rack decor, Bay comparator).
+- **Built:** chat 1 (Hyper foundation), chat 2 (signature fluids A), chat 3 (burst and nature fluids), chat 4 (Booster Bay and cap raisers), chat 5 (Injector Rack decor, Bay comparator), chat 6 (Ponder).
 - **Rules:** boosters change speed, wear, stress, fuel or chance on non-metal recipes only, never output (no infinite metal); Thermal gate (the Injector holds a Thermal Mechanism and gated Steel; the Cryo Mechanism makes it Hyper-capable); Cryosteel gate (no recipe consumes a Cryosteel Blend); gated metal tags only; hand-copied numbers go into lang, JEI and this file together.
 - **Gotchas:** Hyper never needs a new buff system: it is `BuffChannel.HYPER` in `MachineBuffs`. One shared block entity class (`BuffAttachmentBlockEntity`) serves Jackets, Nozzles, Lances and Injectors; the Injector is the one with a null channel.
 
@@ -86,6 +86,8 @@ All five go through the Booster Injector (`BuffGrades.isBooster` now lists them)
 - **Not built:** Supercompressed Injector (not needed, see chat 1) and Mounted Booster Bay (stretch, dropped: needs a contraption movement behaviour for a tank block).
 - **Not seen in a client:** the rack textures.
 
-## Later chats (planned, see the plan memory)
+## Chat 6: Polish (built)
 
-6 Polish (Ponder, JEI, audit).
+- **Ponder** (`maintenance/ponder/scenes/BoosterScenes`, in the Maintenance tag; structures `tools/ponder/booster.py` -> `ponder/booster/*.nbt`): `booster/injector`, `hyper`, `assist`, `catalysis` (on the Injector, Compressed Injector and Booster Cell; `hyper` also on the Titanium / Cryosteel Heat Sinks and the Cryo Governor), `afterburner`, `bay`. Scene numbers are hand-copied from `BuffGrades` / the block entities: change them together. Items were added to `MaintenancePonderTags.MAINTENANCE_ITEMS`.
+- **JEI, advancements, comparator, Display Sources** were finished in chats 1-5 (15 advancements in `advancement/booster/`); nothing new needed.
+- **Not seen in a client:** every Ponder scene (layout, text timing, the lever toggle in the Afterburner scene), plus everything listed under chats 1-5.
