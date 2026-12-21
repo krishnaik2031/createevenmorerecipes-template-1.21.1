@@ -69,7 +69,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * (funnels, chutes, Mechanical Arms) and by hand (click a side face). <b>Filter</b> on top: which forging recipe to
  * use (by its first result); empty means the first matching recipe by id.
  */
-public class TripHammerBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine {
+public class TripHammerBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine, com.more_recipes.even_more_recipes.maintenance.HydraulicMachine {
 
     /** Ticks of one stroke at 1 tick per tick (the Mechanical Press's). */
     public static final int CYCLE = 240;

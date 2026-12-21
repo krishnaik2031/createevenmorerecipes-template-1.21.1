@@ -46,7 +46,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Centrifuge is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size and twice the output slots.
  */
-public class CentrifugeBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine {
+public class CentrifugeBlockEntity extends KineticBlockEntity implements CompressedMachine, LubricatedMachine, com.more_recipes.even_more_recipes.maintenance.ChemicalMachine {
 
     public static final int MIN_RPM = 64;
     /** Stress per RPM (like Create's Mechanical Press); the compressed one multiplies it. */

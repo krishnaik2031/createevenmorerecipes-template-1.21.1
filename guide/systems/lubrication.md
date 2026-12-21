@@ -19,6 +19,7 @@ Oils and greases make machines work faster, any machine, not only the Trip Hamme
 | Synthetic Lubricant | fluid (new) | x2 | x2.5 | 1 mB / 60 ticks | `mixing/lubrication/synthetic_lubricant` (heated): 500 Gear Oil + 250 Glycerin -> 500 |
 | Grease | item | x1.15 | x1.3 | 10 min / item | `compacting/lubrication/grease`: 250 Plant Oil + Honeycomb -> 2 |
 | Gear Grease | item | x1.35 | x1.7 | 15 min | `compacting/lubrication/gear_grease`: 250 Gear Oil + Paraffin Wax -> 2 |
+| Perfluoro Oil (Booster Fluids) | fluid (new) | x2.5 | x3.25 | 1 mB / 90 ticks | `reacting/booster/perfluoro_oil` (Titanium Chemical Reactor, superheated): 500 Synthetic Lubricant + 250 Tetrafluoroethylene -> 500 |
 | Synthetic Grease | item | x1.75 | x2.25 | 20 min | `compacting/lubrication/synthetic_grease` (heated): 250 Synthetic Lubricant + Paraffin Wax + Coal -> 2 |
 | Blazing Grease | item (fire resistant) | x2 | x2.5 | 40 min | `mixing/lubrication/blazing_grease` (superheated): 2 Synthetic Grease + Blaze Powder -> 2 |
 
@@ -38,7 +39,7 @@ Oils and greases make machines work faster, any machine, not only the Trip Hamme
 - **Compressed Drip Oiler**: full block, 8,000 / 16,000 mB, oils every machine on its 6 faces (deduplicated). Recipe: Drip Oiler + 3 Bronze Sheet Blocks + Thermal Mechanism + 2 Bronze Gears + 2 Bronze Rivets (Thermal-gated).
 - **Oil Can / Steel Oil Can** (`can/`, `OilCans`, `OilCanItem`; fluid in `Canisters.FLUID_CONTENT`, item fluid capability so Spouts fill it): 1,000 / 4,000 mB, lubricants only, one fluid. Right-click a machine: `APPLY_TICKS` 6,000 (5 min) for `ceil(6000 / ticksPerMb) x costMultiplier` mB (300 / 150 / 100), less time if the can holds less; Steel: every machine in the 3x3x3 cube, each paying its own. Right-click another fluid-holding block: fill. A HIGH-priority `RightClickBlock` listener beats machines' own `useItemOn` (as Machine Upgrades do). Recipes: `crafting/lubrication/oil_can` (Fluid Pipe + 4 Copper Sheets), `steel_oil_can` (Oil Can + 4 Steel Sheets).
 - **Greases** (`GreaseItem`, registered in `Lubrication`): right-click a machine (or a Deployer in Use mode) for `greaseTicks`; refused while a faster grade lasts.
-- **Central Lubricator** (`central/`, `CentralLubricators`): a Lubricator on a shaft (`axis`, `oiled`), 4 SU/RPM, 8,000 mB lubricant / 16,000 Spent Oil, every 40 ticks oils up to 64 machines of its kinetic network (`members`) within 16 blocks. With Gear Oil or Synthetic Lubricant it also does the Lubricator's network-stress job (1 mB per 10 ticks, no Spent Oil). Display Source `central_lubricator`. Recipe: Lubricator + Kinetic Mechanism + 2 Steel Fluid Pipes + Steel Sheet.
+- **Central Lubricator** (`central/`, `CentralLubricators`): a Lubricator on a shaft (`axis`, `oiled`), 4 SU/RPM, 8,000 mB lubricant / 16,000 Spent Oil, every 40 ticks oils up to 64 machines of its kinetic network (`members`) within 16 blocks. With Gear Oil, Synthetic Lubricant or Perfluoro Oil it also does the Lubricator's network-stress job (1 mB per 10 ticks, no Spent Oil). Display Source `central_lubricator`. Recipe: Lubricator + Kinetic Mechanism + 2 Steel Fluid Pipes + Steel Sheet.
 
 ## Integration
 

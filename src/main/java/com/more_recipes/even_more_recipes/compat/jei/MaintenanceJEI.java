@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Map;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.fluids2.Fluids2;
+import com.more_recipes.even_more_recipes.fluids3.Fluids3;
+import com.more_recipes.even_more_recipes.fluids4.Fluids4;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.more_recipes.even_more_recipes.maintenance.MaintenanceFluids;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
@@ -60,6 +63,13 @@ public final class MaintenanceJEI {
         fluid(registration, ExpansionFluids.LIQUID_NITROGEN.source().get(), "cooling", "speed_cap");
         fluid(registration, ExpansionFluids.OXYGEN.source().get(), "fuel");
         fluid(registration, ExpansionFluids.LIQUID_OXYGEN.source().get(), "fuel");
+        // Booster Fluids chat 2: signature pairs (all through a Booster Injector)
+        fluid(registration, Fluids2.HYDRAULIC_FLUID.source().get(), "assist");
+        fluid(registration, Fluids2.SYNTHETIC_HYDRAULIC_FLUID.source().get(), "assist");
+        fluid(registration, Fluids2.SILICONE_OIL.source().get(), "damping");
+        fluid(registration, Fluids4.LIQUID_ARGON.source().get(), "cutting");
+        fluid(registration, Fluids2.HYDROGEN_PEROXIDE.source().get(), "catalysis");
+        fluid(registration, Fluids3.FLUOROSULFURIC_ACID.source().get(), "catalysis");
     }
 
     private static void fluid(IRecipeRegistration registration, OreProcessing.Slurry slurry, String... pages) {
