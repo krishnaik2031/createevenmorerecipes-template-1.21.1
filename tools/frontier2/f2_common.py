@@ -54,7 +54,8 @@ def jid(i):
 
 def build_advancements(tree, background=None):
     """Writes `advancement/frontier2/<id>.json` for every entry of `tree` and returns their lang keys.
-    Entry: (id, parent or None, kind "own" | "place", items (str or list; the first is the icon), frame, title, description).
+    Entry: (id, parent or None, kind "own" (any item) | "place" (any block) | "all" (hold every item) | "stack" (a full stack of any
+    item), items (str or list; the first is the icon), frame, title, description).
     The root (parent None) gets `background`."""
     out = MODID_DATA / "advancement/frontier2"
     out.mkdir(parents=True, exist_ok=True)
@@ -63,7 +64,9 @@ def build_advancements(tree, background=None):
         items = items if isinstance(items, list) else [items]
         crit = {}
         for i in items:
-            if kind == "place":
+            if kind == "stack":
+                crit[i] = {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": jid(i), "count": {"min": 64}}]}}
+            elif kind == "place":
                 crit[i] = {"trigger": "minecraft:placed_block", "conditions": {"location": [
                     {"condition": "minecraft:block_state_property", "block": jid(i)}]}}
             else:
@@ -76,7 +79,7 @@ def build_advancements(tree, background=None):
                 "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False,
             },
             "criteria": crit,
-            "requirements": [list(crit)],
+            "requirements": [[c] for c in crit] if kind == "all" else [list(crit)],
         }
         if parent:
             data["parent"] = "%s:frontier2/%s" % (MOD, parent)

@@ -124,6 +124,22 @@
     "createevenmorerecipes:mine_timber_stairs",
     "createevenmorerecipes:mine_timber_slab",
     "createevenmorerecipes:mine_timber_cribbing",
-    "createevenmorerecipes:mine_timber_brace"
+    "createevenmorerecipes:mine_timber_brace",
+    "createevenmorerecipes:calloy_seed_oil_press",
+    "createevenmorerecipes:calloy_composter_drum",
+    "createevenmorerecipes:calloy_mechanical_loom",
+    "createevenmorerecipes:compressed_mechanical_loom",
+    "createevenmorerecipes:calloy_honey_extractor",
+    "createevenmorerecipes:compressed_honey_extractor",
+    "createevenmorerecipes:compressed_tanning_vat",
+    "createevenmorerecipes:compressed_retting_tank",
+    "createevenmorerecipes:compressed_spinning_wheel",
+    "createevenmorerecipes:compressed_rope_walk",
+    "createevenmorerecipes:compressed_cobbler_bench",
+    "createevenmorerecipes:compressed_fletchers_bench",
+    "createevenmorerecipes:compressed_wood_chipper",
+    "createevenmorerecipes:compressed_planer",
+    "createevenmorerecipes:compressed_coopers_bench",
+    "createevenmorerecipes:compressed_stone_dresser"
   ]
 }

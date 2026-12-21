@@ -16,7 +16,15 @@ Errors:
                  produce (and seed or cuttings), its place in `minecraft:crops` / `maintains_farmland`, or its item tags
   food2-decor    a farm decor block or the Large Spice Rack lacks its blockstate, model, item model, loot table, recipe, lang name or
                  `mineable/axe` entry, has a box outside 0..16, or the Large Spice Rack has the wrong slot count
+  food2-orchard  a fruit tree disagrees with OrchardTrees.java (id, fruit, nutrition, saturation, count) or its ripening odds with
+                 the table, or lacks a blockstate (ripe true / false), models, textures, a loot table that drops the fruit only when
+                 ripe, a configured feature, item models, lang keys, its place in the leaves / saplings tags; an orchard decor piece
+                 lacks its blockstate, model, loot, recipe or `mineable/axe` entry; a press fluid is not registered in PressFluids.java;
+                 the Cold Press or Culturing Crock is not registered in Pressing.java
   food2-spice    a Culinary II spice or staple is made by no recipe, or a herb / spice is missing from the item tag culinary_spices
+  food2-meat     a meat machine (Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok Station, Soup Pot, Griddle) is not registered in Meat.java, has
+                 no recipes, a recipe with more than 3 item ingredients, a heated machine's recipe with no heat_requirement, a butchering
+                 recipe that gives back bones, leather or raw meat, a soup that is not a bowl food or a simmering recipe without a Bowl
 Later chats add their machines and foods here.
 """
 
@@ -28,8 +36,9 @@ from _check_common import ASSETS, DATA, MOD, RES, ROOT, cli, own, walk  # noqa: 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
-from culinary2_table import (BERRY_FOOD2, CROPS2, DECOR2, DECOR_RECIPES2, INGREDIENTS2, LARGE_RACK_SLOTS, PERENNIALS2,  # noqa: E402
+from culinary2_table import (FRUIT_RIPEN_ODDS, ORCHARD_DECOR2, ORCHARD_DECOR_RECIPES2, PRESS_DRINKS, PRESS_OILS, TREES2, BERRY_FOOD2, CROPS2, DECOR2, DECOR_RECIPES2, INGREDIENTS2, LARGE_RACK_SLOTS, PERENNIALS2,  # noqa: E402
                              SPICES2, edible_ids2, seed_ids2, spice_tag_ids2)
+from culinary2_table import MEAT_DISHES, MEAT_FLUIDS, MEAT_INGREDIENTS, MEAT_STATIONS, STATION_RECIPE_TYPES2  # noqa: E402
 from check_food import read, recipe_io, tag_values  # noqa: E402
 
 NAME = "check_food2"
@@ -187,10 +196,150 @@ def check_spices(ctx):
             ctx.error("food2-spice", "%s is made by no recipe" % ident)
 
 
+TREE_ROW = re.compile(r'\btree\("(\w+)",\s*"(\w+)",\s*(\d+),\s*([\d.]+)f,\s*(\d+),\s*(\d+)\)')
+
+
+def check_orchard(ctx):
+    import json
+    lang = ctx.lang()
+    trees = read(JAVA2 + "orchard/OrchardTrees.java")
+    rows = {m.group(1): m.groups() for m in TREE_ROW.finditer(trees)}
+    if "RIPEN_ODDS = %d;" % FRUIT_RIPEN_ODDS not in trees:
+        ctx.error("food2-orchard", "OrchardTrees.RIPEN_ODDS differs from FRUIT_RIPEN_ODDS = %d in culinary2_table.py" % FRUIT_RIPEN_ODDS)
+    leaves_tag = set((ctx.load(RES / "data/minecraft/tags/block/leaves.json") or {}).get("values", []))
+    sapling_tag = set((ctx.load(RES / "data/minecraft/tags/block/saplings.json") or {}).get("values", []))
+    for tid, _, fruit, nutrition, saturation, (lo, hi) in [t[:6] for t in TREES2]:
+        row = rows.get(tid)
+        if row is None:
+            ctx.error("food2-orchard", "tree %s is in culinary2_table.py but not in OrchardTrees.java" % tid)
+        elif (row[1], int(row[2]), float(row[3]), int(row[4]), int(row[5])) != (fruit, nutrition, saturation, lo, hi):
+            ctx.error("food2-orchard", "tree %s differs: Java %s, table %s" % (tid, row, (fruit, nutrition, saturation, lo, hi)))
+        if nutrition > 20 or saturation > 1.2:
+            ctx.error("food2-orchard", "%s: nutrition %s / saturation %s is above the cap (20 / 1.2)" % (fruit, nutrition, saturation))
+        for rel in ("blockstates/%s_leaves.json" % tid, "blockstates/%s_sapling.json" % tid, "models/block/culinary/%s_leaves.json" % tid,
+                    "models/block/culinary/%s_leaves_ripe.json" % tid, "models/block/culinary/%s_sapling.json" % tid,
+                    "models/item/%s_leaves.json" % tid, "models/item/%s_sapling.json" % tid, "models/item/%s.json" % fruit,
+                    "textures/block/culinary/%s_leaves.png" % tid, "textures/block/culinary/%s_leaves_ripe.png" % tid,
+                    "textures/block/culinary/%s_sapling.png" % tid, "textures/item/culinary/%s.png" % fruit):
+            if not (ASSETS / rel).exists():
+                ctx.error("food2-orchard", "tree %s: missing asset %s" % (tid, rel))
+        for rel in ("loot_table/blocks/%s_leaves.json" % tid, "loot_table/blocks/%s_sapling.json" % tid,
+                    "worldgen/configured_feature/%s_tree.json" % tid):
+            if not (DATA / rel).exists():
+                ctx.error("food2-orchard", "tree %s: missing data file %s" % (tid, rel))
+        loot = DATA / ("loot_table/blocks/%s_leaves.json" % tid)
+        if loot.exists():
+            text = loot.read_text(encoding="utf-8")
+            if "%s:%s" % (MOD, fruit) not in text or '"ripe": "true"' not in text:
+                ctx.error("food2-orchard", "tree %s: the leaves loot must drop %s only when ripe" % (tid, fruit))
+        if "%s:%s_leaves" % (MOD, tid) not in leaves_tag:
+            ctx.error("food2-orchard", "%s_leaves is not in minecraft:leaves" % tid)
+        if "%s:%s_sapling" % (MOD, tid) not in sapling_tag:
+            ctx.error("food2-orchard", "%s_sapling is not in minecraft:saplings" % tid)
+        state = DATA / ("worldgen/configured_feature/%s_tree.json" % tid)
+        if state.exists() and '"ripe": "false"' not in state.read_text(encoding="utf-8"):
+            ctx.error("food2-orchard", "tree %s: the configured feature must grow unripe leaves (ripe=false)" % tid)
+        for key in ("block.%s.%s_sapling" % (MOD, tid), "block.%s.%s_leaves" % (MOD, tid), "item.%s.%s" % (MOD, fruit)):
+            if key not in lang:
+                ctx.error("food2-orchard", "tree %s: lang key %s is missing" % (tid, key))
+    for key in ("fruit_tree", "orchard_decor", "cold_press", "culturing_crock", "pressed_fluid", "culture"):
+        if "createevenmorerecipes.info.culinary2." + key not in lang:
+            ctx.error("food2-orchard", "lang key createevenmorerecipes.info.culinary2.%s (a JEI info page) is missing" % key)
+    axe = set((ctx.load(RES / "data/minecraft/tags/block/mineable/axe.json") or {}).get("values", []))
+    for piece in ORCHARD_DECOR2:
+        for rel, what in (("blockstates/%s.json" % piece, "blockstate"), ("models/item/%s.json" % piece, "item model"),
+                          ("models/block/culinary/decor/%s.json" % piece, "block model")):
+            if not (ASSETS / rel).exists():
+                ctx.error("food2-orchard", "%s has no %s" % (piece, what))
+        if not (DATA / "loot_table/blocks" / (piece + ".json")).exists():
+            ctx.error("food2-orchard", "%s has no loot table" % piece)
+        if not (DATA / "recipe/crafting/culinary2" / (piece + ".json")).exists():
+            ctx.error("food2-orchard", "%s has no crafting recipe" % piece)
+        if piece not in ORCHARD_DECOR_RECIPES2:
+            ctx.error("food2-orchard", "%s has no row in ORCHARD_DECOR_RECIPES2" % piece)
+        if "%s:%s" % (MOD, piece) not in axe:
+            ctx.error("food2-orchard", "%s is not in mineable/axe" % piece)
+    fluids = read(JAVA2 + "pressing/PressFluids.java")
+    press = read(JAVA2 + "pressing/Pressing.java")
+    for fid in [d[0] for d in PRESS_DRINKS] + [o[0] for o in PRESS_OILS]:
+        if '"%s' % fid not in fluids:
+            ctx.error("food2-orchard", "press fluid %s is not in PressFluids.java" % fid)
+    for machine in ("COLD_PRESS", "CULTURING_CROCK"):
+        if "Station.%s" % machine not in press:
+            ctx.error("food2-orchard", "Pressing.java does not register the %s" % machine)
+    for kind in ("cold_pressing", "culturing"):
+        files = list((DATA / "recipe" / kind / "culinary2").glob("*.json"))
+        if not files:
+            ctx.error("food2-orchard", "no %s recipes in recipe/%s/culinary2" % (kind, kind))
+        for path in files:  # the machines have 3 input slots (the recipe class rejects more at load time)
+            data = ctx.load(path) or {}
+            if len([i for i in data.get("ingredients", []) if "item" in i or "tag" in i]) > 3:
+                ctx.error("food2-orchard", "%s has more than 3 item ingredients" % path.name, file=str(path))
+
+
+def check_meat(ctx):
+    """Chat 3: the six meat machines, their recipes (limits, heat, no bone / leather / raw meat loop), the soups' bowls and the Bone Stock."""
+    meat = read(JAVA2 + "meat/Meat.java")
+    foods = read(JAVA2 + "meat/MeatFoods.java")
+    lang = ctx.lang()
+    heated = {s[0]: s[2] for s in MEAT_STATIONS}
+    for sid, sname, *_ in MEAT_STATIONS:
+        if "Station.%s" % sid.upper() not in meat:
+            ctx.error("food2-meat", "Meat.java does not register the %s" % sname)
+        if "createevenmorerecipes.info.culinary2." + sid not in lang:
+            ctx.error("food2-meat", "lang key createevenmorerecipes.info.culinary2.%s (a JEI info page) is missing" % sid)
+        kind = STATION_RECIPE_TYPES2[sid]
+        files = list((DATA / "recipe" / kind / "culinary2").glob("*.json"))
+        if not files:
+            ctx.error("food2-meat", "no %s recipes in recipe/%s/culinary2" % (kind, kind))
+        for path in files:
+            data = ctx.load(path) or {}
+            if len([i for i in data.get("ingredients", []) if "item" in i or "tag" in i]) > 3:
+                ctx.error("food2-meat", "%s has more than 3 item ingredients" % path.name, file=str(path))
+            if heated[sid] and data.get("heat_requirement") != "heated":
+                ctx.error("food2-meat", "%s: the %s needs heat, the recipe must say heat_requirement heated" % (path.name, sname), file=str(path))
+            if not heated[sid] and "heat_requirement" in data:
+                ctx.error("food2-meat", "%s: the %s takes no heat" % (path.name, sname), file=str(path))
+            inputs, outputs = recipe_io(data)
+            if kind == "butchering":  # no bone, leather or raw meat loop (Bone Stock is made from bones, nothing makes bones)
+                bad = {o for o in outputs if o.startswith("minecraft:") and o.split(":", 1)[1] in
+                       ("bone", "bone_meal", "leather", "rabbit_hide", "beef", "porkchop", "mutton", "chicken", "rabbit", "cod", "salmon", "rotten_flesh")}
+                if bad:
+                    ctx.error("food2-meat", "%s gives back %s: the Butcher's Block never makes bones, leather or raw meat" % (path.name, sorted(bad)), file=str(path))
+            if kind == "simmering" and "minecraft:bowl" not in inputs:
+                ctx.error("food2-meat", "%s does not use a Bowl" % path.name, file=str(path))
+            if kind == "stir_frying" and "sesame_oil" not in str(data):
+                ctx.error("food2-meat", "%s needs Sesame Oil" % path.name, file=str(path))
+    soups = {d[0] for d in MEAT_DISHES if d[5] == "soup"}
+    java_soups = set(re.findall(r'\bsoup\("(\w+)"', foods))
+    if soups != java_soups:
+        ctx.error("food2-meat", "the soups of the table and MeatFoods.java differ: %s" % sorted(soups ^ java_soups))
+    if "usingConvertsTo(Items.BOWL)" not in foods:
+        ctx.error("food2-meat", "MeatFoods.soup must give the Bowl back (usingConvertsTo(Items.BOWL))")
+    fluids = read(JAVA2 + "meat/MeatFluids.java")
+    for f in MEAT_FLUIDS:
+        if '"%s:' % f[0] not in fluids:
+            ctx.error("food2-meat", "fluid %s is not in MeatFluids.java" % f[0])
+    for d in MEAT_DISHES:
+        if d[1] > 20 or d[2] > 1.2:
+            ctx.error("food2-meat", "%s is above the nutrition cap (20 / 1.2)" % d[0])
+    made = set()
+    for kind in STATION_RECIPE_TYPES2.values():
+        for path in (DATA / "recipe" / kind / "culinary2").glob("*.json"):
+            made |= {o for o in recipe_io(ctx.load(path) or {})[1]}
+    for path in (DATA / "recipe/mixing/culinary2").glob("*.json"):
+        made |= {o for o in recipe_io(ctx.load(path) or {})[1]}
+    for ident in [d[0] for d in MEAT_DISHES] + [i[0] for i in MEAT_INGREDIENTS]:
+        if ident not in made:
+            ctx.error("food2-meat", "%s is made by no recipe" % ident)
+
+
 def run(ctx):
     check_java(ctx)
     check_assets(ctx)
     check_decor(ctx)
+    check_orchard(ctx)
+    check_meat(ctx)
     check_spices(ctx)
 
 

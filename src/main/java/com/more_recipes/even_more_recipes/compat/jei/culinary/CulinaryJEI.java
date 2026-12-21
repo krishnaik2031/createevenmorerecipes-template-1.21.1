@@ -1,11 +1,17 @@
 package com.more_recipes.even_more_recipes.compat.jei.culinary;
 
+import com.more_recipes.even_more_recipes.culinary2.pressing.PressRecipes;
+import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
+import com.more_recipes.even_more_recipes.culinary2.meat.MeatRecipes;
+import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryCakes;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryFoods;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastryFoods;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryRecipes;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
@@ -84,8 +90,30 @@ public final class CulinaryJEI {
             Drinks.COCKTAIL_SHAKER.block(), Drinks.COCKTAIL_SHAKER::stack, false));
         categories.add(KitchenCategory.station(DrinkRecipes.SodaDispensing.class, Drinks.SODA_DISPENSING, "soda_dispensing",
             Drinks.SODA_FOUNTAIN.block(), Drinks.SODA_FOUNTAIN::stack, false));
+        categories.add(KitchenCategory.station(PressRecipes.ColdPressing.class, Pressing.COLD_PRESSING, "cold_pressing",
+            Pressing.COLD_PRESS.block(), Pressing.COLD_PRESS::stack, false));
+        categories.add(KitchenCategory.station(PressRecipes.Culturing.class, Pressing.CULTURING, "culturing",
+            Pressing.CULTURING_CROCK.block(), Pressing.CULTURING_CROCK::stack, false));
+        categories.add(KitchenCategory.station(MeatRecipes.Butchering.class, Meat.BUTCHERING, "butchering",
+            Meat.BUTCHERS_BLOCK.block(), Meat.BUTCHERS_BLOCK::stack, false));
+        categories.add(KitchenCategory.station(MeatRecipes.Stuffing.class, Meat.STUFFING, "stuffing",
+            Meat.SAUSAGE_STUFFER.block(), Meat.SAUSAGE_STUFFER::stack, false));
+        categories.add(KitchenCategory.station(MeatRecipes.BbqSmoking.class, Meat.BBQ_SMOKING, "bbq_smoking",
+            Meat.BBQ_SMOKER.block(), Meat.BBQ_SMOKER::stack, true));
+        categories.add(KitchenCategory.station(MeatRecipes.StirFrying.class, Meat.STIR_FRYING, "stir_frying",
+            Meat.WOK_STATION.block(), Meat.WOK_STATION::stack, true));
+        categories.add(KitchenCategory.station(MeatRecipes.Simmering.class, Meat.SIMMERING, "simmering",
+            Meat.SOUP_POT.block(), Meat.SOUP_POT::stack, true));
+        categories.add(KitchenCategory.station(MeatRecipes.Griddling.class, Meat.GRIDDLING, "griddling",
+            Meat.GRIDDLE.block(), Meat.GRIDDLE::stack, true));
         categories.add(KitchenCategory.station(BakeryRecipes.CakeDecorating.class, Bakery.CAKE_DECORATING, "cake_decorating",
             Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false));
+        categories.add(KitchenCategory.station(BakeryRecipes.Laminating.class, BakeryPastry.LAMINATING, "laminating",
+            BakeryPastry.PASTRY_SHEETER.block(), BakeryPastry.PASTRY_SHEETER::stack, false));
+        categories.add(KitchenCategory.station(BakeryRecipes.Glazing.class, BakeryPastry.GLAZING, "glazing",
+            BakeryPastry.GLAZING_RACK.block(), BakeryPastry.GLAZING_RACK::stack, false));
+        categories.add(KitchenCategory.station(BakeryRecipes.Sourdough.class, BakeryPastry.SOURDOUGH, "sourdough",
+            BakeryPastry.SOURDOUGH_CROCK.block(), BakeryPastry.SOURDOUGH_CROCK::stack, false));
     }
 
     private static java.util.function.Supplier<net.minecraft.world.level.block.Block> twin(Station station) {
@@ -149,6 +177,10 @@ public final class CulinaryJEI {
             info(registration, stack, "cakes");
         for (ItemStack stack : BakeryFoods.tabItems())
             info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "bakery");
+        for (var machine : BakeryPastry.machines())
+            info(registration, machine.stack(), machine.block().getId().getPath());
+        for (ItemStack stack : BakeryPastryFoods.tabItems())
+            info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "pastry");
         for (Station station : CulinaryTwins.STATIONS) {
             info(registration, CulinaryTwins.of(station).stack(), "twins");
             info(registration, SupercompressedMachines9.of(station).stack(), "twins");

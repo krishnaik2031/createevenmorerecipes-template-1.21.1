@@ -4,6 +4,13 @@ import com.more_recipes.even_more_recipes.culinary2.farm.FarmBushes;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmDecor;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmFoods;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmSpices;
+import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
+import com.more_recipes.even_more_recipes.culinary2.meat.MeatFoods;
+import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardDecor;
+import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardFoods;
+import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardTrees;
+import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
+import com.more_recipes.even_more_recipes.fluids2.drinks.Fluids2Drinks;
 
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
@@ -32,6 +39,32 @@ public final class Culinary2JEI {
             info(registration, stack, "staples");
         for (ItemStack stack : FarmDecor.tabItems())
             info(registration, stack, "farm_decor");
+        for (ItemStack stack : OrchardTrees.tabItems())
+            info(registration, stack, "fruit_tree");
+        for (ItemStack stack : OrchardDecor.tabItems())
+            info(registration, stack, "orchard_decor");
+        info(registration, Pressing.COLD_PRESS.stack(), "cold_press");
+        info(registration, Pressing.CULTURING_CROCK.stack(), "culturing_crock");
+        for (Fluids2Drinks.Drink drink : Pressing.drinks())
+            info(registration, Fluids2Drinks.ITEMS.get(drink.item()).toStack(), "pressed_fluid");
+        for (ItemStack stack : OrchardFoods.tabItems()) {
+            if (stack.has(net.minecraft.core.component.DataComponents.FOOD))
+                registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.culinary.dishes"));
+            else
+                info(registration, stack, "culture");
+        }
+        info(registration, Meat.BUTCHERS_BLOCK.stack(), "butchers_block");
+        info(registration, Meat.SAUSAGE_STUFFER.stack(), "sausage_stuffer");
+        info(registration, Meat.BBQ_SMOKER.stack(), "bbq_smoker");
+        info(registration, Meat.WOK_STATION.stack(), "wok_station");
+        info(registration, Meat.SOUP_POT.stack(), "soup_pot");
+        info(registration, Meat.GRIDDLE.stack(), "griddle");
+        for (ItemStack stack : MeatFoods.tabItems()) {
+            if (stack.has(net.minecraft.core.component.DataComponents.FOOD))
+                registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.culinary.dishes"));
+            else
+                info(registration, stack, "meat_cut");
+        }
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

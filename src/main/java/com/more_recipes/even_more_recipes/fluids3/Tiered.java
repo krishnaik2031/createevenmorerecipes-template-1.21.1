@@ -40,7 +40,7 @@ public interface Tiered {
     /** Throughput multiplier: 1 for a plain machine, {@link #FACTOR} for a Compressed one, {@link #SUPER_FLOW} for a Supercompressed one. */
     static int scale(BlockState state) {
         return switch (tier(state)) {
-            case NONE -> 1;
+            case NONE, CALLOY -> 1;
             case COMPRESSED -> FACTOR;
             case SUPER -> SUPER_FLOW;
         };
@@ -49,7 +49,7 @@ public interface Tiered {
     /** Tank multiplier: 1, {@link #FACTOR} or {@link #SUPER_TANKS}. */
     static int tanks(BlockState state) {
         return switch (tier(state)) {
-            case NONE -> 1;
+            case NONE, CALLOY -> 1;
             case COMPRESSED -> FACTOR;
             case SUPER -> SUPER_TANKS;
         };

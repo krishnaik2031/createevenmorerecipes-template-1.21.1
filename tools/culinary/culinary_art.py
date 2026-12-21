@@ -205,6 +205,11 @@ def draw_dish(shape, cols):
         blob(img, 8, 7.5, 5.2, 4.2, base)
         dots(img, [(6, 5), (9, 4), (10, 7), (7, 8), (5, 7), (8, 6)], accent)
         dots(img, [(7, 5), (9, 6)], top)
+    elif shape == "bowl":  # Culinary II soups: a pale bowl full of broth with bits floating in it
+        blob(img, 8, 10, 7.2, 4.6, (214, 218, 228))
+        blob(img, 8, 8.8, 6.0, 3.0, base, outline=False, lit=False)
+        dots(img, [(5, 8), (8, 7), (10, 9), (7, 10), (11, 8), (6, 10)], accent)
+        dots(img, [(6, 8), (9, 8), (8, 10)], top)
     elif shape.startswith("plate_"):
         plate(img)
         food_on_plate(img, shape[6:], base, accent, top)

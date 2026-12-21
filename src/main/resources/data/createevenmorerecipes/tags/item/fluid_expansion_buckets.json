@@ -291,6 +291,13 @@
     "createevenmorerecipes:whipped_cream_bucket",
     "createevenmorerecipes:fondant_bucket",
     "createevenmorerecipes:sugar_glaze_bucket",
-    "createevenmorerecipes:caramel_sauce_bucket"
+    "createevenmorerecipes:caramel_sauce_bucket",
+    "createevenmorerecipes:lemon_juice_bucket",
+    "createevenmorerecipes:orange_juice_bucket",
+    "createevenmorerecipes:peach_juice_bucket",
+    "createevenmorerecipes:soy_milk_bucket",
+    "createevenmorerecipes:olive_oil_bucket",
+    "createevenmorerecipes:sesame_oil_bucket",
+    "createevenmorerecipes:bone_stock_bucket"
   ]
 }

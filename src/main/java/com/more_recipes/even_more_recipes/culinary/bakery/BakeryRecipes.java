@@ -59,4 +59,80 @@ public final class BakeryRecipes {
             return 1;
         }
     }
+
+    /** Common base of the Pastry machines: item ingredients (a repeat is a count), no heat, one item result. */
+    abstract static class PastryBase extends StandardProcessingRecipe<SingleRecipeInput> {
+        PastryBase(com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType type, ProcessingRecipeParams params) {
+            super(type, params);
+        }
+
+        @Override
+        public boolean matches(SingleRecipeInput input, Level level) {
+            return false;
+        }
+
+        @Override
+        protected boolean canSpecifyDuration() {
+            return true;
+        }
+
+        @Override
+        protected int getMaxOutputCount() {
+            return 1;
+        }
+    }
+
+    /** Pastry Sheeter: up to 3 item ingredients (Dough or Sweet Dough and Butter), one result, no fluid. */
+    public static final class Laminating extends PastryBase {
+        public Laminating(ProcessingRecipeParams params) {
+            super(BakeryPastry.LAMINATING, params);
+        }
+
+        @Override
+        protected int getMaxInputCount() {
+            return 3;
+        }
+    }
+
+    /** Glazing Rack: up to 2 item ingredients and exactly one fluid (a frosting, 50 mB), one result. */
+    public static final class Glazing extends PastryBase {
+        public Glazing(ProcessingRecipeParams params) {
+            super(BakeryPastry.GLAZING, params);
+        }
+
+        @Override
+        public List<String> validate() {
+            List<String> errors = super.validate();
+            if (fluidIngredients.size() != 1)
+                errors.add("This recipe type needs exactly one fluid ingredient, not " + fluidIngredients.size() + ".");
+            return errors;
+        }
+
+        @Override
+        protected int getMaxInputCount() {
+            return 2;
+        }
+
+        @Override
+        protected int getMaxFluidInputCount() {
+            return 1;
+        }
+    }
+
+    /** Sourdough Crock: up to 3 item ingredients and at most one fluid (Water or Plant Oil), one result. */
+    public static final class Sourdough extends PastryBase {
+        public Sourdough(ProcessingRecipeParams params) {
+            super(BakeryPastry.SOURDOUGH, params);
+        }
+
+        @Override
+        protected int getMaxInputCount() {
+            return 3;
+        }
+
+        @Override
+        protected int getMaxFluidInputCount() {
+            return 1;
+        }
+    }
 }

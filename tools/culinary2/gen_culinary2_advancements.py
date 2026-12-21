@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "culinary"))
 from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
-from culinary2_table import CROPS2, INGREDIENTS2, PERENNIALS2, seed_ids2  # noqa: E402
+from culinary2_table import CROPS2, INGREDIENTS2, MEAT_DISHES, PERENNIALS2, TREES2, seed_ids2  # noqa: E402
 from gen_culinary_advancements import criteria, jid  # noqa: E402
 
 OUT = MODID_DATA / "advancement/culinary2"
@@ -33,6 +33,26 @@ TREE = [
      "Craft a piece of farm decor"),
     ("rainbow_harvest", "pantry_staples", "all", PRODUCE2, "challenge", "Rainbow Harvest",
      "Hold every Culinary II crop at once: soybeans, ginger, sesame, bell pepper, eggplant, cabbage, spinach, zucchini, sweet potato and peanuts"),
+    # chat 2: orchard and pressing
+    ("fruit_tree", "root", "own", [t[0] + "_sapling" for t in TREES2], "task", "Orchard Starter",
+     "Buy a Lemon, Orange, Olive or Peach Sapling from a farmer or the Wandering Trader (or find one in the leaves)"),
+    ("first_fruit", "fruit_tree", "own", [t[2] for t in TREES2], "goal", "Fruit of the Tree",
+     "Pick a ripe Lemon, Orange, Olives or Peach from a fruiting leaf block"),
+    ("cold_press", "pantry_staples", "place", "cold_press", "task", "Cold Pressed", "Place a Cold Press and press olive oil, juice or soy milk"),
+    ("culturing_crock", "cold_press", "place", "culturing_crock", "task", "Cultured Taste",
+     "Place a Culturing Crock to make tofu, miso, soy sauce, tempeh, vinegar and natto"),
+    ("tofu_maker", "culturing_crock", "own", ["tofu", "tempeh", "miso", "soy_sauce"], "goal", "Soy Master", "Make tofu, tempeh, miso or soy sauce"),
+    ("orchard_decor", "fruit_tree", "own", ["fruit_crate", "orchard_ladder", "picking_basket"], "task", "Orchard Keeper",
+     "Craft a Fruit Crate, Orchard Ladder or Picking Basket"),
+    # chat 3: meat and wok
+    ("butchers_block", "root", "place", "butchers_block", "task", "Butcher Shop", "Place a Butcher's Block to cut, grind and fillet meat"),
+    ("sausage_stuffer", "butchers_block", "place", "sausage_stuffer", "task", "Link by Link", "Place a Sausage Stuffer to make sausages, bratwurst and hot dogs"),
+    ("bbq_smoker", "butchers_block", "place", "bbq_smoker", "task", "Low and Slow", "Place a BBQ Smoker to smoke bacon, jerky and brisket"),
+    ("wok_station", "butchers_block", "place", "wok_station", "task", "Wok This Way", "Place a Wok Station to stir fry with Sesame Oil"),
+    ("soup_pot", "butchers_block", "place", "soup_pot", "task", "Simmer Down", "Place a Soup Pot to simmer soups and stews"),
+    ("griddle", "butchers_block", "place", "griddle", "task", "Sizzle and Flip", "Place a Griddle for eggs, hash browns and grilled cheese"),
+    ("souper_bowl", "soup_pot", "all", [d[0] for d in MEAT_DISHES if d[5] == "soup"], "challenge", "Souper Bowl",
+     "Hold every soup and stew at once: chicken noodle, tomato, vegetable, beef stew, onion, miso and fish chowder"),
 ]
 
 
