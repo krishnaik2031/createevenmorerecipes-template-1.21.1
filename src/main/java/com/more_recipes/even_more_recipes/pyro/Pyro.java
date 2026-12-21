@@ -165,6 +165,7 @@ public final class Pyro {
         PyroConfig.register();
         com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.register(modEventBus);
         com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.register(modEventBus);
+        com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.register(modEventBus);
     }
 
     /** Called from {@code Frontier.init()}: loading the class registers everything above. */
@@ -174,6 +175,7 @@ public final class Pyro {
         com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.init();
         com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.init();
         com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.init();
+        com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress and Display Sources. */
@@ -196,6 +198,7 @@ public final class Pyro {
         com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.registerCapabilities(event);
         com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.registerCapabilities(event);
         com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -211,6 +214,7 @@ public final class Pyro {
         items.addAll(com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.tabItems());
         return items;
     }
 }
