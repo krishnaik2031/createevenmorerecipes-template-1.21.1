@@ -14,7 +14,7 @@
 - Rules (every stage): `40-41`, 0.0 KB
 - Temperature (shared, `foundry/heat/`): `51-62`, 0.5 KB
 - Stages: `63-66`, 0.1 KB
-  - F1 Materials (`foundry/materials/`, holder `FoundryMaterials`) - built: `67-82`, 2.8 KB
+  - F1 Materials (`foundry/materials/`, holder `FoundryMaterials`) - built: `67-82`, 2.9 KB
   - F2 Cast Iron fluid tier (`tiered_fluids/`, built): `83-86`, 2.1 KB
   - F3 Coke Firebox (`foundry/firebox/`, holder `Fireboxes`) - built: `87-95`, 3.4 KB
   - F4 Decor, Skillet, Slag (`foundry/decor/`, holder `FoundryDecor`) (built): `98-110`, 3.0 KB
@@ -76,7 +76,7 @@ Recipes (`recipe/<type>/foundry/`):
 - `compressed_firebricks`: crafting 8 `firebricks` around 1 `#c:plates/steel` → 4. (Steel tier, like the Compressed Coke Oven bricks.)
 - `refractory_lining`: crafting `FCF`/`BSB`/`FCF` where F = `firebrick`, C = `fireclay_ball`, B = `firebricks`, S = `#c:plates/cast_iron` → 2.
 - `casting_sand`: `create:mixing` no heat: 4 `#c:sands` + 1 `minecraft:clay_ball` + 100 mB water → 4 `casting_sand`.
-- `basic_slag`: `create:milling` 1 `createevenmorerecipes:slag` → 1 `basic_slag` + 50% 1 `basic_slag`, 100 ticks.
+- `basic_slag`: `create:crushing` (Crushing Wheel; the Millstone's Slag recipe, `milling/ore/slag`, gives gravel and nuggets) 1 `createevenmorerecipes:slag` → 1 `basic_slag` + 50% 1 `basic_slag`, 100 ticks.
 - Cast Iron: nugget ↔ ingot (9), `create:pressing` ingot → sheet, sheet block ↔ 9 sheets? mirrors the bronze sheet block recipes. `cast_iron_gear`: no crafting recipe (the Sand Caster makes it). `cast_iron_flange`: crafting 2 `#c:plates/cast_iron` + 1 `#c:nuggets/iron` → 3 (shapeless). `cast_iron_offcuts`: no recipe here (F9a makes them).
 - There is deliberately NO smelting/mixing recipe that makes Cast Iron: only the Blast Furnace (F5).
 

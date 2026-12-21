@@ -1,5 +1,5 @@
 {
-  "type": "create:milling",
+  "type": "create:crushing",
   "processing_time": 100,
   "ingredients": [
     {
