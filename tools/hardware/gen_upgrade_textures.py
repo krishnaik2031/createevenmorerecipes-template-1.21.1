@@ -134,6 +134,8 @@ ITEMS = {
     "spring_loader": lambda: spring_loader(ANDESITE, IRON),
     "advanced_spring_loader": lambda: spring_loader(BRASS, STEEL),
     "cryo_spring_loader": lambda: spring_loader(CRYO, CRYO),
+    "superconducting_bearing_kit": lambda: ring(CRYO, TITANIUM),  # Deep Freeze chat 4
+    "cryo_cutting_blade": lambda: gearset("cryo_treated_saw_blade", "cryosteel_gear"),
     "flywheel_upgrade": flywheel,
 }
 

@@ -131,6 +131,16 @@ public final class DeepFreeze {
     public static final DeferredItem<BlockItem> SUPERCONDUCTING_MAGNET_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SUPERCONDUCTING_MAGNET);
     public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_SUPERCONDUCTING_MAGNET = incomplete("incomplete_superconducting_magnet");
 
+    /** Freeze-burst radii (blocks): Cryo Grenade 5, Cryo Rocket 6 (copied into lang, JEI and the guide). */
+    public static final double CRYO_GRENADE_RADIUS = 5.0, CRYO_ROCKET_RADIUS = 6.0;
+
+    // --- Chat 4: arsenal and gear ---
+    /** Filled with Liquid Nitrogen at the Ordnance Filling Station; a freeze burst ({@link FreezeBurst}). */
+    public static final DeferredItem<Item> CRYO_GRENADE = CreateEvenMoreRecipes.ITEMS.registerItem("cryo_grenade",
+        p -> new com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem(
+            com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem.GrenadeKind.CRYO, p));
+    public static final DeferredItem<Item> CRYOSTEEL_SABER = CreateEvenMoreRecipes.ITEMS.registerItem("cryosteel_saber", CryosteelSaberItem::new);
+
     private DeepFreeze() {}
 
     private static DeferredItem<Item> item(String id) {
@@ -142,11 +152,14 @@ public final class DeepFreeze {
     }
 
     /** Called from the mod constructor: loading the class adds the items to our register. */
-    public static void init() {}
+    public static void init() {
+        FrostArmor.init();
+    }
 
     /** Called from the mod constructor, after {@link #init()}. */
     public static void register(IEventBus modEventBus) {
         DISPLAY_SOURCES.register(modEventBus);
+        FrostArmor.register(modEventBus);
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}. */
@@ -164,6 +177,14 @@ public final class DeepFreeze {
 
     /** The update's items for the mod's creative tab. */
     public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new java.util.ArrayList<>(baseTabItems());
+        items.add(CRYO_GRENADE.toStack());
+        items.add(CRYOSTEEL_SABER.toStack());
+        FrostArmor.pieces().forEach(p -> items.add(p.toStack()));
+        return items;
+    }
+
+    private static List<ItemStack> baseTabItems() {
         return List.of(CHILLED_MECHANISM.toStack(), FROZEN_MECHANISM.toStack(), ICE_MECHANISM.toStack(),
             COLD_MANIFOLD_ITEM.toStack(), COMPRESSED_COLD_PLATE_ITEM.toStack(), FROST_SENSOR_ITEM.toStack(), ICE_CHEST_ITEM.toStack(),
             RIME_CRYSTAL.toStack(), FROZEN_BERRIES.toStack(), FROZEN_FISH_FILLET.toStack(), FROZEN_MEAT_CUT.toStack(),

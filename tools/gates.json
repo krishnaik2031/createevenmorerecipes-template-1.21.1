@@ -33,7 +33,10 @@
   "^(compressed_)?flash_freezer$": "chilled_mechanism",
   "^(compressed_)?cryo_crystallizer$": "frozen_mechanism",
   "^(compressed_)?vacuum_deposition_chamber$": "ice_mechanism",
-  "^superconducting_magnet$": "ice_mechanism"
+  "^superconducting_magnet$": "ice_mechanism",
+  "^(cryo_grenade|cryo_rocket)$": "chilled_mechanism",
+  "^(cryosteel_saber|frost_(helmet|chestplate|leggings|boots))$": "frozen_mechanism",
+  "^(cryo_launcher|superconducting_bearing_kit|cryo_cutting_blade)$": "ice_mechanism"
     }
   },
   "frontier": {

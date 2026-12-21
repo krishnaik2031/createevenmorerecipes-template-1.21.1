@@ -25,6 +25,16 @@ final class DeepFreezeJEI {
             Component.translatable("createevenmorerecipes.info.deepfreeze.deposition_glass"));
         registration.addItemStackInfo(DeepFreeze.SUPERCONDUCTING_MAGNET_ITEM.toStack(),
             Component.translatable("createevenmorerecipes.info.deepfreeze.superconducting_magnet"));
+        registration.addItemStackInfo(DeepFreeze.CRYO_GRENADE.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.cryo_grenade"));
+        registration.addItemStackInfo(DeepFreeze.CRYOSTEEL_SABER.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.cryosteel_saber"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.deepfreeze.FrostArmor.pieces().stream().map(p -> p.toStack()).toList(),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.frost_armor"));
+        registration.addItemStackInfo(java.util.List.of(com.more_recipes.even_more_recipes.tacz.armory.Armory.CRYO_TREATED_RIFLING_DIE.toStack(),
+            com.more_recipes.even_more_recipes.tacz.armory.Armory.CRYO_TREATED_END_MILL.toStack()),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.cryo_treated_tools"));
+        registration.addItemStackInfo(java.util.List.of(com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgrades.SUPERCONDUCTING_BEARING_KIT.toStack(),
+            com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgrades.CRYO_CUTTING_BLADE.toStack()),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.cryo_upgrades"));
     }
 
     private DeepFreezeJEI() {}
