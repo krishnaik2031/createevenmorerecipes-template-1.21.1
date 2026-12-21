@@ -128,5 +128,46 @@
     "_crystal$",
     "(^|_)slurry$",
     "_grit$"
-  ]
+  ],
+  "fire": {
+    "_comment": "Fire gate (Pyro): every recipe for a Fire-gated item contains the Fire Mechanism or an already gated input (the Combustion Mechanism holds a Fire Mechanism, so Combustion items inherit it). Patterns are the planned ids of plan pyro-plan; extend them per chat. Warnings only, like gate-thermal.",
+    "mechanism": "fire_mechanism",
+    "gated_item_patterns": [
+      "^(star|rocket)_roller$",
+      "^mortar_(tube|rack)$",
+      "^firing_board$",
+      "^(plunger|remote)_detonator$",
+      "^dynamite_roller$",
+      "^(compressed_)?(stirling|two_stroke)_engine$",
+      "^pellet_burner$",
+      "^heat_(conduit|vent|detector)$",
+      "^candle_dipper$",
+      "^blowtorch$",
+      "^soul_brazier$",
+      "^bulk_(charring|roasting)_extension$",
+      "^fire_extinguisher$",
+      "^flare_gun$",
+      "^flame_jet_trap$",
+      "^smoke_screen_generator$",
+      "^incendiary_mine$",
+      "^ember_bed$"
+    ]
+  },
+  "combustion": {
+    "_comment": "Combustion gate (Pyro): every recipe for a Combustion-gated item contains the Combustion Mechanism or an already gated input. It holds a Thermal Mechanism, so these items are Thermal gated as well (add them to gated_item_patterns of 'thermal' only when they have no Combustion Mechanism in a recipe).",
+    "mechanism": "combustion_mechanism",
+    "gated_item_patterns": [
+      "^(compressed_)?(gas|rotary)_engine$",
+      "^(compressed_)?cogeneration_unit$",
+      "^throttle_valve$",
+      "^(gas|oil)_burner$",
+      "^storage_heater$",
+      "^fire_control_panel$",
+      "^napalm_pit$",
+      "^turbocharger$",
+      "^nitrous_injector$",
+      "^exhaust_recuperator$",
+      "^catalytic_converter$"
+    ]
+  }
 }

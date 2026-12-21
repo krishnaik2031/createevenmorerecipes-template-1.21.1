@@ -16,6 +16,8 @@ Errors:
                     Hardened Steel or Thermal Mechanism ingredient
   gate-thermal      (warning) a recipe for a Thermal-gated item (tools/gates.json) with neither a Thermal Mechanism nor another gated
                     item among its ingredients
+  gate-fire         (warning) the same for the Fire Mechanism (Pyro; Combustion items inherit it through the Combustion Mechanism)
+  gate-combustion   (warning) the same for the Combustion Mechanism (Pyro; it holds a Thermal Mechanism, so these are Thermal gated too)
   gate-sifting      a sifting result that is metal beyond nuggets (crushed / raw ore, dust, concentrate, crystal, ingot,
                     rough gem, gem); a sifting gravel consumed by anything but sifting
   gate-dust-tag     one of our ore-line intermediates (ore dust, concentrate, crystal, slurry, grit) in a `c:dusts/*` tag
@@ -140,35 +142,36 @@ def run(ctx):
         if direct or via_tag:
             ctx.error("gate-frontier", "base-tier Frontier recipe contains %s" % ", ".join(sorted(direct | via_tag)), file=path)
 
-    # --- Thermal gate ---
-    th = gates["thermal"]
-    gated = [re.compile(p) for p in th["gated_item_patterns"]]
-    mech = full(th["mechanism"])
+    # --- Mechanism gates (Thermal, Fire, Combustion): warnings, the pattern lists approximate the prose rules ---
+    for gate in ("thermal", "fire", "combustion"):
+        gcfg = gates[gate]
+        gated = [re.compile(p) for p in gcfg["gated_item_patterns"]]
+        mech = full(gcfg["mechanism"])
 
-    def is_gated(ident):
-        return ident.startswith(MOD + ":") and any(p.search(ident.split(":")[-1]) for p in gated)
-    # Derived gating: an item is gated when every recipe that makes it has the mechanism or a gated input
-    # (routes from a gated block inherit the gate), computed to a fixed point.
-    made_by = {}
-    for path, data, items, tags, results in parsed:
-        for r in results:
-            made_by.setdefault(r, []).append(items)
-    derived = set()
-    changed = True
-    while changed:
-        changed = False
-        for item, recipes_for in made_by.items():
-            if item not in derived and all(mech in ing or any(is_gated(i) or i in derived for i in ing) for ing in recipes_for):
-                derived.add(item)
-                changed = True
-    for path, data, items, tags, results in parsed:
-        targets = [r for r in results if is_gated(r)]
-        if not targets or data.get("type") == "minecraft:stonecutting":
-            continue
-        if mech in items or any(is_gated(i) or i in derived for i in items):
-            continue
-        ctx.warn("gate-thermal", "makes %s with no Thermal Mechanism or gated input (review: the pattern list approximates the prose rules)"
-                 % ", ".join(targets), file=path)
+        def is_gated(ident, gated=gated):
+            return ident.startswith(MOD + ":") and any(p.search(ident.split(":")[-1]) for p in gated)
+        # Derived gating: an item is gated when every recipe that makes it has the mechanism or a gated input
+        # (routes from a gated block inherit the gate), computed to a fixed point.
+        made_by = {}
+        for path, data, items, tags, results in parsed:
+            for r in results:
+                made_by.setdefault(r, []).append(items)
+        derived = set()
+        changed = True
+        while changed:
+            changed = False
+            for item, recipes_for in made_by.items():
+                if item not in derived and all(mech in ing or any(is_gated(i) or i in derived for i in ing) for ing in recipes_for):
+                    derived.add(item)
+                    changed = True
+        for path, data, items, tags, results in parsed:
+            targets = [r for r in results if is_gated(r)]
+            if not targets or data.get("type") == "minecraft:stonecutting":
+                continue
+            if mech in items or any(is_gated(i) or i in derived for i in items):
+                continue
+            ctx.warn("gate-" + gate, "makes %s with no %s or gated input (review: the pattern list approximates the prose rules)"
+                     % (", ".join(targets), gcfg["mechanism"].replace("_", " ").title()), file=path)
 
     # --- Sifting ---
     sf = gates["sifting"]
