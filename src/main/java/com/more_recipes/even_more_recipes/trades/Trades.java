@@ -1,0 +1,39 @@
+package com.more_recipes.even_more_recipes.trades;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
+
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+/**
+ * Hub of the Trades update (Workshop Machines: 60 new Workshop-base benches; guide {@code guide/systems/trades.md}, plan memory
+ * {@code workshop-machines-plan}). Hooked from {@code Frontier} with one line per method; every chat registers in its own
+ * sub-holder (chat 1: {@link Fibrecraft}, package {@code trades/fibre/}) and adds ONE line per method here.
+ */
+public final class Trades {
+
+    private Trades() {}
+
+    public static void init() {
+        Fibrecraft.init(); // chat 1
+        // one line per chat sub-holder: Xxx.init();
+    }
+
+    /** In {@code commonSetup}'s {@code enqueueWork}: stress values, Display Sources, fire. */
+    public static void commonSetup() {
+        Fibrecraft.commonSetup(); // chat 1
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        Fibrecraft.registerCapabilities(event); // chat 1
+    }
+
+    public static List<ItemStack> tabItems() {
+        List<ItemStack> items = new ArrayList<>();
+        items.addAll(Fibrecraft.tabItems()); // chat 1
+        return items;
+    }
+}

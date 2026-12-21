@@ -51,6 +51,8 @@ public final class FrontierJEI {
         categories.add(CrucibleAlloyingCategory.create());
         // Frontier + Workshop expansion (frontier2/)
         com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.addCategories(categories);
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.addCategories(categories);
     }
 
     /** Info pages and extra recipes. */
@@ -90,6 +92,8 @@ public final class FrontierJEI {
         CrucibleAlloyingCategory.registerInfo(registration);
         // Frontier + Workshop expansion (frontier2/)
         com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.registerRecipes(registration);
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.registerRecipes(registration);
     }
 
     /** Frontier machines as catalysts on Create's (or other updates') pages. */
