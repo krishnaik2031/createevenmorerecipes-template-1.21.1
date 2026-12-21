@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.compat.jei;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.gemworks.GemworksCategory;
+import com.more_recipes.even_more_recipes.gemworks.GemTiers;
 import com.more_recipes.even_more_recipes.gemworks.GemUses;
 import com.more_recipes.even_more_recipes.gemworks.Gemworks;
 import com.more_recipes.even_more_recipes.gemworks.LabGems;
@@ -55,6 +56,9 @@ public final class GemworksJEI {
             info(registration, LabGems.CUT.get(id).toStack(), "gem_" + id);
             info(registration, LabGems.BLOCK_ITEM.get(id).toStack(), "gem_" + id);
         }
+        // Chat 4 Tiers
+        for (GemTiers.Twin twin : GemTiers.TWINS)
+            info(registration, twin.machine().stack(), "tier_compressed");
         // Chat 3 Lapidary and Uses
         for (String id : GemUses.IDS) {
             info(registration, GemUses.CUTS.get(id + "_cabochon").toStack(), "cabochon");
@@ -70,6 +74,16 @@ public final class GemworksJEI {
         }
     }
 
+    /** Category id of each plain machine (every twin is a catalyst and an info page of the same). */
+    private static String category(String base) {
+        return switch (base) {
+            case "hpht_press" -> "hpht_pressing";
+            case "cvd_reactor" -> "cvd_growing";
+            case "verneuil_furnace" -> "flame_fusion";
+            default -> "faceting";
+        };
+    }
+
     private static void info(IRecipeRegistration registration, net.minecraft.world.item.ItemStack stack, String key) {
         registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.gemworks." + key));
     }
@@ -79,5 +93,9 @@ public final class GemworksJEI {
         registration.getJeiHelpers()
             .getRecipeType(ResourceLocation.fromNamespaceAndPath("create", "sandpaper_polishing"))
             .ifPresent(type -> registration.addRecipeCatalysts(type, Gemworks.DIAMOND_SANDPAPER.get()));
+        for (GemTiers.Twin twin : GemTiers.TWINS)
+            registration.getJeiHelpers()
+                .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", category(twin.base())))
+                .ifPresent(type -> registration.addRecipeCatalysts(type, twin.machine().block().get()));
     }
 }

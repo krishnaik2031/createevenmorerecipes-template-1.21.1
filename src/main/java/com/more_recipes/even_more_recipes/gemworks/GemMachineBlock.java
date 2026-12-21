@@ -5,6 +5,8 @@ import java.util.function.Supplier;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
 import net.minecraft.core.BlockPos;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
+
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -47,6 +49,7 @@ public class GemMachineBlock<BE extends GemMachineBlockEntity<?>> extends Worksh
 
     @Override
     public BlockEntityType<? extends BE> getBlockEntityType() {
-        return type.get();
+        // A Compressed / Supercompressed twin answers its own type (the block entity class stays the plain machine's)
+        return WorkshopMachines.typeOf(this, type.get());
     }
 }

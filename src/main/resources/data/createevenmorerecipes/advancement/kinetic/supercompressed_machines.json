@@ -486,6 +486,16 @@
         ]
       }
     },
+    "supercompressed_cvd_reactor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cvd_reactor"
+          }
+        ]
+      }
+    },
     "supercompressed_dairy_churn": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -766,6 +776,16 @@
         ]
       }
     },
+    "supercompressed_hpht_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hpht_press"
+          }
+        ]
+      }
+    },
     "supercompressed_hydro_turbine": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -882,6 +902,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_kinetic_sifter"
+          }
+        ]
+      }
+    },
+    "supercompressed_lapidary_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_lapidary_bench"
           }
         ]
       }
@@ -1456,6 +1486,16 @@
         ]
       }
     },
+    "supercompressed_verneuil_furnace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_verneuil_furnace"
+          }
+        ]
+      }
+    },
     "supercompressed_water_tower": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1546,6 +1586,7 @@
       "supercompressed_crystal_growth_chamber",
       "supercompressed_culturing_crock",
       "supercompressed_cutting_fluid_nozzle",
+      "supercompressed_cvd_reactor",
       "supercompressed_dairy_churn",
       "supercompressed_decorating_station",
       "supercompressed_deep_fryer",
@@ -1574,6 +1615,7 @@
       "supercompressed_heat_pump",
       "supercompressed_honey_extractor",
       "supercompressed_horse_gin",
+      "supercompressed_hpht_press",
       "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",
       "supercompressed_ice_cream_churn",
@@ -1586,6 +1628,7 @@
       "supercompressed_juice_press",
       "supercompressed_kelp_tank",
       "supercompressed_kinetic_sifter",
+      "supercompressed_lapidary_bench",
       "supercompressed_mechanical_fisher",
       "supercompressed_mechanical_loom",
       "supercompressed_mercury_still",
@@ -1643,6 +1686,7 @@
       "supercompressed_tree_planter",
       "supercompressed_tube_mill",
       "supercompressed_ultrasonic_flaw_detector",
+      "supercompressed_verneuil_furnace",
       "supercompressed_water_tower",
       "supercompressed_wire_drawing_bench",
       "supercompressed_wok_station",

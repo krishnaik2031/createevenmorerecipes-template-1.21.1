@@ -667,6 +667,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.fortified.Fortified.init();
         // Cryosteel: the Cryo Core line, Blend, Cryo Mechanism, Molten Cryosteel (the part set comes from UtilityMetal)
         com.more_recipes.even_more_recipes.cryosteel.Cryosteel.init();
+        // Deep Freeze: the Chilled / Frozen / Ice Mechanisms (the cold gate)
+        com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.init();
         com.more_recipes.even_more_recipes.tacz.frontline.Frontline.init();
         com.more_recipes.even_more_recipes.tacz.rockets.Rockets.init();
         TaczArsenal.register(modEventBus);
@@ -1039,6 +1041,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.tabItems().forEach(out);
             Blazesteel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.cryosteel.Cryosteel.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.tabItems().forEach(out);
             Canisters.all().forEach(out);
             OreProcessing.tabItems().forEach(out);
             Refinery.tabItems().forEach(out);
