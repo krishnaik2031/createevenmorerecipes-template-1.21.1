@@ -29,6 +29,11 @@ Warnings:
 
 A deliberate overlap goes in tools/check_allow.json under "recipe-conflict": ["<type>|<input>", ...] (globs; the key is the type, `|`, then
 the item or `#tag`). Prefer moving one recipe to another machine, as Wood Ash did (Millstone -> Crushing Wheel).
+
+Not seen: recipes with several item inputs or a fluid input (only a single plain item / tag input is compared); recipes of vanilla and of
+mods other than Create (only Create's jar is read); a tag neither our files nor Create's jar define (it only meets the identical tag);
+recipes with `neoforge:conditions` (skipped); a filter-slot machine missing from FILTER_TYPES (hand-maintained: it shows as a false error,
+so add the type there; a stale entry is harmless); machines that choose a recipe some other way than a filter slot or the first match.
 """
 
 import json

@@ -35,7 +35,10 @@ public final class CulinaryTwins {
         // Culinary II chat 6: the thirteen stations of chats 2-4
         Station.COLD_PRESS, Station.CULTURING_CROCK, Station.BUTCHERS_BLOCK, Station.SAUSAGE_STUFFER, Station.BBQ_SMOKER,
         Station.WOK_STATION, Station.SOUP_POT, Station.GRIDDLE, Station.TORTILLA_PRESS, Station.TANDOOR_OVEN,
-        Station.SUSHI_COUNTER, Station.SANDWICH_STATION, Station.STEAMER);
+        Station.SUSHI_COUNTER, Station.SANDWICH_STATION, Station.STEAMER,
+        // Bakery chat 5: the six Bakery machines
+        Station.DECORATING_STATION, Station.PASTRY_SHEETER, Station.GLAZING_RACK, Station.SOURDOUGH_CROCK, Station.COOLING_RACK,
+        Station.CHOCOLATE_FOUNTAIN);
 
     private static final Map<Station, Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> TWINS =
         new EnumMap<>(Station.class);

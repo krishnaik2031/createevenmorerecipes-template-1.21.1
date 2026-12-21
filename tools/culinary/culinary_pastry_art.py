@@ -99,6 +99,23 @@ def draw_pastry(shape, cols):
         outline_of(img, shade(base, OUTLINE))
         dots(img, [(8, 8), (7, 9), (9, 7)], top)
         line(img, 8, 4, 8, 12, shade(top, 0.9))
+    elif shape == "log":
+        line(img, 2, 12, 13, 5, shade(base, OUTLINE), 6)
+        line(img, 2, 12, 13, 5, base, 5)
+        for t in (0.15, 0.35, 0.55, 0.75):
+            line(img, 2 + 11 * t - 1, 12 - 7 * t + 2, 2 + 11 * t + 1, 12 - 7 * t - 2, accent)
+        blob(img, 13, 5, 1.8, 1.8, accent, outline=False)
+        dots(img, [(6, 7), (10, 5)], top)
+        put(img, 8, 5, top)
+    elif shape == "man":
+        blob(img, 8, 4, 2.4, 2.4, base)
+        outlined_rect(img, 6, 6, 9, 11, base)
+        line(img, 3, 7, 12, 7, shade(base, OUTLINE), 3)
+        line(img, 3, 7, 12, 7, base, 2)
+        line(img, 6, 12, 5, 14, base, 2)
+        line(img, 9, 12, 10, 14, base, 2)
+        dots(img, [(7, 4), (9, 4), (8, 8), (8, 10)], top)
+        dots(img, [(4, 7), (11, 7), (6, 14), (10, 14)], accent)
     else:
         return draw_dish(shape, cols)
     return img
