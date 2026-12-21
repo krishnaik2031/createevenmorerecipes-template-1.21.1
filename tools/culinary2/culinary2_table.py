@@ -340,6 +340,100 @@ MEAT_DISHES = [
 MEAT_FLUIDS = [("bone_stock", "WATERY", "D8C79A", "", 0, -1, "Bone Stock", "Butcher's Block (3 Bones + Water)", "Soup Pot")]
 ALL_FLUIDS2 = FLUIDS2 + MEAT_FLUIDS  # every fluid of the update (textures, buckets); FLUIDS2 alone are the chat 2 press fluids
 
+# ---- Chat 4: World Cuisines ----------------------------------------------------------------------------------------------
+# Five machines (same columns as `PRESS_STATIONS`). The Tandoor Oven and the Steamer are heated; the Steamer also takes Water into a 2000 mB tank.
+WORLD_STATIONS = [
+    ("tortilla_press", "Tortilla Press", False, 3, 3, 2, 0, "yellow"),
+    ("tandoor_oven", "Tandoor Oven", True, 4, 3, 2, 0, "orange"),
+    ("sushi_counter", "Sushi Counter", False, 2, 4, 2, 0, "white"),
+    ("sandwich_station", "Sandwich Station", False, 2, 4, 2, 0, "tan"),
+    ("steamer", "Steamer", True, 3, 3, 2, 2000, "white"),
+]
+STATIONS2 = STATIONS2 + WORLD_STATIONS
+STATION_RECIPE_TYPES2.update({"tortilla_press": "tortilla_pressing", "tandoor_oven": "tandoor", "sushi_counter": "sushi_rolling",
+                              "sandwich_station": "stacking", "steamer": "steaming"})
+NAMES2.update({"blt": "BLT", "bbq_platter": "BBQ Platter", "pb_and_j": "PB&J", "siu_mai": "Siu Mai", "pork_bao": "Pork Bao", "veggie_bao": "Veggie Bao",
+               "california_roll": "California Roll", "sub_sandwich": "Submarine Sandwich", "poke_bowl": "Poke Bowl", "bento_box": "Bento Box"})
+
+# Ingredients, the shape of `MEAT_INGREDIENTS`. Corn Masa comes from milling Corn Cobs, Nori from bulk drying Dried Kelp (a fan behind a Hay Block, 1 for 1).
+WORLD_INGREDIENTS = [
+    ("corn_masa", "lump", ((232, 200, 110), (196, 156, 64)), "Mill _Corn Cobs_ in a Millstone."),
+    ("flour_tortilla", "flat", ((240, 226, 190), (214, 180, 120)), "Press _Wheat Flour_ and Salt in a Tortilla Press."),
+    ("corn_tortilla", "flat", ((236, 200, 110), (200, 152, 60)), "Press _Corn Masa_ and Salt in a Tortilla Press."),
+    ("taco_shell", "flat", ((224, 172, 70), (176, 120, 40)), "Press _Corn Tortillas_ and Butter in a Tortilla Press."),
+    ("tostada", "flat", ((214, 172, 92), (168, 120, 52)), "Press _Corn Tortillas_ and Salt in a Tortilla Press."),
+    ("nori", "flat", ((32, 62, 46), (64, 104, 74)), "Bulk dry _Dried Kelp_: a fan behind a Hay Block."),
+]
+
+# Dishes, the shape of `MEAT_DISHES` (the last field is the group: the machine, or `plated`).
+WORLD_DISHES = [
+    # Tortilla Press
+    ("tortilla_chips", 4, 0.4, "fries", ((232, 184, 76), (200, 140, 50), (250, 214, 110)), "mexican"),
+    # Tandoor Oven (heated)
+    ("naan", 5, 0.5, "flat", ((240, 222, 172), (206, 156, 84), (130, 84, 44)), "tandoor"),
+    ("garlic_naan", 6, 0.6, "flat", ((240, 222, 172), (206, 156, 84), (96, 160, 64)), "tandoor"),
+    ("tandoori_chicken", 9, 0.7, "drumstick", ((206, 76, 44), (156, 44, 32), (240, 150, 80)), "tandoor"),
+    ("chicken_tikka", 8, 0.7, "stick", ((214, 96, 44), (240, 172, 92), (126, 52, 32)), "tandoor"),
+    ("seekh_kebab", 8, 0.7, "stick", ((172, 82, 52), (210, 130, 84), (120, 56, 36)), "tandoor"),
+    ("shish_kebab", 9, 0.7, "stick", ((192, 100, 60), (210, 56, 44), (96, 160, 64)), "tandoor"),
+    ("samosa", 6, 0.6, "crescent", ((214, 162, 84), (240, 202, 124), (152, 102, 44)), "tandoor"),
+    ("tandoori_fish", 8, 0.7, "fillet", ((228, 112, 62), (250, 172, 112), (170, 72, 42)), "tandoor"),
+    # Sushi Counter
+    ("cucumber_maki", 5, 0.5, "ring", ((32, 62, 46), (250, 250, 240), (96, 160, 64)), "sushi"),
+    ("salmon_maki", 6, 0.6, "ring", ((32, 62, 46), (250, 250, 240), (246, 132, 92)), "sushi"),
+    ("california_roll", 7, 0.6, "ring", ((32, 62, 46), (250, 250, 240), (244, 150, 60)), "sushi"),
+    ("nigiri", 6, 0.6, "fillet", ((250, 250, 240), (246, 132, 92), (222, 92, 62)), "sushi"),
+    ("tamago_nigiri", 5, 0.5, "fillet", ((250, 250, 240), (250, 214, 90), (32, 62, 46)), "sushi"),
+    ("onigiri", 5, 0.5, "slice", ((250, 250, 240), (32, 62, 46), (200, 200, 190)), "sushi"),
+    ("temaki", 6, 0.6, "crescent", ((32, 62, 46), (250, 250, 240), (246, 132, 92)), "sushi"),
+    ("inari_sushi", 6, 0.6, "square", ((206, 140, 60), (250, 250, 240), (150, 96, 40)), "sushi"),
+    # Sandwich Station
+    ("club_sandwich", 11, 0.8, "square", ((228, 186, 112), (238, 112, 102), (96, 160, 64)), "sandwich"),
+    ("blt", 9, 0.7, "square", ((228, 186, 112), (198, 72, 62), (120, 190, 84)), "sandwich"),
+    ("ham_sandwich", 8, 0.7, "square", ((228, 186, 112), (238, 152, 152), (250, 214, 90)), "sandwich"),
+    ("sub_sandwich", 10, 0.8, "loaf", ((222, 172, 92), (202, 82, 72), (96, 160, 64)), "sandwich"),
+    ("cheeseburger", 12, 0.8, "plate_burger", ((214, 162, 86), (142, 78, 54), (250, 214, 90)), "sandwich"),
+    ("bacon_burger", 13, 0.8, "plate_burger", ((214, 162, 86), (152, 62, 52), (200, 72, 60)), "sandwich"),
+    ("chicken_sandwich", 10, 0.8, "square", ((228, 186, 112), (238, 202, 132), (120, 190, 84)), "sandwich"),
+    ("reuben", 11, 0.8, "square", ((152, 112, 72), (238, 112, 102), (250, 214, 90)), "sandwich"),
+    ("breakfast_sandwich", 9, 0.7, "square", ((242, 228, 192), (250, 222, 92), (202, 72, 62)), "sandwich"),
+    ("pb_and_j", 7, 0.6, "square", ((228, 186, 112), (192, 62, 82), (202, 152, 92)), "sandwich"),
+    # Steamer (heated, Water)
+    ("pork_bao", 8, 0.7, "blob", ((250, 246, 236), (236, 226, 210), (214, 150, 140)), "steamer"),
+    ("veggie_bao", 7, 0.6, "blob", ((250, 246, 236), (236, 226, 210), (120, 190, 84)), "steamer"),
+    ("mantou", 5, 0.5, "blob", ((250, 246, 236), (236, 226, 210), (214, 204, 186)), "steamer"),
+    ("siu_mai", 7, 0.7, "plate_dumplings", ((238, 202, 122), (246, 152, 62), (202, 162, 62)), "steamer"),
+    ("rice_roll", 7, 0.6, "plate_rolls", ((246, 244, 236), (226, 152, 122), (96, 160, 64)), "steamer"),
+    ("steamed_fish", 9, 0.7, "fillet", ((246, 238, 222), (250, 202, 162), (96, 160, 64)), "steamer"),
+    ("steamed_egg", 5, 0.5, "bowl", ((250, 232, 122), (250, 242, 172), (96, 160, 64)), "steamer"),
+    # Plating Station (chats 3 and 4): every meal is a Feast (10 hunger or more)
+    ("beef_taco", 11, 0.8, "crescent", ((224, 172, 70), (150, 70, 52), (96, 160, 64)), "plated"),
+    ("fish_taco", 10, 0.8, "crescent", ((224, 172, 70), (246, 172, 132), (120, 190, 84)), "plated"),
+    ("chicken_burrito", 13, 0.8, "plate_rolls", ((240, 226, 190), (236, 196, 130), (96, 160, 64)), "plated"),
+    ("veggie_burrito", 11, 0.8, "plate_rolls", ((240, 226, 190), (120, 190, 84), (210, 56, 44)), "plated"),
+    ("nachos", 10, 0.8, "plate_fries", ((232, 184, 76), (250, 214, 90), (210, 56, 44)), "plated"),
+    ("enchiladas", 13, 0.8, "plate_mound", ((210, 82, 52), (250, 214, 90), (96, 160, 64)), "plated"),
+    ("chicken_tostada", 11, 0.8, "plate_mound", ((214, 172, 92), (236, 200, 132), (120, 190, 84)), "plated"),
+    ("butter_chicken", 14, 0.9, "plate_mound", ((216, 112, 44), (250, 232, 202), (240, 202, 122)), "plated"),
+    ("kebab_platter", 14, 0.9, "plate_roast", ((172, 82, 52), (202, 102, 62), (96, 160, 64)), "plated"),
+    ("biryani", 14, 0.9, "plate_mound", ((232, 192, 102), (192, 112, 52), (244, 150, 60)), "plated"),
+    ("tandoori_feast", 16, 0.9, "plate_roast", ((202, 72, 42), (242, 222, 172), (96, 160, 64)), "plated"),
+    ("sushi_combo", 14, 0.9, "plate_rolls", ((32, 62, 46), (246, 132, 92), (250, 250, 240)), "plated"),
+    ("chirashi_bowl", 12, 0.8, "rice", ((250, 250, 240), (246, 132, 92), (96, 160, 64)), "plated"),
+    ("poke_bowl", 12, 0.8, "rice", ((250, 250, 240), (226, 112, 72), (120, 190, 84)), "plated"),
+    ("bento_box", 15, 0.9, "plate_roast", ((250, 250, 240), (172, 92, 46), (96, 160, 64)), "plated"),
+    ("dim_sum_basket", 14, 0.9, "plate_dumplings", ((246, 236, 220), (238, 192, 112), (202, 162, 62)), "plated"),
+    ("teriyaki_bowl", 13, 0.8, "rice", ((250, 250, 240), (172, 92, 46), (96, 160, 64)), "plated"),
+    ("mapo_rice", 12, 0.8, "rice", ((250, 250, 240), (202, 62, 42), (246, 242, 224)), "plated"),
+    ("bbq_platter", 16, 0.9, "plate_roast", ((126, 62, 44), (192, 82, 62), (228, 192, 112)), "plated"),
+    ("bangers_and_mash", 13, 0.8, "plate_mound", ((246, 236, 202), (202, 122, 82), (96, 160, 64)), "plated"),
+    ("steak_frites", 15, 0.9, "plate_fries", ((228, 178, 86), (142, 62, 46), (250, 244, 222)), "plated"),
+    ("breakfast_platter", 13, 0.8, "plate_mound", ((250, 222, 92), (198, 72, 62), (228, 178, 86)), "plated"),
+    ("cobb_salad", 12, 0.8, "plate_mound", ((120, 190, 84), (210, 56, 44), (250, 222, 92)), "plated"),
+    ("chili_cheese_fries", 12, 0.8, "plate_fries", ((228, 178, 86), (250, 214, 90), (202, 58, 42)), "plated"),
+    ("loaded_hash", 12, 0.8, "plate_mound", ((228, 178, 86), (198, 72, 62), (250, 214, 90)), "plated"),
+]
+
 # ---- Orchard decor: the farm decor's DiningBlock pattern (boxes are model and collision shape; generated `OrchardPieces.java`) ----
 ORCHARD_DECOR2 = {
     "fruit_crate": ("Fruit Crate", [
@@ -362,8 +456,8 @@ ORCHARD_DECOR_RECIPES2 = {
 }
 
 # ---- Rows added to the shared tables (see the hook at the end of `culinary_table.py`) ----
-DISHES2_ALL = DISHES2 + ORCHARD_DISHES + MEAT_DISHES
-INGREDIENTS2_ALL = INGREDIENTS2 + ORCHARD_INGREDIENTS + MEAT_INGREDIENTS
+DISHES2_ALL = DISHES2 + ORCHARD_DISHES + MEAT_DISHES + WORLD_DISHES
+INGREDIENTS2_ALL = INGREDIENTS2 + ORCHARD_INGREDIENTS + MEAT_INGREDIENTS + WORLD_INGREDIENTS
 for _t in TREES2:
     RANKS2[_t[0] + "_sapling"] = 0
     RANKS2[_t[2]] = 1
@@ -371,3 +465,8 @@ for _i in ORCHARD_INGREDIENTS:
     RANKS2[_i[0]] = 2
 for _i in MEAT_INGREDIENTS:
     RANKS2[_i[0]] = 2
+for _i in WORLD_INGREDIENTS:
+    RANKS2[_i[0]] = 2
+# Sandwiches on a Bakery bread (brioche, rye bread, bagel) sit above those breads (rank 5, see `BAKERY_RANKS`), so food never turns back into bread
+for _d in ("cheeseburger", "bacon_burger", "chicken_sandwich", "reuben", "breakfast_sandwich"):
+    RANKS2[_d] = 5

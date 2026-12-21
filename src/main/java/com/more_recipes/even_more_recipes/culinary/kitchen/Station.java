@@ -11,6 +11,7 @@ import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
+import com.more_recipes.even_more_recipes.culinary2.world.World;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -57,7 +58,13 @@ public enum Station {
     BBQ_SMOKER("bbq_smoker", true, 4, MachineLayout.items(3, 2), () -> Meat.BBQ_SMOKING, MapColor.COLOR_BROWN),
     WOK_STATION("wok_station", true, 4, MachineLayout.items(3, 2).withInputTank(2000), () -> Meat.STIR_FRYING, MapColor.COLOR_GRAY),
     SOUP_POT("soup_pot", true, 3, MachineLayout.items(3, 1).withInputTank(2000), () -> Meat.SIMMERING, MapColor.COLOR_ORANGE),
-    GRIDDLE("griddle", true, 3, MachineLayout.items(3, 2), () -> Meat.GRIDDLING, MapColor.COLOR_BLACK);
+    GRIDDLE("griddle", true, 3, MachineLayout.items(3, 2), () -> Meat.GRIDDLING, MapColor.COLOR_BLACK),
+    // Culinary II chat 4: world cuisines. The Tandoor Oven and the Steamer are heated; the Steamer takes Water into a 2000 mB tank
+    TORTILLA_PRESS("tortilla_press", false, 3, MachineLayout.items(3, 2), () -> World.TORTILLA_PRESSING, MapColor.COLOR_YELLOW),
+    TANDOOR_OVEN("tandoor_oven", true, 4, MachineLayout.items(3, 2), () -> World.TANDOOR, MapColor.TERRACOTTA_ORANGE),
+    SUSHI_COUNTER("sushi_counter", false, 2, MachineLayout.items(4, 2), () -> World.SUSHI_ROLLING, MapColor.SNOW),
+    SANDWICH_STATION("sandwich_station", false, 2, MachineLayout.items(4, 2), () -> World.STACKING, MapColor.SAND),
+    STEAMER("steamer", true, 3, MachineLayout.items(3, 2).withInputTank(2000), () -> World.STEAMING, MapColor.QUARTZ);
 
     public final String id;
     public final boolean heated;

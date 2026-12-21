@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "culinary"))
 from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
-from culinary2_table import CROPS2, INGREDIENTS2, MEAT_DISHES, PERENNIALS2, TREES2, seed_ids2  # noqa: E402
+from culinary2_table import CROPS2, INGREDIENTS2, MEAT_DISHES, PERENNIALS2, TREES2, WORLD_DISHES, seed_ids2  # noqa: E402
 from gen_culinary_advancements import criteria, jid  # noqa: E402
 
 OUT = MODID_DATA / "advancement/culinary2"
@@ -53,6 +53,19 @@ TREE = [
     ("griddle", "butchers_block", "place", "griddle", "task", "Sizzle and Flip", "Place a Griddle for eggs, hash browns and grilled cheese"),
     ("souper_bowl", "soup_pot", "all", [d[0] for d in MEAT_DISHES if d[5] == "soup"], "challenge", "Souper Bowl",
      "Hold every soup and stew at once: chicken noodle, tomato, vegetable, beef stew, onion, miso and fish chowder"),
+    # chat 4: world cuisines
+    ("tortilla_press", "pantry_staples", "place", "tortilla_press", "task", "Press Play", "Place a Tortilla Press to flatten tortillas, taco shells and chips"),
+    ("tandoor_oven", "tortilla_press", "place", "tandoor_oven", "task", "Clay Oven Classic", "Place a Tandoor Oven to bake naan and roast tikka and kebabs"),
+    ("sushi_counter", "tortilla_press", "place", "sushi_counter", "task", "Roll With It", "Place a Sushi Counter to roll maki, nigiri and onigiri"),
+    ("sandwich_station", "tortilla_press", "place", "sandwich_station", "task", "Stack Attack", "Place a Sandwich Station to stack sandwiches and burgers"),
+    ("steamer", "tortilla_press", "place", "steamer", "task", "Steam Team", "Place a Steamer to steam bao, siu mai and rice rolls"),
+    ("nori_sheets", "sushi_counter", "own", "nori", "task", "Seaweed Sheets", "Bulk dry Dried Kelp into Nori with a fan behind a Hay Block"),
+    ("taco_night", "tortilla_press", "own", ["beef_taco", "fish_taco", "chicken_burrito", "veggie_burrito", "nachos", "enchiladas", "chicken_tostada"], "goal",
+     "Taco Night", "Plate a taco, burrito, nachos, enchiladas or a tostada"),
+    ("around_the_world", "steamer", "all", ["beef_taco", "butter_chicken", "sushi_combo", "dim_sum_basket", "bbq_platter", "cheeseburger"], "challenge",
+     "Around the World", "Hold a taco, butter chicken, a sushi combo, a dim sum basket, a BBQ platter and a cheeseburger at once"),
+    ("full_menu", "around_the_world", "all", [d[0] for d in WORLD_DISHES if d[5] == "plated"], "challenge", "The Full Menu",
+     "Hold all 25 plated meals of the world kitchens at once"),
 ]
 
 

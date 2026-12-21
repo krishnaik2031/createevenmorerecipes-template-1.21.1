@@ -25,6 +25,10 @@ Errors:
   food2-meat     a meat machine (Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok Station, Soup Pot, Griddle) is not registered in Meat.java, has
                  no recipes, a recipe with more than 3 item ingredients, a heated machine's recipe with no heat_requirement, a butchering
                  recipe that gives back bones, leather or raw meat, a soup that is not a bowl food or a simmering recipe without a Bowl
+  food2-world    a world machine (Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station, Steamer) is not registered in World.java, has no
+                 recipes, a recipe with more than 3 (sushi, stacking: 4) item ingredients, a heated machine's recipe with no heat_requirement,
+                 a Steamer recipe without Water, two recipes of one machine with the same ingredients, a plated meal below 10 hunger or
+                 without a Dinner Plate, a world food made by no recipe
 Later chats add their machines and foods here.
 """
 
@@ -39,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
 from culinary2_table import (FRUIT_RIPEN_ODDS, ORCHARD_DECOR2, ORCHARD_DECOR_RECIPES2, PRESS_DRINKS, PRESS_OILS, TREES2, BERRY_FOOD2, CROPS2, DECOR2, DECOR_RECIPES2, INGREDIENTS2, LARGE_RACK_SLOTS, PERENNIALS2,  # noqa: E402
                              SPICES2, edible_ids2, seed_ids2, spice_tag_ids2)
 from culinary2_table import MEAT_DISHES, MEAT_FLUIDS, MEAT_INGREDIENTS, MEAT_STATIONS, STATION_RECIPE_TYPES2  # noqa: E402
+from culinary2_table import WORLD_DISHES, WORLD_INGREDIENTS, WORLD_STATIONS  # noqa: E402
 from check_food import read, recipe_io, tag_values  # noqa: E402
 
 NAME = "check_food2"
@@ -334,12 +339,62 @@ def check_meat(ctx):
             ctx.error("food2-meat", "%s is made by no recipe" % ident)
 
 
+def check_world(ctx):
+    """Chat 4: the five world machines, their recipes (limits, heat, water, no twin recipes), the 25 plated meals and that every food is made."""
+    world = read(JAVA2 + "world/World.java")
+    lang = ctx.lang()
+    heated = {s[0]: s[2] for s in WORLD_STATIONS}
+    limit = {"sushi_counter": 4, "sandwich_station": 4}
+    for sid, sname, *_ in WORLD_STATIONS:
+        if "Station.%s" % sid.upper() not in world:
+            ctx.error("food2-world", "World.java does not register the %s" % sname)
+        if "createevenmorerecipes.info.culinary2." + sid not in lang:
+            ctx.error("food2-world", "lang key createevenmorerecipes.info.culinary2.%s (a JEI info page) is missing" % sid)
+        kind = STATION_RECIPE_TYPES2[sid]
+        files = list((DATA / "recipe" / kind / "culinary2").glob("*.json"))
+        if not files:
+            ctx.error("food2-world", "no %s recipes in recipe/%s/culinary2" % (kind, kind))
+        seen = {}
+        for path in files:
+            data = ctx.load(path) or {}
+            items = [i.get("item") or i.get("tag") for i in data.get("ingredients", []) if "item" in i or "tag" in i]
+            if len(items) > limit.get(sid, 3):
+                ctx.error("food2-world", "%s has more than %d item ingredients" % (path.name, limit.get(sid, 3)), file=str(path))
+            key = tuple(sorted(items))
+            if key in seen:
+                ctx.error("food2-world", "%s and %s have the same ingredients: the machine could only ever make one" % (path.name, seen[key]), file=str(path))
+            seen[key] = path.name
+            if heated[sid] and data.get("heat_requirement") != "heated":
+                ctx.error("food2-world", "%s: the %s needs heat, the recipe must say heat_requirement heated" % (path.name, sname), file=str(path))
+            if not heated[sid] and "heat_requirement" in data:
+                ctx.error("food2-world", "%s: the %s takes no heat" % (path.name, sname), file=str(path))
+            if sid == "steamer" and "minecraft:water" not in str(data):
+                ctx.error("food2-world", "%s needs Water" % path.name, file=str(path))
+    plated = {d[0] for d in WORLD_DISHES if d[5] == "plated"}
+    for d in WORLD_DISHES:
+        if d[1] > 20 or d[2] > 1.2:
+            ctx.error("food2-world", "%s is above the nutrition cap (20 / 1.2)" % d[0])
+        if d[0] in plated and d[1] < 10:
+            ctx.error("food2-world", "%s is a plated meal below 10 hunger (it must be a Feast)" % d[0])
+    made = set()
+    for kind in list(STATION_RECIPE_TYPES2.values()) + ["dish_plating", "milling", "drying"]:
+        for path in (DATA / "recipe" / kind / "culinary2").glob("*.json"):
+            data = ctx.load(path) or {}
+            made |= recipe_io(data)[1]
+            if kind == "dish_plating" and path.stem in plated and "createevenmorerecipes:dinner_plate" not in str(data):
+                ctx.error("food2-world", "%s needs a Dinner Plate" % path.name, file=str(path))
+    for ident in [d[0] for d in WORLD_DISHES] + [i[0] for i in WORLD_INGREDIENTS]:
+        if ident not in made:
+            ctx.error("food2-world", "%s is made by no recipe" % ident)
+
+
 def run(ctx):
     check_java(ctx)
     check_assets(ctx)
     check_decor(ctx)
     check_orchard(ctx)
     check_meat(ctx)
+    check_world(ctx)
     check_spices(ctx)
 
 
