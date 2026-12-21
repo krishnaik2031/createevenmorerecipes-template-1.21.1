@@ -55,6 +55,8 @@ WALLS = {
     "float_glass_casing": ((178, 214, 214), (88, 128, 132), "panel"),
     "food_factory_casing": ((236, 232, 218), (150, 140, 120), "panel"),
     "dairy_plant_casing": ((206, 226, 236), (112, 142, 160), "rivet"),
+    "superconductor_casing": ((196, 188, 236), (92, 84, 150), "rivet"),
+    "deep_freeze_casing": ((190, 232, 244), (84, 134, 160), "panel"),
 }
 
 HATCH_ROLES = [
@@ -170,6 +172,11 @@ MULTIBLOCKS = [
     # Culinary II chat 6: the larder (cheese, pickles, cans) and the pressing / culturing stations in bulk
     ("dairy_cannery_plant", "Dairy & Cannery Plant", "steel", 5, 4, 5, "dairy_plant_casing",
      "Heated, shaft-driven plant that ages cheese and cured meats, cultures soy foods, pickles, cans and cold-presses oils and juices in bulk: the same recipes and ratios as the single machines, up to four times a batch."),
+    # Deep Freeze chat 5: the first Cryosteel-tier structure and the bulk Flash Freezer
+    ("superconductor_foundry", "Superconductor Foundry", "cryosteel", 5, 5, 5, "superconductor_casing",
+     "Helium-chilled Cryosteel foundry: winds Superconducting Coils and builds Superconducting Magnets from Cryosteel Sheet Blocks, coils, an Ice Mechanism and a Cryo Mechanism. Needs Absolute cold from a Cold Plate with Liquid Helium."),
+    ("deep_freeze_hall", "Deep Freeze Hall", "titanium", 5, 4, 7, "deep_freeze_casing",
+     "Shaft-driven freezer hall: the Flash Freezer's recipes and ratios in bulk, up to eight times a batch at Titanium tier. Needs Cryogenic cold from a Cold Plate with Liquid Nitrogen (or Helium)."),
 ]
 
 TIER_COLORS = {
@@ -435,6 +442,9 @@ def gen_crafting_recipes():
         "float_glass_casing": (["SG", "GS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "G": {"item": "minecraft:glass"}}, 4),
         "food_factory_casing": (["ST", "TS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "T": {"item": "minecraft:white_terracotta"}}, 4),
         "dairy_plant_casing": (["ST", "TS"], {"S": {"tag": f"{MOD}:gated/plates/steel"}, "T": {"item": "minecraft:light_blue_terracotta"}}, 4),
+        # Deep Freeze chat 5: Cryosteel plates + Cryo Insulation Panels; Titanium plates + Insulated Glass (both cold-gated inputs)
+        "superconductor_casing": (["CI", "IC"], {"C": {"tag": f"{MOD}:gated/plates/cryosteel"}, "I": {"item": f"{MOD}:cryo_insulation_panel"}}, 4),
+        "deep_freeze_casing": (["TG", "GT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "G": {"item": f"{MOD}:insulated_glass"}}, 4),
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -523,9 +533,12 @@ def gen_crafting_recipes():
         "titanium": {"item": f"{MOD}:titanium_sheet_block"},
         "carbon_steel": {"item": f"{MOD}:carbon_steel_sheet_block"},
         "blazesteel": {"item": f"{MOD}:blazesteel_sheet_block"},
+        "cryosteel": {"item": f"{MOD}:cryosteel_sheet_block"},
     }
+    # Deep Freeze chat 5: the cold structures take a cold mechanism instead of the Thermal Mechanism (both are built on one)
+    controller_mech = {"superconductor_foundry": "cryo_mechanism", "deep_freeze_hall": "ice_mechanism"}
     for mid, _name, tier, _w, _h, _d, wall_id, _summary in MULTIBLOCKS:
-        mech = f"{MOD}:andesite_mechanism" if tier == "frontier" else f"{MOD}:thermal_mechanism"
+        mech = f"{MOD}:andesite_mechanism" if tier == "frontier" else f"{MOD}:{controller_mech.get(mid, 'thermal_mechanism')}"
         write_json(DATA / f"recipe/crafting/multiblocks/{mid}_controller.json", {
             "type": "minecraft:crafting_shaped",
             "pattern": ["WSW", "SMS", "WSW"],
@@ -840,6 +853,19 @@ def gen_processing_recipes():
               results=[{"id": f"{MOD}:cryosteel_sheet_block", "count": 4}],
               fluid_out=[{"id": f"{MOD}:nitrogen", "amount": 1000}], time=200)
 
+    # Superconductor Foundry (Deep Freeze chat 5): Absolute cold. The coil is the Superconductor Winder's recipe unchanged (the tier's
+    # batch does the bulk); the magnet holds the SAME inputs as the sequenced assembly (sheet block, 2 coils, 250 mB Helium, Ice
+    # Mechanism, Cryo Mechanism), so the Foundry only automates it: nothing is cheaper and no metal is gained.
+    scaled_copy("superconductor_foundry", "superconductor_winding/superconducting_coil", "superconducting_coil_wound", 1)
+    gm_recipe("superconductor_foundry", "superconducting_magnet_built",
+              items=[{"item": f"{MOD}:cryosteel_sheet_block"}, {"item": f"{MOD}:superconducting_coil"},
+                     {"item": f"{MOD}:superconducting_coil"}, {"item": f"{MOD}:ice_mechanism"}, {"item": f"{MOD}:cryo_mechanism"}],
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:liquid_helium", "amount": 250}],
+              results=[{"id": f"{MOD}:superconducting_magnet", "count": 1}], time=500)
+    # Deep Freeze Hall: every Flash Freezer recipe unchanged (the Titanium batch multiplies the runs)
+    for src in sorted((DATA / "recipe/flash_freezing").glob("*.json")):
+        scaled_copy("deep_freeze_hall", f"flash_freezing/{src.stem}", f"{src.stem}_bulk", 1)
+
     # 0 metal multiplication: consumes deep rock / coolant, yields stone/slag/brine/crude traces ONLY
     gm_recipe("deep_core_rig", "deep_core_extraction",
               items=[{"item": "minecraft:cobblestone"}] * 2,
@@ -972,6 +998,7 @@ def gen_advancements():
         ("titanium", "air_separation_plant_controller", "Cryogenic Titans"),
         ("carbon_steel", "argon_annealing_hall_controller", "Forge-Grade Works"),
         ("blazesteel", "deep_core_rig_controller", "Endgame Colossi"),
+        ("cryosteel", "superconductor_foundry_controller", "Absolute Works"),
     ):
         tier_items = [f"{MOD}:{m[0]}_controller" for m in MULTIBLOCKS if m[2] == tier]
         write_json(DATA / f"advancement/multiblocks/{tier}.json", {
@@ -1064,6 +1091,7 @@ def gen_lang():
         ("titanium", "Cryogenic Titans"),
         ("carbon_steel", "Forge-Grade Works"),
         ("blazesteel", "Endgame Colossi"),
+        ("cryosteel", "Absolute Works"),
     ):
         pairs.append(f"advancement.{MOD}.multiblocks.{tier}={label}")
         pairs.append(f"advancement.{MOD}.multiblocks.{tier}.desc=Craft a {tier.replace('_', ' ').title()}-tier Grand Multiblock Controller.")

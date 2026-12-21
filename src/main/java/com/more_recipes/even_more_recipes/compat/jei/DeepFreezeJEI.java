@@ -25,6 +25,14 @@ final class DeepFreezeJEI {
             Component.translatable("createevenmorerecipes.info.deepfreeze.deposition_glass"));
         registration.addItemStackInfo(DeepFreeze.SUPERCONDUCTING_MAGNET_ITEM.toStack(),
             Component.translatable("createevenmorerecipes.info.deepfreeze.superconducting_magnet"));
+        registration.addItemStackInfo(java.util.List.of(com.more_recipes.even_more_recipes.deepfreeze.BoilOff.TURBINE.stack(),
+            com.more_recipes.even_more_recipes.deepfreeze.BoilOff.COMPRESSED_TURBINE.stack()),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.boil_off_turbine"));
+        registration.addItemStackInfo(DeepFreeze.MAGNETIC_COLLECTOR_ITEM.toStack(),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.magnetic_collector"));
+        for (String id : java.util.List.of("superconductor_foundry", "deep_freeze_hall"))
+            registration.addItemStackInfo(com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.CONTROLLER_ITEMS.get(id).toStack(),
+                Component.translatable("createevenmorerecipes.info.deepfreeze." + id));
         registration.addItemStackInfo(DeepFreeze.CRYO_GRENADE.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.cryo_grenade"));
         registration.addItemStackInfo(DeepFreeze.CRYOSTEEL_SABER.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.cryosteel_saber"));
         registration.addItemStackInfo(com.more_recipes.even_more_recipes.deepfreeze.FrostArmor.pieces().stream().map(p -> p.toStack()).toList(),

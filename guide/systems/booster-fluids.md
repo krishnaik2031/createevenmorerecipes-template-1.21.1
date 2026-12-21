@@ -2,7 +2,7 @@
 
 <!-- tldr -->
 **TL;DR** A late-game booster tier on top of Lubrication and Maintenance: the **Hyper** buff channel (speed that lifts the hard ceiling past x6, up to x8), the pipe-fed **Booster Injector** (+ Compressed) that takes any booster fluid, and (later chats) signature machine / fluid pairs. Package `booster/` (holder `Boosters`, `BoosterFluids`, `BoosterAdvancements`, client `booster/client/BoosterClient`); the channel, grades and ceiling live in `maintenance/`. Generator `tools/booster/gen_booster.py`. Plan: memory `booster-fluids-plan` (6 chats, 26 features).
-- **Built:** chat 1 (Hyper foundation), chat 2 (signature fluids A), chat 3 (burst and nature fluids), chat 4 (Booster Bay and cap raisers).
+- **Built:** chat 1 (Hyper foundation), chat 2 (signature fluids A), chat 3 (burst and nature fluids), chat 4 (Booster Bay and cap raisers), chat 5 (Injector Rack decor, Bay comparator).
 - **Rules:** boosters change speed, wear, stress, fuel or chance on non-metal recipes only, never output (no infinite metal); Thermal gate (the Injector holds a Thermal Mechanism and gated Steel; the Cryo Mechanism makes it Hyper-capable); Cryosteel gate (no recipe consumes a Cryosteel Blend); gated metal tags only; hand-copied numbers go into lang, JEI and this file together.
 - **Gotchas:** Hyper never needs a new buff system: it is `BuffChannel.HYPER` in `MachineBuffs`. One shared block entity class (`BuffAttachmentBlockEntity`) serves Jackets, Nozzles, Lances and Injectors; the Injector is the one with a null channel.
 
@@ -79,6 +79,13 @@ All five go through the Booster Injector (`BuffGrades.isBooster` now lists them)
 - **Tested** (temporary game test, deleted; 3 tests passed with the 7 smoke tests): a Booster Bay between a Creative Motor and a Millstone with tanks of Liquid Helium, Superfluid Coolant, Hydrogen Peroxide and Silicone Oil (lava refused) gave the Millstone Superfluid Coolant (the better Hyper grade) and Silicone Oil damping, left the Helium and the Peroxide tanks untouched (the Millstone is not a chemical machine) and returned Spent Coolant into return tank 2; a Cryo Governor on the same kind of network gave the Millstone `CRYO_GOVERNOR` (the normal Governor refused as `BETTER_ACTIVE`), cap 6 with a Cryosteel Heat Sink next to it, and 8 once Superfluid Coolant was applied.
 - **Not seen in a client:** the Booster Bay, Cryo Governor and two sink textures / models, the goggles lines, the JEI pages, the Display Source.
 
+## Chat 5: Twins and decor (built)
+
+- **Injector Rack** (`Boosters.RACK`, 8 blocks `injector_rack_<casing,plating,panel,grate,vent,lamp,pillar,cabinet>`): the Extension Rack pattern in cryo violet (textures come from `gen_logext.rack_texture` with a violet palette, written by `gen_rack()` in `gen_booster.py`). Casing: 2 Iron Ingots + Amethyst Shard -> 4; the Lamp = casing + Glowstone Dust (light 15); everything else is cut from a casing at a Stonecutter (`recipe/stonecutting/booster/`) and back. Advancement `booster/rack` (all 8, `all_of`). JEI info `info.maintenance.injector_rack`.
+- **Comparator**: the Booster Bay now outputs 1-15 for its fullest booster tank (`BoosterBayBlockEntity.comparatorSignal`, neighbour update on change in the 10-tick dirty step). The Injectors and the Afterburner already had one; Display Sources for Injector, Bay and Afterburner exist since chats 1-4 (no new one needed).
+- **Not built:** Supercompressed Injector (not needed, see chat 1) and Mounted Booster Bay (stretch, dropped: needs a contraption movement behaviour for a tank block).
+- **Not seen in a client:** the rack textures.
+
 ## Later chats (planned, see the plan memory)
 
-5 Twins and decor (Injector Rack decor set, Booster Display Source / Hyper comparator, stretch: Supercompressed Injector, Mounted Booster Bay); 6 Polish (Ponder, JEI, audit).
+6 Polish (Ponder, JEI, audit).
