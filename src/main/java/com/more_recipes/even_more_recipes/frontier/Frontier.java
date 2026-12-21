@@ -80,6 +80,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier2.Frontier2.init();
         // Trades update (trades/)
         com.more_recipes.even_more_recipes.trades.Trades.init();
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.Pyro.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -164,6 +166,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier2.Frontier2.commonSetup();
         // Trades update (trades/)
         com.more_recipes.even_more_recipes.trades.Trades.commonSetup();
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.Pyro.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -206,6 +210,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier2.Frontier2.registerCapabilities(event);
         // Trades update (trades/)
         com.more_recipes.even_more_recipes.trades.Trades.registerCapabilities(event);
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.Pyro.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -262,6 +268,8 @@ public final class Frontier {
         items.addAll(com.more_recipes.even_more_recipes.frontier2.Frontier2.tabItems());
         // Trades update (trades/)
         items.addAll(com.more_recipes.even_more_recipes.trades.Trades.tabItems());
+        // Pyro (pyro/)
+        items.addAll(com.more_recipes.even_more_recipes.pyro.Pyro.tabItems());
         return items;
     }
 }
