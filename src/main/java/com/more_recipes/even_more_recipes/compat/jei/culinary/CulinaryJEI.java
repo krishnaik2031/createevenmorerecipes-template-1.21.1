@@ -13,6 +13,8 @@ import com.more_recipes.even_more_recipes.culinary.bakery.BakeryFoods;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastryFoods;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryRecipes;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryShowpieceFoods;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryShowpieces;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
 import com.more_recipes.even_more_recipes.culinary.pantry.Pantry;
@@ -181,6 +183,16 @@ public final class CulinaryJEI {
             info(registration, machine.stack(), machine.block().getId().getPath());
         for (ItemStack stack : BakeryPastryFoods.tabItems())
             info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "pastry");
+        info(registration, BakeryShowpieces.WEDDING_CAKE_ITEM.toStack(), "showpieces");
+        info(registration, BakeryShowpieces.BIRTHDAY_CAKE_ITEM.toStack(), "showpieces");
+        info(registration, BakeryShowpieces.CAKE_STAND_ITEM.toStack(), "cake_stand");
+        info(registration, BakeryShowpieces.CAKE_DOME.toStack(), "cake_stand");
+        info(registration, BakeryShowpieces.CUPCAKE_TOWER_ITEM.toStack(), "cupcake_tower");
+        for (ItemStack stack : BakeryShowpieceFoods.tabItems())
+            info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "number_candles");
+        info(registration, BakeryShowpieceFoods.WEDDING_CAKE_SLICE.toStack(), "sugar_rush");
+        info(registration, BakeryShowpieceFoods.BIRTHDAY_CAKE_SLICE.toStack(), "sugar_rush");
+        info(registration, BakeryFoods.VANILLA_CAKE_SLICE.toStack(), "sugar_rush");
         for (Station station : CulinaryTwins.STATIONS) {
             info(registration, CulinaryTwins.of(station).stack(), "twins");
             info(registration, SupercompressedMachines9.of(station).stack(), "twins");
