@@ -60,6 +60,7 @@ public final class Culinary {
         Bakery.register(modEventBus);
         Spices.register(modEventBus);
         Pantry.register(modEventBus);
+        Culinary2.register(modEventBus);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

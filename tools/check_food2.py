@@ -29,6 +29,9 @@ Errors:
                  recipes, a recipe with more than 3 (sushi, stacking: 4) item ingredients, a heated machine's recipe with no heat_requirement,
                  a Steamer recipe without Water, two recipes of one machine with the same ingredients, a plated meal below 10 hunger or
                  without a Dinner Plate, a world food made by no recipe
+  food2-dining   chat 5: a Feast block or serving that differs between culinary2_table.py and Feasts.java / FeastFoods.java, a Feast without
+                 its three stage models, blockstate (all servings), loot table, Plating Station recipe (Dinner Plate first) or lang / info
+                 key, a serving at or below 10 hunger or above the cap, a missing food group tag, a container item missing in Packed.java
 Later chats add their machines and foods here.
 """
 
@@ -44,6 +47,7 @@ from culinary2_table import (FRUIT_RIPEN_ODDS, ORCHARD_DECOR2, ORCHARD_DECOR_REC
                              SPICES2, edible_ids2, seed_ids2, spice_tag_ids2)
 from culinary2_table import MEAT_DISHES, MEAT_FLUIDS, MEAT_INGREDIENTS, MEAT_STATIONS, STATION_RECIPE_TYPES2  # noqa: E402
 from culinary2_table import WORLD_DISHES, WORLD_INGREDIENTS, WORLD_STATIONS  # noqa: E402
+from culinary2_table import FEAST_DISHES, FEAST_SERVINGS, FEASTS, FOOD_GROUPS, PACKED  # noqa: E402
 from check_food import read, recipe_io, tag_values  # noqa: E402
 
 NAME = "check_food2"
@@ -388,6 +392,59 @@ def check_world(ctx):
             ctx.error("food2-world", "%s is made by no recipe" % ident)
 
 
+def check_dining(ctx):
+    """Chat 5: the six Feasts and their servings, the container items, the food group tags."""
+    lang = ctx.lang()
+    feasts = read(JAVA2 + "dining/Feasts.java")
+    foods = read(JAVA2 + "dining/FeastFoods.java")
+    packed = read(JAVA2 + "dining/Packed.java")
+    rows = {m.group(1): (int(m.group(2)), float(m.group(3))) for m in re.finditer(r'dish\("(\w+)",\s*(\d+),\s*([\d.]+)f\)', foods)}
+    for d in FEAST_DISHES:
+        row = rows.get(d[0])
+        if row is None:
+            ctx.error("food2-dining", "serving %s is in culinary2_table.py but not in FeastFoods.java" % d[0], file=JAVA2 + "dining/FeastFoods.java")
+        elif row != (d[1], d[2]):
+            ctx.error("food2-dining", "serving %s differs: Java %s, table %s" % (d[0], row, d[1:3]), file=JAVA2 + "dining/FeastFoods.java")
+        if d[1] < 10 or d[1] > 20 or d[2] > 1.2:
+            ctx.error("food2-dining", "serving %s must be 10..20 hunger and at most 1.2 saturation" % d[0])
+        if not (ASSETS / ("textures/item/culinary/%s.png" % d[0])).exists() or not (ASSETS / ("models/item/%s.json" % d[0])).exists():
+            ctx.error("food2-dining", "serving %s has no texture or item model" % d[0])
+    for fid, name, serving, ingredients, _ in FEASTS:
+        if '"%s"' % fid not in feasts:
+            ctx.error("food2-dining", "Feasts.java does not register %s" % fid, file=JAVA2 + "dining/Feasts.java")
+        if "block.%s.%s" % (MOD, fid) not in lang or "item.%s.%s" % (MOD, serving) not in lang:
+            ctx.error("food2-dining", "lang name of %s or its serving %s is missing" % (fid, serving))
+        state = ctx.load(ASSETS / ("blockstates/%s.json" % fid)) or {}
+        for n in range(1, FEAST_SERVINGS + 1):
+            variant = state.get("variants", {}).get("servings=%d" % n)
+            if not variant:
+                ctx.error("food2-dining", "blockstate of %s has no servings=%d" % (fid, n))
+            elif not (ASSETS / ("models/%s.json" % variant["model"].split(":", 1)[1])).exists():
+                ctx.error("food2-dining", "blockstate of %s points at the missing model %s" % (fid, variant["model"]))
+        if not (DATA / ("loot_table/blocks/%s.json" % fid)).exists():
+            ctx.error("food2-dining", "no loot table for %s" % fid)
+        recipe = ctx.load(DATA / ("recipe/dish_plating/culinary2/%s.json" % fid)) or {}
+        first = (recipe.get("ingredients") or [{}])[0]
+        if first.get("item") != "createevenmorerecipes:dinner_plate":
+            ctx.error("food2-dining", "the Plating Station recipe of %s must start with a Dinner Plate" % fid)
+        if len(recipe.get("ingredients", [])) > 5:
+            ctx.error("food2-dining", "the Plating Station recipe of %s has more than 5 ingredients" % fid)
+    for pid, *_ in PACKED:
+        if '"%s"' % pid not in packed:
+            ctx.error("food2-dining", "Packed.java does not register %s" % pid, file=JAVA2 + "dining/Packed.java")
+        if "item.%s.%s" % (MOD, pid) not in lang:
+            ctx.error("food2-dining", "lang name of %s is missing" % pid)
+    for key in ("feast", "feast_serving", "lunch_box", "thermos", "picnic_basket", "food_journal", "chefs_hat", "balanced_diet"):
+        if "createevenmorerecipes.info.culinary2." + key not in lang:
+            ctx.error("food2-dining", "JEI info lang key createevenmorerecipes.info.culinary2.%s is missing" % key)
+    for group in FOOD_GROUPS:
+        data = ctx.load(DATA / ("tags/item/food_group/%s.json" % group))
+        if not data or not data.get("values"):
+            ctx.error("food2-dining", "food group tag %s is missing or empty (run gen_culinary2_dining.py)" % group)
+        if "createevenmorerecipes.food_group." + group not in lang:
+            ctx.error("food2-dining", "lang name of the food group %s is missing" % group)
+
+
 def run(ctx):
     check_java(ctx)
     check_assets(ctx)
@@ -395,6 +452,7 @@ def run(ctx):
     check_orchard(ctx)
     check_meat(ctx)
     check_world(ctx)
+    check_dining(ctx)
     check_spices(ctx)
 
 

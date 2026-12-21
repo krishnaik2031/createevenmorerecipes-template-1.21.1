@@ -11,6 +11,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -47,9 +48,10 @@ public final class WellFed {
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, CreateEvenMoreRecipes.MODID);
 
     public static final DeferredHolder<MobEffect, WellFedEffect> WELL_FED = EFFECTS.register("well_fed", WellFedEffect::new);
-    /** The last foods a player ate, oldest first. */
+    /** The last foods a player ate, oldest first (synced to the client for the HUD of Culinary II chat 5). */
     public static final Supplier<AttachmentType<List<ResourceLocation>>> RECENT_FOODS = ATTACHMENTS.register("recent_foods",
-        () -> AttachmentType.builder(() -> List.<ResourceLocation>of()).serialize(ResourceLocation.CODEC.listOf()).build());
+        () -> AttachmentType.builder(() -> List.<ResourceLocation>of()).serialize(ResourceLocation.CODEC.listOf())
+            .sync(ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list())).build());
 
     private WellFed() {}
 

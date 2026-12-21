@@ -54,7 +54,7 @@ from culinary_drinks_table import DRINKS, drink_items  # noqa: E402
 from culinary_bakery_table import (BAKERY_RANKS, CAKES, FROSTED_CUPCAKES, FROSTINGS, SHOWPIECE_CAKES, SHOWPIECE_DISHES,  # noqa: E402
                                    SHOWPIECE_INGREDIENTS)
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
-from culinary2_table import RANKS2  # noqa: E402
+from culinary2_table import NOT_CRAFTED2, RANKS2  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
 STATIONS2_IDS = {s[0] for s in STATIONS2}  # Culinary II stations keep their recipes in culinary2/
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
@@ -167,7 +167,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java") + read(JAVA2 + "dining/FeastFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -251,7 +251,7 @@ def check_kitchen_recipes(ctx):
         if kind == "%s:frying" % MOD and not any("fluid" in i and i["fluid"] == "%s:plant_oil" % MOD for i in data.get("ingredients", [])):
             ctx.error("food-kitchen", "%s: a Deep Fryer recipe needs Plant Oil" % path, file=path)
     for ident in [d[0] for d in ALL_DISHES] + [i[0] for i in ALL_INGREDIENTS]:
-        if ident not in made:
+        if ident not in made and ident not in NOT_CRAFTED2:
             ctx.error("food-kitchen", "%s is made by no recipe" % ident)
 
 
@@ -554,7 +554,7 @@ def check_final(ctx):
     for path, data in ctx.recipes():
         made |= recipe_io(data)[1]
     for item in [d[0] for d in ALL_DISHES] + [i[0] for i in ALL_INGREDIENTS]:
-        if item not in made:
+        if item not in made and item not in NOT_CRAFTED2:  # a Feast block gives its servings, no recipe does
             ctx.error("food-final", "%s: no recipe makes it" % item)
     ponder = read(JAVA + "ponder/CulinaryPonderTags.java")
     for station in ALL_STATIONS:
