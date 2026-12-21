@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.trades.bronze.Bronzeworks;
 import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
 import com.more_recipes.even_more_recipes.trades.crafts.Handicrafts;
 import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
+import com.more_recipes.even_more_recipes.trades.late.Latecraft;
 import com.more_recipes.even_more_recipes.trades.fine.Finecraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
@@ -35,6 +36,7 @@ public final class Trades {
         Waterworks.init(); // chat 7
         Finecraft.init(); // chat 8
         Bronzeworks.init(); // chat 9
+        Latecraft.init(); // chat 10
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -49,6 +51,7 @@ public final class Trades {
         Waterworks.commonSetup(); // chat 7
         Finecraft.commonSetup(); // chat 8
         Bronzeworks.commonSetup(); // chat 9
+        Latecraft.commonSetup(); // chat 10
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -61,6 +64,7 @@ public final class Trades {
         Waterworks.registerCapabilities(event); // chat 7
         Finecraft.registerCapabilities(event); // chat 8
         Bronzeworks.registerCapabilities(event); // chat 9
+        Latecraft.registerCapabilities(event); // chat 10
     }
 
     public static List<ItemStack> tabItems() {
@@ -74,6 +78,7 @@ public final class Trades {
         items.addAll(Waterworks.tabItems()); // chat 7
         items.addAll(Finecraft.tabItems()); // chat 8
         items.addAll(Bronzeworks.tabItems()); // chat 9
+        items.addAll(Latecraft.tabItems()); // chat 10
         return items;
     }
 }

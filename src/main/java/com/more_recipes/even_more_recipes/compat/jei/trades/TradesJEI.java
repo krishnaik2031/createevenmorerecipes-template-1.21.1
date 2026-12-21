@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.trades.bronze.Bronzeworks;
+import com.more_recipes.even_more_recipes.trades.late.Latecraft;
 import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
 import com.more_recipes.even_more_recipes.trades.crafts.Handicrafts;
 import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
@@ -87,6 +88,10 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Bronzeworks.StampMilling.class, Bronzeworks.STAMP_MILLING, Bronzeworks.STAMP_MILL.block()::get, "stamp_milling"));
         categories.add(GridCategory.create(Bronzeworks.Riveting.class, Bronzeworks.RIVETING, Bronzeworks.RIVETING_BENCH.block()::get, "bronze_riveting"));
         categories.add(GridCategory.create(Bronzeworks.JennySpinning.class, Bronzeworks.JENNY_SPINNING, Bronzeworks.SPINNING_JENNY.block()::get, "jenny_spinning"));
+        // chat 10: late set
+        categories.add(GridCategory.create(Latecraft.JacquardWeaving.class, Latecraft.JACQUARD_WEAVING, Latecraft.JACQUARD_LOOM.block()::get, "jacquard_weaving"));
+        categories.add(GridCategory.create(Latecraft.MortarMixing.class, Latecraft.MORTAR_MIXING, Latecraft.MORTAR_MIXER.block()::get, "mortar_mixing"));
+        categories.add(GridCategory.create(Latecraft.IcePacking.class, Latecraft.ICE_PACKING, Latecraft.ICEHOUSE.block()::get, "ice_packing"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -239,6 +244,20 @@ public final class TradesJEI {
             info(registration, chime.get().asItem().getDefaultInstance(), "cast_bells");
         for (var plate : List.of(Bronzeworks.RIVETED_PLATE, Bronzeworks.BOILER_PLATE, Bronzeworks.RIVETED_PILLAR))
             info(registration, plate.get().asItem().getDefaultInstance(), "riveted_plates");
+        // chat 10: late set
+        info(registration, Latecraft.JACQUARD_LOOM.stack(), "jacquard_loom");
+        info(registration, Latecraft.MORTAR_MIXER.stack(), "mortar_mixer");
+        info(registration, Latecraft.ICEHOUSE.stack(), "icehouse");
+        info(registration, Latecraft.CARILLON_BLOCK.get().asItem().getDefaultInstance(), "carillon");
+        info(registration, Latecraft.TALLY_COUNTER.get().asItem().getDefaultInstance(), "tally_counter");
+        info(registration, Latecraft.TELESCOPE_BLOCK.get().asItem().getDefaultInstance(), "telescope");
+        for (var cloth : List.of(Latecraft.DAMASK_CLOTH, Latecraft.BROCADE_CLOTH, Latecraft.TARTAN_CLOTH))
+            info(registration, cloth.toStack(), "patterned_cloth");
+        info(registration, Latecraft.LIME_MORTAR.toStack(), "lime_mortar");
+        for (var rug : List.of(Latecraft.DAMASK_RUG, Latecraft.BROCADE_RUG, Latecraft.TARTAN_RUG))
+            info(registration, rug.get().asItem().getDefaultInstance(), "rugs");
+        for (var m : List.of(Latecraft.MORTARED_BRICKS, Latecraft.MORTARED_STONE))
+            info(registration, m.get().asItem().getDefaultInstance(), "mortared_masonry");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
