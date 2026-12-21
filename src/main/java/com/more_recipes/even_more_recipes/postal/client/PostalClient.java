@@ -33,6 +33,7 @@ public final class PostalClient {
         event.registerEntityRenderer(PostalMail.PARCEL_CART_ENTITY.get(), ctx -> new PostalCartRenderer(ctx, ModelLayers.MINECART));
         event.registerEntityRenderer(PostalMail.FREIGHT_CART_ENTITY.get(), ctx -> new PostalCartRenderer(ctx, ModelLayers.MINECART));
         event.registerBlockEntityRenderer(PostalMail.PACKAGE_SHELF_BE.get(), PackageShelfRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.postal.PostalShops.PRICE_BOARD_BE.get(), PriceBoardRenderer::new);
         // Chat 3 frogports: frog, tongue and package (the render mixins pick the recoloured parts); like Create, the vanilla
         // renderer stays on for the address nameplate.
         event.registerBlockEntityRenderer(PostalFrogs.FROGPORT_BE.get(), FrogportRenderer::new);
