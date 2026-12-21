@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.compat.jei.trades;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
+import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -38,6 +39,13 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Leathercraft.BrushMaking.class, Leathercraft.BRUSH_MAKING, Leathercraft.BRUSH_MAKER.block()::get, "brush_making"));
         categories.add(GridCategory.create(Leathercraft.Wheelwrighting.class, Leathercraft.WHEELWRIGHTING, Leathercraft.WHEELWRIGHTS_BENCH.block()::get, "wheelwrighting"));
         categories.add(GridCategory.create(Leathercraft.Lampwrighting.class, Leathercraft.LAMPWRIGHTING, Leathercraft.LAMPWRIGHTS_BENCH.block()::get, "lampwrighting"));
+        // chat 3: clay and stone
+        categories.add(GridCategory.create(Claycraft.Potting.class, Claycraft.POTTING, Claycraft.POTTERS_WHEEL.block()::get, "potting"));
+        categories.add(GridCategory.create(Claycraft.GlazeMilling.class, Claycraft.GLAZE_MILLING, Claycraft.GLAZE_MILL.block()::get, "glaze_milling"));
+        categories.add(GridCategory.create(Claycraft.BrickPressing.class, Claycraft.BRICK_PRESSING, Claycraft.BRICK_PRESS.block()::get, "brick_pressing"));
+        categories.add(GridCategory.create(Claycraft.CobMixing.class, Claycraft.COB_MIXING, Claycraft.COB_MIXER.block()::get, "cob_mixing"));
+        categories.add(GridCategory.create(Claycraft.MosaicCutting.class, Claycraft.MOSAIC_CUTTING, Claycraft.MOSAIC_TILE_CUTTER.block()::get, "mosaic_cutting"));
+        categories.add(GridCategory.create(Claycraft.StoneCarving.class, Claycraft.STONE_CARVING, Claycraft.STONE_CARVER.block()::get, "stone_carving"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -72,6 +80,29 @@ public final class TradesJEI {
         info(registration, Leathercraft.SHOD_WHEEL.toStack(), "shod_wheel");
         info(registration, Leathercraft.PAPER_LANTERN.get().asItem().getDefaultInstance(), "paper_lanterns");
         info(registration, Leathercraft.CANDLE_LANTERN.get().asItem().getDefaultInstance(), "paper_lanterns");
+        // chat 3: clay and stone
+        info(registration, Claycraft.POTTERS_WHEEL.stack(), "potters_wheel");
+        info(registration, Claycraft.GLAZE_MILL.stack(), "glaze_mill");
+        info(registration, Claycraft.BRICK_PRESS.stack(), "brick_press");
+        info(registration, Claycraft.COB_MIXER.stack(), "cob_mixer");
+        info(registration, Claycraft.MOSAIC_TILE_CUTTER.stack(), "mosaic_tile_cutter");
+        info(registration, Claycraft.STONE_CARVER.stack(), "stone_carver");
+        for (var ware : List.of(Claycraft.UNFIRED_POT, Claycraft.UNFIRED_URN, Claycraft.UNFIRED_JUG))
+            info(registration, ware.toStack(), "unfired_ware");
+        info(registration, Claycraft.CLAY_SLIP.toStack(), "clay_slip");
+        info(registration, Claycraft.GLASS_FRIT.toStack(), "glass_frit");
+        for (var glaze : List.of(Claycraft.GLAZE_CELADON, Claycraft.GLAZE_COBALT, Claycraft.GLAZE_ASH))
+            info(registration, glaze.toStack(), "special_glazes");
+        for (var green : List.of(Claycraft.GREEN_BRICK, Claycraft.GREEN_FIREBRICK, Claycraft.GREEN_ROOF_TILE))
+            info(registration, green.toStack(), "green_bricks");
+        info(registration, Claycraft.ROOF_TILE.toStack(), "roof_tile");
+        info(registration, Claycraft.COB_LUMP.toStack(), "cob_lump");
+        for (var tess : List.of(Claycraft.TERRACOTTA_TESSERAE, Claycraft.CERAMIC_TESSERAE, Claycraft.SMALTI))
+            info(registration, tess.toStack(), "tesserae");
+        info(registration, Claycraft.WARE.get("clay_pot").get().asItem().getDefaultInstance(), "clay_ware");
+        info(registration, Claycraft.COB.get().asItem().getDefaultInstance(), "cob_blocks");
+        info(registration, Claycraft.WATTLE_AND_DAUB.get().asItem().getDefaultInstance(), "cob_blocks");
+        info(registration, Claycraft.HARLEQUIN_MOSAIC.get().asItem().getDefaultInstance(), "mosaics");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
