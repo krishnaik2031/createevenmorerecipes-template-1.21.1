@@ -19,6 +19,16 @@
       "createevenmorerecipes:grand_multiblock": "cryo_forge"
     }
   },
+  "cold": {
+    "_comment": "Deep Freeze cold gate. ladder: each mechanism is a sequenced assembly on its base (Thermal -> Chilled -> Frozen -> Ice); top is the Cryo Mechanism (Cryosteel chat 1), built on a Thermal Mechanism and unchanged. Nothing makes a mechanism but that one sequenced assembly (no crafting, no Mechanism Fabricator). gated_item_patterns: regex -> the lowest rung a recipe for that item must hold (or a cold-gated input); each Deep Freeze chat appends its items.",
+    "ladder": [
+      {"id": "chilled_mechanism", "base": "thermal_mechanism"},
+      {"id": "frozen_mechanism", "base": "chilled_mechanism"},
+      {"id": "ice_mechanism", "base": "frozen_mechanism"}
+    ],
+    "top": {"id": "cryo_mechanism", "base": "thermal_mechanism"},
+    "gated_item_patterns": {}
+  },
   "frontier": {
     "path_contains": [
       "/frontier/"
@@ -54,6 +64,7 @@
       "^compressed_(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|steam_engine)$",
       "^steel_canister$",
   "^(bronze|steel|titanium)_courier_bag$",
+      "^(bronze|steel|titanium)_long_tongue_frogport$",
       "^freight_cart$",
       "^extreme_blaze_burner$",
       "^extruder$",

@@ -51,6 +51,11 @@ public final class TrolleyInfo {
         add(reg, Trolleys.COPIER_ITEM.get(), "route_copier");
         add(reg, Trolleys.BELL_ITEM.get(), "station_bell");
         add(reg, Trolleys.FILTERED_ITEM.get(), "filtered_station");
+        add(reg, Trolleys.TANKER_TROLLEY.get(), "tanker_trolley");
+        add(reg, Trolleys.COMPRESSED_TANKER_TROLLEY.get(), "compressed_tanker_trolley");
+        add(reg, Trolleys.INSULATED_TANKER_TROLLEY.get(), "insulated_tanker_trolley");
+        add(reg, Trolleys.FLUID_STATION_ITEM.get(), "fluid_station");
+        add(reg, Trolleys.ADDRESSED_FLUID_STATION_ITEM.get(), "addressed_fluid_station");
         add(reg, Trolleys.DOCK_ITEM.get(), "transshipment_dock");
         add(reg, Trolleys.BRONZE_STATION_ITEM.get(), "bronze_loading_station");
         add(reg, Trolleys.STEEL_STATION_ITEM.get(), "steel_loading_station");

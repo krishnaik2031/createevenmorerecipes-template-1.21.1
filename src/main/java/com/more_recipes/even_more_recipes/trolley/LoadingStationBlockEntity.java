@@ -39,9 +39,9 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     public static final int IDLE_LIMIT = 3;
     public static final int RETRY = 20;
 
-    private ItemStack held = ItemStack.EMPTY;
+    protected ItemStack held = ItemStack.EMPTY;
     private int cooldown = INTERVAL;
-    private int idle;
+    protected int idle;
     protected long moved;
     /** The condition of the stop the held trolley reached ({@link StopConditions}) and, for a wait, when it ends. */
     private int condition;
@@ -131,7 +131,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
 
     @Override
     protected int acceptedCount(ItemStack stack) {
-        if (!(stack.getItem() instanceof TrolleyItem) || !held.isEmpty() || isReserved())
+        if (!(stack.getItem() instanceof TrolleyItem) || TankerTrolleyItem.is(stack) || !held.isEmpty() || isReserved())
             return 0;
         int route = routeCheck(stack);
         if (route < 0)
@@ -209,6 +209,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         cooldown = interval();
         if (level.hasNeighborSignal(worldPosition))
             return;
+        work();
+    }
+
+    /** One working round with the held trolley (a Fluid Station moves fluid instead). */
+    protected void work() {
         IItemHandler inventory = inventory();
         if (inventory == null)
             return;
@@ -287,7 +292,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     /** Sends the held trolley on; waits (and retries later) when no destination takes it or the line cannot move it. */
-    private void dispatch() {
+    protected void dispatch() {
         if (!mayDepart())
             return;
         if (launchTrolley(held, destination -> true)) {
