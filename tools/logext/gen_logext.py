@@ -2,7 +2,8 @@
 """Generates the Logistics Extensions update's blocks (guide/systems/logistics-extensions.md).
 
 Chat 1 builds the framework and the vault extensions: Vault Stack I / II / III, Vault Filter, Vault Lock, Vault Magnet
-I / II / III and Vault Ledger (package `logext/`, holder `LogExt`). Chat 2 adds the Vault Label, Void, Tidy, Ejector and
+I / II / III and Vault Ledger (package `logext/`, holder `LogExt`). Chat 3 adds the Stock Link extensions (Link Filter, Reserve,
+Gate, Quota, Ledger, Address). Chat 2 adds the Vault Label, Void, Tidy, Ejector and
 Overflow and the Extension Copier item (an item: texture, model, recipe and lang only, no blockstate or loot).
 
 Usage (repo root, needs Pillow):
@@ -46,6 +47,7 @@ RED = [(0x5a, 0x1a, 0x14), (0x8a, 0x2a, 0x20), (0xc0, 0x42, 0x34), (0xe8, 0x70, 
 LEDGER = [(0x2a, 0x40, 0x3a), (0x3f, 0x62, 0x58), (0x5c, 0x8c, 0x7e), (0x86, 0xb8, 0xa8)]
 VOID = [(0x2a, 0x14, 0x3a), (0x4a, 0x24, 0x66), (0x6e, 0x3a, 0x96), (0x96, 0x60, 0xc0)]
 ORANGE = [(0x6b, 0x3a, 0x12), (0x9c, 0x5c, 0x22), (0xd1, 0x82, 0x3a), (0xec, 0xa0, 0x58)]
+SKY = [(0x1a, 0x3a, 0x5a), (0x2e, 0x62, 0x94), (0x4a, 0x90, 0xd0), (0x7a, 0xbc, 0xf0)]
 
 BLOCKS = [
     ("vault_stack_i", "stack", "Vault Stack I", 1, IRON),
@@ -62,10 +64,18 @@ BLOCKS = [
     ("vault_tidy", "tidy", "Vault Tidy", 0, BRASS),
     ("vault_ejector", "ejector", "Vault Ejector", 0, ORANGE),
     ("vault_overflow", "overflow", "Vault Overflow", 0, TITAN),
+    ("link_filter", "linkfilter", "Link Filter", 0, SKY),
+    ("link_reserve", "reserve", "Link Reserve", 0, BRASS),
+    ("link_gate", "gate", "Link Gate", 0, RED),
+    ("link_quota", "quota", "Link Quota", 0, ORANGE),
+    ("link_ledger", "linkledger", "Link Ledger", 0, LEDGER),
+    ("link_address", "address", "Link Address", 0, TITAN),
 ]
 
 # Blocks whose state has `powered` (a LogExtLockBlock) but the same picture either way.
-POWERED_SAME = {"vault_tidy", "vault_ejector"}
+POWERED_SAME = {"vault_tidy", "vault_ejector", "link_ledger"}
+# Families with an open and a closed picture (a `powered` state): family -> (open symbol, closed symbol).
+LOCKISH = {"lock": ("lock_open", "lock_closed"), "gate": ("gate_open", "gate_closed")}
 COPIER = "extension_copier"
 
 PANEL = (0x1c, 0x24, 0x28)
@@ -85,6 +95,13 @@ SYMBOLS = {
     "tidy": ["......##", ".....###", "....####", "...#####", "..######", ".#######", "########", "########"],
     "ejector": ["...##...", "..####..", ".######.", "...##...", "...##...", "...##...", "########", "########"],
     "overflow": ["#......#", "#......#", "#......#", "#......#", "#.####.#", "########", "..####..", "...##..."],
+    "linkfilter": ["########", "########", ".######.", "..####..", "...##...", "...##...", "...##...", "...##..."],
+    "reserve": ["#......#", "#......#", "#......#", "#......#", "........", "########", "########", "########"],
+    "gate_open": ["#......#", "#......#", "#......#", "#......#", "#......#", "#......#", "#......#", "########"],
+    "gate_closed": ["########", "#......#", "########", "#......#", "########", "#......#", "########", "#......#"],
+    "quota": ["..####..", ".#.##.#.", "#..##..#", "#..###.#", "#......#", "#......#", ".#....#.", "..####.."],
+    "linkledger": ["#.######", "........", "#.######", "........", "#.####..", "........", "#.######", "........"],
+    "address": ["########", "##....##", "#.#..#.#", "#..##..#", "#......#", "#......#", "#......#", "########"],
     "copier": ["..####..", ".#....#.", ".#.##.#.", ".#.##.#.", "########", "#......#", "#.####.#", "########"],
 }
 
@@ -165,9 +182,9 @@ def write_assets():
                              "particle": "create:block/brass_casing"},
             })
 
-        if family == "lock":
-            texture("lock_open", tier, frame, ICON_ON).save(tex_dir / (bid + "_front.png"))
-            texture("lock_closed", tier, frame, ICON_OFF).save(tex_dir / (bid + "_on_front.png"))
+        if family in LOCKISH:
+            texture(LOCKISH[family][0], tier, frame, ICON_ON).save(tex_dir / (bid + "_front.png"))
+            texture(LOCKISH[family][1], tier, frame, ICON_OFF).save(tex_dir / (bid + "_on_front.png"))
             model(bid, bid + "_front")
             model(bid + "_on", bid + "_on_front")
             variants = {}
@@ -242,6 +259,12 @@ def write_recipes():
     shapeless("vault_tidy", [mech, casing, item("minecraft:hopper"), item("minecraft:redstone")], "redstone")
     shapeless("vault_ejector", [mech, casing, item("minecraft:dropper"), item("create:chute")], "redstone")
     shapeless("vault_overflow", [mech, casing, item("minecraft:hopper"), item("minecraft:cauldron")])
+    shapeless("link_filter", [mech, casing, item("create:filter")])
+    shapeless("link_reserve", [mech, casing, item("minecraft:chest")])
+    shapeless("link_gate", [mech, casing, item("minecraft:iron_bars"), item("minecraft:redstone")], "redstone")
+    shapeless("link_quota", [mech, casing, item("minecraft:clock"), item("create:electron_tube")])
+    shapeless("link_ledger", [mech, casing, item("minecraft:comparator"), item("minecraft:paper")], "redstone")
+    shapeless("link_address", [mech, casing, item("create:package_filter"), item("create:brass_sheet")])
     shapeless(COPIER, [mech, item("create:brass_sheet"), item("create:clipboard")])
 
 
@@ -277,6 +300,10 @@ def write_advancements():
     adv("void", "%s:vault_void" % MOD, "root", ["%s:vault_void" % MOD])
     adv("tidy", "%s:vault_tidy" % MOD, "root", ["%s:vault_tidy" % MOD])
     adv("ejector", "%s:vault_ejector" % MOD, "root", ["%s:vault_ejector" % MOD, "%s:vault_overflow" % MOD])
+    adv("link", "%s:link_filter" % MOD, "root", ["%s:link_filter" % MOD, "%s:link_address" % MOD])
+    adv("rationing", "%s:link_quota" % MOD, "root", ["%s:link_reserve" % MOD, "%s:link_quota" % MOD])
+    adv("closing", "%s:link_gate" % MOD, "root", ["%s:link_gate" % MOD])
+    adv("books", "%s:link_ledger" % MOD, "root", ["%s:link_ledger" % MOD])
     adv("copier", "%s:%s" % (MOD, COPIER), "root", ["%s:%s" % (MOD, COPIER)], frame="goal")
 
 
@@ -334,6 +361,32 @@ TEXTS = {
                  "Any vault, on any block of the multiblock",
                  "Only items that were turned away because the whole vault has no room for them are forwarded; nothing inside "
                  "is moved. Chain it into a second vault or a chest. Two Overflows facing each other cannot loop."),
+    "linkfilter": ("Bolts onto a _Stock Link_ and makes it answer only for the items you choose. Put an item or a filter in the ghost slot.",
+                   "A Stock Link, Priority Link or Reserve Link (so also a Compressed Packager it sits on)",
+                   "The link only offers and sends what the filter lets through: an item, a Filter or an Attribute Filter. An empty "
+                   "filter answers for everything; several Link Filters add up."),
+    "reserve": ("Bolts onto a _Stock Link_ and keeps a number of every item _out of reach_ of requests.",
+                "A Stock Link, Priority Link or Reserve Link (so also a Compressed Packager it sits on)",
+                "The link offers and sends its stock minus the reserve for every item kind: _8_ to _512_ in steps of 8, set by "
+                "scrolling on the plate (default 64). Several Link Reserves: the biggest counts."),
+    "gate": ("Bolts onto a _Stock Link_ and shuts it while it is _powered_.",
+             "A Stock Link, Priority Link or Reserve Link (so also a Compressed Packager it sits on)",
+             "A shut link offers nothing and sends nothing, so the network answers from its other links. Create caches a network's "
+             "stock for a second, so a Stock Keeper may need that long to notice. Any shut Link Gate shuts the link."),
+    "quota": ("Bolts onto a _Stock Link_ and caps how many items it sends _per minute_.",
+              "A Stock Link, Priority Link or Reserve Link (so also a Compressed Packager it sits on)",
+              "Once the minute's quota is used up, requests go to the network's other links. The minute starts with the first item "
+              "sent. The quota is _16_ to _1024_ items in steps of 16, set by scrolling on the plate (default 128). What is left is also "
+              "the most the link offers of any item. Several Link Quotas: the smallest amount left counts."),
+    "linkledger": ("Bolts onto a _Stock Link_ and keeps score of what it sends: a count per item and a comparator signal.",
+                   "A Stock Link, Priority Link or Reserve Link (so also a Compressed Packager it sits on)",
+                   "Counts what the link promised to requests: the _32_ biggest item kinds are kept and the top _8_ shown by a Display Link "
+                   "and the goggles. The comparator gives _15_ for 2 seconds after every send. A redstone signal turning on clears the ledger."),
+    "address": ("Bolts onto a _Stock Link_ and makes it answer only requests with a matching _address_. Put a Package Filter or a Logistics Filter in the ghost slot.",
+                "A Stock Link, Priority Link or Reserve Link (so also a Compressed Packager it sits on)",
+                "A Package Filter matches the address on it (Create's wildcards work); a Logistics Filter allows or blocks addresses like a "
+                "Logistics Node. An empty slot answers every address; several Link Addresses add up. The link still shows its stock to "
+                "everyone: only what it sends is limited."),
 }
 
 COPIER_TEXT = ("Copies the _ghost filter settings_ of a Logistics Extension and pastes them onto others.",
@@ -399,6 +452,22 @@ def write_lang():
         "createevenmorerecipes.logext.ejector.item": "Moves: %s",
         "createevenmorerecipes.logext.overflow.ready": "Passes surplus items on to the inventory in front",
         "createevenmorerecipes.logext.overflow.none": "Nothing in front takes items",
+        "createevenmorerecipes.logext.linkfilter.any": "Answers for every item (empty filter)",
+        "createevenmorerecipes.logext.linkfilter.item": "Answers for: %s",
+        "createevenmorerecipes.logext.address.any": "Answers every address",
+        "createevenmorerecipes.logext.address.only": "Answers requests for: %s",
+        "createevenmorerecipes.logext.address.list": "Address rules: %s",
+        "createevenmorerecipes.logext.reserve.label": "Reserve",
+        "createevenmorerecipes.logext.reserve.readout": "Keeps %s of each item back",
+        "createevenmorerecipes.logext.reserve.goggles": "Keeps %s of each item back",
+        "createevenmorerecipes.logext.gate.shut": "Shut: the link does not answer",
+        "createevenmorerecipes.logext.gate.open": "Open",
+        "createevenmorerecipes.logext.quota.label": "Items per minute",
+        "createevenmorerecipes.logext.quota.readout": "Sent %s of %s this minute",
+        "createevenmorerecipes.logext.quota.goggles": "Sent %s of %s items this minute",
+        "createevenmorerecipes.logext.linkledger.total": "Sent so far: %s items",
+        "createevenmorerecipes.logext.linkledger.empty": "Nothing sent yet",
+        "createevenmorerecipes.display_source.link_ledger": "Link Ledger",
         "createevenmorerecipes.logext.copier.empty": "Right-click an extension to copy its settings",
         "createevenmorerecipes.logext.copier.holds": "Holds the settings of: %s",
         "createevenmorerecipes.logext.copier.copied": "Copied the settings of %s",
@@ -439,6 +508,18 @@ def write_lang():
             "Redstone pauses it.",
         "createevenmorerecipes.info.logext.vault_overflow": "A Vault Overflow passes the items the vault has no room for on to the inventory in front of its plate. "
             "Nothing inside is moved, and two Overflows facing each other cannot loop.",
+        "createevenmorerecipes.info.logext.link_filter": "A Link Filter has a ghost slot: the Stock Link only offers and sends what it lets through (items, Filters, Attribute Filters). "
+            "Empty means everything; several Link Filters add up. Works on Priority and Reserve Links too.",
+        "createevenmorerecipes.info.logext.link_reserve": "A Link Reserve keeps 8 to 512 of every item (scroll on the plate, default 64) out of reach of requests: "
+            "the link offers and sends its stock minus the reserve. Several: the biggest counts.",
+        "createevenmorerecipes.info.logext.link_gate": "A powered Link Gate shuts the Stock Link: it offers and sends nothing, so the network answers from its other links. "
+            "Create caches network stock for a second, so changes show up with that delay.",
+        "createevenmorerecipes.info.logext.link_quota": "A Link Quota caps what the Stock Link sends to 16 to 1024 items per minute (scroll on the plate, default 128); "
+            "when it is used up, requests go to other links. The minute starts with the first item sent.",
+        "createevenmorerecipes.info.logext.link_ledger": "A Link Ledger counts what the Stock Link sends: the 32 biggest item kinds are kept, the top 8 shown by a Display Link and the goggles. "
+            "The comparator gives 15 for 2 seconds after every send; a redstone signal turning on clears it.",
+        "createevenmorerecipes.info.logext.link_address": "A Link Address makes the Stock Link answer only requests with a matching address: put a Package Filter (Create's wildcards work) "
+            "or a Logistics Filter in the ghost slot. Empty answers every address; what the link offers is not hidden.",
         "createevenmorerecipes.info.logext.extension_copier": "The Extension Copier copies the ghost filter settings of a Logistics Extension and pastes them onto others. "
             "Right-click to copy or paste, sneak-click to copy again, sneak-click in the air to clear.",
         # Advancements
@@ -460,6 +541,14 @@ def write_lang():
         "advancements.createevenmorerecipes.logext.tidy.description": "Build a Vault Tidy and sort a vault with one pulse",
         "advancements.createevenmorerecipes.logext.ejector.title": "Overflowing",
         "advancements.createevenmorerecipes.logext.ejector.description": "Build a Vault Ejector or a Vault Overflow and move items out of a vault",
+        "advancements.createevenmorerecipes.logext.link.title": "Picky Seller",
+        "advancements.createevenmorerecipes.logext.link.description": "Build a Link Filter or a Link Address and make a Stock Link choosy",
+        "advancements.createevenmorerecipes.logext.rationing.title": "Rationing",
+        "advancements.createevenmorerecipes.logext.rationing.description": "Build a Link Reserve or a Link Quota and stop a Stock Link giving everything away",
+        "advancements.createevenmorerecipes.logext.closing.title": "Closing Time",
+        "advancements.createevenmorerecipes.logext.closing.description": "Build a Link Gate and shut a Stock Link with a redstone signal",
+        "advancements.createevenmorerecipes.logext.books.title": "Balancing the Books",
+        "advancements.createevenmorerecipes.logext.books.description": "Build a Link Ledger and see what a Stock Link has sent",
         "advancements.createevenmorerecipes.logext.copier.title": "Copy That",
         "advancements.createevenmorerecipes.logext.copier.description": "Craft an Extension Copier and set up many plates at once",
     })

@@ -36,6 +36,12 @@
               "createevenmorerecipes:vault_tidy",
               "createevenmorerecipes:vault_ejector",
               "createevenmorerecipes:vault_overflow",
+              "createevenmorerecipes:link_filter",
+              "createevenmorerecipes:link_reserve",
+              "createevenmorerecipes:link_gate",
+              "createevenmorerecipes:link_quota",
+              "createevenmorerecipes:link_ledger",
+              "createevenmorerecipes:link_address",
               "createevenmorerecipes:extension_copier"
             ]
           }

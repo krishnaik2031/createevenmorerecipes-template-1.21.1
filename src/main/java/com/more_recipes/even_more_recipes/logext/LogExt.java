@@ -5,6 +5,13 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.logext.link.LinkAddressBlockEntity;
+import com.more_recipes.even_more_recipes.logext.link.LinkFilterBlockEntity;
+import com.more_recipes.even_more_recipes.logext.link.LinkGateBlockEntity;
+import com.more_recipes.even_more_recipes.logext.link.LinkLedgerBlockEntity;
+import com.more_recipes.even_more_recipes.logext.link.LinkLedgerDisplaySource;
+import com.more_recipes.even_more_recipes.logext.link.LinkQuotaBlockEntity;
+import com.more_recipes.even_more_recipes.logext.link.LinkReserveBlockEntity;
 import com.more_recipes.even_more_recipes.logext.vault.VaultEjectorBlockEntity;
 import com.more_recipes.even_more_recipes.logext.vault.VaultFilterBlockEntity;
 import com.more_recipes.even_more_recipes.logext.vault.VaultLabelBlockEntity;
@@ -38,7 +45,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * The Logistics Extensions update (guide: {@code guide/systems/logistics-extensions.md}): passive plates that bolt onto a
  * vault, a Stock Link or a Factory Gauge and change what it does. Chat 1 registers the framework and the vault
  * extensions: Vault Stack I to III, Vault Filter, Vault Lock, Vault Magnet I to III and Vault Ledger. Chat 2 adds the
- * Vault Label, Void, Tidy, Ejector and Overflow and the Extension Copier item. Each block has its
+ * Vault Label, Void, Tidy, Ejector and Overflow and the Extension Copier item. Chat 3 adds the Stock Link extensions (Link Filter, Reserve, Gate, Quota, Ledger, Address). Each block has its
  * own block entity type (the repo's pattern), registered by {@link #add}.
  */
 public final class LogExt {
@@ -55,6 +62,8 @@ public final class LogExt {
         DISPLAY_SOURCES.register("logext", LogExtDisplaySource::new);
     public static final DeferredHolder<DisplaySource, VaultLedgerDisplaySource> LEDGER_DISPLAY_SOURCE =
         DISPLAY_SOURCES.register("vault_ledger", VaultLedgerDisplaySource::new);
+    public static final DeferredHolder<DisplaySource, LinkLedgerDisplaySource> LINK_LEDGER_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("link_ledger", LinkLedgerDisplaySource::new);
 
     // Chat 1: the vault extensions.
     public static final Entry VAULT_STACK_I = add("vault_stack_i", LogExtKind.VAULT, false,
@@ -79,6 +88,14 @@ public final class LogExt {
     public static final Entry VAULT_TIDY = add("vault_tidy", LogExtKind.VAULT, true, VaultTidyBlockEntity::new);
     public static final Entry VAULT_EJECTOR = add("vault_ejector", LogExtKind.VAULT, true, VaultEjectorBlockEntity::new);
     public static final Entry VAULT_OVERFLOW = add("vault_overflow", LogExtKind.VAULT, false, VaultOverflowBlockEntity::new);
+
+    // Chat 3: the Stock Link extensions.
+    public static final Entry LINK_FILTER = add("link_filter", LogExtKind.LINK, false, LinkFilterBlockEntity::new);
+    public static final Entry LINK_RESERVE = add("link_reserve", LogExtKind.LINK, false, LinkReserveBlockEntity::new);
+    public static final Entry LINK_GATE = add("link_gate", LogExtKind.LINK, true, LinkGateBlockEntity::new);
+    public static final Entry LINK_QUOTA = add("link_quota", LogExtKind.LINK, false, LinkQuotaBlockEntity::new);
+    public static final Entry LINK_LEDGER = add("link_ledger", LogExtKind.LINK, true, LinkLedgerBlockEntity::new);
+    public static final Entry LINK_ADDRESS = add("link_address", LogExtKind.LINK, false, LinkAddressBlockEntity::new);
 
     public static final DeferredItem<ExtensionCopierItem> EXTENSION_COPIER = CreateEvenMoreRecipes.ITEMS.registerItem(
         "extension_copier", ExtensionCopierItem::new, new Item.Properties().stacksTo(1));
@@ -135,7 +152,8 @@ public final class LogExt {
     /** Inside {@code enqueueWork}: the Display Sources. */
     public static void commonSetup() {
         for (Entry entry : ALL)
-            DisplaySource.BY_BLOCK.add(entry.block().get(), entry == VAULT_LEDGER ? LEDGER_DISPLAY_SOURCE.get() : DISPLAY_SOURCE.get());
+            DisplaySource.BY_BLOCK.add(entry.block().get(), entry == VAULT_LEDGER ? LEDGER_DISPLAY_SOURCE.get()
+                : entry == LINK_LEDGER ? LINK_LEDGER_DISPLAY_SOURCE.get() : DISPLAY_SOURCE.get());
     }
 
     public static List<ItemStack> tabItems() {
