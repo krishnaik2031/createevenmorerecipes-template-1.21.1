@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The kitchen machines that cook (Brick Oven, Deep Fryer, and Culinary II's BBQ Smoker, Wok, Soup Pot and Griddle): a heated kitchen machine (the heat is read from the block at the
+ * The kitchen machines that cook (Brick Oven, Deep Fryer, and Culinary II's BBQ Smoker, Wok, Soup Pot, Griddle, Tandoor Oven and Steamer): a heated kitchen machine (the heat is read from the block at the
  * back or above, with Create's Basin rule; a recipe whose {@code heat_requirement} is missing makes no progress and consumes
  * nothing). Smoke over the oven, bubbles over the fryer while it runs.
  */
@@ -44,10 +44,12 @@ public class HeatedStationBlockEntity extends HeatedKitchenBlockEntity<StandardP
 
     @Override
     protected void clientTick() {
-        if (station == Station.BRICK_OVEN || station == Station.BBQ_SMOKER)
+        if (station == Station.BRICK_OVEN || station == Station.BBQ_SMOKER || station == Station.TANDOOR_OVEN)
             puff(ParticleTypes.CAMPFIRE_COSY_SMOKE, 12, 0.9);
         else if (station == Station.GRIDDLE)
             puff(ParticleTypes.SMOKE, 16, 0.75);
+        else if (station == Station.STEAMER)
+            puff(ParticleTypes.CLOUD, 6, 0.9);
         else
             puff(ParticleTypes.BUBBLE_POP, 5, 0.75);
     }

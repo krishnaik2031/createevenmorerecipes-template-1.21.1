@@ -14,6 +14,8 @@ import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardDecor;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardFoods;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardTrees;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
+import com.more_recipes.even_more_recipes.culinary2.world.World;
+import com.more_recipes.even_more_recipes.culinary2.world.WorldFoods;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -23,7 +25,8 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  * Culinary update. Called from {@code Culinary}'s four hook methods. One sub-package per theme: chat 1 is the farm
  * ({@code farm/}: ten crops, three berry bushes, four herbs, four spices, the Large Spice Rack, the staples and the farm decor); chat 2 is the
  * orchard ({@code orchard/}: four fruit trees, the foods of the chat, the orchard decor) and the pressing machines ({@code pressing/}: Cold Press, Culturing Crock); chat 3 is the meat line
- * ({@code meat/}: Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok Station, Soup Pot, Griddle and their foods).
+ * ({@code meat/}: Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok Station, Soup Pot, Griddle and their foods); chat 4 is the world cuisines
+ * ({@code world/}: Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station, Steamer and their foods).
  * The table is {@code tools/culinary2/culinary2_table.py}; {@code tools/check_food2.py} compares it with the Java rows.
  */
 public final class Culinary2 {
@@ -41,6 +44,7 @@ public final class Culinary2 {
         OrchardDecor.init();
         Pressing.init();
         Meat.init();
+        World.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: the fruit leaves burn, the pressing and meat machines get stress and a Display Link source. */
@@ -48,12 +52,14 @@ public final class Culinary2 {
         OrchardTrees.commonSetup();
         Pressing.commonSetup();
         Meat.commonSetup();
+        World.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         FarmSpices.registerCapabilities(event);
         Pressing.registerCapabilities(event);
         Meat.registerCapabilities(event);
+        World.registerCapabilities(event);
     }
 
     /** Creative-tab items; the new crops are already in {@code CulinaryCrops.tabItems()} (they join its list). */
@@ -68,6 +74,8 @@ public final class Culinary2 {
         items.addAll(OrchardDecor.tabItems());
         items.addAll(Meat.tabItems());
         items.addAll(MeatFoods.tabItems());
+        items.addAll(World.tabItems());
+        items.addAll(WorldFoods.tabItems());
         return items;
     }
 }

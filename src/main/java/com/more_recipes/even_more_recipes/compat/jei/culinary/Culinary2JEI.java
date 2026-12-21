@@ -5,6 +5,8 @@ import com.more_recipes.even_more_recipes.culinary2.farm.FarmDecor;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmFoods;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmSpices;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
+import com.more_recipes.even_more_recipes.culinary2.world.World;
+import com.more_recipes.even_more_recipes.culinary2.world.WorldFoods;
 import com.more_recipes.even_more_recipes.culinary2.meat.MeatFoods;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardDecor;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardFoods;
@@ -64,6 +66,17 @@ public final class Culinary2JEI {
                 registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.culinary.dishes"));
             else
                 info(registration, stack, "meat_cut");
+        }
+        info(registration, World.TORTILLA_PRESS.stack(), "tortilla_press");
+        info(registration, World.TANDOOR_OVEN.stack(), "tandoor_oven");
+        info(registration, World.SUSHI_COUNTER.stack(), "sushi_counter");
+        info(registration, World.SANDWICH_STATION.stack(), "sandwich_station");
+        info(registration, World.STEAMER.stack(), "steamer");
+        for (ItemStack stack : WorldFoods.tabItems()) {
+            if (stack.has(net.minecraft.core.component.DataComponents.FOOD))
+                registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.culinary.dishes"));
+            else
+                info(registration, stack, "world_ingredient");
         }
     }
 
