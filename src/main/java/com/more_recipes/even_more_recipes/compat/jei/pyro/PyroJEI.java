@@ -40,6 +40,15 @@ public final class PyroJEI {
         info(registration, Pyro.COAL_BRICK.toStack(), "coal_brick");
         info(registration, Pyro.FUEL_PELLET.toStack(), "fuel_pellet");
         info(registration, Pyro.SOOT.toStack(), "soot");
+        // chat 2: open fires
+        info(registration, Pyro.FIRE_PIT_ITEM.toStack(), "fire_pit");
+        info(registration, Pyro.BONFIRE_ITEM.toStack(), "bonfire");
+        info(registration, Pyro.FIREPLACE_ITEM.toStack(), "fireplace");
+        info(registration, Pyro.MANTEL_ITEM.toStack(), "mantel");
+        info(registration, Pyro.FLUE_PIPE_ITEM.toStack(), "flue_pipe");
+        info(registration, Pyro.PITCH_TORCH_ITEM.toStack(), "pitch_torch");
+        info(registration, Pyro.OIL_SCONCE_ITEM.toStack(), "oil_sconce");
+        info(registration, Pyro.HAND_WARMER.toStack(), "hand_warmer");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
