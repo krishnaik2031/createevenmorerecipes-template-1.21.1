@@ -28,7 +28,7 @@ public final class CulinaryPonderTags {
         "confectionery_kettle", "ice_cream_churn", "cheese_cave", "pickling_crock", "canning_line", "empty_can",
         // drinks
         "withering_rack", "tea_press", "coffee_roaster", "espresso_machine", "cocktail_shaker", "soda_fountain",
-        // bakery (scenes follow in the Bakery audit chat)
+        // bakery (scenes in CulinaryBakeryScenes)
         "decorating_station", "pastry_sheeter", "glazing_rack", "sourdough_crock", "cooling_rack", "chocolate_fountain",
         // Culinary II (scenes in `culinary2/`)
         "cold_press", "culturing_crock", "butchers_block", "sausage_stuffer", "bbq_smoker", "wok_station", "soup_pot", "griddle",
@@ -49,11 +49,17 @@ public final class CulinaryPonderTags {
         "supercompressed_sausage_stuffer", "supercompressed_bbq_smoker", "supercompressed_wok_station",
         "supercompressed_soup_pot", "supercompressed_griddle", "supercompressed_tortilla_press", "supercompressed_tandoor_oven",
         "supercompressed_sushi_counter", "supercompressed_sandwich_station", "supercompressed_steamer",
-        // Bakery chat 5 (scenes follow in the Bakery audit chat)
+        // Bakery chat 5 (scenes in CulinaryBakeryScenes)
         "compressed_decorating_station", "compressed_pastry_sheeter", "compressed_glazing_rack",
         "compressed_sourdough_crock", "compressed_cooling_rack", "compressed_chocolate_fountain",
         "supercompressed_decorating_station", "supercompressed_pastry_sheeter", "supercompressed_glazing_rack",
         "supercompressed_sourdough_crock", "supercompressed_cooling_rack", "supercompressed_chocolate_fountain",
+        // Bakery chat 6: the cakes and showpieces of the cake scenes
+        "vanilla_cake", "chocolate_cake", "carrot_cake", "red_velvet_cake", "honey_cake", "cheesecake", "strawberry_cake",
+        "black_forest_cake", "wedding_cake", "cake_knife", "cake_stand", "cake_dome", "birthday_cake", "cupcake_tower",
+        "gingerbread_house", "pinata",
+        "number_candle_0", "number_candle_1", "number_candle_2", "number_candle_3", "number_candle_4", "number_candle_5",
+        "number_candle_6", "number_candle_7", "number_candle_8", "number_candle_9",
         "dairy_cannery_plant_controller", "dairy_plant_casing",
         "dishwasher", "dirty_plate", "refrigerator", "range_hood", "stove", "prep_counter", "hanging_pot_rack",
         "pantry_cabinet", "food_display_case",

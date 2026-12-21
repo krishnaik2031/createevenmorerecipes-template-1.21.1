@@ -5,6 +5,7 @@ import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.culinary.ponder.scenes.CulinaryBakeryScenes;
 import com.more_recipes.even_more_recipes.culinary.ponder.scenes.Culinary2DiningScenes;
 import com.more_recipes.even_more_recipes.culinary.ponder.scenes.Culinary2FarmScenes;
 import com.more_recipes.even_more_recipes.culinary.ponder.scenes.Culinary2KitchenScenes;
@@ -95,6 +96,28 @@ public final class CulinaryPonderScenes {
             "plate_setting", "bakery_counter", "market_stall", "striped_awning"));
         helper.forComponents(twins)
             .addStoryBoard("culinary/twins_pantry", CulinaryBarScenes::twinsPantry, tag);
+
+        helper.forComponents(withTwins("decorating_station"))
+            .addStoryBoard("culinary/decorating", CulinaryBakeryScenes::decorating, tag);
+
+        helper.forComponents(withTwins("pastry_sheeter", "glazing_rack"))
+            .addStoryBoard("culinary/pastry", CulinaryBakeryScenes::pastry, tag);
+
+        helper.forComponents(withTwins("sourdough_crock"))
+            .addStoryBoard("culinary/sourdough", CulinaryBakeryScenes::sourdough, tag);
+
+        helper.forComponents(withTwins("cooling_rack", "chocolate_fountain"))
+            .addStoryBoard("culinary/chocolatier", CulinaryBakeryScenes::chocolatier, tag);
+
+        helper.forComponents(plain("vanilla_cake", "chocolate_cake", "carrot_cake", "red_velvet_cake", "honey_cake", "cheesecake",
+                "strawberry_cake", "black_forest_cake", "wedding_cake", "cake_knife", "cake_stand", "cake_dome"))
+            .addStoryBoard("culinary/cakes", CulinaryBakeryScenes::cakes, tag);
+
+        List<ResourceLocation> showpieces = plain("birthday_cake", "cupcake_tower", "gingerbread_house", "pinata");
+        for (int digit = 0; digit <= 9; digit++)
+            showpieces.add(id("number_candle_" + digit));
+        helper.forComponents(showpieces)
+            .addStoryBoard("culinary/showpieces", CulinaryBakeryScenes::showpieces, tag);
         registerCulinary2(helper, tag);
     }
 
