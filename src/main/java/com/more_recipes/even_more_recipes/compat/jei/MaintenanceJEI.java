@@ -50,7 +50,9 @@ public final class MaintenanceJEI {
         Map.entry("hyper", List.of("booster_injector", "compressed_booster_injector")),
         Map.entry("booster_bay", List.of("booster_bay")),
         Map.entry("afterburner", List.of("afterburner")),
-        Map.entry("booster_cell", List.of("booster_cell")));
+        Map.entry("booster_cell", List.of("booster_cell")),
+        Map.entry("injector_rack", List.of("injector_rack_casing", "injector_rack_plating", "injector_rack_panel",
+            "injector_rack_grate", "injector_rack_vent", "injector_rack_lamp", "injector_rack_pillar", "injector_rack_cabinet")));
 
     private MaintenanceJEI() {}
 
