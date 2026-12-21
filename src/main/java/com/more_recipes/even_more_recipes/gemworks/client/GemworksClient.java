@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.gemworks.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.more_recipes.even_more_recipes.gemworks.GemMachineBlockEntity;
+import com.more_recipes.even_more_recipes.gemworks.GemTiers;
 import com.more_recipes.even_more_recipes.gemworks.Gemworks;
 import com.more_recipes.even_more_recipes.gemworks.cvd.CvdReactorBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
@@ -39,6 +40,14 @@ public final class GemworksClient {
     public static final PartialModel VERNEUIL_STUB = SpinningPartRenderer.partial("verneuil_furnace/stub");
     public static final PartialModel LAPIDARY_STUB = SpinningPartRenderer.partial("lapidary_bench/stub");
 
+    /** The shaft stub of every twin (the same name under the twin's own model folder). */
+    private static final java.util.Map<String, PartialModel> TWIN_STUBS = new java.util.HashMap<>();
+
+    static {
+        for (GemTiers.Twin twin : GemTiers.TWINS)
+            TWIN_STUBS.put(twin.id(), SpinningPartRenderer.partial(twin.id() + "/stub"));
+    }
+
     /** The CVD vessel's inside, in blocks: the gas fills it from the floor, the plate floats in its middle. */
     private static final float FLOOR = 3 / 16f;
     private static final float TOP = 12.5f / 16f;
@@ -58,18 +67,25 @@ public final class GemworksClient {
         OreProcessingClient.registerTinted(event, Gemworks.FLUOROSILICATE_SOLUTION);
     }
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Gemworks.HPHT_PRESS.type().get(), context -> new Renderer<>(context, HPHT_STUB));
         event.registerBlockEntityRenderer(Gemworks.CVD_REACTOR.type().get(), context -> new Renderer<>(context, CVD_STUB));
         event.registerBlockEntityRenderer(Gemworks.VERNEUIL_FURNACE.type().get(), context -> new Renderer<>(context, VERNEUIL_STUB));
         event.registerBlockEntityRenderer(Gemworks.LAPIDARY_BENCH.type().get(), context -> new Renderer<>(context, LAPIDARY_STUB));
+        for (GemTiers.Twin twin : GemTiers.TWINS)
+            event.registerBlockEntityRenderer((BlockEntityType) twin.machine().type().get(),
+                context -> new Renderer<>(context, TWIN_STUBS.get(twin.id())));
     }
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private static void registerVisuals(FMLClientSetupEvent event) {
         visual(Gemworks.HPHT_PRESS.type().get(), HPHT_STUB);
         visual(Gemworks.CVD_REACTOR.type().get(), CVD_STUB);
         visual(Gemworks.VERNEUIL_FURNACE.type().get(), VERNEUIL_STUB);
         visual(Gemworks.LAPIDARY_BENCH.type().get(), LAPIDARY_STUB);
+        for (GemTiers.Twin twin : GemTiers.TWINS)
+            visual((BlockEntityType) twin.machine().type().get(), TWIN_STUBS.get(twin.id()));
     }
 
     private static <BE extends GemMachineBlockEntity<?>> void visual(BlockEntityType<BE> type, PartialModel part) {

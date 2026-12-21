@@ -159,5 +159,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.frontier2.ponder.Frontier2PonderScenes.register(helper);
         // The Logistics Extensions update's scenes (same plugin)
         com.more_recipes.even_more_recipes.logext.ponder.LogExtPonderScenes.register(helper);
+        // The Gemworks update's scenes (same plugin)
+        com.more_recipes.even_more_recipes.gemworks.ponder.GemworksPonderScenes.register(helper);
     }
 }
