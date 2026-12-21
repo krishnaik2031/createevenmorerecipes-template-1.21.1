@@ -78,7 +78,7 @@ public class NapalmSprayerBlock extends DirectionalBlock {
             if (level.isEmptyBlock(target) && BaseFireBlock.canBePlacedAt(level, target, facing)) {
                 level.setBlockAndUpdate(target, BaseFireBlock.getState(level, target));
             }
-            List<LivingEntity> mobs = level.getEntitiesOfClass(LivingEntity.class, new AABB(target));
+            List<LivingEntity> mobs = level.getEntitiesOfClass(LivingEntity.class, new AABB(target)); // perf-ok: scheduled block tick, runs once per redstone signal
             for (LivingEntity mob : mobs) {
                 mob.igniteForSeconds(5);
                 mob.hurt(level.damageSources().inFire(), 4.0f);
