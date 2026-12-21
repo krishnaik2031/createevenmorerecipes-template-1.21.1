@@ -4,6 +4,8 @@ import com.more_recipes.even_more_recipes.culinary2.farm.FarmBushes;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmDecor;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmFoods;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmSpices;
+import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
+import com.more_recipes.even_more_recipes.culinary2.meat.MeatFoods;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardDecor;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardFoods;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardTrees;
@@ -50,6 +52,18 @@ public final class Culinary2JEI {
                 registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.culinary.dishes"));
             else
                 info(registration, stack, "culture");
+        }
+        info(registration, Meat.BUTCHERS_BLOCK.stack(), "butchers_block");
+        info(registration, Meat.SAUSAGE_STUFFER.stack(), "sausage_stuffer");
+        info(registration, Meat.BBQ_SMOKER.stack(), "bbq_smoker");
+        info(registration, Meat.WOK_STATION.stack(), "wok_station");
+        info(registration, Meat.SOUP_POT.stack(), "soup_pot");
+        info(registration, Meat.GRIDDLE.stack(), "griddle");
+        for (ItemStack stack : MeatFoods.tabItems()) {
+            if (stack.has(net.minecraft.core.component.DataComponents.FOOD))
+                registration.addItemStackInfo(stack, Component.translatable("createevenmorerecipes.info.culinary.dishes"));
+            else
+                info(registration, stack, "meat_cut");
         }
     }
 

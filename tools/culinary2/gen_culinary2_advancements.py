@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "culinary"))
 from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
-from culinary2_table import CROPS2, INGREDIENTS2, PERENNIALS2, TREES2, seed_ids2  # noqa: E402
+from culinary2_table import CROPS2, INGREDIENTS2, MEAT_DISHES, PERENNIALS2, TREES2, seed_ids2  # noqa: E402
 from gen_culinary_advancements import criteria, jid  # noqa: E402
 
 OUT = MODID_DATA / "advancement/culinary2"
@@ -44,6 +44,15 @@ TREE = [
     ("tofu_maker", "culturing_crock", "own", ["tofu", "tempeh", "miso", "soy_sauce"], "goal", "Soy Master", "Make tofu, tempeh, miso or soy sauce"),
     ("orchard_decor", "fruit_tree", "own", ["fruit_crate", "orchard_ladder", "picking_basket"], "task", "Orchard Keeper",
      "Craft a Fruit Crate, Orchard Ladder or Picking Basket"),
+    # chat 3: meat and wok
+    ("butchers_block", "root", "place", "butchers_block", "task", "Butcher Shop", "Place a Butcher's Block to cut, grind and fillet meat"),
+    ("sausage_stuffer", "butchers_block", "place", "sausage_stuffer", "task", "Link by Link", "Place a Sausage Stuffer to make sausages, bratwurst and hot dogs"),
+    ("bbq_smoker", "butchers_block", "place", "bbq_smoker", "task", "Low and Slow", "Place a BBQ Smoker to smoke bacon, jerky and brisket"),
+    ("wok_station", "butchers_block", "place", "wok_station", "task", "Wok This Way", "Place a Wok Station to stir fry with Sesame Oil"),
+    ("soup_pot", "butchers_block", "place", "soup_pot", "task", "Simmer Down", "Place a Soup Pot to simmer soups and stews"),
+    ("griddle", "butchers_block", "place", "griddle", "task", "Sizzle and Flip", "Place a Griddle for eggs, hash browns and grilled cheese"),
+    ("souper_bowl", "soup_pot", "all", [d[0] for d in MEAT_DISHES if d[5] == "soup"], "challenge", "Souper Bowl",
+     "Hold every soup and stew at once: chicken noodle, tomato, vegetable, beef stew, onion, miso and fish chowder"),
 ]
 
 

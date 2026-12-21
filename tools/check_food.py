@@ -66,7 +66,7 @@ JAVA = "src/main/java/com/more_recipes/even_more_recipes/culinary/"
 JAVA2 = "src/main/java/com/more_recipes/even_more_recipes/culinary2/"  # Culinary II (checked by check_food2.py; its foods count here too)
 CROP_ROW = re.compile(r'crop\("(\w+)",\s*"(\w+)",\s*"(\w+)",\s*(\d+),\s*([\d.]+)f,\s*(\d+),\s*(\d+),')
 SPICE_ROW = re.compile(r'spice\("(\w+)"\)')
-DISH_ROW = re.compile(r'dish\("(\w+)",\s*(\d+),\s*([\d.]+)f\)')
+DISH_ROW = re.compile(r'(?:dish|soup)\("(\w+)",\s*(\d+),\s*([\d.]+)f\)')
 INGREDIENT_ROW = re.compile(r'ingredient\("(\w+)"\)')
 STATION_ROW = re.compile(r'\w+\("(\w+)",\s*(true|false),\s*([\d.]+),\s*MachineLayout\.items\((\d+),\s*(\d+)\)(?:\.withInputTank\((\d+)\))?')
 
@@ -166,7 +166,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)

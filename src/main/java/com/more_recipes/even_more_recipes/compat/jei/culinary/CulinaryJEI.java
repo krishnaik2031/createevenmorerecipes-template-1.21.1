@@ -1,6 +1,8 @@
 package com.more_recipes.even_more_recipes.compat.jei.culinary;
 
 import com.more_recipes.even_more_recipes.culinary2.pressing.PressRecipes;
+import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
+import com.more_recipes.even_more_recipes.culinary2.meat.MeatRecipes;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import java.util.List;
 
@@ -90,6 +92,18 @@ public final class CulinaryJEI {
             Pressing.COLD_PRESS.block(), Pressing.COLD_PRESS::stack, false));
         categories.add(KitchenCategory.station(PressRecipes.Culturing.class, Pressing.CULTURING, "culturing",
             Pressing.CULTURING_CROCK.block(), Pressing.CULTURING_CROCK::stack, false));
+        categories.add(KitchenCategory.station(MeatRecipes.Butchering.class, Meat.BUTCHERING, "butchering",
+            Meat.BUTCHERS_BLOCK.block(), Meat.BUTCHERS_BLOCK::stack, false));
+        categories.add(KitchenCategory.station(MeatRecipes.Stuffing.class, Meat.STUFFING, "stuffing",
+            Meat.SAUSAGE_STUFFER.block(), Meat.SAUSAGE_STUFFER::stack, false));
+        categories.add(KitchenCategory.station(MeatRecipes.BbqSmoking.class, Meat.BBQ_SMOKING, "bbq_smoking",
+            Meat.BBQ_SMOKER.block(), Meat.BBQ_SMOKER::stack, true));
+        categories.add(KitchenCategory.station(MeatRecipes.StirFrying.class, Meat.STIR_FRYING, "stir_frying",
+            Meat.WOK_STATION.block(), Meat.WOK_STATION::stack, true));
+        categories.add(KitchenCategory.station(MeatRecipes.Simmering.class, Meat.SIMMERING, "simmering",
+            Meat.SOUP_POT.block(), Meat.SOUP_POT::stack, true));
+        categories.add(KitchenCategory.station(MeatRecipes.Griddling.class, Meat.GRIDDLING, "griddling",
+            Meat.GRIDDLE.block(), Meat.GRIDDLE::stack, true));
         categories.add(KitchenCategory.station(BakeryRecipes.CakeDecorating.class, Bakery.CAKE_DECORATING, "cake_decorating",
             Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false));
     }

@@ -54,6 +54,21 @@
     "createevenmorerecipes:peach_jam",
     "createevenmorerecipes:preserved_lemon",
     "createevenmorerecipes:pesto",
-    "createevenmorerecipes:vinaigrette"
+    "createevenmorerecipes:vinaigrette",
+    "createevenmorerecipes:ground_beef",
+    "createevenmorerecipes:ground_pork",
+    "createevenmorerecipes:ground_lamb",
+    "createevenmorerecipes:pork_belly",
+    "createevenmorerecipes:beef_brisket",
+    "createevenmorerecipes:beef_strips",
+    "createevenmorerecipes:chicken_strips",
+    "createevenmorerecipes:fish_fillet",
+    "createevenmorerecipes:sausage_casing",
+    "createevenmorerecipes:raw_sausage",
+    "createevenmorerecipes:raw_bratwurst",
+    "createevenmorerecipes:raw_hot_dog",
+    "createevenmorerecipes:bbq_rub",
+    "createevenmorerecipes:stir_fry_sauce",
+    "createevenmorerecipes:teriyaki_sauce"
   ]
 }

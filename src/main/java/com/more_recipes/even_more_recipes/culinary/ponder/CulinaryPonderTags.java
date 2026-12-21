@@ -31,7 +31,7 @@ public final class CulinaryPonderTags {
         // bakery (scenes follow in the Bakery audit chat)
         "decorating_station",
         // Culinary II (scenes follow in its Ponder chat)
-        "cold_press", "culturing_crock",
+        "cold_press", "culturing_crock", "butchers_block", "sausage_stuffer", "bbq_smoker", "wok_station", "soup_pot", "griddle",
         // the factory, the twins, the pantry and the decor
         "food_factory_controller", "food_factory_casing",
         "compressed_brick_oven", "compressed_deep_fryer", "compressed_noodle_press", "compressed_confectionery_kettle",
