@@ -23,7 +23,7 @@ import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 /**
  * Moves up to {@link #ITEMS} items every {@link #INTERVAL} ticks between a chest / hopper minecart on the rail in front and the
- * inventory behind. One small entity query per interval (none while a redstone signal pauses it); the cart's position goes
+ * inventory behind. One small entity query per interval (a redstone signal pauses the moving, not the comparator reading); the cart's position goes
  * through {@link SableCompat} so a station on a sub-level still finds a cart on its rail. The constants are quoted in lang, JEI and the guide.
  */
 public class MinecartStationBlockEntity extends BlockEntity {

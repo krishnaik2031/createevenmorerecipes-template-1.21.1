@@ -43,10 +43,10 @@ public class ClockworkTimerBlockEntity extends KineticBlockEntity {
         if (level == null || level.isClientSide)
             return;
         BlockState state = getBlockState();
-        if (pulse > 0) {
-            if (--pulse == 0 && state.getValue(ClockworkTimerBlock.POWERED))
-                level.setBlock(worldPosition, state.setValue(ClockworkTimerBlock.POWERED, false), 3);
-            return;
+        // the pulse is part of the period: the counter keeps running under it
+        if (pulse > 0 && --pulse == 0 && state.getValue(ClockworkTimerBlock.POWERED)) {
+            state = state.setValue(ClockworkTimerBlock.POWERED, false);
+            level.setBlock(worldPosition, state, 3);
         }
         float speed = Math.abs(getSpeed());
         if (speed < 1.0F || isOverStressed())

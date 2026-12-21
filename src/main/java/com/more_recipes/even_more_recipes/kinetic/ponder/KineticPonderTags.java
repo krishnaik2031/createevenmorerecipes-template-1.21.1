@@ -135,5 +135,6 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.frontier2.ponder.Frontier2PonderTags.register(helper);
         // The Gemworks update's tag (same plugin)
         com.more_recipes.even_more_recipes.gemworks.ponder.GemworksPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.trades.ponder.TradesPonderTags.register(helper);
     }
 }
