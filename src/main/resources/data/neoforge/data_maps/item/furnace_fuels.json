@@ -20,6 +20,18 @@
     },
     "createevenmorerecipes:particle_board": {
       "burn_time": 300
+    },
+    "createevenmorerecipes:firelog": {
+      "burn_time": 1200
+    },
+    "createevenmorerecipes:pitch_brand": {
+      "burn_time": 600
+    },
+    "createevenmorerecipes:coal_brick": {
+      "burn_time": 4000
+    },
+    "createevenmorerecipes:fuel_pellet": {
+      "burn_time": 400
     }
   }
 }
