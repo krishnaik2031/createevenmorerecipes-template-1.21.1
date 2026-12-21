@@ -1,6 +1,6 @@
 # Logistics Extensions
 
-Passive plates that bolt onto a vault, a Stock Link or a Factory Gauge and change what it does (plan memory `logistics-extensions-plan`, 6 chats; chat 1 built the framework and the vault extensions). Package `logext/` (holder `LogExt`, vault parts in `logext/vault/`), generator `tools/logext/gen_logext.py`, mixin `ItemVaultBlockEntityMixin`, JEI `compat/jei/LogExtInfo`. No shaft, no stress, no RPM: unlike the machine `extension/` framework this one has no stages.
+Passive plates that bolt onto a vault, a Stock Link or a Factory Gauge and change what it does (plan memory `logistics-extensions-plan`, 6 chats; chat 1 built the framework and the vault extensions, chat 2 the vault extras, chat 3 the Stock Link extensions). Package `logext/` (holder `LogExt`, vault parts in `logext/vault/`), generator `tools/logext/gen_logext.py`, mixin `ItemVaultBlockEntityMixin`, JEI `compat/jei/LogExtInfo`. No shaft, no stress, no RPM: unlike the machine `extension/` framework this one has no stages.
 
 ## Framework (chat 1)
 - `LogExtKind` (VAULT / LINK / GAUGE): `isHostBlock(state)` (placement), `isHost(be)`, `hostAt(level, pos, towards)`, `acceptsFace` (always true so far), `hasHost`. Host classes: Create's `ItemVaultBlock(Entity)` (so every tier vault and the Locked Vault), `PackagerLinkBlock(Entity)` (Priority / Reserve Links), `FactoryPanelBlock(Entity)` (Advanced / Parallel gauges). LINK and GAUGE are declared but nothing uses them until chats 3 and 4.
@@ -45,5 +45,22 @@ Overflow/Void hook: `LogExtVaultInv.insertItem` asks `VaultExt.overflow` when no
 Plate models and textures, the filter ghost slot's position on the plate, goggles text, the Display Link readouts and the advancement toasts were never seen by eye. Tested without a client: a temporary game test (deleted) placed a Create vault, a Vault Stack II (256 per slot, swords single, 256 saved and loaded, overfull slot refuses after removal), a Filter (iron yes, cobblestone no), a Lock (powered holds, removed lets go), a Magnet II and a Ledger (gold ingots collected and listed).
 Comparator edge: Create's own vault comparator (`ItemHelper.calcRedstoneFromInventory`) caps each slot at the item's normal stack size, so a Stack-extended vault reads full as soon as every slot has 64; use a Vault Ledger for the real fill.
 
+## Stock Link extensions (chat 3, `logext/link/`)
+- Host: Create's `PackagerLinkBlockEntity`, so Stock Links, Priority Links and Reserve Links; a Compressed Packager is covered because its links are the hosts. The plate goes on any free side of the link block (the link is a thin plate on a packager; `LogExtKind.LINK.hostAt` only needs the block entity).
+- Hook: `PackagerLinkBlockEntityMixin` (MixinExtras-style, `remap = false`) implements `LinkExtHolder` (a `LinkExt` per link) and injects into `fetchSummaryFromPackager` (RETURN: `LinkExt.filterSummary`) and `processRequest` (HEAD, cancellable: `LinkExt.process`, a copy of Create's method with the extensions in it). With no extension attached Create's code runs untouched. Gateway stand-in links (`GatewayLink`) do not go through this BE, so extensions do not touch them.
+- `LinkExtBlockEntity` (base): `closes()`, `isItemFilter()` / `filterAccepts`, `isAddressFilter()` / `addressAllows`, `reserve()`, `quotaLeft()`, `sent(stack, count)`. `LinkExt` combines them: gates all have to be open, item filters and address filters are unions (empty = everyone), biggest Reserve, smallest Quota left. Offer per item = max(0, min(stock - reserve, quota left)).
+- Summary note: Create caches a network's summary for 20 ticks (`LogisticsManager.SUMMARIES`), so a Gate or Quota change shows in a Stock Keeper up to a second late; requests (`processRequest`) always check live.
+
+| Block | id | What | Numbers |
+| --- | --- | --- | --- |
+| Link Filter | `link_filter` | ghost filter: the link offers and sends only what passes | empty = everything, several = union |
+| Link Reserve | `link_reserve` | keeps N of every item unrequestable | scroll 1-64 x 8 (8-512), default 64 (`LinkReserveBlockEntity`) |
+| Link Gate | `link_gate` | powered = the link offers and sends nothing | any shut gate shuts it |
+| Link Quota | `link_quota` | at most N items sent per minute (window starts with the first item, saved) | scroll 1-64 x 16 (16-1024), default 128, window 1200 ticks |
+| Link Ledger | `link_ledger` | counts what was sent: 32 kinds kept, top 8 shown (`LinkLedgerDisplaySource`), comparator 15 for 40 ticks after a send, redstone on clears it | synced every 20 ticks when changed |
+| Link Address | `link_address` | answers only requests whose address passes: a Package Filter (`PackageItem.matchAddress`) or a Logistics Filter (`AddressFilter.allows`) in the ghost slot; offers are not hidden | other items in the slot = no filter |
+
+Counting caveat (Quota, Ledger): `processRequest` counts when the request is planned; `LogisticsManager.broadcastPackageRequest` can still refuse after planning (a packager "too busy"), so a refused order is counted anyway. Recipes: Logistics Mechanism + Brass Casing + one item each (Filter, chest, iron bars + redstone, clock + electron tube, comparator + paper, Package Filter + brass sheet). Temp game test (deleted) passed: reserve, quota, gate, ledger, filter and address on a real packager + Stock Link + barrels. Not seen in a client: the six plates, the scroll boxes, goggles, Display Link rows.
+
 ## Later chats (plan memory)
-Chat 2 vault extras (Label, Void, Tidy, Ejector, Overflow stretch, Extension Copier), chat 3 Stock Link extensions, chat 4 Factory Gauge extensions (Opus), chat 5 cross-host + Compressed Hub, chat 6 polish + Ponder.
+Chat 2 vault extras (Label, Void, Tidy, Ejector, Overflow stretch, Extension Copier), chat 4 Factory Gauge extensions (Opus), chat 5 cross-host + Compressed Hub, chat 6 polish + Ponder.
