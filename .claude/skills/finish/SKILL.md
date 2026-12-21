@@ -12,10 +12,10 @@ All work is done in a worktree (CLAUDE.md), so the normal path is: commit on the
 ## 1. Orient (one Bash call)
 
 ```bash
-git status --short | head -30; git diff --stat | tail -5; git branch --show-current; git worktree list; grep -n '^mod_version' gradle.properties; git -C "$(git worktree list --porcelain | sed -n '1s/^worktree //p')" status --short | head -5
+python3 tools/precommit.py
 ```
 
-The last command is the main checkout's state: if it has uncommitted changes you did not make (another session), do not merge into it; commit on the branch and tell the user.
+The last section (`main checkout`) is the main checkout's state: if it has uncommitted changes you did not make (another session), do not merge into it; commit on the branch and tell the user.
 
 ## 2. Sync and bump the version
 
@@ -26,7 +26,7 @@ The last command is the main checkout's state: if it has uncommitted changes you
 ## 3. Verify and build (one Bash call, never two requests)
 
 ```bash
-python3 tools/check_all.py --no-warn 2>&1 | tail -40; python3 tools/check_boot.py 2>&1 | tail -15; ./gradlew build 2>&1 | tail -15; ls -l build/libs/createevenmorerecipes-*.jar
+python3 tools/precommit.py --check --boot; ./gradlew build 2>&1 | tail -15; ls -l build/libs/createevenmorerecipes-*.jar
 ```
 
 - `./gradlew build` compiles and writes `build/libs/createevenmorerecipes-<mod_version>.jar` (what CI runs). The jar listed by `ls` must carry the version from step 2; if it is missing or stale, the build failed: stop and report.
