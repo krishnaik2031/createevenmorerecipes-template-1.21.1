@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
+import com.more_recipes.even_more_recipes.trades.water.Waterworks;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -29,6 +30,7 @@ public final class Trades {
         Farmcraft.init(); // chat 4
         Foragecraft.init(); // chat 5
         Handicrafts.init(); // chat 6
+        Waterworks.init(); // chat 7
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -40,6 +42,7 @@ public final class Trades {
         Farmcraft.commonSetup(); // chat 4
         Foragecraft.commonSetup(); // chat 5
         Handicrafts.commonSetup(); // chat 6
+        Waterworks.commonSetup(); // chat 7
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -49,6 +52,7 @@ public final class Trades {
         Farmcraft.registerCapabilities(event); // chat 4
         Foragecraft.registerCapabilities(event); // chat 5
         Handicrafts.registerCapabilities(event); // chat 6
+        Waterworks.registerCapabilities(event); // chat 7
     }
 
     public static List<ItemStack> tabItems() {
@@ -59,6 +63,7 @@ public final class Trades {
         items.addAll(Farmcraft.tabItems()); // chat 4
         items.addAll(Foragecraft.tabItems()); // chat 5
         items.addAll(Handicrafts.tabItems()); // chat 6
+        items.addAll(Waterworks.tabItems()); // chat 7
         return items;
     }
 }

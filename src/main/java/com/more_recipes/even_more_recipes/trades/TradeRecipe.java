@@ -19,11 +19,18 @@ public abstract class TradeRecipe extends StandardProcessingRecipe<SingleRecipeI
 
     private final int maxIn;
     private final int maxFluidIn;
+    private final int maxFluidOut;
 
     protected TradeRecipe(WorkshopRecipeType type, ProcessingRecipeParams params, int maxIn, int maxFluidIn) {
+        this(type, params, maxIn, maxFluidIn, 0);
+    }
+
+    /** A bench with an output tank (chat 7's Sand Filter Bed) also takes up to {@code maxFluidOut} fluid results. */
+    protected TradeRecipe(WorkshopRecipeType type, ProcessingRecipeParams params, int maxIn, int maxFluidIn, int maxFluidOut) {
         super(type, params);
         this.maxIn = maxIn;
         this.maxFluidIn = maxFluidIn;
+        this.maxFluidOut = maxFluidOut;
     }
 
     @Override
@@ -56,7 +63,7 @@ public abstract class TradeRecipe extends StandardProcessingRecipe<SingleRecipeI
 
     @Override
     protected int getMaxFluidOutputCount() {
-        return 0;
+        return maxFluidOut;
     }
 
     @Override
