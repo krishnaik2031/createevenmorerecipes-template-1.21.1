@@ -126,5 +126,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.trolley.ponder.TrolleyPonderTags.register(helper);
         // The Culinary update's tag (same plugin)
         com.more_recipes.even_more_recipes.culinary.ponder.CulinaryPonderTags.register(helper);
+        // The Frontier + Workshop expansion's tag (same plugin)
+        com.more_recipes.even_more_recipes.frontier2.ponder.Frontier2PonderTags.register(helper);
     }
 }
