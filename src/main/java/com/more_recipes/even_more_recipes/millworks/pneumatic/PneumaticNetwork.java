@@ -73,6 +73,39 @@ public final class PneumaticNetwork {
         return connections.keySet();
     }
 
+    /** Arrivals counted per bucket of {@value #BUCKET_TICKS} ticks over {@value #BUCKETS} buckets (one minute): the Line Monitor's throughput. A rebuilt network starts counting again. */
+    private static final int BUCKET_TICKS = 100;
+    private static final int BUCKETS = 12;
+    private final int[] arrivals = new int[BUCKETS];
+    private long arrivalBucket = Long.MIN_VALUE;
+
+    /** Counts a stack that reached the end of its route now (trolleys: taken in by a station, depot or post). */
+    public void recordArrival(long gameTime) {
+        roll(gameTime);
+        arrivals[(int) Math.floorMod(gameTime / BUCKET_TICKS, (long) BUCKETS)]++;
+    }
+
+    /** Arrivals during the last minute (the current bucket included), per minute. */
+    public int arrivalsPerMinute(long gameTime) {
+        roll(gameTime);
+        int total = 0;
+        for (int count : arrivals)
+            total += count;
+        return total;
+    }
+
+    /** Empties the buckets that have passed since the last count. */
+    private void roll(long gameTime) {
+        long bucket = gameTime / BUCKET_TICKS;
+        if (arrivalBucket == Long.MIN_VALUE || bucket - arrivalBucket >= BUCKETS) {
+            java.util.Arrays.fill(arrivals, 0);
+        } else {
+            for (long b = arrivalBucket + 1; b <= bucket; b++)
+                arrivals[(int) Math.floorMod(b, (long) BUCKETS)] = 0;
+        }
+        arrivalBucket = Math.max(arrivalBucket, bucket);
+    }
+
     private PneumaticNetwork() {}
 
     /** Builds the network the part at {@code start} is in and gives it to every part of it. */
@@ -259,8 +292,70 @@ public final class PneumaticNetwork {
                 continue;
             if (node.advancesRoundRobin())
                 node.rr++;
+            node.onRouted();
             cap = Math.min(cap, node.speedCap());
         }
         return new Plan(route, found.getBlockPos(), foundAccepted, cap);
+    }
+
+    /** Nested {@link #reaches} searches running (an overflow switch asking about a line that holds another one). */
+    private static int reachDepth;
+
+    /**
+     * Whether a terminal that takes {@code stack} now can be reached from the part at {@code start} by going out of it
+     * through {@code first}: the same search as {@link #plan} (exit masks, carries, pass-through terminals, fallbacks count)
+     * without choosing anything or moving any round robin counter. Used by the trolley Overflow and Ratio Switches while a
+     * route is being planned, so it runs only at launch. A switch nested more than 3 deep answers true.
+     */
+    public boolean reaches(Level level, BlockPos start, Direction first, ItemStack stack) {
+        long startKey = start.asLong();
+        if (!linked(startKey, first))
+            return false;
+        if (reachDepth >= 3)
+            return true;
+        reachDepth++;
+        try {
+            Long2ByteOpenHashMap via = new Long2ByteOpenHashMap();
+            LongOpenHashSet seen = new LongOpenHashSet();
+            ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+            seen.add(startKey);
+            BlockPos firstPos = start.relative(first);
+            PneumaticNodeBlockEntity firstNode = PneumaticNodeBlockEntity.at(level, firstPos);
+            if (firstNode == null || !firstNode.carries(stack))
+                return false;
+            seen.add(firstPos.asLong());
+            via.put(firstPos.asLong(), (byte) first.get3DDataValue());
+            queue.add(firstPos);
+            while (!queue.isEmpty()) {
+                BlockPos pos = queue.poll();
+                long key = pos.asLong();
+                PneumaticNodeBlockEntity node = PneumaticNodeBlockEntity.at(level, pos);
+                if (node == null)
+                    continue;
+                if (node.isTerminal()) {
+                    if (node.acceptedCount(stack) > 0)
+                        return true;
+                    if (!node.passThrough())
+                        continue;
+                }
+                Direction from = Direction.from3DDataValue(via.get(key)).getOpposite();
+                int mask = node.exitMask(stack, from);
+                for (Direction dir : DIRECTIONS) {
+                    if ((mask & (1 << dir.get3DDataValue())) == 0 || !linked(key, dir))
+                        continue;
+                    BlockPos next = pos.relative(dir);
+                    if (!seen.add(next.asLong()))
+                        continue;
+                    PneumaticNodeBlockEntity nextNode = PneumaticNodeBlockEntity.at(level, next);
+                    if (nextNode == null || !nextNode.carries(stack))
+                        continue;
+                    via.put(next.asLong(), (byte) dir.get3DDataValue());
+                    queue.add(next);
+                }
+            }
+            return false;
+        } finally {
+            reachDepth--;
+        }
     }
 }
