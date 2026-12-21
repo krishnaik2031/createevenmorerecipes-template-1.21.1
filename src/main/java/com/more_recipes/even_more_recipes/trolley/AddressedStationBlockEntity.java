@@ -96,6 +96,12 @@ public class AddressedStationBlockEntity extends LoadingStationBlockEntity {
     }
 
     @Override
+    protected boolean lockAllows(ItemStack trolley, ItemStack cargo) {
+        String address = TrolleyItem.cargoAddress(trolley, cargo);
+        return hasAddress() && !address.isEmpty() && PackageItem.matchAddress(address, address());
+    }
+
+    @Override
     protected void unloaded(ItemStack trolley, ItemStack cargo) {
         lastAddress = TrolleyItem.cargoAddress(trolley, cargo);
     }

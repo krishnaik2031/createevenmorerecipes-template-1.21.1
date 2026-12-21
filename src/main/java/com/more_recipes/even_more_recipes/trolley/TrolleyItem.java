@@ -69,8 +69,31 @@ public class TrolleyItem extends Item {
         return !CargoCrates.isCrate(stack);
     }
 
+    /** Cargo slots of this trolley: its kind's slots plus the Trolley Rack's. */
     public static int slotsOf(ItemStack trolley) {
-        return trolley.getItem() instanceof TrolleyItem item ? item.slots : 0;
+        if (!(trolley.getItem() instanceof TrolleyItem item))
+            return 0;
+        return item.slots + (hasUpgrade(trolley, TrolleyUpgrade.RACK) ? Trolleys.RACK_SLOTS : 0);
+    }
+
+    /** The speed factor of this trolley: its kind's plus the Trolley Bearing's. */
+    public static float speedFactorOf(ItemStack trolley) {
+        if (!(trolley.getItem() instanceof TrolleyItem item))
+            return 1.0f;
+        return item.speedFactor + (hasUpgrade(trolley, TrolleyUpgrade.BEARING) ? Trolleys.BEARING_BONUS : 0f);
+    }
+
+    public static boolean hasUpgrade(ItemStack trolley, TrolleyUpgrade upgrade) {
+        return (trolley.getOrDefault(Trolleys.UPGRADES, 0) & upgrade.bit()) != 0;
+    }
+
+    public static void addUpgrade(ItemStack trolley, TrolleyUpgrade upgrade) {
+        trolley.set(Trolleys.UPGRADES, trolley.getOrDefault(Trolleys.UPGRADES, 0) | upgrade.bit());
+    }
+
+    /** A locked trolley (Trolley Lock) is unloaded only at an Addressed Station with a matching address filter. */
+    public static boolean isLocked(ItemStack trolley) {
+        return hasUpgrade(trolley, TrolleyUpgrade.LOCK);
     }
 
     /** The cargo, one entry per slot (empty stacks for free slots). */
@@ -165,14 +188,18 @@ public class TrolleyItem extends Item {
         for (ItemStack slot : cargo(stack))
             if (!slot.isEmpty())
                 shown.add(slot);
-        tooltip.add(Component.translatable("createevenmorerecipes.trolley.slots", slots).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("createevenmorerecipes.trolley.slots", slotsOf(stack)).withStyle(ChatFormatting.GRAY));
         if (minTier != RailTier.FRONTIER)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.min_tier",
                 Component.translatable("createevenmorerecipes.trolley.tier." + minTier.name().toLowerCase(java.util.Locale.ROOT)))
                 .withStyle(ChatFormatting.GOLD));
-        if (speedFactor != 1.0f)
-            tooltip.add(Component.translatable("createevenmorerecipes.trolley.speed_factor", Math.round(speedFactor * 100))
+        float factor = speedFactorOf(stack);
+        if (factor != 1.0f)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.speed_factor", Math.round(factor * 100))
                 .withStyle(ChatFormatting.AQUA));
+        for (TrolleyUpgrade upgrade : TrolleyUpgrade.values())
+            if (hasUpgrade(stack, upgrade))
+                tooltip.add(Component.translatable("createevenmorerecipes.trolley.upgrade." + upgrade.id()).withStyle(ChatFormatting.GREEN));
         if (kind == Kind.PACKAGES)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.packages_only").withStyle(ChatFormatting.GRAY));
         for (int i = 0; i < Math.min(5, shown.size()); i++)

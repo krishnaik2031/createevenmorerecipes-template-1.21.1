@@ -756,7 +756,7 @@ public class CreateEvenMoreRecipes {
         // Logistics II: Priority / Reserve Link, Stock Sensor, Sorting Manifold; loading the class registers them
         com.more_recipes.even_more_recipes.logistics2.Logistics2.register(modEventBus);
         // Overhead Trolleys (trolley rails on the Pneumatic Tube engine): loading the class registers the blocks, items and block entities
-        com.more_recipes.even_more_recipes.trolley.Trolleys.init();
+        com.more_recipes.even_more_recipes.trolley.Trolleys.init(modEventBus);
         com.more_recipes.even_more_recipes.smart_pump.SmartPumps.register(modEventBus); // Smart Mechanical Pump
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         com.more_recipes.even_more_recipes.indlog.IndLog.register(modEventBus); // Industrial Logistics

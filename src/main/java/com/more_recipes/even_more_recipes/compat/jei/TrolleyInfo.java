@@ -37,6 +37,11 @@ public final class TrolleyInfo {
         add(reg, Trolleys.EXPRESS_TROLLEY.get(), "express_trolley");
         add(reg, Trolleys.CRATE_TROLLEY.get(), "cargo_crate_trolley");
         add(reg, Trolleys.COMPRESSED_TROLLEY.get(), "compressed_trolley");
+        add(reg, Trolleys.CRYOSTEEL_TROLLEY.get(), "cryosteel_trolley");
+        add(reg, Trolleys.HYPER_TROLLEY.get(), "hyper_trolley");
+        add(reg, Trolleys.BEARING_UPGRADE.get(), "trolley_bearing");
+        add(reg, Trolleys.RACK_UPGRADE.get(), "trolley_rack");
+        add(reg, Trolleys.LOCK_UPGRADE.get(), "trolley_lock");
         add(reg, TrolleyDecor.GANTRY_SUPPORT_ITEM.get(), "gantry_support");
         add(reg, TrolleyDecor.PLATFORM_CANOPY_ITEM.get(), "platform_canopy");
         add(reg, TrolleyDecor.STATION_SIGN_ITEM.get(), "station_sign");
