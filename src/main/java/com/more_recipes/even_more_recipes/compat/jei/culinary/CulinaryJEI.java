@@ -105,6 +105,7 @@ public final class CulinaryJEI {
     }
 
     public static void register(IRecipeRegistration registration) {
+        Culinary2JEI.register(registration);
         for (CulinaryCrops.Crop crop : CulinaryCrops.CROPS) {
             if (!crop.selfSeeded())
                 info(registration, crop.seed().get().getDefaultInstance(), "seeds");

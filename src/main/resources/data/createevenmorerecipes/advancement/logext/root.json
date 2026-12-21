@@ -30,7 +30,13 @@
               "createevenmorerecipes:vault_magnet_i",
               "createevenmorerecipes:vault_magnet_ii",
               "createevenmorerecipes:vault_magnet_iii",
-              "createevenmorerecipes:vault_ledger"
+              "createevenmorerecipes:vault_ledger",
+              "createevenmorerecipes:vault_label",
+              "createevenmorerecipes:vault_void",
+              "createevenmorerecipes:vault_tidy",
+              "createevenmorerecipes:vault_ejector",
+              "createevenmorerecipes:vault_overflow",
+              "createevenmorerecipes:extension_copier"
             ]
           }
         ]

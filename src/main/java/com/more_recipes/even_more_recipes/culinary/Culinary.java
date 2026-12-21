@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.pantry.Pantry;
 import com.more_recipes.even_more_recipes.culinary.spices.Spices;
 import com.more_recipes.even_more_recipes.culinary.twins.CulinaryTwins;
+import com.more_recipes.even_more_recipes.culinary2.Culinary2;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -40,6 +41,7 @@ public final class Culinary {
         CulinaryTwins.init();
         Pantry.init();
         DiningDecor.init();
+        Culinary2.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress values and Display Sources of the kitchen machines. */
@@ -50,6 +52,7 @@ public final class Culinary {
         Bakery.commonSetup();
         CulinaryTwins.commonSetup();
         Pantry.commonSetup();
+        Culinary2.commonSetup();
     }
 
     public static void register(IEventBus modEventBus) {
@@ -66,6 +69,7 @@ public final class Culinary {
         Bakery.registerCapabilities(event);
         CulinaryTwins.registerCapabilities(event);
         Pantry.registerCapabilities(event);
+        Culinary2.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -79,6 +83,7 @@ public final class Culinary {
         items.addAll(CulinaryTwins.tabItems());
         items.addAll(DiningDecor.tabItems());
         items.addAll(Pantry.tabItems());
+        items.addAll(Culinary2.tabItems());
         return items;
     }
 }

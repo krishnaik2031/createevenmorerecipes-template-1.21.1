@@ -50,6 +50,10 @@
     "createevenmorerecipes:bagel_dough",
     "createevenmorerecipes:focaccia_dough",
     "createevenmorerecipes:choux_shell",
-    "createevenmorerecipes:cannoli_shell"
+    "createevenmorerecipes:cannoli_shell",
+    "createevenmorerecipes:soy_flour",
+    "createevenmorerecipes:sweet_potato_flour",
+    "createevenmorerecipes:peanut_butter",
+    "createevenmorerecipes:tahini"
   ]
 }

@@ -43,6 +43,7 @@ public class ComponentMachineCategory extends CreateRecipeCategory<BitsRecipe> {
         return new CreateRecipeCategory.Builder<BitsRecipe>(BitsRecipe.class)
             .addTypedRecipes(Components.recipeTypeOf(machineId))
             .catalyst(machine.block()::get)
+            .catalyst(Components.MACHINES.get("compressed_" + machineId).block()::get)
             .itemIcon(machine.block().get())
             .emptyBackground(178, 78)
             .build(FabricationJEI.id(typeName), info -> new ComponentMachineCategory(info, machineId));

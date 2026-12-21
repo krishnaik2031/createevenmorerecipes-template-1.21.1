@@ -112,6 +112,18 @@
     "createevenmorerecipes:ashlar_brick_slab",
     "createevenmorerecipes:timber_frame",
     "createevenmorerecipes:timber_frame_cross",
-    "createevenmorerecipes:timber_frame_post"
+    "createevenmorerecipes:timber_frame_post",
+    "createevenmorerecipes:black_powder",
+    "createevenmorerecipes:ore_sounder",
+    "createevenmorerecipes:miners_headlamp",
+    "createevenmorerecipes:safety_lamp",
+    "createevenmorerecipes:quarry_charge",
+    "createevenmorerecipes:mine_timber",
+    "createevenmorerecipes:mine_timber_beam",
+    "createevenmorerecipes:mine_timber_planking",
+    "createevenmorerecipes:mine_timber_stairs",
+    "createevenmorerecipes:mine_timber_slab",
+    "createevenmorerecipes:mine_timber_cribbing",
+    "createevenmorerecipes:mine_timber_brace"
   ]
 }

@@ -52,6 +52,8 @@ from _check_common import ASSETS, DATA, MOD, RES, ROOT, cli, own, walk
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
 from culinary_drinks_table import DRINKS, drink_items  # noqa: E402
 from culinary_bakery_table import BAKERY_RANKS, CAKES, FROSTINGS  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
+from culinary2_table import RANKS2  # noqa: E402
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
                             edible_ids, seed_ids)
 
@@ -59,6 +61,7 @@ NAME = "check_food"
 PREFIXES = ("food-",)
 
 JAVA = "src/main/java/com/more_recipes/even_more_recipes/culinary/"
+JAVA2 = "src/main/java/com/more_recipes/even_more_recipes/culinary2/"  # Culinary II (checked by check_food2.py; its foods count here too)
 CROP_ROW = re.compile(r'crop\("(\w+)",\s*"(\w+)",\s*"(\w+)",\s*(\d+),\s*([\d.]+)f,\s*(\d+),\s*(\d+),')
 SPICE_ROW = re.compile(r'spice\("(\w+)"\)')
 DISH_ROW = re.compile(r'dish\("(\w+)",\s*(\d+),\s*([\d.]+)f\)')
@@ -161,7 +164,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA2 + "farm/FarmFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -304,6 +307,7 @@ def culinary_ranks():
         ident = have.split(":", 1)[1]
         ranks.setdefault(ident, 3)
     ranks.update(BAKERY_RANKS)  # Bakery chat 1: batter < sponge < cake < slice
+    ranks.update(RANKS2)  # Culinary II: seed / cutting 0 < produce 1 < spice / staple 2 < food 3
     return ranks
 
 

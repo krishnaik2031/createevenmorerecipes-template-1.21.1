@@ -25,7 +25,7 @@ ICON_OF_BLOCK = {"tea_bush": "tea_cuttings", "grape_trellis": "grape_cuttings"}
 
 # id, parent (or None), kind, items (str or list), frame, title, description
 TREE = [
-    ("root", None, "own", seed_ids(), "task", "Seeds of Flavour",
+    ("root", None, "own", [c[1] for c in CROPS] + [p[1] for p in PERENNIALS], "task", "Seeds of Flavour",
      "Find a new seed: tall grass drops them rarely and farmers sell them"),
     ("first_harvest", "root", "own", PRODUCE, "task", "Fresh Produce", "Harvest a new crop: tomatoes, corn, rice, onions and more"),
     ("tea_bush", "root", "place", "tea_bush", "task", "Tea Time", "Plant Tea Cuttings and grow a Tea Bush"),

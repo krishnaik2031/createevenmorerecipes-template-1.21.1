@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Culinary II: the advancement tree `culinary2/` (data/createevenmorerecipes/advancement/culinary2/*.json) and its lang keys
+(`advancements.createevenmorerecipes.culinary2.<id>.title` / `.description`). Same kinds as `gen_culinary_advancements.py`
+(`place`, `own`, `all`, `stack`); later chats append rows to TREE. A run leaves git status clean (needs no Pillow).
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "culinary"))
+from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
+from culinary2_table import CROPS2, INGREDIENTS2, PERENNIALS2, seed_ids2  # noqa: E402
+from gen_culinary_advancements import criteria, jid  # noqa: E402
+
+OUT = MODID_DATA / "advancement/culinary2"
+
+PRODUCE2 = [c[2] for c in CROPS2]
+BERRY_BUSHES = [p[0] for p in PERENNIALS2 if p[3]]
+HERB_BUSHES = [p[0] for p in PERENNIALS2 if not p[3]]
+ICON_OF_BLOCK = {p[0]: p[1] for p in PERENNIALS2}  # a planted bush has no item: show its cuttings
+
+# id, parent (or None), kind, items (str or list), frame, title, description
+TREE = [
+    ("root", None, "own", seed_ids2(), "task", "Second Harvest", "Find a new seed or cutting: farmers sell them and tall grass drops them rarely"),
+    ("berry_patch", "root", "place", BERRY_BUSHES, "task", "Berry Patch", "Plant a Strawberry, Blueberry or Raspberry bush"),
+    ("herb_garden", "root", "place", HERB_BUSHES, "task", "Herb Garden", "Plant Basil, Mint, Rosemary or Thyme"),
+    ("large_spice_rack", "herb_garden", "place", "large_spice_rack", "task", "Spice Hoarder", "Place a Large Spice Rack with room for 18 stacks"),
+    ("pantry_staples", "root", "own", [i[0] for i in INGREDIENTS2], "goal", "Pantry Staples",
+     "Mill a flour, or mix Peanut Butter or Tahini"),
+    ("farm_decor", "root", "own", ["compost_bin", "produce_crate", "garden_trough", "herb_planter"], "task", "Down on the Farm",
+     "Craft a piece of farm decor"),
+    ("rainbow_harvest", "pantry_staples", "all", PRODUCE2, "challenge", "Rainbow Harvest",
+     "Hold every Culinary II crop at once: soybeans, ginger, sesame, bell pepper, eggplant, cabbage, spinach, zucchini, sweet potato and peanuts"),
+]
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    lang = {}
+    for adv_id, parent, kind, items, frame, title, desc in TREE:
+        crit = criteria(kind, items)
+        icon = (items if isinstance(items, list) else [items])[0]
+        icon = ICON_OF_BLOCK.get(icon, icon)
+        data = {
+            "display": {
+                "icon": {"id": jid(icon)},
+                "title": {"translate": "advancements.%s.culinary2.%s.title" % (MOD, adv_id)},
+                "description": {"translate": "advancements.%s.culinary2.%s.description" % (MOD, adv_id)},
+                "frame": frame, "show_toast": True, "announce_to_chat": True, "hidden": False,
+            },
+            "criteria": crit,
+            "requirements": [[k] for k in crit] if kind == "all" else [list(crit)],
+        }
+        if parent:
+            data["parent"] = "%s:culinary2/%s" % (MOD, parent)
+        else:
+            data["display"]["background"] = "minecraft:textures/block/hay_block_side.png"
+        (OUT / ("%s.json" % adv_id)).write_text(json.dumps(data, indent=2) + "\n")
+        lang["advancements.%s.culinary2.%s.title" % (MOD, adv_id)] = title
+        lang["advancements.%s.culinary2.%s.description" % (MOD, adv_id)] = desc
+    write_lang(lang)
+    print("Culinary II advancements: %d" % len(TREE))
+
+
+if __name__ == "__main__":
+    main()

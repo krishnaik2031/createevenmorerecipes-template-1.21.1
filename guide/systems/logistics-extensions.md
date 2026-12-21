@@ -24,6 +24,18 @@ Passive plates that bolt onto a vault, a Stock Link or a Factory Gauge and chang
 
 `VaultDisplaySource` (the plain vault source) counts a Stack's bigger slots as full only when really full.
 
+## Vault extras (chat 2)
+| Block / item | id | What | Numbers |
+| --- | --- | --- | --- |
+| Vault Label | `vault_label` | item + count drawn on the plate (`logext/client/VaultLabelRenderer`); ghost slot picks an item or filter, else the most held | scan every 20 ticks (`VaultTally`) |
+| Vault Void | `vault_void` | destroys the chosen item when the whole vault has no room (ghost slot; empty = nothing) | runs after Overflow |
+| Vault Tidy | `vault_tidy` | redstone pulse merges and sorts the vault by item id | one sort per 20 ticks |
+| Vault Ejector | `vault_ejector` | one kind per second: 16 into an inventory in front, or 4 dropped (needs a filter; stops at 8 items lying there); redstone pauses | `VaultEjectorBlockEntity` constants |
+| Vault Overflow | `vault_overflow` | forwards what does not fit to the inventory in front; re-entry guard | |
+| Extension Copier | `extension_copier` | item: copies ghost-filter settings via `ClipboardCloneable`, paste on another extension | custom data `Settings` |
+
+Overflow/Void hook: `LogExtVaultInv.insertItem` asks `VaultExt.overflow` when no slot has room (cached per tick). Limitation: `ItemHandlerHelper.insertItemStacked` only calls `insertItem` on empty or same-item slots, so a vault full of other items never triggers it from that helper (hoppers and funnels call every slot). Tested by a temporary game test (deleted): all six behaviours passed. Not seen in a client: Label renderer, new textures, Copier messages.
+
 ## Recipes, gating and assets
 - Every block: Logistics Mechanism + Brass Casing + one more (barrel, Filter, iron bars + redstone, ender pearl + iron ingot, comparator + electron tube). Stack II / Magnet II add `gated/plates/steel` x2 and the previous tier; III adds `gated/plates/titanium` x2 (and an Ender Eye for the Magnet). No Thermal Mechanism on a base block (the plates carry the Thermal gate for the upper tiers).
 - Assets, recipes (`recipe/crafting/logext/`), loot, the `advancement/logext/` tab (root, Deep Pockets, Keyholder, Spring Cleaning, Counting the Stock; all inventory-based), pickaxe tag entries and the lang block come from `tools/logext/gen_logext.py`. Textures are a framed 16x16 plate with a symbol and tier pips; `models/block/logext/block.json` is the shared plate model (host to the north); item models are the front texture as a flat icon.

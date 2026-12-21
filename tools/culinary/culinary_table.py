@@ -3,6 +3,9 @@
 `check_food.py` compares them. Later chats append their own tables to this file (machines, drinks, ...).
 """
 
+import sys
+from pathlib import Path
+
 MOD = "createevenmorerecipes"
 
 # id, seed id (== produce id when the produce is planted), produce id, nutrition, saturation, slowdown, ripe height (px), kind,
@@ -49,13 +52,13 @@ def title(ident):
 
 
 def seed_ids():
-    return [c[1] for c in CROPS] + [p[1] for p in PERENNIALS]
+    return [c[1] for c in CROPS] + [p[1] for p in PERENNIALS] + seed_ids2()
 
 
 def edible_ids():
     out = [c[2] for c in CROPS if c[3] > 0]
     out += [p[2] for p in PERENNIALS if p[3]]
-    return out
+    return out + edible_ids2()
 
 
 # ---- Chat 2: Bakery and kitchen ------------------------------------------------------------------------------------
@@ -248,6 +251,13 @@ STATION_RECIPE_TYPES.update(BAKERY_STATION_RECIPE_TYPES)
 ALL_DISHES = DISHES + LARDER_DISHES + BAKERY_DISHES + PASTRY_DISHES
 ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS + DRINK_INGREDIENTS + BAKERY_INGREDIENTS + PASTRY_INGREDIENTS
 ALL_STATIONS = STATIONS + LARDER_STATIONS + DRINK_STATIONS + BAKERY_STATIONS + PASTRY_STATIONS
+
+# ---- Culinary II: the table is tools/culinary2/culinary2_table.py (one hook; its crops, bushes and spices have their own lists there) ----
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary2"))
+from culinary2_table import DISHES2, INGREDIENTS2, edible_ids2, seed_ids2  # noqa: E402
+
+ALL_DISHES += DISHES2
+ALL_INGREDIENTS += INGREDIENTS2
 
 
 def dish_ids():
