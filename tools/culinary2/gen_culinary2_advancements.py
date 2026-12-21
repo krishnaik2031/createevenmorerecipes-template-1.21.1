@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "culinary"))
 from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
-from culinary2_table import CROPS2, INGREDIENTS2, MEAT_DISHES, PERENNIALS2, TREES2, WORLD_DISHES, seed_ids2  # noqa: E402
+from culinary2_table import CROPS2, FEASTS, FEAST_DISHES, INGREDIENTS2, MEAT_DISHES, PERENNIALS2, TREES2, WORLD_DISHES, seed_ids2  # noqa: E402
 from gen_culinary_advancements import criteria, jid  # noqa: E402
 
 OUT = MODID_DATA / "advancement/culinary2"
@@ -66,6 +66,19 @@ TREE = [
      "Around the World", "Hold a taco, butter chicken, a sushi combo, a dim sum basket, a BBQ platter and a cheeseburger at once"),
     ("full_menu", "around_the_world", "all", [d[0] for d in WORLD_DISHES if d[5] == "plated"], "challenge", "The Full Menu",
      "Hold all 25 plated meals of the world kitchens at once"),
+    # Chat 5: Dining and Feasts
+    ("feast_table", "root", "place", [f[0] for f in FEASTS], "goal", "Set the Table",
+     "Plate a Feast (a Dinner Plate and four dishes in a Plating Station) and place it"),
+    ("second_helping", "feast_table", "own", [d[0] for d in FEAST_DISHES], "task", "Second Helping",
+     "Take a serving from a Feast with a Dinner Plate"),
+    ("packed_lunch", "root", "own", ["lunch_box", "thermos", "picnic_basket"], "task", "Packed Lunch",
+     "Craft a Lunch Box, a Thermos or a Picnic Basket"),
+    ("food_journal", "root", "own", "food_journal", "task", "Dear Diary", "Craft a Food Journal from a Book, a Dinner Plate and an Ink Sac"),
+    ("chefs_hat", "food_journal", "own", "chefs_hat", "challenge", "Toque of Honour",
+     "Eat 100 different foods of this mod: the Food Journal gives a Chef's Hat"),
+    ("balanced_diet", "food_journal", "balanced", "balanced_diet", "goal", "A Balanced Plate",
+     "Eat from four food groups within your last eight foods to get Balanced Diet"),
+    ("feast_hall", "feast_table", "all", [f[0] for f in FEASTS], "challenge", "Feast Hall", "Hold all six Feasts at once"),
 ]
 
 
@@ -73,8 +86,12 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     lang = {}
     for adv_id, parent, kind, items, frame, title, desc in TREE:
-        crit = criteria(kind, items)
-        icon = (items if isinstance(items, list) else [items])[0]
+        if kind == "balanced":
+            crit = {"balanced_diet": {"trigger": "minecraft:effects_changed", "conditions": {"effects": {jid("balanced_diet"): {}}}}}
+            icon = "food_journal"
+        else:
+            crit = criteria(kind, items)
+            icon = (items if isinstance(items, list) else [items])[0]
         icon = ICON_OF_BLOCK.get(icon, icon)
         data = {
             "display": {

@@ -11,6 +11,9 @@ import com.more_recipes.even_more_recipes.culinary2.meat.MeatFoods;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardDecor;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardFoods;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardTrees;
+import com.more_recipes.even_more_recipes.culinary2.dining.Dining;
+import com.more_recipes.even_more_recipes.culinary2.dining.FeastBlock;
+import com.more_recipes.even_more_recipes.culinary2.dining.FoodJournal;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import com.more_recipes.even_more_recipes.fluids2.drinks.Fluids2Drinks;
 
@@ -78,6 +81,13 @@ public final class Culinary2JEI {
             else
                 info(registration, stack, "world_ingredient");
         }
+        for (ItemStack stack : Dining.tabItems()) {
+            String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+            if (stack.getItem() instanceof net.minecraft.world.item.BlockItem block && block.getBlock() instanceof FeastBlock) info(registration, stack, "feast");
+            else if (stack.has(net.minecraft.core.component.DataComponents.FOOD)) info(registration, stack, "feast_serving");
+            else info(registration, stack, path);
+        }
+        info(registration, new ItemStack(FoodJournal.JOURNAL.get()), "balanced_diet");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

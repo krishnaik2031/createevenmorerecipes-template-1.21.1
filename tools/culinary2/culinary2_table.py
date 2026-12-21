@@ -455,8 +455,71 @@ ORCHARD_DECOR_RECIPES2 = {
     "picking_basket": (1, ["S S", "SSS"], {"S": {"item": "minecraft:sugar_cane"}}),
 }
 
+# ---- Chat 5: Dining and Feasts --------------------------------------------------------------------------------------------
+# Six placeable Feast blocks (`FeastBlock`, `servings` 1..6, no block entity). A Plating Station makes one from a Dinner Plate and four
+# ingredients; an empty hand eats a serving (the serving dish's food), a Dinner Plate takes one as an item. The servings are dishes
+# (the shape of `MEAT_DISHES`, group `feast`) that no recipe makes: only a Feast block gives them (`NOT_CRAFTED2`).
+FEAST_SERVINGS = 6
+FEAST_DISHES = [
+    ("sliced_turkey", 12, 0.8, "plate_roast", ((200, 140, 80), (242, 222, 172), (96, 160, 64)), "feast"),
+    ("pot_roast_plate", 13, 0.8, "plate_roast", ((126, 70, 46), (228, 148, 60), (238, 230, 170)), "feast"),
+    ("paella_portion", 12, 0.8, "plate_mound", ((240, 200, 80), (210, 70, 50), (96, 160, 64)), "feast"),
+    ("hot_pot_bowl", 12, 0.8, "bowl", ((202, 62, 42), (240, 222, 172), (96, 160, 64)), "feast"),
+    ("fondue_skewer", 10, 0.8, "stick", ((250, 214, 90), (222, 172, 92), (210, 56, 44)), "feast"),
+    ("sushi_sampler", 12, 0.8, "plate_rolls", ((32, 62, 46), (246, 132, 92), (250, 250, 240)), "feast"),
+]
+NOT_CRAFTED2 = {d[0] for d in FEAST_DISHES}
+
+# Feast blocks: block id, name, serving dish, Plating Station ingredients (after the Dinner Plate; "m:" is minecraft), blurb.
+FEASTS = [
+    ("roast_turkey", "Roast Turkey", "sliced_turkey", ["m:cooked_chicken", "m:cooked_chicken", "roast_dinner", "butter"],
+     "A whole roast bird on a platter with greens and drumsticks."),
+    ("pot_roast", "Pot Roast", "pot_roast_plate", ["m:cooked_beef", "m:cooked_beef", "beef_stew", "m:baked_potato"],
+     "A cast pot of slow roast beef in a rich gravy."),
+    ("paella_pan", "Paella Pan", "paella_portion", ["cooked_rice", "m:cooked_chicken", "smoked_sausage", "bell_pepper"],
+     "A wide pan of saffron-coloured rice, sausage and peppers."),
+    ("hot_pot", "Hot Pot", "hot_pot_bowl", ["beef_strips", "tofu", "cabbage", "miso_soup"],
+     "A bubbling copper pot of red broth with meat and vegetables."),
+    ("fondue_set", "Fondue Set", "fondue_skewer", ["gouda", "aged_cheddar", "baguette", "m:apple"],
+     "A pot of melted cheese over a little burner, with long skewers."),
+    ("sushi_boat", "Sushi Boat", "sushi_sampler", ["sushi_combo", "california_roll", "nigiri", "temaki"],
+     "A wooden boat loaded with rolls and nigiri."),
+]
+FEAST_RANK = 6  # above every ingredient (Bakery breads are rank 5)
+
+# Feast art: per block, the colours of each part ("key": (main colour, accent colour, pattern)); the boxes are drawn by the generator.
+FEAST_ART = {
+    "roast_turkey": {"plate": ((238, 236, 226), (214, 210, 196), "plain"), "meat": ((196, 126, 62), (232, 170, 90), "ridges"),
+                     "green": ((86, 150, 62), (130, 190, 90), "dots")},
+    "pot_roast": {"pot": ((58, 56, 64), (86, 84, 94), "plain"), "stew": ((126, 78, 44), (176, 112, 60), "dots"),
+                  "meat": ((150, 84, 52), (196, 120, 74), "ridges"), "veg": ((232, 144, 52), (250, 180, 90), "dots")},
+    "paella_pan": {"pan": ((70, 68, 76), (104, 102, 112), "plain"), "rice": ((240, 200, 84), (250, 224, 130), "dots"),
+                   "topping": ((204, 66, 46), (96, 160, 64), "dots")},
+    "hot_pot": {"pot": ((184, 112, 62), (222, 146, 84), "plain"), "broth": ((196, 54, 38), (232, 92, 56), "dots"),
+                "veg": ((96, 164, 66), (150, 200, 100), "dots"), "meat": ((226, 150, 140), (248, 190, 180), "ridges")},
+    "fondue_set": {"pot": ((190, 50, 44), (226, 84, 70), "plain"), "cheese": ((250, 212, 90), (252, 234, 150), "dots"),
+                   "stand": ((150, 108, 62), (186, 140, 84), "ridges"), "skewer": ((200, 164, 100), (226, 196, 140), "plain")},
+    "sushi_boat": {"wood": ((170, 118, 66), (206, 154, 94), "ridges"), "rice": ((248, 248, 238), (222, 222, 210), "dots"),
+                   "fish": ((240, 124, 86), (252, 168, 130), "dots"), "nori": ((30, 60, 44), (60, 96, 70), "plain")},
+}
+
+# ---- Chat 5: containers, journal, balanced diet --------------------------------------------------------------------------
+# Container items (`PackedFoodItem`, rows of 9 in the vanilla `container` component; sneak + right click opens the box, a plain right
+# click eats the first food inside): id, name, rows, accepts ("food", "drink" or "both").
+PACKED = [
+    ("lunch_box", "Lunch Box", 1, "food", "A tin lunch box: one row of food."),
+    ("thermos", "Thermos", 1, "drink", "A steel flask rack: one row of drinks."),
+    ("picnic_basket", "Picnic Basket", 2, "both", "A wicker basket: two rows of food and drinks."),
+]
+JOURNAL_MILESTONES = [25, 50, 100, 150, 200]  # foods in the Food Journal that give a message; the Chef's Hat comes at HAT_MILESTONE
+HAT_MILESTONE = 100
+# Balanced Diet: 4+ of these groups among the last 8 foods. Tags `createevenmorerecipes:food_group/<id>` (written by gen_culinary2_dining.py).
+FOOD_GROUPS = ["fruit", "vegetable", "grain", "protein", "dairy", "sweets"]
+BALANCED_MIN_GROUPS = 4
+BALANCED_TICKS = 6000
+
 # ---- Rows added to the shared tables (see the hook at the end of `culinary_table.py`) ----
-DISHES2_ALL = DISHES2 + ORCHARD_DISHES + MEAT_DISHES + WORLD_DISHES
+DISHES2_ALL = DISHES2 + ORCHARD_DISHES + MEAT_DISHES + WORLD_DISHES + FEAST_DISHES
 INGREDIENTS2_ALL = INGREDIENTS2 + ORCHARD_INGREDIENTS + MEAT_INGREDIENTS + WORLD_INGREDIENTS
 for _t in TREES2:
     RANKS2[_t[0] + "_sapling"] = 0
@@ -470,3 +533,5 @@ for _i in WORLD_INGREDIENTS:
 # Sandwiches on a Bakery bread (brioche, rye bread, bagel) sit above those breads (rank 5, see `BAKERY_RANKS`), so food never turns back into bread
 for _d in ("cheeseburger", "bacon_burger", "chicken_sandwich", "reuben", "breakfast_sandwich"):
     RANKS2[_d] = 5
+for _f in FEASTS:
+    RANKS2[_f[0]] = FEAST_RANK

@@ -259,6 +259,12 @@
     "createevenmorerecipes:breakfast_platter",
     "createevenmorerecipes:cobb_salad",
     "createevenmorerecipes:chili_cheese_fries",
-    "createevenmorerecipes:loaded_hash"
+    "createevenmorerecipes:loaded_hash",
+    "createevenmorerecipes:sliced_turkey",
+    "createevenmorerecipes:pot_roast_plate",
+    "createevenmorerecipes:paella_portion",
+    "createevenmorerecipes:hot_pot_bowl",
+    "createevenmorerecipes:fondue_skewer",
+    "createevenmorerecipes:sushi_sampler"
   ]
 }
