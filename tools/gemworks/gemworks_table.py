@@ -34,9 +34,56 @@ FLAWLESS_LAB_ROUGH_DIAMONDS = 2             # polish: Flawless Lab Rough Diamond
 SANDPAPER_GRIT = 3                          # Diamond Sandpaper: Sand Paper + Paper + 3 grit
 SANDPAPER_USES = 64                         # Create's has 8 (Gemworks.DIAMOND_SANDPAPER_DURABILITY must match)
 
+# ---- Chat 2: New Gems (lab only: ruby, sapphire, topaz, peridot, opal) ---------------------------------------------
+
+GEMS = ("ruby", "sapphire", "topaz", "peridot", "opal")
+GEM_NAMES = {"ruby": "Ruby", "sapphire": "Sapphire", "topaz": "Topaz", "peridot": "Peridot", "opal": "Opal"}
+DOPANT_GEMS = ("ruby", "sapphire", "topaz", "peridot")    # opal needs no dopant
+
+KAOLIN_MILL_TIME = 100                      # milling: 1 Clay Ball -> 1 Kaolin
+LEACH_KAOLIN = 3                            # mixing, heated: 3 Kaolin + 250 mB Hydrochloric Acid + 250 mB Lye -> 2 Aluminium Hydroxide
+LEACH_ACID_MB = 250
+LEACH_LYE_MB = 250
+LEACH_OUT = 2
+CALCINE_TIME = 200                          # blasting: 1 Aluminium Hydroxide -> 1 Alumina
+
+FLUOROSILICATE_SILICA_MB = 500              # mixing: 500 mB Silica Sol + 500 mB Hydrofluoric Acid -> 1000 mB Fluorosilicate Solution
+FLUOROSILICATE_HF_MB = 500
+
+# Dopants (mixing, no heat), non-metal ingredients only: (gem, [(item, count)], dopants out)
+DOPANTS = (
+    ("ruby", (("minecraft:redstone", 2), ("minecraft:red_dye", 1), ("minecraft:nether_wart", 1)), 2),
+    ("sapphire", (("minecraft:lapis_lazuli", 2), ("minecraft:blue_dye", 1), ("minecraft:quartz", 1)), 2),
+    ("topaz", (("minecraft:glowstone_dust", 2), ("minecraft:yellow_dye", 1), ("minecraft:bone_meal", 1)), 2),
+    ("peridot", (("minecraft:slime_ball", 1), ("minecraft:green_dye", 1), ("minecraft:bone_meal", 1)), 2),
+)
+
+# Growth runs. flame_fusion = Verneuil Furnace (items only, Ultra heat); autoclaving = the existing Autoclave.
+VERNEUIL_TIME = 1500                        # ticks at 16 RPM
+VERNEUIL_ALUMINA = 3
+VERNEUIL_FLAWLESS_CHANCE = 0.08
+TOPAZ_TIME = 900                            # Autoclave, ticks at 64 RPM, Ultra
+TOPAZ_ALUMINA = 3
+TOPAZ_SOLUTION_MB = 250
+TOPAZ_FLAWLESS_CHANCE = 0.08
+PERIDOT_TIME = 700                          # Autoclave, Superheated
+PERIDOT_SAND = 4
+PERIDOT_BRINE_MB = 250
+PERIDOT_FLAWLESS_CHANCE = 0.06
+OPAL_TIME = 2400                            # Autoclave, Heated: slow gelling
+OPAL_SHARDS = 2
+OPAL_SOL_MB = 500
+OPAL_FLAWLESS_CHANCE = 0.05
+GEM_FROM_ROUGH = 1                          # polish: lab rough -> 1 gem, flawless -> 2 gems
+GEM_FROM_FLAWLESS = 2
+
 # Items that only this system's recipes may make (rule check in gen_gemworks_recipes.py).
 LAB_ITEMS = ("graphite", "graphite_block", "industrial_diamond_grit", "diamond_seed_plate", "lab_rough_diamond",
-             "flawless_lab_rough_diamond", "diamond_sandpaper")
+             "flawless_lab_rough_diamond", "diamond_sandpaper", "kaolin", "aluminium_hydroxide", "alumina",
+             "ruby_dopant", "sapphire_dopant", "topaz_dopant", "peridot_dopant", "verneuil_furnace") + tuple(
+    prefix + g for g in ("ruby", "sapphire", "topaz", "peridot", "opal") for prefix in ("lab_rough_", "flawless_lab_rough_"))
+# Recipe types that may consume Alumina (never a smelting / blasting / melting type: no aluminium metal exists).
+ALUMINA_CONSUMERS = ("createevenmorerecipes:flame_fusion", "createevenmorerecipes:autoclaving")
 # Recipe types that may consume a lab rough gem (polishing now; Lapidary faceting in chat 3).
 LAB_ROUGH_CONSUMERS = ("create:sandpaper_polishing",)
 
@@ -52,4 +99,15 @@ NAMES = {
     "diamond_sandpaper": "Diamond Sandpaper",
     "hpht_press": "HPHT Press",
     "cvd_reactor": "CVD Reactor",
+    "verneuil_furnace": "Verneuil Furnace",
+    "kaolin": "Kaolin",
+    "aluminium_hydroxide": "Aluminium Hydroxide",
+    "alumina": "Alumina",
 }
+for _g in GEMS:
+    NAMES[_g] = GEM_NAMES[_g]
+    NAMES["lab_rough_" + _g] = "Lab Rough " + GEM_NAMES[_g]
+    NAMES["flawless_lab_rough_" + _g] = "Flawless Lab Rough " + GEM_NAMES[_g]
+    NAMES[_g + "_block"] = "Block of " + GEM_NAMES[_g]
+for _g in DOPANT_GEMS:
+    NAMES[_g + "_dopant"] = GEM_NAMES[_g] + " Dopant"
