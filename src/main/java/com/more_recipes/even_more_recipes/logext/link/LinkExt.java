@@ -27,7 +27,7 @@ import net.minecraft.world.item.ItemStack;
 public final class LinkExt {
 
     private final PackagerLinkBlockEntity link;
-    private final List<LinkExtBlockEntity> extensions = new ArrayList<>();
+    private final List<LinkExtPart> extensions = new ArrayList<>();
 
     public LinkExt(PackagerLinkBlockEntity link) {
         this.link = link;
@@ -41,22 +41,22 @@ public final class LinkExt {
         return extensions.isEmpty();
     }
 
-    public List<LinkExtBlockEntity> extensions() {
+    public List<LinkExtPart> extensions() {
         return extensions;
     }
 
-    public void add(LinkExtBlockEntity extension) {
+    public void add(LinkExtPart extension) {
         if (!extensions.contains(extension))
             extensions.add(extension);
     }
 
-    public void remove(LinkExtBlockEntity extension) {
+    public void remove(LinkExtPart extension) {
         extensions.remove(extension);
     }
 
     /** Whether any gate is shut: the link then neither offers nor sends anything. */
     public boolean closed() {
-        for (LinkExtBlockEntity e : extensions)
+        for (LinkExtPart e : extensions)
             if (e.closes())
                 return true;
         return false;
@@ -65,7 +65,7 @@ public final class LinkExt {
     /** The item filters: an item has to pass one of them (no filter, or an empty one, passes everything). */
     public boolean accepts(ItemStack stack) {
         boolean any = false;
-        for (LinkExtBlockEntity e : extensions) {
+        for (LinkExtPart e : extensions) {
             if (!e.isItemFilter())
                 continue;
             any = true;
@@ -78,7 +78,7 @@ public final class LinkExt {
     /** The address filters: the order's address has to pass one of them. */
     public boolean addressAllows(String address) {
         boolean any = false;
-        for (LinkExtBlockEntity e : extensions) {
+        for (LinkExtPart e : extensions) {
             if (!e.isAddressFilter())
                 continue;
             any = true;
@@ -90,7 +90,7 @@ public final class LinkExt {
 
     public int reserve() {
         int best = 0;
-        for (LinkExtBlockEntity e : extensions)
+        for (LinkExtPart e : extensions)
             best = Math.max(best, e.reserve());
         return best;
     }
@@ -98,7 +98,7 @@ public final class LinkExt {
     /** Items the quotas still allow in this minute ({@link Integer#MAX_VALUE} without a quota). */
     public int quotaLeft() {
         int left = Integer.MAX_VALUE;
-        for (LinkExtBlockEntity e : extensions)
+        for (LinkExtPart e : extensions)
             left = Math.min(left, e.quotaLeft());
         return left;
     }
@@ -140,7 +140,7 @@ public final class LinkExt {
         int toWithdraw = Math.min(amount, available(inStock));
         if (toWithdraw <= 0)
             return null;
-        for (LinkExtBlockEntity e : extensions)
+        for (LinkExtPart e : extensions)
             e.sent(stack, toWithdraw);
         return Pair.of(packager, PackagingRequest.create(stack, toWithdraw, address, linkIndex, finalLink, 0, orderId, context));
     }
