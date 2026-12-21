@@ -46,6 +46,10 @@ public final class BoosterAdvancements {
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> BLOOM =
         TRIGGERS.register("booster_bloom", PlayerTrigger::new);
 
+    /** {@code booster/bay}: a Booster Bay near the player topped up a machine. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> BAY =
+        TRIGGERS.register("booster_bay", PlayerTrigger::new);
+
     /** Awards the advancement of a signature grade that a Booster Injector has just given a machine. */
     public static void granted(ServerPlayer player, BuffGrade grade) {
         if (grade.channel() == BuffChannel.HYPER)

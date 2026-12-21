@@ -20,10 +20,12 @@ import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachmentB
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachments;
 import com.more_recipes.even_more_recipes.maintenance.attachment.CompressedBuffAttachmentBlock;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.stress.BlockStressValues;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -82,6 +84,20 @@ public final class Boosters {
     public static final DeferredHolder<DisplaySource, AfterburnerDisplaySource> AFTERBURNER_SOURCE =
         BuffAttachments.DISPLAY_SOURCES.register("afterburner", AfterburnerDisplaySource::new);
 
+    // ---- Chat 4: Booster Bay ----------------------------------------------------------------------------------------------
+
+    /** Stress impact (SU per RPM). */
+    public static final double BOOSTER_BAY_IMPACT = 16;
+    public static final DeferredBlock<BoosterBayBlock> BOOSTER_BAY = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "booster_bay", BoosterBayBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+            .mapColor(MapColor.COLOR_LIGHT_BLUE).noOcclusion());
+    public static final DeferredItem<BlockItem> BOOSTER_BAY_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(BOOSTER_BAY);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoosterBayBlockEntity>> BOOSTER_BAY_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("booster_bay", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new BoosterBayBlockEntity(Boosters.BOOSTER_BAY_BE.get(), pos, state), BOOSTER_BAY.get()).build(null));
+    public static final DeferredHolder<DisplaySource, BoosterBayDisplaySource> BOOSTER_BAY_SOURCE =
+        BuffAttachments.DISPLAY_SOURCES.register("booster_bay", BoosterBayDisplaySource::new);
+
     public static final int BOOSTER_CELL_CAPACITY = 4000;
     public static final DeferredItem<OilCanItem> BOOSTER_CELL = CreateEvenMoreRecipes.ITEMS.registerItem("booster_cell",
         props -> new OilCanItem(props.stacksTo(1), BOOSTER_CELL_CAPACITY, false, true));
@@ -130,6 +146,8 @@ public final class Boosters {
         fluid(Fluids2.ROCKET_KEROSENE, BuffGrades.ROCKET_KEROSENE);
         fluid(Fluids2.HYPERGOLIC_FUEL, BuffGrades.HYPERGOLIC_FUEL);
         DisplaySource.BY_BLOCK.add(AFTERBURNER.get(), AFTERBURNER_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(BOOSTER_BAY.get(), BOOSTER_BAY_SOURCE.get());
+        BlockStressValues.IMPACTS.register(BOOSTER_BAY.get(), () -> BOOSTER_BAY_IMPACT);
         DisplaySource.BY_BLOCK.add(BOOSTER_INJECTOR.get(), BuffAttachments.DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPRESSED_BOOSTER_INJECTOR.get(), BuffAttachments.DISPLAY_SOURCE.get());
     }
@@ -149,6 +167,10 @@ public final class Boosters {
             BOOSTER_INJECTOR_BE, COMPRESSED_BOOSTER_INJECTOR_BE))
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type.get(), (be, side) -> be.fluidHandler(side));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AFTERBURNER_BE.get(), (be, side) -> be.fluidHandler());
+        // Every face but the two shaft ends.
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOOSTER_BAY_BE.get(),
+            (be, side) -> side != null && side.getAxis() == be.getBlockState().getValue(BoosterBayBlock.AXIS)
+                ? null : be.fluidHandler());
         event.registerItem(Capabilities.FluidHandler.ITEM,
             (stack, ctx) -> new OilCanItem.CanHandler(stack, BOOSTER_CELL_CAPACITY, true), BOOSTER_CELL);
     }
@@ -159,6 +181,7 @@ public final class Boosters {
         items.add(COMPRESSED_BOOSTER_INJECTOR_ITEM.toStack());
         items.add(AFTERBURNER_ITEM.toStack());
         items.add(BOOSTER_CELL.toStack());
+        items.add(BOOSTER_BAY_ITEM.toStack());
         return items;
     }
 }
