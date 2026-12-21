@@ -86,6 +86,10 @@ public final class Trolleys {
     public static final int PULSE = 8;
     /** Ticks a Fill Detector keeps the reading of the trolley that passed on its comparator output. */
     public static final int FILL_HOLD = 20;
+    /** Merge Gate: ticks a trolley from the side that just passed waits for one from the other side. */
+    public static final int MERGE_WAIT = 30;
+    /** Line Monitor: ticks between two readings of the line. */
+    public static final int MONITOR_REFRESH = 10;
 
     private static BlockBehaviour.Properties props(MapColor colour, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(colour).sound(sound).strength(2.0f, 6.0f).noOcclusion()
@@ -132,6 +136,16 @@ public final class Trolleys {
 
     public static final DeferredBlock<RailControlBlock> FILL_DETECTOR = BLOCKS.registerBlock("fill_detector",
         props -> new RailControlBlock(props, ControlKind.FILL), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RailControlBlock> MERGE_GATE = BLOCKS.registerBlock("merge_gate",
+        props -> new RailControlBlock(props, ControlKind.MERGE), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RailControlBlock> CARGO_DETECTOR = BLOCKS.registerBlock("cargo_detector",
+        props -> new RailControlBlock(props, ControlKind.CARGO), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RailControlBlock> LINE_MONITOR = BLOCKS.registerBlock("line_monitor",
+        props -> new RailControlBlock(props, ControlKind.MONITOR), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<OverflowSwitchBlock> OVERFLOW_SWITCH =
+        BLOCKS.registerBlock("overflow_switch", OverflowSwitchBlock::new, props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RatioSwitchBlock> RATIO_SWITCH =
+        BLOCKS.registerBlock("ratio_switch", RatioSwitchBlock::new, props(MapColor.COLOR_GRAY, SoundType.COPPER));
     public static final DeferredBlock<FilteredStationBlock> FILTERED = BLOCKS.registerBlock("filtered_station",
         FilteredStationBlock::new, props(MapColor.COLOR_YELLOW, SoundType.COPPER));
     public static final DeferredBlock<TierStationBlock> BRONZE_STATION = BLOCKS.registerBlock("bronze_loading_station",
@@ -187,6 +201,11 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> COPIER_ITEM = ITEMS.registerSimpleBlockItem(COPIER);
     public static final DeferredItem<BlockItem> BELL_ITEM = ITEMS.registerSimpleBlockItem(BELL);
     public static final DeferredItem<BlockItem> FILL_DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(FILL_DETECTOR);
+    public static final DeferredItem<BlockItem> MERGE_GATE_ITEM = ITEMS.registerSimpleBlockItem(MERGE_GATE);
+    public static final DeferredItem<BlockItem> CARGO_DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(CARGO_DETECTOR);
+    public static final DeferredItem<BlockItem> LINE_MONITOR_ITEM = ITEMS.registerSimpleBlockItem(LINE_MONITOR);
+    public static final DeferredItem<BlockItem> OVERFLOW_SWITCH_ITEM = ITEMS.registerSimpleBlockItem(OVERFLOW_SWITCH);
+    public static final DeferredItem<BlockItem> RATIO_SWITCH_ITEM = ITEMS.registerSimpleBlockItem(RATIO_SWITCH);
     public static final DeferredItem<BlockItem> FILTERED_ITEM = ITEMS.registerSimpleBlockItem(FILTERED);
     public static final DeferredItem<BlockItem> BRONZE_STATION_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_STATION);
     public static final DeferredItem<BlockItem> STEEL_STATION_ITEM = ITEMS.registerSimpleBlockItem(STEEL_STATION);
@@ -253,7 +272,7 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailControlBlockEntity>> CONTROL_BE =
         BLOCK_ENTITY_TYPES.register("rail_control", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailControlBlockEntity(Trolleys.CONTROL_BE.get(), pos, state), SIGNAL.get(), BOOSTER.get(),
-            BRAKE.get(), DETECTOR.get(), FILL_DETECTOR.get()).build(null));
+            BRAKE.get(), DETECTOR.get(), FILL_DETECTOR.get(), MERGE_GATE.get(), CARGO_DETECTOR.get(), LINE_MONITOR.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaypointPostBlockEntity>> WAYPOINT_BE =
         BLOCK_ENTITY_TYPES.register("waypoint_post", () -> BlockEntityType.Builder.of(
@@ -283,6 +302,13 @@ public final class Trolleys {
         BLOCK_ENTITY_TYPES.register("transshipment_dock", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TransshipmentDockBlockEntity(Trolleys.DOCK_BE.get(), pos, state), DOCK.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OverflowSwitchBlockEntity>> OVERFLOW_BE =
+        BLOCK_ENTITY_TYPES.register("overflow_switch", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new OverflowSwitchBlockEntity(Trolleys.OVERFLOW_BE.get(), pos, state), OVERFLOW_SWITCH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RatioSwitchBlockEntity>> RATIO_BE =
+        BLOCK_ENTITY_TYPES.register("ratio_switch", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new RatioSwitchBlockEntity(Trolleys.RATIO_BE.get(), pos, state), RATIO_SWITCH.get()).build(null));
+
     public static final DeferredHolder<DisplaySource, RouteDisplaySource> ROUTE_SOURCE =
         Logistics2.DISPLAY_SOURCES.register("route", RouteDisplaySource::new);
     public static final DeferredHolder<DisplaySource, TrolleyDisplaySource> DISPLAY_SOURCE =
@@ -303,7 +329,7 @@ public final class Trolleys {
         DisplaySource.BY_BLOCK.add(STATION.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ADDRESSED.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_STOP.get(), DISPLAY_SOURCE.get());
-        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK))
+        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
             FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK))
@@ -318,7 +344,8 @@ public final class Trolleys {
             BEARING_UPGRADE, RACK_UPGRADE, LOCK_UPGRADE, YARD_ITEM, ROUTE_CARD, WAYPOINT_ITEM, TIMETABLE_ITEM, CALL_BUTTON_ITEM,
             TrolleyDecor.GANTRY_SUPPORT_ITEM, TrolleyDecor.PLATFORM_CANOPY_ITEM, TrolleyDecor.STATION_SIGN_ITEM,
             TrolleyDecor.HANGING_LANTERN_ITEM, PAINTER_ITEM, SORTER_ITEM, COPIER_ITEM, BELL_ITEM, FILTERED_ITEM, DOCK_ITEM,
-            BRONZE_STATION_ITEM, STEEL_STATION_ITEM, TITANIUM_STATION_ITEM, HANGAR_ITEM, FILL_DETECTOR_ITEM);
+            BRONZE_STATION_ITEM, STEEL_STATION_ITEM, TITANIUM_STATION_ITEM, HANGAR_ITEM, FILL_DETECTOR_ITEM, OVERFLOW_SWITCH_ITEM, RATIO_SWITCH_ITEM, MERGE_GATE_ITEM, CARGO_DETECTOR_ITEM,
+            LINE_MONITOR_ITEM);
     }
 
     /** Every trolley kind (the client tints them with the trolley's paint). */

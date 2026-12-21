@@ -122,8 +122,10 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
     protected void landed() {
         clearReservation();
         PneumaticNetwork network = networkIfValid();
-        if (network != null)
+        if (network != null) {
             network.addFlight(-1);
+            network.recordArrival(level.getGameTime());
+        }
         if (level != null && !level.isClientSide)
             StationBellBlock.ringAround(level, worldPosition);
     }
