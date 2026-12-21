@@ -18,6 +18,36 @@ When planning an update that looks pretty big (many features, several systems, o
   - one `haiku` agent for bulk asset JSON (blockstates, models, loot, tags, lang) copied from named siblings with exact ids, and recipe JSON whose every value the brief lists; it runs `check_assets.py` (+ `./gradlew compileJava` if it touched Java). Never generated files, balance or mixins.
   - one or two `sonnet` agents for independent Java chunks (BEs, renderers, Flywheel visuals, JEI, Ponder) or generator scripts, briefed with the guide file, line ranges and the cross-system rules that apply.
   - The main agent keeps mixins, cross-system work and balance, and reviews results (build, `check_all.py`, client-log grep).
+  - **Every brief ends with the batching block** from "Batching block for subagent briefs" below, pasted verbatim (fill in the orientation names for the task).
 - **Worktrees:** one per larger multi-file feature branch (tell the user); create it with `git worktree add -q ../<name> -b <name>` (`-q` matters: the progress line is one `\r`-separated blob, `| tail` does not shorten it, and it cost ~1-2k tokens each time); small tasks on the current branch. A subagent gets its own worktree only when running in parallel with another editing agent; then each registers in its own holder/client class with one-line hooks in shared files and writes its lang keys as one contiguous block. Delete worktrees once merged.
 - While subagents run, one status line when one finishes is enough.
 - **When a task is finished** (build and checks pass): commit it, merge it into `main` (if it was on a branch or worktree), and delete the worktree and branch that are no longer needed. Only remove worktrees and branches you created; leave other tools' worktrees alone. The merge goes through `tools/finish_merge.sh <branch> "<message>"` (lock, sync check, `--no-ff` merge, push, cleanup): the main checkout is shared by all concurrent chats and must never sit in a half-finished merge (conflicts, re-checks and version bumps are done in the worktree; exit code 5 means `main` moved, so `git merge main` in the worktree and retry).
+
+## Batching block for subagent briefs
+Measured 2026-12-21 on one Sonnet build task (the Millwright brief, 5 runs): with this block a subagent made **27 requests** (twice: 14.8% multi-call, 3.3-3.5M tokens, $1.37-1.51); without it, or with four mild tips instead, **46-55 requests** (3.6-6.1% multi-call, 6.0-7.5M tokens, $1.69-1.79). The CLAUDE.md "Batch calls" line and the hook alone do not change it, and soft wording does nothing: keep the block forceful. Cost falls less than tokens (11-23%) because cache writes and output stay flat. Paste it after the task part of the brief:
+
+```markdown
+## MANDATORY: batch your tool calls. This is the most important rule of this task.
+
+**This task is being measured on how many model requests you make.** Every tool call you make is a separate model request, and every request re-sends your ENTIRE context (well over 100k tokens a few steps in). The cost of this task is driven almost entirely by the NUMBER OF REQUESTS, not by how much you write or think. A run that makes 60 requests costs roughly twice as much as one that makes 30, for the same code. **Unbatched calls are the single biggest waste you can commit here. Treat every message that contains only one tool call as a failure that needs a reason.**
+
+**Before EVERY message, you MUST run this checklist in your head:**
+1. What will I need after this step? List the next 2-3 steps.
+2. Which of those calls do NOT depend on the result of this one? -> They go in THIS message. All of them.
+3. Am I about to send exactly one call? Then I must be able to name the specific output it produces that the next call needs. If I cannot, I am wasting a request: add the other calls.
+
+**Only split calls across messages when a later call literally cannot be written without an earlier call's output** (you must Read before you Edit; you must see a compile error before fixing it). "It feels tidier one at a time" is NOT a reason. "I'll check this first just in case" is NOT a reason. Guess ahead: if a Read turns out unnecessary, it costs far less than an extra request.
+
+**Required patterns (follow every one, every time):**
+- **Orientation: ONE message, many calls.** Start with one `python3 tools/ctx.py <all names> --head <guide> --section guide=Title,Title --class X` AND, in that same message, every Read and `create_src.py` lookup you already know you need (<NAME THE CREATE CLASSES, SIBLING BLOCKS, RECIPE TYPES AND JEI CATEGORIES FOR THIS TASK>, the registration file outline). Aim for 4-8 calls in your first message.
+- **Lookups take many names.** `ctx.py`, `reg_find.py`, `lang_find.py`, `java_outline.py`, `create_src.py`, `guide_section.py` all accept several names/titles. One call with five names. NEVER five calls.
+- **NEVER grep then read.** `python3 tools/grep_ctx.py REGEX PATH -C N` gives the match and its context in one call.
+- **Write ALL the files of a feature in ONE message.** Every new class, blockstate, block model, item model, loot table, recipe and guide file of a feature goes out in a single message with many Write calls (10-15 Writes in one message is normal and expected). Better still, write ALL features' data files in one or two messages. Writing files one per message is the worst thing you can do here.
+- **ALL Edits in ONE message.** Registration (`CreateEvenMoreRecipes.java`), client setup, JEI plugin, mixin json, tags: read them all in one message, then send every Edit together in the next.
+- **Chain every related shell step in ONE Bash call** with `&&`/`;`: all `lang_add.py` keys in one call, followed by `tag_add.py`, `gen_guide_toc.py` and `check_all.py --fast --changed --no-warn`. Git: `git add -A && git commit -m ... && git log --oneline -1`, never three calls.
+- **Checks in ONE call.** While iterating: `python3 tools/build_quiet.py && python3 tools/check_all.py --fast --changed --no-warn`. At the end: `python3 tools/precommit.py --check --boot ; python3 tools/check_boot.py --sable` in ONE call.
+- **On failure: fix EVERYTHING at once.** Read all the errors, send all the fixes in one message, rebuild once. Never fix one error, rebuild, fix the next.
+- Do not poll or wait in separate calls; run long commands in the foreground with a generous timeout.
+
+**Target: at least half of your messages contain two or more tool calls, and the whole task in about 25 requests or fewer.** Plan two or three steps ahead every single time. Before you send each message, look at it again: if it has one call, ask whether anything else could go with it. Almost always, something can.
+```
