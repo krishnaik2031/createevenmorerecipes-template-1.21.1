@@ -22,10 +22,23 @@ TREE = [
     ("lab_diamond", "lab_rough_diamond", "cvd_reactor", "Made, Not Mined", "Grow a Lab Rough Diamond", "goal"),
     ("flawless_lab_diamond", "flawless_lab_rough_diamond", "lab_diamond", "Without a Flaw",
      "Grow a Flawless Lab Rough Diamond", "challenge"),
+    # Chat 2: New Gems
+    ("kaolin", "kaolin", "root", "White Clay", "Mill Kaolin from a Clay Ball", "task"),
+    ("alumina", "alumina", "kaolin", "Calcined", "Make Alumina: leach Kaolin into Aluminium Hydroxide and blast it", "task"),
+    ("verneuil_furnace", "verneuil_furnace", "alumina", "Flame On", "Build a Verneuil Furnace", "task"),
+    ("lab_ruby", "lab_rough_ruby", "verneuil_furnace", "Pigeon's Blood", "Grow a Lab Rough Ruby", "goal"),
+    ("lab_sapphire", "lab_rough_sapphire", "verneuil_furnace", "Corundum Blue", "Grow a Lab Rough Sapphire", "goal"),
+    ("lab_topaz", "lab_rough_topaz", "alumina", "Imperial", "Grow a Lab Rough Topaz in the Autoclave", "goal"),
+    ("lab_peridot", "lab_rough_peridot", "root", "Olive Green", "Grow a Lab Rough Peridot in the Autoclave", "goal"),
+    ("lab_opal", "lab_rough_opal", "root", "Play of Colour", "Gel a Lab Rough Opal in the Autoclave", "goal"),
+    ("flawless_ruby", "flawless_lab_rough_ruby", "lab_ruby", "Flawless Red", "Grow a Flawless Lab Rough Ruby", "challenge"),
+    ("gem_collector", "opal", "lab_opal", "Gem Cabinet", "Polish a Ruby, a Sapphire, a Topaz, a Peridot and an Opal", "challenge"),
 ]
 
+GEMS = ("ruby", "sapphire", "topaz", "peridot", "opal")
 ROOT_ITEMS = ["graphite", "graphite_block", "industrial_diamond_grit", "diamond_seed_plate", "lab_rough_diamond",
-              "flawless_lab_rough_diamond", "diamond_sandpaper", "hpht_press", "cvd_reactor"]
+              "flawless_lab_rough_diamond", "diamond_sandpaper", "hpht_press", "cvd_reactor", "kaolin", "aluminium_hydroxide",
+              "alumina", "verneuil_furnace"] + [p + g for g in GEMS for p in ("lab_rough_", "flawless_lab_rough_", "")]
 
 
 def wj(path, data):
@@ -57,9 +70,20 @@ def main():
     lang[f"advancements.{MOD}.gemworks.root.title"] = "Gemworks"
     lang[f"advancements.{MOD}.gemworks.root.description"] = "Get your hands on anything from the lab-grown gem line"
     for key, icon, parent, title, desc, frame in TREE:
-        wj(A / f"{key}.json", adv(icon, key, parent, frame, [icon]))
+        data = adv(icon, key, parent, frame, [icon])
+        if key == "gem_collector":   # needs all five polished gems at once in the inventory over time
+            data["criteria"] = {g: {"trigger": "minecraft:inventory_changed",
+                                    "conditions": {"items": [{"items": [f"{MOD}:{g}"]}]}} for g in GEMS}
+            data["requirements"] = [[g] for g in GEMS]
+        wj(A / f"{key}.json", data)
         lang[f"advancements.{MOD}.gemworks.{key}.title"] = title
         lang[f"advancements.{MOD}.gemworks.{key}.description"] = desc
+    # Common tags for the new gems (other mods' recipes and ours read these; the roughs have none on purpose).
+    C = ROOT / "src/main/resources/data/c/tags"
+    for g in GEMS:
+        wj(C / f"item/gems/{g}.json", {"values": [f"{MOD}:{g}"]})
+        wj(C / f"item/storage_blocks/{g}.json", {"values": [f"{MOD}:{g}_block"]})
+        wj(C / f"block/storage_blocks/{g}.json", {"values": [f"{MOD}:{g}_block"]})
     wj(D / "tags/item/gemworks_items.json", {"values": [f"{MOD}:{i}" for i in ROOT_ITEMS]})
     subprocess.run([sys.executable, str(ROOT / "tools/lang_add.py"), "-f", "-"], input=json.dumps(lang).encode(),
                    cwd=ROOT, check=True)

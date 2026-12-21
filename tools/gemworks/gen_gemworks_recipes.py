@@ -23,7 +23,8 @@ import gemworks_table as T  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 RECIPES = ROOT / "src/main/resources/data/createevenmorerecipes/recipe"
 MOD = T.MOD
-DIRS = ("compacting", "mixing", "crafting", "hpht_pressing", "cvd_growing", "sandpaper_polishing")
+DIRS = ("compacting", "mixing", "crafting", "hpht_pressing", "cvd_growing", "sandpaper_polishing",
+        "milling", "blasting", "flame_fusion", "autoclaving")
 
 
 def item(name):
@@ -107,6 +108,8 @@ def build():
            "ingredients": [item("create:sand_paper"), item("minecraft:paper")] + repeated(item("industrial_diamond_grit"), T.SANDPAPER_GRIT),
            "result": {"count": 1, "id": MOD + ":diamond_sandpaper"}})
 
+    build_new_gems()
+
     # ---- Machines ------------------------------------------------------------------------------------------------
     write("crafting/gemworks/hpht_press.json",
           shaped(["SMS", "SPS", "SCS"], {"S": {"tag": MOD + ":gated/plates/steel"}, "M": item("thermal_mechanism"),
@@ -116,6 +119,75 @@ def build():
           shaped(["TMT", "GCG", "TET"], {"T": {"tag": MOD + ":gated/plates/titanium"}, "M": item("chemical_mechanism"),
                                          "G": {"tag": "c:glass_blocks"}, "C": item("create:fluid_tank"),
                                          "E": item("create:electron_tube")}, MOD + ":cvd_reactor"))
+
+
+def build_new_gems():
+    """Chat 2: the alumina line, the dopants, the Verneuil Furnace and Autoclave growth, polishing and storage blocks."""
+    # Alumina line: Clay Ball -> Kaolin (millstone) -> acid leach (heated Mixer) -> Aluminium Hydroxide -> blast -> Alumina.
+    write("milling/gemworks/kaolin.json",
+          {"type": "create:milling", "ingredients": [item("minecraft:clay_ball")], "processing_time": T.KAOLIN_MILL_TIME,
+           "results": [result("kaolin")]})
+    write("mixing/gemworks/aluminium_hydroxide.json",
+          {"type": "create:mixing", "heat_requirement": "heated",
+           "ingredients": repeated(item("kaolin"), T.LEACH_KAOLIN) + [fluid("hydrochloric_acid", T.LEACH_ACID_MB),
+                                                                       fluid("lye", T.LEACH_LYE_MB)],
+           "results": [result("aluminium_hydroxide", T.LEACH_OUT)]})
+    write("blasting/gemworks/alumina.json",
+          {"type": "minecraft:blasting", "category": "misc", "cookingtime": T.CALCINE_TIME, "experience": 0.1,
+           "ingredient": item("aluminium_hydroxide"), "result": {"id": MOD + ":alumina"}})
+    write("mixing/gemworks/fluorosilicate_solution.json",
+          {"type": "create:mixing",
+           "ingredients": [fluid("silica_sol", T.FLUOROSILICATE_SILICA_MB), fluid("hydrofluoric_acid", T.FLUOROSILICATE_HF_MB)],
+           "results": [{"id": MOD + ":fluorosilicate_solution", "amount": T.FLUOROSILICATE_SILICA_MB + T.FLUOROSILICATE_HF_MB}]})
+
+    # Dopants: non-metal ingredients only.
+    for gem, parts, out in T.DOPANTS:
+        ingredients = []
+        for name, count in parts:
+            ingredients += repeated(item(name), count)
+        write("mixing/gemworks/%s_dopant.json" % gem,
+              {"type": "create:mixing", "ingredients": ingredients, "results": [result(gem + "_dopant", out)]})
+
+    # Growth. Ruby and sapphire: Verneuil Furnace (flame fusion, Ultra heat).
+    for gem in ("ruby", "sapphire"):
+        write("flame_fusion/gemworks/%s.json" % gem,
+              {"type": MOD + ":flame_fusion", "ultra": True, "processing_time": T.VERNEUIL_TIME,
+               "ingredients": repeated(item("alumina"), T.VERNEUIL_ALUMINA) + [item(gem + "_dopant")],
+               "results": [result("lab_rough_" + gem), result("flawless_lab_rough_" + gem, chance=T.VERNEUIL_FLAWLESS_CHANCE)]})
+    # Topaz, peridot, opal: hydrothermal growth in the existing Autoclave.
+    write("autoclaving/gemworks/topaz.json",
+          {"type": MOD + ":autoclaving", "ultra": True, "processing_time": T.TOPAZ_TIME,
+           "ingredients": repeated(item("alumina"), T.TOPAZ_ALUMINA) + [item("topaz_dopant"),
+                                                                         fluid("fluorosilicate_solution", T.TOPAZ_SOLUTION_MB)],
+           "results": [result("lab_rough_topaz"), result("flawless_lab_rough_topaz", chance=T.TOPAZ_FLAWLESS_CHANCE)]})
+    write("autoclaving/gemworks/peridot.json",
+          {"type": MOD + ":autoclaving", "heat_requirement": "superheated", "processing_time": T.PERIDOT_TIME,
+           "ingredients": repeated(item("minecraft:sand"), T.PERIDOT_SAND) + [item("peridot_dopant"),
+                                                                              fluid("nether_brine", T.PERIDOT_BRINE_MB)],
+           "results": [result("lab_rough_peridot"), result("flawless_lab_rough_peridot", chance=T.PERIDOT_FLAWLESS_CHANCE)]})
+    write("autoclaving/gemworks/opal.json",
+          {"type": MOD + ":autoclaving", "heat_requirement": "heated", "processing_time": T.OPAL_TIME,
+           "ingredients": repeated(item("minecraft:prismarine_shard"), T.OPAL_SHARDS) + [fluid("silica_sol", T.OPAL_SOL_MB)],
+           "results": [result("lab_rough_opal"), result("flawless_lab_rough_opal", chance=T.OPAL_FLAWLESS_CHANCE)]})
+
+    for gem in T.GEMS:
+        write("sandpaper_polishing/gemworks/lab_rough_%s.json" % gem,
+              {"type": "create:sandpaper_polishing", "ingredients": [item("lab_rough_" + gem)],
+               "results": [result(gem, T.GEM_FROM_ROUGH)]})
+        write("sandpaper_polishing/gemworks/flawless_lab_rough_%s.json" % gem,
+              {"type": "create:sandpaper_polishing", "ingredients": [item("flawless_lab_rough_" + gem)],
+               "results": [result(gem, T.GEM_FROM_FLAWLESS)]})
+        write("crafting/gemworks/%s_block.json" % gem,
+              {"type": "minecraft:crafting_shapeless", "category": "building",
+               "ingredients": repeated(item(gem), 9), "result": {"count": 1, "id": "%s:%s_block" % (MOD, gem)}})
+        write("crafting/gemworks/%s_from_block.json" % gem,
+              {"type": "minecraft:crafting_shapeless", "category": "misc",
+               "ingredients": [item(gem + "_block")], "result": {"count": 9, "id": "%s:%s" % (MOD, gem)}})
+
+    write("crafting/gemworks/verneuil_furnace.json",
+          shaped(["SMS", "SFS", "SCS"], {"S": {"tag": MOD + ":gated/plates/steel"}, "M": item("chemical_mechanism"),
+                                         "F": item("minecraft:blast_furnace"), "C": item("create:brass_casing")},
+                 MOD + ":verneuil_furnace"))
 
 
 def results_of(data):
@@ -154,8 +226,16 @@ def ingredients_of(data):
 def check():
     lab = {MOD + ":" + i for i in T.LAB_ITEMS}
     lab_rough = {MOD + ":lab_rough_diamond", MOD + ":flawless_lab_rough_diamond"}
-    gems = lab_rough | {"minecraft:diamond", MOD + ":rough_diamond", MOD + ":flawless_rough_diamond"}
+    new_gems = set()
+    for g in T.GEMS:
+        lab_rough |= {MOD + ":lab_rough_" + g, MOD + ":flawless_lab_rough_" + g}
+        new_gems |= {MOD + ":" + g, MOD + ":" + g + "_block"}
+    gems = lab_rough | new_gems | {"minecraft:diamond", MOD + ":rough_diamond", MOD + ":flawless_rough_diamond"}
     grit_like = {MOD + ":graphite", MOD + ":graphite_block", MOD + ":industrial_diamond_grit", MOD + ":diamond_seed_plate"}
+    # The alumina line and the dopants are feed, never a product of a gem.
+    grit_like |= {MOD + ":" + i for i in ("kaolin", "aluminium_hydroxide", "alumina")} | {MOD + ":%s_dopant" % g for g in T.DOPANT_GEMS}
+    alumina_consumers = {MOD + ":alumina": T.ALUMINA_CONSUMERS, MOD + ":aluminium_hydroxide": ("minecraft:blasting",),
+                         MOD + ":kaolin": ("create:mixing",)}
     metal_words = ("nugget", "ingot", "_dust", "dust_", "concentrate", "crystal")
     errors = []
     for path in sorted(RECIPES.rglob("*.json")):
@@ -169,6 +249,11 @@ def check():
                 errors.append("%s: makes the lab item %s outside a gemworks/ directory" % (rel, r))
         if ing & lab_rough and data.get("type") not in T.LAB_ROUGH_CONSUMERS:
             errors.append("%s: type %s consumes a lab rough gem" % (rel, data.get("type")))
+        for feed, allowed in alumina_consumers.items():
+            if feed in ing and data.get("type") not in allowed and not rel.startswith("crafting/"):
+                errors.append("%s: type %s consumes %s (allowed: %s)" % (rel, data.get("type"), feed, ", ".join(allowed)))
+            if feed in ing and rel.startswith("crafting/") and not mine:
+                errors.append("%s: a crafting recipe outside gemworks/ consumes %s" % (rel, feed))
         if ing & gems and set(res) & grit_like:
             errors.append("%s: turns a gem back into graphite, grit or a seed plate" % rel)
         if mine:

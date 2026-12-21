@@ -36,6 +36,7 @@ public final class GemworksClient {
 
     public static final PartialModel HPHT_STUB = SpinningPartRenderer.partial("hpht_press/stub");
     public static final PartialModel CVD_STUB = SpinningPartRenderer.partial("cvd_reactor/stub");
+    public static final PartialModel VERNEUIL_STUB = SpinningPartRenderer.partial("verneuil_furnace/stub");
 
     /** The CVD vessel's inside, in blocks: the gas fills it from the floor, the plate floats in its middle. */
     private static final float FLOOR = 3 / 16f;
@@ -53,16 +54,19 @@ public final class GemworksClient {
 
     private static void registerFluids(RegisterClientExtensionsEvent event) {
         OreProcessingClient.registerTinted(event, Gemworks.CVD_FEED_GAS);
+        OreProcessingClient.registerTinted(event, Gemworks.FLUOROSILICATE_SOLUTION);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Gemworks.HPHT_PRESS.type().get(), context -> new Renderer<>(context, HPHT_STUB));
         event.registerBlockEntityRenderer(Gemworks.CVD_REACTOR.type().get(), context -> new Renderer<>(context, CVD_STUB));
+        event.registerBlockEntityRenderer(Gemworks.VERNEUIL_FURNACE.type().get(), context -> new Renderer<>(context, VERNEUIL_STUB));
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         visual(Gemworks.HPHT_PRESS.type().get(), HPHT_STUB);
         visual(Gemworks.CVD_REACTOR.type().get(), CVD_STUB);
+        visual(Gemworks.VERNEUIL_FURNACE.type().get(), VERNEUIL_STUB);
     }
 
     private static <BE extends GemMachineBlockEntity<?>> void visual(BlockEntityType<BE> type, PartialModel part) {
