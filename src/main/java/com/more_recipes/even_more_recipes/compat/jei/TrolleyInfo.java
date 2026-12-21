@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.trolley.TrolleyDecor;
+import com.more_recipes.even_more_recipes.trolley.TrolleyPlatforms;
 import com.more_recipes.even_more_recipes.trolley.Trolleys;
 
 import mezz.jei.api.constants.VanillaTypes;
@@ -67,6 +68,14 @@ public final class TrolleyInfo {
         add(reg, Trolleys.MERGE_GATE_ITEM.get(), "merge_gate");
         add(reg, Trolleys.CARGO_DETECTOR_ITEM.get(), "cargo_detector");
         add(reg, Trolleys.LINE_MONITOR_ITEM.get(), "line_monitor");
+        add(reg, Trolleys.FLUID_DETECTOR_ITEM.get(), "fluid_detector");
+        add(reg, Trolleys.COMPRESSED_RAIL_ITEM.get(), "compressed_overhead_rail");
+        add(reg, TrolleyPlatforms.FLOOR_ITEM.get(), "platform_floor");
+        add(reg, TrolleyPlatforms.EDGE_ITEM.get(), "platform_edge");
+        add(reg, TrolleyPlatforms.RAILING_ITEM.get(), "platform_railing");
+        add(reg, Trolleys.RAIL_COVER_ITEM.get(), "rail_cover");
+        add(reg, Trolleys.WALL_HATCH_ITEM.get(), "wall_hatch");
+        add(reg, Trolleys.DISPLAY_STAND_ITEM.get(), "trolley_display_stand");
         add(reg, TrolleyDecor.GANTRY_SUPPORT_ITEM.get(), "gantry_support");
         add(reg, TrolleyDecor.PLATFORM_CANOPY_ITEM.get(), "platform_canopy");
         add(reg, TrolleyDecor.STATION_SIGN_ITEM.get(), "station_sign");
