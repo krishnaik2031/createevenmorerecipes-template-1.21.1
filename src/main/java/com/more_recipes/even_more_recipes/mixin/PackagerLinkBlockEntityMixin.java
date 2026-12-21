@@ -6,10 +6,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 import com.more_recipes.even_more_recipes.logext.link.LinkExt;
 import com.more_recipes.even_more_recipes.logext.link.LinkExtHolder;
+import com.more_recipes.even_more_recipes.postal.link.LinkLabelHolder;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.logistics.packager.IdentifiedInventory;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
@@ -18,15 +23,57 @@ import com.simibubi.create.content.logistics.packagerLink.PackagerLinkBlockEntit
 import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 
 import net.createmod.catnip.data.Pair;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * Hook of the Stock Link Logistics Extensions: the link keeps the extensions on it ({@link LinkExtHolder}), and while there
  * are any, what it offers (summary) and what it answers a request with go through {@link LinkExt}. Priority and Reserve Links
- * reuse this block entity type, so they are covered too.
+ * reuse this block entity type, so they are covered too. Vanilla+ Logistics adds the Link Tag label ({@link LinkLabelHolder}):
+ * saved and synced with the link (TAIL of {@code write} / {@code read}) and shown in goggles (only while it has a label).
  */
 @Mixin(PackagerLinkBlockEntity.class)
-public abstract class PackagerLinkBlockEntityMixin implements LinkExtHolder {
+public abstract class PackagerLinkBlockEntityMixin implements LinkExtHolder, LinkLabelHolder, IHaveGoggleInformation {
+
+    @Unique
+    private @Nullable String createevenmorerecipes$label;
+
+    @Override
+    public @Nullable String postal$label() {
+        return createevenmorerecipes$label;
+    }
+
+    @Override
+    public void postal$setLabel(@Nullable String label) {
+        createevenmorerecipes$label = label == null || label.isBlank() ? null
+            : label.length() > MAX_LENGTH ? label.substring(0, MAX_LENGTH) : label;
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        if (createevenmorerecipes$label == null)
+            return false;
+        tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.postal.link_tag.goggles"))
+            .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    ").append(Component.literal(createevenmorerecipes$label)).withStyle(ChatFormatting.GOLD));
+        return true;
+    }
+
+    @Inject(method = "write", at = @At("TAIL"), remap = false)
+    private void createevenmorerecipes$writeLabel(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket,
+                                                  CallbackInfo ci) {
+        if (createevenmorerecipes$label != null)
+            tag.putString("CemrLinkLabel", createevenmorerecipes$label);
+    }
+
+    @Inject(method = "read", at = @At("TAIL"), remap = false)
+    private void createevenmorerecipes$readLabel(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket,
+                                                 CallbackInfo ci) {
+        postal$setLabel(tag.contains("CemrLinkLabel") ? tag.getString("CemrLinkLabel") : null);
+    }
 
     @Unique
     private LinkExt createevenmorerecipes$ext;

@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 /**
  * JEI info pages of Vanilla+ Logistics ({@code createevenmorerecipes.info.postal.*}). The numbers in that text (bag sizes 8 / 16 /
  * 27 / 36, stamp uses 16, book addresses 16, bell pulse 8 ticks, crate 27 slots) are copied by hand from {@code Postal},
- * {@code AddressStampItem}, {@code AddressBookData}, {@code DeliveryBellBlock} and {@code PackageCrateBlockEntity}; chat 2: mailbox 9 slots, shelf 6, Parcel Cart 9 and Freight Cart 27 slots, dock step 4 ticks, release after 20 idle ticks / 30 s) are in {@code MailboxBlockEntity}, {@code PackageShelfBlockEntity}, {@code PostalCartEntity}, {@code CartDockBlock}; chat 3: reach 32 / 48 / 64, relay pair range 64, pond 1.5x, Tiered 1.5 / 2 / 3x, whistle radius 32 and 8 lines are in {@code PostalFrogs}, {@code RelayFrogportBlockEntity}, {@code FrogSpeed}, {@code CasingTier}, {@code FrogportWhistleItem}: change them together; chat 4: shop stock 9 / earnings 9 slots, restock at half of 4 stacks every 30 s, lectern 8 slips, catalog 11 lines x 50 pages, till 9 slots / 64 paper are in {@code ShopBlockEntity}, {@code OrderLecternBlockEntity}, {@code StockCatalogItem}, {@code TillBlockEntity}.
+ * {@code AddressStampItem}, {@code AddressBookData}, {@code DeliveryBellBlock} and {@code PackageCrateBlockEntity}; chat 2: mailbox 9 slots, shelf 6, Parcel Cart 9 and Freight Cart 27 slots, dock step 4 ticks, release after 20 idle ticks / 30 s) are in {@code MailboxBlockEntity}, {@code PackageShelfBlockEntity}, {@code PostalCartEntity}, {@code CartDockBlock}; chat 3: reach 32 / 48 / 64, relay pair range 64, pond 1.5x, Tiered 1.5 / 2 / 3x, whistle radius 32 and 8 lines are in {@code PostalFrogs}, {@code RelayFrogportBlockEntity}, {@code FrogSpeed}, {@code CasingTier}, {@code FrogportWhistleItem}: change them together; chat 4: shop stock 9 / earnings 9 slots, restock at half of 4 stacks every 30 s, lectern 8 slips, catalog 11 lines x 50 pages, till 9 slots / 64 paper are in {@code ShopBlockEntity}, {@code OrderLecternBlockEntity}, {@code StockCatalogItem}, {@code TillBlockEntity}; chat 5: status check 10 ticks, light 7, comparator 15 / 10 / 5 ({@code GaugeStatusBlock(Entity)}), lantern pulse 20 ticks, light 15 ({@code LinkLanternBlock(Entity)}), compass update 20 ticks ({@code StockLinkCompassItem}), label 32 characters ({@code LinkLabelHolder}), copier 9 arrows / 16 blocks (Create's limits).
  */
 final class PostalInfo {
 
@@ -53,6 +53,16 @@ final class PostalInfo {
         registration.addItemStackInfo(PostalShops.STOCK_CATALOG.toStack(), Component.translatable(KEY + "catalog"));
         registration.addItemStackInfo(PostalShops.TILL_ITEM.toStack(), Component.translatable(KEY + "till"));
         registration.addItemStackInfo(PostalShops.RECEIPT.toStack(), Component.translatable(KEY + "receipt"));
+        // Chat 5: gauges, links, decor
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.postal.PostalGauges.RECIPE_CARD_ITEM.toStack(),
+            Component.translatable(KEY + "recipe_card1"), Component.translatable(KEY + "recipe_card2"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.postal.PostalGauges.GAUGE_COPIER.toStack(), Component.translatable(KEY + "gauge_copier"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.postal.PostalGauges.STOCK_LINK_COMPASS.toStack(), Component.translatable(KEY + "compass"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.postal.PostalGauges.GAUGE_STATUS_FRAME.item().toStack(), Component.translatable(KEY + "status_frame"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.postal.PostalGauges.LINK_LANTERN.item().toStack(), Component.translatable(KEY + "lantern"));
+        registration.addItemStackInfo(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NAME_TAG), Component.translatable(KEY + "link_tag"));
+        registration.addItemStackInfo(com.more_recipes.even_more_recipes.postal.PostalGauges.DECOR_ITEMS.stream().map(i -> i.toStack()).toList(),
+            Component.translatable(KEY + "postal_decor"));
     }
 
     private PostalInfo() {}
