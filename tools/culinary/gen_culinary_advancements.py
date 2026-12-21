@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
 from culinary_table import CROPS, PERENNIALS, seed_ids  # noqa: E402
-from culinary_bakery_table import CAKES  # noqa: E402
+from culinary_bakery_table import BAKER_DECOR, CAKES, CHOC_DISHES  # noqa: E402
 
 BAKERY_CAKES = [c[0] for c in CAKES]
 NUMBER_CANDLES = ["number_candle_%d" % d for d in range(10)]
@@ -164,6 +164,18 @@ TREE = [
     ("cake_stand", "first_cake", "place", "cake_stand", "task", "Centrepiece", "Place a Cake Stand"),
     ("cake_dome", "cake_stand", "own", "cake_dome", "task", "Under Glass", "Craft a Cake Dome and cover a cake with it"),
     ("cupcake_tower", "first_cake", "place", "cupcake_tower", "task", "Tower of Treats", "Place a Cupcake Tower and fill it with cupcakes"),
+    # Bakery chat 4, Chocolatier
+    ("cooling_rack", "brick_oven", "place", "cooling_rack", "task", "Cool Down", "Place a Cooling Rack"),
+    ("iced_treats", "cooling_rack", "own", ["iced_sugar_cookie", "iced_gingerbread_cookie", "chocolate_biscotti", "fudge_brownie",
+                                            "caramel_shortbread", "petit_four", "ganache_bonbon"], "task", "Just Set",
+     "Set a glaze or chocolate coat on the Cooling Rack"),
+    ("chocolate_fountain", "decorating_station", "place", "chocolate_fountain", "task", "Fondue Night", "Place a Chocolate Fountain"),
+    ("dipped_treats", "chocolate_fountain", "all", [d[0] for d in CHOC_DISHES if d[5] == "dipped"], "challenge", "Dip Everything",
+     "Hold every treat of the Chocolate Fountain at once"),
+    ("gingerbread_house", "first_cake", "own", "gingerbread_house", "goal", "Hansel and Gretel",
+     "Decorate a Gingerbread House in the Decorating Station"),
+    ("pinata", "first_cake", "place", "pinata", "task", "Party Time", "Place a Pinata and hit it with a Stick"),
+    ("baker_decor", "dining_decor", "own", BAKER_DECOR, "task", "Baker's Corner", "Craft a piece of the baker decor"),
 ]
 
 
