@@ -189,6 +189,7 @@
     "createevenmorerecipes:ashlar_brick_slab",
     "createevenmorerecipes:circuit_panel_slab",
     "createevenmorerecipes:mine_timber_slab",
-    "createevenmorerecipes:clay_roof_tile_slab"
+    "createevenmorerecipes:clay_roof_tile_slab",
+    "createevenmorerecipes:charred_slab"
   ]
 }
