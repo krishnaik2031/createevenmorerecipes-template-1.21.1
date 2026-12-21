@@ -163,6 +163,7 @@ public final class Pyro {
     public static void register(IEventBus modEventBus) {
         Warmth.register(modEventBus);
         PyroConfig.register();
+        com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.register(modEventBus);
     }
 
     /** Called from {@code Frontier.init()}: loading the class registers everything above. */
@@ -170,6 +171,7 @@ public final class Pyro {
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.init();
         com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.init();
         com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.init();
+        com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress and Display Sources. */
@@ -179,6 +181,7 @@ public final class Pyro {
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.commonSetup();
         com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.commonSetup();
         com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.commonSetup();
+        com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -189,6 +192,7 @@ public final class Pyro {
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.registerCapabilities(event);
         com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -202,6 +206,7 @@ public final class Pyro {
         items.addAll(com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.tabItems());
         return items;
     }
 }
