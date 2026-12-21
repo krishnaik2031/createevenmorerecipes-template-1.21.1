@@ -106,6 +106,15 @@ public final class PyroJEI {
         info(registration, com.more_recipes.even_more_recipes.pyro.safety.PyroSafety.FLARE_GUN.toStack(), "flare_gun");
         for (var piece : com.more_recipes.even_more_recipes.pyro.safety.FireSuit.pieces())
             info(registration, piece.toStack(), "fire_suit");
+        // chat 9: fire weapons and traps
+        for (var jet : com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.flameJetStacks())
+            info(registration, jet, "flame_jet_trap");
+        info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.NAPALM_PIT_ITEM.toStack(), "napalm_pit");
+        info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.INCENDIARY_MINE_ITEM.toStack(), "incendiary_mine");
+        info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.SMOKE_SCREEN_ITEM.toStack(), "smoke_screen_generator");
+        info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.EMBER_BED_ITEM.toStack(), "ember_bed");
+        info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.PITCH_ARROW.toStack(), "pitch_arrow");
+        info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.FIRE_ARROW.toStack(), "fire_arrow");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

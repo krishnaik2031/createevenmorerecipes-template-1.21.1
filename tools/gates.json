@@ -169,7 +169,7 @@
       "^firebreak$",
       "^fire_extinguisher$",
       "^flare_gun$",
-      "^flame_jet_trap$",
+      "^(iron|bronze|steel|blazesteel)_flame_jet_trap$",
       "^smoke_screen_generator$",
       "^incendiary_mine$",
       "^ember_bed$"
