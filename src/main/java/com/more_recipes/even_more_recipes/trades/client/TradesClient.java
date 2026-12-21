@@ -18,5 +18,6 @@ public final class TradesClient {
         com.more_recipes.even_more_recipes.trades.water.client.WaterworksClient.init(modEventBus); // chat 7
         com.more_recipes.even_more_recipes.trades.fine.client.FinecraftClient.init(modEventBus); // chat 8
         com.more_recipes.even_more_recipes.trades.bronze.client.BronzeworksClient.init(modEventBus); // chat 9
+        com.more_recipes.even_more_recipes.trades.late.client.LatecraftClient.init(modEventBus); // chat 10
     }
 }
