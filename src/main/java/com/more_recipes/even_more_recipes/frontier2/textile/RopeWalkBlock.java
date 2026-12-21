@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier2.textile;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -18,6 +19,6 @@ public class RopeWalkBlock extends WorkshopMachineBlock<RopeWalkBlockEntity> {
 
     @Override
     public BlockEntityType<? extends RopeWalkBlockEntity> getBlockEntityType() {
-        return Textile.ROPE_WALK.type().get();
+        return WorkshopMachines.typeOf(this, Textile.ROPE_WALK.type().get());
     }
 }

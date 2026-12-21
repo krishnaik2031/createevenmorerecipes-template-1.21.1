@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.frontier2.fibre.Fibre;
 import com.more_recipes.even_more_recipes.frontier2.gear.Gear;
 import com.more_recipes.even_more_recipes.frontier2.textile.Textile;
 import com.more_recipes.even_more_recipes.frontier2.mining.Mining;
+import com.more_recipes.even_more_recipes.frontier2.tiers.Tiers;
 import com.more_recipes.even_more_recipes.frontier2.wood.Woodworks;
 
 import net.minecraft.world.item.ItemStack;
@@ -38,6 +39,7 @@ public final class Frontier2 {
         Gear.init(); // chat 3
         Woodworks.init(); // chat 4
         Mining.init(); // chat 5
+        Tiers.init(); // chat 6
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -48,6 +50,7 @@ public final class Frontier2 {
         Gear.commonSetup(); // chat 3
         Woodworks.commonSetup(); // chat 4
         Mining.commonSetup(); // chat 5
+        Tiers.commonSetup(); // chat 6
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -56,6 +59,7 @@ public final class Frontier2 {
         Gear.registerCapabilities(event); // chat 3
         Woodworks.registerCapabilities(event); // chat 4
         Mining.registerCapabilities(event); // chat 5
+        Tiers.registerCapabilities(event); // chat 6
     }
 
     public static List<ItemStack> tabItems() {
@@ -65,6 +69,7 @@ public final class Frontier2 {
         items.addAll(Gear.tabItems()); // chat 3
         items.addAll(Woodworks.tabItems()); // chat 4
         items.addAll(Mining.tabItems()); // chat 5
+        items.addAll(Tiers.tabItems()); // chat 6
         return items;
     }
 }
