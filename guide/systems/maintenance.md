@@ -24,16 +24,16 @@
   - Booster Fluids channels (chat 2): `146-149`, 0.6 KB
   - Fully Serviced: `150-153`, 0.3 KB
 - Coverage (what counts as a buffable block): `154-155`, 0.0 KB
-- Cap raisers: `162-174`, 1.1 KB
-- Delivery blocks and tools: `175-176`, 0.0 KB
-- Framework (B0, built): `187-188`, 0.0 KB
-- As built (per stage): `204-205`, 0.0 KB
-  - B7 Cap raisers.: `212-212`, 1.6 KB
-  - B8a Kit and Tablet.: `213-213`, 2.1 KB
-  - B8b Service.: `214-214`, 3.5 KB
-  - B12 Fluid Expansion grades.: `218-219`, 3.1 KB
-- Integration: `220-221`, 0.0 KB
-- Stages and agents: `228-250`, 2.7 KB
+- Cap raisers: `162-177`, 1.7 KB
+- Delivery blocks and tools: `178-179`, 0.0 KB
+- Framework (B0, built): `190-191`, 0.0 KB
+- As built (per stage): `207-208`, 0.0 KB
+  - B7 Cap raisers.: `215-215`, 1.6 KB
+  - B8a Kit and Tablet.: `216-216`, 2.1 KB
+  - B8b Service.: `217-217`, 3.5 KB
+  - B12 Fluid Expansion grades.: `221-222`, 3.1 KB
+- Integration: `223-224`, 0.0 KB
+- Stages and agents: `231-253`, 2.7 KB
 <!-- /contents -->
 
 Stackable consumable buffs for machines, on top of Lubrication: six new **buff channels** (Cooling, Damping, Cutting Fluid, Fuel Economy, Overdrive, Byproduct Recovery), a **speed cap** of x4 that cap raisers lift to a hard x6, and the blocks and tools to apply buffs by hand, by attachment, network-wide, on contraptions and through logistics. Package `maintenance/` (holder `Maintenance`, client `maintenance/client/MaintenanceClient`, JEI `compat/jei/MaintenanceJEI` + `MachineBuffsCategory`, Ponder `maintenance/ponder/`). Branch `maintenance` (worktree `../cemr-maintenance`, from main 62def1d9). Built **in parallel with Fluid Expansion using pre-FE materials only**; FE grades are stage B12, after FE merges. Version: 1.0.41 or 1.0.42, whichever of this and FE merges second takes the higher one. Keep this file up to date while building; it becomes the system guide.
@@ -166,8 +166,11 @@ A machine with **4 or more** channels active (Lubrication, Cooling, Damping, Cut
 | Bronze Heat Sink | +0.25 | block; touching the machine (any face); the best adjacent sink counts | 4 Bronze Sheets + 4 Copper Sheets + Bronze Gear (Thermal gate: + Thermal Mechanism) |
 | Cast Iron Heat Sink | +0.5 | same | 4 `#c:plates/cast_iron` + 4 Copper Sheets + Bronze Heat Sink |
 | Steel Heat Sink | +1.0 | same | 4 Steel Sheets + 4 Copper Sheets + Cast Iron Heat Sink |
+| Titanium Heat Sink | +1.25 | Booster Fluids chat 4; same block class; pays off past x6 only with a Hyper grade | 4 gated Titanium plates + 4 copper plates + Steel Heat Sink |
+| Cryosteel Heat Sink | +1.5 | same | 4 gated Cryosteel plates + 4 copper plates + Titanium Heat Sink + Cryo Mechanism |
 | Cryo Coolant | +0.5 | while the Cooling grade is Cryo Coolant | (fluid above) |
 | Overclock Governor | +1.0 | Kinetic tier, on a shaft; every machine on its kinetic network within 32 blocks; 32 SU/RPM; one per network counts | Kinetic Mechanism + Steel Casing + 2 Steel Sheets + Precision Mechanism + Charged Redstone Lattice |
+| Cryo Governor | +1.5 | whole network, no range limit, 64 SU/RPM, beats the Governor (`BuffGrades.CRYO_GOVERNOR`); see `booster-fluids.md` | Overclock Governor + Cryo Mechanism + 2 gated Cryosteel plates + 2 gated Titanium plates + Charged Redstone Lattice |
 | Prismatic Tuning Crystal | +0.5 | Workshop-base machines (fitted) | existing |
 
 The machine's cap is cached and recomputed on its lazy tick and on neighbour changes (Heat Sinks), never per tick. Heat Sinks: fin-stack texture per metal (`gen_cap_raisers` in `tools/maintenance/gen_maintenance_assets.py`), `cutout` render type, connected look not required.

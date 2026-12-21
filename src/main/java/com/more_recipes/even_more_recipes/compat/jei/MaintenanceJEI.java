@@ -40,13 +40,15 @@ public final class MaintenanceJEI {
         Map.entry("byproduct", List.of("sorting_reagent", "refining_reagent", "zeolite_reagent", "prismatic_reagent")),
         Map.entry("attachment", List.of("coolant_jacket", "compressed_coolant_jacket", "cutting_fluid_nozzle",
             "compressed_cutting_fluid_nozzle", "oxygen_lance", "compressed_oxygen_lance")),
-        Map.entry("speed_cap", List.of("bronze_heat_sink", "cast_iron_heat_sink", "steel_heat_sink", "overclock_governor")),
+        Map.entry("speed_cap", List.of("bronze_heat_sink", "cast_iron_heat_sink", "steel_heat_sink", "titanium_heat_sink",
+            "cryosteel_heat_sink", "overclock_governor", "cryo_governor")),
         Map.entry("kit", List.of("maintenance_kit")),
         Map.entry("tablet", List.of("maintenance_tablet")),
         Map.entry("service_bay", List.of("service_bay", "compressed_service_bay")),
         Map.entry("service_gauge", List.of("service_gauge")),
         // Booster Fluids: Hyper (chat 1), chat 3
         Map.entry("hyper", List.of("booster_injector", "compressed_booster_injector")),
+        Map.entry("booster_bay", List.of("booster_bay")),
         Map.entry("afterburner", List.of("afterburner")),
         Map.entry("booster_cell", List.of("booster_cell")));
 
