@@ -5,11 +5,17 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugeDialBlockEntity;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugeEcoBlockEntity;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugeGateBlockEntity;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugeLedgerBlockEntity;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugeOutputBlockEntity;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugePriorities;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugePriorityBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkAddressBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkFilterBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkGateBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkLedgerBlockEntity;
-import com.more_recipes.even_more_recipes.logext.link.LinkLedgerDisplaySource;
 import com.more_recipes.even_more_recipes.logext.link.LinkQuotaBlockEntity;
 import com.more_recipes.even_more_recipes.logext.link.LinkReserveBlockEntity;
 import com.more_recipes.even_more_recipes.logext.vault.VaultEjectorBlockEntity;
@@ -45,7 +51,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * The Logistics Extensions update (guide: {@code guide/systems/logistics-extensions.md}): passive plates that bolt onto a
  * vault, a Stock Link or a Factory Gauge and change what it does. Chat 1 registers the framework and the vault
  * extensions: Vault Stack I to III, Vault Filter, Vault Lock, Vault Magnet I to III and Vault Ledger. Chat 2 adds the
- * Vault Label, Void, Tidy, Ejector and Overflow and the Extension Copier item. Chat 3 adds the Stock Link extensions (Link Filter, Reserve, Gate, Quota, Ledger, Address). Each block has its
+ * Vault Label, Void, Tidy, Ejector and Overflow and the Extension Copier item. Chat 3 adds the Stock Link extensions (Link Filter, Reserve, Gate, Quota, Ledger, Address). Chat 4 adds the Factory Gauge
+ * extensions (Gauge Gate, Eco, Dial, Output, Ledger, Priority). Each block has its
  * own block entity type (the repo's pattern), registered by {@link #add}.
  */
 public final class LogExt {
@@ -62,8 +69,10 @@ public final class LogExt {
         DISPLAY_SOURCES.register("logext", LogExtDisplaySource::new);
     public static final DeferredHolder<DisplaySource, VaultLedgerDisplaySource> LEDGER_DISPLAY_SOURCE =
         DISPLAY_SOURCES.register("vault_ledger", VaultLedgerDisplaySource::new);
-    public static final DeferredHolder<DisplaySource, LinkLedgerDisplaySource> LINK_LEDGER_DISPLAY_SOURCE =
-        DISPLAY_SOURCES.register("link_ledger", LinkLedgerDisplaySource::new);
+    public static final DeferredHolder<DisplaySource, LedgerDisplaySource> LINK_LEDGER_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("link_ledger", LedgerDisplaySource::new);
+    public static final DeferredHolder<DisplaySource, LedgerDisplaySource> GAUGE_LEDGER_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("gauge_ledger", LedgerDisplaySource::new);
 
     // Chat 1: the vault extensions.
     public static final Entry VAULT_STACK_I = add("vault_stack_i", LogExtKind.VAULT, false,
@@ -97,6 +106,14 @@ public final class LogExt {
     public static final Entry LINK_LEDGER = add("link_ledger", LogExtKind.LINK, true, LinkLedgerBlockEntity::new);
     public static final Entry LINK_ADDRESS = add("link_address", LogExtKind.LINK, false, LinkAddressBlockEntity::new);
 
+    // Chat 4: the Factory Gauge extensions.
+    public static final Entry GAUGE_GATE = add("gauge_gate", LogExtKind.GAUGE, Shape.LOCK, GaugeGateBlockEntity::new);
+    public static final Entry GAUGE_ECO = add("gauge_eco", LogExtKind.GAUGE, Shape.PLAIN, GaugeEcoBlockEntity::new);
+    public static final Entry GAUGE_DIAL = add("gauge_dial", LogExtKind.GAUGE, Shape.PLAIN, GaugeDialBlockEntity::new);
+    public static final Entry GAUGE_OUTPUT = add("gauge_output", LogExtKind.GAUGE, Shape.SIGNAL, GaugeOutputBlockEntity::new);
+    public static final Entry GAUGE_LEDGER = add("gauge_ledger", LogExtKind.GAUGE, Shape.LOCK, GaugeLedgerBlockEntity::new);
+    public static final Entry GAUGE_PRIORITY = add("gauge_priority", LogExtKind.GAUGE, Shape.PLAIN, GaugePriorityBlockEntity::new);
+
     public static final DeferredItem<ExtensionCopierItem> EXTENSION_COPIER = CreateEvenMoreRecipes.ITEMS.registerItem(
         "extension_copier", ExtensionCopierItem::new, new Item.Properties().stacksTo(1));
 
@@ -108,12 +125,23 @@ public final class LogExt {
         LogExtBlockEntity create(BlockEntityType<?> type, BlockPos pos, BlockState state);
     }
 
+    /** Which block class a plate uses: plain, with a {@code powered} input ({@link LogExtLockBlock}) or a redstone source. */
+    private enum Shape { PLAIN, LOCK, SIGNAL }
+
     private static Entry add(String id, LogExtKind kind, boolean lock, BlockEntityFactory factory) {
+        return add(id, kind, lock ? Shape.LOCK : Shape.PLAIN, factory);
+    }
+
+    private static Entry add(String id, LogExtKind kind, Shape shape, BlockEntityFactory factory) {
         // The type is registered after the block (the block only needs a Supplier of it).
         DeferredHolder<BlockEntityType<?>, BlockEntityType<LogExtBlockEntity>>[] type = newHolderBox();
         Supplier<BlockEntityType<LogExtBlockEntity>> typeSupplier = () -> type[0].get();
         DeferredBlock<LogExtBlock> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
-            props -> lock ? new LogExtLockBlock(props, kind, typeSupplier) : new LogExtBlock(props, kind, typeSupplier),
+            props -> switch (shape) {
+                case LOCK -> new LogExtLockBlock(props, kind, typeSupplier);
+                case SIGNAL -> new LogExtSignalBlock(props, kind, typeSupplier);
+                case PLAIN -> new LogExtBlock(props, kind, typeSupplier);
+            },
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5f, 6.0f)
                 .sound(SoundType.METAL).noOcclusion());
         DeferredItem<BlockItem> item = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block);
@@ -147,13 +175,16 @@ public final class LogExt {
     /** Called from the mod constructor. */
     public static void register(IEventBus modEventBus) {
         DISPLAY_SOURCES.register(modEventBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+            (net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> GaugePriorities.reset());
     }
 
     /** Inside {@code enqueueWork}: the Display Sources. */
     public static void commonSetup() {
         for (Entry entry : ALL)
             DisplaySource.BY_BLOCK.add(entry.block().get(), entry == VAULT_LEDGER ? LEDGER_DISPLAY_SOURCE.get()
-                : entry == LINK_LEDGER ? LINK_LEDGER_DISPLAY_SOURCE.get() : DISPLAY_SOURCE.get());
+                : entry == LINK_LEDGER ? LINK_LEDGER_DISPLAY_SOURCE.get()
+                : entry == GAUGE_LEDGER ? GAUGE_LEDGER_DISPLAY_SOURCE.get() : DISPLAY_SOURCE.get());
     }
 
     public static List<ItemStack> tabItems() {
