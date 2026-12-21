@@ -17,7 +17,8 @@
 # Exit codes: 0 merged (and pushed unless --no-push) | 3 lock busy for 10 min | 4 main checkout
 # is not clean / mid-merge / not on main (someone else's state: do not touch it) | 5 main moved,
 # branch must re-sync | 6 merge failed (aborted) | 7 push failed (merge is done locally) | 8 no full
-# check_all pass recorded for this exact code (rerun `python3 tools/precommit.py --check`)
+# check_all pass recorded for this exact code (rerun `python3 tools/precommit.py --check`) | 9 the branch
+# holds committed merge conflict markers
 set -u
 branch=${1:?usage: finish_merge.sh <branch> "<message>" [--no-push]}
 msg=${2:?missing merge message}
@@ -51,6 +52,14 @@ fi
 # FINISH_ALLOW_STALE_CHECK=1 only when the merge of main brought nothing but the version and lang files.
 if [ "${FINISH_ALLOW_STALE_CHECK:-0}" != 1 ]; then
   python3 "$(dirname "$0")/tree_stamp.py" verify "$branch" || { echo "STALE CHECK: no full check_all pass for this exact code (exit 8)"; exit 8; }
+fi
+
+# Always checked, also with FINISH_ALLOW_STALE_CHECK=1: a version bump after `git merge main` once committed
+# conflict markers that reached main.
+if markers=$(git grep -nIE '^(<{7}|>{7}|\|{7})( |$)' "$branch" --); then
+  echo "CONFLICT MARKERS committed on $branch (exit 9): fix them in the worktree, commit, rerun the check"
+  echo "$markers" | head -10
+  exit 9
 fi
 
 if ! git -C "$main" merge --no-ff "$branch" -m "$msg"; then
