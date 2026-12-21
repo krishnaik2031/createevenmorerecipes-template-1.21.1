@@ -4,7 +4,8 @@
     "body": "createevenmorerecipes:item/trolley/hyper_body",
     "plate": "createevenmorerecipes:item/trolley/hyper_plate",
     "wheel": "createevenmorerecipes:item/trolley/trolley_wheel",
-    "particle": "createevenmorerecipes:item/trolley/hyper_body"
+    "particle": "createevenmorerecipes:item/trolley/hyper_body",
+    "paint": "createevenmorerecipes:item/trolley/trolley_paint"
   },
   "elements": [
     {
@@ -72,6 +73,60 @@
             14.5
           ],
           "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        5.9,
+        6,
+        1.4
+      ],
+      "to": [
+        10.1,
+        8,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.9,
+            8,
+            10.1,
+            10
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            1.4,
+            8,
+            14.6,
+            10
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            5.9,
+            8,
+            10.1,
+            10
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            1.4,
+            8,
+            14.6,
+            10
+          ],
+          "texture": "#paint",
+          "tintindex": 0
         }
       }
     },

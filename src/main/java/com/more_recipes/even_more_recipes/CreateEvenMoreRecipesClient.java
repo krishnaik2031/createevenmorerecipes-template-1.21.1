@@ -92,6 +92,8 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.culinary.client.PantryClient.init(modEventBus); // Culinary: Pantry Cabinet screen, Display Case renderer
         com.more_recipes.even_more_recipes.culinary2.dining.client.DiningClient.init(modEventBus); // Culinary II: Well Fed HUD, food groups, journal screen
         com.more_recipes.even_more_recipes.network.dispatch.client.DispatchClient.init(modEventBus); // Q14 Dispatch Core
+        com.more_recipes.even_more_recipes.postal.client.PostalClient.init(modEventBus); // Postal: Address Book scroll
+        com.more_recipes.even_more_recipes.trolley.client.TrolleyClient.init(modEventBus); // Trolley Expansion: painted trolley band
 
         // Recoloured partial models have to be known before models load.
         // Iron / Compressed / Compressed Iron fluid blocks: partials, connected textures and model swaps.
