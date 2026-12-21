@@ -837,6 +837,7 @@ public class CreateEvenMoreRecipes {
             AdvancedLogistics.commonSetup();
             Thermal.commonSetup();
             Workshop.commonSetup();
+            com.more_recipes.even_more_recipes.postal.PostalShops.commonSetup();
             Industry.commonSetup();
             com.more_recipes.even_more_recipes.industry3.frame.Frames.commonSetup();
             Fabrication.commonSetup();
