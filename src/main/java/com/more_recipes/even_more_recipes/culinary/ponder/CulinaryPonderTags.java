@@ -30,7 +30,7 @@ public final class CulinaryPonderTags {
         "withering_rack", "tea_press", "coffee_roaster", "espresso_machine", "cocktail_shaker", "soda_fountain",
         // bakery (scenes in CulinaryBakeryScenes)
         "decorating_station", "pastry_sheeter", "glazing_rack", "sourdough_crock", "cooling_rack", "chocolate_fountain",
-        // Culinary II (scenes follow in its Ponder chat)
+        // Culinary II (scenes in `culinary2/`)
         "cold_press", "culturing_crock", "butchers_block", "sausage_stuffer", "bbq_smoker", "wok_station", "soup_pot", "griddle",
         "tortilla_press", "tandoor_oven", "sushi_counter", "sandwich_station", "steamer",
         // the factory, the twins, the pantry and the decor
@@ -40,7 +40,7 @@ public final class CulinaryPonderTags {
         "supercompressed_brick_oven", "supercompressed_deep_fryer", "supercompressed_noodle_press",
         "supercompressed_confectionery_kettle", "supercompressed_ice_cream_churn", "supercompressed_tea_press",
         "supercompressed_coffee_roaster",
-        // Culinary II chat 6 (scenes follow in its Ponder chat)
+        // Culinary II chat 6 (scenes in `culinary2/`)
         "compressed_cold_press", "compressed_culturing_crock", "compressed_butchers_block", "compressed_sausage_stuffer",
         "compressed_bbq_smoker", "compressed_wok_station", "compressed_soup_pot", "compressed_griddle",
         "compressed_tortilla_press", "compressed_tandoor_oven", "compressed_sushi_counter", "compressed_sandwich_station",
@@ -65,6 +65,15 @@ public final class CulinaryPonderTags {
         "pantry_cabinet", "food_display_case",
         "dining_table", "dining_chair", "bar_stool", "bistro_table", "plate_setting", "bakery_counter", "market_stall",
         "striped_awning",
+        // Culinary II chat 7: the farm, the orchard, the feasts and the packed food
+        "soybeans", "ginger", "sesame_seeds", "bell_pepper_seeds", "eggplant_seeds", "cabbage_seeds", "spinach_seeds",
+        "zucchini_seeds", "sweet_potato", "peanuts", "strawberry_cuttings", "blueberry_cuttings", "raspberry_cuttings",
+        "basil_cuttings", "mint_cuttings", "rosemary_cuttings", "thyme_cuttings", "large_spice_rack", "compost_bin",
+        "produce_crate", "garden_trough", "herb_planter",
+        "lemon_sapling", "orange_sapling", "olive_sapling", "peach_sapling", "lemon_leaves", "orange_leaves", "olive_leaves",
+        "peach_leaves", "fruit_crate", "orchard_ladder", "picking_basket",
+        "roast_turkey", "pot_roast", "paella_pan", "hot_pot", "fondue_set", "sushi_boat", "lunch_box", "thermos", "picnic_basket",
+        "food_journal", "chefs_hat",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
@@ -72,7 +81,7 @@ public final class CulinaryPonderTags {
             .addToIndex()
             .item(BuiltInRegistries.ITEM.get(KineticPonder.id("brick_oven")), true, false)
             .title("Culinary")
-            .description("Growing crops, baking, frying, sweets, cheese, preserves, tea, coffee, cocktails and bulk cooking in the Food Factory")
+            .description("Growing crops and fruit trees, baking, frying, sweets, cheese, preserves, tea, coffee, cocktails, world cuisines, feasts and bulk cooking in the Food Factory and the Dairy and Cannery Plant")
             .register();
 
         var culinary = helper.addToTag(CULINARY);

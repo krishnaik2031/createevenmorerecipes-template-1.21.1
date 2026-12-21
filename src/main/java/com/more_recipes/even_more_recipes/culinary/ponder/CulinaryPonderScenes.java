@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.culinary.ponder.scenes.CulinaryBakeryScenes;
+import com.more_recipes.even_more_recipes.culinary.ponder.scenes.Culinary2DiningScenes;
+import com.more_recipes.even_more_recipes.culinary.ponder.scenes.Culinary2FarmScenes;
+import com.more_recipes.even_more_recipes.culinary.ponder.scenes.Culinary2KitchenScenes;
 import com.more_recipes.even_more_recipes.culinary.ponder.scenes.CulinaryBarScenes;
 import com.more_recipes.even_more_recipes.culinary.ponder.scenes.CulinaryScenes;
 
@@ -115,5 +118,46 @@ public final class CulinaryPonderScenes {
             showpieces.add(id("number_candle_" + digit));
         helper.forComponents(showpieces)
             .addStoryBoard("culinary/showpieces", CulinaryBakeryScenes::showpieces, tag);
+        registerCulinary2(helper, tag);
+    }
+
+    /** The Culinary II scenes (chat 7); every machine, its Compressed and Supercompressed twins and the new blocks have one. */
+    private static void registerCulinary2(PonderSceneRegistrationHelper<ResourceLocation> helper, ResourceLocation tag) {
+        helper.forComponents(plain("soybeans", "ginger", "sesame_seeds", "bell_pepper_seeds", "eggplant_seeds", "cabbage_seeds",
+                "spinach_seeds", "zucchini_seeds", "sweet_potato", "peanuts", "strawberry_cuttings", "blueberry_cuttings",
+                "raspberry_cuttings", "basil_cuttings", "mint_cuttings", "rosemary_cuttings", "thyme_cuttings", "large_spice_rack",
+                "compost_bin", "produce_crate", "garden_trough", "herb_planter"))
+            .addStoryBoard("culinary2/farm", Culinary2FarmScenes::farm, tag);
+
+        helper.forComponents(plain("lemon_sapling", "orange_sapling", "olive_sapling", "peach_sapling", "lemon_leaves", "orange_leaves",
+                "olive_leaves", "peach_leaves", "fruit_crate", "orchard_ladder", "picking_basket"))
+            .addStoryBoard("culinary2/orchard", Culinary2FarmScenes::orchard, tag);
+
+        helper.forComponents(withTwins("cold_press", "culturing_crock"))
+            .addStoryBoard("culinary2/pressing", Culinary2KitchenScenes::pressing, tag);
+
+        helper.forComponents(withTwins("butchers_block", "sausage_stuffer", "bbq_smoker"))
+            .addStoryBoard("culinary2/meat", Culinary2KitchenScenes::meat, tag);
+
+        helper.forComponents(withTwins("wok_station", "soup_pot", "griddle"))
+            .addStoryBoard("culinary2/wok", Culinary2KitchenScenes::wok, tag);
+
+        helper.forComponents(withTwins("tortilla_press", "tandoor_oven", "steamer", "sushi_counter", "sandwich_station"))
+            .addStoryBoard("culinary2/world", Culinary2KitchenScenes::world, tag);
+
+        List<ResourceLocation> feasts = plain("roast_turkey", "pot_roast", "paella_pan", "hot_pot", "fondue_set", "sushi_boat",
+            "lunch_box", "thermos", "picnic_basket", "food_journal", "chefs_hat");
+        helper.forComponents(feasts)
+            .addStoryBoard("culinary2/feasts", Culinary2DiningScenes::feasts, tag);
+
+        helper.forComponents(plain("dairy_cannery_plant_controller", "dairy_plant_casing"))
+            .addStoryBoard("culinary2/plant", Culinary2DiningScenes::plant, tag);
+
+        helper.forComponents(plain("dishwasher", "dirty_plate", "refrigerator", "range_hood", "stove", "prep_counter", "hanging_pot_rack"))
+            .addStoryBoard("culinary2/dishwasher", Culinary2DiningScenes::dishwasher, tag);
+
+        helper.forComponents(twinsOnly("cold_press", "culturing_crock", "butchers_block", "sausage_stuffer", "bbq_smoker", "wok_station",
+                "soup_pot", "griddle", "tortilla_press", "tandoor_oven", "steamer", "sushi_counter", "sandwich_station"))
+            .addStoryBoard("culinary2/twins", Culinary2DiningScenes::twins, tag);
     }
 }
