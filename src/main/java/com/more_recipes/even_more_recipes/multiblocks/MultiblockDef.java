@@ -127,7 +127,7 @@ public enum MultiblockDef {
 
     // Cryosteel (chat 1): the only machine that may consume a Cryosteel Blend; needs Absolute cold (Liquid Helium Cold Plates)
     CRYO_FORGE("cryo_forge", "Cryo Forge", GrandTier.BLAZESTEEL,
-        5, 4, 5, "cryo_forge_casing", 40, 240, 96, false, true, false, false,
+        5, 4, 5, "cryo_forge_casing", 40, 240, 96, false, true, false, false, ColdLevel.ABSOLUTE,
         "Helium-chilled forge: the only machine that turns Cryosteel Blends into Cryosteel, 4 ingots per Blend. Needs Absolute cold from a Cold Plate with Liquid Helium."),
 
     // Fluid Expansion IV chat 2 (Biorefinery)
@@ -170,10 +170,20 @@ public enum MultiblockDef {
     public final boolean storageOnly;
     public final boolean generator;
     public final String summary;
+    /** The cold the structure needs to run (see {@link #coldRequirement()}); {@link ColdLevel#NONE} for nearly all. */
+    public final ColdLevel cold;
 
     MultiblockDef(String id, String displayName, GrandTier tier, int width, int height, int depth,
             String wallId, int minWalls, int baseTime, int stressImpact,
             boolean needsHeat, boolean needsKinetic, boolean storageOnly, boolean generator, String summary) {
+        this(id, displayName, tier, width, height, depth, wallId, minWalls, baseTime, stressImpact, needsHeat, needsKinetic,
+            storageOnly, generator, ColdLevel.NONE, summary);
+    }
+
+    MultiblockDef(String id, String displayName, GrandTier tier, int width, int height, int depth,
+            String wallId, int minWalls, int baseTime, int stressImpact,
+            boolean needsHeat, boolean needsKinetic, boolean storageOnly, boolean generator, ColdLevel cold, String summary) {
+        this.cold = cold;
         this.id = id;
         this.displayName = displayName;
         this.tier = tier;
@@ -197,11 +207,11 @@ public enum MultiblockDef {
     }
 
     /**
-     * The cold the structure needs to run: the Cryo Forge needs {@link ColdLevel#ABSOLUTE} (a Liquid Helium Cold Plate under or
-     * in front of the controller, or beside a Heat Input Hatch); every other structure {@link ColdLevel#NONE}.
+     * The cold the structure needs to run: a constructor field. The Cryo Forge needs {@link ColdLevel#ABSOLUTE} (a Liquid Helium
+     * Cold Plate under or in front of the controller, or beside a Heat Input Hatch); every other structure {@link ColdLevel#NONE}.
      */
     public ColdLevel coldRequirement() {
-        return this == CRYO_FORGE ? ColdLevel.ABSOLUTE : ColdLevel.NONE;
+        return cold;
     }
 
     /** True when a Smokestack column on top of the shell speeds the structure up (the combustion and kiln structures). */

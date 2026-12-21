@@ -3,11 +3,26 @@ package com.more_recipes.even_more_recipes.deepfreeze;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdPlateBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdPlates;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Deep Freeze: more cryo machines, items and blocks around the cold system, gated by three new mechanisms that sit
@@ -28,6 +43,51 @@ public final class DeepFreeze {
     public static final DeferredItem<Item> ICE_MECHANISM = item("ice_mechanism");
     public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_ICE_MECHANISM = incomplete("incomplete_ice_mechanism");
 
+    // ---- Cold network (chat 2) ---------------------------------------------------------------------------------------
+
+    private static BlockBehaviour.Properties metal(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(4f, 8f).sound(SoundType.NETHERITE_BLOCK)
+            .requiresCorrectToolForDrops();
+    }
+
+    /** Carries the best plate's cold along a line of up to 8 hops ({@link ColdManifoldBlock}). */
+    public static final DeferredBlock<ColdManifoldBlock> COLD_MANIFOLD = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "cold_manifold", ColdManifoldBlock::new, metal(MapColor.COLOR_LIGHT_BLUE));
+    public static final DeferredItem<BlockItem> COLD_MANIFOLD_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(COLD_MANIFOLD);
+
+    /** A Cold Plate with 16,000 mB tanks, its own block entity type (Frozen Mechanism). */
+    public static final DeferredBlock<CompressedColdPlateBlock> COMPRESSED_COLD_PLATE = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "compressed_cold_plate", CompressedColdPlateBlock::new, metal(MapColor.COLOR_LIGHT_BLUE));
+    public static final DeferredItem<BlockItem> COMPRESSED_COLD_PLATE_ITEM =
+        CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(COMPRESSED_COLD_PLATE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColdPlateBlockEntity>> COMPRESSED_COLD_PLATE_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("compressed_cold_plate", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new ColdPlateBlockEntity(DeepFreeze.COMPRESSED_COLD_PLATE_BE.get(), pos, state,
+                CompressedColdPlateBlock.CAPACITY), COMPRESSED_COLD_PLATE.get()).build(null));
+
+    /** Redstone and comparator output by the cold next to it ({@link FrostSensorBlock}). */
+    public static final DeferredBlock<FrostSensorBlock> FROST_SENSOR = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "frost_sensor", FrostSensorBlock::new, metal(MapColor.COLOR_LIGHT_BLUE));
+    public static final DeferredItem<BlockItem> FROST_SENSOR_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(FROST_SENSOR);
+
+    /** Item-fed cold source ({@link IceChestBlock}). */
+    public static final DeferredBlock<IceChestBlock> ICE_CHEST = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "ice_chest", IceChestBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(3f, 6f)
+            .sound(SoundType.GLASS).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> ICE_CHEST_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(ICE_CHEST);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IceChestBlockEntity>> ICE_CHEST_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("ice_chest", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new IceChestBlockEntity(DeepFreeze.ICE_CHEST_BE.get(), pos, state), ICE_CHEST.get()).build(null));
+
+    private static final DeferredRegister<DisplaySource> DISPLAY_SOURCES =
+        DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, CreateEvenMoreRecipes.MODID);
+    public static final DeferredHolder<DisplaySource, ColdReadoutDisplaySource> MANIFOLD_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("cold_manifold", () -> new ColdReadoutDisplaySource(ColdReadoutDisplaySource.Kind.MANIFOLD));
+    public static final DeferredHolder<DisplaySource, ColdReadoutDisplaySource> SENSOR_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("frost_sensor", () -> new ColdReadoutDisplaySource(ColdReadoutDisplaySource.Kind.SENSOR));
+    public static final DeferredHolder<DisplaySource, ColdReadoutDisplaySource> CHEST_DISPLAY_SOURCE =
+        DISPLAY_SOURCES.register("ice_chest", () -> new ColdReadoutDisplaySource(ColdReadoutDisplaySource.Kind.CHEST));
+
     private DeepFreeze() {}
 
     private static DeferredItem<Item> item(String id) {
@@ -41,8 +101,27 @@ public final class DeepFreeze {
     /** Called from the mod constructor: loading the class adds the items to our register. */
     public static void init() {}
 
+    /** Called from the mod constructor, after {@link #init()}. */
+    public static void register(IEventBus modEventBus) {
+        DISPLAY_SOURCES.register(modEventBus);
+    }
+
+    /** In {@code commonSetup}'s {@code enqueueWork}. */
+    public static void commonSetup() {
+        DisplaySource.BY_BLOCK.add(COLD_MANIFOLD.get(), MANIFOLD_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(FROST_SENSOR.get(), SENSOR_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(ICE_CHEST.get(), CHEST_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(COMPRESSED_COLD_PLATE.get(), ColdPlates.DISPLAY_SOURCE.get());
+    }
+
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_COLD_PLATE_BE.get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ICE_CHEST_BE.get(), (be, side) -> be.itemHandler());
+    }
+
     /** The update's items for the mod's creative tab. */
     public static List<ItemStack> tabItems() {
-        return List.of(CHILLED_MECHANISM.toStack(), FROZEN_MECHANISM.toStack(), ICE_MECHANISM.toStack());
+        return List.of(CHILLED_MECHANISM.toStack(), FROZEN_MECHANISM.toStack(), ICE_MECHANISM.toStack(),
+            COLD_MANIFOLD_ITEM.toStack(), COMPRESSED_COLD_PLATE_ITEM.toStack(), FROST_SENSOR_ITEM.toStack(), ICE_CHEST_ITEM.toStack());
     }
 }
