@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
  * JEI info pages of the Logistics Extensions (guide: {@code guide/systems/logistics-extensions.md}). The numbers quoted in
  * the lang text come from {@code VaultStackBlockEntity.MULTIPLIERS} (2 / 4 / 8) and {@code VaultMagnetBlockEntity}
  * (radius 3 / 5 / 8, a scan every 10 ticks, 8 items), {@code VaultEjectorBlockEntity} (16 items / 4 drops every 20 ticks, cap 8)
- * and {@code VaultTidyBlockEntity} (one sort per 20 ticks): change them together.
+ * and {@code VaultTidyBlockEntity} (one sort per 20 ticks), {@code LinkReserveBlockEntity} (8 to 512, default 64), {@code LinkQuotaBlockEntity} (16 to 1024 per 1200 ticks, default 128) and {@code LinkLedgerBlockEntity} (32 kinds, 8 shown, 15 for 40 ticks): change them together.
  */
 final class LogExtInfo {
 

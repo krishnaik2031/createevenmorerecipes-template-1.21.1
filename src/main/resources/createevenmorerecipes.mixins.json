@@ -79,6 +79,7 @@
     "PackagerBlockEntityLinkMixin",
     "LogisticallyLinkedBehaviourMixin",
     "LogisticsManagerMixin",
+    "PackagerLinkBlockEntityMixin",
     "ParallelDeployerActivateMixin",
     "PipeNetworkSeparationMixin",
     "PumpBlockEntityMixin",
