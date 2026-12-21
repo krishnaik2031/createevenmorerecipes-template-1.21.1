@@ -285,7 +285,7 @@ def recipes():
 
 def desserts():
     ids = ["carrot_cake_slice"] + [d[0] for d in BAKERY_DISHES] + [d[0] for d in SHOWPIECE_DISHES]
-    ids += [d[0] for d in PASTRY_DISHES if d[5] in ("cookie", "glazed", "filled")]
+    ids += [d[0] for d in PASTRY_DISHES if d[5] in ("cookie", "glazed", "filled", "seasonal")]
     ids += [i for i in CHOC_DESSERTS if i not in ids]  # chat 4: iced, dipped and Gingerbread House pieces
     ids += [i for i in OLD_DESSERTS if i not in ids]
     return ids

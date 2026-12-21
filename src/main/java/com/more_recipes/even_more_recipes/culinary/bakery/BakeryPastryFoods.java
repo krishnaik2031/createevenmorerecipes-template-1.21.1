@@ -78,6 +78,16 @@ public final class BakeryPastryFoods {
     public static final DeferredItem<Item> APPLE_STRUDEL = dish("apple_strudel", 7, 0.6f);
     public static final DeferredItem<Item> BAKLAVA = dish("baklava", 7, 0.6f);
 
+    // seasonal bakes (Bakery chat 5: Brick Oven and Decorating Station)
+    public static final DeferredItem<Item> SPICED_PUMPKIN_PIE = dish("spiced_pumpkin_pie", 8, 0.7f);
+    public static final DeferredItem<Item> HOT_CROSS_BUN = dish("hot_cross_bun", 5, 0.5f);
+    public static final DeferredItem<Item> FRUITCAKE = dish("fruitcake", 7, 0.6f);
+    public static final DeferredItem<Item> STOLLEN = dish("stollen", 6, 0.6f);
+    public static final DeferredItem<Item> PANETTONE = dish("panettone", 7, 0.6f);
+    public static final DeferredItem<Item> MINCE_PIE = dish("mince_pie", 5, 0.5f);
+    public static final DeferredItem<Item> YULE_LOG = dish("yule_log", 7, 0.6f);
+    public static final DeferredItem<Item> GINGERBREAD_MAN = dish("gingerbread_man", 4, 0.4f);
+
     private BakeryPastryFoods() {}
 
     private static DeferredItem<Item> dish(String id, int nutrition, float saturation) {
