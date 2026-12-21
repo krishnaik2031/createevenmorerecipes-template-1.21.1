@@ -59,6 +59,9 @@ public final class BuffGrades {
     public static final BuffGrade LIQUID_FERTILIZER = add("liquid_fertilizer", BuffChannel.FERTILE, 1.5f, 0, 20, 0);
     public static final BuffGrade PHOSPHATE_PACK = add("phosphate_pack", BuffChannel.FERTILE, 1.75f, 36_000, 0, 0);
     public static final BuffGrade GUANO_PACK = add("guano_pack", BuffChannel.FERTILE, 2.0f, 48_000, 0, 0);
+    // Hyper (Booster Fluids: speed x value, and the hard ceiling rises by capBonus; each also adds capBonus to the cap sum)
+    public static final BuffGrade LIQUID_HELIUM = add("liquid_helium", BuffChannel.HYPER, 1.25f, 0, 40, 1.0f);
+    public static final BuffGrade SUPERFLUID_COOLANT = add("superfluid_coolant", BuffChannel.HYPER, 1.5f, 0, 30, 2.0f);
     // Internal
     public static final BuffGrade COOLDOWN = add("cooldown", BuffChannel.COOLDOWN, 1, 0, 0, 0);
     public static final BuffGrade GOVERNOR = add("governor", BuffChannel.GOVERNOR, 1, 0, 0, 1.0f);
@@ -92,6 +95,17 @@ public final class BuffGrades {
     public static @Nullable BuffGrade forFluid(Fluid fluid) {
         return BY_FLUID.get(fluid);
     }
+
+    /**
+     * Whether a Booster Injector takes {@code grade}'s fluid: every Hyper grade plus the top fluid grade of each older
+     * channel (Cryo Coolant, Liquid Nitrogen, Synthetic Cutting Fluid, Liquid Oxygen). Chats 2-3 add the signature fluids.
+     */
+    public static boolean isBooster(@Nullable BuffGrade grade) {
+        return grade != null && (grade.channel() == BuffChannel.HYPER || BOOSTERS.contains(grade));
+    }
+
+    private static final java.util.Set<BuffGrade> BOOSTERS = java.util.Set.of(CRYO_COOLANT, LIQUID_NITROGEN,
+        SYNTHETIC_CUTTING_FLUID, LIQUID_OXYGEN);
 
     /** The fluids tied to {@code grade} (for JEI). */
     public static List<Fluid> fluidsOf(BuffGrade grade) {
