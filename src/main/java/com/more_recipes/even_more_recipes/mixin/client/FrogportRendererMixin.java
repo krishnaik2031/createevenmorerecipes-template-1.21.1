@@ -11,6 +11,8 @@ import com.more_recipes.even_more_recipes.logistics2.locker.ParcelLockerBlock;
 import com.more_recipes.even_more_recipes.logistics2.locker.client.ParcelLockerPartials;
 import com.more_recipes.even_more_recipes.network.client.CargoFrogportPartials;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlock;
+import com.more_recipes.even_more_recipes.postal.client.PostalFrogPartials;
+import com.more_recipes.even_more_recipes.postal.frog.PostalFrogportBlock;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
@@ -27,7 +29,9 @@ public abstract class FrogportRendererMixin {
         remap = false)
     private SuperByteBuffer createevenmorerecipes$compressedParts(PartialModel partial, BlockState state,
                                                                  Operation<SuperByteBuffer> original) {
-        if (state.getBlock() instanceof ParcelLockerBlock)
+        if (state.getBlock() instanceof PostalFrogportBlock postal)
+            partial = PostalFrogPartials.swap(postal.skin(), partial);
+        else if (state.getBlock() instanceof ParcelLockerBlock)
             partial = ParcelLockerPartials.swap(partial);
         else if (state.getBlock() instanceof CargoFrogportBlock)
             partial = CargoFrogportPartials.swap(partial);
