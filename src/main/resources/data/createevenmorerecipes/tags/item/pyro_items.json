@@ -1,15 +1,23 @@
 {
   "values": [
     "createevenmorerecipes:ash_pan",
+    "createevenmorerecipes:bonfire",
     "createevenmorerecipes:coal_brick",
     "createevenmorerecipes:combustion_mechanism",
     "createevenmorerecipes:fire_mechanism",
+    "createevenmorerecipes:fire_pit",
     "createevenmorerecipes:firelog",
+    "createevenmorerecipes:fireplace",
     "createevenmorerecipes:flint_striker",
+    "createevenmorerecipes:flue_pipe",
     "createevenmorerecipes:fuel_briquette_press",
     "createevenmorerecipes:fuel_pellet",
+    "createevenmorerecipes:hand_warmer",
+    "createevenmorerecipes:mantel",
     "createevenmorerecipes:oil_lighter",
+    "createevenmorerecipes:oil_sconce",
     "createevenmorerecipes:pitch_brand",
+    "createevenmorerecipes:pitch_torch",
     "createevenmorerecipes:soot",
     "createevenmorerecipes:tinderbox"
   ]
