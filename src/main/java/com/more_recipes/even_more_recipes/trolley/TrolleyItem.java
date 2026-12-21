@@ -197,6 +197,10 @@ public class TrolleyItem extends Item {
         if (factor != 1.0f)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.speed_factor", Math.round(factor * 100))
                 .withStyle(ChatFormatting.AQUA));
+        net.minecraft.world.item.DyeColor paint = TrolleyPaint.dyeOf(stack);
+        if (paint != null)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.painted",
+                Component.translatable("color.minecraft." + paint.getName())).withStyle(ChatFormatting.LIGHT_PURPLE));
         for (TrolleyUpgrade upgrade : TrolleyUpgrade.values())
             if (hasUpgrade(stack, upgrade))
                 tooltip.add(Component.translatable("createevenmorerecipes.trolley.upgrade." + upgrade.id()).withStyle(ChatFormatting.GREEN));
