@@ -162,11 +162,13 @@ public final class Pyro {
     /** Called from {@code Frontier.register(modEventBus)}: the Warmth effect. */
     public static void register(IEventBus modEventBus) {
         Warmth.register(modEventBus);
+        PyroConfig.register();
     }
 
     /** Called from {@code Frontier.init()}: loading the class registers everything above. */
     public static void init() {
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.init();
+        com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress and Display Sources. */
@@ -174,6 +176,7 @@ public final class Pyro {
         WorkshopMachines.stress(BRIQUETTE_PRESS.block(), PRESS_STRESS, false);
         DisplaySource.BY_BLOCK.add(BRIQUETTE_PRESS.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.commonSetup();
+        com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -182,6 +185,7 @@ public final class Pyro {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, OPEN_FIRE_BE.get(), (fire, side) -> fire.automation());
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new OilLighterItem.Handler(stack), OIL_LIGHTER);
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -193,6 +197,7 @@ public final class Pyro {
             PITCH_TORCH_ITEM, OIL_SCONCE_ITEM, HAND_WARMER))
             items.add(item.toStack());
         items.addAll(com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.tabItems());
         return items;
     }
 }

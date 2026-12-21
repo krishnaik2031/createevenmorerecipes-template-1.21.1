@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.pyro.Pyro;
+import com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition;
 import com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
@@ -29,6 +30,9 @@ public final class PyroJEI {
         categories.add(GridCategory.create(PyroFireworks.StarRolling.class, PyroFireworks.STAR_ROLLING, PyroFireworks.STAR_ROLLER.block()::get, "star_rolling"));
         categories.add(GridCategory.create(PyroFireworks.RocketRolling.class, PyroFireworks.ROCKET_ROLLING, PyroFireworks.ROCKET_ROLLER.block()::get,
             "rocket_rolling"));
+        // chat 4: demolition
+        categories.add(GridCategory.create(PyroDemolition.DynamiteRolling.class, PyroDemolition.DYNAMITE_ROLLING, PyroDemolition.DYNAMITE_ROLLER.block()::get,
+            "dynamite_rolling"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -64,6 +68,14 @@ public final class PyroJEI {
         info(registration, PyroFireworks.MORTAR_TUBE_ITEM.toStack(), "mortar_tube");
         info(registration, PyroFireworks.MORTAR_RACK_ITEM.toStack(), "mortar_rack");
         info(registration, PyroFireworks.FIRING_BOARD_ITEM.toStack(), "firing_board");
+        // chat 4: demolition
+        info(registration, PyroDemolition.PLUNGER_DETONATOR_ITEM.toStack(), "plunger_detonator");
+        info(registration, PyroDemolition.REMOTE_DETONATOR.toStack(), "remote_detonator");
+        info(registration, PyroDemolition.TRENCH_CHARGE_ITEM.toStack(), "trench_charge");
+        info(registration, PyroDemolition.TERRACE_CHARGE_ITEM.toStack(), "terrace_charge");
+        info(registration, PyroDemolition.BLAST_BLANKET_ITEM.toStack(), "blast_blanket");
+        info(registration, PyroDemolition.DYNAMITE_ROLLER.stack(), "dynamite_roller");
+        info(registration, PyroDemolition.DYNAMITE_STICK_ITEM.toStack(), "dynamite_stick");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
