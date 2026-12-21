@@ -9,5 +9,7 @@ public enum ControlKind {
     /** Slows a passing trolley to {@value Trolleys#BRAKE_SPEED} blocks per tick; redstone releases it. */
     BRAKE,
     /** Counts the trolleys and gives a redstone pulse for each. */
-    DETECTOR
+    DETECTOR,
+    /** Reads how full a passing trolley is: comparator output for {@value Trolleys#FILL_HOLD} ticks, holds nothing. */
+    FILL
 }

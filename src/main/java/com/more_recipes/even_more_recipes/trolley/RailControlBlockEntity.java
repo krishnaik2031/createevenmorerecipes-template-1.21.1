@@ -26,6 +26,9 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
     private long lastPass = -1_000_000L;
     /** Game time the detector's pulse ends (transient). */
     private long pulseUntil;
+    /** Fill Detector: the comparator strength of the trolley that just passed (transient) and the percent it showed (saved, for goggles and Display Links). */
+    private int fillSignal;
+    private int lastFill;
 
     public RailControlBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -49,6 +52,16 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
 
     public int lastItems() {
         return lastItems;
+    }
+
+    /** Fill Detector: the comparator output (0 once {@value Trolleys#FILL_HOLD} ticks have passed). */
+    public int fillSignal() {
+        return fillSignal;
+    }
+
+    /** Fill Detector: how full the last trolley was, in percent. */
+    public int lastFill() {
+        return lastFill;
     }
 
     /** Trolleys a signal holds right now. */
@@ -97,6 +110,16 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                     pulseUntil = now + 10;
                 }
             }
+            case FILL -> {
+                passed++;
+                lastFill = Math.round(TrolleyItem.fill(item.stack) * 100);
+                fillSignal = TrolleyItem.fillSignal(item.stack);
+                light(true);
+                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+                pulseUntil = now + Trolleys.FILL_HOLD;
+                setChanged();
+                sendData();
+            }
             case DETECTOR -> {
                 passed++;
                 lastAddress = TrolleyItem.address(item.stack);
@@ -128,6 +151,10 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         } else if (pulseUntil != 0 && level.getGameTime() >= pulseUntil) {
             pulseUntil = 0;
             light(false);
+            if (fillSignal != 0) {
+                fillSignal = 0;
+                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            }
         }
     }
 
@@ -137,6 +164,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         tag.putLong("Passed", passed);
         tag.putString("LastAddress", lastAddress);
         tag.putInt("LastItems", lastItems);
+        tag.putInt("LastFill", lastFill);
     }
 
     @Override
@@ -145,6 +173,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         passed = tag.getLong("Passed");
         lastAddress = tag.getString("LastAddress");
         lastItems = tag.getInt("LastItems");
+        lastFill = tag.getInt("LastFill");
     }
 
     @Override
@@ -152,6 +181,12 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
         String key = "createevenmorerecipes.trolley.control." + kind().name().toLowerCase() + (powered() ? ".powered" : ".idle");
         tooltip.add(Component.literal("    ").append(Component.translatable(key)).withStyle(ChatFormatting.AQUA));
+        if (kind() == ControlKind.FILL) {
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.fill_last",
+                lastFill)).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
+                passed)).withStyle(ChatFormatting.GRAY));
+        }
         if (kind() == ControlKind.DETECTOR) {
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
                 passed)).withStyle(ChatFormatting.GRAY));

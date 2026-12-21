@@ -17,6 +17,14 @@ public class TrolleyDisplaySource extends DisplaySource {
 
     @Override
     public List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats) {
+        if (context.getSourceBlockEntity() instanceof RailControlBlockEntity control && control.kind() == ControlKind.FILL) {
+            MutableComponent fill = Component.translatable("createevenmorerecipes.trolley.control.fill_last", control.lastFill());
+            if (stats.maxRows() < 2)
+                return List.of(fill);
+            return List.of(fill, Component.translatable("createevenmorerecipes.trolley.control.passed", control.passed()));
+        }
+        if (context.getSourceBlockEntity() instanceof TransshipmentDockBlockEntity dock)
+            return List.of(Component.translatable("createevenmorerecipes.trolley.station.moved", dock.stacksMoved()));
         if (context.getSourceBlockEntity() instanceof RailControlBlockEntity control) {
             MutableComponent count = Component.translatable("createevenmorerecipes.trolley.control.passed", control.passed());
             if (stats.maxRows() < 2)
