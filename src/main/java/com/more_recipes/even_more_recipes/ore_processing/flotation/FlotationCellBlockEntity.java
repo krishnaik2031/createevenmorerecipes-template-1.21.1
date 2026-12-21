@@ -67,7 +67,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Flotation Cell is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size, 8 input and 18 output slots.
  */
-public class FlotationCellBlockEntity extends SmartBlockEntity implements CompressedMachine, IHaveGoggleInformation {
+public class FlotationCellBlockEntity extends SmartBlockEntity implements CompressedMachine, IHaveGoggleInformation, com.more_recipes.even_more_recipes.maintenance.ChemicalMachine {
 
     /** The air speed at which a recipe's {@code processing_time} is measured. */
     public static final int REFERENCE_RPM = 64;
@@ -303,7 +303,8 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
 
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + airSpeed / REFERENCE_RPM * boost * compressionTier.speedFactor());
+            progress = Math.min(time, progress + airSpeed / REFERENCE_RPM * boost * compressionTier.speedFactor()
+                * com.more_recipes.even_more_recipes.maintenance.MachineBuffs.speedFactor(this));
         if (progress < time) {
             setRunning(true);
             return;
@@ -513,6 +514,7 @@ public class FlotationCellBlockEntity extends SmartBlockEntity implements Compre
                 Math.round(airSpeed), boost), ChatFormatting.GRAY));
         else
             tooltip.add(line(Component.translatable("createevenmorerecipes.flotation.no_air"), ChatFormatting.RED));
+        com.more_recipes.even_more_recipes.maintenance.MachineBuffs.addGoggleLines(this, tooltip); // Catalysis
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         if (stalled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.flotation.stalled"), ChatFormatting.RED));
