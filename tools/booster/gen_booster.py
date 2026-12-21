@@ -12,7 +12,7 @@ tools/lubrication/gen_lubrication_assets.py. Deterministic, so a rerun changes n
 
 Chat 1 (Hyper foundation): blocks booster_injector (steel plate, a violet-white cryo sight slot and a ceramic-white nozzle
 tip; facing like the Coolant Jacket) and compressed_booster_injector (cube_bottom_top, titanium plating, a frosted cryo
-window); crafting recipes of both; loot tables; advancements root, injector, compressed_injector, hyper.
+window); crafting recipes of both; loot tables; advancements root, injector, compressed_injector, hyper, assist, catalysis, shield.
 """
 
 import json
@@ -191,6 +191,13 @@ def gen_advancements():
                 {"placed": placed("compressed_booster_injector")})
     advancement("hyper", "%s:overclock_governor" % MOD, "injector",
                 {"got_it": {"trigger": "%s:booster_hyper" % MOD, "conditions": {}}}, frame="challenge")
+    # chat 2: signature pairs, each granted by a Booster Injector feeding the grade (BoosterAdvancements.granted)
+    advancement("assist", "%s:hydraulic_fluid_bucket" % MOD, "injector",
+                {"got_it": {"trigger": "%s:booster_assist" % MOD, "conditions": {}}})
+    advancement("catalysis", "%s:hydrogen_peroxide_bucket" % MOD, "injector",
+                {"got_it": {"trigger": "%s:booster_catalysis" % MOD, "conditions": {}}})
+    advancement("shield", "%s:liquid_argon_bucket" % MOD, "injector",
+                {"got_it": {"trigger": "%s:booster_shield" % MOD, "conditions": {}}})
 
 
 if __name__ == "__main__":

@@ -134,7 +134,7 @@ public abstract class ChemMachineBlockEntity extends SmartBlockEntity implements
                 }
             }
         }
-        core.tick(level, rate(), heat, itemScale(), forcedState());
+        core.tick(level, rate() * com.more_recipes.even_more_recipes.maintenance.MachineBuffs.speedFactor(this), heat, itemScale(), forcedState());
         if (dirty && level.getGameTime() % 5 == 0) {
             dirty = false;
             sendData();
