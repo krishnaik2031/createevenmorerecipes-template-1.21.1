@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
+import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -30,6 +31,13 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Fibrecraft.Dyeing.class, Fibrecraft.DYEING, Fibrecraft.DYE_TROUGH.block()::get, "dyeing"));
         categories.add(GridCategory.create(Fibrecraft.Sailmaking.class, Fibrecraft.SAILMAKING, Fibrecraft.SAILMAKERS_BENCH.block()::get, "sailmaking"));
         categories.add(GridCategory.create(Fibrecraft.NetMaking.class, Fibrecraft.NET_MAKING, Fibrecraft.NET_MAKER.block()::get, "net_making"));
+        // chat 2: leather and woodcraft
+        categories.add(GridCategory.create(Leathercraft.Saddlery.class, Leathercraft.SADDLERY, Leathercraft.SADDLERS_BENCH.block()::get, "saddlery"));
+        categories.add(GridCategory.create(Leathercraft.Fleshing.class, Leathercraft.FLESHING, Leathercraft.HIDE_SCRAPER.block()::get, "fleshing"));
+        categories.add(GridCategory.create(Leathercraft.BasketWeaving.class, Leathercraft.BASKET_WEAVING, Leathercraft.BASKET_WEAVERS_BENCH.block()::get, "basket_weaving"));
+        categories.add(GridCategory.create(Leathercraft.BrushMaking.class, Leathercraft.BRUSH_MAKING, Leathercraft.BRUSH_MAKER.block()::get, "brush_making"));
+        categories.add(GridCategory.create(Leathercraft.Wheelwrighting.class, Leathercraft.WHEELWRIGHTING, Leathercraft.WHEELWRIGHTS_BENCH.block()::get, "wheelwrighting"));
+        categories.add(GridCategory.create(Leathercraft.Lampwrighting.class, Leathercraft.LAMPWRIGHTING, Leathercraft.LAMPWRIGHTS_BENCH.block()::get, "lampwrighting"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -49,6 +57,21 @@ public final class TradesJEI {
         info(registration, Fibrecraft.CANVAS_TARP.get().asItem().getDefaultInstance(), "canvas_tarp");
         info(registration, Fibrecraft.CARGO_NET.get().asItem().getDefaultInstance(), "cargo_net");
         info(registration, Fibrecraft.SAFETY_NET.get().asItem().getDefaultInstance(), "safety_net");
+        // chat 2: leather and woodcraft
+        info(registration, Leathercraft.SADDLERS_BENCH.stack(), "saddlers_bench");
+        info(registration, Leathercraft.HIDE_SCRAPER.stack(), "hide_scraper");
+        info(registration, Leathercraft.BASKET_WEAVERS_BENCH.stack(), "basket_weavers_bench");
+        info(registration, Leathercraft.BRUSH_MAKER.stack(), "brush_maker");
+        info(registration, Leathercraft.WHEELWRIGHTS_BENCH.stack(), "wheelwrights_bench");
+        info(registration, Leathercraft.LAMPWRIGHTS_BENCH.stack(), "lampwrights_bench");
+        info(registration, Leathercraft.SCRAPED_HIDE.toStack(), "scraped_hide");
+        info(registration, Leathercraft.FAT_SCRAP.toStack(), "fat_scrap");
+        info(registration, Leathercraft.WICKER_STRIP.toStack(), "wicker_strip");
+        info(registration, Leathercraft.BRISTLE_TUFT.toStack(), "bristle_tuft");
+        info(registration, Leathercraft.WOODEN_WHEEL.toStack(), "wooden_wheel");
+        info(registration, Leathercraft.SHOD_WHEEL.toStack(), "shod_wheel");
+        info(registration, Leathercraft.PAPER_LANTERN.get().asItem().getDefaultInstance(), "paper_lanterns");
+        info(registration, Leathercraft.CANDLE_LANTERN.get().asItem().getDefaultInstance(), "paper_lanterns");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
