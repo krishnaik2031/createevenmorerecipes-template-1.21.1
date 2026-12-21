@@ -4,6 +4,8 @@ import com.more_recipes.even_more_recipes.culinary2.pressing.PressRecipes;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.meat.MeatRecipes;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
+import com.more_recipes.even_more_recipes.culinary2.world.World;
+import com.more_recipes.even_more_recipes.culinary2.world.WorldRecipes;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
@@ -108,6 +110,16 @@ public final class CulinaryJEI {
             Meat.SOUP_POT.block(), Meat.SOUP_POT::stack, true));
         categories.add(KitchenCategory.station(MeatRecipes.Griddling.class, Meat.GRIDDLING, "griddling",
             Meat.GRIDDLE.block(), Meat.GRIDDLE::stack, true));
+        categories.add(KitchenCategory.station(WorldRecipes.TortillaPressing.class, World.TORTILLA_PRESSING, "tortilla_pressing",
+            World.TORTILLA_PRESS.block(), World.TORTILLA_PRESS::stack, false));
+        categories.add(KitchenCategory.station(WorldRecipes.Tandoor.class, World.TANDOOR, "tandoor",
+            World.TANDOOR_OVEN.block(), World.TANDOOR_OVEN::stack, true));
+        categories.add(KitchenCategory.station(WorldRecipes.SushiRolling.class, World.SUSHI_ROLLING, "sushi_rolling",
+            World.SUSHI_COUNTER.block(), World.SUSHI_COUNTER::stack, false));
+        categories.add(KitchenCategory.station(WorldRecipes.Stacking.class, World.STACKING, "stacking",
+            World.SANDWICH_STATION.block(), World.SANDWICH_STATION::stack, false));
+        categories.add(KitchenCategory.station(WorldRecipes.Steaming.class, World.STEAMING, "steaming",
+            World.STEAMER.block(), World.STEAMER::stack, true));
         categories.add(KitchenCategory.station(BakeryRecipes.CakeDecorating.class, Bakery.CAKE_DECORATING, "cake_decorating",
             Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false));
         categories.add(KitchenCategory.station(BakeryRecipes.Laminating.class, BakeryPastry.LAMINATING, "laminating",

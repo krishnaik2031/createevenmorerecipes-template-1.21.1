@@ -90,6 +90,12 @@
     "createevenmorerecipes:raw_hot_dog",
     "createevenmorerecipes:bbq_rub",
     "createevenmorerecipes:stir_fry_sauce",
-    "createevenmorerecipes:teriyaki_sauce"
+    "createevenmorerecipes:teriyaki_sauce",
+    "createevenmorerecipes:corn_masa",
+    "createevenmorerecipes:flour_tortilla",
+    "createevenmorerecipes:corn_tortilla",
+    "createevenmorerecipes:taco_shell",
+    "createevenmorerecipes:tostada",
+    "createevenmorerecipes:nori"
   ]
 }
