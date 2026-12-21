@@ -32,6 +32,12 @@
     },
     "createevenmorerecipes:fuel_pellet": {
       "burn_time": 400
+    },
+    "createevenmorerecipes:bagasse": {
+      "burn_time": 200
+    },
+    "createevenmorerecipes:bagasse_block": {
+      "burn_time": 1800
     }
   }
 }

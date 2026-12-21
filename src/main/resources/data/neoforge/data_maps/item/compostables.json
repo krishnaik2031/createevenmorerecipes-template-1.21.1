@@ -224,6 +224,18 @@
     },
     "createevenmorerecipes:bone_char": {
       "chance": 0.3
+    },
+    "createevenmorerecipes:bagasse": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:silage": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:bran": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:pigeon_droppings": {
+      "chance": 0.5
     }
   }
 }
