@@ -47,6 +47,16 @@ public class BoosterBayBlock extends RotatedPillarKineticBlock implements IBE<Bo
     }
 
     @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof BoosterBayBlockEntity bay ? bay.comparatorSignal() : 0;
+    }
+
+    @Override
     public Class<BoosterBayBlockEntity> getBlockEntityClass() {
         return BoosterBayBlockEntity.class;
     }

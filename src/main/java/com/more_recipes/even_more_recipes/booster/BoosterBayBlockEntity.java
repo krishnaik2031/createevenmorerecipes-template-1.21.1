@@ -44,6 +44,7 @@ public class BoosterBayBlockEntity extends KineticBlockEntity {
 
     // Assigned after super(): Create's constructor runs before this class's fields exist.
     private final FluidTank[] boost = new FluidTank[TANKS];
+    private int lastSignal;
     private final FluidTank[] back = new FluidTank[TANKS];
     private final float[] carry = new float[TANKS];
     private final IFluidHandler fluidHandler;
@@ -81,6 +82,15 @@ public class BoosterBayBlockEntity extends KineticBlockEntity {
         return fluidHandler;
     }
 
+    /** Comparator: the fullest booster tank, 0 when all are empty, else 1 to 15. */
+    public int comparatorSignal() {
+        int best = 0;
+        for (FluidTank t : boost)
+            if (!t.isEmpty())
+                best = Math.max(best, Math.min(15, 1 + t.getFluidAmount() * 14 / t.getCapacity()));
+        return best;
+    }
+
     public int serviced() {
         return serviced;
     }
@@ -97,6 +107,11 @@ public class BoosterBayBlockEntity extends KineticBlockEntity {
             servicePass();
         if (dirty && now % 10 == 0) {
             dirty = false;
+            int signal = comparatorSignal();
+            if (signal != lastSignal) {
+                lastSignal = signal;
+                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            }
             sendData();
         }
     }

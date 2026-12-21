@@ -102,6 +102,28 @@ public final class Boosters {
     public static final DeferredItem<OilCanItem> BOOSTER_CELL = CreateEvenMoreRecipes.ITEMS.registerItem("booster_cell",
         props -> new OilCanItem(props.stacksTo(1), BOOSTER_CELL_CAPACITY, false, true));
 
+    // ---- Chat 5: Injector Rack decor ------------------------------------------------------------------------------------
+
+    /** The Injector Rack decor (name part of {@code injector_rack_<name>}). */
+    public static final List<String> RACK = List.of("casing", "plating", "panel", "grate", "vent", "lamp", "pillar", "cabinet");
+    public static final List<DeferredBlock<? extends Block>> RACK_BLOCKS = new ArrayList<>();
+    public static final List<DeferredItem<BlockItem>> RACK_ITEMS = new ArrayList<>();
+
+    static {
+        for (String name : RACK) {
+            String id = "injector_rack_" + name;
+            BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+                .strength(1.5f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops();
+            if (name.equals("lamp"))
+                props = props.lightLevel(state -> 15);
+            DeferredBlock<? extends Block> block = name.equals("pillar")
+                ? CreateEvenMoreRecipes.BLOCKS.registerBlock(id, net.minecraft.world.level.block.RotatedPillarBlock::new, props)
+                : CreateEvenMoreRecipes.BLOCKS.registerBlock(id, Block::new, props);
+            RACK_BLOCKS.add(block);
+            RACK_ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block));
+        }
+    }
+
     private Boosters() {}
 
     /** From {@code Maintenance.init}: loading the holders adds their fluids, blocks, items and block entities. */
@@ -182,6 +204,8 @@ public final class Boosters {
         items.add(AFTERBURNER_ITEM.toStack());
         items.add(BOOSTER_CELL.toStack());
         items.add(BOOSTER_BAY_ITEM.toStack());
+        for (DeferredItem<BlockItem> rack : RACK_ITEMS)
+            items.add(rack.toStack());
         return items;
     }
 }
