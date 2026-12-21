@@ -68,6 +68,11 @@ public final class PneumaticNetwork {
         inFlight = Math.max(0, inFlight + delta);
     }
 
+    /** Positions (as longs) of every part of this network, for tools that look for one kind of part on a click; never scan this each tick. */
+    public it.unimi.dsi.fastutil.longs.LongSet partPositions() {
+        return connections.keySet();
+    }
+
     private PneumaticNetwork() {}
 
     /** Builds the network the part at {@code start} is in and gives it to every part of it. */

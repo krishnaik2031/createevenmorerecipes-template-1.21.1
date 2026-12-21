@@ -34,6 +34,19 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
+    /** Whether a route can end here (a station, depot, buffer or Waypoint Post): a Route Card can name it as a stop. */
+    public boolean isStop() {
+        return isTerminal();
+    }
+
+    /**
+     * What a Route Card says about this part: 0 = the trolley has no route, 1 = this is its next stop, -1 = its next stop
+     * is elsewhere (a terminal then takes the trolley only when it is 0 or 1; see {@link Routes}).
+     */
+    protected final int routeCheck(ItemStack trolley) {
+        return Routes.check(trolley, worldPosition);
+    }
+
     /** The tier of this part when it is an Overhead Rail, else null. */
     protected RailTier railTier() {
         return getBlockState().getBlock() instanceof RailPartBlock<?> block ? block.railTier() : null;
@@ -89,6 +102,7 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
         PneumaticNetwork network = network();
         if (!network.hasRoom())
             return false;
+        Routes.skipStale(level, trolley, worldPosition);
         PneumaticNetwork.Plan plan = network.plan(level, this, trolley);
         if (plan == null || !accept.test(plan.destination()))
             return false;

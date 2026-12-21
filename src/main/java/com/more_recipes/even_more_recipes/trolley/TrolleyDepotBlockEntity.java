@@ -106,7 +106,12 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
 
     @Override
     protected int acceptedCount(ItemStack stack) {
-        return stack.getItem() instanceof TrolleyItem && takes(stack) && hasRoom() ? 1 : 0;
+        if (!(stack.getItem() instanceof TrolleyItem) || !hasRoom())
+            return 0;
+        int route = routeCheck(stack);
+        if (route != 0)
+            return route > 0 ? 1 : 0; // a routed trolley comes only to its next stop
+        return takes(stack) ? 1 : 0;
     }
 
     @Override
@@ -114,7 +119,9 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
         items.remove(item);
         setChanged();
         if (hasRoom() && item.stack.getItem() instanceof TrolleyItem) {
-            trolleys.add(item.stack.copy());
+            ItemStack arrived = item.stack.copy();
+            Routes.arrived(arrived, worldPosition);
+            trolleys.add(arrived);
             landed();
             notifyChange();
         } else {
@@ -144,17 +151,60 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
         cooldown -= 4;
         if (cooldown > 0 || powered)
             return;
-        cooldown = AUTO_INTERVAL;
+        cooldown = autoInterval();
         for (int i = 0; i < trolleys.size(); i++) {
             if (autoSends(trolleys.get(i)) && send(i))
                 return;
         }
     }
 
-    /** Launches the trolley in slot {@code index} toward the nearest station that takes it (never another depot). */
+    /** Ticks between two sends in Auto mode. */
+    protected int autoInterval() {
+        return AUTO_INTERVAL;
+    }
+
+    /** The trolley as it leaves (a Timetable Depot stamps its Route Card on it); must not change the stored stack unless it launches. */
+    protected ItemStack prepare(ItemStack trolley) {
+        return trolley;
+    }
+
+    /** The first stored trolley that is empty (a Rail Call Button's pick), or -1. */
+    private int firstEmpty() {
+        for (int i = 0; i < trolleys.size(); i++)
+            if (TrolleyItem.isEmpty(trolleys.get(i)))
+                return i;
+        return -1;
+    }
+
+    /** Whether an empty trolley is stored here. */
+    public boolean hasEmptyTrolley() {
+        return firstEmpty() >= 0;
+    }
+
+    /** Sends an empty trolley with a one-stop route to {@code stop} (a call); false when none is stored or the line cannot move it. */
+    public boolean dispatchTo(RouteData.Stop stop) {
+        int index = firstEmpty();
+        if (index < 0)
+            return false;
+        ItemStack trolley = trolleys.get(index).copy();
+        Routes.set(trolley, RouteData.single(stop));
+        if (!launchTrolley(trolley, destination -> destination.equals(stop.pos())))
+            return false;
+        trolleys.remove(index);
+        notifyChange();
+        return true;
+    }
+
+    /** The first stored trolley (read by Display Links), or empty. */
+    public ItemStack firstTrolley() {
+        return trolleys.isEmpty() ? ItemStack.EMPTY : trolleys.get(0);
+    }
+
+    /** Launches the trolley in slot {@code index} toward the nearest station that takes it (never another depot, unless its route says so). */
     private boolean send(int index) {
-        ItemStack trolley = trolleys.get(index);
-        if (!launchTrolley(trolley, destination -> !(level.getBlockEntity(destination) instanceof TrolleyDepotBlockEntity)))
+        ItemStack trolley = prepare(trolleys.get(index));
+        if (!launchTrolley(trolley, destination -> Routes.routed(trolley)
+            || !(level.getBlockEntity(destination) instanceof TrolleyDepotBlockEntity)))
             return false;
         trolleys.remove(index);
         notifyChange();
