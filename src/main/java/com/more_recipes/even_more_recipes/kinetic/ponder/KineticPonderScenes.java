@@ -131,6 +131,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderScenes.register(helper);
         com.more_recipes.even_more_recipes.extension.ponder.ExtensionPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.nature.ponder.NaturePonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.deepfreeze.ponder.DeepFreezePonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.BreweryPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.ChemistryPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.AgroPonderScenes.register(helper);

@@ -70,6 +70,7 @@ PONDERS = [
     (JAVA / "gemworks/ponder", "GemworksPonderTags.java"),
     (JAVA / "postal/ponder", "PostalPonderTags.java"),
     (JAVA / "trades/ponder", "TradesPonderTags.java"),
+    (JAVA / "deepfreeze/ponder", "DeepFreezePonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 

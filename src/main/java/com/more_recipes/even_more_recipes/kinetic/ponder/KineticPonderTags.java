@@ -103,6 +103,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.maintenance.ponder.MaintenancePonderTags.register(helper);
         com.more_recipes.even_more_recipes.extension.ponder.ExtensionPonderTags.register(helper);
         com.more_recipes.even_more_recipes.nature.ponder.NaturePonderTags.register(helper);
+        com.more_recipes.even_more_recipes.deepfreeze.ponder.DeepFreezePonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.BreweryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.ChemistryPonderTags.register(helper);
         com.more_recipes.even_more_recipes.fluids2.ponder.AgroPonderTags.register(helper);
