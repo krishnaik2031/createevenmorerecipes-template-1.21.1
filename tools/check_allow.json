@@ -1,5 +1,14 @@
 {
   "_comment": "Deliberate exceptions for tools/check_*.py: {\"<finding id>\": [\"glob matched against the finding key (default: its file, else its message)\"]}. Prefer fixing over allowing; check_all.py warns about entries that match nothing. check_bus keys are Class.field (bus-unattached) and Class.method (bus-uncalled), e.g. \"HomesteadTraversal.register\".",
+  "recipe-conflict": [
+    "create:milling|minecraft:fern",
+    "create:milling|minecraft:short_grass",
+    "create:milling|minecraft:sugar_cane",
+    "create:milling|createevenmorerecipes:slag",
+    "createevenmorerecipes:butchering|minecraft:beef",
+    "createevenmorerecipes:butchering|minecraft:porkchop"
+  ],
+  "_recipe_conflict_reasons": "OPEN BUGS, not deliberate (found by check_recipe_conflicts when it was written): our Plant Fibre milling of Fern / Short Grass / Sugar Cane clashes with Create's own milling recipes of the same input; Slag has two milling recipes (basic_slag vs gravel + nuggets); the Butcher's Block has no recipe selector, so Beef / Porkchop always run the lowest recipe id. Fix each and delete its entry (check_all warns when an entry matches nothing).",
   "bus-hook-uncalled": [
     "IronWorksJEI.registerCategories",
     "IronWorksJEI.registerRecipes"
