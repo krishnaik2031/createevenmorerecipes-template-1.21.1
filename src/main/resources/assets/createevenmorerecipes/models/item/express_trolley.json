@@ -4,7 +4,8 @@
     "body": "createevenmorerecipes:item/trolley/express_body",
     "plate": "createevenmorerecipes:item/trolley/express_plate",
     "wheel": "createevenmorerecipes:item/trolley/trolley_wheel",
-    "particle": "createevenmorerecipes:item/trolley/express_body"
+    "particle": "createevenmorerecipes:item/trolley/express_body",
+    "paint": "createevenmorerecipes:item/trolley/trolley_paint"
   },
   "elements": [
     {
@@ -72,6 +73,60 @@
             14
           ],
           "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        4.9,
+        7,
+        1.9
+      ],
+      "to": [
+        11.1,
+        9,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.9,
+            7,
+            11.1,
+            9
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            1.9,
+            7,
+            14.1,
+            9
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            4.9,
+            7,
+            11.1,
+            9
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            1.9,
+            7,
+            14.1,
+            9
+          ],
+          "texture": "#paint",
+          "tintindex": 0
         }
       }
     },

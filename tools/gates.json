@@ -53,6 +53,8 @@
       "^(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|steam_engine)$",
       "^compressed_(bronze|steel)_(fluid_tank|fluid_valve|mechanical_pump|steam_engine)$",
       "^steel_canister$",
+  "^(bronze|steel|titanium)_courier_bag$",
+      "^freight_cart$",
       "^extreme_blaze_burner$",
       "^extruder$",
       "^(compressed_|parallel_|routed_)?coil_winder$",

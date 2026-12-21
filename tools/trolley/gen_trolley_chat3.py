@@ -19,8 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from gen_trolley_chat1 import (  # noqa: E402
-    ASSETS, B, DATA, DIRS, I, MECH, RAIL_TEX, TEX_BLOCK, TEX_ITEM, arm, bm, box, item, lg, loot, model, panel, part, ref, save,
-    tag, write_json)
+    ASSETS, B, DATA, DIRS, I, MECH, RAIL_TEX, TEX_BLOCK, TEX_ITEM, arm, bm, box, item, lg, loot, model, paint_band, panel, part, ref,
+    save, tag, write_json)
 
 # tier: (block id, beam colours, beam border, flange colours, flange border, plate tag metal, previous rail)
 TIERS = {
@@ -88,9 +88,11 @@ def models():
         "compressed_trolley": ("compressed", ((2.5, 1, 2), (13.5, 10, 14))),
     }
     for vid, (prefix, (lo, hi)) in variants.items():
-        ttex = {"body": I + prefix + "_body", "plate": I + prefix + "_plate", "wheel": I + "trolley_wheel", "particle": I + prefix + "_body"}
+        ttex = {"body": I + prefix + "_body", "plate": I + prefix + "_plate", "wheel": I + "trolley_wheel", "particle": I + prefix + "_body",
+                "paint": I + "trolley_paint"}
         elements = [
             box(lo, hi, "#body"),
+            paint_band(lo, hi),
             box((4.5, 9, 4), (6, 15, 12), "#plate"),
             box((10, 9, 4), (11.5, 15, 12), "#plate"),
             box((3.5, 12, 4.5), (4.5, 15, 7), "#wheel"),

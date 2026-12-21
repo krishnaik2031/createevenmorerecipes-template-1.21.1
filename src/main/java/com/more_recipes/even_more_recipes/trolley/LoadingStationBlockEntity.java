@@ -43,6 +43,10 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     private int cooldown = INTERVAL;
     private int idle;
     protected long moved;
+    /** The condition of the stop the held trolley reached ({@link StopConditions}) and, for a wait, when it ends. */
+    private int condition;
+    private int conditionSeconds;
+    private long waitUntil;
     /** Client: what the goggles show. */
     private boolean clientHolds;
     private int clientCount;
@@ -103,6 +107,16 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         return false;
     }
 
+    /** Ticks between two working rounds (the Bronze, Steel and Titanium Loading Stations are faster). */
+    protected int interval() {
+        return INTERVAL;
+    }
+
+    /** Stacks moved per working round. */
+    protected int stacksPerRound() {
+        return 1;
+    }
+
     protected IItemHandler inventory() {
         Direction facing = getBlockState().getValue(LoadingStationBlock.FACING);
         return level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(facing), facing.getOpposite());
@@ -130,9 +144,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         if (mode() == StationMode.LOAD) {
             if (!TrolleyItem.isEmpty(stack))
                 return 0;
-            for (int slot = 0; slot < inventory.getSlots(); slot++)
-                if (cargoAllowed(inventory.extractItem(slot, 1, true)))
+            for (int slot = 0; slot < inventory.getSlots(); slot++) {
+                ItemStack probe = inventory.extractItem(slot, 1, true);
+                if (!probe.isEmpty() && cargoAllowed(probe))
                     return 1;
+            }
             return 0;
         }
         if (!addressAccepted(stack))
@@ -149,15 +165,31 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         setChanged();
         if (held.isEmpty() && item.stack.getItem() instanceof TrolleyItem) {
             held = item.stack.copy();
-            Routes.arrived(held, worldPosition);
+            setCondition(Routes.arrived(held, worldPosition));
             idle = 0;
-            cooldown = INTERVAL;
+            cooldown = interval();
             landed();
             notifyChange();
         } else {
             // Cannot happen while reservations hold; kept so a trolley is never lost silently.
             dropFlight(item);
         }
+    }
+
+    private void setCondition(RouteData.Stop reached) {
+        condition = reached == null ? StopConditions.NONE : reached.cond();
+        conditionSeconds = reached == null ? 0 : reached.seconds();
+        waitUntil = condition == StopConditions.WAIT ? level.getGameTime() + conditionSeconds * 20L : 0;
+    }
+
+    /** Whether the stop condition of the held trolley lets it leave (a wait is a minimum; loaded / empty only apply to the matching mode). */
+    private boolean mayDepart() {
+        return switch (condition) {
+            case StopConditions.WAIT -> level.getGameTime() >= waitUntil;
+            case StopConditions.LOADED -> mode() != StationMode.LOAD || TrolleyItem.isFull(held);
+            case StopConditions.EMPTY -> mode() != StationMode.UNLOAD || TrolleyItem.isEmpty(held);
+            default -> true;
+        };
     }
 
     protected void notifyChange() {
@@ -174,7 +206,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         super.serverTick();
         if (--cooldown > 0 || held.isEmpty())
             return;
-        cooldown = INTERVAL;
+        cooldown = interval();
         if (level.hasNeighborSignal(worldPosition))
             return;
         IItemHandler inventory = inventory();
@@ -187,9 +219,12 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     private void workLoad(IItemHandler inventory) {
-        if (loadOneStack(inventory)) {
+        int stacks = 0;
+        while (stacks < stacksPerRound() && loadOneStack(inventory))
+            stacks++;
+        if (stacks > 0) {
             idle = 0;
-            moved++;
+            moved += stacks;
             notifyChange();
             return;
         }
@@ -200,9 +235,12 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     private void workUnload(IItemHandler inventory) {
-        if (unloadOneStack(inventory)) {
+        int stacks = 0;
+        while (stacks < stacksPerRound() && unloadOneStack(inventory))
+            stacks++;
+        if (stacks > 0) {
             idle = 0;
-            moved++;
+            moved += stacks;
             notifyChange();
             return;
         }
@@ -250,8 +288,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
 
     /** Sends the held trolley on; waits (and retries later) when no destination takes it or the line cannot move it. */
     private void dispatch() {
+        if (!mayDepart())
+            return;
         if (launchTrolley(held, destination -> true)) {
             held = ItemStack.EMPTY;
+            condition = StopConditions.NONE;
             idle = 0;
             notifyChange();
         } else {
@@ -282,6 +323,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         tag.putLong("Moved", moved);
         if (!held.isEmpty())
             tag.put("Held", held.save(registries));
+        if (condition != StopConditions.NONE) {
+            tag.putInt("Cond", condition);
+            tag.putInt("CondSeconds", conditionSeconds);
+            tag.putLong("WaitUntil", waitUntil);
+        }
         if (clientPacket)
             tag.putInt("Count", held.isEmpty() ? 0 : TrolleyItem.count(held));
     }
@@ -291,6 +337,9 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         super.read(tag, registries, clientPacket);
         moved = tag.getLong("Moved");
         held = tag.contains("Held") ? ItemStack.parseOptional(registries, tag.getCompound("Held")) : ItemStack.EMPTY;
+        condition = held.isEmpty() ? StopConditions.NONE : tag.getInt("Cond");
+        conditionSeconds = tag.getInt("CondSeconds");
+        waitUntil = tag.getLong("WaitUntil");
         clientHolds = !held.isEmpty();
         clientCount = tag.getInt("Count");
     }
@@ -303,6 +352,9 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         tooltip.add(Component.literal("    ").append(clientHolds
             ? Component.translatable("createevenmorerecipes.trolley.station.holding", clientCount)
             : Component.translatable("createevenmorerecipes.trolley.station.waiting")).withStyle(ChatFormatting.GRAY));
+        if (clientHolds && condition != StopConditions.NONE)
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.station.condition",
+                StopConditions.describe(new RouteData.Stop(worldPosition, "", "", condition, conditionSeconds)))).withStyle(ChatFormatting.YELLOW));
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.station.moved",
             moved)).withStyle(ChatFormatting.GRAY));
         return true;

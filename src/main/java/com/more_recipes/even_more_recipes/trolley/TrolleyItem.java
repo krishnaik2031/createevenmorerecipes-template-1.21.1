@@ -153,6 +153,23 @@ public class TrolleyItem extends Item {
             .mapToInt(ItemStack::getCount).sum();
     }
 
+    /** How full the cargo is, 0 to 1: every slot counts its stack against the stack limit, so a half full trolley of 64s and a full one of 32s differ. */
+    public static float fill(ItemStack trolley) {
+        NonNullList<ItemStack> cargo = cargo(trolley);
+        float sum = 0;
+        for (ItemStack stack : cargo)
+            if (!stack.isEmpty())
+                sum += (float) stack.getCount() / stack.getMaxStackSize();
+        return cargo.isEmpty() ? 0 : sum / cargo.size();
+    }
+
+    /** The comparator strength of {@link #fill}: 0 for an empty trolley, else 1 to 15 (15 only when full). */
+    public static int fillSignal(ItemStack trolley) {
+        if (isEmpty(trolley))
+            return 0;
+        return Math.max(1, Math.min(15, (int) Math.floor(fill(trolley) * 15 + 0.5f)));
+    }
+
     /** Puts {@code stack} into the cargo (merging, then free slots); returns what did not fit. With {@code simulate} nothing changes. */
     public static ItemStack insert(ItemStack trolley, ItemStack stack, boolean simulate) {
         if (stack.isEmpty() || !(trolley.getItem() instanceof TrolleyItem item) || !item.accepts(stack))
@@ -197,6 +214,10 @@ public class TrolleyItem extends Item {
         if (factor != 1.0f)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.speed_factor", Math.round(factor * 100))
                 .withStyle(ChatFormatting.AQUA));
+        net.minecraft.world.item.DyeColor paint = TrolleyPaint.dyeOf(stack);
+        if (paint != null)
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.painted",
+                Component.translatable("color.minecraft." + paint.getName())).withStyle(ChatFormatting.LIGHT_PURPLE));
         for (TrolleyUpgrade upgrade : TrolleyUpgrade.values())
             if (hasUpgrade(stack, upgrade))
                 tooltip.add(Component.translatable("createevenmorerecipes.trolley.upgrade." + upgrade.id()).withStyle(ChatFormatting.GREEN));

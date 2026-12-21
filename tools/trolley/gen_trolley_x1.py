@@ -20,7 +20,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from gen_trolley_chat1 import (  # noqa: E402
-    ASSETS, DATA, I, TEX_ITEM, box, item, lg, panel, save, tag, write_json)
+    ASSETS, DATA, I, TEX_ITEM, box, item, lg, paint_band, panel, save, tag, write_json)
 
 
 def plates(metal):
@@ -126,9 +126,11 @@ def models():
         "hyper_trolley": ("hyper", ((6, 4, 1.5), (10, 9, 14.5))),
     }
     for vid, (prefix, (lo, hi)) in variants.items():
-        ttex = {"body": I + prefix + "_body", "plate": I + prefix + "_plate", "wheel": I + "trolley_wheel", "particle": I + prefix + "_body"}
+        ttex = {"body": I + prefix + "_body", "plate": I + prefix + "_plate", "wheel": I + "trolley_wheel", "particle": I + prefix + "_body",
+                "paint": I + "trolley_paint"}
         elements = [
             box(lo, hi, "#body"),
+            paint_band(lo, hi),
             box((4.5, 9, 4), (6, 15, 12), "#plate"),
             box((10, 9, 4), (11.5, 15, 12), "#plate"),
             box((3.5, 12, 4.5), (4.5, 15, 7), "#wheel"),

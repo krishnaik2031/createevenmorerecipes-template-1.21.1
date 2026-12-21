@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
+import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -19,21 +20,25 @@ public final class Trades {
 
     public static void init() {
         Fibrecraft.init(); // chat 1
+        Leathercraft.init(); // chat 2
         // one line per chat sub-holder: Xxx.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress values, Display Sources, fire. */
     public static void commonSetup() {
         Fibrecraft.commonSetup(); // chat 1
+        Leathercraft.commonSetup(); // chat 2
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         Fibrecraft.registerCapabilities(event); // chat 1
+        Leathercraft.registerCapabilities(event); // chat 2
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.addAll(Fibrecraft.tabItems()); // chat 1
+        items.addAll(Leathercraft.tabItems()); // chat 2
         return items;
     }
 }

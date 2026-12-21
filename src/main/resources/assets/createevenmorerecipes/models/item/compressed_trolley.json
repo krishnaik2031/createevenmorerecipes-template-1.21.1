@@ -4,7 +4,8 @@
     "body": "createevenmorerecipes:item/trolley/compressed_body",
     "plate": "createevenmorerecipes:item/trolley/compressed_plate",
     "wheel": "createevenmorerecipes:item/trolley/trolley_wheel",
-    "particle": "createevenmorerecipes:item/trolley/compressed_body"
+    "particle": "createevenmorerecipes:item/trolley/compressed_body",
+    "paint": "createevenmorerecipes:item/trolley/trolley_paint"
   },
   "elements": [
     {
@@ -72,6 +73,60 @@
             14
           ],
           "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        2.4,
+        3,
+        1.9
+      ],
+      "to": [
+        13.6,
+        5,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.4,
+            11,
+            13.6,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            1.9,
+            11,
+            14.1,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            2.4,
+            11,
+            13.6,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            1.9,
+            11,
+            14.1,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
         }
       }
     },

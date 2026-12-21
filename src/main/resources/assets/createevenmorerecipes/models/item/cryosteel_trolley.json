@@ -4,7 +4,8 @@
     "body": "createevenmorerecipes:item/trolley/cryosteel_body",
     "plate": "createevenmorerecipes:item/trolley/cryosteel_plate",
     "wheel": "createevenmorerecipes:item/trolley/trolley_wheel",
-    "particle": "createevenmorerecipes:item/trolley/cryosteel_body"
+    "particle": "createevenmorerecipes:item/trolley/cryosteel_body",
+    "paint": "createevenmorerecipes:item/trolley/trolley_paint"
   },
   "elements": [
     {
@@ -72,6 +73,60 @@
             14
           ],
           "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        1.4,
+        3,
+        1.9
+      ],
+      "to": [
+        14.6,
+        5,
+        14.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.4,
+            11,
+            14.6,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            1.9,
+            11,
+            14.1,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            1.4,
+            11,
+            14.6,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            1.9,
+            11,
+            14.1,
+            13
+          ],
+          "texture": "#paint",
+          "tintindex": 0
         }
       }
     },
