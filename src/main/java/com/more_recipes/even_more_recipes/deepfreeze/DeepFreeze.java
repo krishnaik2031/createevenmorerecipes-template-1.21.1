@@ -9,10 +9,13 @@ import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -88,6 +91,46 @@ public final class DeepFreeze {
     public static final DeferredHolder<DisplaySource, ColdReadoutDisplaySource> CHEST_DISPLAY_SOURCE =
         DISPLAY_SOURCES.register("ice_chest", () -> new ColdReadoutDisplaySource(ColdReadoutDisplaySource.Kind.CHEST));
 
+    // ---- Cryo Works II (chat 3) ---------------------------------------------------------------------------------------
+
+    /** Grown in the Cryo Crystallizer from Rime Dust and Chilled Brine; goes into Insulated Glass. */
+    public static final DeferredItem<Item> RIME_CRYSTAL = item("rime_crystal");
+
+    private static DeferredItem<Item> food(String id, int nutrition, float saturation) {
+        return CreateEvenMoreRecipes.ITEMS.registerSimpleItem(id, new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
+    }
+
+    /** The six Frozen Foods of the Flash Freezer: ready to eat, no cooking (Frozen Dough bakes to Bread). */
+    public static final DeferredItem<Item> FROZEN_BERRIES = food("frozen_berries", 3, 0.5f);
+    public static final DeferredItem<Item> FROZEN_FISH_FILLET = food("frozen_fish_fillet", 6, 0.7f);
+    public static final DeferredItem<Item> FROZEN_MEAT_CUT = food("frozen_meat_cut", 8, 0.8f);
+    public static final DeferredItem<Item> FROZEN_VEGETABLES = food("frozen_vegetables", 5, 0.7f);
+    public static final DeferredItem<Item> FROZEN_DOUGH = item("frozen_dough");
+    public static final DeferredItem<Item> FROZEN_TREAT = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("frozen_treat", new Item.Properties()
+        .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).fast().build()));
+
+    private static BlockBehaviour.Properties glass(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(0.6f).sound(SoundType.GLASS).noOcclusion()
+            .isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false)
+            .isViewBlocking((s, l, p) -> false);
+    }
+
+    /** Glass coated with metal vapour in the Vacuum Deposition Chamber. */
+    public static final DeferredBlock<TransparentBlock> MIRROR_GLASS = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "mirror_glass", TransparentBlock::new, glass(MapColor.COLOR_LIGHT_GRAY));
+    public static final DeferredItem<BlockItem> MIRROR_GLASS_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(MIRROR_GLASS);
+    /** Double glazing with a vacuum gap, sealed in the Vacuum Deposition Chamber. */
+    public static final DeferredBlock<TransparentBlock> INSULATED_GLASS = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "insulated_glass", TransparentBlock::new, glass(MapColor.ICE));
+    public static final DeferredItem<BlockItem> INSULATED_GLASS_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(INSULATED_GLASS);
+
+    /** A magnet block of Cryosteel sheets and Superconducting Coils (Ice + Cryo Mechanism); a component for later chats. */
+    public static final DeferredBlock<Block> SUPERCONDUCTING_MAGNET = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "superconducting_magnet", Block::new, metal(MapColor.COLOR_LIGHT_BLUE));
+    public static final DeferredItem<BlockItem> SUPERCONDUCTING_MAGNET_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SUPERCONDUCTING_MAGNET);
+    public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_SUPERCONDUCTING_MAGNET = incomplete("incomplete_superconducting_magnet");
+
     private DeepFreeze() {}
 
     private static DeferredItem<Item> item(String id) {
@@ -122,6 +165,9 @@ public final class DeepFreeze {
     /** The update's items for the mod's creative tab. */
     public static List<ItemStack> tabItems() {
         return List.of(CHILLED_MECHANISM.toStack(), FROZEN_MECHANISM.toStack(), ICE_MECHANISM.toStack(),
-            COLD_MANIFOLD_ITEM.toStack(), COMPRESSED_COLD_PLATE_ITEM.toStack(), FROST_SENSOR_ITEM.toStack(), ICE_CHEST_ITEM.toStack());
+            COLD_MANIFOLD_ITEM.toStack(), COMPRESSED_COLD_PLATE_ITEM.toStack(), FROST_SENSOR_ITEM.toStack(), ICE_CHEST_ITEM.toStack(),
+            RIME_CRYSTAL.toStack(), FROZEN_BERRIES.toStack(), FROZEN_FISH_FILLET.toStack(), FROZEN_MEAT_CUT.toStack(),
+            FROZEN_VEGETABLES.toStack(), FROZEN_DOUGH.toStack(), FROZEN_TREAT.toStack(), MIRROR_GLASS_ITEM.toStack(),
+            INSULATED_GLASS_ITEM.toStack(), SUPERCONDUCTING_MAGNET_ITEM.toStack());
     }
 }

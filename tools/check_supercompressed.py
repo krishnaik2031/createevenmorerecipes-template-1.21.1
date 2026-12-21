@@ -40,7 +40,9 @@ NO_CHANGE = {
 # chat that adds a Compressed twin lists it here until its Supercompressed sibling lands (the Steel twins landed in Industry IV chat 8). Delete a name here when its sibling lands.
 PENDING = {"compressed_" + base for base in (
     # Bits & Bobs chat 4: the seven Compressed form machines; Supercompressed twins are a possible follow-up.
-    "washer_punch", "cold_header", "thread_roller", "wire_former", "gear_shaper", "ring_roller", "bearing_assembler")}
+    "washer_punch", "cold_header", "thread_roller", "wire_former", "gear_shaper", "ring_roller", "bearing_assembler",
+    # Deep Freeze chat 3: the Steel-graded Cryo Works II twins; Supercompressed twins are the chat 6 stretch (or dropped there)
+    "flash_freezer", "cryo_crystallizer", "vacuum_deposition_chamber")}
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")

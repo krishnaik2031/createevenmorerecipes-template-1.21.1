@@ -17,6 +17,14 @@ final class DeepFreezeJEI {
         registration.addItemStackInfo(DeepFreeze.COMPRESSED_COLD_PLATE_ITEM.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.compressed_cold_plate"));
         registration.addItemStackInfo(DeepFreeze.FROST_SENSOR_ITEM.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.frost_sensor"));
         registration.addItemStackInfo(DeepFreeze.ICE_CHEST_ITEM.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.ice_chest"));
+        registration.addItemStackInfo(DeepFreeze.RIME_CRYSTAL.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.rime_crystal"));
+        registration.addItemStackInfo(java.util.List.of(DeepFreeze.FROZEN_BERRIES.toStack(), DeepFreeze.FROZEN_FISH_FILLET.toStack(),
+            DeepFreeze.FROZEN_MEAT_CUT.toStack(), DeepFreeze.FROZEN_VEGETABLES.toStack(), DeepFreeze.FROZEN_DOUGH.toStack(),
+            DeepFreeze.FROZEN_TREAT.toStack()), Component.translatable("createevenmorerecipes.info.deepfreeze.frozen_foods"));
+        registration.addItemStackInfo(java.util.List.of(DeepFreeze.MIRROR_GLASS_ITEM.toStack(), DeepFreeze.INSULATED_GLASS_ITEM.toStack()),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.deposition_glass"));
+        registration.addItemStackInfo(DeepFreeze.SUPERCONDUCTING_MAGNET_ITEM.toStack(),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.superconducting_magnet"));
     }
 
     private DeepFreezeJEI() {}
