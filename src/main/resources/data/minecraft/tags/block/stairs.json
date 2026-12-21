@@ -193,6 +193,7 @@
     "createevenmorerecipes:ashlar_brick_stairs",
     "createevenmorerecipes:circuit_panel_stairs",
     "createevenmorerecipes:mine_timber_stairs",
-    "createevenmorerecipes:clay_roof_tile_stairs"
+    "createevenmorerecipes:clay_roof_tile_stairs",
+    "createevenmorerecipes:charred_stairs"
   ]
 }

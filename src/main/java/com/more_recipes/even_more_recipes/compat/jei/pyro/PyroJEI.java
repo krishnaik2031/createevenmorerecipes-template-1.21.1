@@ -91,6 +91,13 @@ public final class PyroJEI {
         info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.HEAT_VENT_ITEM.toStack(), "heat_vent");
         info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.STORAGE_HEATER_ITEM.toStack(), "storage_heater");
         info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.BURNER_GAUGE_ITEM.toStack(), "burner_gauge");
+        // chat 7: charring and candles
+        info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.CHARRED_LOG_ITEM.toStack(), "charred_log");
+        info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.CHARRED_PLANKS_ITEM.toStack(), "charred_planks");
+        info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.TAPER_ITEM.toStack(), "taper");
+        info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.BLOWTORCH.toStack(), "blowtorch");
+        info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.SOUL_BRAZIER_ITEM.toStack(), "soul_brazier");
+        info(registration, com.more_recipes.even_more_recipes.pyro.charring.PyroCharring.ROASTED_SEEDS.toStack(), "roasted_seeds");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
