@@ -36,7 +36,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Vanilla+ Logistics ("Postal"), chat 1, Parcels: Package Bag + Courier Bags (bundle-like holders for Create's
  * unstackable packages), Package Crate, Address Stamp, Address Book and Delivery Bell. Notes: {@code guide/systems/postal.md}.
- * Chat 2 (mail + carts) lives in {@link PostalMail}; later chats add sub-holders the same way (frogport family, shops, gauge helpers).
+ * Chat 2 (mail + carts) lives in {@link PostalMail}, chat 3 (frogport family) in {@code postal.frog.PostalFrogs}; later chats add sub-holders the same way (frogport family, shops, gauge helpers).
  */
 public final class Postal {
 
@@ -100,6 +100,7 @@ public final class Postal {
 
     /** Called from the mod constructor; loading this class adds the entries above to the shared registers in time. */
     public static void register(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.postal.frog.PostalFrogs.register(); // before COMPONENTS: it adds one
         COMPONENTS.register(modEventBus);
         PostalMail.register(modEventBus);
         modEventBus.addListener(PostalPackets::register);
@@ -108,12 +109,14 @@ public final class Postal {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         PackageCrateBlockEntity.registerCapabilities(event, PACKAGE_CRATE_BE.get());
         PostalMail.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.postal.frog.PostalFrogs.registerCapabilities(event);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         List<DeferredItem<? extends Item>> items = new java.util.ArrayList<>(List.of(PACKAGE_BAG, BRONZE_COURIER_BAG, STEEL_COURIER_BAG,
             TITANIUM_COURIER_BAG, PACKAGE_CRATE_ITEM, ADDRESS_STAMP, ADDRESS_BOOK, DELIVERY_BELL_ITEM));
         items.addAll(PostalMail.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.postal.frog.PostalFrogs.tabItems());
         return items;
     }
 }
