@@ -21,6 +21,7 @@ import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -231,37 +232,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                 setChanged();
             }
         };
-        ashHandler = new IItemHandler() {
-            @Override
-            public int getSlots() {
-                return ashInv.getSlots();
-            }
-
-            @Override
-            public ItemStack getStackInSlot(int slot) {
-                return ashInv.getStackInSlot(slot);
-            }
-
-            @Override
-            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                return stack;
-            }
-
-            @Override
-            public ItemStack extractItem(int slot, int amount, boolean simulate) {
-                return ashInv.extractItem(slot, amount, simulate);
-            }
-
-            @Override
-            public int getSlotLimit(int slot) {
-                return ashInv.getSlotLimit(slot);
-            }
-
-            @Override
-            public boolean isItemValid(int slot, ItemStack stack) {
-                return false;
-            }
-        };
+        ashHandler = new OutputOnlyItemHandler(ashInv);
         sunny = !def.requiresSun();
 
         fluidInHandler = new CombinedFluidHandler(new FluidTank[]{fluidInA, fluidInB}, true, false);

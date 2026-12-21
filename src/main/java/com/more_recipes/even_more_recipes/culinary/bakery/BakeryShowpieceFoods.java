@@ -1,11 +1,9 @@
 package com.more_recipes.even_more_recipes.culinary.bakery;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.util.FoodSet;
 
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -18,57 +16,38 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class BakeryShowpieceFoods {
 
-    private static final List<DeferredItem<Item>> DISH_ITEMS = new ArrayList<>();
-    private static final List<DeferredItem<Item>> INGREDIENT_ITEMS = new ArrayList<>();
+    private static final FoodSet FOODS = new FoodSet();
 
     // slices of the showpiece cakes (BakeryShowpieces)
-    public static final DeferredItem<Item> WEDDING_CAKE_SLICE = dish("wedding_cake_slice", 8, 0.8f);
-    public static final DeferredItem<Item> BIRTHDAY_CAKE_SLICE = dish("birthday_cake_slice", 5, 0.5f);
+    public static final DeferredItem<Item> WEDDING_CAKE_SLICE = FOODS.dish("wedding_cake_slice", 8, 0.8f);
+    public static final DeferredItem<Item> BIRTHDAY_CAKE_SLICE = FOODS.dish("birthday_cake_slice", 5, 0.5f);
 
     // frosted cupcakes (Decorating Station; they fill the Cupcake Tower)
-    public static final DeferredItem<Item> BUTTERCREAM_CUPCAKE = dish("buttercream_cupcake", 6, 0.6f);
-    public static final DeferredItem<Item> GANACHE_CUPCAKE = dish("ganache_cupcake", 6, 0.6f);
-    public static final DeferredItem<Item> CREAM_CHEESE_CUPCAKE = dish("cream_cheese_cupcake", 6, 0.6f);
-    public static final DeferredItem<Item> STRAWBERRY_CUPCAKE = dish("strawberry_cupcake", 6, 0.6f);
+    public static final DeferredItem<Item> BUTTERCREAM_CUPCAKE = FOODS.dish("buttercream_cupcake", 6, 0.6f);
+    public static final DeferredItem<Item> GANACHE_CUPCAKE = FOODS.dish("ganache_cupcake", 6, 0.6f);
+    public static final DeferredItem<Item> CREAM_CHEESE_CUPCAKE = FOODS.dish("cream_cheese_cupcake", 6, 0.6f);
+    public static final DeferredItem<Item> STRAWBERRY_CUPCAKE = FOODS.dish("strawberry_cupcake", 6, 0.6f);
 
     // Number Candles 0 to 9 (Stonecutter)
-    public static final DeferredItem<Item> NUMBER_CANDLE_0 = ingredient("number_candle_0");
-    public static final DeferredItem<Item> NUMBER_CANDLE_1 = ingredient("number_candle_1");
-    public static final DeferredItem<Item> NUMBER_CANDLE_2 = ingredient("number_candle_2");
-    public static final DeferredItem<Item> NUMBER_CANDLE_3 = ingredient("number_candle_3");
-    public static final DeferredItem<Item> NUMBER_CANDLE_4 = ingredient("number_candle_4");
-    public static final DeferredItem<Item> NUMBER_CANDLE_5 = ingredient("number_candle_5");
-    public static final DeferredItem<Item> NUMBER_CANDLE_6 = ingredient("number_candle_6");
-    public static final DeferredItem<Item> NUMBER_CANDLE_7 = ingredient("number_candle_7");
-    public static final DeferredItem<Item> NUMBER_CANDLE_8 = ingredient("number_candle_8");
-    public static final DeferredItem<Item> NUMBER_CANDLE_9 = ingredient("number_candle_9");
+    public static final DeferredItem<Item> NUMBER_CANDLE_0 = FOODS.ingredient("number_candle_0");
+    public static final DeferredItem<Item> NUMBER_CANDLE_1 = FOODS.ingredient("number_candle_1");
+    public static final DeferredItem<Item> NUMBER_CANDLE_2 = FOODS.ingredient("number_candle_2");
+    public static final DeferredItem<Item> NUMBER_CANDLE_3 = FOODS.ingredient("number_candle_3");
+    public static final DeferredItem<Item> NUMBER_CANDLE_4 = FOODS.ingredient("number_candle_4");
+    public static final DeferredItem<Item> NUMBER_CANDLE_5 = FOODS.ingredient("number_candle_5");
+    public static final DeferredItem<Item> NUMBER_CANDLE_6 = FOODS.ingredient("number_candle_6");
+    public static final DeferredItem<Item> NUMBER_CANDLE_7 = FOODS.ingredient("number_candle_7");
+    public static final DeferredItem<Item> NUMBER_CANDLE_8 = FOODS.ingredient("number_candle_8");
+    public static final DeferredItem<Item> NUMBER_CANDLE_9 = FOODS.ingredient("number_candle_9");
     /** The candles in digit order. */
     public static final List<DeferredItem<Item>> NUMBER_CANDLES = List.of(NUMBER_CANDLE_0, NUMBER_CANDLE_1, NUMBER_CANDLE_2, NUMBER_CANDLE_3, NUMBER_CANDLE_4, NUMBER_CANDLE_5, NUMBER_CANDLE_6, NUMBER_CANDLE_7, NUMBER_CANDLE_8, NUMBER_CANDLE_9);
 
     private BakeryShowpieceFoods() {}
 
-    private static DeferredItem<Item> dish(String id, int nutrition, float saturation) {
-        DeferredItem<Item> item = CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, new Item.Properties()
-            .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
-        DISH_ITEMS.add(item);
-        return item;
-    }
-
-    private static DeferredItem<Item> ingredient(String id) {
-        DeferredItem<Item> item = CreateEvenMoreRecipes.ITEMS.registerSimpleItem(id);
-        INGREDIENT_ITEMS.add(item);
-        return item;
-    }
-
     /** Loading the class registers the items. */
     public static void init() {}
 
     public static List<ItemStack> tabItems() {
-        List<ItemStack> items = new ArrayList<>();
-        for (DeferredItem<Item> item : INGREDIENT_ITEMS)
-            items.add(item.toStack());
-        for (DeferredItem<Item> item : DISH_ITEMS)
-            items.add(item.toStack());
-        return items;
+        return FOODS.tabItems();
     }
 }

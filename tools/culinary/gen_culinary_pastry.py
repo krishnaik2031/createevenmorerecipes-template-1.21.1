@@ -47,9 +47,9 @@ def write_java():
     JAVA.mkdir(parents=True, exist_ok=True)
     lines = [
         "package com.more_recipes.even_more_recipes.culinary.bakery;", "",
-        "import java.util.ArrayList;", "import java.util.List;", "",
-        "import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;", "",
-        "import net.minecraft.world.food.FoodProperties;", "import net.minecraft.world.item.Item;",
+        "import java.util.List;", "",
+        "import com.more_recipes.even_more_recipes.util.FoodSet;", "",
+        "import net.minecraft.world.item.Item;",
         "import net.minecraft.world.item.ItemStack;", "import net.neoforged.neoforge.registries.DeferredItem;", "",
         "/**",
         " * The foods and ingredients of Bakery chat 2, Pastry (doughs, sheets and shells, pastries, cookies, donuts, sourdough breads and",
@@ -58,11 +58,10 @@ def write_java():
         " * into an ingredient.",
         " */",
         "public final class BakeryPastryFoods {", "",
-        "    private static final List<DeferredItem<Item>> DISH_ITEMS = new ArrayList<>();",
-        "    private static final List<DeferredItem<Item>> INGREDIENT_ITEMS = new ArrayList<>();", ""]
+        "    private static final FoodSet FOODS = new FoodSet();", ""]
     lines.append("    // doughs, sheets and shells")
     for ident, *_ in PASTRY_INGREDIENTS:
-        lines.append('    public static final DeferredItem<Item> %s = ingredient("%s");' % (ident.upper(), ident))
+        lines.append('    public static final DeferredItem<Item> %s = FOODS.ingredient("%s");' % (ident.upper(), ident))
     group = None
     for ident, nutrition, saturation, _, _, grp in PASTRY_DISHES:
         if grp != group:
@@ -72,22 +71,13 @@ def write_java():
                                       "filled": "filled pastries and tarts (Decorating Station)",
                                       "seasonal": "seasonal bakes (Bakery chat 5: Brick Oven and Decorating Station)"}[grp])
             group = grp
-        lines.append('    public static final DeferredItem<Item> %s = dish("%s", %d, %sf);' % (ident.upper(), ident, nutrition, saturation))
+        lines.append('    public static final DeferredItem<Item> %s = FOODS.dish("%s", %d, %sf);' % (ident.upper(), ident, nutrition, saturation))
     lines += [
         "", "    private BakeryPastryFoods() {}", "",
-        "    private static DeferredItem<Item> dish(String id, int nutrition, float saturation) {",
-        "        DeferredItem<Item> item = CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, new Item.Properties()",
-        "            .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));",
-        "        DISH_ITEMS.add(item);", "        return item;", "    }", "",
-        "    private static DeferredItem<Item> ingredient(String id) {",
-        "        DeferredItem<Item> item = CreateEvenMoreRecipes.ITEMS.registerSimpleItem(id);",
-        "        INGREDIENT_ITEMS.add(item);", "        return item;", "    }", "",
         "    /** Loading the class registers the items. */", "    public static void init() {}", "",
         "    public static List<ItemStack> tabItems() {",
-        "        List<ItemStack> items = new ArrayList<>();",
-        "        for (DeferredItem<Item> item : INGREDIENT_ITEMS)", "            items.add(item.toStack());",
-        "        for (DeferredItem<Item> item : DISH_ITEMS)", "            items.add(item.toStack());",
-        "        return items;", "    }", "}", ""]
+        "        return FOODS.tabItems();",
+        "    }", "}", ""]
     (JAVA / "BakeryPastryFoods.java").write_text("\n".join(lines), encoding="utf-8")
 
 

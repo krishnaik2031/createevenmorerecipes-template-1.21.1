@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import com.more_recipes.even_more_recipes.blazesteel.Blazesteel;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressedMachine;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherLoot.Bait;
@@ -141,7 +142,7 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
             }
         };
         itemHandler = new FisherItems();
-        fluidHandler = new FillOnly();
+        fluidHandler = OneTankFluidHandler.fillOnly(tank, TANK_CAPACITY);
     }
 
     @Override
@@ -495,44 +496,6 @@ public class FisherBlockEntity extends KineticBlockEntity implements CompressedM
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == 0 && FisherLoot.baitFor(stack) != null;
-        }
-    }
-
-    /** A tank that pipes can fill with Molten Blaze and nothing can drain. */
-    private final class FillOnly implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int index) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int index) {
-            return TANK_CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int index, FluidStack stack) {
-            return tank.isFluidValid(stack);
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
         }
     }
 }

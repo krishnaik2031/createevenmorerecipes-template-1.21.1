@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.fluids.cold.ColdDemander;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 import com.more_recipes.even_more_recipes.ore_processing.ProcessingOutputs;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.OutputOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -94,7 +95,7 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         }
     };
     private final IFluidHandler fluidHandler = new InputTank();
-    private final IItemHandler itemHandler = new ExtractOnly();
+    private final IItemHandler itemHandler = new OutputOnlyItemHandler(outputInv);
 
     private float progress;
     private boolean stalled;
@@ -813,38 +814,6 @@ public class DistillationColumnBlockEntity extends SmartBlockEntity
         }
     }
 
-    /** The item results: extract only. */
-    private class ExtractOnly implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return outputInv.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return outputInv.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stack;
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return outputInv.extractItem(slot, amount, simulate);
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return outputInv.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
-        }
-    }
 
     /**
      * Fills the input tank the way a pipe would (only a fluid some recipe takes, or more of what it holds). For the

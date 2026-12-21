@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.industry.distillation.Distillation;
 import com.more_recipes.even_more_recipes.industry.fuels.IndustryFuels;
 import com.more_recipes.even_more_recipes.kinetic.KineticTier;
 import com.more_recipes.even_more_recipes.oilworks.fuel.JerrycanItem;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.item.ItemHelper;
 
@@ -131,7 +132,7 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
                 setChanged();
             }
         };
-        itemHandler = new InsertOnlyItems();
+        itemHandler = new InsertOnlyItemHandler(fuelSlot);
         fluidHandler = new FillOnlyTank();
     }
 
@@ -469,38 +470,6 @@ public class CombustionEngineBlockEntity extends GeneratingKineticBlockEntity im
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
 
-    /** Items go in from any side; nothing comes out. */
-    private class InsertOnlyItems implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuelSlot.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return fuelSlot.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuelSlot.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuelSlot.isItemValid(slot, stack);
-        }
-    }
 
     /** Two fill-only tanks: [0] fuel (any fluid fuel), [1] Coolant. Fill routes Coolant to [1], fuels to [0]. */
     private class FillOnlyTank implements IFluidHandler {

@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.foundry.FoundryAdvancements;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.infrastructure.smokestack.SmokestackDraft;
 import com.more_recipes.even_more_recipes.foundry.heat.BlastGrade;
@@ -154,7 +155,7 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
             }
         };
         itemHandler = new FurnaceItems();
-        tankView = new TankView();
+        tankView = OneTankFluidHandler.drainOnly(moltenTank);
     }
 
     @Override
@@ -788,44 +789,5 @@ public class BlastFurnaceBlockEntity extends SmartBlockEntity implements IHaveGo
     /** Puts a stack into the furnace the way a hand does (fuel slot first, then the inputs); returns what is left. */
     public ItemStack insertByHand(ItemStack stack, boolean simulate) {
         return ItemHandlerHelper.insertItemStacked(itemHandler, stack, simulate);
-    }
-
-    /** Read-only view of the molten tank: Taps drain it, nothing fills it. */
-    private class TankView implements IFluidHandler {
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return moltenTank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return moltenTank.getCapacity();
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return false;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return 0;
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return moltenTank.drain(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return moltenTank.drain(maxDrain, action);
-        }
     }
 }

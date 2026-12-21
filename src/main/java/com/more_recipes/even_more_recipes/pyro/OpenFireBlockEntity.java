@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.pyro;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.ChatFormatting;
@@ -52,37 +53,7 @@ public class OpenFireBlockEntity extends BlockEntity implements AshSource, IHave
             setChanged();
         }
     };
-    private final IItemHandler insertOnly = new IItemHandler() {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuel.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return fuel.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuel.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuel.isItemValid(slot, stack);
-        }
-    };
+    private final IItemHandler insertOnly = new InsertOnlyItemHandler(fuel);
     private final FlueDraft.Burner flue = new FlueDraft.Burner();
     private int burnTime;
     private int burned;

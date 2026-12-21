@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.frontier.kettle;
 
 import com.more_recipes.even_more_recipes.maintenance.BuffHeater;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.List;
@@ -121,7 +122,7 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
                 setChanged();
             }
         };
-        itemHandler = new InsertOnlyItems();
+        itemHandler = new InsertOnlyItemHandler(fuelSlot);
         fluidHandler = new FillOnlyTanks();
     }
 
@@ -410,38 +411,6 @@ public class CopperKettleBlockEntity extends GeneratingKineticBlockEntity implem
 
     // ---- Capabilities -----------------------------------------------------------------------------------------
 
-    /** Fuel items go in from any side; nothing comes out. */
-    private class InsertOnlyItems implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return fuelSlot.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return fuelSlot.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return fuelSlot.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return fuelSlot.isItemValid(slot, stack);
-        }
-    }
 
     /** Two fill-only tanks: [0] water, [1] liquid fuel; each takes only its own kind. */
     private class FillOnlyTanks implements IFluidHandler {

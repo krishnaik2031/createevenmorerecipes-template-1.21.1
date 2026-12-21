@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
@@ -33,7 +34,6 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -64,7 +64,7 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
     public final ItemStackHandler outputInv;
     public final FluidTank tank;
     private final IItemHandler itemHandler = new CrucibleItems();
-    private final IFluidHandler fluidHandler = new CrucibleFluids();
+    private final IFluidHandler fluidHandler;
 
     private float progress;
     private int totalTime = DEFAULT_TIME;
@@ -96,6 +96,7 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
                 notifyUpdate();
             }
         };
+        fluidHandler = OneTankFluidHandler.fillOnly(tank, TANK_CAPACITY, stack -> true);
     }
 
     @Override
@@ -412,43 +413,6 @@ public class AlloyCrucibleBlockEntity extends KineticBlockEntity implements IHav
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot < INPUT_SLOTS && isValidInput(stack);
-        }
-    }
-
-    private class CrucibleFluids implements IFluidHandler {
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int t) {
-            return tank.getFluid();
-        }
-
-        @Override
-        public int getTankCapacity(int t) {
-            return TANK_CAPACITY;
-        }
-
-        @Override
-        public boolean isFluidValid(int t, FluidStack stack) {
-            return true;
-        }
-
-        @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return tank.fill(resource, action);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
         }
     }
 }

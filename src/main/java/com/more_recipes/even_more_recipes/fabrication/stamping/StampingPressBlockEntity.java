@@ -11,6 +11,7 @@ import javax.annotation.Nullable;
 import com.more_recipes.even_more_recipes.growing.FanAdvancements;
 import com.more_recipes.even_more_recipes.lubrication.LubricatedMachine;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour.ProcessingResult;
@@ -121,7 +122,7 @@ public class StampingPressBlockEntity extends KineticBlockEntity implements Lubr
                 return SUPPLY_LIMIT;
             }
         };
-        supplyHandler = new SupplyHandler();
+        supplyHandler = new InsertOnlyItemHandler(supply);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event, BlockEntityType<? extends StampingPressBlockEntity> type) {
@@ -647,37 +648,4 @@ public class StampingPressBlockEntity extends KineticBlockEntity implements Lubr
     }
 
     // ---- Capabilities ---------------------------------------------------------------------------------------------
-
-    /** The supply slot: insert only (Mechanical Arms and funnels never pull it back out). */
-    private class SupplyHandler implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return 1;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return supply.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return supply.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return SUPPLY_LIMIT;
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return true;
-        }
-    }
 }

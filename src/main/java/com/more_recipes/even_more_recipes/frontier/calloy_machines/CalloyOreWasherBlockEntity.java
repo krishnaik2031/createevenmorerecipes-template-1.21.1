@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.frontier.calloy_machines;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.AllRecipeTypes;
@@ -27,7 +29,6 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -49,7 +50,7 @@ public class CalloyOreWasherBlockEntity extends KineticBlockEntity implements IH
     public final ItemStackHandler outputInv;
     public final FluidTank waterTank;
     private final IItemHandler itemHandler = new WasherItems();
-    private final IFluidHandler fluidHandler = new WasherFluids();
+    private final IFluidHandler fluidHandler;
     private float progress;
 
     public CalloyOreWasherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -72,6 +73,7 @@ public class CalloyOreWasherBlockEntity extends KineticBlockEntity implements IH
                 notifyUpdate();
             }
         };
+        fluidHandler = OneTankFluidHandler.fillOnly(waterTank, TANK_CAPACITY, stack -> stack.getFluid().isSame(Fluids.WATER));
     }
 
     @Override
@@ -208,15 +210,5 @@ public class CalloyOreWasherBlockEntity extends KineticBlockEntity implements IH
         @Override public ItemStack extractItem(int slot, int amount, boolean sim) { return slot == 0 ? ItemStack.EMPTY : outputInv.extractItem(slot - 1, amount, sim); }
         @Override public int getSlotLimit(int slot) { return 64; }
         @Override public boolean isItemValid(int slot, ItemStack stack) { return slot == 0; }
-    }
-
-    private class WasherFluids implements IFluidHandler {
-        @Override public int getTanks() { return 1; }
-        @Override public FluidStack getFluidInTank(int t) { return waterTank.getFluid(); }
-        @Override public int getTankCapacity(int t) { return TANK_CAPACITY; }
-        @Override public boolean isFluidValid(int t, FluidStack s) { return s.getFluid().isSame(Fluids.WATER); }
-        @Override public int fill(FluidStack r, FluidAction a) { return waterTank.fill(r, a); }
-        @Override public FluidStack drain(FluidStack r, FluidAction a) { return FluidStack.EMPTY; }
-        @Override public FluidStack drain(int m, FluidAction a) { return FluidStack.EMPTY; }
     }
 }

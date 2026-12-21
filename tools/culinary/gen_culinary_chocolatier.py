@@ -50,9 +50,9 @@ def write_java():
     JAVA.mkdir(parents=True, exist_ok=True)
     lines = [
         "package com.more_recipes.even_more_recipes.culinary.bakery;", "",
-        "import java.util.ArrayList;", "import java.util.List;", "",
-        "import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;", "",
-        "import net.minecraft.world.food.FoodProperties;", "import net.minecraft.world.item.Item;",
+        "import java.util.List;", "",
+        "import com.more_recipes.even_more_recipes.util.FoodSet;", "",
+        "import net.minecraft.world.item.Item;",
         "import net.minecraft.world.item.ItemStack;", "import net.neoforged.neoforge.registries.DeferredItem;", "",
         "/**",
         " * The foods of Bakery chat 4, Chocolatier (iced treats of the Cooling Rack, dipped treats of the Chocolate Fountain and one piece",
@@ -60,7 +60,7 @@ def write_java():
         " * do not edit. Plain foods; nothing turns food back into an ingredient.",
         " */",
         "public final class BakeryChocolatierFoods {", "",
-        "    private static final List<DeferredItem<Item>> DISH_ITEMS = new ArrayList<>();", ""]
+        "    private static final FoodSet FOODS = new FoodSet();", ""]
     group = None
     for ident, nutrition, saturation, _, _, grp in CHOC_DISHES:
         if grp != group:
@@ -68,18 +68,13 @@ def write_java():
             lines.append("    // " + {"cooling": "iced and set treats (Cooling Rack)", "dipped": "dipped treats (Chocolate Fountain)",
                                       "slice": "one piece of the Gingerbread House"}[grp])
             group = grp
-        lines.append('    public static final DeferredItem<Item> %s = dish("%s", %d, %sf);' % (ident.upper(), ident, nutrition, saturation))
+        lines.append('    public static final DeferredItem<Item> %s = FOODS.dish("%s", %d, %sf);' % (ident.upper(), ident, nutrition, saturation))
     lines += [
         "", "    private BakeryChocolatierFoods() {}", "",
-        "    private static DeferredItem<Item> dish(String id, int nutrition, float saturation) {",
-        "        DeferredItem<Item> item = CreateEvenMoreRecipes.ITEMS.registerItem(id, Item::new, new Item.Properties()",
-        "            .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));",
-        "        DISH_ITEMS.add(item);", "        return item;", "    }", "",
         "    /** Loading the class registers the items. */", "    public static void init() {}", "",
         "    public static List<ItemStack> tabItems() {",
-        "        List<ItemStack> items = new ArrayList<>();",
-        "        for (DeferredItem<Item> item : DISH_ITEMS)", "            items.add(item.toStack());",
-        "        return items;", "    }", "}", ""]
+        "        return FOODS.tabItems();",
+        "    }", "}", ""]
     (JAVA / "BakeryChocolatierFoods.java").write_text("\n".join(lines), encoding="utf-8")
 
 
