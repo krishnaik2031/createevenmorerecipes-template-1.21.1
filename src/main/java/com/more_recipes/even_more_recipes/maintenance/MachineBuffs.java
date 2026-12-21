@@ -427,7 +427,7 @@ public final class MachineBuffs {
 
     public static @Nullable Refusal check(@Nullable BlockEntity be, BuffGrade grade) {
         be = Lubrications.resolve(be);
-        if (!accepts(be, grade.channel()) || be.getLevel() == null)
+        if (!accepts(be, grade.channel()) || !fits(be, grade) || be.getLevel() == null)
             return Refusal.NOT_ACCEPTED;
         BuffState state = state(be);
         if (state == null)
@@ -443,6 +443,18 @@ public final class MachineBuffs {
         if (Math.abs(current.rank() - grade.rank()) <= 1e-4f && state.until(grade.channel()) - now >= limit(be, grade))
             return Refusal.FULL;
         return null;
+    }
+
+    /**
+     * Booster Fluids chat 3: a Fertile grade for one family only. Liquid Experience is for the animal machines (Breeder,
+     * Milker, Shearer, Egg Collector, Apiary), Liquid Light for the crop ones (the rest of the farming area machines).
+     */
+    public static boolean fits(@Nullable BlockEntity be, BuffGrade grade) {
+        if (grade == BuffGrades.LIQUID_EXPERIENCE)
+            return be instanceof com.more_recipes.even_more_recipes.nature.farm.CropAreaBlockEntity farm && farm.isAnimalMachine();
+        if (grade == BuffGrades.LIQUID_LIGHT)
+            return be instanceof com.more_recipes.even_more_recipes.nature.farm.CropAreaBlockEntity farm && !farm.isAnimalMachine();
+        return true;
     }
 
     public static boolean canApply(@Nullable BlockEntity be, BuffGrade grade) {

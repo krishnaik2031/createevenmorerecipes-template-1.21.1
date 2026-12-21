@@ -12,6 +12,7 @@ import com.more_recipes.even_more_recipes.fluids4.Fluids4;
 import com.more_recipes.even_more_recipes.lubrication.LubricationFluids;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import net.minecraft.world.level.material.Fluids;
+import com.more_recipes.even_more_recipes.lubrication.can.OilCanItem;
 import com.more_recipes.even_more_recipes.maintenance.BuffGrades;
 import com.more_recipes.even_more_recipes.maintenance.BuffReturns;
 import com.more_recipes.even_more_recipes.maintenance.attachment.BuffAttachmentBlock;
@@ -69,6 +70,22 @@ public final class Boosters {
             (pos, state) -> new BuffAttachmentBlockEntity(Boosters.COMPRESSED_BOOSTER_INJECTOR_BE.get(), pos, state, null, true),
             COMPRESSED_BOOSTER_INJECTOR.get()).build(null));
 
+    // ---- Chat 3: Afterburner (fluid Overdrive) and the Booster Cell (handheld booster can) --------------------------------
+
+    public static final DeferredBlock<AfterburnerBlock> AFTERBURNER = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "afterburner", AfterburnerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
+            .sound(SoundType.METAL).strength(3.0f, 6.0f).lightLevel(state -> state.getValue(AfterburnerBlock.POWERED) ? 8 : 0));
+    public static final DeferredItem<BlockItem> AFTERBURNER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(AFTERBURNER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AfterburnerBlockEntity>> AFTERBURNER_BE =
+        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("afterburner", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new AfterburnerBlockEntity(Boosters.AFTERBURNER_BE.get(), pos, state), AFTERBURNER.get()).build(null));
+    public static final DeferredHolder<DisplaySource, AfterburnerDisplaySource> AFTERBURNER_SOURCE =
+        BuffAttachments.DISPLAY_SOURCES.register("afterburner", AfterburnerDisplaySource::new);
+
+    public static final int BOOSTER_CELL_CAPACITY = 4000;
+    public static final DeferredItem<OilCanItem> BOOSTER_CELL = CreateEvenMoreRecipes.ITEMS.registerItem("booster_cell",
+        props -> new OilCanItem(props.stacksTo(1), BOOSTER_CELL_CAPACITY, false, true));
+
     private Boosters() {}
 
     /** From {@code Maintenance.init}: loading the holders adds their fluids, blocks, items and block entities. */
@@ -106,6 +123,13 @@ public final class Boosters {
         BuffReturns.register(BuffGrades.LIQUID_ARGON, () -> ExpansionFluids.ARGON.source().get(), 2);
         BuffReturns.register(BuffGrades.HYDROGEN_PEROXIDE, () -> Fluids.WATER, 1);
         BuffReturns.register(BuffGrades.FLUOROSULFURIC_ACID, () -> Fluids3.SPENT_SUPERACID.source().get(), 1);
+        // Chat 3: Ozone (Oxygen Lance and Injector), Liquid Light / Experience (Injector, Cell), the Afterburner's burst fluids
+        fluid(Fluids3.OZONE, BuffGrades.OZONE);
+        fluid(Fluids2.LIQUID_LIGHT, BuffGrades.LIQUID_LIGHT);
+        fluid(Fluids2.LIQUID_EXPERIENCE, BuffGrades.LIQUID_EXPERIENCE);
+        fluid(Fluids2.ROCKET_KEROSENE, BuffGrades.ROCKET_KEROSENE);
+        fluid(Fluids2.HYPERGOLIC_FUEL, BuffGrades.HYPERGOLIC_FUEL);
+        DisplaySource.BY_BLOCK.add(AFTERBURNER.get(), AFTERBURNER_SOURCE.get());
         DisplaySource.BY_BLOCK.add(BOOSTER_INJECTOR.get(), BuffAttachments.DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPRESSED_BOOSTER_INJECTOR.get(), BuffAttachments.DISPLAY_SOURCE.get());
     }
@@ -124,12 +148,17 @@ public final class Boosters {
         for (Supplier<BlockEntityType<BuffAttachmentBlockEntity>> type : List.<Supplier<BlockEntityType<BuffAttachmentBlockEntity>>>of(
             BOOSTER_INJECTOR_BE, COMPRESSED_BOOSTER_INJECTOR_BE))
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type.get(), (be, side) -> be.fluidHandler(side));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AFTERBURNER_BE.get(), (be, side) -> be.fluidHandler());
+        event.registerItem(Capabilities.FluidHandler.ITEM,
+            (stack, ctx) -> new OilCanItem.CanHandler(stack, BOOSTER_CELL_CAPACITY, true), BOOSTER_CELL);
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
         items.add(BOOSTER_INJECTOR_ITEM.toStack());
         items.add(COMPRESSED_BOOSTER_INJECTOR_ITEM.toStack());
+        items.add(AFTERBURNER_ITEM.toStack());
+        items.add(BOOSTER_CELL.toStack());
         return items;
     }
 }

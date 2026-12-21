@@ -69,6 +69,13 @@ public final class BuffGrades {
     public static final BuffGrade LIQUID_ARGON = add("liquid_argon", BuffChannel.CUTTING, 0.1f, 0, 90, 0);
     public static final BuffGrade HYDROGEN_PEROXIDE = add("hydrogen_peroxide", BuffChannel.CATALYSIS, 1.25f, 0, 30, 0);
     public static final BuffGrade FLUOROSULFURIC_ACID = add("fluorosulfuric_acid", BuffChannel.CATALYSIS, 1.5f, 0, 40, 0);
+    // Booster Fluids chat 3: Ozone (Fuel Economy via the Oxygen Lance), Liquid Experience / Light (Fertile, one machine family
+    // each), the Afterburner burst fluids (Overdrive: ticks = burst length, ticksPerMb sets the cost: 400 / 4 = 100 mB, 400 / 2 = 200 mB)
+    public static final BuffGrade OZONE = add("ozone", BuffChannel.FUEL, 2.5f, 0, 20, 0);
+    public static final BuffGrade LIQUID_LIGHT = add("liquid_light", BuffChannel.FERTILE, 1.75f, 0, 40, 0);
+    public static final BuffGrade LIQUID_EXPERIENCE = add("liquid_experience", BuffChannel.FERTILE, 2.0f, 0, 40, 0);
+    public static final BuffGrade ROCKET_KEROSENE = add("rocket_kerosene", BuffChannel.OVERDRIVE, 2.5f, 400, 4, 0);
+    public static final BuffGrade HYPERGOLIC_FUEL = add("hypergolic_fuel", BuffChannel.OVERDRIVE, 3.0f, 400, 2, 0);
     // Internal
     public static final BuffGrade COOLDOWN = add("cooldown", BuffChannel.COOLDOWN, 1, 0, 0, 0);
     public static final BuffGrade GOVERNOR = add("governor", BuffChannel.GOVERNOR, 1, 0, 0, 1.0f);
@@ -106,7 +113,9 @@ public final class BuffGrades {
     /**
      * Whether a Booster Injector takes {@code grade}'s fluid: every Hyper grade plus the top fluid grade of each older
      * channel (Cryo Coolant, Liquid Nitrogen, Synthetic Cutting Fluid, Liquid Oxygen), the signature fluids of chat 2
-     * (both Hydraulic Assist grades, Silicone Oil, Liquid Argon, both Catalysis grades). Chat 3 adds the burst and nature fluids.
+     * (both Hydraulic Assist grades, Silicone Oil, Liquid Argon, both Catalysis grades), chat 3's Ozone, Liquid Light and
+     * Liquid Experience. The Afterburner fluids (Rocket Kerosene, Hypergolic Fuel) are not Injector fluids: only an
+     * Afterburner takes them ({@link #isBurst}).
      */
     public static boolean isBooster(@Nullable BuffGrade grade) {
         return grade != null && (grade.channel() == BuffChannel.HYPER || BOOSTERS.contains(grade));
@@ -114,7 +123,17 @@ public final class BuffGrades {
 
     private static final java.util.Set<BuffGrade> BOOSTERS = java.util.Set.of(CRYO_COOLANT, LIQUID_NITROGEN,
         SYNTHETIC_CUTTING_FLUID, LIQUID_OXYGEN, HYDRAULIC_FLUID, SYNTHETIC_HYDRAULIC_FLUID, SILICONE_OIL, LIQUID_ARGON,
-        HYDROGEN_PEROXIDE, FLUOROSULFURIC_ACID);
+        HYDROGEN_PEROXIDE, FLUOROSULFURIC_ACID, OZONE, LIQUID_LIGHT, LIQUID_EXPERIENCE);
+
+    /** A fluid Overdrive grade: a burst the Afterburner fires, never a continuous grant. */
+    public static boolean isBurst(@Nullable BuffGrade grade) {
+        return grade != null && grade.channel() == BuffChannel.OVERDRIVE && grade.isFluid();
+    }
+
+    /** The mB one burst of a fluid Overdrive grade costs a normal machine. */
+    public static int burstCost(BuffGrade grade) {
+        return (grade.ticks() + grade.ticksPerMb() - 1) / grade.ticksPerMb();
+    }
 
     /** The fluids tied to {@code grade} (for JEI). */
     public static List<Fluid> fluidsOf(BuffGrade grade) {
