@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
 import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
+import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
@@ -54,6 +55,13 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Farmcraft.ChaffCutting.class, Farmcraft.CHAFF_CUTTING, Farmcraft.CHAFF_CUTTER.block()::get, "chaff_cutting"));
         categories.add(GridCategory.create(Farmcraft.HayBaling.class, Farmcraft.HAY_BALING, Farmcraft.HAY_BALER.block()::get, "hay_baling"));
         categories.add(GridCategory.create(Farmcraft.BronzeRendering.class, Farmcraft.BRONZE_RENDERING, Farmcraft.BRONZE_RENDERING_VAT.block()::get, "bronze_rendering"));
+        // chat 5: food, forest and fowl
+        categories.add(GridCategory.create(Foragecraft.CaneCrushing.class, Foragecraft.CANE_CRUSHING, Foragecraft.CANE_CRUSHER.block()::get, "cane_crushing"));
+        categories.add(GridCategory.create(Foragecraft.Ensiling.class, Foragecraft.ENSILING, Foragecraft.SILAGE_CLAMP.block()::get, "ensiling"));
+        categories.add(GridCategory.create(Foragecraft.SapBoiling.class, Foragecraft.SAP_BOILING, Foragecraft.SAP_BOILER.block()::get, "sap_boiling"));
+        categories.add(GridCategory.create(Foragecraft.PigeonKeeping.class, Foragecraft.PIGEON_KEEPING, Foragecraft.DOVECOTE.block()::get, "pigeon_keeping"));
+        categories.add(GridCategory.create(Foragecraft.Bolting.class, Foragecraft.BOLTING, Foragecraft.FLOUR_BOLTER.block()::get, "bolting"));
+        categories.add(GridCategory.create(Foragecraft.Weiring.class, Foragecraft.WEIRING, Foragecraft.FISH_WEIR.block()::get, "weiring"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -127,6 +135,21 @@ public final class TradesJEI {
         info(registration, Farmcraft.FODDER.toStack(), "fodder");
         info(registration, Farmcraft.STRAW_BALE.get().asItem().getDefaultInstance(), "bales");
         info(registration, Farmcraft.FODDER_BALE.get().asItem().getDefaultInstance(), "bales");
+        // chat 5: food, forest and fowl
+        info(registration, Foragecraft.CANE_CRUSHER.stack(), "cane_crusher");
+        info(registration, Foragecraft.SILAGE_CLAMP.stack(), "silage_clamp");
+        info(registration, Foragecraft.SAP_BOILER.stack(), "sap_boiler");
+        info(registration, Foragecraft.DOVECOTE.stack(), "dovecote");
+        info(registration, Foragecraft.FLOUR_BOLTER.stack(), "flour_bolter");
+        info(registration, Foragecraft.FISH_WEIR.stack(), "fish_weir");
+        info(registration, Foragecraft.BAGASSE.toStack(), "bagasse");
+        info(registration, Foragecraft.MAPLE_SUGAR.toStack(), "maple_sugar");
+        info(registration, Foragecraft.SILAGE.toStack(), "silage");
+        info(registration, Foragecraft.WHITE_FLOUR.toStack(), "white_flour");
+        info(registration, Foragecraft.BRAN.toStack(), "bran");
+        info(registration, Foragecraft.PIGEON_DROPPINGS.toStack(), "pigeon_droppings");
+        info(registration, Foragecraft.SILAGE_BALE.get().asItem().getDefaultInstance(), "forage_decor");
+        info(registration, Foragecraft.BAGASSE_BLOCK.get().asItem().getDefaultInstance(), "forage_decor");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
