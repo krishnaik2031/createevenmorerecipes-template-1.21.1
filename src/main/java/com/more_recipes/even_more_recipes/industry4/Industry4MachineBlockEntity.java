@@ -327,6 +327,9 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             case SUPERCONDUCTOR_WINDER -> machineSound(SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.25f, 1.9f);
             case FREEZE_DRYER -> machineSound(SoundEvents.POWDER_SNOW_STEP, SoundSource.BLOCKS, 0.5f, 1.2f * pitch);
             case CRYO_SHATTER_MILL -> machineSound(SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.5f, 1.3f * pitch);
+            case FLASH_FREEZER -> machineSound(SoundEvents.POWDER_SNOW_PLACE, SoundSource.BLOCKS, 0.6f, 1.1f * pitch);
+            case CRYO_CRYSTALLIZER -> machineSound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.5f, 1.4f * pitch);
+            case VACUUM_DEPOSITION_CHAMBER -> machineSound(SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.2f, 1.2f);
             default -> {}
         }
     }
@@ -368,8 +371,9 @@ public class Industry4MachineBlockEntity extends WorkshopMachineBlockEntity<Indu
             }
             case BELT_GRINDER, DRILL_PRESS -> level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y - 0.1, z,
                 (random.nextDouble() - 0.5) * 0.1, 0.04, (random.nextDouble() - 0.5) * 0.1);
-            case CRYOGENIC_TREATER, FREEZE_DRYER -> level.addParticle(ParticleTypes.SNOWFLAKE, x, y + 0.2, z, 0, 0.02, 0);
-            case SUPERCONDUCTOR_WINDER -> level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0, 0.03, 0);
+            case CRYOGENIC_TREATER, FREEZE_DRYER, FLASH_FREEZER -> level.addParticle(ParticleTypes.SNOWFLAKE, x, y + 0.2, z, 0, 0.02, 0);
+            case SUPERCONDUCTOR_WINDER, VACUUM_DEPOSITION_CHAMBER -> level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0, 0.03, 0);
+            case CRYO_CRYSTALLIZER -> level.addParticle(ParticleTypes.END_ROD, x, y, z, 0, 0.01, 0);
             case CRYO_SHATTER_MILL -> level.addParticle(ParticleTypes.ITEM_SNOWBALL, x, y - 0.1, z,
                 (random.nextDouble() - 0.5) * 0.1, 0.04, (random.nextDouble() - 0.5) * 0.1);
             default -> {}

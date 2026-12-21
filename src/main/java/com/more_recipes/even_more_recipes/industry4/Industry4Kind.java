@@ -84,7 +84,14 @@ public enum Industry4Kind {
     /** Cryosteel: sublimates the water out of frozen things under vacuum; a Frozen Cold Plate and a running Vacuum Pump; a filter picks the product. */
     FREEZE_DRYER("freeze_dryer", "freeze_drying", 2, 2, 0, 4, 12, false, true, true, MapColor.SNOW, ColdLevel.FROZEN),
     /** Cryosteel: chills brittle non-metal items to Cryogenic cold and shatters them; a filter picks the product. */
-    CRYO_SHATTER_MILL("cryo_shatter_mill", "cryo_shattering", 2, 4, 0, 4, 16, false, false, true, MapColor.COLOR_CYAN, ColdLevel.CRYOGENIC);
+    CRYO_SHATTER_MILL("cryo_shatter_mill", "cryo_shattering", 2, 4, 0, 4, 16, false, false, true, MapColor.COLOR_CYAN, ColdLevel.CRYOGENIC),
+    // ---- Deep Freeze chat 3: Cryo Works II (Flash Freezer, Cryo Crystallizer, Vacuum Deposition Chamber) ----
+    /** Deep Freeze: chills raw food in a blast of cold air into Frozen Foods; a Chilled Cold Plate beside it; a filter picks the product. */
+    FLASH_FREEZER("flash_freezer", "flash_freezing", 2, 4, 0, 4, 12, false, false, true, MapColor.ICE, ColdLevel.CHILLED),
+    /** Deep Freeze: grows Rime Crystals out of Rime Dust in cold brine; a Frozen Cold Plate beside it; a filter picks the product. */
+    CRYO_CRYSTALLIZER("cryo_crystallizer", "crystallizing", 2, 2, 2000, 2, 10, false, false, true, MapColor.COLOR_LIGHT_BLUE, ColdLevel.FROZEN),
+    /** Deep Freeze: coats glass with metal vapour or seals a vacuum gap in it; an Absolute Cold Plate and a running Vacuum Pump; a filter picks the product. */
+    VACUUM_DEPOSITION_CHAMBER("vacuum_deposition_chamber", "vacuum_deposition", 2, 2, 0, 1, 22, false, true, true, MapColor.COLOR_CYAN, ColdLevel.ABSOLUTE);
 
     public final String id;
     public final String recipeName;
