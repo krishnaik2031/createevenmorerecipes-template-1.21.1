@@ -13,5 +13,6 @@ public final class Frontier2Client {
         com.more_recipes.even_more_recipes.frontier2.textile.client.TextileClient.init(modEventBus); // chat 2
         com.more_recipes.even_more_recipes.frontier2.gear.client.GearClient.init(modEventBus); // chat 3
         com.more_recipes.even_more_recipes.frontier2.wood.client.WoodworksClient.init(modEventBus); // chat 4
+        com.more_recipes.even_more_recipes.frontier2.tiers.client.TiersClient.init(modEventBus); // chat 6
     }
 }

@@ -137,11 +137,23 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     protected WorkshopMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed,
                                          MachineLayout compressedLayout) {
         super(type, pos, state);
-        this.compressed = compressed;
         // A Supercompressed block builds its Compressed class with the Compressed flag and layout; the layout grows here.
+        // A tier twin (WorkshopMachines.registerTwin) builds the PLAIN class with the flag false and the plain layout:
+        // the tier then comes from its block and the layout grows through the matching steps.
         this.compressionTier = WorkshopMachines.tierOf(compressed, state);
-        boolean superTier = compressionTier == CompressionTier.SUPER;
-        MachineLayout layout = superTier ? compressedLayout.supercompressed() : compressedLayout;
+        this.compressed = compressed || compressionTier.isCompressed();
+        MachineLayout layout = compressedLayout;
+        if (compressed) {
+            if (compressionTier == CompressionTier.SUPER)
+                layout = layout.supercompressed();
+        } else {
+            switch (compressionTier) {
+                case CALLOY -> layout = layout.calloy();
+                case COMPRESSED -> layout = layout.compressed();
+                case SUPER -> layout = layout.compressed().supercompressed();
+                default -> { }
+            }
+        }
         this.layout = layout;
         inputInv = new ItemStackHandler(layout.inputSlots()) {
             @Override

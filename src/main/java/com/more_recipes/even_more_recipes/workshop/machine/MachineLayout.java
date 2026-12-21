@@ -23,6 +23,8 @@ public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapaci
 
     /** Runs per cycle of a Compressed machine made by {@link #compressed()}. */
     public static final int COMPRESSED_RUNS = 16;
+    /** Runs per cycle of a Calloy machine made by {@link #calloy()}. */
+    public static final int CALLOY_RUNS = 4;
     /** Tank size factor of a Compressed machine made by {@link #compressed()} (4000 mB becomes 32000 mB). */
     public static final int COMPRESSED_TANK_MULTIPLIER = 8;
 
@@ -69,6 +71,15 @@ public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapaci
         return new MachineLayout(inputSlots, outputSlots * CompressionTier.SUPER_SLOT_FACTOR,
             inputTankCapacity * CompressionTier.SUPER_TANK_FACTOR, outputTanks,
             outputTankCapacity * CompressionTier.SUPER_TANK_FACTOR, maxRuns * CompressionTier.SUPER_BATCH_FACTOR, minRpm);
+    }
+
+    /**
+     * The Calloy version of this (plain) layout: half as many output slots again, twice the tank capacity and up to
+     * {@value #CALLOY_RUNS} runs per cycle (the Calloy Jaw Crusher's numbers). The 1.5x speed and 2x stress come from the tier.
+     */
+    public MachineLayout calloy() {
+        return new MachineLayout(inputSlots, (outputSlots * 3 + 1) / 2, inputTankCapacity * 2, outputTanks,
+            outputTankCapacity * 2, Math.max(maxRuns, CALLOY_RUNS), minRpm);
     }
 
     public boolean hasTanks() {

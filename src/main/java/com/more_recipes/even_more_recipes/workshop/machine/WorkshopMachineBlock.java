@@ -37,7 +37,7 @@ public abstract class WorkshopMachineBlock<BE extends WorkshopMachineBlockEntity
     }
 
     public boolean isCompressed() {
-        return compressed;
+        return compressed || WorkshopMachines.twinTier(this).isCompressed();
     }
 
     @Override

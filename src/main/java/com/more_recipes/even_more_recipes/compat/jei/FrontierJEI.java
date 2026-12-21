@@ -120,5 +120,7 @@ public final class FrontierJEI {
             mezz.jei.api.recipe.RecipeType.create("create", "pressing", com.simibubi.create.content.kinetics.press.PressingRecipe.class));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.ORE_WASHER_ITEM.toStack(),
             mezz.jei.api.recipe.RecipeType.create("create", "splashing", com.simibubi.create.content.kinetics.fan.processing.SplashingRecipe.class));
+        // Frontier + Workshop expansion (frontier2/): tier twins
+        com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.registerCatalysts(registration);
     }
 }

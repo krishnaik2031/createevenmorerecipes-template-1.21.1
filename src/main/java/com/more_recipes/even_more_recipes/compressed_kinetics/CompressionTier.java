@@ -13,7 +13,9 @@ import net.minecraft.network.chat.Component;
 public enum CompressionTier {
     NONE("none", ChatFormatting.GRAY),
     COMPRESSED("compressed", ChatFormatting.GOLD),
-    SUPER("supercompressed", ChatFormatting.AQUA);
+    SUPER("supercompressed", ChatFormatting.AQUA),
+    /** The Frontier tier between plain and Compressed (Workshop-base machines only, see {@code WorkshopMachines.registerTwin}). */
+    CALLOY("calloy", ChatFormatting.DARK_AQUA);
 
     /** Stress per RPM of a Supercompressed machine compared to its Compressed one. */
     public static final double SUPER_STRESS_FACTOR = 4;
@@ -25,6 +27,11 @@ public enum CompressionTier {
     public static final double SUPER_SPEED_FACTOR = 1.5;
     /** Batch size (items or runs per cycle) of a Supercompressed machine compared to its Compressed one. */
     public static final int SUPER_BATCH_FACTOR = 2;
+
+    /** Working speed of a Calloy machine compared to the plain machine (as the Calloy Jaw Crusher). */
+    public static final float CALLOY_SPEED_FACTOR = 1.5f;
+    /** Stress per RPM of a Calloy machine compared to the plain machine. */
+    public static final double CALLOY_STRESS_FACTOR = 2;
 
     private final String id;
     private final ChatFormatting colour;
@@ -40,21 +47,23 @@ public enum CompressionTier {
             case NONE -> 1;
             case COMPRESSED -> CompressedMachine.SPEED_MULTIPLIER;
             case SUPER -> (float) (CompressedMachine.SPEED_MULTIPLIER * SUPER_SPEED_FACTOR);
+            case CALLOY -> CALLOY_SPEED_FACTOR;
         };
     }
 
-    /** Stress per RPM of a machine of this tier compared to Create's (1, 8, 32). */
+    /** Stress per RPM of a machine of this tier compared to Create's (1, 8, 32; Calloy 2). */
     public double stressFactor() {
         return switch (this) {
             case NONE -> 1;
             case COMPRESSED -> CompressedMachine.STRESS_MULTIPLIER;
             case SUPER -> CompressedMachine.STRESS_MULTIPLIER * SUPER_STRESS_FACTOR;
+            case CALLOY -> CALLOY_STRESS_FACTOR;
         };
     }
 
     /** True for the Compressed and the Supercompressed tier (what {@link CompressedMachine#isCompressed()} means). */
     public boolean isCompressed() {
-        return this != NONE;
+        return this == COMPRESSED || this == SUPER;
     }
 
     /** A Compressed machine's tank capacity at this tier (4x at SUPER). */
