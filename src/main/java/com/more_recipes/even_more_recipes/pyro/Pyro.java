@@ -169,6 +169,7 @@ public final class Pyro {
     public static void init() {
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.init();
         com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.init();
+        com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress and Display Sources. */
@@ -177,6 +178,7 @@ public final class Pyro {
         DisplaySource.BY_BLOCK.add(BRIQUETTE_PRESS.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.commonSetup();
         com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.commonSetup();
+        com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -186,6 +188,7 @@ public final class Pyro {
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new OilLighterItem.Handler(stack), OIL_LIGHTER);
         com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -198,6 +201,7 @@ public final class Pyro {
             items.add(item.toStack());
         items.addAll(com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.pyro.engines.PyroEngines.tabItems());
         return items;
     }
 }
