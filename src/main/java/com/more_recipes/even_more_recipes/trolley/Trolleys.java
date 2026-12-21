@@ -135,6 +135,15 @@ public final class Trolleys {
     public static final DeferredBlock<RailCallButtonBlock> CALL_BUTTON = BLOCKS.registerBlock("rail_call_button",
         RailCallButtonBlock::new, props(MapColor.COLOR_YELLOW, SoundType.STONE).strength(1.0f, 3.0f));
 
+    public static final DeferredBlock<TrolleyPainterBlock> PAINTER = BLOCKS.registerBlock("trolley_painter",
+        TrolleyPainterBlock::new, props(MapColor.COLOR_LIGHT_BLUE, SoundType.COPPER));
+    public static final DeferredBlock<ColourSorterBlock> SORTER =
+        BLOCKS.registerBlock("colour_sorter", ColourSorterBlock::new, props(MapColor.COLOR_PURPLE, SoundType.COPPER));
+    public static final DeferredBlock<RouteCopierBlock> COPIER = BLOCKS.registerBlock("route_copier", RouteCopierBlock::new,
+        props(MapColor.COLOR_BROWN, SoundType.COPPER));
+    public static final DeferredBlock<StationBellBlock> BELL = BLOCKS.registerBlock("station_bell", StationBellBlock::new,
+        props(MapColor.GOLD, SoundType.METAL).strength(1.5f, 4.0f));
+
     public static final DeferredItem<BlockItem> RAIL_ITEM = ITEMS.registerSimpleBlockItem(RAIL);
     public static final DeferredItem<BlockItem> BRONZE_RAIL_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_RAIL);
     public static final DeferredItem<BlockItem> STEEL_RAIL_ITEM = ITEMS.registerSimpleBlockItem(STEEL_RAIL);
@@ -156,6 +165,10 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> WAYPOINT_ITEM = ITEMS.registerSimpleBlockItem(WAYPOINT);
     public static final DeferredItem<BlockItem> TIMETABLE_ITEM = ITEMS.registerSimpleBlockItem(TIMETABLE);
     public static final DeferredItem<BlockItem> CALL_BUTTON_ITEM = ITEMS.registerSimpleBlockItem(CALL_BUTTON);
+    public static final DeferredItem<BlockItem> PAINTER_ITEM = ITEMS.registerSimpleBlockItem(PAINTER);
+    public static final DeferredItem<BlockItem> SORTER_ITEM = ITEMS.registerSimpleBlockItem(SORTER);
+    public static final DeferredItem<BlockItem> COPIER_ITEM = ITEMS.registerSimpleBlockItem(COPIER);
+    public static final DeferredItem<BlockItem> BELL_ITEM = ITEMS.registerSimpleBlockItem(BELL);
     public static final DeferredItem<RouteCardItem> ROUTE_CARD = ITEMS.registerItem("route_card", RouteCardItem::new);
     public static final DeferredItem<TrolleyItem> TROLLEY =
         ITEMS.registerItem("trolley", props -> new TrolleyItem(props, FRONTIER_SLOTS));
@@ -225,6 +238,13 @@ public final class Trolleys {
         BLOCK_ENTITY_TYPES.register("timetable_depot", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TimetableDepotBlockEntity(Trolleys.TIMETABLE_BE.get(), pos, state), TIMETABLE.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColourSorterBlockEntity>> SORTER_BE =
+        BLOCK_ENTITY_TYPES.register("colour_sorter", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new ColourSorterBlockEntity(Trolleys.SORTER_BE.get(), pos, state), SORTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RouteCopierBlockEntity>> COPIER_BE =
+        BLOCK_ENTITY_TYPES.register("route_copier", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new RouteCopierBlockEntity(Trolleys.COPIER_BE.get(), pos, state), COPIER.get()).build(null));
+
     public static final DeferredHolder<DisplaySource, RouteDisplaySource> ROUTE_SOURCE =
         Logistics2.DISPLAY_SOURCES.register("route", RouteDisplaySource::new);
     public static final DeferredHolder<DisplaySource, TrolleyDisplaySource> DISPLAY_SOURCE =
@@ -256,7 +276,12 @@ public final class Trolleys {
             BLAZESTEEL_RAIL_ITEM, CRYOSTEEL_RAIL_ITEM, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
             BEARING_UPGRADE, RACK_UPGRADE, LOCK_UPGRADE, YARD_ITEM, ROUTE_CARD, WAYPOINT_ITEM, TIMETABLE_ITEM, CALL_BUTTON_ITEM,
             TrolleyDecor.GANTRY_SUPPORT_ITEM, TrolleyDecor.PLATFORM_CANOPY_ITEM, TrolleyDecor.STATION_SIGN_ITEM,
-            TrolleyDecor.HANGING_LANTERN_ITEM);
+            TrolleyDecor.HANGING_LANTERN_ITEM, PAINTER_ITEM, SORTER_ITEM, COPIER_ITEM, BELL_ITEM);
+    }
+
+    /** Every trolley kind (the client tints them with the trolley's paint). */
+    public static List<DeferredItem<TrolleyItem>> trolleyItems() {
+        return List.of(TROLLEY, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY);
     }
 
     /**

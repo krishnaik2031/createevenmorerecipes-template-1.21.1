@@ -93,6 +93,7 @@ def textures():
     save(panel((52, 56, 62), (120, 126, 136), 12, border=(30, 32, 36), rivets=True, stripes=4), TEX_BLOCK / "wheel_body.png")
     save(panel((20, 20, 22), (64, 62, 60), 13, border=(10, 10, 12), stripes=2), TEX_BLOCK / "wheel_tyre.png")
     save(panel((70, 100, 124), (140, 176, 204), 14, border=(30, 48, 64), rivets=True), TEX_ITEM / "trolley_body.png")
+    save(panel((196, 200, 206), (252, 252, 252), 15, border=(150, 154, 162), stripes=4), TEX_ITEM / "trolley_paint.png")
     save(panel(*BRASS, 15, border=(78, 52, 14), stripes=3), TEX_ITEM / "trolley_plate.png")
     save(panel(*IRON, 16, border=(30, 32, 36)), TEX_ITEM / "trolley_wheel.png")
 
@@ -101,6 +102,15 @@ def textures():
 
 def tex(**kw):
     return dict(kw)
+
+
+def paint_band(lo, hi):
+    """A thin band round a trolley's cargo body with tint index 0: `TrolleyClient` tints it with the trolley's paint (white = unpainted)."""
+    band = box((lo[0] - 0.1, lo[1] + 2, lo[2] - 0.1), (hi[0] + 0.1, lo[1] + 4, hi[2] + 0.1), "#paint",
+               faces=("north", "east", "south", "west"))
+    for face in band["faces"].values():
+        face["tintindex"] = 0
+    return band
 
 
 def bm(name, m):
@@ -163,9 +173,11 @@ def models():
         ]
         bm("wheel_" + d, model(elements, wtex, "#body"))
     # Trolley: two clamp plates either side of the rail, wheels on top, a cargo body hanging below.
-    ttex = {"body": I + "trolley_body", "plate": I + "trolley_plate", "wheel": I + "trolley_wheel", "particle": I + "trolley_body"}
+    ttex = {"body": I + "trolley_body", "plate": I + "trolley_plate", "wheel": I + "trolley_wheel", "particle": I + "trolley_body",
+            "paint": I + "trolley_paint"}
     elements = [
         box((4, 4, 3), (12, 10, 13), "#body"),
+        paint_band((4, 4, 3), (12, 10, 13)),
         box((4.5, 9, 4), (6, 15, 12), "#plate"),
         box((10, 9, 4), (11.5, 15, 12), "#plate"),
         box((3.5, 12, 4.5), (4.5, 15, 7), "#wheel"),
