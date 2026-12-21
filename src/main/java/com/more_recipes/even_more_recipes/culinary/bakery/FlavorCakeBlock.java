@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -42,7 +43,7 @@ public class FlavorCakeBlock extends Block {
     public static final IntegerProperty BITES = BlockStateProperties.BITES;
     public static final int MAX_BITES = 6;
 
-    private static final VoxelShape[] SHAPES = new VoxelShape[MAX_BITES + 1];
+    protected static final VoxelShape[] SHAPES = new VoxelShape[MAX_BITES + 1];
     static {
         for (int bites = 0; bites <= MAX_BITES; bites++)
             SHAPES[bites] = Block.box(1 + 2 * bites, 0, 1, 15, 8, 15);
@@ -69,6 +70,8 @@ public class FlavorCakeBlock extends Block {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
+        if (CakeSupport.blockedByDome(level, pos, player))
+            return ItemInteractionResult.CONSUME;
         if (!(stack.getItem() instanceof CakeKnifeItem))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
@@ -82,19 +85,23 @@ public class FlavorCakeBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (CakeSupport.blockedByDome(level, pos, player))
+            return InteractionResult.CONSUME;
         if (!player.canEat(false))
             return InteractionResult.PASS;
         if (!level.isClientSide) {
             FoodProperties food = slice.get().components().get(DataComponents.FOOD);
             if (food != null)
                 player.getFoodData().eat(food);
+            if (player instanceof ServerPlayer serverPlayer)
+                SugarRush.onEaten(serverPlayer, new ItemStack(slice.get()));
             level.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.5f, level.random.nextFloat() * 0.1f + 0.9f);
             takeBite(level, pos, state);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private static void takeBite(Level level, BlockPos pos, BlockState state) {
+    protected void takeBite(Level level, BlockPos pos, BlockState state) {
         int bites = state.getValue(BITES);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
         if (bites < MAX_BITES) {
@@ -114,7 +121,7 @@ public class FlavorCakeBlock extends Block {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).isSolid();
+        return CakeSupport.canSit(level, pos);
     }
 
     @Override

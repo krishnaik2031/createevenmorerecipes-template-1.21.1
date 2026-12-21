@@ -3,8 +3,8 @@
 (`advancements.createevenmorerecipes.culinary.<id>.title` / `.description`, written through culinary_common.write_lang).
 
 Each advancement is a `place` (placed_block), an `own` (inventory_changed holding one of the items), an `all` (holding
-every one of the items), a `stack` (64 of one of the items) or an `effect` (effects_changed with Well Fed at a minimum
-amplifier). Ids never change, only parents. Later chats append their rows to TREE.
+every one of the items), a `stack` (64 of one of the items), an `effect` (effects_changed with Well Fed at a minimum
+amplifier) or a `rush` (effects_changed with Sugar Rush). Ids never change, only parents. Later chats append their rows to TREE.
 A run leaves git status clean.
 """
 import json
@@ -17,6 +17,7 @@ from culinary_table import CROPS, PERENNIALS, seed_ids  # noqa: E402
 from culinary_bakery_table import CAKES  # noqa: E402
 
 BAKERY_CAKES = [c[0] for c in CAKES]
+NUMBER_CANDLES = ["number_candle_%d" % d for d in range(10)]
 
 OUT = MODID_DATA / "advancement/culinary"
 PRODUCE = [c[2] for c in CROPS if c[3] > 0 or c[1] == c[2] and c[0] in ("rice", "onion", "garlic")]
@@ -153,6 +154,16 @@ TREE = [
      "Hold every sourdough bread at once"),
     ("filled_pastry", "decorating_station", "own", ["eclair", "cream_puff", "cannoli", "fruit_tart", "chocolate_tart", "apple_strudel",
                                                     "baklava"], "task", "Filled to the Brim", "Fill a pastry or tart in the Decorating Station"),
+    # Bakery chat 3, Showpieces
+    ("wedding_cake", "first_cake", "own", "wedding_cake", "goal", "Here Comes the Cake", "Decorate a Wedding Cake and stack its tiers"),
+    ("birthday_cake", "first_cake", "own", "birthday_cake", "task", "Make a Wish",
+     "Decorate a Birthday Cake, stand a Number Candle on it, light it and cut the first slice"),
+    ("number_candle", "birthday_cake", "own", NUMBER_CANDLES, "task", "Another Year Older", "Cut a Candle into a Number Candle in a Stonecutter"),
+    ("every_age", "number_candle", "all", NUMBER_CANDLES, "challenge", "Every Age", "Hold all ten Number Candles at once"),
+    ("sugar_rush", "first_cake", "rush", 0, "task", "Sugar Rush", "Eat a dessert and feel the rush"),
+    ("cake_stand", "first_cake", "place", "cake_stand", "task", "Centrepiece", "Place a Cake Stand"),
+    ("cake_dome", "cake_stand", "own", "cake_dome", "task", "Under Glass", "Craft a Cake Dome and cover a cake with it"),
+    ("cupcake_tower", "first_cake", "place", "cupcake_tower", "task", "Tower of Treats", "Place a Cupcake Tower and fill it with cupcakes"),
 ]
 
 
@@ -164,6 +175,8 @@ def criteria(kind, items):
     if kind == "effect":
         return {"well_fed": {"trigger": "minecraft:effects_changed", "conditions": {"effects": {
             jid("well_fed"): {"amplifier": {"min": items}}}}}}
+    if kind == "rush":
+        return {"sugar_rush": {"trigger": "minecraft:effects_changed", "conditions": {"effects": {jid("sugar_rush"): {}}}}}
     items = items if isinstance(items, list) else [items]
     if kind == "stack":
         return {item: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": jid(item), "count": {"min": 64}}]}}
@@ -183,7 +196,7 @@ def main():
     lang = {}
     for adv_id, parent, kind, items, frame, title, desc in TREE:
         crit = criteria(kind, items)
-        icon = {"effect": "tomato"}.get(kind) or (items if isinstance(items, list) else [items])[0]
+        icon = {"effect": "tomato", "rush": "sprinkles"}.get(kind) or (items if isinstance(items, list) else [items])[0]
         icon = ICON_OF_BLOCK.get(icon, icon)  # a planted block has no item: show its cuttings
         data = {
             "display": {

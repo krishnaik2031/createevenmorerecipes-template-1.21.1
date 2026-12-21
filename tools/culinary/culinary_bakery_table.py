@@ -155,3 +155,53 @@ for _i in PASTRY_INGREDIENTS:
     BAKERY_RANKS[_i[0]] = 4
 for _d in PASTRY_DISHES:
     BAKERY_RANKS[_d[0]] = 5
+
+
+# ---- Bakery chat 3: Showpieces ---------------------------------------------------------------------------------------
+# No new machine. The Wedding Cake (up to 3 tiers), the Birthday Cake (lightable candles) and the Cake Stand / Cake Dome / Cupcake
+# Tower are hand-written blocks (`BakeryShowpieces.java`); the foods are generated into `BakeryShowpieceFoods.java` by
+# `gen_culinary_showpieces.py`. Sugar Rush (`SugarRush.java`) is given by every item of the tag `culinary_desserts`.
+
+# The two showpiece cakes: id, title, slice id, (sponge, frosting, topping) colours, topping kind, slice nutrition and saturation.
+# The Wedding Cake slice is a Feast-sized 8 hunger (a normal cake slice is 4).
+SHOWPIECE_CAKES = [
+    ("wedding_cake", "Wedding Cake", "wedding_cake_slice", ((250, 240, 222), (252, 250, 246), (244, 150, 180)), "flower", 8, 0.8),
+    ("birthday_cake", "Birthday Cake", "birthday_cake_slice", ((244, 214, 140), (246, 150, 186), (250, 220, 90)), "sprinkles", 5, 0.5),
+]
+
+# Number Candles: digit 0-9, (candle colour, digit colour). A Candle cut in a Stonecutter.
+NUMBER_CANDLE_COLOURS = [
+    ((240, 120, 160), (120, 36, 70)), ((120, 190, 250), (34, 72, 130)), ((250, 214, 90), (130, 92, 20)), ((130, 220, 150), (30, 90, 50)),
+    ((250, 160, 90), (130, 66, 20)), ((190, 140, 250), (80, 40, 130)), ((250, 120, 120), (130, 30, 30)), ((120, 226, 220), (24, 96, 92)),
+    ((236, 236, 120), (110, 110, 20)), ((250, 250, 250), (90, 90, 110)),
+]
+SHOWPIECE_INGREDIENTS = [("number_candle_%d" % d, "number_candle", NUMBER_CANDLE_COLOURS[d],
+                          "Cut _a Candle_ in a Stonecutter. Stand it on a Birthday Cake and light it.") for d in range(10)]
+
+# Frosted cupcakes (Decorating Station: 3 plain Vanilla Cupcakes + a topping + 250 mB of frosting -> 3): id, frosting, topping
+FROSTED_CUPCAKES = [
+    ("buttercream_cupcake", "buttercream", "sprinkles"),
+    ("ganache_cupcake", "chocolate_ganache", "chocolate_shavings"),
+    ("cream_cheese_cupcake", "cream_cheese_frosting", "cinnamon_sugar"),
+    ("strawberry_cupcake", "whipped_cream", "candied_berry"),
+]
+
+# Foods in the shape of `culinary_table.DISHES`: id, nutrition, saturation, shape, colours, group
+SHOWPIECE_DISHES = [(c[2], c[5], c[6], "slice", c[3], "slice") for c in SHOWPIECE_CAKES] + [
+    ("buttercream_cupcake", 6, 0.6, "muffin", ((240, 222, 170), (190, 150, 100), (250, 236, 184)), "cupcake"),
+    ("ganache_cupcake", 6, 0.6, "muffin", ((240, 222, 170), (190, 150, 100), (96, 56, 34)), "cupcake"),
+    ("cream_cheese_cupcake", 6, 0.6, "muffin", ((240, 222, 170), (190, 150, 100), (248, 240, 224)), "cupcake"),
+    ("strawberry_cupcake", 6, 0.6, "muffin", ((240, 222, 170), (190, 150, 100), (252, 150, 170)), "cupcake"),
+]
+
+# Ranks: candle 4 (topping), frosted cupcake 5 (a plain cupcake is rank 3), cakes 6, slices 7.
+for _i in SHOWPIECE_INGREDIENTS:
+    BAKERY_RANKS[_i[0]] = 4
+for _c in SHOWPIECE_CAKES:
+    BAKERY_RANKS[_c[0]] = 6
+    BAKERY_RANKS[_c[2]] = 7
+for _c in FROSTED_CUPCAKES:
+    BAKERY_RANKS[_c[0]] = 5
+
+# Every dessert that gives Sugar Rush besides the tables above: the existing Brick Oven / fryer sweets and the plain cupcake.
+OLD_DESSERTS = ["carrot_cake_slice", "vanilla_cupcake", "berry_muffin", "chocolate_muffin", "doughnut", "cinnamon_roll", "churro"]
