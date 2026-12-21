@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryChocolatier;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
@@ -50,6 +51,9 @@ public enum Station {
     PASTRY_SHEETER("pastry_sheeter", false, 2, MachineLayout.items(3, 2), () -> BakeryPastry.LAMINATING, MapColor.COLOR_YELLOW),
     GLAZING_RACK("glazing_rack", false, 1, MachineLayout.items(2, 3).withInputTank(2000), () -> BakeryPastry.GLAZING, MapColor.COLOR_LIGHT_BLUE),
     SOURDOUGH_CROCK("sourdough_crock", false, 1, MachineLayout.items(3, 3).withInputTank(2000), () -> BakeryPastry.SOURDOUGH, MapColor.TERRACOTTA_YELLOW),
+    // Bakery chat 4: the Cooling Rack (Frontier) and the Chocolate Fountain (Brass), no heat, a frosting in the tank, up to 4 item entries
+    COOLING_RACK("cooling_rack", false, 1, MachineLayout.items(4, 3).withInputTank(2000), () -> BakeryChocolatier.COOLING, MapColor.TERRACOTTA_WHITE),
+    CHOCOLATE_FOUNTAIN("chocolate_fountain", false, 2, MachineLayout.items(4, 3).withInputTank(2000), () -> BakeryChocolatier.DIPPING, MapColor.COLOR_BROWN),
     // Culinary II chat 2: the Cold Press pours a pressed oil or juice into a 2000 mB output tank, the Culturing Crock takes an optional fluid
     COLD_PRESS("cold_press", false, 3, MachineLayout.items(3, 1).withInputTank(2000).withOutputTanks(1, 2000), () -> Pressing.COLD_PRESSING, MapColor.COLOR_LIGHT_GREEN),
     CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW),

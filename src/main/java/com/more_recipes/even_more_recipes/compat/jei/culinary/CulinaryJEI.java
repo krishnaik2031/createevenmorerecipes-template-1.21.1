@@ -14,6 +14,8 @@ import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryCakes;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryFoods;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryChocolatier;
+import com.more_recipes.even_more_recipes.culinary.bakery.BakeryChocolatierFoods;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastryFoods;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryRecipes;
@@ -145,6 +147,10 @@ public final class CulinaryJEI {
             BakeryPastry.GLAZING_RACK.block(), BakeryPastry.GLAZING_RACK::stack, false));
         categories.add(KitchenCategory.station(BakeryRecipes.Sourdough.class, BakeryPastry.SOURDOUGH, "sourdough",
             BakeryPastry.SOURDOUGH_CROCK.block(), BakeryPastry.SOURDOUGH_CROCK::stack, false));
+        categories.add(KitchenCategory.station(BakeryRecipes.Cooling.class, BakeryChocolatier.COOLING, "bakery_cooling",
+            BakeryChocolatier.COOLING_RACK.block(), BakeryChocolatier.COOLING_RACK::stack, false));
+        categories.add(KitchenCategory.station(BakeryRecipes.Dipping.class, BakeryChocolatier.DIPPING, "chocolate_dipping",
+            BakeryChocolatier.CHOCOLATE_FOUNTAIN.block(), BakeryChocolatier.CHOCOLATE_FOUNTAIN::stack, false));
     }
 
     private static java.util.function.Supplier<net.minecraft.world.level.block.Block> twin(Station station) {
@@ -212,6 +218,12 @@ public final class CulinaryJEI {
             info(registration, machine.stack(), machine.block().getId().getPath());
         for (ItemStack stack : BakeryPastryFoods.tabItems())
             info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "pastry");
+        for (var machine : BakeryChocolatier.machines())
+            info(registration, machine.stack(), machine.block().getId().getPath());
+        info(registration, BakeryChocolatier.GINGERBREAD_HOUSE_ITEM.toStack(), "gingerbread_house");
+        info(registration, BakeryChocolatier.PINATA_ITEM.toStack(), "pinata");
+        for (ItemStack stack : BakeryChocolatierFoods.tabItems())
+            info(registration, stack, "dishes");
         info(registration, BakeryShowpieces.WEDDING_CAKE_ITEM.toStack(), "showpieces");
         info(registration, BakeryShowpieces.BIRTHDAY_CAKE_ITEM.toStack(), "showpieces");
         info(registration, BakeryShowpieces.CAKE_STAND_ITEM.toStack(), "cake_stand");
