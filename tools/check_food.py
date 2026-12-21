@@ -37,7 +37,7 @@ Errors:
   food-decor      (chat 5) a dining piece of DiningPieces.java has a box outside 0..16, or lacks its blockstate, model, item model, loot table,
                   recipe or lang name; the Pantry Cabinet / Food Display Case lack their assets, recipe (a Dinner Plate) or lang, or the
                   Pantry's menu is not registered
-  food-bakery     (Bakery chat 1) BakeryFluids.java and the frosting table disagree, a cake block lacks its Java row, blockstate, 7 bite models,
+  food-bakery     (Bakery chat 1; chat 2 adds the Glazing Rack / Sourdough Crock fluid rules and the flour-only Starter) BakeryFluids.java and the frosting table disagree, a cake block lacks its Java row, blockstate, 7 bite models,
                   4 textures, loot table, lang name, Decorating Station recipe or 7-slice cutting recipe, a cake decorating recipe does not take
                   exactly 250 mB of one frosting, or a Bakery rank is below 4 (batter < sponge < cake < slice)
 Later chats extend the Java and table checks as they add machines and foods.
@@ -166,7 +166,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -602,6 +602,21 @@ def check_bakery(ctx):
                 ctx.error("food-bakery", "%s: a cake decorating recipe needs exactly 250 mB of one frosting" % path, file=path)
     if "Station.DECORATING_STATION" not in read(JAVA + "kitchen/Station.java") and "DECORATING_STATION(" not in read(JAVA + "kitchen/Station.java"):
         ctx.error("food-bakery", "Station.java has no DECORATING_STATION row")
+    frostings = {f[0] for f in FROSTINGS}
+    for path, data in ctx.recipes():
+        kind = str(data.get("type", "")).replace(MOD + ":", "")
+        fl = [i for i in data.get("ingredients", []) if "fluid" in i]
+        if kind == "glazing" and (len(fl) != 1 or fl[0]["fluid"].split(":")[1] not in frostings or fl[0].get("amount", 0) > 100):
+            ctx.error("food-bakery", "%s: a Glazing Rack recipe takes one frosting, at most 100 mB" % path, file=path)
+        if kind == "sourdough" and any(f["fluid"] not in ("minecraft:water", MOD + ":plant_oil") for f in fl):
+            ctx.error("food-bakery", "%s: a Sourdough Crock recipe takes Water or Plant Oil" % path, file=path)
+    starter = DATA / "recipe/sourdough/culinary/sourdough_starter.json"
+    if starter.exists():
+        items = {i.get("item") for i in (ctx.load(starter) or {}).get("ingredients", []) if "item" in i}
+        if items != {"create:wheat_flour"}:
+            ctx.error("food-bakery", "sourdough_starter must be made from Wheat Flour only (no food loop), not %s" % sorted(items), file=str(starter))
+    else:
+        ctx.error("food-bakery", "recipe/sourdough/culinary/sourdough_starter.json is missing")
     for ident, rank in BAKERY_RANKS.items():
         if rank < 4:
             ctx.error("food-bakery", "%s: rank %d is below 4 (a Chocolate Bar is rank 3)" % (ident, rank))
