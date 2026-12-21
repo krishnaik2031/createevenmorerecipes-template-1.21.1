@@ -29,6 +29,12 @@
     "createevenmorerecipes:rose_quartz_brick_wall",
     "createevenmorerecipes:plaster_wall",
     "createevenmorerecipes:cement_wall",
-    "createevenmorerecipes:ceramic_tile_wall"
+    "createevenmorerecipes:ceramic_tile_wall",
+    "createevenmorerecipes:cob_wall",
+    "createevenmorerecipes:wattle_and_daub_wall",
+    "createevenmorerecipes:mortared_bricks_wall",
+    "createevenmorerecipes:mortared_stone_wall",
+    "createevenmorerecipes:riveted_plate_wall",
+    "createevenmorerecipes:boiler_plate_wall"
   ]
 }

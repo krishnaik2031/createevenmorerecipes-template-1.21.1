@@ -12,10 +12,14 @@ import com.more_recipes.even_more_recipes.trades.fine.Finecraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
+import com.more_recipes.even_more_recipes.trades.tiers.TradeTiers;
 import com.more_recipes.even_more_recipes.trades.water.Waterworks;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -258,6 +262,17 @@ public final class TradesJEI {
             info(registration, rug.get().asItem().getDefaultInstance(), "rugs");
         for (var m : List.of(Latecraft.MORTARED_BRICKS, Latecraft.MORTARED_STONE))
             info(registration, m.get().asItem().getDefaultInstance(), "mortared_masonry");
+        // chat 11: the tier twins
+        for (TradeTiers.Twin twin : TradeTiers.TWINS)
+            info(registration, twin.machine().stack(), twin.tier() == CompressionTier.CALLOY ? "tier_calloy" : "tier_compressed");
+    }
+
+    /** Chat 11: every tier twin is a catalyst of the plain bench's category ({@code createevenmorerecipes:<category>}). */
+    public static void registerCatalysts(IRecipeCatalystRegistration registration) {
+        for (TradeTiers.Twin twin : TradeTiers.TWINS)
+            registration.getJeiHelpers()
+                .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", twin.category()))
+                .ifPresent(type -> registration.addRecipeCatalysts(type, twin.machine().block().get()));
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

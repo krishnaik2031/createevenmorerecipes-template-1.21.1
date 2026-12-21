@@ -12,6 +12,8 @@ import com.more_recipes.even_more_recipes.trades.fine.Finecraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
+import com.more_recipes.even_more_recipes.trades.tiers.TradeDecor;
+import com.more_recipes.even_more_recipes.trades.tiers.TradeTiers;
 import com.more_recipes.even_more_recipes.trades.water.Waterworks;
 
 import net.minecraft.world.item.ItemStack;
@@ -37,6 +39,8 @@ public final class Trades {
         Finecraft.init(); // chat 8
         Bronzeworks.init(); // chat 9
         Latecraft.init(); // chat 10
+        TradeTiers.init(); // chat 11
+        TradeDecor.init(); // chat 11
         // one line per chat sub-holder: Xxx.init();
     }
 
@@ -52,6 +56,8 @@ public final class Trades {
         Finecraft.commonSetup(); // chat 8
         Bronzeworks.commonSetup(); // chat 9
         Latecraft.commonSetup(); // chat 10
+        TradeTiers.commonSetup(); // chat 11
+        TradeDecor.commonSetup(); // chat 11
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -65,6 +71,7 @@ public final class Trades {
         Finecraft.registerCapabilities(event); // chat 8
         Bronzeworks.registerCapabilities(event); // chat 9
         Latecraft.registerCapabilities(event); // chat 10
+        TradeTiers.registerCapabilities(event); // chat 11
     }
 
     public static List<ItemStack> tabItems() {
@@ -79,6 +86,8 @@ public final class Trades {
         items.addAll(Finecraft.tabItems()); // chat 8
         items.addAll(Bronzeworks.tabItems()); // chat 9
         items.addAll(Latecraft.tabItems()); // chat 10
+        items.addAll(TradeTiers.tabItems()); // chat 11
+        items.addAll(TradeDecor.tabItems()); // chat 11
         return items;
     }
 }

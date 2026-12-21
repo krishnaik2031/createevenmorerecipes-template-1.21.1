@@ -13,6 +13,10 @@
     "createevenmorerecipes:fodder_bale",
     "createevenmorerecipes:feed_sack",
     "createevenmorerecipes:silage_bale",
-    "createevenmorerecipes:bagasse_block"
+    "createevenmorerecipes:bagasse_block",
+    "createevenmorerecipes:straw_bale_stairs",
+    "createevenmorerecipes:straw_bale_slab",
+    "createevenmorerecipes:fodder_bale_stairs",
+    "createevenmorerecipes:fodder_bale_slab"
   ]
 }
