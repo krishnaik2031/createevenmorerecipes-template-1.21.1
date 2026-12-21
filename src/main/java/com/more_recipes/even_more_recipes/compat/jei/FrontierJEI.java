@@ -128,5 +128,6 @@ public final class FrontierJEI {
             mezz.jei.api.recipe.RecipeType.create("create", "splashing", com.simibubi.create.content.kinetics.fan.processing.SplashingRecipe.class));
         // Frontier + Workshop expansion (frontier2/): tier twins
         com.more_recipes.even_more_recipes.compat.jei.frontier2.Frontier2JEI.registerCatalysts(registration);
+        com.more_recipes.even_more_recipes.compat.jei.trades.TradesJEI.registerCatalysts(registration); // trades chat 11
     }
 }
