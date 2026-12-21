@@ -43,7 +43,15 @@ TREE = [
     ("gem_glass", "sapphire_glass", "first_cut", "Stained Gemglass", "Craft Gem Glass", "task"),
     ("gem_lens", "ruby_lens", "flawless_cut", "Focal Point", "Grind a Gem Lens in the Optics Bench", "goal"),
     ("lens_kit", "diamond_lens_kit", "gem_lens", "Rose-Tinted Upgrades", "Craft a Gem Lens Kit", "challenge"),
+    # Chat 4: Tiers and Polish
+    ("compressed_lab", "compressed_cvd_reactor", "cvd_reactor", "Squeezed Lab", "Obtain a Compressed twin of a lab machine", "goal"),
+    ("supercompressed_lab", "supercompressed_cvd_reactor", "compressed_lab", "Industrial Gemmology",
+     "Obtain a Supercompressed twin of a lab machine", "challenge"),
+    ("lab_complete", "verneuil_furnace", "lapidary_bench", "Full Workbench",
+     "Hold an HPHT Press, a CVD Reactor, a Verneuil Furnace and a Lapidary Bench together", "goal"),
 ]
+MACHINES = ("hpht_press", "cvd_reactor", "verneuil_furnace", "lapidary_bench")
+TWIN_IDS = [t + m for t in ("compressed_", "supercompressed_") for m in MACHINES]
 
 GEMS = ("ruby", "sapphire", "topaz", "peridot", "opal")
 ROOT_ITEMS = ["graphite", "graphite_block", "industrial_diamond_grit", "diamond_seed_plate", "lab_rough_diamond",
@@ -53,6 +61,8 @@ CUT_GEMS = ("diamond", "emerald", "amethyst", "quartz") + GEMS
 LENS_GEMS = ("ruby", "sapphire", "topaz", "diamond")
 ROOT_ITEMS += [g + s for g in CUT_GEMS for s in ("_cabochon", "_brilliant", "_flawless_brilliant", "_lamp", "_glass")]
 ROOT_ITEMS += [g + s for g in LENS_GEMS for s in ("_lens", "_lens_kit")]
+ROOT_ITEMS += ["compressed_" + m for m in ("hpht_press", "cvd_reactor", "verneuil_furnace", "lapidary_bench")]
+ROOT_ITEMS += ["supercompressed_" + m for m in ("hpht_press", "cvd_reactor", "verneuil_furnace", "lapidary_bench")]
 
 
 def wj(path, data):
@@ -89,6 +99,13 @@ def main():
             data["criteria"] = {g: {"trigger": "minecraft:inventory_changed",
                                     "conditions": {"items": [{"items": [f"{MOD}:{g}"]}]}} for g in GEMS}
             data["requirements"] = [[g] for g in GEMS]
+        if key in ("compressed_lab", "supercompressed_lab"):   # any twin of its tier
+            prefix = key.split("_")[0] + "_"
+            data["criteria"]["done"]["conditions"]["items"] = [{"items": [f"{MOD}:{t}" for t in TWIN_IDS if t.startswith(prefix)]}]
+        if key == "lab_complete":   # all four plain machines held at once
+            data["criteria"] = {m: {"trigger": "minecraft:inventory_changed",
+                                    "conditions": {"items": [{"items": [f"{MOD}:{m}"]}]}} for m in MACHINES}
+            data["requirements"] = [[m] for m in MACHINES]
         wj(A / f"{key}.json", data)
         lang[f"advancements.{MOD}.gemworks.{key}.title"] = title
         lang[f"advancements.{MOD}.gemworks.{key}.description"] = desc
