@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.forage.Foragecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
+import com.more_recipes.even_more_recipes.trades.water.Waterworks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -70,6 +71,9 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Handicrafts.Toolwrighting.class, Handicrafts.TOOLWRIGHTING, Handicrafts.TOOLWRIGHTS_BENCH.block()::get, "toolwrighting"));
         categories.add(GridCategory.create(Handicrafts.Scribing.class, Handicrafts.SCRIBING, Handicrafts.SCRIBES_DESK.block()::get, "scribing"));
         categories.add(GridCategory.create(Handicrafts.Watchmaking.class, Handicrafts.WATCHMAKING, Handicrafts.WATCHMAKERS_BENCH.block()::get, "watchmaking"));
+        // chat 7: water and rails
+        categories.add(GridCategory.create(Waterworks.Filtering.class, Waterworks.FILTERING, Waterworks.SAND_FILTER_BED.block()::get, "filtering"));
+        categories.add(GridCategory.create(Waterworks.Boatbuilding.class, Waterworks.BOATBUILDING, Waterworks.BOATWRIGHTS_BENCH.block()::get, "boatbuilding"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -180,6 +184,17 @@ public final class TradesJEI {
         info(registration, Handicrafts.BEESWAX_BLOCK.get().asItem().getDefaultInstance(), "craft_decor");
         info(registration, Handicrafts.HANGING_SCROLL_BLOCK.get().asItem().getDefaultInstance(), "craft_decor");
         info(registration, Handicrafts.TOOL_RACK_BLOCK.get().asItem().getDefaultInstance(), "craft_decor");
+        // chat 7: water and rails
+        info(registration, Waterworks.SAND_FILTER_BED.stack(), "sand_filter_bed");
+        info(registration, Waterworks.BOATWRIGHTS_BENCH.stack(), "boatwrights_bench");
+        info(registration, Waterworks.MINECART_STATION.get().asItem().getDefaultInstance(), "minecart_station");
+        info(registration, Waterworks.ARCHIMEDES_SCREW.get().asItem().getDefaultInstance(), "archimedes_screw");
+        info(registration, Waterworks.WATER_CLOCK.get().asItem().getDefaultInstance(), "water_clock");
+        info(registration, Waterworks.PORTCULLIS_WINCH.get().asItem().getDefaultInstance(), "portcullis_winch");
+        info(registration, Waterworks.PORTCULLIS_GRILLE.get().asItem().getDefaultInstance(), "portcullis_winch");
+        info(registration, Waterworks.SHIP_WHEEL_BLOCK.get().asItem().getDefaultInstance(), "water_decor");
+        info(registration, Waterworks.LIFEBUOY_BLOCK.get().asItem().getDefaultInstance(), "water_decor");
+        info(registration, Waterworks.SHIP_ANCHOR_BLOCK.get().asItem().getDefaultInstance(), "water_decor");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
