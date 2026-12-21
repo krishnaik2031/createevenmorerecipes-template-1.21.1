@@ -59,6 +59,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         return !held.isEmpty();
     }
 
+    /** The trolley held here (read by Display Links on the server). */
+    public ItemStack heldTrolley() {
+        return held;
+    }
+
     public long itemsMoved() {
         return moved;
     }
@@ -114,9 +119,14 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     protected int acceptedCount(ItemStack stack) {
         if (!(stack.getItem() instanceof TrolleyItem) || !held.isEmpty() || isReserved())
             return 0;
+        int route = routeCheck(stack);
+        if (route < 0)
+            return 0;
         IItemHandler inventory = inventory();
         if (inventory == null)
             return 0;
+        if (route > 0)
+            return 1; // a stop of the trolley's route: it works here whatever the mode, then goes on
         if (mode() == StationMode.LOAD) {
             if (!TrolleyItem.isEmpty(stack))
                 return 0;
@@ -139,6 +149,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         setChanged();
         if (held.isEmpty() && item.stack.getItem() instanceof TrolleyItem) {
             held = item.stack.copy();
+            Routes.arrived(held, worldPosition);
             idle = 0;
             cooldown = INTERVAL;
             landed();
@@ -183,7 +194,8 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
             return;
         }
         idle++;
-        if (!TrolleyItem.isEmpty(held) && (TrolleyItem.isFull(held) || idle >= IDLE_LIMIT))
+        // A routed trolley goes on after the idle rounds even when it is empty (nothing to load here).
+        if (idle >= IDLE_LIMIT && Routes.routed(held) || !TrolleyItem.isEmpty(held) && (TrolleyItem.isFull(held) || idle >= IDLE_LIMIT))
             dispatch();
     }
 
