@@ -743,6 +743,9 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.onyx.Onyx.init();
         com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.init();
         com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.register(modEventBus);
+        // Gemworks (lab gems): lab diamond line, HPHT Press, CVD Reactor
+        com.more_recipes.even_more_recipes.gemworks.Gemworks.init();
+        com.more_recipes.even_more_recipes.gemworks.Gemworks.register(modEventBus);
         com.more_recipes.even_more_recipes.quartz.ember.Ember.init(); // Q11 Ember
         com.more_recipes.even_more_recipes.quartz.ember.Ember.register(modEventBus);
         com.more_recipes.even_more_recipes.quartz.ender.Ender.init(); // Q9 Ender
@@ -874,6 +877,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.citrine.Citrine.commonSetup();
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.commonSetup();
             com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.commonSetup();
+            com.more_recipes.even_more_recipes.gemworks.Gemworks.commonSetup(); // Gemworks
             com.more_recipes.even_more_recipes.quartz.ender.Ender.commonSetup(); // Q9 Ender
             NetworkTier.commonSetup();
             com.more_recipes.even_more_recipes.logistics2.Logistics2.commonSetup();
@@ -971,6 +975,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.verdant.Verdant.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.gemworks.Gemworks.registerCapabilities(event); // Gemworks
         com.more_recipes.even_more_recipes.quartz.ender.Ender.registerCapabilities(event); // Q9 Ender
         com.more_recipes.even_more_recipes.fluids.FluidExpansion.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorks.registerCapabilities(event);
@@ -1121,6 +1126,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.rose.RoseQuartzBlocks.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.verdant.Verdant.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.growth.GrowthChambers.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.gemworks.Gemworks.tabItems().forEach(out); // Gemworks
             com.more_recipes.even_more_recipes.quartz.onyx.Onyx.tabItems().forEach(out);
             out.accept(PARALLEL_MECHANISM);
             out.accept(PARALLEL_FACTORY_GAUGE);
