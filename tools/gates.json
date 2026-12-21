@@ -29,7 +29,11 @@
     "top": {"id": "cryo_mechanism", "base": "thermal_mechanism"},
     "gated_item_patterns": {
       "^(cold_manifold|frost_sensor|ice_chest)$": "chilled_mechanism",
-      "^compressed_cold_plate$": "frozen_mechanism"
+      "^compressed_cold_plate$": "frozen_mechanism",
+  "^(compressed_)?flash_freezer$": "chilled_mechanism",
+  "^(compressed_)?cryo_crystallizer$": "frozen_mechanism",
+  "^(compressed_)?vacuum_deposition_chamber$": "ice_mechanism",
+  "^superconducting_magnet$": "ice_mechanism"
     }
   },
   "frontier": {
