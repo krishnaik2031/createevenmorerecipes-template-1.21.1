@@ -102,7 +102,7 @@ public class CartDockBlock extends Block implements EntityBlock {
 
     /** Address Stamp (its address), Address Book (its selected address) or a renamed Name Tag; null for anything else. */
     @Nullable
-    private static String addressOf(ItemStack stack) {
+    public static String addressOf(ItemStack stack) {
         String address = null;
         if (stack.getItem() instanceof AddressStampItem)
             address = AddressStampItem.address(stack);
