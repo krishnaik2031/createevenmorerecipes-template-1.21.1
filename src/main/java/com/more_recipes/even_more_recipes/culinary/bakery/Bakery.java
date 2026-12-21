@@ -48,6 +48,7 @@ public final class Bakery {
         List<Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> all = new ArrayList<>();
         all.add(DECORATING_STATION);
         all.addAll(BakeryPastry.machines());
+        all.addAll(BakeryChocolatier.machines());
         return all;
     }
 
@@ -59,12 +60,14 @@ public final class Bakery {
         BakeryPastry.init();
         BakeryShowpieces.init();
         BakeryShowpieceFoods.init();
+        BakeryChocolatier.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress per RPM and a Display Link source for each machine. */
     public static void commonSetup() {
         WorkshopMachines.stress(DECORATING_STATION.block(), Station.DECORATING_STATION.stress, false);
         BakeryPastry.commonSetup();
+        BakeryChocolatier.commonSetup();
         for (Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>> machine : machines())
             DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
     }
@@ -90,6 +93,8 @@ public final class Bakery {
         items.addAll(BakeryPastryFoods.tabItems());
         items.addAll(BakeryShowpieces.tabItems());
         items.addAll(BakeryShowpieceFoods.tabItems());
+        items.addAll(BakeryChocolatier.tabItems());
+        items.addAll(BakeryChocolatierFoods.tabItems());
         return items;
     }
 }

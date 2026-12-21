@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Culinary chat 5, dining decor and pantry: assets, recipes, lang and the generated Java shape table.
+"""Culinary chat 5, dining decor and pantry (plus the four baker decor blocks of Bakery chat 4): assets, recipes, lang and the generated Java shape table.
 
-DINING DECOR: eight decorative blocks (Dining Table, Dining Chair, Bar Stool, Bistro Table, Plate Setting, Bakery Counter, Market
-Stall, Striped Awning). Each is a list of boxes (x0,y0,z0,x1,y1,z1 in 1/16 blocks, authored facing NORTH) with a texture key. The same
+DINING DECOR: twelve decorative blocks (Dining Table, Dining Chair, Bar Stool, Bistro Table, Plate Setting, Bakery Counter, Market
+Stall, Striped Awning and, from Bakery chat 4, Bread Basket, Baker's Rack, Flour Sack, Pastry Shelf). Each is a list of boxes (x0,y0,z0,x1,y1,z1 in 1/16 blocks, authored facing NORTH) with a texture key. The same
 boxes feed the model (`models/block/culinary/decor/<id>.json`, UV worked out per face) AND the collision / selection shape: this script
 writes `culinary/decor/DiningPieces.java` (never hand-edit it) and `DiningBlock` builds its VoxelShapes from it, so model and shape
 cannot drift. Facing pieces get a blockstate with y 0/90/180/270; the others a single variant.
@@ -66,7 +66,27 @@ PIECES = {
         (0, 13, 11, 16, 16, 16, "stripes"), (0, 11, 6, 16, 14, 11, "stripes"), (0, 9, 1, 16, 12, 6, "stripes"),
         (0, 7, 0, 16, 9, 1, "stripes")],
         "A stepped, striped shop awning; it slopes down away from the wall."),
+    # Bakery chat 4: the baker decor set (a bread basket, a rack, a sack of flour and a pastry shelf)
+    "bread_basket": ("Bread Basket", False, False, [
+        (2, 0, 3, 14, 5, 13, "wicker"), (3, 5, 4, 13, 6, 12, "bread"), (3, 6, 5, 8, 7, 11, "bread"),
+        (2, 5, 7, 3, 10, 9, "wicker"), (13, 5, 7, 14, 10, 9, "wicker"), (2, 10, 7, 14, 11, 9, "wicker")],
+        "A wicker basket heaped with loaves."),
+    "bakers_rack": ("Baker's Rack", False, False, [
+        (1, 0, 1, 3, 16, 3, "dark"), (13, 0, 1, 15, 16, 3, "dark"), (1, 0, 13, 3, 16, 15, "dark"), (13, 0, 13, 15, 16, 15, "dark"),
+        (3, 2, 2, 13, 3, 14, "wood"), (3, 7, 2, 13, 8, 14, "wood"), (3, 12, 2, 13, 13, 14, "wood"),
+        (4, 3, 4, 8, 5, 8, "bread"), (9, 3, 8, 12, 4, 12, "bread"), (4, 8, 8, 9, 10, 12, "bread"), (9, 8, 4, 12, 9, 7, "bread"),
+        (5, 13, 5, 11, 15, 11, "bread")],
+        "A tall rack of trays loaded with fresh bread."),
+    "flour_sack": ("Flour Sack", False, False, [
+        (3, 0, 3, 13, 11, 13, "sack"), (4, 11, 4, 12, 13, 12, "sack"), (5, 13, 5, 11, 14, 11, "sack"), (4, 12, 4, 12, 12.5, 12, "dark")],
+        "A plump sack of flour with its neck tied shut."),
+    "pastry_shelf": ("Pastry Shelf", True, False, [
+        (0, 0, 0, 16, 2, 16, "wood"), (0, 2, 13, 16, 16, 16, "wood"), (0, 7, 3, 16, 8, 13, "wood"), (0, 12, 3, 16, 13, 13, "wood"),
+        (0, 2, 3, 1, 12, 13, "dark"), (15, 2, 3, 16, 12, 13, "dark"),
+        (2, 2, 5, 7, 5, 11, "bread"), (9, 2, 5, 14, 4, 11, "stripes"), (2, 8, 5, 6, 10, 9, "bread"), (8, 8, 6, 14, 10, 11, "ceramic")],
+        "A shop shelf of trays and plates for pastries; its back is on the wall side."),
 }
+BAKER_PIECES = ("bread_basket", "bakers_rack", "flour_sack", "pastry_shelf")
 
 # recipes: id -> (count, pattern, key) or shapeless list
 PLANKS = {"tag": "minecraft:planks"}
@@ -81,6 +101,11 @@ RECIPES = {
     "market_stall": (1, ["RWR", "S S", "PPP"], {"R": {"item": "minecraft:red_wool"}, "W": {"item": "minecraft:white_wool"},
                                                 "S": {"item": "minecraft:stick"}, "P": PLANKS}),
     "striped_awning": (3, ["RWR"], {"R": {"item": "minecraft:red_wool"}, "W": {"item": "minecraft:white_wool"}}),
+    "bread_basket": (1, ["W W", "WWW"], {"W": {"item": "minecraft:wheat"}}),
+    "bakers_rack": (1, ["SPS", "SPS", "SPS"], {"S": {"item": "minecraft:stick"}, "P": PLANKS}),
+    "flour_sack": (1, None, [{"item": "create:wheat_flour"}, {"item": "create:wheat_flour"}, {"item": "minecraft:white_wool"},
+                             {"item": "minecraft:string"}]),
+    "pastry_shelf": (1, ["PPP", "D D", "PPP"], {"P": PLANKS, "D": {"item": MOD + ":dinner_plate"}}),
     "pantry_cabinet": (1, ["PPP", "DCD", "PPP"], {"P": PLANKS, "D": {"item": MOD + ":dinner_plate"}, "C": {"item": "minecraft:chest"}}),
     "food_display_case": (1, ["GGG", "D D", "PPP"], {"G": {"item": "minecraft:glass"}, "D": {"item": MOD + ":dinner_plate"}, "P": PLANKS}),
 }
@@ -187,6 +212,46 @@ def cabinet_front():
     return im
 
 
+def wicker():
+    im = img()
+    for y in range(16):
+        for x in range(16):
+            weave = ((x // 2 + y // 2) % 2 == 0)
+            c = (196, 150, 84) if weave else (166, 122, 64)
+            if x % 2 == 0 and weave:
+                c = shade(c, 1.1)
+            if y % 4 == 3:
+                c = shade(c, 0.86)
+            px(im, x, y, c)
+    return im
+
+
+def sack():
+    im, rnd = img(), random.Random("sack")
+    for y in range(16):
+        for x in range(16):
+            c = (232, 218, 188)
+            if (x + y) % 5 == 0:
+                c = shade(c, 0.9)
+            if (x * 3 + y * 7) % 11 == 0:
+                c = (250, 248, 240)  # flour dust
+            px(im, x, y, shade(c, 0.97 + rnd.random() * 0.06))
+    return im
+
+
+def bread():
+    im, rnd = img(), random.Random("bread")
+    for y in range(16):
+        for x in range(16):
+            c = (206, 146, 72)
+            if y % 5 == 2 or (x + y) % 7 == 0:
+                c = (232, 186, 112)  # scored crust
+            if y % 8 >= 6:
+                c = shade(c, 0.82)
+            px(im, x, y, shade(c, 0.95 + rnd.random() * 0.1))
+    return im
+
+
 def save(name, im):
     TEX.mkdir(parents=True, exist_ok=True)
     im.save(TEX / (name + ".png"))
@@ -199,13 +264,17 @@ def textures():
     save("dining_ceramic", ceramic())
     save("dining_stripes", stripes())
     save("dining_plate", plate())
+    save("dining_wicker", wicker())
+    save("dining_sack", sack())
+    save("dining_bread", bread())
     save("pantry_cabinet_front", cabinet_front())
     save("pantry_cabinet_side", planks((176, 134, 84), "pantry_side", 0.84))
     save("pantry_cabinet_top", planks((196, 152, 96), "pantry_top", 0.86))
 
 
 TEXTURE_OF = {"wood": "dining_wood", "dark": "dining_dark", "cloth": "dining_cloth", "ceramic": "dining_ceramic",
-              "stripes": "dining_stripes", "plate": "dining_plate"}
+              "stripes": "dining_stripes", "plate": "dining_plate", "wicker": "dining_wicker", "sack": "dining_sack",
+              "bread": "dining_bread"}
 
 
 def tex_ref(key):
@@ -337,11 +406,13 @@ def lang():
         entries[key] = name
         entries[key + ".tooltip.summary"] = "%s _Decoration only_: it has no recipe use and nothing sits on it." % blurb
         entries[key + ".tooltip.condition1"] = "When placed"
-        entries[key + ".tooltip.behaviour1"] = ("It faces away from you." if facing else "It stands on any block.") + " Part of the dining decor set."
+        entries[key + ".tooltip.behaviour1"] = ("It faces away from you." if facing else "It stands on any block.") + (
+            " Part of the baker decor set." if pid in BAKER_PIECES else " Part of the dining decor set.")
     entries["createevenmorerecipes.info.culinary.dining_decor"] = (
         "The dining decor set: Dining Table, Dining Chair, Bar Stool, Bistro Table, Plate Setting, Bakery Counter, Market Stall and "
         "Striped Awning. Pure decoration made from planks, sticks, wool, glass and terracotta (the Plate Setting uses a Dinner Plate): "
-        "the chairs and stools cannot be sat on.")
+        "the chairs and stools cannot be sat on. The baker decor set adds a Bread Basket (wheat), a Baker's Rack (sticks and planks), a "
+        "Flour Sack (Wheat Flour, wool and string) and a Pastry Shelf (planks and Dinner Plates).")
     key = "block.%s.pantry_cabinet" % MOD
     entries[key] = "Pantry Cabinet"
     entries[key + ".tooltip.summary"] = "A cabinet with a GUI for _food_ (36 slots; anything edible, kitchen ingredients, drinks and spices)."
