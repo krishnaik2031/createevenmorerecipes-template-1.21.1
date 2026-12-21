@@ -19,7 +19,8 @@ public final class TrolleyUpgradeEvents {
         }
         if (!(left.getItem() instanceof TrolleyItem) || !(right.getItem() instanceof TrolleyUpgradeItem item))
             return;
-        if (TrolleyItem.hasUpgrade(left, item.upgrade()) || right.getCount() < 1) {
+        if (TrolleyItem.hasUpgrade(left, item.upgrade()) || right.getCount() < 1
+            || item.upgrade() == TrolleyUpgrade.RACK && TankerTrolleyItem.is(left)) { // a tanker has no slots for a rack
             event.setCanceled(true); // each upgrade only once
             return;
         }

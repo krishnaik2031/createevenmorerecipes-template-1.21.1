@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
+import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
 import com.more_recipes.even_more_recipes.trades.fibre.Fibrecraft;
 import com.more_recipes.even_more_recipes.trades.leather.Leathercraft;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -46,6 +47,13 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Claycraft.CobMixing.class, Claycraft.COB_MIXING, Claycraft.COB_MIXER.block()::get, "cob_mixing"));
         categories.add(GridCategory.create(Claycraft.MosaicCutting.class, Claycraft.MOSAIC_CUTTING, Claycraft.MOSAIC_TILE_CUTTER.block()::get, "mosaic_cutting"));
         categories.add(GridCategory.create(Claycraft.StoneCarving.class, Claycraft.STONE_CARVING, Claycraft.STONE_CARVER.block()::get, "stone_carving"));
+        // chat 4: bone and farm
+        categories.add(GridCategory.create(Farmcraft.BoneMilling.class, Farmcraft.BONE_MILLING, Farmcraft.BONE_MILL.block()::get, "bone_milling"));
+        categories.add(GridCategory.create(Farmcraft.HornWorking.class, Farmcraft.HORN_WORKING, Farmcraft.HORNERS_BENCH.block()::get, "horn_working"));
+        categories.add(GridCategory.create(Farmcraft.Threshing.class, Farmcraft.THRESHING, Farmcraft.THRESHER.block()::get, "threshing"));
+        categories.add(GridCategory.create(Farmcraft.ChaffCutting.class, Farmcraft.CHAFF_CUTTING, Farmcraft.CHAFF_CUTTER.block()::get, "chaff_cutting"));
+        categories.add(GridCategory.create(Farmcraft.HayBaling.class, Farmcraft.HAY_BALING, Farmcraft.HAY_BALER.block()::get, "hay_baling"));
+        categories.add(GridCategory.create(Farmcraft.BronzeRendering.class, Farmcraft.BRONZE_RENDERING, Farmcraft.BRONZE_RENDERING_VAT.block()::get, "bronze_rendering"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -103,6 +111,22 @@ public final class TradesJEI {
         info(registration, Claycraft.COB.get().asItem().getDefaultInstance(), "cob_blocks");
         info(registration, Claycraft.WATTLE_AND_DAUB.get().asItem().getDefaultInstance(), "cob_blocks");
         info(registration, Claycraft.HARLEQUIN_MOSAIC.get().asItem().getDefaultInstance(), "mosaics");
+        // chat 4: bone and farm
+        info(registration, Farmcraft.BONE_MILL.stack(), "bone_mill");
+        info(registration, Farmcraft.HORNERS_BENCH.stack(), "horners_bench");
+        info(registration, Farmcraft.THRESHER.stack(), "thresher");
+        info(registration, Farmcraft.CHAFF_CUTTER.stack(), "chaff_cutter");
+        info(registration, Farmcraft.HAY_BALER.stack(), "hay_baler");
+        info(registration, Farmcraft.BRONZE_RENDERING_VAT.stack(), "bronze_rendering_vat");
+        info(registration, Farmcraft.BONE_CHAR.toStack(), "bone_char");
+        info(registration, Farmcraft.BONE_GLUE.toStack(), "bone_glue");
+        for (var fitting : List.of(Farmcraft.BONE_BUTTON, Farmcraft.BONE_HOOK, Farmcraft.BONE_COMB))
+            info(registration, fitting.toStack(), "bone_fittings");
+        info(registration, Farmcraft.STRAW.toStack(), "straw");
+        info(registration, Farmcraft.CHAFF.toStack(), "chaff");
+        info(registration, Farmcraft.FODDER.toStack(), "fodder");
+        info(registration, Farmcraft.STRAW_BALE.get().asItem().getDefaultInstance(), "bales");
+        info(registration, Farmcraft.FODDER_BALE.get().asItem().getDefaultInstance(), "bales");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
