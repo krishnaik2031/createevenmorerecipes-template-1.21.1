@@ -135,4 +135,43 @@ public final class BakeryRecipes {
             return 1;
         }
     }
+
+    /** Common base of the Chocolatier machines: up to 4 item entries (a repeat is a count) and exactly one fluid (a frosting), one result. */
+    abstract static class FrostedBase extends PastryBase {
+        FrostedBase(com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType type, ProcessingRecipeParams params) {
+            super(type, params);
+        }
+
+        @Override
+        public List<String> validate() {
+            List<String> errors = super.validate();
+            if (fluidIngredients.size() != 1)
+                errors.add("This recipe type needs exactly one fluid ingredient, not " + fluidIngredients.size() + ".");
+            return errors;
+        }
+
+        @Override
+        protected int getMaxInputCount() {
+            return 4;
+        }
+
+        @Override
+        protected int getMaxFluidInputCount() {
+            return 1;
+        }
+    }
+
+    /** Cooling Rack: cookies, bars or sponge and a frosting set into iced or coated treats. */
+    public static final class Cooling extends FrostedBase {
+        public Cooling(ProcessingRecipeParams params) {
+            super(BakeryChocolatier.COOLING, params);
+        }
+    }
+
+    /** Chocolate Fountain: fruit, pretzels or marshmallows dipped in Ganache or Caramel Sauce. */
+    public static final class Dipping extends FrostedBase {
+        public Dipping(ProcessingRecipeParams params) {
+            super(BakeryChocolatier.DIPPING, params);
+        }
+    }
 }

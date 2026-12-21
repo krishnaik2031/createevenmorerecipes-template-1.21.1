@@ -40,6 +40,9 @@ Errors:
   food-bakery     (Bakery chat 1; chat 2 adds the Glazing Rack / Sourdough Crock fluid rules and the flour-only Starter) BakeryFluids.java and the frosting table disagree, a cake block lacks its Java row, blockstate, 7 bite models,
                   4 textures, loot table, lang name, Decorating Station recipe or 7-slice cutting recipe, a cake decorating recipe does not take
                   exactly 250 mB of one frosting, or a Bakery rank is below 4 (batter < sponge < cake < slice)
+  food-bakery     (chat 4) the Cooling Rack / Chocolate Fountain take one frosting of at most 250 mB, the Gingerbread House and the Pinata lack
+                  their files, the Pinata's burst drops anything but sugar sweets (no metal, no gem, no chocolate bar), or a baker decor block
+                  is missing
 Later chats extend the Java and table checks as they add machines and foods.
 """
 
@@ -51,8 +54,8 @@ from _check_common import ASSETS, DATA, MOD, RES, ROOT, cli, own, walk
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
 from culinary_drinks_table import DRINKS, drink_items  # noqa: E402
-from culinary_bakery_table import (BAKERY_RANKS, CAKES, FROSTED_CUPCAKES, FROSTINGS, SHOWPIECE_CAKES, SHOWPIECE_DISHES,  # noqa: E402
-                                   SHOWPIECE_INGREDIENTS)
+from culinary_bakery_table import (BAKER_DECOR, BAKERY_RANKS, CAKES, CHOC_DISHES, FROSTED_CUPCAKES, FROSTINGS, SHOWPIECE_CAKES,  # noqa: E402
+                                   SHOWPIECE_DISHES, SHOWPIECE_INGREDIENTS)
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
 from culinary2_table import NOT_CRAFTED2, RANKS2  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
@@ -167,7 +170,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java") + read(JAVA2 + "dining/FeastFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA + "bakery/BakeryChocolatierFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java") + read(JAVA2 + "dining/FeastFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -669,6 +672,49 @@ def check_showpieces(ctx):
         ctx.error("food-bakery", "tags/item/cupcakes.json differs from the cupcake table: %s" % sorted(cupcakes))
 
 
+PINATA_SWEETS = {"hard_candy", "lollipop", "gummy_bears", "marshmallow", "toffee", "sprinkles"}
+
+
+def check_chocolatier(ctx):
+    """Bakery chat 4: the Cooling Rack and Chocolate Fountain recipes (one frosting, at most 250 mB, up to 4 item entries), the
+    Gingerbread House (7 bite models, blockstate, loot, recipe), the Pinata (4 hit models, loot of sugar sweets only) and the baker decor."""
+    lang = ctx.lang()
+    frostings = {f[0] for f in FROSTINGS}
+    for path, data in ctx.recipes():
+        kind = str(data.get("type", "")).replace(MOD + ":", "")
+        if kind not in ("bakery_cooling", "chocolate_dipping"):
+            continue
+        fl = [i for i in data.get("ingredients", []) if "fluid" in i]
+        if len(fl) != 1 or fl[0]["fluid"].split(":")[1] not in frostings or fl[0].get("amount", 0) > 250:
+            ctx.error("food-bakery", "%s: a %s recipe takes one frosting, at most 250 mB" % (path, kind), file=path)
+        if len([i for i in data.get("ingredients", []) if "fluid" not in i]) > 4:
+            ctx.error("food-bakery", "%s: a %s recipe takes at most 4 item entries" % (path, kind), file=path)
+    for ident, *_ in CHOC_DISHES:
+        if 'dish("%s"' % ident not in read(JAVA + "bakery/BakeryChocolatierFoods.java"):
+            ctx.error("food-bakery", "%s is in culinary_bakery_table.py but not in BakeryChocolatierFoods.java" % ident)
+    for block, states in (("gingerbread_house", ["bites=%d" % b for b in range(7)]), ("pinata", ["hits=%d" % h for h in range(4)])):
+        for rel in ("blockstates/%s.json" % block, "models/item/%s.json" % block):
+            if not (ASSETS / rel).exists():
+                ctx.error("food-bakery", "%s: missing %s" % (block, rel))
+        if not (DATA / ("loot_table/blocks/%s.json" % block)).exists() or "block.%s.%s" % (MOD, block) not in lang:
+            ctx.error("food-bakery", "%s: missing loot table or lang name" % block)
+        state_file = ctx.load(ASSETS / ("blockstates/%s.json" % block)) or {}
+        for state in states:
+            model = (state_file.get("variants", {}).get(state) or {}).get("model", "")
+            if not model or not (ASSETS / ("models/block/culinary/%s.json" % model.split("culinary/")[-1])).exists():
+                ctx.error("food-bakery", "%s: no model for %s" % (block, state))
+    if not (DATA / "recipe/cake_decorating/culinary/gingerbread_house.json").exists():
+        ctx.error("food-bakery", "gingerbread_house: missing the Decorating Station recipe")
+    loot = ctx.load(DATA / "loot_table/blocks/pinata.json") or {}
+    dropped = {e.get("name", "").split(":")[-1] for pool in loot.get("pools", []) for e in pool.get("entries", [])}
+    if not (dropped - {"pinata"}) <= PINATA_SWEETS or not (dropped - {"pinata"}):
+        ctx.error("food-bakery", "pinata loot drops %s: only sugar sweets %s are allowed (no metal, gem or chocolate bar)"
+                  % (sorted(dropped - {"pinata"}), sorted(PINATA_SWEETS)))
+    for piece in BAKER_DECOR:
+        if "block.%s.%s" % (MOD, piece) not in lang or not (DATA / ("recipe/crafting/culinary/decor/%s.json" % piece)).exists():
+            ctx.error("food-bakery", "baker decor %s: missing lang name or recipe" % piece)
+
+
 def run(ctx):
     check_java(ctx)
     check_kitchen_java(ctx)
@@ -681,6 +727,7 @@ def run(ctx):
     check_drinks(ctx)
     check_bakery(ctx)
     check_showpieces(ctx)
+    check_chocolatier(ctx)
     check_chat5(ctx)
     check_final(ctx)
 
