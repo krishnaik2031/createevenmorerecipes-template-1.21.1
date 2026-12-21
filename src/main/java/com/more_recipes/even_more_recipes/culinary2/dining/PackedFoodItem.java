@@ -114,8 +114,10 @@ public class PackedFoodItem extends PouchItem {
             // a returned bowl or bottle (the eaten stack is used up, anything left that is not the food itself is a container)
             if (!remainder.isEmpty() && !ItemStack.isSameItemSameComponents(remainder, eaten) && !player.hasInfiniteMaterials())
                 ItemHandlerHelper.giveItemToPlayer(player, remainder);
-            if (player instanceof ServerPlayer serverPlayer)
+            if (player instanceof ServerPlayer serverPlayer) {
                 FoodEvents.record(serverPlayer, eaten);
+                com.more_recipes.even_more_recipes.culinary2.industrial.Industrial.onEaten(serverPlayer, eaten);
+            }
         }
         return box;
     }

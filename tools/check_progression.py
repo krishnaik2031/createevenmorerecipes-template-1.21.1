@@ -39,6 +39,8 @@ YIELD_CAP = 10.0
 
 # Vanilla / Create / TaCZ / worldgen / in-world-created items/fluids that are available without a recipe.
 OWN_NATURAL_SOURCES = {
+    # Culinary II chat 6: given back by eating a plated meal (Industrial.onEaten), not by a recipe
+    MOD + ":dirty_plate",
     # Worldgen / mining / oilworks
     MOD + ":tar_sand",
     MOD + ":oil_shale",

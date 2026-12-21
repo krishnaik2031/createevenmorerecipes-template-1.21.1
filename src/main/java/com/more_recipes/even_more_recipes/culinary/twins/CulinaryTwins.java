@@ -21,7 +21,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
  * Culinary chat 5: the Compressed twins of seven kitchen machines (Brick Oven, Deep Fryer, Noodle Press, Confectionery Kettle,
- * Ice Cream Churn, Tea Press, Coffee Roaster). They are not new classes: the same {@link KitchenMachineBlock} and station block
+ * Ice Cream Churn, Tea Press, Coffee Roaster); Culinary II chat 6 adds the thirteen Culinary II stations. They are not new classes: the same {@link KitchenMachineBlock} and station block
  * entities with the {@code compressed} flag, so a twin has {@code MachineLayout.compressed()} (8x the tanks, 2x the output slots,
  * up to 16 runs per cycle), twice the speed and 8x the stress of the plain machine and the SAME recipes (it is also a catalyst of
  * the plain machine's JEI page). Heat, cold and fluids work as on the plain machine. Their Supercompressed upgrades are
@@ -31,7 +31,11 @@ public final class CulinaryTwins {
 
     /** The stations that have a Compressed twin, in the order of the tab and the JEI pages. */
     public static final List<Station> STATIONS = List.of(Station.BRICK_OVEN, Station.DEEP_FRYER, Station.NOODLE_PRESS,
-        Station.CONFECTIONERY_KETTLE, Station.ICE_CREAM_CHURN, Station.TEA_PRESS, Station.COFFEE_ROASTER);
+        Station.CONFECTIONERY_KETTLE, Station.ICE_CREAM_CHURN, Station.TEA_PRESS, Station.COFFEE_ROASTER,
+        // Culinary II chat 6: the thirteen stations of chats 2-4
+        Station.COLD_PRESS, Station.CULTURING_CROCK, Station.BUTCHERS_BLOCK, Station.SAUSAGE_STUFFER, Station.BBQ_SMOKER,
+        Station.WOK_STATION, Station.SOUP_POT, Station.GRIDDLE, Station.TORTILLA_PRESS, Station.TANDOOR_OVEN,
+        Station.SUSHI_COUNTER, Station.SANDWICH_STATION, Station.STEAMER);
 
     private static final Map<Station, Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> TWINS =
         new EnumMap<>(Station.class);

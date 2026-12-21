@@ -518,6 +518,44 @@ FOOD_GROUPS = ["fruit", "vegetable", "grain", "protein", "dairy", "sweets"]
 BALANCED_MIN_GROUPS = 4
 BALANCED_TICKS = 6000
 
+# ---- Chat 6: Industrial Kitchen ------------------------------------------------------------------------------------------
+# The Dishwasher (same columns as `PRESS_STATIONS`): 2 input / 2 output slots, a 2000 mB Water tank, no heat. A Dirty Plate (given back when a
+# plated meal is eaten, `PLATED_MEALS` tag) goes in with Water and a Dinner Plate comes out, so the cycle makes plates only, never food.
+KITCHEN_STATIONS = [("dishwasher", "Dishwasher", False, 3, 2, 2, 2000, "metal")]
+STATIONS2 = STATIONS2 + KITCHEN_STATIONS
+STATION_RECIPE_TYPES2.update({"dishwasher": "dishwashing"})
+# name, ingredients (the Dirty Plate, then Water in mB), Dinner Plates out, ticks
+DISHWASHING = [("wash_plate", 1, 50, 1, 60), ("wash_plates", 2, 100, 2, 80)]
+REFRIGERATOR_SLOTS = 27
+# Kitchen decor II: the farm decor's DiningBlock pattern (boxes are model and collision shape; generated `IndustrialPieces.java`).
+# id: (name, facing, metal, boxes (x0, y0, z0, x1, y1, z1, texture key), blurb). Boxes of facing pieces are authored facing NORTH.
+KITCHEN_DECOR2 = {
+    "range_hood": ("Range Hood", True, True, [
+        (1, 10, 2, 15, 12, 15, "steel"), (3, 12, 4, 13, 14, 15, "steel"), (5, 14, 8, 11, 16, 15, "steel"),
+        (3, 9.5, 4, 13, 10, 13, "light"), (1, 8, 2, 15, 10, 3, "dark")],
+     "A steel hood with a work light, for above a stove."),
+    "stove": ("Stove", True, True, [
+        (0, 0, 1, 16, 14, 16, "steel"), (0, 14, 0, 16, 15, 16, "dark"), (1, 1, 0, 15, 10, 1, "glass"), (3, 11, 0, 13, 12, 1, "dark"),
+        (2, 12, 0, 4, 13, 1, "dark"), (12, 12, 0, 14, 13, 1, "dark"),
+        (2.5, 15, 2.5, 7, 15.6, 7, "burner"), (9, 15, 2.5, 13.5, 15.6, 7, "burner"),
+        (2.5, 15, 9, 7, 15.6, 13.5, "burner"), (9, 15, 9, 13.5, 15.6, 13.5, "burner")],
+     "A four-burner stove with an oven door. It does not heat anything."),
+    "prep_counter": ("Prep Counter", False, False, [
+        (1, 0, 1, 15, 12, 15, "wood"), (0, 12, 0, 16, 14, 16, "board"), (3, 14, 3, 11, 14.5, 13, "steel"), (11.5, 14, 5, 13.5, 15, 7, "copper")],
+     "A wooden counter with a butcher-block top and a cutting board."),
+    "hanging_pot_rack": ("Hanging Pot Rack", False, True, [
+        (1, 14, 7, 15, 15, 9, "iron"), (3, 9.5, 7.5, 4, 14, 8.5, "iron"), (12, 9.5, 7.5, 13, 14, 8.5, "iron"),
+        (1.5, 5.5, 6, 5.5, 9.5, 10, "copper"), (10.5, 6, 6, 14.5, 9, 10, "copper"), (7, 9, 7.5, 8, 14, 8.5, "iron"), (6, 4.5, 6.5, 9, 9, 9.5, "iron")],
+     "A rail of hooks with copper pots and a pan hanging from it."),
+}
+# id: (count, pattern, key). "m:" is minecraft, "c:" create; the Dishwasher and the Refrigerator are in `KITCHEN_CRAFTED`.
+KITCHEN_DECOR_RECIPES2 = {
+    "range_hood": (1, ["III", " B ", " I "], {"I": {"item": "minecraft:iron_ingot"}, "B": {"item": "minecraft:iron_bars"}}),
+    "stove": (1, ["III", "IFI", "III"], {"I": {"item": "minecraft:iron_ingot"}, "F": {"item": "minecraft:furnace"}}),
+    "prep_counter": (1, ["SSS", "PPP", "P P"], {"S": {"item": "minecraft:smooth_stone_slab"}, "P": {"tag": "minecraft:planks"}}),
+    "hanging_pot_rack": (1, ["BBB", "N N"], {"B": {"item": "minecraft:iron_bars"}, "N": {"item": "minecraft:iron_nugget"}}),
+}
+
 # ---- Rows added to the shared tables (see the hook at the end of `culinary_table.py`) ----
 DISHES2_ALL = DISHES2 + ORCHARD_DISHES + MEAT_DISHES + WORLD_DISHES + FEAST_DISHES
 INGREDIENTS2_ALL = INGREDIENTS2 + ORCHARD_INGREDIENTS + MEAT_INGREDIENTS + WORLD_INGREDIENTS

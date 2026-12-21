@@ -148,7 +148,12 @@ public enum MultiblockDef {
     // Culinary chat 5: the kitchen in bulk
     FOOD_FACTORY("food_factory", "Food Factory", GrandTier.STEEL,
         5, 4, 5, "food_factory_casing", 36, 120, 24, true, true, false, false,
-        "Heated, shaft-driven kitchen hall that bakes, fries, proofs, presses noodles, cooks sweets and steeps drinks in bulk: the same recipes and ratios as the single kitchen machines, up to four times a batch.");
+        "Heated, shaft-driven kitchen hall that bakes, fries, proofs, presses noodles, cooks sweets and steeps drinks in bulk: the same recipes and ratios as the single kitchen machines, up to four times a batch."),
+
+    // Culinary II chat 6: the larder and the pressing / culturing stations in bulk
+    DAIRY_CANNERY_PLANT("dairy_cannery_plant", "Dairy & Cannery Plant", GrandTier.STEEL,
+        5, 4, 5, "dairy_plant_casing", 36, 120, 24, true, true, false, false,
+        "Heated, shaft-driven plant that ages cheese and cured meats, cultures soy foods, pickles, cans and cold-presses oils and juices in bulk: the same recipes and ratios as the single machines, up to four times a batch.");
 
     public final String id;
     public final String displayName;

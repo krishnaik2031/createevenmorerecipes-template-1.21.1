@@ -1,6 +1,8 @@
 package com.more_recipes.even_more_recipes.compat.jei.culinary;
 
 import com.more_recipes.even_more_recipes.culinary2.pressing.PressRecipes;
+import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
+import com.more_recipes.even_more_recipes.culinary2.industrial.IndustrialRecipes;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.meat.MeatRecipes;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
@@ -95,31 +97,46 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(DrinkRecipes.SodaDispensing.class, Drinks.SODA_DISPENSING, "soda_dispensing",
             Drinks.SODA_FOUNTAIN.block(), Drinks.SODA_FOUNTAIN::stack, false));
         categories.add(KitchenCategory.station(PressRecipes.ColdPressing.class, Pressing.COLD_PRESSING, "cold_pressing",
-            Pressing.COLD_PRESS.block(), Pressing.COLD_PRESS::stack, false));
+            Pressing.COLD_PRESS.block(), Pressing.COLD_PRESS::stack, false,
+            twin(Station.COLD_PRESS), supertwin(Station.COLD_PRESS)));
         categories.add(KitchenCategory.station(PressRecipes.Culturing.class, Pressing.CULTURING, "culturing",
-            Pressing.CULTURING_CROCK.block(), Pressing.CULTURING_CROCK::stack, false));
+            Pressing.CULTURING_CROCK.block(), Pressing.CULTURING_CROCK::stack, false,
+            twin(Station.CULTURING_CROCK), supertwin(Station.CULTURING_CROCK)));
         categories.add(KitchenCategory.station(MeatRecipes.Butchering.class, Meat.BUTCHERING, "butchering",
-            Meat.BUTCHERS_BLOCK.block(), Meat.BUTCHERS_BLOCK::stack, false));
+            Meat.BUTCHERS_BLOCK.block(), Meat.BUTCHERS_BLOCK::stack, false,
+            twin(Station.BUTCHERS_BLOCK), supertwin(Station.BUTCHERS_BLOCK)));
         categories.add(KitchenCategory.station(MeatRecipes.Stuffing.class, Meat.STUFFING, "stuffing",
-            Meat.SAUSAGE_STUFFER.block(), Meat.SAUSAGE_STUFFER::stack, false));
+            Meat.SAUSAGE_STUFFER.block(), Meat.SAUSAGE_STUFFER::stack, false,
+            twin(Station.SAUSAGE_STUFFER), supertwin(Station.SAUSAGE_STUFFER)));
         categories.add(KitchenCategory.station(MeatRecipes.BbqSmoking.class, Meat.BBQ_SMOKING, "bbq_smoking",
-            Meat.BBQ_SMOKER.block(), Meat.BBQ_SMOKER::stack, true));
+            Meat.BBQ_SMOKER.block(), Meat.BBQ_SMOKER::stack, true,
+            twin(Station.BBQ_SMOKER), supertwin(Station.BBQ_SMOKER)));
         categories.add(KitchenCategory.station(MeatRecipes.StirFrying.class, Meat.STIR_FRYING, "stir_frying",
-            Meat.WOK_STATION.block(), Meat.WOK_STATION::stack, true));
+            Meat.WOK_STATION.block(), Meat.WOK_STATION::stack, true,
+            twin(Station.WOK_STATION), supertwin(Station.WOK_STATION)));
         categories.add(KitchenCategory.station(MeatRecipes.Simmering.class, Meat.SIMMERING, "simmering",
-            Meat.SOUP_POT.block(), Meat.SOUP_POT::stack, true));
+            Meat.SOUP_POT.block(), Meat.SOUP_POT::stack, true,
+            twin(Station.SOUP_POT), supertwin(Station.SOUP_POT)));
         categories.add(KitchenCategory.station(MeatRecipes.Griddling.class, Meat.GRIDDLING, "griddling",
-            Meat.GRIDDLE.block(), Meat.GRIDDLE::stack, true));
+            Meat.GRIDDLE.block(), Meat.GRIDDLE::stack, true,
+            twin(Station.GRIDDLE), supertwin(Station.GRIDDLE)));
         categories.add(KitchenCategory.station(WorldRecipes.TortillaPressing.class, World.TORTILLA_PRESSING, "tortilla_pressing",
-            World.TORTILLA_PRESS.block(), World.TORTILLA_PRESS::stack, false));
+            World.TORTILLA_PRESS.block(), World.TORTILLA_PRESS::stack, false,
+            twin(Station.TORTILLA_PRESS), supertwin(Station.TORTILLA_PRESS)));
         categories.add(KitchenCategory.station(WorldRecipes.Tandoor.class, World.TANDOOR, "tandoor",
-            World.TANDOOR_OVEN.block(), World.TANDOOR_OVEN::stack, true));
+            World.TANDOOR_OVEN.block(), World.TANDOOR_OVEN::stack, true,
+            twin(Station.TANDOOR_OVEN), supertwin(Station.TANDOOR_OVEN)));
         categories.add(KitchenCategory.station(WorldRecipes.SushiRolling.class, World.SUSHI_ROLLING, "sushi_rolling",
-            World.SUSHI_COUNTER.block(), World.SUSHI_COUNTER::stack, false));
+            World.SUSHI_COUNTER.block(), World.SUSHI_COUNTER::stack, false,
+            twin(Station.SUSHI_COUNTER), supertwin(Station.SUSHI_COUNTER)));
         categories.add(KitchenCategory.station(WorldRecipes.Stacking.class, World.STACKING, "stacking",
-            World.SANDWICH_STATION.block(), World.SANDWICH_STATION::stack, false));
+            World.SANDWICH_STATION.block(), World.SANDWICH_STATION::stack, false,
+            twin(Station.SANDWICH_STATION), supertwin(Station.SANDWICH_STATION)));
         categories.add(KitchenCategory.station(WorldRecipes.Steaming.class, World.STEAMING, "steaming",
-            World.STEAMER.block(), World.STEAMER::stack, true));
+            World.STEAMER.block(), World.STEAMER::stack, true,
+            twin(Station.STEAMER), supertwin(Station.STEAMER)));
+        categories.add(KitchenCategory.station(IndustrialRecipes.Dishwashing.class, Industrial.DISHWASHING, "dishwashing",
+            Industrial.DISHWASHER.block(), Industrial.DISHWASHER::stack, false));
         categories.add(KitchenCategory.station(BakeryRecipes.CakeDecorating.class, Bakery.CAKE_DECORATING, "cake_decorating",
             Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false));
         categories.add(KitchenCategory.station(BakeryRecipes.Laminating.class, BakeryPastry.LAMINATING, "laminating",

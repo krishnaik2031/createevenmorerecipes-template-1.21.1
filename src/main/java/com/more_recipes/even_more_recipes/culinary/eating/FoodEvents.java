@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.culinary.eating;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
 import com.more_recipes.even_more_recipes.culinary2.dining.Dining;
+import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -21,8 +22,10 @@ public final class FoodEvents {
 
     @SubscribeEvent
     public static void onFinished(LivingEntityUseItemEvent.Finish event) {
-        if (event.getEntity() instanceof ServerPlayer player)
+        if (event.getEntity() instanceof ServerPlayer player) {
             record(player, event.getItem());
+            Industrial.onEaten(player, event.getItem()); // a plated meal hands the plate back, dirty (Culinary II chat 6)
+        }
     }
 
     /** One meal eaten: Well Fed first (it updates the recent-foods list), then the journal and the Balanced Diet. */

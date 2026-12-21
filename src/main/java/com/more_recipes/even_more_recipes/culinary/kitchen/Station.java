@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
+import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import com.more_recipes.even_more_recipes.culinary2.world.World;
@@ -64,7 +65,9 @@ public enum Station {
     TANDOOR_OVEN("tandoor_oven", true, 4, MachineLayout.items(3, 2), () -> World.TANDOOR, MapColor.TERRACOTTA_ORANGE),
     SUSHI_COUNTER("sushi_counter", false, 2, MachineLayout.items(4, 2), () -> World.SUSHI_ROLLING, MapColor.SNOW),
     SANDWICH_STATION("sandwich_station", false, 2, MachineLayout.items(4, 2), () -> World.STACKING, MapColor.SAND),
-    STEAMER("steamer", true, 3, MachineLayout.items(3, 2).withInputTank(2000), () -> World.STEAMING, MapColor.QUARTZ);
+    STEAMER("steamer", true, 3, MachineLayout.items(3, 2).withInputTank(2000), () -> World.STEAMING, MapColor.QUARTZ),
+    // Culinary II chat 6: the Dishwasher takes Water into a 2000 mB tank
+    DISHWASHER("dishwasher", false, 3, MachineLayout.items(2, 2).withInputTank(2000), () -> Industrial.DISHWASHING, MapColor.METAL);
 
     public final String id;
     public final boolean heated;
