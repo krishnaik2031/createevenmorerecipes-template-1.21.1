@@ -11,6 +11,8 @@ import com.more_recipes.even_more_recipes.logistics2.locker.ParcelLockerBlockEnt
 import com.more_recipes.even_more_recipes.logistics2.locker.client.ParcelLockerPartials;
 import com.more_recipes.even_more_recipes.network.client.CargoFrogportPartials;
 import com.more_recipes.even_more_recipes.network.frogport.CargoFrogportBlockEntity;
+import com.more_recipes.even_more_recipes.postal.client.PostalFrogPartials;
+import com.more_recipes.even_more_recipes.postal.frog.PostalFrogportBlock;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
 
@@ -35,7 +37,9 @@ public abstract class FrogportVisualMixin extends AbstractBlockEntityVisual<Frog
             target = "Ldev/engine_room/flywheel/lib/model/Models;partial(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;)Ldev/engine_room/flywheel/api/model/Model;"),
         remap = false)
     private Model createevenmorerecipes$compressedParts(PartialModel partial, Operation<Model> original) {
-        if (blockEntity instanceof ParcelLockerBlockEntity)
+        if (blockEntity.getBlockState().getBlock() instanceof PostalFrogportBlock postal)
+            partial = PostalFrogPartials.swap(postal.skin(), partial);
+        else if (blockEntity instanceof ParcelLockerBlockEntity)
             partial = ParcelLockerPartials.swap(partial);
         else if (blockEntity instanceof CargoFrogportBlockEntity)
             partial = CargoFrogportPartials.swap(partial);

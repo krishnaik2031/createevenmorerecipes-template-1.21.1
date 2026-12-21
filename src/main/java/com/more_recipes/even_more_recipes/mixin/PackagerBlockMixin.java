@@ -6,9 +6,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.compressed_frogport.CompressedFrogport;
 import com.more_recipes.even_more_recipes.advanced_gauge.AdvancedFactoryGauge;
 import com.more_recipes.even_more_recipes.logistics2.Logistics2;
-import com.more_recipes.even_more_recipes.network.NetworkTier;
 import com.simibubi.create.content.logistics.packager.PackagerBlock;
 
 import net.minecraft.core.BlockPos;
@@ -31,8 +31,8 @@ public abstract class PackagerBlockMixin {
     private void createevenmorerecipes$placeAgainst(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                                     InteractionHand hand, BlockHitResult hitResult,
                                                     CallbackInfoReturnable<ItemInteractionResult> cir) {
-        if (stack.is(CreateEvenMoreRecipes.COMPRESSED_FROGPORT_ITEM.get()) || stack.is(NetworkTier.CARGO_FROGPORT_ITEM.get())
-            || stack.is(Logistics2.PARCEL_LOCKER_ITEM.get())
+        // Every frogport of ours (Compressed, Cargo, Freight, Tiered, Parcel Locker, Postal) is a CompressedFrogportBlock.
+        if (CompressedFrogport.block(stack) != null
             || stack.is(CreateEvenMoreRecipes.PACKAGER_DRIVE_ITEM.get()) || AdvancedFactoryGauge.isTieredItem(stack)
             // Priority and Reserve Links, like Create's Stock Link, only while the packager has no link yet.
             || Logistics2.isRankedLinkItem(stack) && !(state.hasProperty(PackagerBlock.LINKED) && state.getValue(PackagerBlock.LINKED)))

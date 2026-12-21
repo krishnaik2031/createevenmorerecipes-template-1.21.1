@@ -2,8 +2,13 @@ package com.more_recipes.even_more_recipes.postal.client;
 
 import com.more_recipes.even_more_recipes.postal.PostalMail;
 import com.more_recipes.even_more_recipes.postal.PostalPackets;
+import com.more_recipes.even_more_recipes.postal.frog.PostalFrogs;
 import com.more_recipes.even_more_recipes.postal.stamp.AddressBookItem;
 
+import com.simibubi.create.content.logistics.packagePort.frogport.FrogportRenderer;
+import com.simibubi.create.content.logistics.packagePort.frogport.FrogportVisual;
+
+import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.world.entity.player.Player;
@@ -13,12 +18,13 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Client side of the Postal update: sneak + scroll cycles the Address Book in the main hand; cart and shelf renderers. */
+/** Client side of the Postal update: sneak + scroll cycles the Address Book in the main hand; cart, shelf and frogport renderers. */
 public final class PostalClient {
 
     private PostalClient() {}
 
     public static void init(IEventBus modEventBus) {
+        PostalFrogPartials.init();
         NeoForge.EVENT_BUS.addListener(PostalClient::onScroll);
         modEventBus.addListener(PostalClient::registerRenderers);
     }
@@ -27,6 +33,12 @@ public final class PostalClient {
         event.registerEntityRenderer(PostalMail.PARCEL_CART_ENTITY.get(), ctx -> new PostalCartRenderer(ctx, ModelLayers.MINECART));
         event.registerEntityRenderer(PostalMail.FREIGHT_CART_ENTITY.get(), ctx -> new PostalCartRenderer(ctx, ModelLayers.MINECART));
         event.registerBlockEntityRenderer(PostalMail.PACKAGE_SHELF_BE.get(), PackageShelfRenderer::new);
+        // Chat 3 frogports: frog, tongue and package (the render mixins pick the recoloured parts); like Create, the vanilla
+        // renderer stays on for the address nameplate.
+        event.registerBlockEntityRenderer(PostalFrogs.FROGPORT_BE.get(), FrogportRenderer::new);
+        event.registerBlockEntityRenderer(PostalFrogs.RELAY_FROGPORT_BE.get(), FrogportRenderer::new);
+        SimpleBlockEntityVisualizer.builder(PostalFrogs.FROGPORT_BE.get()).factory(FrogportVisual::new).skipVanillaRender(be -> false).apply();
+        SimpleBlockEntityVisualizer.builder(PostalFrogs.RELAY_FROGPORT_BE.get()).factory(FrogportVisual::new).skipVanillaRender(be -> false).apply();
     }
 
     private static void onScroll(InputEvent.MouseScrollingEvent event) {
