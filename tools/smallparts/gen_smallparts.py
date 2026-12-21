@@ -40,8 +40,9 @@ RECIPES = DATA / MOD / "recipe"
 CAP = 2.5
 #: Directories (under recipe/) of recipes allowed to consume a part: chat 2 builds its machines, upgrades and Sprocket Chain
 #: Drives from chat-1 parts (hand-written crafting recipes). None of them returns metal (the Salvager only takes tools and
-#: armor), so nothing here can loop.
-ALLOWED_CONSUMERS = ("crafting/bitsbobs",)
+#: armor), so nothing here can loop. `bronze_riveting/` (Trades chat 9, Riveting Bench) turns Bronze Blind Rivets into riveted decor
+#: blocks only: nothing melts, salvages or crafts them back.
+ALLOWED_CONSUMERS = ("crafting/bitsbobs", "bronze_riveting")
 
 
 def write_json(path, data):
