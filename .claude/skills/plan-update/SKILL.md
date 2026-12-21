@@ -22,7 +22,7 @@ If a design choice is genuinely the user's (headline feature, single vs multipla
 ## 3. Split
 
 - Big (many features, several systems, more than one session): sequential chats of about 4-6 features each (15 features is about 3 chats, e.g. 4 + 6 + 5): foundation blocks and gates first, then content and tiers, Ponder/JEI/lang/guide polish spread over the others. Each chat is merged into `main` (`/finish`) before the next starts. Say why if it cannot be split (shared core, same shared files). Don't cut the feature count to fit; add chats.
-- Per chat name the model and effort and why in a few words: Sonnet medium for recipe/lang/Ponder passes and single machines; Sonnet high for a framework or several machines; Opus high for mixins into Create or cross-system work.
+- Per chat name the model and effort and why in a few words: Sonnet low for recipe/lang/Ponder passes, single machines and several machines on an existing base; Sonnet medium for a new framework; Opus high for mixins into Create or cross-system work (see `guide/model-choice.md`, "Effort trial").
 - Mark things to VERIFY before building (a hook point in Create: `python3 tools/create_src.py <Class> -g <regex>`), and stretch goals that can be dropped.
 - Small update (one chat): skip the split, still list the extras.
 
