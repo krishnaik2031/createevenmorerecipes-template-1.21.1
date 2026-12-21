@@ -362,11 +362,58 @@ def gen_bay():
             "S": item("service_bay"), "N": item("cryo_mechanism")}, None)
 
 
-def advancement(name, icon, parent, criteria, frame="task", background=None):
+# --------------------------------------------------------------------------------------------------------------------
+# Chat 5: Injector Rack decor (the Extension Rack pattern in cryo violet; casing crafted, the rest cut from it)
+RACK = ["casing", "plating", "panel", "grate", "vent", "lamp", "pillar", "cabinet"]
+
+
+def gen_rack():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "logext"))
+    import gen_logext
+    gen_logext.SKY = [tuple(CRYO[i][:3]) for i in range(4)]
+    for name in RACK:
+        bid = "injector_rack_" + name
+        m = "%s:block/booster/%s" % (MOD, bid)
+        if name == "pillar":
+            save(gen_logext.rack_texture("pillar_side"), "block/booster/%s_side.png" % bid)
+            save(gen_logext.rack_texture("pillar_end"), "block/booster/%s_end.png" % bid)
+            write_json(ROOT / ("src/main/resources/assets/%s/models/block/booster/%s.json" % (MOD, bid)), {
+                "parent": "minecraft:block/cube_column", "textures": {"end": m + "_end", "side": m + "_side"}})
+            write_json(ROOT / ("src/main/resources/assets/%s/blockstates/%s.json" % (MOD, bid)), {"variants": {
+                "axis=y": {"model": m}, "axis=z": {"model": m, "x": 90}, "axis=x": {"model": m, "x": 90, "y": 90}}})
+        else:
+            save(gen_logext.rack_texture(name), "block/booster/%s.png" % bid)
+            write_json(ROOT / ("src/main/resources/assets/%s/models/block/booster/%s.json" % (MOD, bid)), {
+                "parent": "minecraft:block/cube_all", "textures": {"all": m}})
+            write_json(ROOT / ("src/main/resources/assets/%s/blockstates/%s.json" % (MOD, bid)),
+                       {"variants": {"": {"model": m}}})
+        write_json(ROOT / ("src/main/resources/assets/%s/models/item/%s.json" % (MOD, bid)), {"parent": m})
+        loot(bid)
+    own = lambda n: {"item": "%s:injector_rack_%s" % (MOD, n)}
+    write_data("recipe/crafting/booster/injector_rack_casing.json", {
+        "type": "minecraft:crafting_shapeless", "category": "building",
+        "ingredients": [{"item": "minecraft:iron_ingot"}, {"item": "minecraft:iron_ingot"}, {"item": "minecraft:amethyst_shard"}],
+        "result": {"id": "%s:injector_rack_casing" % MOD, "count": 4}})
+    write_data("recipe/crafting/booster/injector_rack_lamp.json", {
+        "type": "minecraft:crafting_shapeless", "category": "building",
+        "ingredients": [own("casing"), {"item": "minecraft:glowstone_dust"}],
+        "result": {"id": "%s:injector_rack_lamp" % MOD, "count": 1}})
+    for name in RACK:
+        if name not in ("casing", "lamp"):
+            write_data("recipe/stonecutting/booster/injector_rack_%s.json" % name, {
+                "type": "minecraft:stonecutting", "ingredient": own("casing"),
+                "result": {"id": "%s:injector_rack_%s" % (MOD, name), "count": 1}})
+        if name != "casing":
+            write_data("recipe/stonecutting/booster/injector_rack_casing_from_%s.json" % name, {
+                "type": "minecraft:stonecutting", "ingredient": own(name),
+                "result": {"id": "%s:injector_rack_casing" % MOD, "count": 1}})
+
+
+def advancement(name, icon, parent, criteria, frame="task", background=None, all_of=False):
     adv = {"display": {"icon": {"id": icon}, "title": {"translate": "advancements.%s.booster.%s.title" % (MOD, name)},
                        "description": {"translate": "advancements.%s.booster.%s.description" % (MOD, name)},
                        "frame": frame, "show_toast": True, "announce_to_chat": frame == "challenge", "hidden": False},
-           "criteria": criteria, "requirements": [list(criteria)]}
+           "criteria": criteria, "requirements": [[c] for c in criteria] if all_of else [list(criteria)]}
     if background:
         adv["display"]["background"] = background
     if parent:
@@ -413,10 +460,14 @@ def gen_advancements():
                 {"got_it": {"trigger": "%s:booster_bay" % MOD, "conditions": {}}})
     advancement("cryosteel_sink", "%s:cryosteel_heat_sink" % MOD, "hyper", {"placed": placed("cryosteel_heat_sink")})
     advancement("cryo_governor", "%s:cryo_governor" % MOD, "cryosteel_sink", {"placed": placed("cryo_governor")})
+    # chat 5: the whole Injector Rack decor set
+    advancement("rack", "%s:injector_rack_casing" % MOD, "root",
+                {n: has("injector_rack_" + n) for n in RACK}, all_of=True)
 
 
 if __name__ == "__main__":
     gen_injector()
     gen_burst()
     gen_bay()
+    gen_rack()
     gen_advancements()
