@@ -46,6 +46,7 @@ Errors:
 Later chats extend the Java and table checks as they add machines and foods.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -220,7 +221,7 @@ def check_kitchen_assets(ctx):
         if "item.%s.%s" % (MOD, ident) not in lang:
             ctx.error("food-kitchen", "%s has no lang key item.%s.%s" % (ident, MOD, ident))
     recipe_dirs = {}
-    for sid, *_ in ALL_STATIONS:
+    for sid, _, _, _, slots_in, slots_out, *_ in ALL_STATIONS:
         kind = STATION_RECIPE_TYPES[sid]
         recipe_dirs[sid] = DATA / "recipe" / kind / ("culinary2" if sid in STATIONS2_IDS else "culinary")
         for need, what in (("blockstates/%s.json" % sid, "blockstate"), ("models/block/%s/block.json" % sid, "block model"),
@@ -241,6 +242,12 @@ def check_kitchen_assets(ctx):
                 ctx.error("food-kitchen", "station %s: lang key %s is missing" % (sid, key))
         if not list(recipe_dirs[sid].glob("*.json")):
             ctx.error("food-kitchen", "station %s has no recipes in %s" % (sid, recipe_dirs[sid].relative_to(ROOT)))
+        # the boot refuses a recipe with more item inputs than the machine has slots (a repeat is an entry)
+        for rpath in sorted(recipe_dirs[sid].glob("*.json")):
+            node = json.loads(rpath.read_text(encoding="utf-8"))
+            n_in = len({i.get("item") or i.get("tag") for i in node.get("ingredients", []) if "item" in i or "tag" in i})  # a repeat merges into one stack
+            if n_in > slots_in:
+                ctx.error("food-kitchen", "%s has %d item inputs but %s has %d slots" % (rpath.name, n_in, sid, slots_in), file=str(rpath))
 
 
 def check_kitchen_recipes(ctx):

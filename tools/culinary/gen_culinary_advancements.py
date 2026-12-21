@@ -14,9 +14,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from culinary_common import MOD, MODID_DATA, write_lang  # noqa: E402
 from culinary_table import CROPS, PERENNIALS, seed_ids  # noqa: E402
-from culinary_bakery_table import BAKER_DECOR, CAKES, CHOC_DISHES  # noqa: E402
+from culinary_bakery_table import BAKER_DECOR, CAKES, CHOC_DISHES, PASTRY_DISHES  # noqa: E402
 
 BAKERY_CAKES = [c[0] for c in CAKES]
+SEASONAL = [d[0] for d in PASTRY_DISHES if d[5] == "seasonal"]
+BAKERY_TWINS = ["compressed_" + n for n in ("decorating_station", "pastry_sheeter", "glazing_rack", "sourdough_crock", "cooling_rack", "chocolate_fountain")]
 NUMBER_CANDLES = ["number_candle_%d" % d for d in range(10)]
 
 OUT = MODID_DATA / "advancement/culinary"
@@ -176,6 +178,11 @@ TREE = [
      "Decorate a Gingerbread House in the Decorating Station"),
     ("pinata", "first_cake", "place", "pinata", "task", "Party Time", "Place a Pinata and hit it with a Stick"),
     ("baker_decor", "dining_decor", "own", BAKER_DECOR, "task", "Baker's Corner", "Craft a piece of the baker decor"),
+    # Bakery chat 5, Tiers and extras
+    ("compressed_bakery", "decorating_station", "place", BAKERY_TWINS, "task", "Double Batch",
+     "Place a Compressed twin of a Bakery machine"),
+    ("holiday_baking", "brick_oven", "own", SEASONAL, "task", "Deck the Halls", "Bake a seasonal treat: a pie, bun, fruitcake, stollen, panettone, Yule Log or Gingerbread Man"),
+    ("holiday_spread", "holiday_baking", "all", SEASONAL, "challenge", "Holiday Spread", "Hold every seasonal bake at once"),
 ]
 
 

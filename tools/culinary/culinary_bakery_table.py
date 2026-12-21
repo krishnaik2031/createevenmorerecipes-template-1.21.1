@@ -141,6 +141,15 @@ PASTRY_DISHES = [
     ("chocolate_tart", 6, 0.5, "pie", ((226, 180, 100), (170, 120, 60), (84, 48, 30)), "filled"),
     ("apple_strudel", 7, 0.6, "stick", ((226, 170, 90), (250, 240, 220), (214, 86, 60)), "filled"),
     ("baklava", 7, 0.6, "baklava", ((232, 180, 70), (246, 210, 110), (176, 110, 30)), "filled"),
+    # Bakery chat 5, seasonal bakes (Brick Oven; the Yule Log and the Gingerbread Man are decorated in the Decorating Station)
+    ("spiced_pumpkin_pie", 8, 0.7, "pie", ((226, 172, 92), (150, 98, 44), (214, 130, 40)), "seasonal"),
+    ("hot_cross_bun", 5, 0.5, "boule", ((214, 156, 88), (250, 244, 232), (246, 228, 190)), "seasonal"),
+    ("fruitcake", 7, 0.6, "loaf", ((120, 70, 40), (206, 60, 56), (230, 190, 90)), "seasonal"),
+    ("stollen", 6, 0.6, "loaf", ((226, 178, 100), (252, 250, 244), (160, 70, 90)), "seasonal"),
+    ("panettone", 7, 0.6, "boule", ((236, 190, 100), (246, 214, 140), (150, 90, 160)), "seasonal"),
+    ("mince_pie", 5, 0.5, "pie", ((226, 176, 100), (170, 120, 60), (110, 56, 48)), "seasonal"),
+    ("yule_log", 7, 0.6, "log", ((96, 56, 34), (252, 244, 226), (60, 150, 70)), "seasonal"),
+    ("gingerbread_man", 4, 0.4, "man", ((176, 108, 56), (252, 250, 244), (206, 40, 56)), "seasonal"),
 ]
 
 # id, name, heated, stress per RPM, input slots, output slots, input tank (mB), map colour
