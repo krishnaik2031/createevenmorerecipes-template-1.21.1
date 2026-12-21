@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
+import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -45,7 +46,10 @@ public enum Station {
     // Bakery chat 2: three Frontier machines, no heat. The Glazing Rack takes a frosting, the Sourdough Crock Water or Plant Oil
     PASTRY_SHEETER("pastry_sheeter", false, 2, MachineLayout.items(3, 2), () -> BakeryPastry.LAMINATING, MapColor.COLOR_YELLOW),
     GLAZING_RACK("glazing_rack", false, 1, MachineLayout.items(2, 3).withInputTank(2000), () -> BakeryPastry.GLAZING, MapColor.COLOR_LIGHT_BLUE),
-    SOURDOUGH_CROCK("sourdough_crock", false, 1, MachineLayout.items(3, 3).withInputTank(2000), () -> BakeryPastry.SOURDOUGH, MapColor.TERRACOTTA_YELLOW);
+    SOURDOUGH_CROCK("sourdough_crock", false, 1, MachineLayout.items(3, 3).withInputTank(2000), () -> BakeryPastry.SOURDOUGH, MapColor.TERRACOTTA_YELLOW),
+    // Culinary II chat 2: the Cold Press pours a pressed oil or juice into a 2000 mB output tank, the Culturing Crock takes an optional fluid
+    COLD_PRESS("cold_press", false, 3, MachineLayout.items(3, 1).withInputTank(2000).withOutputTanks(1, 2000), () -> Pressing.COLD_PRESSING, MapColor.COLOR_LIGHT_GREEN),
+    CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW);
 
     public final String id;
     public final boolean heated;

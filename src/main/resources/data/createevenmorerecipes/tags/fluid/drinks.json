@@ -117,6 +117,14 @@
     "createevenmorerecipes:berry_soda",
     "createevenmorerecipes:flowing_berry_soda",
     "createevenmorerecipes:apple_soda",
-    "createevenmorerecipes:flowing_apple_soda"
+    "createevenmorerecipes:flowing_apple_soda",
+    "createevenmorerecipes:lemon_juice",
+    "createevenmorerecipes:flowing_lemon_juice",
+    "createevenmorerecipes:orange_juice",
+    "createevenmorerecipes:flowing_orange_juice",
+    "createevenmorerecipes:peach_juice",
+    "createevenmorerecipes:flowing_peach_juice",
+    "createevenmorerecipes:soy_milk",
+    "createevenmorerecipes:flowing_soy_milk"
   ]
 }

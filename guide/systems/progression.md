@@ -143,6 +143,18 @@ Renewable redstone from red rock (Crimsite, Netherrack, Red Sand, Granite, Red S
 - **Kinetic (Stage 4 to 8):** the **Charge Infuser** (128 RPM), Storm Collector supercharging, the **Stabilizing Bath** (Refined Quicksilver + Coolant), crushing and milling. L9 1.8, L10 2.1, L11 2.5. The Charged Lattice also grows Flawless Rose Quartz without Ultra heat, and Refined Quicksilver fills iron plates into Electron Tubes.
 - **Tiers (Stage 3 and up):** Compressed, Parallel and Routed versions of the five machines.
 
+## Frontier + Workshop expansion (across stages 1 to 8)
+
+Advancement root `frontier2/root` (any Flax or Hemp seed); full notes in `guide/systems/frontier-workshop.md`. Everything in the base tier is pre-Bronze (Andesite Mechanism, no Bronze, Cast Iron, Steel or Thermal Mechanism); the Calloy twins use the Calloy Mechanism and the Compressed twins are Bronze-graded and Thermal-gated like every Compressed machine.
+
+- **Early fluids** (stage 1): Linseed Oil, Tannin Liquor, Hide Glue, Molten Beeswax, Molten Tallow, Lamp Oil, Pine Pitch and Retting Liquor, each with a source and a sink in existing machines.
+- **Textiles** (stage 1 to 1.5): Flax and Hemp, the Retting Tank, the Spinning Wheel, cloths at the Loom, the Rope Walk, curtains, rugs, Hammock and Bunting.
+- **Leatherworks and gear** (stage 1.5): Cobbler's Bench, Hardened Leather armor, Waterskin, Satchel, Quiver, Fletcher's Bench with Copper, Galvanized and Calloy arrows; Galvanized Iron and Brass tools and armor (Zinc and Brass branches of Frontier).
+- **Woodworks and masonry** (stage 1.5): Wood Chipper, Planer (Veneer, Plywood), Cooper's Bench and Wooden Barrel, Stone Dresser, Thatch and Timber-Frame decor.
+- **Mining** (stage 1.5): Mine Timber, Safety Lamp, Miner's Headlamp, Ore Sounder, Black Powder and Quarry Charges. None of them yields or multiplies metal.
+- **Tier twins** (stage 1.5 to 8): Calloy twins of the Seed Oil Press, Mechanical Loom, Honey Extractor and Composter Drum; Compressed and Supercompressed twins of 12 Workshop and Frontier machines (Loom to Stone Dresser).
+- **Ponder and advancements**: tag `frontier2` (scenes `frontier2/...`), 74 advancements in `frontier2/` including collection goals (all eight fluid buckets, full armor sets, every curtain and rug colour).
+
 ## Caveats
 
 - The Redstone Synthesis update was checked on the game-test server only (recipes, machines and their tiers, datapack load), not by eye: models, textures, renderers, Ponder scenes and JEI layout are unchecked.

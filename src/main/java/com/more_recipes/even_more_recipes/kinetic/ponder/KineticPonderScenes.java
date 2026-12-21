@@ -155,5 +155,7 @@ public final class KineticPonderScenes {
         com.more_recipes.even_more_recipes.trolley.ponder.TrolleyPonderScenes.register(helper);
         // The Culinary update's scenes (same plugin)
         com.more_recipes.even_more_recipes.culinary.ponder.CulinaryPonderScenes.register(helper);
+        // The Frontier + Workshop expansion's scenes (same plugin)
+        com.more_recipes.even_more_recipes.frontier2.ponder.Frontier2PonderScenes.register(helper);
     }
 }

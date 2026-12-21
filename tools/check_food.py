@@ -54,6 +54,8 @@ from culinary_drinks_table import DRINKS, drink_items  # noqa: E402
 from culinary_bakery_table import BAKERY_RANKS, CAKES, FROSTINGS  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
 from culinary2_table import RANKS2  # noqa: E402
+from culinary2_table import STATIONS2  # noqa: E402
+STATIONS2_IDS = {s[0] for s in STATIONS2}  # Culinary II stations keep their recipes in culinary2/
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
                             edible_ids, seed_ids)
 
@@ -164,7 +166,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA2 + "farm/FarmFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -216,7 +218,7 @@ def check_kitchen_assets(ctx):
     recipe_dirs = {}
     for sid, *_ in ALL_STATIONS:
         kind = STATION_RECIPE_TYPES[sid]
-        recipe_dirs[sid] = DATA / "recipe" / kind / "culinary"
+        recipe_dirs[sid] = DATA / "recipe" / kind / ("culinary2" if sid in STATIONS2_IDS else "culinary")
         for need, what in (("blockstates/%s.json" % sid, "blockstate"), ("models/block/%s/block.json" % sid, "block model"),
                            ("models/item/%s.json" % sid, "item model")):
             if not (ASSETS / need).exists():
@@ -528,7 +530,7 @@ def check_final(ctx):
     import json
     adv_dir = DATA / "advancement/culinary"
     lang = ctx.lang()
-    known = {p.stem for p in adv_dir.glob("*.json")}
+    known = {p.stem for p in adv_dir.glob("*.json")} | {p.stem for p in (DATA / "advancement/culinary2").glob("*.json")}  # Culinary II machines
     for path in sorted(adv_dir.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         parent = data.get("parent")
@@ -556,7 +558,7 @@ def check_final(ctx):
     ponder = read(JAVA + "ponder/CulinaryPonderTags.java")
     for station in ALL_STATIONS:
         sid = station[0] if isinstance(station, (list, tuple)) else station
-        if "createevenmorerecipes.info.culinary.%s" % sid not in lang:
+        if "createevenmorerecipes.info.culinary.%s" % sid not in lang and "createevenmorerecipes.info.culinary2.%s" % sid not in lang:
             ctx.error("food-final", "%s: missing JEI info page" % sid)
         if sid not in known:
             ctx.error("food-final", "%s: no advancement" % sid)

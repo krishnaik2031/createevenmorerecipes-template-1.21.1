@@ -54,6 +54,17 @@
     "createevenmorerecipes:soy_flour",
     "createevenmorerecipes:sweet_potato_flour",
     "createevenmorerecipes:peanut_butter",
-    "createevenmorerecipes:tahini"
+    "createevenmorerecipes:tahini",
+    "createevenmorerecipes:tofu",
+    "createevenmorerecipes:tempeh",
+    "createevenmorerecipes:miso",
+    "createevenmorerecipes:soy_sauce",
+    "createevenmorerecipes:rice_vinegar",
+    "createevenmorerecipes:citrus_zest",
+    "createevenmorerecipes:orange_marmalade",
+    "createevenmorerecipes:peach_jam",
+    "createevenmorerecipes:preserved_lemon",
+    "createevenmorerecipes:pesto",
+    "createevenmorerecipes:vinaigrette"
   ]
 }

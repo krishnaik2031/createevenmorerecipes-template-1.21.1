@@ -167,6 +167,12 @@
     "createevenmorerecipes:fondant",
     "createevenmorerecipes:flowing_fondant",
     "createevenmorerecipes:caramel_sauce",
-    "createevenmorerecipes:flowing_caramel_sauce"
+    "createevenmorerecipes:flowing_caramel_sauce",
+    "createevenmorerecipes:soy_milk",
+    "createevenmorerecipes:flowing_soy_milk",
+    "createevenmorerecipes:olive_oil",
+    "createevenmorerecipes:flowing_olive_oil",
+    "createevenmorerecipes:sesame_oil",
+    "createevenmorerecipes:flowing_sesame_oil"
   ]
 }
