@@ -324,7 +324,7 @@ STATION_TEXT = {
         "When turned", "A shaft from below at 16 RPM finishes a batch in 5 seconds; no heat is needed. 3 Bones and 250 mB of Water make 250 mB "
                        "of Bone Stock in 10 seconds.",
         "When it is fed", "Funnels, belts and arms fill the 3 input slots and take the 3 outputs; pipes fill the Water tank and empty the "
-                          "Bone Stock tank."),
+                          "Bone Stock tank. A filter on top picks the cut when a meat has several."),
     "sausage_stuffer": (
         "A brass hand-press that _stuffs_ ground meat into casings: sausages, bratwurst and hot dogs.",
         "When turned", "A shaft from below at 16 RPM finishes a batch in 5 seconds and gives three raw sausages; no heat is needed. Cook them on "
@@ -350,8 +350,9 @@ STATION_TEXT = {
 
 INFO = {
     "butchers_block": "Cuts raw Beef, Porkchops, Mutton, Chicken, Cod and Salmon into ground meat, strips, belly, brisket and fillets, "
-                      "and Dried Kelp into Sausage Casings. 3 Bones and Water make Bone Stock for the Soup Pot. It never gives back bones, "
-                      "leather or raw meat.",
+                      "and Dried Kelp into Sausage Casings. A filter on top picks which cut (Ground Beef or Beef Strips, Ground Pork or "
+                      "Pork Belly); with no filter the first recipe by id runs. 3 Bones and Water make Bone Stock for the Soup Pot. It never "
+                      "gives back bones, leather or raw meat.",
     "sausage_stuffer": "Stuffs Ground Pork, Beef and a Sausage Casing into raw Sausages, Bratwurst and Hot Dogs. Cook them on a Griddle, or "
                        "smoke the sausages in a BBQ Smoker.",
     "bbq_smoker": "Smokes Pork Belly (Bacon), raw Sausages, Beef Strips (Jerky), Fish Fillets and Beef Brisket with a BBQ Rub. Every recipe "
