@@ -1307,6 +1307,9 @@ def chat8_recipes():
     cooled(temper, "cryo_treated_bearing_race", item(m("case_hardened_bearing_race")), [out(m("cryo_treated_bearing_race"))], 300, coolants)
     cooled(temper, "cryo_treated_saw_blade", item(m("carbon_steel_saw_blade")), [out(m("cryo_treated_saw_blade"))], 360, coolants)
     cooled(temper, "cryo_treated_spring", item(m("heavy_coil_spring")), [out(m("cryo_treated_spring"))], 360, coolants)
+    # Deep Freeze chat 4: Armory tools (8192 runs, `Armory.CRYO_TREATED_*`), from a Carbide tool
+    cooled(temper, "cryo_treated_rifling_die", item(m("carbide_rifling_die")), [out(m("cryo_treated_rifling_die"))], 400, coolants)
+    cooled(temper, "cryo_treated_end_mill", item(m("carbide_end_mill")), [out(m("cryo_treated_end_mill"))], 400, coolants)
     winder = {"superconducting_coil": (tag(f"{MOD}:gated/wires/cryosteel", 4) + item(m("cryo_treated_bearing_race"))
                                        + item(m("cryo_insulation_panel")) + fluid(m("liquid_helium"), 100),
                                        [out(m("superconducting_coil"))], 400, None)}

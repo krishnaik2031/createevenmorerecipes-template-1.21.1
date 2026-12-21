@@ -70,6 +70,11 @@ public final class MachineUpgrades {
     /** Pushes 64 and pulls 16 items per 8 ticks. */
     public static final DeferredItem<MachineUpgradeItem> ADVANCED_SPRING_LOADER = upgrade("advanced_spring_loader", Kind.LOADER, 1, 1, 64, true);
 
+    /** Superconducting windings in the races (below Cryosteel): stress x0.36. */
+    public static final DeferredItem<MachineUpgradeItem> SUPERCONDUCTING_BEARING_KIT = upgrade("superconducting_bearing_kit", Kind.BEARING, 1, 0.36f, 0, false);
+    /** A Cryo-Treated saw blade cuts the machine's work: speed x3.5, stress x1.12 (Deep Freeze). */
+    public static final DeferredItem<MachineUpgradeItem> CRYO_CUTTING_BLADE = upgrade("cryo_cutting_blade", Kind.GEARSET, 3.5f, 1.12f, 0, false);
+
     /** Cryo-Treated springs: pushes 128 and pulls 16 items per 8 ticks. */
     public static final DeferredItem<MachineUpgradeItem> CRYO_SPRING_LOADER = upgrade("cryo_spring_loader", Kind.LOADER, 1, 1, 128, true);
 
@@ -122,6 +127,7 @@ public final class MachineUpgrades {
         items.add(TITANIUM_BEARING_KIT.toStack());
         items.add(CARBON_BEARING_KIT.toStack());
         items.add(CRYOSTEEL_BEARING_KIT.toStack());
+        items.add(SUPERCONDUCTING_BEARING_KIT.toStack());
         items.add(INVAR_STABILIZER.toStack());
         items.add(STEEL_GEARSET.toStack());
         items.add(HARDENED_GEARSET.toStack());
@@ -131,6 +137,7 @@ public final class MachineUpgrades {
         items.add(CRYOSTEEL_GEARSET.toStack());
         items.add(SUPERCONDUCTING_GEARSET.toStack());
         items.add(CARBIDE_CUTTING_TIP.toStack());
+        items.add(CRYO_CUTTING_BLADE.toStack());
         items.add(SPRING_LOADER.toStack());
         items.add(SPRING_STEEL_LOADER.toStack());
         items.add(ADVANCED_SPRING_LOADER.toStack());

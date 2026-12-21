@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.pyro.Pyro;
 import com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition;
+import com.more_recipes.even_more_recipes.pyro.engines.PyroEngines;
 import com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
@@ -76,6 +77,13 @@ public final class PyroJEI {
         info(registration, PyroDemolition.BLAST_BLANKET_ITEM.toStack(), "blast_blanket");
         info(registration, PyroDemolition.DYNAMITE_ROLLER.stack(), "dynamite_roller");
         info(registration, PyroDemolition.DYNAMITE_STICK_ITEM.toStack(), "dynamite_stick");
+        // chat 5: engines
+        info(registration, PyroEngines.STIRLING_ENGINE_ITEM.toStack(), "stirling_engine");
+        info(registration, PyroEngines.TWO_STROKE_ENGINE_ITEM.toStack(), "two_stroke_engine");
+        info(registration, PyroEngines.GAS_ENGINE_ITEM.toStack(), "gas_engine");
+        info(registration, PyroEngines.ROTARY_ENGINE_ITEM.toStack(), "rotary_engine");
+        info(registration, PyroEngines.COGENERATION_UNIT_ITEM.toStack(), "cogeneration_unit");
+        info(registration, PyroEngines.THROTTLE_VALVE_ITEM.toStack(), "throttle_valve");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

@@ -7,6 +7,7 @@
     "createevenmorerecipes:blast_blanket",
     "createevenmorerecipes:bonfire",
     "createevenmorerecipes:coal_brick",
+    "createevenmorerecipes:cogeneration_unit",
     "createevenmorerecipes:colourant_salt",
     "createevenmorerecipes:combustion_mechanism",
     "createevenmorerecipes:dynamite_roller",
@@ -20,6 +21,7 @@
     "createevenmorerecipes:flue_pipe",
     "createevenmorerecipes:fuel_briquette_press",
     "createevenmorerecipes:fuel_pellet",
+    "createevenmorerecipes:gas_engine",
     "createevenmorerecipes:hand_warmer",
     "createevenmorerecipes:mantel",
     "createevenmorerecipes:mortar_rack",
@@ -31,10 +33,14 @@
     "createevenmorerecipes:plunger_detonator",
     "createevenmorerecipes:remote_detonator",
     "createevenmorerecipes:rocket_roller",
+    "createevenmorerecipes:rotary_engine",
     "createevenmorerecipes:soot",
     "createevenmorerecipes:star_roller",
+    "createevenmorerecipes:stirling_engine",
     "createevenmorerecipes:terrace_charge",
+    "createevenmorerecipes:throttle_valve",
     "createevenmorerecipes:tinderbox",
-    "createevenmorerecipes:trench_charge"
+    "createevenmorerecipes:trench_charge",
+    "createevenmorerecipes:two_stroke_engine"
   ]
 }
