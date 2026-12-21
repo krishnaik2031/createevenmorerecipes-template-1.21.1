@@ -141,6 +141,12 @@ public final class DeepFreeze {
             com.more_recipes.even_more_recipes.tacz.arsenal.GrenadeItem.GrenadeKind.CRYO, p));
     public static final DeferredItem<Item> CRYOSTEEL_SABER = CreateEvenMoreRecipes.ITEMS.registerItem("cryosteel_saber", CryosteelSaberItem::new);
 
+    // --- Chat 5: the Magnetic Collector (the Boil-Off Turbine lives in BoilOff) ---
+    /** Drags dropped items within 8 blocks to itself and into an inventory touching it ({@link MagneticCollectorBlock}). */
+    public static final DeferredBlock<MagneticCollectorBlock> MAGNETIC_COLLECTOR = CreateEvenMoreRecipes.BLOCKS.registerBlock(
+        "magnetic_collector", MagneticCollectorBlock::new, metal(MapColor.COLOR_LIGHT_BLUE));
+    public static final DeferredItem<BlockItem> MAGNETIC_COLLECTOR_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(MAGNETIC_COLLECTOR);
+
     private DeepFreeze() {}
 
     private static DeferredItem<Item> item(String id) {
@@ -154,6 +160,7 @@ public final class DeepFreeze {
     /** Called from the mod constructor: loading the class adds the items to our register. */
     public static void init() {
         FrostArmor.init();
+        BoilOff.init();
     }
 
     /** Called from the mod constructor, after {@link #init()}. */
@@ -168,11 +175,13 @@ public final class DeepFreeze {
         DisplaySource.BY_BLOCK.add(FROST_SENSOR.get(), SENSOR_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ICE_CHEST.get(), CHEST_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPRESSED_COLD_PLATE.get(), ColdPlates.DISPLAY_SOURCE.get());
+        BoilOff.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COMPRESSED_COLD_PLATE_BE.get(), (be, side) -> be.fluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ICE_CHEST_BE.get(), (be, side) -> be.itemHandler());
+        BoilOff.registerCapabilities(event);
     }
 
     /** The update's items for the mod's creative tab. */
@@ -181,6 +190,8 @@ public final class DeepFreeze {
         items.add(CRYO_GRENADE.toStack());
         items.add(CRYOSTEEL_SABER.toStack());
         FrostArmor.pieces().forEach(p -> items.add(p.toStack()));
+        items.addAll(BoilOff.tabItems());
+        items.add(MAGNETIC_COLLECTOR_ITEM.toStack());
         return items;
     }
 
