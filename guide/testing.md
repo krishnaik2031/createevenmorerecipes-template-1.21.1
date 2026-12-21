@@ -137,3 +137,13 @@ Rules:
   (TaCZ's draw and fire cooldowns) needs a long `timeoutTicks`.
 
 Per-system tips are in each guide under `guide/systems/`.
+
+## Batching hooks (`.claude/settings.json`)
+
+A `PreToolUse` hook (`tools/hooks/batch_guard.py`, matcher `Bash|Read|Edit|Write|NotebookEdit`) denies the calls that waste a
+context re-send and says what to do instead: a lone `git add`/`commit`/`push` (chain them or run `/finish`), a lone `grep -n` /
+`sed -n 'A,Bp'` (use `tools/grep_ctx.py`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
+read or edit of `en_us.json`, `fabrication/yields.json` or `mineable/pickaxe.json` (use `lang_find/lang_add`, the generator,
+`tag_find/tag_add`). Put `#single` anywhere in a Bash command to skip the git, grep/sed and gradle rules once. To add a rule, edit the
+regexes at the top of the script and pipe-test it (`echo '{"tool_name":"Bash","tool_input":{"command":"..."}}' | python3 tools/hooks/batch_guard.py`:
+a deny prints JSON, an allow prints nothing). A new hook only loads after `/hooks` is opened once or the session restarts.

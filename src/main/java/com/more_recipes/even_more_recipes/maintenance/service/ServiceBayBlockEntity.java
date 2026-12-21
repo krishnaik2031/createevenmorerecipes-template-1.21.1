@@ -199,26 +199,35 @@ public class ServiceBayBlockEntity extends KineticBlockEntity {
 
     /** One pass over the network: returns how many machines got something. */
     public int servicePass() {
-        if (getSpeed() == 0 || isOverStressed() || !hasNetwork()) {
-            setServiced(0);
+        int count = walkNetwork(this, range(), maxMachines(), this::service);
+        setServiced(count);
+        return count;
+    }
+
+    /**
+     * Walks {@code bay}'s kinetic network and calls {@code service} once per distinct machine (proxies resolved) within
+     * {@code range} blocks, at most {@code maxMachines} of them; returns how many it reported as serviced. 0 when the bay
+     * stands still, is overstressed or has no network. Shared with the Booster Bay.
+     */
+    public static int walkNetwork(KineticBlockEntity bay, int range, int maxMachines,
+                                  java.util.function.Predicate<BlockEntity> service) {
+        if (bay.getSpeed() == 0 || bay.isOverStressed() || !bay.hasNetwork())
             return 0;
-        }
-        KineticNetwork network = getOrCreateNetwork();
+        KineticNetwork network = bay.getOrCreateNetwork();
         Set<BlockEntity> seen = new HashSet<>();
-        long range = (long) range() * range();
+        long limit = (long) range * range;
         int count = 0;
         for (KineticBlockEntity member : network.members.keySet()) {
-            if (seen.size() >= maxMachines())
+            if (seen.size() >= maxMachines)
                 break;
-            if (member == null || member == this || member.isRemoved() || member.getBlockPos().distSqr(worldPosition) > range)
+            if (member == null || member == bay || member.isRemoved() || member.getBlockPos().distSqr(bay.getBlockPos()) > limit)
                 continue;
             BlockEntity machine = Lubrications.resolve(member);
             if (machine == null || !seen.add(machine))
                 continue;
-            if (service(machine))
+            if (service.test(machine))
                 count++;
         }
-        setServiced(count);
         return count;
     }
 
