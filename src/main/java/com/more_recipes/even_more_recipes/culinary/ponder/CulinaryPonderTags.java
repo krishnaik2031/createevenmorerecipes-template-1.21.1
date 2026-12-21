@@ -49,6 +49,11 @@ public final class CulinaryPonderTags {
         "supercompressed_sausage_stuffer", "supercompressed_bbq_smoker", "supercompressed_wok_station",
         "supercompressed_soup_pot", "supercompressed_griddle", "supercompressed_tortilla_press", "supercompressed_tandoor_oven",
         "supercompressed_sushi_counter", "supercompressed_sandwich_station", "supercompressed_steamer",
+        // Bakery chat 5 (scenes follow in the Bakery audit chat)
+        "compressed_decorating_station", "compressed_pastry_sheeter", "compressed_glazing_rack",
+        "compressed_sourdough_crock", "compressed_cooling_rack", "compressed_chocolate_fountain",
+        "supercompressed_decorating_station", "supercompressed_pastry_sheeter", "supercompressed_glazing_rack",
+        "supercompressed_sourdough_crock", "supercompressed_cooling_rack", "supercompressed_chocolate_fountain",
         "dairy_cannery_plant_controller", "dairy_plant_casing",
         "dishwasher", "dirty_plate", "refrigerator", "range_hood", "stove", "prep_counter", "hanging_pot_rack",
         "pantry_cabinet", "food_display_case",

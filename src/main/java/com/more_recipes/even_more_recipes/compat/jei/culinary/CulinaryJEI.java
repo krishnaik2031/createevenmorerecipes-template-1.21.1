@@ -140,17 +140,23 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(IndustrialRecipes.Dishwashing.class, Industrial.DISHWASHING, "dishwashing",
             Industrial.DISHWASHER.block(), Industrial.DISHWASHER::stack, false));
         categories.add(KitchenCategory.station(BakeryRecipes.CakeDecorating.class, Bakery.CAKE_DECORATING, "cake_decorating",
-            Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false));
+            Bakery.DECORATING_STATION.block(), Bakery.DECORATING_STATION::stack, false,
+            twin(Station.DECORATING_STATION), supertwin(Station.DECORATING_STATION)));
         categories.add(KitchenCategory.station(BakeryRecipes.Laminating.class, BakeryPastry.LAMINATING, "laminating",
-            BakeryPastry.PASTRY_SHEETER.block(), BakeryPastry.PASTRY_SHEETER::stack, false));
+            BakeryPastry.PASTRY_SHEETER.block(), BakeryPastry.PASTRY_SHEETER::stack, false,
+            twin(Station.PASTRY_SHEETER), supertwin(Station.PASTRY_SHEETER)));
         categories.add(KitchenCategory.station(BakeryRecipes.Glazing.class, BakeryPastry.GLAZING, "glazing",
-            BakeryPastry.GLAZING_RACK.block(), BakeryPastry.GLAZING_RACK::stack, false));
+            BakeryPastry.GLAZING_RACK.block(), BakeryPastry.GLAZING_RACK::stack, false,
+            twin(Station.GLAZING_RACK), supertwin(Station.GLAZING_RACK)));
         categories.add(KitchenCategory.station(BakeryRecipes.Sourdough.class, BakeryPastry.SOURDOUGH, "sourdough",
-            BakeryPastry.SOURDOUGH_CROCK.block(), BakeryPastry.SOURDOUGH_CROCK::stack, false));
+            BakeryPastry.SOURDOUGH_CROCK.block(), BakeryPastry.SOURDOUGH_CROCK::stack, false,
+            twin(Station.SOURDOUGH_CROCK), supertwin(Station.SOURDOUGH_CROCK)));
         categories.add(KitchenCategory.station(BakeryRecipes.Cooling.class, BakeryChocolatier.COOLING, "bakery_cooling",
-            BakeryChocolatier.COOLING_RACK.block(), BakeryChocolatier.COOLING_RACK::stack, false));
+            BakeryChocolatier.COOLING_RACK.block(), BakeryChocolatier.COOLING_RACK::stack, false,
+            twin(Station.COOLING_RACK), supertwin(Station.COOLING_RACK)));
         categories.add(KitchenCategory.station(BakeryRecipes.Dipping.class, BakeryChocolatier.DIPPING, "chocolate_dipping",
-            BakeryChocolatier.CHOCOLATE_FOUNTAIN.block(), BakeryChocolatier.CHOCOLATE_FOUNTAIN::stack, false));
+            BakeryChocolatier.CHOCOLATE_FOUNTAIN.block(), BakeryChocolatier.CHOCOLATE_FOUNTAIN::stack, false,
+            twin(Station.CHOCOLATE_FOUNTAIN), supertwin(Station.CHOCOLATE_FOUNTAIN)));
     }
 
     private static java.util.function.Supplier<net.minecraft.world.level.block.Block> twin(Station station) {
