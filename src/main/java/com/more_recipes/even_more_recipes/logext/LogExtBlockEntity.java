@@ -105,6 +105,14 @@ public abstract class LogExtBlockEntity extends SmartBlockEntity implements IHav
     /** A block-state input of the extension changed (the lock's POWERED). */
     public void onStateChanged() {}
 
+    /** Server: a neighbour changed (after the host lookup); the Gauge Dial reads its analog signal here. */
+    public void onNeighborChanged() {}
+
+    /** Redstone signal the plate gives out (only blocks registered as signal sources ask: the Gauge Output). */
+    public int redstoneSignal() {
+        return 0;
+    }
+
     @Override
     public void tick() {
         super.tick();

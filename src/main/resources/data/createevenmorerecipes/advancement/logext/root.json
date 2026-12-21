@@ -42,6 +42,12 @@
               "createevenmorerecipes:link_quota",
               "createevenmorerecipes:link_ledger",
               "createevenmorerecipes:link_address",
+              "createevenmorerecipes:gauge_gate",
+              "createevenmorerecipes:gauge_eco",
+              "createevenmorerecipes:gauge_dial",
+              "createevenmorerecipes:gauge_output",
+              "createevenmorerecipes:gauge_ledger",
+              "createevenmorerecipes:gauge_priority",
               "createevenmorerecipes:extension_copier"
             ]
           }

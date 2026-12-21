@@ -70,12 +70,19 @@ BLOCKS = [
     ("link_quota", "quota", "Link Quota", 0, ORANGE),
     ("link_ledger", "linkledger", "Link Ledger", 0, LEDGER),
     ("link_address", "address", "Link Address", 0, TITAN),
+    ("gauge_gate", "gaugegate", "Gauge Gate", 0, RED),
+    ("gauge_eco", "eco", "Gauge Eco", 0, TITAN),
+    ("gauge_dial", "dial", "Gauge Dial", 0, ORANGE),
+    ("gauge_output", "output", "Gauge Output", 0, BRASS),
+    ("gauge_ledger", "gaugeledger", "Gauge Ledger", 0, LEDGER),
+    ("gauge_priority", "priority", "Gauge Priority", 0, VOID),
 ]
 
 # Blocks whose state has `powered` (a LogExtLockBlock) but the same picture either way.
-POWERED_SAME = {"vault_tidy", "vault_ejector", "link_ledger"}
+POWERED_SAME = {"vault_tidy", "vault_ejector", "link_ledger", "gauge_ledger"}
 # Families with an open and a closed picture (a `powered` state): family -> (open symbol, closed symbol).
-LOCKISH = {"lock": ("lock_open", "lock_closed"), "gate": ("gate_open", "gate_closed")}
+LOCKISH = {"lock": ("lock_open", "lock_closed"), "gate": ("gate_open", "gate_closed"),
+          "gaugegate": ("gate_open", "gate_closed")}
 COPIER = "extension_copier"
 
 PANEL = (0x1c, 0x24, 0x28)
@@ -102,6 +109,11 @@ SYMBOLS = {
     "quota": ["..####..", ".#.##.#.", "#..##..#", "#..###.#", "#......#", "#......#", ".#....#.", "..####.."],
     "linkledger": ["#.######", "........", "#.######", "........", "#.####..", "........", "#.######", "........"],
     "address": ["########", "##....##", "#.#..#.#", "#..##..#", "#......#", "#......#", "#......#", "########"],
+    "eco": ["########", ".#....#.", "..#..#..", "...##...", "...##...", "..#..#..", ".#....#.", "########"],
+    "dial": ["..####..", ".#....#.", "#...#..#", "#..#...#", "#.#....#", "#......#", ".#....#.", "..####.."],
+    "output": ["....###.", "...###..", "..###...", ".######.", "...###..", "..###...", ".###....", ".##....."],
+    "gaugeledger": ["#.######", "........", "#.######", "........", "#.####..", "........", "#.######", "........"],
+    "priority": ["...##...", "..####..", ".##..##.", "#......#", "...##...", "..####..", ".##..##.", "#......#"],
     "copier": ["..####..", ".#....#.", ".#.##.#.", ".#.##.#.", "########", "#......#", "#.####.#", "########"],
 }
 
@@ -259,12 +271,19 @@ def write_recipes():
     shapeless("vault_tidy", [mech, casing, item("minecraft:hopper"), item("minecraft:redstone")], "redstone")
     shapeless("vault_ejector", [mech, casing, item("minecraft:dropper"), item("create:chute")], "redstone")
     shapeless("vault_overflow", [mech, casing, item("minecraft:hopper"), item("minecraft:cauldron")])
-    shapeless("link_filter", [mech, casing, item("create:filter")])
+    # Link Filter / Link Gate each have one extra item so they do not clash with Vault Filter / Vault Lock.
+    shapeless("link_filter", [mech, casing, item("create:filter"), item("create:electron_tube")])
     shapeless("link_reserve", [mech, casing, item("minecraft:chest")])
-    shapeless("link_gate", [mech, casing, item("minecraft:iron_bars"), item("minecraft:redstone")], "redstone")
+    shapeless("link_gate", [mech, casing, item("minecraft:iron_bars"), item("minecraft:redstone_torch")], "redstone")
     shapeless("link_quota", [mech, casing, item("minecraft:clock"), item("create:electron_tube")])
     shapeless("link_ledger", [mech, casing, item("minecraft:comparator"), item("minecraft:paper")], "redstone")
     shapeless("link_address", [mech, casing, item("create:package_filter"), item("create:brass_sheet")])
+    shapeless("gauge_gate", [mech, casing, item("minecraft:iron_bars"), item("minecraft:lever")], "redstone")
+    shapeless("gauge_eco", [mech, casing, item("minecraft:clock"), item("minecraft:repeater")], "redstone")
+    shapeless("gauge_dial", [mech, casing, item("minecraft:comparator"), item("create:analog_lever")], "redstone")
+    shapeless("gauge_output", [mech, casing, item("minecraft:redstone_torch"), item("minecraft:comparator")], "redstone")
+    shapeless("gauge_ledger", [mech, casing, item("minecraft:comparator"), item("minecraft:book")], "redstone")
+    shapeless("gauge_priority", [mech, casing, item("create:precision_mechanism"), item("minecraft:gold_ingot")])
     shapeless(COPIER, [mech, item("create:brass_sheet"), item("create:clipboard")])
 
 
@@ -304,6 +323,11 @@ def write_advancements():
     adv("rationing", "%s:link_quota" % MOD, "root", ["%s:link_reserve" % MOD, "%s:link_quota" % MOD])
     adv("closing", "%s:link_gate" % MOD, "root", ["%s:link_gate" % MOD])
     adv("books", "%s:link_ledger" % MOD, "root", ["%s:link_ledger" % MOD])
+    adv("paused", "%s:gauge_gate" % MOD, "root", ["%s:gauge_gate" % MOD])
+    adv("eco", "%s:gauge_eco" % MOD, "root", ["%s:gauge_eco" % MOD])
+    adv("dial", "%s:gauge_dial" % MOD, "root", ["%s:gauge_dial" % MOD, "%s:gauge_output" % MOD])
+    adv("orderbook", "%s:gauge_ledger" % MOD, "root", ["%s:gauge_ledger" % MOD])
+    adv("priority", "%s:gauge_priority" % MOD, "root", ["%s:gauge_priority" % MOD], frame="goal")
     adv("copier", "%s:%s" % (MOD, COPIER), "root", ["%s:%s" % (MOD, COPIER)], frame="goal")
 
 
@@ -316,6 +340,8 @@ def write_tags():
     subprocess.run([sys.executable, str(ROOT / "tools/tag_add.py"), "mineable/pickaxe"] + ids, check=True,
                    stdout=subprocess.DEVNULL)
 
+
+GAUGE_WHERE = "A Factory Gauge (also the Advanced and Parallel gauges): it acts on every panel of the gauge block"
 
 TEXTS = {
     "stack": ("Bolts onto a _vault_ and makes every slot of it hold _%s_ times as many items.",
@@ -387,7 +413,38 @@ TEXTS = {
                 "A Package Filter matches the address on it (Create's wildcards work); a Logistics Filter allows or blocks addresses like a "
                 "Logistics Node. An empty slot answers every address; several Link Addresses add up. The link still shows its stock to "
                 "everyone: only what it sends is limited."),
+    "gaugegate": ("Bolts onto a _Factory Gauge_ and pauses its requests while it is _powered_.",
+                  "%s",
+                  "While powered, no panel of the gauge sends a request or a restock order, like a Redstone Link pointed at the gauge. "
+                  "The gauge still checks its stock, so its light and outputs stay right. Any powered Gauge Gate pauses the gauge."),
+    "eco": ("Bolts onto a _Factory Gauge_ and makes it check its stock _less often_ while it has what it needs.",
+            "%s",
+            "A gauge checks its network's stock every tick. While its target is covered (in stock, or promised and on its way) a gauge "
+            "with a Gauge Eco checks only every _1_ to _10_ seconds (scroll on the plate, default 2). A short gauge still checks every tick, "
+            "so requests are not delayed. Goggles count the checks saved."),
+    "dial": ("Bolts onto a _Factory Gauge_ and lets an _analog redstone signal_ set its target.",
+             "%s",
+             "Signal 15 = the full amount set on the plate (scroll, _1_ to _100_, default 64), signal 0 = target 0 (the gauge rests), in "
+             "proportion between. The amount is in the gauge's own unit (items or stacks). The Dial owns the target: one set by hand is "
+             "put back within a second."),
+    "output": ("Bolts onto a _Factory Gauge_ and gives out a _redstone signal_ for its state.",
+               "%s",
+               "Choose on the plate: _Satisfied_ (every panel has its target in stock), _Short_ (a panel is missing items and nothing on "
+               "its way covers it) or _Requesting_ (a delivery is on its way). Gives 15 on every side while true and to a comparator; "
+               "looks twice a second."),
+    "gaugeledger": ("Bolts onto a _Factory Gauge_ and keeps score of its _requests_: a count per item and a comparator signal.",
+                    "%s",
+                    "Counts every request and restock order the gauge sends and the items each one promised (_16_ item kinds kept, the top "
+                    "_8_ shown by a Display Link and the goggles). The comparator gives _15_ for 2 seconds after a request. A redstone signal "
+                    "turning on clears it."),
+    "priority": ("Bolts onto a _Factory Gauge_ and makes it _request first_ when gauges compete for the same items.",
+                 "%s",
+                 "Priority _1_ to _10_ (scroll on the plate, default 5; a gauge without one is 0). While the gauge is short and nothing on its "
+                 "way covers it, the inputs of one request are held back from every gauge of lower priority on the same network. A restocker "
+                 "holds back what it is missing. Equal priorities do not hold back from each other."),
 }
+for _f in ("gaugegate", "eco", "dial", "output", "gaugeledger", "priority"):
+    TEXTS[_f] = (TEXTS[_f][0], TEXTS[_f][1] % GAUGE_WHERE, TEXTS[_f][2])
 
 COPIER_TEXT = ("Copies the _ghost filter settings_ of a Logistics Extension and pastes them onto others.",
                "Right-click an extension to copy it, another to paste. Sneak-click an extension to copy again, sneak-click in "
@@ -468,6 +525,25 @@ def write_lang():
         "createevenmorerecipes.logext.linkledger.total": "Sent so far: %s items",
         "createevenmorerecipes.logext.linkledger.empty": "Nothing sent yet",
         "createevenmorerecipes.display_source.link_ledger": "Link Ledger",
+        "createevenmorerecipes.logext.gaugegate.shut": "Shut: the gauge sends no requests",
+        "createevenmorerecipes.logext.gaugegate.open": "Open",
+        "createevenmorerecipes.logext.eco.label": "Check interval while covered",
+        "createevenmorerecipes.logext.eco.every": "Checks stock every %s s while covered",
+        "createevenmorerecipes.logext.eco.saved": "Stock checks saved: %s",
+        "createevenmorerecipes.logext.dial.label": "Target at full signal",
+        "createevenmorerecipes.logext.dial.readout": "Signal %s: target %s of %s",
+        "createevenmorerecipes.logext.output.label": "Signal when",
+        "createevenmorerecipes.logext.output.mode.satisfied": "Satisfied",
+        "createevenmorerecipes.logext.output.mode.short": "Short",
+        "createevenmorerecipes.logext.output.mode.requesting": "Requesting",
+        "createevenmorerecipes.logext.output.on": "Signal on: %s",
+        "createevenmorerecipes.logext.output.off": "Signal off (on when: %s)",
+        "createevenmorerecipes.logext.gaugeledger.total": "Requests: %s, items promised: %s",
+        "createevenmorerecipes.logext.gaugeledger.empty": "No requests yet",
+        "createevenmorerecipes.logext.priority.label": "Priority",
+        "createevenmorerecipes.logext.priority.readout": "Priority %s (a plain gauge is 0)",
+        "createevenmorerecipes.logext.priority.held": "Holding back %s items",
+        "createevenmorerecipes.display_source.gauge_ledger": "Gauge Ledger",
         "createevenmorerecipes.logext.copier.empty": "Right-click an extension to copy its settings",
         "createevenmorerecipes.logext.copier.holds": "Holds the settings of: %s",
         "createevenmorerecipes.logext.copier.copied": "Copied the settings of %s",
@@ -520,6 +596,18 @@ def write_lang():
             "The comparator gives 15 for 2 seconds after every send; a redstone signal turning on clears it.",
         "createevenmorerecipes.info.logext.link_address": "A Link Address makes the Stock Link answer only requests with a matching address: put a Package Filter (Create's wildcards work) "
             "or a Logistics Filter in the ghost slot. Empty answers every address; what the link offers is not hidden.",
+        "createevenmorerecipes.info.logext.gauge_gate": "A powered Gauge Gate pauses the Factory Gauge: no panel of it sends a request or a restock order. "
+            "It acts on every panel of the gauge block, the Advanced and Parallel gauges too.",
+        "createevenmorerecipes.info.logext.gauge_eco": "A Gauge Eco makes the gauge check its stock only every 1 to 10 seconds (scroll, default 2) while its target is covered, "
+            "instead of every tick. A short gauge still checks every tick. The goggles count the checks saved.",
+        "createevenmorerecipes.info.logext.gauge_dial": "A Gauge Dial sets the gauge's target from an analog redstone signal: 15 = the full amount on the plate (1 to 100, default 64), "
+            "0 = nothing, in proportion between, in the gauge's own unit. A target set by hand is put back within a second.",
+        "createevenmorerecipes.info.logext.gauge_output": "A Gauge Output gives a redstone signal of 15 while the gauge is Satisfied, Short (nothing on its way covers it) "
+            "or Requesting (a delivery is on its way), chosen on the plate. It looks twice a second.",
+        "createevenmorerecipes.info.logext.gauge_ledger": "A Gauge Ledger counts the gauge's requests and the items they promised (16 kinds kept, top 8 shown by a Display Link and the goggles). "
+            "The comparator gives 15 for 2 seconds after a request; a redstone signal turning on clears it.",
+        "createevenmorerecipes.info.logext.gauge_priority": "A Gauge Priority gives the gauge a priority of 1 to 10 (default 5; plain gauges are 0). While it is short, the inputs of one request "
+            "are held back from lower-priority gauges on the same network, so it requests first. Equal priorities share.",
         "createevenmorerecipes.info.logext.extension_copier": "The Extension Copier copies the ghost filter settings of a Logistics Extension and pastes them onto others. "
             "Right-click to copy or paste, sneak-click to copy again, sneak-click in the air to clear.",
         # Advancements
@@ -549,6 +637,16 @@ def write_lang():
         "advancements.createevenmorerecipes.logext.closing.description": "Build a Link Gate and shut a Stock Link with a redstone signal",
         "advancements.createevenmorerecipes.logext.books.title": "Balancing the Books",
         "advancements.createevenmorerecipes.logext.books.description": "Build a Link Ledger and see what a Stock Link has sent",
+        "advancements.createevenmorerecipes.logext.paused.title": "Hold Your Horses",
+        "advancements.createevenmorerecipes.logext.paused.description": "Build a Gauge Gate and pause a Factory Gauge with a redstone signal",
+        "advancements.createevenmorerecipes.logext.eco.title": "Energy Saver",
+        "advancements.createevenmorerecipes.logext.eco.description": "Build a Gauge Eco and let a satisfied gauge rest",
+        "advancements.createevenmorerecipes.logext.dial.title": "Turn the Dial",
+        "advancements.createevenmorerecipes.logext.dial.description": "Build a Gauge Dial or a Gauge Output and wire a Factory Gauge into redstone",
+        "advancements.createevenmorerecipes.logext.orderbook.title": "Order Book",
+        "advancements.createevenmorerecipes.logext.orderbook.description": "Build a Gauge Ledger and count what a Factory Gauge has asked for",
+        "advancements.createevenmorerecipes.logext.priority.title": "First in Line",
+        "advancements.createevenmorerecipes.logext.priority.description": "Build a Gauge Priority and let one gauge request before the others",
         "advancements.createevenmorerecipes.logext.copier.title": "Copy That",
         "advancements.createevenmorerecipes.logext.copier.description": "Craft an Extension Copier and set up many plates at once",
     })
