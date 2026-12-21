@@ -93,7 +93,7 @@ for _f in BAKERY_FLUIDS:
 
 # Culinary II press fluids (tools/culinary2/culinary2_table.py)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary2"))
-from culinary2_table import FLUIDS2 as CULINARY2_FLUIDS  # noqa: E402
+from culinary2_table import ALL_FLUIDS2 as CULINARY2_FLUIDS  # noqa: E402
 
 for _f in CULINARY2_FLUIDS:
     FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))

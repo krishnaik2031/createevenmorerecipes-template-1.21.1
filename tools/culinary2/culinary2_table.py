@@ -224,9 +224,9 @@ ORCHARD_DISHES = [
     ("tempeh_rice_bowl", 12, 0.8, "plate_mound", ((250, 248, 236), (150, 110, 60), (96, 160, 64)), "meal"),
 ]
 
-# The two machines, the same columns as `culinary_table.STATIONS`: id, name, heated, stress per RPM, input slots, output slots,
+# The two chat 2 machines (`STATIONS2` below adds chat 3's), the same columns as `culinary_table.STATIONS`: id, name, heated, stress per RPM, input slots, output slots,
 # input tank (mB), map colour. The Cold Press also has an output tank (2000 mB) and takes one fluid in / makes one fluid out.
-STATIONS2 = [
+PRESS_STATIONS = [
     ("cold_press", "Cold Press", False, 3, 3, 1, 2000, "green"),
     ("culturing_crock", "Culturing Crock", False, 2, 3, 3, 2000, "yellow"),
 ]
@@ -261,6 +261,85 @@ def press_item(drink_id):
     return "%s_bottle" % drink_id
 
 
+# ---- Chat 3: Meat and Wok ------------------------------------------------------------------------------------------------
+# Six machines (same columns as `PRESS_STATIONS`). The Butcher's Block also pours Bone Stock into a 2000 mB output tank; the Wok, Soup Pot
+# and Butcher's Block take a fluid in. Heated ones (BBQ Smoker, Wok, Soup Pot, Griddle) read heat like the Brick Oven.
+MEAT_STATIONS = [
+    ("butchers_block", "Butcher's Block", False, 3, 3, 3, 2000, "red"),
+    ("sausage_stuffer", "Sausage Stuffer", False, 3, 3, 3, 0, "pink"),
+    ("bbq_smoker", "BBQ Smoker", True, 4, 3, 2, 0, "brown"),
+    ("wok_station", "Wok Station", True, 4, 3, 2, 2000, "gray"),
+    ("soup_pot", "Soup Pot", True, 3, 3, 1, 2000, "orange"),
+    ("griddle", "Griddle", True, 3, 3, 2, 0, "black"),
+]
+STATIONS2 = PRESS_STATIONS + MEAT_STATIONS
+STATION_RECIPE_TYPES2.update({"butchers_block": "butchering", "sausage_stuffer": "stuffing", "bbq_smoker": "bbq_smoking",
+                              "wok_station": "stir_frying", "soup_pot": "simmering", "griddle": "griddling"})
+
+NAMES2.update({"butchers_block": "Butcher's Block", "bbq_smoker": "BBQ Smoker", "bbq_rub": "BBQ Rub", "bone_stock": "Bone Stock"})
+
+# Ingredients (not edible), the same 4 fields as `culinary_table.INGREDIENTS`: id, shape, (base, accent), tooltip. The cuts come from the
+# Butcher's Block, which never gives back bones or leather; nothing turns a food back into a cut.
+MEAT_INGREDIENTS = [
+    ("ground_beef", "lump", ((190, 80, 70), (150, 50, 44)), "Grind _raw Beef_ in a Butcher's Block."),
+    ("ground_pork", "lump", ((232, 150, 150), (196, 110, 110)), "Grind a _raw Porkchop_ in a Butcher's Block."),
+    ("ground_lamb", "lump", ((200, 100, 90), (160, 70, 64)), "Grind _raw Mutton_ in a Butcher's Block."),
+    ("pork_belly", "flat", ((236, 150, 140), (246, 226, 210)), "Cut a _raw Porkchop_ in a Butcher's Block. Smoke it into Bacon."),
+    ("beef_brisket", "lump", ((150, 56, 50), (214, 120, 100)), "Cut 2 _raw Beef_ in a Butcher's Block. Smoke it in a BBQ Smoker."),
+    ("beef_strips", "flat", ((196, 84, 76), (232, 130, 120)), "Slice _raw Beef_ in a Butcher's Block."),
+    ("chicken_strips", "flat", ((244, 210, 190), (224, 170, 150)), "Slice _raw Chicken_ in a Butcher's Block."),
+    ("fish_fillet", "flat", ((246, 170, 130), (250, 210, 180)), "Fillet _raw Cod or Salmon_ in a Butcher's Block."),
+    ("sausage_casing", "flat", ((240, 226, 200), (210, 190, 150)), "Cut _Dried Kelp_ in a Butcher's Block."),
+    ("raw_sausage", "lump", ((226, 130, 120), (190, 90, 84)), "Stuff _Ground Pork_, a Casing and Salt in a Sausage Stuffer."),
+    ("raw_bratwurst", "lump", ((236, 168, 140), (200, 120, 96)), "Stuff _Ground Pork and Beef_ with a Casing in a Sausage Stuffer."),
+    ("raw_hot_dog", "lump", ((234, 120, 110), (196, 80, 76)), "Stuff _Ground Beef_, a Casing and Paprika in a Sausage Stuffer."),
+    ("bbq_rub", "jar", ((178, 84, 40), (120, 50, 24)), "Mix _Paprika, Sugar, Black Pepper_ and Salt in a Mixer."),
+    ("stir_fry_sauce", "jar", ((70, 40, 24), (150, 100, 50)), "Mix _Soy Sauce, Ginger Powder_ and Sugar with Sesame Oil in a Mixer."),
+    ("teriyaki_sauce", "jar", ((96, 52, 28), (190, 130, 60)), "Mix _Soy Sauce, Ginger Powder, Sugar_ and Rice Vinegar in a Mixer."),
+]
+
+# Dishes (foods), the shape of `culinary_table.DISHES`: id, nutrition, saturation, shape, (base, accent, topping), group. The soups are bowls
+# (a `soup(...)` row in `MeatFoods.java`: eating one gives the bowl back).
+MEAT_DISHES = [
+    # BBQ Smoker
+    ("bacon", 4, 0.5, "flat", ((196, 70, 60), (240, 200, 180), (150, 40, 36)), "smoked"),
+    ("smoked_sausage", 7, 0.7, "sausage", ((150, 70, 50), (110, 50, 36), (200, 120, 90)), "smoked"),
+    ("beef_jerky", 5, 0.5, "stick", ((110, 56, 40), (150, 90, 66), (80, 40, 30)), "smoked"),
+    ("smoked_fillet", 6, 0.6, "fillet", ((214, 140, 80), (240, 190, 130), (170, 100, 56)), "smoked"),
+    ("smoked_brisket", 11, 0.8, "ham", ((126, 60, 44), (190, 110, 84), (90, 40, 30)), "smoked"),
+    # Wok Station
+    ("beef_stir_fry", 9, 0.7, "plate_mound", ((150, 70, 52), (210, 56, 44), (96, 160, 64)), "wok"),
+    ("chicken_stir_fry", 9, 0.7, "plate_mound", ((236, 196, 130), (120, 190, 84), (210, 120, 50)), "wok"),
+    ("veggie_stir_fry", 8, 0.6, "plate_mound", ((120, 190, 84), (240, 140, 40), (210, 56, 44)), "wok"),
+    ("teriyaki_chicken", 11, 0.8, "plate_roast", ((170, 90, 44), (226, 176, 96), (250, 244, 220)), "wok"),
+    ("kung_pao_chicken", 11, 0.8, "plate_mound", ((200, 100, 50), (230, 190, 120), (200, 40, 36)), "wok"),
+    ("chow_mein", 10, 0.7, "plate_noodles", ((220, 170, 90), (120, 190, 84), (180, 90, 44)), "wok"),
+    ("mapo_tofu", 10, 0.7, "plate_mound", ((200, 60, 40), (246, 242, 224), (96, 160, 64)), "wok"),
+    # Soup Pot (bowls)
+    ("chicken_noodle_soup", 9, 0.7, "bowl", ((236, 200, 110), (250, 240, 200), (244, 150, 60)), "soup"),
+    ("tomato_soup", 7, 0.6, "bowl", ((214, 64, 44), (250, 230, 200), (96, 160, 64)), "soup"),
+    ("vegetable_soup", 7, 0.6, "bowl", ((200, 140, 70), (120, 190, 84), (244, 150, 60)), "soup"),
+    ("beef_stew", 11, 0.8, "bowl", ((130, 76, 44), (196, 84, 76), (226, 190, 110)), "soup"),
+    ("onion_soup", 8, 0.7, "bowl", ((190, 130, 60), (250, 230, 150), (226, 190, 110)), "soup"),
+    ("miso_soup", 6, 0.5, "bowl", ((196, 150, 84), (246, 242, 224), (96, 160, 64)), "soup"),
+    ("fish_chowder", 10, 0.8, "bowl", ((244, 236, 214), (246, 170, 130), (226, 190, 110)), "soup"),
+    # Griddle
+    ("fried_eggs", 4, 0.5, "blob", ((250, 250, 244), (250, 200, 40), (240, 220, 160)), "griddled"),
+    ("scrambled_eggs", 5, 0.5, "blob", ((250, 220, 90), (250, 240, 160), (236, 190, 60)), "griddled"),
+    ("omelette", 8, 0.7, "crescent", ((246, 214, 90), (250, 244, 200), (96, 160, 64)), "griddled"),
+    ("hash_browns", 4, 0.5, "square", ((226, 176, 84), (250, 222, 150), (196, 130, 50)), "griddled"),
+    ("grilled_cheese", 8, 0.7, "square", ((220, 160, 70), (250, 214, 90), (180, 110, 44)), "griddled"),
+    ("quesadilla", 8, 0.7, "crescent", ((226, 180, 100), (250, 214, 90), (210, 56, 44)), "griddled"),
+    ("breakfast_sausage", 6, 0.6, "sausage", ((190, 100, 70), (150, 70, 50), (226, 150, 110)), "griddled"),
+    ("grilled_bratwurst", 7, 0.7, "sausage", ((200, 120, 80), (150, 80, 50), (240, 180, 130)), "griddled"),
+    ("hot_dog", 6, 0.6, "sausage", ((210, 90, 70), (160, 60, 50), (240, 160, 130)), "griddled"),
+    ("beef_patty", 6, 0.6, "flat", ((140, 76, 52), (96, 48, 34), (190, 110, 80)), "griddled"),
+]
+
+# The Butcher's Block's own fluid: id, kind, tint, flags, temperature, light, title, made by, used by (the `FLUIDS2` shape)
+MEAT_FLUIDS = [("bone_stock", "WATERY", "D8C79A", "", 0, -1, "Bone Stock", "Butcher's Block (3 Bones + Water)", "Soup Pot")]
+ALL_FLUIDS2 = FLUIDS2 + MEAT_FLUIDS  # every fluid of the update (textures, buckets); FLUIDS2 alone are the chat 2 press fluids
+
 # ---- Orchard decor: the farm decor's DiningBlock pattern (boxes are model and collision shape; generated `OrchardPieces.java`) ----
 ORCHARD_DECOR2 = {
     "fruit_crate": ("Fruit Crate", [
@@ -283,10 +362,12 @@ ORCHARD_DECOR_RECIPES2 = {
 }
 
 # ---- Rows added to the shared tables (see the hook at the end of `culinary_table.py`) ----
-DISHES2_ALL = DISHES2 + ORCHARD_DISHES
-INGREDIENTS2_ALL = INGREDIENTS2 + ORCHARD_INGREDIENTS
+DISHES2_ALL = DISHES2 + ORCHARD_DISHES + MEAT_DISHES
+INGREDIENTS2_ALL = INGREDIENTS2 + ORCHARD_INGREDIENTS + MEAT_INGREDIENTS
 for _t in TREES2:
     RANKS2[_t[0] + "_sapling"] = 0
     RANKS2[_t[2]] = 1
 for _i in ORCHARD_INGREDIENTS:
+    RANKS2[_i[0]] = 2
+for _i in MEAT_INGREDIENTS:
     RANKS2[_i[0]] = 2

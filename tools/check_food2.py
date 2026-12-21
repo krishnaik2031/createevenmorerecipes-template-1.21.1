@@ -22,6 +22,9 @@ Errors:
                  lacks its blockstate, model, loot, recipe or `mineable/axe` entry; a press fluid is not registered in PressFluids.java;
                  the Cold Press or Culturing Crock is not registered in Pressing.java
   food2-spice    a Culinary II spice or staple is made by no recipe, or a herb / spice is missing from the item tag culinary_spices
+  food2-meat     a meat machine (Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok Station, Soup Pot, Griddle) is not registered in Meat.java, has
+                 no recipes, a recipe with more than 3 item ingredients, a heated machine's recipe with no heat_requirement, a butchering
+                 recipe that gives back bones, leather or raw meat, a soup that is not a bowl food or a simmering recipe without a Bowl
 Later chats add their machines and foods here.
 """
 
@@ -35,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
 from culinary2_table import (FRUIT_RIPEN_ODDS, ORCHARD_DECOR2, ORCHARD_DECOR_RECIPES2, PRESS_DRINKS, PRESS_OILS, TREES2, BERRY_FOOD2, CROPS2, DECOR2, DECOR_RECIPES2, INGREDIENTS2, LARGE_RACK_SLOTS, PERENNIALS2,  # noqa: E402
                              SPICES2, edible_ids2, seed_ids2, spice_tag_ids2)
+from culinary2_table import MEAT_DISHES, MEAT_FLUIDS, MEAT_INGREDIENTS, MEAT_STATIONS, STATION_RECIPE_TYPES2  # noqa: E402
 from check_food import read, recipe_io, tag_values  # noqa: E402
 
 NAME = "check_food2"
@@ -273,11 +277,69 @@ def check_orchard(ctx):
                 ctx.error("food2-orchard", "%s has more than 3 item ingredients" % path.name, file=str(path))
 
 
+def check_meat(ctx):
+    """Chat 3: the six meat machines, their recipes (limits, heat, no bone / leather / raw meat loop), the soups' bowls and the Bone Stock."""
+    meat = read(JAVA2 + "meat/Meat.java")
+    foods = read(JAVA2 + "meat/MeatFoods.java")
+    lang = ctx.lang()
+    heated = {s[0]: s[2] for s in MEAT_STATIONS}
+    for sid, sname, *_ in MEAT_STATIONS:
+        if "Station.%s" % sid.upper() not in meat:
+            ctx.error("food2-meat", "Meat.java does not register the %s" % sname)
+        if "createevenmorerecipes.info.culinary2." + sid not in lang:
+            ctx.error("food2-meat", "lang key createevenmorerecipes.info.culinary2.%s (a JEI info page) is missing" % sid)
+        kind = STATION_RECIPE_TYPES2[sid]
+        files = list((DATA / "recipe" / kind / "culinary2").glob("*.json"))
+        if not files:
+            ctx.error("food2-meat", "no %s recipes in recipe/%s/culinary2" % (kind, kind))
+        for path in files:
+            data = ctx.load(path) or {}
+            if len([i for i in data.get("ingredients", []) if "item" in i or "tag" in i]) > 3:
+                ctx.error("food2-meat", "%s has more than 3 item ingredients" % path.name, file=str(path))
+            if heated[sid] and data.get("heat_requirement") != "heated":
+                ctx.error("food2-meat", "%s: the %s needs heat, the recipe must say heat_requirement heated" % (path.name, sname), file=str(path))
+            if not heated[sid] and "heat_requirement" in data:
+                ctx.error("food2-meat", "%s: the %s takes no heat" % (path.name, sname), file=str(path))
+            inputs, outputs = recipe_io(data)
+            if kind == "butchering":  # no bone, leather or raw meat loop (Bone Stock is made from bones, nothing makes bones)
+                bad = {o for o in outputs if o.startswith("minecraft:") and o.split(":", 1)[1] in
+                       ("bone", "bone_meal", "leather", "rabbit_hide", "beef", "porkchop", "mutton", "chicken", "rabbit", "cod", "salmon", "rotten_flesh")}
+                if bad:
+                    ctx.error("food2-meat", "%s gives back %s: the Butcher's Block never makes bones, leather or raw meat" % (path.name, sorted(bad)), file=str(path))
+            if kind == "simmering" and "minecraft:bowl" not in inputs:
+                ctx.error("food2-meat", "%s does not use a Bowl" % path.name, file=str(path))
+            if kind == "stir_frying" and "sesame_oil" not in str(data):
+                ctx.error("food2-meat", "%s needs Sesame Oil" % path.name, file=str(path))
+    soups = {d[0] for d in MEAT_DISHES if d[5] == "soup"}
+    java_soups = set(re.findall(r'\bsoup\("(\w+)"', foods))
+    if soups != java_soups:
+        ctx.error("food2-meat", "the soups of the table and MeatFoods.java differ: %s" % sorted(soups ^ java_soups))
+    if "usingConvertsTo(Items.BOWL)" not in foods:
+        ctx.error("food2-meat", "MeatFoods.soup must give the Bowl back (usingConvertsTo(Items.BOWL))")
+    fluids = read(JAVA2 + "meat/MeatFluids.java")
+    for f in MEAT_FLUIDS:
+        if '"%s:' % f[0] not in fluids:
+            ctx.error("food2-meat", "fluid %s is not in MeatFluids.java" % f[0])
+    for d in MEAT_DISHES:
+        if d[1] > 20 or d[2] > 1.2:
+            ctx.error("food2-meat", "%s is above the nutrition cap (20 / 1.2)" % d[0])
+    made = set()
+    for kind in STATION_RECIPE_TYPES2.values():
+        for path in (DATA / "recipe" / kind / "culinary2").glob("*.json"):
+            made |= {o for o in recipe_io(ctx.load(path) or {})[1]}
+    for path in (DATA / "recipe/mixing/culinary2").glob("*.json"):
+        made |= {o for o in recipe_io(ctx.load(path) or {})[1]}
+    for ident in [d[0] for d in MEAT_DISHES] + [i[0] for i in MEAT_INGREDIENTS]:
+        if ident not in made:
+            ctx.error("food2-meat", "%s is made by no recipe" % ident)
+
+
 def run(ctx):
     check_java(ctx)
     check_assets(ctx)
     check_decor(ctx)
     check_orchard(ctx)
+    check_meat(ctx)
     check_spices(ctx)
 
 

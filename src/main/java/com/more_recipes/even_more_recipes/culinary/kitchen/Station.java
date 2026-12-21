@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
+import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
@@ -18,7 +19,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The seventeen kitchen machines of Culinary chats 2, 3 and 4 and the Bakery's Decorating Station, Pastry Sheeter, Glazing Rack and Sourdough Crock: id, stress per RPM, layout, recipe type, map colour and whether the
+ * The kitchen machines of Culinary chats 2, 3 and 4, the Bakery's Decorating Station, Pastry Sheeter, Glazing Rack and Sourdough Crock and Culinary II's pressing and meat machines: id, stress per RPM, layout, recipe type, map colour and whether the
  * recipes need heat (read from the block at the back or above, as the Pressure Cooker does). Mirrored by
  * {@code STATIONS} in {@code tools/culinary/culinary_table.py}; {@code check_food.py} compares the ids and layouts.
  */
@@ -49,7 +50,14 @@ public enum Station {
     SOURDOUGH_CROCK("sourdough_crock", false, 1, MachineLayout.items(3, 3).withInputTank(2000), () -> BakeryPastry.SOURDOUGH, MapColor.TERRACOTTA_YELLOW),
     // Culinary II chat 2: the Cold Press pours a pressed oil or juice into a 2000 mB output tank, the Culturing Crock takes an optional fluid
     COLD_PRESS("cold_press", false, 3, MachineLayout.items(3, 1).withInputTank(2000).withOutputTanks(1, 2000), () -> Pressing.COLD_PRESSING, MapColor.COLOR_LIGHT_GREEN),
-    CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW);
+    CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW),
+    // Culinary II chat 3: the meat line. The Butcher's Block takes Water and pours Bone Broth; the heated ones (smoker, wok, pot, griddle) read heat like the Brick Oven
+    BUTCHERS_BLOCK("butchers_block", false, 3, MachineLayout.items(3, 3).withInputTank(2000).withOutputTanks(1, 2000), () -> Meat.BUTCHERING, MapColor.COLOR_RED),
+    SAUSAGE_STUFFER("sausage_stuffer", false, 3, MachineLayout.items(3, 3), () -> Meat.STUFFING, MapColor.COLOR_PINK),
+    BBQ_SMOKER("bbq_smoker", true, 4, MachineLayout.items(3, 2), () -> Meat.BBQ_SMOKING, MapColor.COLOR_BROWN),
+    WOK_STATION("wok_station", true, 4, MachineLayout.items(3, 2).withInputTank(2000), () -> Meat.STIR_FRYING, MapColor.COLOR_GRAY),
+    SOUP_POT("soup_pot", true, 3, MachineLayout.items(3, 1).withInputTank(2000), () -> Meat.SIMMERING, MapColor.COLOR_ORANGE),
+    GRIDDLE("griddle", true, 3, MachineLayout.items(3, 2), () -> Meat.GRIDDLING, MapColor.COLOR_BLACK);
 
     public final String id;
     public final boolean heated;

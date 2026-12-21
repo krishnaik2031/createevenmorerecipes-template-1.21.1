@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE.parent / "culinary"))
 sys.path.insert(0, str(HERE.parent / "workshop"))
 sys.path.insert(0, str(HERE.parent / "fluids2"))
 from culinary_common import DATA, MOD, MODID_DATA, ROOT, append_tag, asset, mod, write_json, write_lang  # noqa: E402
-from culinary2_table import (FLUIDS2, NAMES2, ORCHARD_DISHES, ORCHARD_INGREDIENTS, PRESS_DRINKS, PRESS_OILS, STATIONS2,  # noqa: E402
+from culinary2_table import (FLUIDS2, NAMES2, ORCHARD_DISHES, ORCHARD_INGREDIENTS, PRESS_DRINKS, PRESS_OILS, PRESS_STATIONS,  # noqa: E402
                              press_item)
 from culinary_art import blob, draw_dish, draw_ingredient, dots, lighten, line, metal, put, rect, ring, shade  # noqa: E402
 from gen_x1b_cellar import drink_texture  # noqa: E402
@@ -137,7 +137,7 @@ def elements(sid):
 
 
 def models():
-    for sid, *_ in STATIONS2:
+    for sid, *_ in PRESS_STATIONS:
         station_model(sid, elements(sid))
     idents = [d[0] for d in ORCHARD_DISHES] + [i[0] for i in ORCHARD_INGREDIENTS] + [press_item(d[0]) for d in PRESS_DRINKS]
     for ident in idents:
@@ -309,7 +309,7 @@ def both(ids):
 
 
 def tags():
-    append_tag(DATA / "minecraft/tags/block/mineable/pickaxe.json", [mod(s[0]) for s in STATIONS2])
+    append_tag(DATA / "minecraft/tags/block/mineable/pickaxe.json", [mod(s[0]) for s in PRESS_STATIONS])
     append_tag(TAGS / "fluid/drinks.json", both([d[0] for d in PRESS_DRINKS]))
     append_tag(TAGS / "fluid/viscous.json", both([f[0] for f in FLUIDS2 if f[3].startswith("V")]))
     append_tag(TAGS / "item/fluid_expansion_buckets.json", [mod(f[0] + "_bucket") for f in FLUIDS2])
@@ -350,7 +350,7 @@ RECIPE_TITLES = {"cold_pressing": "Cold Pressing", "culturing": "Culturing"}
 
 def lang():
     L = {}
-    for sid, sname, *_ in STATIONS2:
+    for sid, sname, *_ in PRESS_STATIONS:
         L["block.%s.%s" % (MOD, sid)] = sname
         summary, c1, b1, c2, b2 = STATION_TEXT[sid]
         k = "block.%s.%s.tooltip." % (MOD, sid)
@@ -385,7 +385,7 @@ def main():
     tags()
     lang()
     print("Culinary II pressing: %d dishes, %d ingredients, %d machines, %d fluids" % (
-        len(ORCHARD_DISHES), len(ORCHARD_INGREDIENTS), len(STATIONS2), len(FLUIDS2)))
+        len(ORCHARD_DISHES), len(ORCHARD_INGREDIENTS), len(PRESS_STATIONS), len(FLUIDS2)))
 
 
 if __name__ == "__main__":
