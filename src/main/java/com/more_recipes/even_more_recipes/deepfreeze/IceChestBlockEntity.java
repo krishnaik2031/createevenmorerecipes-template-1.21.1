@@ -121,6 +121,8 @@ public class IceChestBlockEntity extends SmartBlockEntity implements IHaveGoggle
             return;
         if (checkCooldown-- <= 0 || changed) {
             checkCooldown = CHECK - 1;
+            if (changed)
+                sendData(); // the goggles count the items
             changed = false;
             ColdLevel mine = coldLevel();
             demanded = mine != ColdLevel.NONE && ColdNetwork.demanded(level, worldPosition, mine);
@@ -128,8 +130,14 @@ public class IceChestBlockEntity extends SmartBlockEntity implements IHaveGoggle
         if (demanded) {
             if (burnTicks <= 0)
                 startNext();
-            if (burnTicks > 0 && --burnTicks == 0)
-                changed = true; // the next check shows the level of what is left
+            if (burnTicks > 0) {
+                if (--burnTicks == 0)
+                    changed = true; // the next check shows the level of what is left
+                if (burnTicks % 20 == 0) {
+                    setChanged(); // the burn is saved
+                    sendData(); // and the goggles count it down
+                }
+            }
         }
         setCold(coldLevel());
     }
