@@ -1,8 +1,8 @@
 # Trades (Workshop Machines)
 
 <!-- tldr -->
-**TL;DR** 60 new Workshop-base benches (42 Andesite / 9 Brass / 9 Bronze), each with its own recipe type and sinks, in 12 chats (plan memory `workshop-machines-plan`; chats 1 fibre, 2 leather, 3 clay and 4 farm built). Same machine base as the Workshop and Frontier 2 benches; the numbers are constants at the top of each generator.
-- **Code**: `trades/` (hub `Trades`, one sub-holder per chat: `trades/fibre/Fibrecraft`, `trades/leather/Leathercraft`, `trades/clay/Claycraft`, `trades/farm/Farmcraft`; shared `TradeBlock`, `TradeBlockEntity`, `TradeRecipe`), client `trades/client/TradesClient` (+ `trades/fibre/client/FibrecraftClient`, `trades/leather/client/LeathercraftClient`, `trades/clay/client/ClaycraftClient`, `trades/farm/client/FarmcraftClient`), JEI `compat/jei/trades/TradesJEI` (generic `compat/jei/frontier2/GridCategory`). Hooked from `Frontier` / `FrontierClient` / `FrontierJEI` with one line per method.
+**TL;DR** 60 new Workshop-base benches (42 Andesite / 9 Brass / 9 Bronze), each with its own recipe type and sinks, in 12 chats (plan memory `workshop-machines-plan`; chats 1 fibre, 2 leather, 3 clay, 4 farm and 5 forage built). Same machine base as the Workshop and Frontier 2 benches; the numbers are constants at the top of each generator.
+- **Code**: `trades/` (hub `Trades`, one sub-holder per chat: `trades/fibre/Fibrecraft`, `trades/leather/Leathercraft`, `trades/clay/Claycraft`, `trades/farm/Farmcraft`, `trades/forage/Foragecraft`; shared `TradeBlock`, `TradeBlockEntity`, `TradeRecipe`), client `trades/client/TradesClient` (+ `trades/fibre/client/FibrecraftClient`, `trades/leather/client/LeathercraftClient`, `trades/clay/client/ClaycraftClient`, `trades/farm/client/FarmcraftClient`, `trades/forage/client/ForagecraftClient`), JEI `compat/jei/trades/TradesJEI` (generic `compat/jei/frontier2/GridCategory`). Hooked from `Frontier` / `FrontierClient` / `FrontierJEI` with one line per method.
 - **Generated (never hand-edit)**: everything of a chat comes from `tools/trades/gen_trades_<chat>.py` (textures, models, blockstates, loot, recipes, tags, lang, advancements `trades/`); `tools/trades/trades_common.py` holds the advancement builder.
 - **Rules**: tier gates (Andesite: Andesite Mechanism, no Bronze / Cast Iron / Steel / Blazesteel / Thermal; Brass: Precision Mechanism; Bronze: Thermal Mechanism + gated bronze), no infinite metal, hand-copied numbers (lang, JEI, this guide), one input / one recipe per machine (several outputs from one input need a filter slot), no `%` in lang text built by a generator (write "percent": the check wants `%%`).
 - **Start with**: "Machine pattern", then the section of the chat you extend.
@@ -84,3 +84,22 @@ Holder `trades/farm/Farmcraft`, client `trades/farm/client/FarmcraftClient`, gen
 - **Decor** (five blocks): Straw Bale and Fodder Bale (`HayBlock`, rotated pillars, `mineable/hoe`), Bone Inlay (cube, pickaxe), Coat Rack (`ShapedBlock`, axe), Feed Sack (`ShapedBlock`, hoe). Thatch (+ stairs, slab) is the Frontier 2 Woodworks block (a duplicate id would crash the registry), the Hay Baler only adds a second recipe for it.
 - **Extras**: JEI categories `bone_milling`, `horn_working`, `threshing`, `chaff_cutting`, `hay_baling`, `bronze_rendering` and info pages `createevenmorerecipes.info.trades.*`; Display Source on every bench; 13 more advancements `trades/` (children of `trades/root`).
 - **Not verified**: visuals (all textures, the six bench models and the decor models are generated, never seen in game), powered runs, Animal Fodder on a live animal, the Bronze vat's crafting in a client, Ponder (chat 12).
+
+## Chat 5 as built (Food, forest and fowl)
+Holder `trades/forage/Foragecraft`, client `trades/forage/client/ForagecraftClient`, generator `tools/trades/gen_trades_forage.py` (constants at its top, mirrored by `Foragecraft`; run after the farm one). Six Andesite benches, plain (no twin yet: chat 11), 4 SU/RPM (Cane Crusher 6), crafting `XMX`/`SCS`/`P P` with X = sugar cane / barrel / cauldron / feather / string / fishing rod. A bench has item outputs only (`TradeRecipe` has no fluid results), so the Sap Boiler outputs Maple Sugar.
+
+| Bench | Type | Layout | Recipes |
+|---|---|---|---|
+| Cane Crusher | `cane_crushing` | 3 in + 2000 mB water | 3 Sugar Cane + 50 mB -> 4 Sugar + Bagasse (80); 4 Bagasse + 50 mB -> 3 Paper (60); 4 Bamboo -> Bagasse (60) |
+| Silage Clamp | `ensiling` | 3 in + 2000 mB water | 6 Chaff / 6 Bran / 6 Kelp + 100 mB -> 4 Silage (200) |
+| Sap Boiler | `sap_boiling` | 3 in + 4000 mB Tree Sap | 500 mB sap + Bagasse -> 2 Maple Sugar (200); 500 mB sap + Charcoal -> 3 (300) |
+| Dovecote | `pigeon_keeping` | 3 in + 1000 mB water | 4 Wheat Seeds + 50 mB -> 2 Feather + Droppings (200); 4 Beetroot Seeds -> Egg + Droppings (200); 2 Fodder -> 2 Feather + Egg (250) |
+| Flour Bolter | `bolting` | 3 in | 2 Wheat Flour (`create:wheat_flour`) -> White Flour + Bran (80) |
+| Fish Weir | `weiring` | 3 in + 4000 mB water | 2 Chaff -> Cod, 2 Bran -> Salmon, 3 Kelp -> Tropical Fish (200 mB, 400); 2 Silage -> Cod + Salmon (300 mB, 500) |
+
+- **VERIFY results**: Guano already exists (Nature fertilizer, Composter Drum), so the Dovecote makes Feathers, Eggs and the new Pigeon Droppings (compost only); Maple Syrup already comes from the Evaporating Pan (Tree Sap -> Syrup -> Mixer sugar, about 1.6 Sugar per 1000 mB), the Sap Boiler gives about 4 per 1000 mB but costs a fuel item; the Mechanical Fisher stays the free catcher (the Fish Weir costs bait, no area scan); Wheat Flour was only Create's item (no White Flour or Bran before).
+- **Items**: Bagasse (fuel 200 ticks, Block 1800 via `furnace_fuels.json`), Maple Sugar, Silage (`FodderItem` like Animal Fodder: love mode or baby growth), White Flour, Bran, Pigeon Droppings; compost entries Bagasse 0.3, Silage 0.5, Bran 0.3, Droppings 0.5.
+- **Sinks** (generator-owned): Hay Baler `hay_baling/trades/silage_bale` (6 Silage); crafting `crafting/trades/` (3 White Flour -> 2 Bread, Maple Sugar -> Sugar, 9 <-> block for Maple Sugar and Bagasse).
+- **Decor** (four blocks): Silage Bale (`HayBlock`, `mineable/hoe`), Bagasse Block (hoe), Maple Sugar Block (pickaxe), Weir Stakes (`ShapedBlock`, axe).
+- **Extras**: JEI categories `cane_crushing`, `ensiling`, `sap_boiling`, `pigeon_keeping`, `bolting`, `weiring` and info pages `createevenmorerecipes.info.trades.*`; Display Source on every bench; 11 more advancements `trades/`.
+- **Not verified**: visuals (textures and the six bench models are generated, never seen in game), powered runs, Tree Sap piped into the Sap Boiler, Silage on a live animal, Ponder (chat 12).

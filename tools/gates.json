@@ -27,7 +27,10 @@
       {"id": "ice_mechanism", "base": "frozen_mechanism"}
     ],
     "top": {"id": "cryo_mechanism", "base": "thermal_mechanism"},
-    "gated_item_patterns": {}
+    "gated_item_patterns": {
+      "^(cold_manifold|frost_sensor|ice_chest)$": "chilled_mechanism",
+      "^compressed_cold_plate$": "frozen_mechanism"
+    }
   },
   "frontier": {
     "path_contains": [

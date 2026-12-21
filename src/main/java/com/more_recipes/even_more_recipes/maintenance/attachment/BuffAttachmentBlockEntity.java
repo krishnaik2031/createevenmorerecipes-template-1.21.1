@@ -195,9 +195,9 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
                 continue;
             if (!MachineBuffs.apply(target, grade, MachineBuffs.GRANT_TICKS))
                 continue;
-            if (grade.channel() == BuffChannel.HYPER && level.getNearestPlayer(worldPosition.getX() + 0.5,
-                worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 12, false) instanceof ServerPlayer player)
-                BoosterAdvancements.HYPER.get().trigger(player);
+            if (channel == null && level.getNearestPlayer(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, 12, false) instanceof ServerPlayer player)
+                BoosterAdvancements.granted(player, grade);
             tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
             spentRemainder = BuffReturns.give(spentTank, spentRemainder, grade, cost);
             setChanged();

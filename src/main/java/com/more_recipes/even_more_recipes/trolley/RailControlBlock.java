@@ -15,7 +15,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The rail parts that act on the trolleys passing through (one block class, a {@link ControlKind} each): Signal Block,
- * Rail Booster, Rail Brake, Trolley Detector, Fill Detector, Merge Gate, Cargo Detector and Line Monitor. They join rails like an Overhead Rail does. {@code POWERED} follows
+ * Rail Booster, Rail Brake, Trolley Detector, Fill Detector, Merge Gate, Cargo Detector, Line Monitor and Fluid Detector. They join rails like an Overhead Rail does. {@code POWERED} follows
  * redstone; {@code LIT} shows the part is acting (signal red, booster boosting, brake braking, detector pulsing).
  */
 public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
@@ -64,7 +64,8 @@ public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
 
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return kind == ControlKind.SIGNAL || kind == ControlKind.FILL || kind == ControlKind.MERGE || kind == ControlKind.MONITOR;
+        return kind == ControlKind.SIGNAL || kind == ControlKind.FILL || kind == ControlKind.MERGE || kind == ControlKind.MONITOR
+            || kind == ControlKind.FLUID;
     }
 
     /**
@@ -74,7 +75,7 @@ public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return getBlockEntityOptional(level, pos).map(control -> switch (kind) {
-            case FILL -> control.fillSignal();
+            case FILL, FLUID -> control.fillSignal();
             case MONITOR -> control.monitorSignal();
             default -> control.holding() > 0 ? 15 : 0;
         }).orElse(0);

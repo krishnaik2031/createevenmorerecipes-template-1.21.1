@@ -11,6 +11,8 @@
     "createevenmorerecipes:peach_leaves",
     "createevenmorerecipes:straw_bale",
     "createevenmorerecipes:fodder_bale",
-    "createevenmorerecipes:feed_sack"
+    "createevenmorerecipes:feed_sack",
+    "createevenmorerecipes:silage_bale",
+    "createevenmorerecipes:bagasse_block"
   ]
 }
