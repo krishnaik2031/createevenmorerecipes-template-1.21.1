@@ -78,6 +78,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.calloy_decor.CalloyDecor.init();
         // Frontier + Workshop expansion (frontier2/)
         com.more_recipes.even_more_recipes.frontier2.Frontier2.init();
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.trades.Trades.init();
     }
 
     /** Called from the mod constructor: our own registers (recipe types and serializers, Display Sources, ...). */
@@ -160,6 +162,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.commonSetup();
         // Frontier + Workshop expansion (frontier2/)
         com.more_recipes.even_more_recipes.frontier2.Frontier2.commonSetup();
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.trades.Trades.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -200,6 +204,8 @@ public final class Frontier {
         com.more_recipes.even_more_recipes.frontier.calloy_machines.CalloyMachines.registerCapabilities(event);
         // Frontier + Workshop expansion (frontier2/)
         com.more_recipes.even_more_recipes.frontier2.Frontier2.registerCapabilities(event);
+        // Trades update (trades/)
+        com.more_recipes.even_more_recipes.trades.Trades.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */
@@ -254,6 +260,8 @@ public final class Frontier {
         items.addAll(com.more_recipes.even_more_recipes.frontier.calloy_decor.CalloyDecor.tabItems());
         // Frontier + Workshop expansion (frontier2/)
         items.addAll(com.more_recipes.even_more_recipes.frontier2.Frontier2.tabItems());
+        // Trades update (trades/)
+        items.addAll(com.more_recipes.even_more_recipes.trades.Trades.tabItems());
         return items;
     }
 }

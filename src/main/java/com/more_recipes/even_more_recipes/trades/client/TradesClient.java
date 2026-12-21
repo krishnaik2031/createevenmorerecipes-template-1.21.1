@@ -1,0 +1,14 @@
+package com.more_recipes.even_more_recipes.trades.client;
+
+import net.neoforged.bus.api.IEventBus;
+
+/** Client side of the Trades update: one line per chat sub-holder. */
+public final class TradesClient {
+
+    private TradesClient() {}
+
+    /** From {@code FrontierClient.init}, during client mod construction. */
+    public static void init(IEventBus modEventBus) {
+        com.more_recipes.even_more_recipes.trades.fibre.client.FibrecraftClient.init(modEventBus); // chat 1
+    }
+}
