@@ -412,6 +412,14 @@ def check_global_ranks_and_yields(ctx, parsed_recipes):
         "item:" + MOD + ":cryosteel_sheet": 9,
     }))
 
+    # Deep Freeze cold mechanisms: each is built on the one below (Thermal -> Chilled -> Frozen -> Ice), nothing may step back down
+    alloy_families.append(("cold_mechanism", {
+        "item:" + MOD + ":chilled_mechanism": 1,
+        "item:" + MOD + ":frozen_mechanism": 2,
+        "item:" + MOD + ":ice_mechanism": 3,
+        "item:" + MOD + ":cryo_mechanism": 4,
+    }))
+
     all_families = [(m[0], m[1]) for m in metal_families] + [(g[0], g[1]) for g in gem_families] + alloy_families
 
     # Check rank regressions across ALL non-crafting/stonecutting recipes (and even crafting if it makes dust/grit!)
@@ -551,6 +559,15 @@ def check_gate_bypasses(ctx, parsed_recipes):
                 if any("item:" + MOD + ":" + ident in outs for _, _, _, outs in parsed_recipes):
                     ctx.warn("prog-gate-bypass", "%s is reachable without thermal_mechanism (check gate)" % ident)
                     break  # one sample per pattern to keep output concise
+
+    # 5. Cold gate (Deep Freeze): every rung needs the one below, so blocking a mechanism blocks everything above it
+    for blocked, above in (("thermal_mechanism", ("chilled_mechanism", "frozen_mechanism", "ice_mechanism")),
+                           ("chilled_mechanism", ("frozen_mechanism", "ice_mechanism")),
+                           ("frozen_mechanism", ("ice_mechanism",))):
+        reach = compute_reachable(parsed_recipes, blocked_items={"item:" + MOD + ":" + blocked})
+        for top in above:
+            if "item:" + MOD + ":" + top in reach:
+                ctx.error("prog-gate-bypass", "%s is still reachable with %s blocked (cold ladder broken)" % (top, blocked))
 
 
 def run(ctx):
