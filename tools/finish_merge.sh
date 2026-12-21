@@ -16,7 +16,8 @@
 #
 # Exit codes: 0 merged (and pushed unless --no-push) | 3 lock busy for 10 min | 4 main checkout
 # is not clean / mid-merge / not on main (someone else's state: do not touch it) | 5 main moved,
-# branch must re-sync | 6 merge failed (aborted) | 7 push failed (merge is done locally)
+# branch must re-sync | 6 merge failed (aborted) | 7 push failed (merge is done locally) | 8 no full
+# check_all pass recorded for this exact code (rerun `python3 tools/precommit.py --check`)
 set -u
 branch=${1:?usage: finish_merge.sh <branch> "<message>" [--no-push]}
 msg=${2:?missing merge message}
@@ -42,8 +43,14 @@ trap 'rmdir "$lock" 2>/dev/null' EXIT
 [ -n "$(git -C "$main" status --porcelain --untracked-files=no)" ] && { echo "main checkout has uncommitted changes (not ours): leave it alone and tell the user"; exit 4; }
 
 if ! git merge-base --is-ancestor main "$branch"; then
-  echo "SYNC: main moved since the last 'git merge main' in the worktree. Merge main into the branch, rerun the cheap checks (check_all --fast --no-warn + build_quiet), bump the version if it was taken, then rerun this script."
+  echo "SYNC: main moved since the last 'git merge main' in the worktree. Merge main into the branch, bump the version if it was taken, rerun the FULL check (python3 tools/precommit.py --check), then rerun this script."
   exit 5
+fi
+
+# The FULL check_all must have passed on exactly this branch's code (tools/tree_stamp.py). Set
+# FINISH_ALLOW_STALE_CHECK=1 only when the merge of main brought nothing but the version and lang files.
+if [ "${FINISH_ALLOW_STALE_CHECK:-0}" != 1 ]; then
+  python3 "$(dirname "$0")/tree_stamp.py" verify "$branch" || { echo "STALE CHECK: no full check_all pass for this exact code (exit 8)"; exit 8; }
 fi
 
 if ! git -C "$main" merge --no-ff "$branch" -m "$msg"; then

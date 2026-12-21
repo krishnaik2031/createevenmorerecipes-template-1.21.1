@@ -51,6 +51,7 @@ def main(argv):
         print(__doc__)
         return 0
     rc = 0
+    verdicts = []
     section("branch", sh("git", "branch", "--show-current")[1] + "\n" + sh("git", "worktree", "list")[1])
     status = sh("git", "status", "--short")[1]
     n = len([l for l in status.split("\n") if l.strip()])
@@ -72,10 +73,14 @@ def main(argv):
         code, out = sh(PY, "tools/check_all.py", *args)
         rc |= code
         section("check_all.py " + " ".join(args) + (" (exit %d)" % code), tail(out, 40))
+        verdicts.append(out.split("\n")[-1] if out.strip() else "CHECK_ALL: no output")
     if "--boot" in argv:
         code, out = sh(PY, "tools/check_boot.py", *(["--sable"] if "--sable" in argv else []))
         rc |= code
         section("check_boot.py (exit %d)" % code, tail(out, 15))
+        verdicts.append("CHECK_BOOT: %s" % ("PASS" if code == 0 else "FAIL (exit %d)" % code))
+    for v in verdicts:
+        print(v)  # the last lines of the output, so a `| tail` keeps them
     return 1 if rc else 0
 
 

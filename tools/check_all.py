@@ -184,6 +184,13 @@ def main(argv):
         print("%-*s  %-4s  %5.1fs  %s" % (width, name, status, secs, summary))
     failed = [r[0] for r in rows if r[1] == "FAIL"]
     print("\n%s" % ("FAILED: " + ", ".join(failed) if failed else "all %d check(s) passed" % len(rows)))
+    # A FULL run is every check with no narrowing option; only a full pass leaves the stamp tools/finish_merge.sh demands.
+    full = not any(a in argv for a in ("--fast", "--changed", "--checks", "--only"))
+    if full:
+        import tree_stamp
+        tree_stamp.clear() if failed else tree_stamp.write()
+    # The very last line, so a `| tail` can never hide the verdict.
+    print("CHECK_ALL: %s" % ("FAIL (%s)" % ", ".join(failed) if failed else "PASS (%s)" % ("full, stamped" if full else "partial, NOT enough to merge")))
     return 1 if failed else 0
 
 
