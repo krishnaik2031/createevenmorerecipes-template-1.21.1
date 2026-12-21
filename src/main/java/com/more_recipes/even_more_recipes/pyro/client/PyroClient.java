@@ -1,17 +1,23 @@
 package com.more_recipes.even_more_recipes.pyro.client;
 
 import com.more_recipes.even_more_recipes.pyro.Pyro;
+import com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks;
+import com.more_recipes.even_more_recipes.pyro.fireworks.StarRollerBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
-/** Client side of Pyro: the spinning flywheel of the Fuel Briquette Press. */
+/** Client side of Pyro: the spinning flywheel of the Fuel Briquette Press, the drums of the two Rollers, the tint of Colourant Salt. */
 public final class PyroClient {
 
     public static final PartialModel FLYWHEEL = SpinningPartRenderer.partial("fuel_briquette_press/flywheel");
+    public static final PartialModel STAR_DRUM = SpinningPartRenderer.partial("star_roller/drum");
+    public static final PartialModel ROCKET_DRUM = SpinningPartRenderer.partial("rocket_roller/drum");
 
     private PyroClient() {}
 
@@ -19,13 +25,24 @@ public final class PyroClient {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(PyroClient::registerRenderers);
         modEventBus.addListener(PyroClient::registerVisuals);
+        modEventBus.addListener(PyroClient::registerItemColors);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         SpinningPartRenderer.register(event, Pyro.BRIQUETTE_PRESS.type().get(), FLYWHEEL);
+        SpinningPartRenderer.register(event, PyroFireworks.STAR_ROLLER.type().get(), STAR_DRUM);
+        SpinningPartRenderer.register(event, PyroFireworks.ROCKET_ROLLER.type().get(), ROCKET_DRUM);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         SpinningPartRenderer.visual(Pyro.BRIQUETTE_PRESS.type().get(), FLYWHEEL);
+        SpinningPartRenderer.visual(PyroFireworks.STAR_ROLLER.type().get(), STAR_DRUM);
+        SpinningPartRenderer.visual(PyroFireworks.ROCKET_ROLLER.type().get(), ROCKET_DRUM);
+    }
+
+    /** Colourant Salt: the dye colour of the stack tints the grains (an undyed salt is pale cream). */
+    private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> tintIndex == 0 ? 0xFF000000 | DyedItemColor.getOrDefault(stack, StarRollerBlockEntity.PLAIN_SALT) : 0xFFFFFFFF,
+            PyroFireworks.COLOURANT_SALT.get());
     }
 }
