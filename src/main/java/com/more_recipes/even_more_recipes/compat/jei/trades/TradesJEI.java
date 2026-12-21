@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.compat.jei.trades;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
+import com.more_recipes.even_more_recipes.trades.bronze.Bronzeworks;
 import com.more_recipes.even_more_recipes.trades.clay.Claycraft;
 import com.more_recipes.even_more_recipes.trades.crafts.Handicrafts;
 import com.more_recipes.even_more_recipes.trades.farm.Farmcraft;
@@ -81,6 +82,11 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Finecraft.Locksmithing.class, Finecraft.LOCKSMITHING, Finecraft.LOCKSMITHS_BENCH.block()::get, "locksmithing"));
         categories.add(GridCategory.create(Finecraft.Luthery.class, Finecraft.LUTHERY, Finecraft.LUTHIERS_BENCH.block()::get, "luthery"));
         categories.add(GridCategory.create(Finecraft.Bookbinding.class, Finecraft.BOOKBINDING, Finecraft.BOOKBINDERS_BENCH.block()::get, "bookbinding"));
+        // chat 9: bronze works
+        categories.add(GridCategory.create(Bronzeworks.BellFounding.class, Bronzeworks.BELL_FOUNDING, Bronzeworks.BELL_FOUNDRY.block()::get, "bell_founding"));
+        categories.add(GridCategory.create(Bronzeworks.StampMilling.class, Bronzeworks.STAMP_MILLING, Bronzeworks.STAMP_MILL.block()::get, "stamp_milling"));
+        categories.add(GridCategory.create(Bronzeworks.Riveting.class, Bronzeworks.RIVETING, Bronzeworks.RIVETING_BENCH.block()::get, "bronze_riveting"));
+        categories.add(GridCategory.create(Bronzeworks.JennySpinning.class, Bronzeworks.JENNY_SPINNING, Bronzeworks.SPINNING_JENNY.block()::get, "jenny_spinning"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -222,6 +228,17 @@ public final class TradesJEI {
             info(registration, instrument.toStack(), "instruments");
         info(registration, Finecraft.BOUND_JOURNAL.toStack(), "bound_journal");
         info(registration, Finecraft.ACCOUNT_LEDGER.toStack(), "account_ledger");
+        // chat 9: bronze works
+        info(registration, Bronzeworks.BELL_FOUNDRY.stack(), "bell_foundry");
+        info(registration, Bronzeworks.STAMP_MILL.stack(), "stamp_mill");
+        info(registration, Bronzeworks.RIVETING_BENCH.stack(), "riveting_bench");
+        info(registration, Bronzeworks.SPINNING_JENNY.stack(), "spinning_jenny");
+        info(registration, Bronzeworks.TREE_FELLER.get().asItem().getDefaultInstance(), "tree_feller");
+        info(registration, Bronzeworks.HANDBELL.toStack(), "handbell");
+        for (var chime : List.of(Bronzeworks.SHIP_BELL_BLOCK, Bronzeworks.CHURCH_BELL_BLOCK, Bronzeworks.GONG_BLOCK))
+            info(registration, chime.get().asItem().getDefaultInstance(), "cast_bells");
+        for (var plate : List.of(Bronzeworks.RIVETED_PLATE, Bronzeworks.BOILER_PLATE, Bronzeworks.RIVETED_PILLAR))
+            info(registration, plate.get().asItem().getDefaultInstance(), "riveted_plates");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
