@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei.culinary;
 
+import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
+import com.more_recipes.even_more_recipes.culinary2.industrial.IndustrialDecor;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmBushes;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmDecor;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmFoods;
@@ -88,6 +90,12 @@ public final class Culinary2JEI {
             else info(registration, stack, path);
         }
         info(registration, new ItemStack(FoodJournal.JOURNAL.get()), "balanced_diet");
+        // chat 6: the industrial kitchen
+        info(registration, Industrial.DISHWASHER.stack(), "dishwasher");
+        info(registration, Industrial.DIRTY_PLATE.toStack(), "dirty_plate");
+        info(registration, Industrial.REFRIGERATOR_ITEM.toStack(), "refrigerator");
+        for (ItemStack stack : IndustrialDecor.tabItems())
+            info(registration, stack, "kitchen_decor");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

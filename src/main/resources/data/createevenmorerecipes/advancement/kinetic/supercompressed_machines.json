@@ -106,6 +106,16 @@
         ]
       }
     },
+    "supercompressed_bbq_smoker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_bbq_smoker"
+          }
+        ]
+      }
+    },
     "supercompressed_belt_grinder": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -152,6 +162,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_brick_oven"
+          }
+        ]
+      }
+    },
+    "supercompressed_butchers_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_butchers_block"
           }
         ]
       }
@@ -262,6 +282,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_coke_oven_controller"
+          }
+        ]
+      }
+    },
+    "supercompressed_cold_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cold_press"
           }
         ]
       }
@@ -412,6 +442,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_crystal_growth_chamber"
+          }
+        ]
+      }
+    },
+    "supercompressed_culturing_crock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_culturing_crock"
           }
         ]
       }
@@ -642,6 +682,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_glassworks"
+          }
+        ]
+      }
+    },
+    "supercompressed_griddle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_griddle"
           }
         ]
       }
@@ -1066,6 +1116,26 @@
         ]
       }
     },
+    "supercompressed_sandwich_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sandwich_station"
+          }
+        ]
+      }
+    },
+    "supercompressed_sausage_stuffer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sausage_stuffer"
+          }
+        ]
+      }
+    },
     "supercompressed_sawmill": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1186,6 +1256,16 @@
         ]
       }
     },
+    "supercompressed_soup_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_soup_pot"
+          }
+        ]
+      }
+    },
     "supercompressed_spinning_wheel": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1216,12 +1296,42 @@
         ]
       }
     },
+    "supercompressed_steamer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_steamer"
+          }
+        ]
+      }
+    },
     "supercompressed_stone_dresser": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_stone_dresser"
+          }
+        ]
+      }
+    },
+    "supercompressed_sushi_counter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sushi_counter"
+          }
+        ]
+      }
+    },
+    "supercompressed_tandoor_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tandoor_oven"
           }
         ]
       }
@@ -1242,6 +1352,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_tea_press"
+          }
+        ]
+      }
+    },
+    "supercompressed_tortilla_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tortilla_press"
           }
         ]
       }
@@ -1296,6 +1416,16 @@
         ]
       }
     },
+    "supercompressed_wok_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wok_station"
+          }
+        ]
+      }
+    },
     "supercompressed_wood_chipper": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1318,11 +1448,13 @@
       "supercompressed_apiary",
       "supercompressed_aquifer_well",
       "supercompressed_atmospheric_water_generator",
+      "supercompressed_bbq_smoker",
       "supercompressed_belt_grinder",
       "supercompressed_binary_cycle_turbine",
       "supercompressed_blast_furnace_controller",
       "supercompressed_brewing_kettle",
       "supercompressed_brick_oven",
+      "supercompressed_butchers_block",
       "supercompressed_cane_cutter",
       "supercompressed_casting_conveyor",
       "supercompressed_catalytic_reformer",
@@ -1334,6 +1466,7 @@
       "supercompressed_coffee_roaster",
       "supercompressed_coil_winder",
       "supercompressed_coke_oven_controller",
+      "supercompressed_cold_press",
       "supercompressed_composter_drum",
       "supercompressed_concrete_mixer",
       "supercompressed_confectionery_kettle",
@@ -1349,6 +1482,7 @@
       "supercompressed_cryo_dewar",
       "supercompressed_cryo_quench_chamber",
       "supercompressed_crystal_growth_chamber",
+      "supercompressed_culturing_crock",
       "supercompressed_cutting_fluid_nozzle",
       "supercompressed_dairy_churn",
       "supercompressed_deep_fryer",
@@ -1372,6 +1506,7 @@
       "supercompressed_geothermal_well",
       "supercompressed_glass_tank_furnace",
       "supercompressed_glassworks",
+      "supercompressed_griddle",
       "supercompressed_heat_pump",
       "supercompressed_honey_extractor",
       "supercompressed_horse_gin",
@@ -1414,6 +1549,8 @@
       "supercompressed_rifling_bench",
       "supercompressed_rope_walk",
       "supercompressed_sand_reclaimer",
+      "supercompressed_sandwich_station",
+      "supercompressed_sausage_stuffer",
       "supercompressed_sawmill",
       "supercompressed_seed_oil_press",
       "supercompressed_seed_sorter",
@@ -1426,17 +1563,23 @@
       "supercompressed_solar_pan",
       "supercompressed_solvent_extractor",
       "supercompressed_soul_still",
+      "supercompressed_soup_pot",
       "supercompressed_spinning_wheel",
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",
+      "supercompressed_steamer",
       "supercompressed_stone_dresser",
+      "supercompressed_sushi_counter",
+      "supercompressed_tandoor_oven",
       "supercompressed_tanning_vat",
       "supercompressed_tea_press",
+      "supercompressed_tortilla_press",
       "supercompressed_tree_planter",
       "supercompressed_tube_mill",
       "supercompressed_ultrasonic_flaw_detector",
       "supercompressed_water_tower",
       "supercompressed_wire_drawing_bench",
+      "supercompressed_wok_station",
       "supercompressed_wood_chipper"
     ]
   ]

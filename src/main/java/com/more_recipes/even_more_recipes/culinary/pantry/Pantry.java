@@ -108,16 +108,23 @@ public final class Pantry {
 
         private final int slotLimit;
         private final Runnable onChange;
+        private final java.util.function.BooleanSupplier open;
 
         public FoodHandler(int slots, int slotLimit, Runnable onChange) {
+            this(slots, slotLimit, onChange, () -> true);
+        }
+
+        /** {@code open}: false while the container takes nothing in (the Culinary II Refrigerator without its Cold Plate); taking out always works. */
+        public FoodHandler(int slots, int slotLimit, Runnable onChange, java.util.function.BooleanSupplier open) {
             super(slots);
             this.slotLimit = slotLimit;
             this.onChange = onChange;
+            this.open = open;
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return isStorable(stack);
+            return open.getAsBoolean() && isStorable(stack);
         }
 
         @Override

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Culinary chat 5, Compressed twins: assets, recipes and lang of the seven Compressed kitchen machines (Brick Oven, Deep Fryer,
-Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, Coffee Roaster). Mirrors `culinary/twins/CulinaryTwins.java`
+"""Culinary chat 5, Compressed twins: assets, recipes and lang of the 20 Compressed kitchen machines (the seven of chat 5: Brick Oven, Deep Fryer,
+Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, Coffee Roaster, plus the 13 Culinary II stations of chat 6). Mirrors `culinary/twins/CulinaryTwins.java`
 (STATIONS) and the machine rows of `culinary_table.py`; `tools/check_food.py` (`food-twins`) compares them.
 
 It READS the plain machines' blockstate, models and textures (written by gen_culinary_kitchen.py / _larder.py / _drinks.py) and writes
@@ -34,6 +34,10 @@ RIVET = (0xFF, 0xEE, 0xA0, 255)
 TWINS = {
     "brick_oven": "bronze", "deep_fryer": "steel", "noodle_press": "bronze", "confectionery_kettle": "bronze",
     "ice_cream_churn": "steel", "tea_press": "bronze", "coffee_roaster": "steel",
+    # Culinary II chat 6: the thirteen stations of chats 2-4 (the unheated and the Frontier-light ones Bronze, the heated hot line Steel)
+    "cold_press": "bronze", "culturing_crock": "bronze", "butchers_block": "bronze", "sausage_stuffer": "bronze",
+    "tortilla_press": "bronze", "sushi_counter": "bronze", "sandwich_station": "bronze",
+    "bbq_smoker": "steel", "wok_station": "steel", "soup_pot": "steel", "griddle": "steel", "tandoor_oven": "steel", "steamer": "steel",
 }
 COLD = {"ice_cream_churn"}
 FACES = ("front", "side", "top")
@@ -127,11 +131,12 @@ def lang(rows):
             "A Thermal Mechanism and four %s Sheet Blocks around the %s. Works like the plain machine otherwise; upgrade it again "
             "with %s Sheet Blocks." % (TWINS[sid].title(), name, "Titanium" if TWINS[sid] == "bronze" else "Blazesteel"))
     entries["createevenmorerecipes.info.culinary.twins"] = (
-        "A Compressed twin of a kitchen machine (Brick Oven, Deep Fryer, Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, "
-        "Coffee Roaster): the plain machine with a Thermal Mechanism and four Sheet Blocks (Bronze for the Brick Oven, Noodle Press, "
-        "Kettle and Tea Press; Steel for the Fryer, Churn and Roaster). It works at 2x speed, finishes up to 16 runs per cycle, has 2x the "
-        "output slots and 8x the tanks, for 8x the stress. The recipes, heat and Cold Plate are the plain machine's. It upgrades again to "
-        "a Supercompressed twin (Titanium or Blazesteel Sheet Blocks).")
+        "A Compressed twin of a kitchen machine (the Brick Oven, Deep Fryer, Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, "
+        "Coffee Roaster and the thirteen Culinary II stations: Cold Press, Culturing Crock, Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok "
+        "Station, Soup Pot, Griddle, Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station and Steamer): the plain machine with a "
+        "Thermal Mechanism and four Sheet Blocks (Bronze or Steel, as the machine's tooltip says). It works at 2x speed, finishes up to 16 "
+        "runs per cycle, has 2x the output slots and 8x the tanks, for 8x the stress. The recipes, heat and Cold Plate are the plain "
+        "machine's. It upgrades again to a Supercompressed twin (Titanium or Blazesteel Sheet Blocks).")
     write_lang(entries)
 
 

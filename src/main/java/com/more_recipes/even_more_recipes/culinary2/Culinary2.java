@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.culinary2.farm.FarmCrops;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmDecor;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmFoods;
 import com.more_recipes.even_more_recipes.culinary2.farm.FarmSpices;
+import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.meat.MeatFoods;
 import com.more_recipes.even_more_recipes.culinary2.orchard.OrchardDecor;
@@ -29,7 +30,8 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  * orchard ({@code orchard/}: four fruit trees, the foods of the chat, the orchard decor) and the pressing machines ({@code pressing/}: Cold Press, Culturing Crock); chat 3 is the meat line
  * ({@code meat/}: Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok Station, Soup Pot, Griddle and their foods); chat 4 is the world cuisines
  * ({@code world/}: Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station, Steamer and their foods); chat 5 is dining
- * ({@code dining/}: six Feast blocks, Lunch Box / Thermos / Picnic Basket, Food Journal and Chef's Hat, Balanced Diet).
+ * ({@code dining/}: six Feast blocks, Lunch Box / Thermos / Picnic Basket, Food Journal and Chef's Hat, Balanced Diet); chat 6 is the industrial kitchen
+ * ({@code industrial/}: Dishwasher, Dirty Plate, Refrigerator, kitchen decor II; the Dairy &amp; Cannery Plant is a Grand Multiblock).
  * The table is {@code tools/culinary2/culinary2_table.py}; {@code tools/check_food2.py} compares it with the Java rows.
  */
 public final class Culinary2 {
@@ -49,6 +51,7 @@ public final class Culinary2 {
         Meat.init();
         World.init();
         Dining.init();
+        Industrial.init();
     }
 
     /** From {@code Culinary.register}: the mob effect and the attachment of the dining update. */
@@ -62,6 +65,7 @@ public final class Culinary2 {
         Pressing.commonSetup();
         Meat.commonSetup();
         World.commonSetup();
+        Industrial.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -69,6 +73,7 @@ public final class Culinary2 {
         Pressing.registerCapabilities(event);
         Meat.registerCapabilities(event);
         World.registerCapabilities(event);
+        Industrial.registerCapabilities(event);
     }
 
     /** Creative-tab items; the new crops are already in {@code CulinaryCrops.tabItems()} (they join its list). */
@@ -86,6 +91,7 @@ public final class Culinary2 {
         items.addAll(World.tabItems());
         items.addAll(WorldFoods.tabItems());
         items.addAll(Dining.tabItems());
+        items.addAll(Industrial.tabItems());
         return items;
     }
 }

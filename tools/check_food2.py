@@ -32,6 +32,10 @@ Errors:
   food2-dining   chat 5: a Feast block or serving that differs between culinary2_table.py and Feasts.java / FeastFoods.java, a Feast without
                  its three stage models, blockstate (all servings), loot table, Plating Station recipe (Dinner Plate first) or lang / info
                  key, a serving at or below 10 hunger or above the cap, a missing food group tag, a container item missing in Packed.java
+  food2-industrial  chat 6: the Dishwasher / Dirty Plate / Refrigerator not registered or hooked, a Station.DISHWASHER row that differs from the table,
+                 a Dishwashing recipe without a Dirty Plate, Water and a Dinner Plate result, a Refrigerator not 27 slots, a Dairy & Cannery Plant
+                 without its wall, recipes or casing, a decor II piece that differs from IndustrialPieces.java or lacks its blockstate, model,
+                 loot, recipe, lang or tool tag, a plated meal missing from the plated_meals tag, a Culinary II station without a twin
 Later chats add their machines and foods here.
 """
 
@@ -48,6 +52,7 @@ from culinary2_table import (FRUIT_RIPEN_ODDS, ORCHARD_DECOR2, ORCHARD_DECOR_REC
 from culinary2_table import MEAT_DISHES, MEAT_FLUIDS, MEAT_INGREDIENTS, MEAT_STATIONS, STATION_RECIPE_TYPES2  # noqa: E402
 from culinary2_table import WORLD_DISHES, WORLD_INGREDIENTS, WORLD_STATIONS  # noqa: E402
 from culinary2_table import FEAST_DISHES, FEAST_SERVINGS, FEASTS, FOOD_GROUPS, PACKED  # noqa: E402
+from culinary2_table import DISHWASHING, KITCHEN_DECOR2, KITCHEN_DECOR_RECIPES2, KITCHEN_STATIONS, REFRIGERATOR_SLOTS, STATIONS2  # noqa: E402
 from check_food import read, recipe_io, tag_values  # noqa: E402
 
 NAME = "check_food2"
@@ -445,6 +450,94 @@ def check_dining(ctx):
             ctx.error("food2-dining", "lang name of the food group %s is missing" % group)
 
 
+def check_industrial(ctx):
+    """Chat 6: Dishwasher, Dirty Plate, Refrigerator, kitchen decor II, the Dairy & Cannery Plant and the 13 twins."""
+    lang = ctx.lang()
+    ind = read(JAVA2 + "industrial/Industrial.java")
+    for needle in ("DISHWASHER", "DIRTY_PLATE", "REFRIGERATOR", "PLATED_MEALS", "MACHINE_DISPLAY_SOURCE"):
+        if needle not in ind:
+            ctx.error("food2-industrial", "Industrial.java has no %s" % needle, file=JAVA2 + "industrial/Industrial.java")
+    cul2 = read(JAVA2 + "Culinary2.java")
+    for hook in ("Industrial.init()", "Industrial.commonSetup()", "Industrial.registerCapabilities(event)", "Industrial.tabItems()"):
+        if hook not in cul2:
+            ctx.error("food2-industrial", "Culinary2.java does not call %s" % hook, file=JAVA2 + "Culinary2.java")
+    if "Industrial.onEaten" not in read("src/main/java/com/more_recipes/even_more_recipes/culinary/eating/FoodEvents.java"):
+        ctx.error("food2-industrial", "FoodEvents.onFinished must call Industrial.onEaten (the Dirty Plate)")
+    if "Industrial.onEaten" not in read(JAVA2 + "dining/PackedFoodItem.java"):
+        ctx.error("food2-industrial", "PackedFoodItem must call Industrial.onEaten (the Dirty Plate)")
+    fridge = read(JAVA2 + "industrial/RefrigeratorBlockEntity.java")
+    if "REFRIGERATOR_SLOTS" not in fridge and ("%d" % REFRIGERATOR_SLOTS) not in fridge and "27" not in fridge:
+        ctx.error("food2-industrial", "the Refrigerator must have %d slots" % REFRIGERATOR_SLOTS)
+    station = read("src/main/java/com/more_recipes/even_more_recipes/culinary/kitchen/Station.java")
+    for sid, sname, *_ in KITCHEN_STATIONS:
+        if "%s(\"%s\"" % (sid.upper(), sid) not in station:
+            ctx.error("food2-industrial", "Station.java has no %s row" % sid.upper())
+        for key in ("block.%s.%s" % (MOD, sid), "createevenmorerecipes.info.culinary2." + sid):
+            if key not in lang:
+                ctx.error("food2-industrial", "lang key %s is missing" % key)
+    for key in ("item.%s.dirty_plate" % MOD, "block.%s.refrigerator" % MOD, "createevenmorerecipes.info.culinary2.refrigerator",
+                "createevenmorerecipes.info.culinary2.dirty_plate", "createevenmorerecipes.refrigerator.warm"):
+        if key not in lang:
+            ctx.error("food2-industrial", "lang key %s is missing" % key)
+    for name, n, mb, plates, _ in DISHWASHING:
+        path = DATA / "recipe/dishwashing/culinary2" / (name + ".json")
+        data = ctx.load(path)
+        if not data:
+            ctx.error("food2-industrial", "dishwashing recipe %s is missing" % name)
+            continue
+        text = str(data)
+        for needed in ("dirty_plate", "minecraft:water", "dinner_plate"):
+            if needed not in text:
+                ctx.error("food2-industrial", "%s: the recipe must contain %s" % (name, needed), file=str(path))
+        if "heat_requirement" in data:
+            ctx.error("food2-industrial", "%s: the Dishwasher takes no heat" % name, file=str(path))
+    tagdata = ctx.load(DATA / "tags/item/plated_meals.json") or {}
+    values = tagdata.get("values", [])
+    if len(values) < 20:
+        ctx.error("food2-industrial", "the item tag plated_meals is missing or nearly empty (run gen_culinary2_kitchen.py)")
+    for ident in values:
+        if ident.startswith(MOD + ":") and ident.split(":")[1] in {f[0] for f in FEASTS}:
+            ctx.error("food2-industrial", "plated_meals lists the Feast block %s: eating from a Feast gives no plate" % ident)
+    pieces = read(JAVA2 + "industrial/IndustrialPieces.java")
+    java_ids = set(re.findall(r'Piece\("(\w+)"', pieces))
+    if java_ids != set(KITCHEN_DECOR2):
+        ctx.error("food2-industrial", "IndustrialPieces.java and KITCHEN_DECOR2 differ: %s (run gen_culinary2_kitchen.py)" % sorted(java_ids ^ set(KITCHEN_DECOR2)))
+    pick = set((ctx.load(RES / "data/minecraft/tags/block/mineable/pickaxe.json") or {}).get("values", []))
+    axe = set((ctx.load(RES / "data/minecraft/tags/block/mineable/axe.json") or {}).get("values", []))
+    for pid, spec in KITCHEN_DECOR2.items():
+        for rel, what in (("blockstates/%s.json" % pid, "blockstate"), ("models/item/%s.json" % pid, "item model"),
+                          ("models/block/culinary/decor/%s.json" % pid, "block model")):
+            if not (ASSETS / rel).exists():
+                ctx.error("food2-industrial", "%s has no %s" % (pid, what))
+        if not (DATA / "loot_table/blocks" / (pid + ".json")).exists():
+            ctx.error("food2-industrial", "%s has no loot table" % pid)
+        if not (DATA / "recipe/crafting/culinary2" / (pid + ".json")).exists():
+            ctx.error("food2-industrial", "%s has no crafting recipe" % pid)
+        if pid not in KITCHEN_DECOR_RECIPES2:
+            ctx.error("food2-industrial", "%s has no row in KITCHEN_DECOR_RECIPES2" % pid)
+        if "%s:%s" % (MOD, pid) not in (pick if spec[2] else axe):
+            ctx.error("food2-industrial", "%s is not in mineable/%s" % (pid, "pickaxe" if spec[2] else "axe"))
+        if "block.%s.%s" % (MOD, pid) not in lang:
+            ctx.error("food2-industrial", "lang name of %s is missing" % pid)
+    # the Dairy & Cannery Plant
+    mb = read("src/main/java/com/more_recipes/even_more_recipes/multiblocks/MultiblockDef.java")
+    if "DAIRY_CANNERY_PLANT" not in mb:
+        ctx.error("food2-industrial", "MultiblockDef has no DAIRY_CANNERY_PLANT")
+    if "dairy_plant_casing" not in read("src/main/java/com/more_recipes/even_more_recipes/multiblocks/GrandMultiblocks.java"):
+        ctx.error("food2-industrial", "GrandMultiblocks.WALL_IDS has no dairy_plant_casing")
+    files = list((DATA / "recipe/grand_multiblock/dairy_cannery_plant").glob("*.json"))
+    if len(files) < 5:
+        ctx.error("food2-industrial", "the Dairy & Cannery Plant has only %d bulk recipes (expected 5 or more)" % len(files))
+    for path in files:
+        if (ctx.load(path) or {}).get("machine") != "dairy_cannery_plant":
+            ctx.error("food2-industrial", "%s: machine must be dairy_cannery_plant" % path.name, file=str(path))
+    # the twins
+    twins = read("src/main/java/com/more_recipes/even_more_recipes/culinary/twins/CulinaryTwins.java")
+    for s in [x[0] for x in STATIONS2 if x[0] != "dishwasher"]:
+        if s.upper() not in twins:
+            ctx.error("food2-industrial", "CulinaryTwins.STATIONS has no %s twin" % s.upper())
+
+
 def run(ctx):
     check_java(ctx)
     check_assets(ctx)
@@ -453,6 +546,7 @@ def run(ctx):
     check_meat(ctx)
     check_world(ctx)
     check_dining(ctx)
+    check_industrial(ctx)
     check_spices(ctx)
 
 
