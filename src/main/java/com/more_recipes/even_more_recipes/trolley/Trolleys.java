@@ -27,7 +27,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -75,6 +78,11 @@ public final class Trolleys {
     public static final float BEARING_BONUS = 0.25f;
     /** Trolley Rack: cargo slots added. */
     public static final int RACK_SLOTS = 3;
+
+    /** Tanker Trolleys: tank size in mB (Bronze rail; Titanium rail; Steel rail, hot and cold fluids). */
+    public static final int TANKER_CAPACITY = 4000;
+    public static final int COMPRESSED_TANKER_CAPACITY = 16000;
+    public static final int INSULATED_TANKER_CAPACITY = 8000;
 
     /** Ticks a Signal Block keeps between two trolleys. */
     public static final int HEADWAY = 20;
@@ -159,6 +167,11 @@ public final class Trolleys {
     public static final DeferredBlock<TransshipmentDockBlock> DOCK = BLOCKS.registerBlock("transshipment_dock",
         TransshipmentDockBlock::new, props(MapColor.COLOR_ORANGE, SoundType.COPPER));
 
+    public static final DeferredBlock<FluidStationBlock> FLUID_STATION = BLOCKS.registerBlock("fluid_station",
+        props -> new FluidStationBlock(props, false), props(MapColor.COLOR_ORANGE, SoundType.COPPER));
+    public static final DeferredBlock<FluidStationBlock> ADDRESSED_FLUID_STATION = BLOCKS.registerBlock("addressed_fluid_station",
+        props -> new FluidStationBlock(props, true), props(MapColor.COLOR_ORANGE, SoundType.COPPER));
+
     public static final DeferredBlock<WaypointPostBlock> WAYPOINT =
         BLOCKS.registerBlock("waypoint_post", WaypointPostBlock::new, props(MapColor.COLOR_RED, SoundType.COPPER));
     public static final DeferredBlock<TimetableDepotBlock> TIMETABLE =
@@ -212,6 +225,8 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> TITANIUM_STATION_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_STATION);
     public static final DeferredItem<BlockItem> HANGAR_ITEM = ITEMS.registerSimpleBlockItem(HANGAR);
     public static final DeferredItem<BlockItem> DOCK_ITEM = ITEMS.registerSimpleBlockItem(DOCK);
+    public static final DeferredItem<BlockItem> FLUID_STATION_ITEM = ITEMS.registerSimpleBlockItem(FLUID_STATION);
+    public static final DeferredItem<BlockItem> ADDRESSED_FLUID_STATION_ITEM = ITEMS.registerSimpleBlockItem(ADDRESSED_FLUID_STATION);
     public static final DeferredItem<RouteCardItem> ROUTE_CARD = ITEMS.registerItem("route_card", RouteCardItem::new);
     public static final DeferredItem<TrolleyItem> TROLLEY =
         ITEMS.registerItem("trolley", props -> new TrolleyItem(props, FRONTIER_SLOTS));
@@ -225,6 +240,12 @@ public final class Trolleys {
         props -> new TrolleyItem(props, CRYOSTEEL_SLOTS, RailTier.CRYOSTEEL, 1.0f, TrolleyItem.Kind.GENERAL));
     public static final DeferredItem<TrolleyItem> HYPER_TROLLEY = ITEMS.registerItem("hyper_trolley",
         props -> new TrolleyItem(props, HYPER_SLOTS, RailTier.CRYOSTEEL, HYPER_FACTOR, TrolleyItem.Kind.GENERAL));
+    public static final DeferredItem<TankerTrolleyItem> TANKER_TROLLEY = ITEMS.registerItem("tanker_trolley",
+        props -> new TankerTrolleyItem(props, TankerKind.TANKER, RailTier.BRONZE));
+    public static final DeferredItem<TankerTrolleyItem> COMPRESSED_TANKER_TROLLEY = ITEMS.registerItem("compressed_tanker_trolley",
+        props -> new TankerTrolleyItem(props, TankerKind.COMPRESSED, RailTier.TITANIUM));
+    public static final DeferredItem<TankerTrolleyItem> INSULATED_TANKER_TROLLEY = ITEMS.registerItem("insulated_tanker_trolley",
+        props -> new TankerTrolleyItem(props, TankerKind.INSULATED, RailTier.STEEL));
 
     public static final DeferredItem<TrolleyUpgradeItem> BEARING_UPGRADE = ITEMS.registerItem("trolley_bearing",
         props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.BEARING));
@@ -238,6 +259,10 @@ public final class Trolleys {
         DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> UPGRADES =
         COMPONENTS.registerComponentType("trolley_upgrades", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** The fluid a Tanker Trolley carries (also its fluid-handler item capability's storage). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> TANK =
+        COMPONENTS.registerComponentType("trolley_tank", b -> b.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
 
     /** The stops of a Route Card, or the stops a trolley still has to visit. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RouteData>> ROUTE =
@@ -295,6 +320,10 @@ public final class Trolleys {
         BLOCK_ENTITY_TYPES.register("tier_loading_station", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TierStationBlockEntity(Trolleys.TIER_STATION_BE.get(), pos, state), BRONZE_STATION.get(),
             STEEL_STATION.get(), TITANIUM_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidStationBlockEntity>> FLUID_STATION_BE =
+        BLOCK_ENTITY_TYPES.register("fluid_station", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new FluidStationBlockEntity(Trolleys.FLUID_STATION_BE.get(), pos, state), FLUID_STATION.get(),
+            ADDRESSED_FLUID_STATION.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyHangarBlockEntity>> HANGAR_BE =
         BLOCK_ENTITY_TYPES.register("trolley_hangar", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TrolleyHangarBlockEntity(Trolleys.HANGAR_BE.get(), pos, state), HANGAR.get()).build(null));
@@ -329,10 +358,11 @@ public final class Trolleys {
         DisplaySource.BY_BLOCK.add(STATION.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ADDRESSED.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_STOP.get(), DISPLAY_SOURCE.get());
-        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK))
+        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK,
+            FLUID_STATION, ADDRESSED_FLUID_STATION))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
-            FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK))
+            FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK, FLUID_STATION, ADDRESSED_FLUID_STATION))
             DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
     }
@@ -345,12 +375,20 @@ public final class Trolleys {
             TrolleyDecor.GANTRY_SUPPORT_ITEM, TrolleyDecor.PLATFORM_CANOPY_ITEM, TrolleyDecor.STATION_SIGN_ITEM,
             TrolleyDecor.HANGING_LANTERN_ITEM, PAINTER_ITEM, SORTER_ITEM, COPIER_ITEM, BELL_ITEM, FILTERED_ITEM, DOCK_ITEM,
             BRONZE_STATION_ITEM, STEEL_STATION_ITEM, TITANIUM_STATION_ITEM, HANGAR_ITEM, FILL_DETECTOR_ITEM, OVERFLOW_SWITCH_ITEM, RATIO_SWITCH_ITEM, MERGE_GATE_ITEM, CARGO_DETECTOR_ITEM,
-            LINE_MONITOR_ITEM);
+            LINE_MONITOR_ITEM, TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FLUID_STATION_ITEM,
+            ADDRESSED_FLUID_STATION_ITEM);
     }
 
     /** Every trolley kind (the client tints them with the trolley's paint). */
-    public static List<DeferredItem<TrolleyItem>> trolleyItems() {
-        return List.of(TROLLEY, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY);
+    public static List<DeferredItem<? extends TrolleyItem>> trolleyItems() {
+        return List.of(TROLLEY, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
+            TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY);
+    }
+
+    /** The Tanker Trolleys are fluid-handler items (Create's spouts, drains and pipes can fill and empty them). */
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> TankerTrolleyItem.handler(stack),
+            TANKER_TROLLEY.get(), COMPRESSED_TANKER_TROLLEY.get(), INSULATED_TANKER_TROLLEY.get());
     }
 
     /**

@@ -1,11 +1,14 @@
 package com.more_recipes.even_more_recipes.trolley.client;
 
+import com.more_recipes.even_more_recipes.trolley.TankerTrolleyItem;
 import com.more_recipes.even_more_recipes.trolley.Trolleys;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 /**
@@ -21,8 +24,18 @@ public final class TrolleyClient {
     }
 
     private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        Item[] trolleys = Trolleys.trolleyItems().stream().map(h -> (Item) h.get()).toArray(Item[]::new);
+        Item[] trolleys = Trolleys.trolleyItems().stream().filter(h -> !(h.get() instanceof TankerTrolleyItem))
+            .map(h -> (Item) h.get()).toArray(Item[]::new);
         event.register((stack, tintIndex) -> tintIndex == 0 ? 0xFF000000 | DyedItemColor.getOrDefault(stack, 0xFFFFFF) : 0xFFFFFFFF,
             trolleys);
+        // Tanker Trolleys: tint index 1 is the tank window, drawn in the colour of the fluid inside (dark grey when empty).
+        event.register((stack, tintIndex) -> {
+            if (tintIndex == 0)
+                return 0xFF000000 | DyedItemColor.getOrDefault(stack, 0xFFFFFF);
+            if (tintIndex != 1)
+                return 0xFFFFFFFF;
+            FluidStack fluid = TankerTrolleyItem.fluid(stack);
+            return fluid.isEmpty() ? 0xFF3A3F46 : IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid) | 0xFF000000;
+        }, Trolleys.TANKER_TROLLEY.get(), Trolleys.COMPRESSED_TANKER_TROLLEY.get(), Trolleys.INSULATED_TANKER_TROLLEY.get());
     }
 }

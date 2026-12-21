@@ -918,6 +918,7 @@ public class CreateEvenMoreRecipes {
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         for (FluidSet set : FluidSet.all())
             set.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.trolley.Trolleys.registerCapabilities(event);
         CompressedSpoutBlockEntity.registerCapabilities(event, COMPRESSED_SPOUT_BE.get());
         CompressedItemDrainBlockEntity.registerCapabilities(event, COMPRESSED_ITEM_DRAIN_BE.get());
         CompressedMillstoneBlockEntity.registerCapabilities(event, COMPRESSED_MILLSTONE_BE.get());

@@ -12,7 +12,7 @@ import net.minecraft.network.chat.MutableComponent;
 /**
  * What a Display Link shows for a Trolley Detector, Cargo Detector or Merge Gate (trolleys counted, the last address and how many items it carried),
  * for a Line Monitor (trolleys in flight against the limit, arrivals per minute)
- * or for a station (stacks moved; an Addressed Station or Package Stop adds the last address it unloaded).
+ * or for a station (stacks moved, a Fluid Station: mB moved; an Addressed Station or Package Stop adds the last address it unloaded).
  */
 public class TrolleyDisplaySource extends DisplaySource {
 
@@ -41,6 +41,8 @@ public class TrolleyDisplaySource extends DisplaySource {
                 return List.of(count, last);
             return List.of(count, last, Component.translatable("createevenmorerecipes.trolley.control.items", control.lastItems()));
         }
+        if (context.getSourceBlockEntity() instanceof FluidStationBlockEntity fluidStation)
+            return List.of(Component.translatable("createevenmorerecipes.trolley.fluid_station.moved", fluidStation.itemsMoved()));
         if (context.getSourceBlockEntity() instanceof LoadingStationBlockEntity station) {
             MutableComponent moved = Component.translatable("createevenmorerecipes.trolley.station.moved", station.itemsMoved());
             if (stats.maxRows() < 2 || !(station instanceof AddressedStationBlockEntity addressed) || addressed.lastAddress().isEmpty())

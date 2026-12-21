@@ -2,6 +2,7 @@
   "values": [
     "createevenmorerecipes:acid_etcher",
     "createevenmorerecipes:address_relabeler",
+    "createevenmorerecipes:addressed_fluid_station",
     "createevenmorerecipes:addressed_station",
     "createevenmorerecipes:advanced_display_link",
     "createevenmorerecipes:advanced_mechanical_arm",
@@ -1446,6 +1447,7 @@
     "createevenmorerecipes:fluid_packager",
     "createevenmorerecipes:fluid_production_port",
     "createevenmorerecipes:fluid_router",
+    "createevenmorerecipes:fluid_station",
     "createevenmorerecipes:flywheel_accumulator",
     "createevenmorerecipes:foam_sprayer",
     "createevenmorerecipes:food_factory_casing",
