@@ -22,6 +22,10 @@ public final class TrolleyPonderTags {
         "trolley", "express_trolley", "cargo_crate_trolley", "compressed_trolley", "trolley_depot", "drive_wheel",
         "loading_station", "addressed_station", "package_stop", "trolley_buffer",
         "rail_switch", "signal_block", "rail_booster", "rail_brake", "trolley_detector", "sorting_yard",
+        "trolley_bearing", "trolley_rack", "trolley_lock", "trolley_painter", "trolley_display_stand", "colour_sorter", "cryosteel_trolley", "hyper_trolley",
+        "route_card", "timetable_depot", "waypoint_post", "route_copier", "station_bell", "rail_call_button",
+        "overflow_switch", "ratio_switch", "merge_gate", "fill_detector", "cargo_detector", "line_monitor",
+        "tanker_trolley", "compressed_tanker_trolley", "insulated_tanker_trolley", "fluid_station", "addressed_fluid_station", "fluid_detector",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
@@ -29,7 +33,7 @@ public final class TrolleyPonderTags {
             .addToIndex()
             .item(BuiltInRegistries.ITEM.get(KineticPonder.id("trolley")), true, false)
             .title("Overhead Trolleys")
-            .description("Ceiling rails, trolleys, stations, switches and signals for moving items and packages")
+            .description("Ceiling rails, trolleys, stations, switches, signals, routes and tankers for moving items, packages and fluids")
             .register();
 
         var tag = helper.addToTag(TROLLEYS);

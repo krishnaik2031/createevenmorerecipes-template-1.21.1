@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.booster.BoosterFluids;
 import com.more_recipes.even_more_recipes.fluids2.Fluids2;
 import com.more_recipes.even_more_recipes.fluids3.Fluids3;
 import com.more_recipes.even_more_recipes.fluids4.Fluids4;
@@ -43,7 +44,11 @@ public final class MaintenanceJEI {
         Map.entry("kit", List.of("maintenance_kit")),
         Map.entry("tablet", List.of("maintenance_tablet")),
         Map.entry("service_bay", List.of("service_bay", "compressed_service_bay")),
-        Map.entry("service_gauge", List.of("service_gauge")));
+        Map.entry("service_gauge", List.of("service_gauge")),
+        // Booster Fluids: Hyper (chat 1), chat 3
+        Map.entry("hyper", List.of("booster_injector", "compressed_booster_injector")),
+        Map.entry("afterburner", List.of("afterburner")),
+        Map.entry("booster_cell", List.of("booster_cell")));
 
     private MaintenanceJEI() {}
 
@@ -70,6 +75,14 @@ public final class MaintenanceJEI {
         fluid(registration, Fluids4.LIQUID_ARGON.source().get(), "cutting");
         fluid(registration, Fluids2.HYDROGEN_PEROXIDE.source().get(), "catalysis");
         fluid(registration, Fluids3.FLUOROSULFURIC_ACID.source().get(), "catalysis");
+        fluid(registration, Fluids2.LIQUID_HELIUM.source().get(), "hyper");
+        fluid(registration, BoosterFluids.SUPERFLUID_COOLANT.source().get(), "hyper");
+        // chat 3: burst and nature fluids
+        fluid(registration, Fluids2.ROCKET_KEROSENE.source().get(), "afterburner");
+        fluid(registration, Fluids2.HYPERGOLIC_FUEL.source().get(), "afterburner");
+        fluid(registration, Fluids3.OZONE.source().get(), "ozone", "fuel");
+        fluid(registration, Fluids2.LIQUID_EXPERIENCE.source().get(), "bloom");
+        fluid(registration, Fluids2.LIQUID_LIGHT.source().get(), "bloom");
     }
 
     private static void fluid(IRecipeRegistration registration, OreProcessing.Slurry slurry, String... pages) {

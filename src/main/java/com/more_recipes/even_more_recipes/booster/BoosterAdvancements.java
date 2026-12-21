@@ -36,6 +36,16 @@ public final class BoosterAdvancements {
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> SHIELD =
         TRIGGERS.register("booster_shield", PlayerTrigger::new);
 
+    /** {@code booster/afterburner}: an Afterburner fired a burst into a machine. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> AFTERBURNER =
+        TRIGGERS.register("booster_afterburner", PlayerTrigger::new);
+    /** {@code booster/ozone}: Ozone reached a heater (Oxygen Lance or Injector). */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> OZONE =
+        TRIGGERS.register("booster_ozone", PlayerTrigger::new);
+    /** {@code booster/bloom}: Liquid Experience or Liquid Light boosted a farming machine. */
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> BLOOM =
+        TRIGGERS.register("booster_bloom", PlayerTrigger::new);
+
     /** Awards the advancement of a signature grade that a Booster Injector has just given a machine. */
     public static void granted(ServerPlayer player, BuffGrade grade) {
         if (grade.channel() == BuffChannel.HYPER)
@@ -46,6 +56,10 @@ public final class BoosterAdvancements {
             CATALYSIS.get().trigger(player);
         else if (grade == BuffGrades.LIQUID_ARGON)
             SHIELD.get().trigger(player);
+        else if (grade == BuffGrades.OZONE)
+            OZONE.get().trigger(player);
+        else if (grade == BuffGrades.LIQUID_LIGHT || grade == BuffGrades.LIQUID_EXPERIENCE)
+            BLOOM.get().trigger(player);
     }
 
     static void register(IEventBus modEventBus) {

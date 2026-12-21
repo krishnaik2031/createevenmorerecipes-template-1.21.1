@@ -116,7 +116,7 @@ public final class TrolleyScenes {
             .placeNearTarget()
             .colored(PonderPalette.RED)
             .pointAt(util.vector().topOf(4, 3, 2))
-            .text("Rails come in five tiers, Frontier to Blazesteel: top speed 1, 1.5, 2, 3 and 4 blocks per tick, and 8 to 32 trolleys per line. The slowest rail on a route sets its speed, and heavier trolleys need a better rail.");
+            .text("Rails come in tiers, Frontier, Bronze, Steel, Titanium, Blazesteel and Cryosteel: top speed 1, 1.5, 2, 3, 4 and 5 blocks per tick, and 8, 12, 16, 24, 32 and 40 trolleys per line (the Compressed rail: speed 3, 48 trolleys). The slowest rail on a route sets its speed, and heavier trolleys need a better rail.");
         scene.idle(140);
     }
 
