@@ -112,7 +112,7 @@ public abstract class ChemKineticBlockEntity extends KineticBlockEntity implemen
                 markDirty();
             }
         }
-        float rate = Math.abs(getSpeed()) / BASE_RPM * speedFactor * rateFactor();
+        float rate = Math.abs(getSpeed()) / BASE_RPM * speedFactor * rateFactor() * com.more_recipes.even_more_recipes.maintenance.MachineBuffs.speedFactor(this);
         core.tick(level, rate, heat, 1, forcedState());
         if (dirty && level.getGameTime() % 5 == 0) {
             dirty = false;

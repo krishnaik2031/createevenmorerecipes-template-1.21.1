@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.deepfreeze.ColdNetwork;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.industry.IndustryFluids;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -14,7 +15,6 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -69,20 +69,8 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
     /** What the plate is doing, for goggles. */
     public enum Status { IDLE, WORKING, OUTPUT_FULL }
 
-    public final FluidTank input = new FluidTank(CAPACITY, stack -> coolingOf(stack) != null) {
-        @Override
-        protected void onContentsChanged() {
-            changed = true;
-            setChanged();
-        }
-    };
-    public final FluidTank output = new FluidTank(CAPACITY) {
-        @Override
-        protected void onContentsChanged() {
-            changed = true;
-            setChanged();
-        }
-    };
+    public final FluidTank input;
+    public final FluidTank output;
     private final IFluidHandler handler = new Handler();
 
     private boolean changed = true;
@@ -92,7 +80,26 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
     private Status status = Status.IDLE;
 
     public ColdPlateBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        this(type, pos, state, CAPACITY);
+    }
+
+    /** {@code capacity}: mB of each tank (4000 for the Cold Plate, 16000 for the Compressed Cold Plate). */
+    public ColdPlateBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity) {
         super(type, pos, state);
+        input = new FluidTank(capacity, stack -> coolingOf(stack) != null) {
+            @Override
+            protected void onContentsChanged() {
+                changed = true;
+                setChanged();
+            }
+        };
+        output = new FluidTank(capacity) {
+            @Override
+            protected void onContentsChanged() {
+                changed = true;
+                setChanged();
+            }
+        };
     }
 
     @Override
@@ -156,16 +163,7 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
     private boolean demandedByNeighbour() {
         ColdLevel mine = fluidLevel();
-        if (mine == ColdLevel.NONE)
-            return false;
-        for (Direction side : Direction.values()) {
-            if (!(level.getBlockEntity(worldPosition.relative(side)) instanceof ColdDemander demander))
-                continue;
-            ColdLevel need = demander.coldDemand();
-            if (need != ColdLevel.NONE && mine.satisfies(need))
-                return true;
-        }
-        return false;
+        return mine != ColdLevel.NONE && ColdNetwork.demanded(level, worldPosition, mine);
     }
 
     private void setStatus(Status now) {
@@ -237,7 +235,7 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
         Component contents = tank.isEmpty()
             ? Component.translatable("createevenmorerecipes.cold_plate.empty").withStyle(ChatFormatting.DARK_GRAY)
             : Component.empty().append(tank.getFluid().getHoverName())
-                .append(" " + tank.getFluidAmount() + " / " + CAPACITY + " mB").withStyle(ChatFormatting.AQUA);
+                .append(" " + tank.getFluidAmount() + " / " + tank.getCapacity() + " mB").withStyle(ChatFormatting.AQUA);
         CreateLang.builder().add(Component.translatable(key, contents).withStyle(ChatFormatting.GRAY)).forGoggles(tooltip, 1);
     }
 
@@ -258,7 +256,7 @@ public class ColdPlateBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
         @Override
         public int getTankCapacity(int tank) {
-            return CAPACITY;
+            return input.getCapacity();
         }
 
         @Override

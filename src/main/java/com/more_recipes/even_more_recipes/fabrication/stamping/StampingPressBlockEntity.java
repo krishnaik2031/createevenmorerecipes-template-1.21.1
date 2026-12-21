@@ -65,7 +65,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * stroke, die and supply are shared. Overridable: {@link #laneCount()}, {@link #laneOffset(int)},
  * {@link #laneOf(TransportedItemStackHandlerBehaviour)}, {@link #findWork(int, ItemStack)}.
  */
-public class StampingPressBlockEntity extends KineticBlockEntity implements LubricatedMachine, CuttingMachine {
+public class StampingPressBlockEntity extends KineticBlockEntity implements LubricatedMachine, CuttingMachine, com.more_recipes.even_more_recipes.maintenance.HydraulicMachine {
 
     /** Ticks of one stroke at 1 tick per tick (the Mechanical Press's). */
     public static final int CYCLE = 240;
