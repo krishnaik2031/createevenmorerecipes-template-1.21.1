@@ -79,6 +79,8 @@ public final class BuffGrades {
     // Internal
     public static final BuffGrade COOLDOWN = add("cooldown", BuffChannel.COOLDOWN, 1, 0, 0, 0);
     public static final BuffGrade GOVERNOR = add("governor", BuffChannel.GOVERNOR, 1, 0, 0, 1.0f);
+    /** Booster Fluids chat 4: the Cryo Governor's grade (cap +1.5; value 1.5 only makes it outrank {@link #GOVERNOR}). */
+    public static final BuffGrade CRYO_GOVERNOR = add("cryo_governor", BuffChannel.GOVERNOR, 1.5f, 0, 0, 1.5f);
 
     /** Overdrive cooldown after a burst: 2 min, halved when Cooling is active as the charge is applied. */
     public static final int OVERDRIVE_COOLDOWN = 2_400;
