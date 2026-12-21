@@ -84,6 +84,13 @@ public final class PyroJEI {
         info(registration, PyroEngines.ROTARY_ENGINE_ITEM.toStack(), "rotary_engine");
         info(registration, PyroEngines.COGENERATION_UNIT_ITEM.toStack(), "cogeneration_unit");
         info(registration, PyroEngines.THROTTLE_VALVE_ITEM.toStack(), "throttle_valve");
+        info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.PELLET_BURNER_ITEM.toStack(), "pellet_burner");
+        info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.GAS_BURNER_ITEM.toStack(), "gas_burner");
+        info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.OIL_BURNER_ITEM.toStack(), "oil_burner");
+        info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.HEAT_CONDUIT_ITEM.toStack(), "heat_conduit");
+        info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.HEAT_VENT_ITEM.toStack(), "heat_vent");
+        info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.STORAGE_HEATER_ITEM.toStack(), "storage_heater");
+        info(registration, com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.BURNER_GAUGE_ITEM.toStack(), "burner_gauge");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {
