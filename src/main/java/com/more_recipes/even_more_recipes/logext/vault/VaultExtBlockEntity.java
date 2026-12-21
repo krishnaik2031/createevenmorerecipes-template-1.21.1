@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A Logistics Extension on a vault. It registers with the {@link VaultExt} of the multiblock's controller, so every
  * block of the multiblock shares it. Subclasses override the hooks they use.
  */
-public abstract class VaultExtBlockEntity extends LogExtBlockEntity {
+public abstract class VaultExtBlockEntity extends LogExtBlockEntity implements VaultExtPart {
 
     protected VaultExtBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state, LogExtKind.VAULT);

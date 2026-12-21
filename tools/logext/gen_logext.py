@@ -5,6 +5,9 @@ Chat 1 builds the framework and the vault extensions: Vault Stack I / II / III, 
 I / II / III and Vault Ledger (package `logext/`, holder `LogExt`). Chat 3 adds the Stock Link extensions (Link Filter, Reserve,
 Gate, Quota, Ledger, Address). Chat 2 adds the Vault Label, Void, Tidy, Ejector and
 Overflow and the Extension Copier item (an item: texture, model, recipe and lang only, no blockstate or loot).
+Chat 5 adds the Link Alarm, Gauge Guard and Readout Gauge plates, the Compressed Hub (a full cube with a `powered` state:
+`compressed_hub` and `compressed_hub_on` textures) and the eight Extension Rack decor blocks (`extension_rack_*`, cubes and
+one pillar; crafted from the casing, the others by stonecutting).
 
 Usage (repo root, needs Pillow):
 
@@ -76,7 +79,15 @@ BLOCKS = [
     ("gauge_output", "output", "Gauge Output", 0, BRASS),
     ("gauge_ledger", "gaugeledger", "Gauge Ledger", 0, LEDGER),
     ("gauge_priority", "priority", "Gauge Priority", 0, VOID),
+    ("link_alarm", "alarm", "Link Alarm", 0, ORANGE),
+    ("gauge_guard", "guard", "Gauge Guard", 0, SKY),
+    ("readout_gauge", "readout", "Extension Readout Gauge", 0, LEDGER),
 ]
+
+HUB = "compressed_hub"
+RACK = ["casing", "plating", "panel", "grate", "vent", "lamp", "pillar", "cabinet"]
+RACK_NAMES = {"casing": "Casing", "plating": "Plating", "panel": "Panel", "grate": "Grate", "vent": "Vent",
+              "lamp": "Lamp", "pillar": "Pillar", "cabinet": "Cabinet"}
 
 # Blocks whose state has `powered` (a LogExtLockBlock) but the same picture either way.
 POWERED_SAME = {"vault_tidy", "vault_ejector", "link_ledger", "gauge_ledger"}
@@ -114,6 +125,10 @@ SYMBOLS = {
     "output": ["....###.", "...###..", "..###...", ".######.", "...###..", "..###...", ".###....", ".##....."],
     "gaugeledger": ["#.######", "........", "#.######", "........", "#.####..", "........", "#.######", "........"],
     "priority": ["...##...", "..####..", ".##..##.", "#......#", "...##...", "..####..", ".##..##.", "#......#"],
+    "alarm": ["...##...", "..####..", ".######.", ".######.", ".######.", "########", "........", "...##..."],
+    "guard": ["########", "########", "##.##.##", "##.##.##", ".##..##.", "..####..", "...##...", "........"],
+    "readout": ["..####..", ".#....#.", "#......#", "#..##..#", "#.#.#..#", "#......#", ".######.", "........"],
+    "hub": ["#..##..#", "........", "#..##..#", "..####..", "..####..", "#..##..#", "........", "#..##..#"],
     "copier": ["..####..", ".#....#.", ".#.##.#.", ".#.##.#.", "########", "#......#", "#.####.#", "########"],
 }
 
@@ -162,6 +177,16 @@ def tag(t):
 # ---------------------------------------------------------------------------------------------------------------------
 # Assets
 # ---------------------------------------------------------------------------------------------------------------------
+
+def loot(bid):
+    write_json(DATA / MOD / ("loot_table/blocks/%s.json" % bid), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+                   "entries": [{"type": "minecraft:item", "name": "%s:%s" % (MOD, bid)}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+        "random_sequence": "%s:blocks/%s" % (MOD, bid),
+    })
+
 
 def write_assets():
     write_json(ASSETS / "models/block/logext/block.json", {
@@ -220,13 +245,40 @@ def write_assets():
             "parent": "minecraft:item/generated",
             "textures": {"layer0": "%s:block/logext/%s_front" % (MOD, bid)},
         })
-        write_json(DATA / MOD / ("loot_table/blocks/%s.json" % bid), {
-            "type": "minecraft:block",
-            "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
-                       "entries": [{"type": "minecraft:item", "name": "%s:%s" % (MOD, bid)}],
-                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
-            "random_sequence": "%s:blocks/%s" % (MOD, bid),
-        })
+        loot(bid)
+    # The Compressed Hub: a cube with a closed / open indicator (the same picture for both mode readings; powered is the input)
+    tex_dir = ASSETS / "textures/block/logext"
+    cube_texture("hub", STEEL, ICON).save(tex_dir / (HUB + ".png"))
+    cube_texture("hub", STEEL, ICON_ON).save(tex_dir / (HUB + "_on.png"))
+    for suffix in ("", "_on"):
+        write_json(ASSETS / ("models/block/logext/%s%s.json" % (HUB, suffix)), {
+            "parent": "minecraft:block/cube_all", "textures": {"all": "%s:block/logext/%s%s" % (MOD, HUB, suffix)}})
+    write_json(ASSETS / ("blockstates/%s.json" % HUB), {"variants": {
+        "powered=false": {"model": "%s:block/logext/%s" % (MOD, HUB)},
+        "powered=true": {"model": "%s:block/logext/%s_on" % (MOD, HUB)}}})
+    write_json(ASSETS / ("models/item/%s.json" % HUB), {"parent": "%s:block/logext/%s" % (MOD, HUB)})
+    loot(HUB)
+    # The Extension Rack decor
+    for name in RACK:
+        bid = "extension_rack_" + name
+        if name == "pillar":
+            rack_texture("pillar_side").save(tex_dir / (bid + "_side.png"))
+            rack_texture("pillar_end").save(tex_dir / (bid + "_end.png"))
+            write_json(ASSETS / ("models/block/logext/%s.json" % bid), {
+                "parent": "minecraft:block/cube_column",
+                "textures": {"end": "%s:block/logext/%s_end" % (MOD, bid), "side": "%s:block/logext/%s_side" % (MOD, bid)}})
+            write_json(ASSETS / ("blockstates/%s.json" % bid), {"variants": {
+                "axis=y": {"model": "%s:block/logext/%s" % (MOD, bid)},
+                "axis=z": {"model": "%s:block/logext/%s" % (MOD, bid), "x": 90},
+                "axis=x": {"model": "%s:block/logext/%s" % (MOD, bid), "x": 90, "y": 90}}})
+        else:
+            rack_texture(name).save(tex_dir / (bid + ".png"))
+            write_json(ASSETS / ("models/block/logext/%s.json" % bid), {
+                "parent": "minecraft:block/cube_all", "textures": {"all": "%s:block/logext/%s" % (MOD, bid)}})
+            write_json(ASSETS / ("blockstates/%s.json" % bid), {"variants": {
+                "": {"model": "%s:block/logext/%s" % (MOD, bid)}}})
+        write_json(ASSETS / ("models/item/%s.json" % bid), {"parent": "%s:block/logext/%s" % (MOD, bid)})
+        loot(bid)
     # The Extension Copier item
     copier_frame = BRASS
     texture("copier", 0, copier_frame).save(ASSETS / ("textures/item/%s.png" % COPIER))
@@ -234,6 +286,113 @@ def write_assets():
         "parent": "minecraft:item/generated",
         "textures": {"layer0": "%s:item/%s" % (MOD, COPIER)},
     })
+
+
+def cube_texture(symbol, frame, icon):
+    """A full-face cube texture: a framed panel (like the plates) with a bigger symbol."""
+    img = texture(symbol, 0, frame, icon)
+    px = img.load()
+    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14), (7, 1), (8, 1), (7, 14), (8, 14), (1, 7), (1, 8), (14, 7), (14, 8)):
+        px[x, y] = frame[2] + (255,)
+    return img
+
+
+def rack_texture(kind):
+    """The Extension Rack decor textures: logistics-blue sheet metal with a different pattern each."""
+    base, mid, light, dark = SKY[1], SKY[2], SKY[3], SKY[0]
+    img = Image.new("RGBA", (16, 16), base + (255,))
+    px = img.load()
+
+    def put(x, y, c):
+        px[x, y] = c + (255,)
+
+    def frame(inner):
+        for i in range(16):
+            for c in (0, 15):
+                put(i, c, dark)
+                put(c, i, dark)
+        for i in range(1, 15):
+            put(i, 1, light)
+            put(1, i, light)
+            put(i, 14, mid if inner else dark)
+            put(14, i, mid if inner else dark)
+
+    if kind == "casing":
+        frame(True)
+        for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+            put(x, y, light)
+            put(x + 1, y, dark)
+            put(x, y + 1, dark)
+    elif kind == "plating":
+        for y in range(16):
+            for x in range(16):
+                c = mid if y % 4 in (1, 2) else base
+                put(x, y, dark if y % 4 == 0 else c)
+        for y in range(1, 16, 4):
+            for x in range(16):
+                put(x, y, light)
+    elif kind == "panel":
+        frame(False)
+        for y in range(4, 12):
+            for x in range(4, 12):
+                put(x, y, dark if x in (4, 11) or y in (4, 11) else mid)
+    elif kind == "grate":
+        for y in range(16):
+            for x in range(16):
+                hole = x % 4 in (1, 2) and y % 4 in (1, 2)
+                put(x, y, (0x0c, 0x14, 0x1c) if hole else mid)
+        frame(False)
+    elif kind == "vent":
+        frame(True)
+        for y in range(3, 13, 2):
+            for x in range(3, 13):
+                put(x, y, (0x0c, 0x14, 0x1c))
+                put(x, y + 1, dark if y + 1 < 13 else base)
+    elif kind == "lamp":
+        for y in range(16):
+            for x in range(16):
+                put(x, y, (0xf4, 0xe6, 0x9c))
+        for i in range(16):
+            for c in (0, 15):
+                put(i, c, SKY[3])
+                put(c, i, SKY[3])
+        for i in range(1, 15):
+            for c in (1, 14):
+                put(i, c, (0xff, 0xf6, 0xc8))
+                put(c, i, (0xff, 0xf6, 0xc8))
+        for i in range(4, 12):
+            put(i, 8, (0xd8, 0xc0, 0x6a))
+            put(8, i, (0xd8, 0xc0, 0x6a))
+    elif kind == "pillar_side":
+        for y in range(16):
+            for x in range(16):
+                put(x, y, mid if x in (4, 5, 10, 11) else base)
+        for y in range(16):
+            for x in (0, 15):
+                put(x, y, dark)
+            for x in (3, 6, 9, 12):
+                put(x, y, dark)
+        for y in range(0, 16, 5):
+            for x in range(16):
+                put(x, y, light)
+    elif kind == "pillar_end":
+        frame(False)
+        for y in range(16):
+            for x in range(16):
+                d = (x - 7.5) ** 2 + (y - 7.5) ** 2
+                if 14 <= d <= 30:
+                    put(x, y, light if d < 22 else dark)
+                elif d < 14:
+                    put(x, y, mid)
+    elif kind == "cabinet":
+        frame(True)
+        for y0 in (3, 9):
+            for y in range(y0, y0 + 4):
+                for x in range(3, 13):
+                    put(x, y, dark if y in (y0, y0 + 3) or x in (3, 12) else mid)
+            for x in (6, 7, 8, 9):
+                put(x, y0 + 2, light)
+    return img
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -285,6 +444,35 @@ def write_recipes():
     shapeless("gauge_ledger", [mech, casing, item("minecraft:comparator"), item("minecraft:book")], "redstone")
     shapeless("gauge_priority", [mech, casing, item("create:precision_mechanism"), item("minecraft:gold_ingot")])
     shapeless(COPIER, [mech, item("create:brass_sheet"), item("create:clipboard")])
+    # Chat 5. The Hub is the only recipe here with a Thermal Mechanism (and, through the gated Steel plates, the Steel gate).
+    shapeless("link_alarm", [mech, casing, item("minecraft:bell"), item("minecraft:redstone")], "redstone")
+    shapeless("gauge_guard", [mech, casing, item("minecraft:shield"), item("minecraft:barrel")])
+    shapeless("readout_gauge", [mech, casing, item("minecraft:comparator"), item("minecraft:spyglass")], "redstone")
+    shapeless(HUB, [item("%s:thermal_mechanism" % MOD), mech, casing, steel, steel, item("minecraft:comparator")], "redstone")
+    # Extension Rack: the casing is crafted, every other piece is cut from it (1:1, and back to the casing).
+    write_json(folder / "extension_rack_casing.json", {
+        "type": "minecraft:crafting_shapeless", "category": "building",
+        "ingredients": [casing, item("minecraft:iron_ingot")],
+        "result": {"id": "%s:extension_rack_casing" % MOD, "count": 2},
+    })
+    write_json(folder / "extension_rack_lamp.json", {
+        "type": "minecraft:crafting_shapeless", "category": "building",
+        "ingredients": [own("extension_rack_casing"), item("minecraft:glowstone_dust")],
+        "result": {"id": "%s:extension_rack_lamp" % MOD, "count": 1},
+    })
+    cut = DATA / MOD / "recipe/stonecutting/logext"
+    for name in RACK:
+        if name in ("casing", "lamp"):
+            continue
+        write_json(cut / ("extension_rack_%s.json" % name), {
+            "type": "minecraft:stonecutting", "ingredient": own("extension_rack_casing"),
+            "result": {"id": "%s:extension_rack_%s" % (MOD, name), "count": 1}})
+    for name in RACK:
+        if name == "casing":
+            continue
+        write_json(cut / ("extension_rack_casing_from_%s.json" % name), {
+            "type": "minecraft:stonecutting", "ingredient": own("extension_rack_" + name),
+            "result": {"id": "%s:extension_rack_casing" % MOD, "count": 1}})
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -309,7 +497,7 @@ def write_advancements():
         data["requirements"] = [["has_item"]]
         write_json(folder / ("%s.json" % name), data)
 
-    allitems = ["%s:%s" % (MOD, b[0]) for b in BLOCKS] + ["%s:%s" % (MOD, COPIER)]
+    allitems = ["%s:%s" % (MOD, b[0]) for b in BLOCKS] + ["%s:%s" % (MOD, COPIER), "%s:%s" % (MOD, HUB)]
     adv("root", "%s:vault_stack_i" % MOD, None, allitems, background="minecraft:textures/block/terracotta.png")
     adv("stack", "%s:vault_stack_iii" % MOD, "root", ["%s:vault_stack_iii" % MOD], frame="goal")
     adv("lock", "%s:vault_lock" % MOD, "root", ["%s:vault_lock" % MOD])
@@ -329,6 +517,11 @@ def write_advancements():
     adv("orderbook", "%s:gauge_ledger" % MOD, "root", ["%s:gauge_ledger" % MOD])
     adv("priority", "%s:gauge_priority" % MOD, "root", ["%s:gauge_priority" % MOD], frame="goal")
     adv("copier", "%s:%s" % (MOD, COPIER), "root", ["%s:%s" % (MOD, COPIER)], frame="goal")
+    adv("alarm", "%s:link_alarm" % MOD, "root", ["%s:link_alarm" % MOD])
+    adv("guard", "%s:gauge_guard" % MOD, "root", ["%s:gauge_guard" % MOD])
+    adv("readout", "%s:readout_gauge" % MOD, "root", ["%s:readout_gauge" % MOD])
+    adv("hub", "%s:%s" % (MOD, HUB), "root", ["%s:%s" % (MOD, HUB)], frame="goal")
+    adv("rack", "%s:extension_rack_casing" % MOD, "root", ["%s:extension_rack_%s" % (MOD, n) for n in RACK])
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -336,7 +529,7 @@ def write_advancements():
 # ---------------------------------------------------------------------------------------------------------------------
 
 def write_tags():
-    ids = ["%s:%s" % (MOD, b[0]) for b in BLOCKS]
+    ids = ["%s:%s" % (MOD, b[0]) for b in BLOCKS] + ["%s:%s" % (MOD, HUB)] + ["%s:extension_rack_%s" % (MOD, n) for n in RACK]
     subprocess.run([sys.executable, str(ROOT / "tools/tag_add.py"), "mineable/pickaxe"] + ids, check=True,
                    stdout=subprocess.DEVNULL)
 
@@ -430,7 +623,7 @@ TEXTS = {
     "output": ("Bolts onto a _Factory Gauge_ and gives out a _redstone signal_ for its state.",
                "%s",
                "Choose on the plate: _Satisfied_ (every panel has its target in stock), _Short_ (a panel is missing items and nothing on "
-               "its way covers it) or _Requesting_ (a delivery is on its way). Gives 15 on every side while true and to a comparator; "
+               "its way covers it) or _Requesting_ (a delivery is on its way). Gives 15 on every side but the one against the gauge (so it never pauses its own gauge) and to a comparator; "
                "looks twice a second."),
     "gaugeledger": ("Bolts onto a _Factory Gauge_ and keeps score of its _requests_: a count per item and a comparator signal.",
                     "%s",
@@ -442,9 +635,34 @@ TEXTS = {
                  "Priority _1_ to _10_ (scroll on the plate, default 5; a gauge without one is 0). While the gauge is short and nothing on its "
                  "way covers it, the inputs of one request are held back from every gauge of lower priority on the same network. A restocker "
                  "holds back what it is missing. Equal priorities do not hold back from each other."),
+    "alarm": ("Bolts onto a _Stock Link_ and gives a _redstone signal_ while the stock of a chosen item runs low.",
+              "A Stock Link, Priority Link or Reserve Link (so also a Compressed Packager it sits on)",
+              "Two boxes on the plate: put an item or a filter in the ghost slot (a filter adds up everything it lets through) and scroll the "
+              "threshold, _16_ to _1024_ in steps of 16 (default 64). While the packager holds less than that, the plate gives 15 on every "
+              "side but the one against the link (a powered link would switch itself off) and to a comparator. It reads the packager's real stock once a second, before any Link Reserve or Link Quota. "
+              "An empty ghost slot gives no alarm."),
+    "guard": ("Bolts onto a _Factory Gauge_ and holds a panel's requests back while sending one would be pointless.",
+              "%s",
+              "A panel waits while the items it has already promised reach the limit on the plate (_16_ to _1024_, default 128), or, on a "
+              "restocker, while the inventory it fills has no room for its item. The other panels of the block carry on, and stock is "
+              "still checked. Each panel is judged every half second. Several Gauge Guards: any one can hold a panel."),
+    "readout": ("Bolts onto a _vault_, _Stock Link_ or _Factory Gauge_ and gives a _comparator signal_ for what it does.",
+                "Any vault, Stock Link or Factory Gauge",
+                "Vault: how full it is (a Vault Stack's bigger slots count). Stock Link: how many item kinds it offers right now, through its "
+                "Link Filter, Gate, Reserve and Quota (15 for 15 or more). Gauge: how many of its panels that have an item have it in stock, "
+                "as a share of 15. Read once a second; a Display Link shows the reading as text."),
 }
-for _f in ("gaugegate", "eco", "dial", "output", "gaugeledger", "priority"):
+for _f in ("gaugegate", "eco", "dial", "output", "gaugeledger", "priority", "guard"):
     TEXTS[_f] = (TEXTS[_f][0], TEXTS[_f][1] % GAUGE_WHERE, TEXTS[_f][2])
+
+
+HUB_TEXT = ("Serves up to _5_ hosts touching it, of any kind, and shuts them all with one redstone signal.",
+            "A vault, a Stock Link or a Factory Gauge on up to five of its sides",
+            "While shut, vaults give nothing out (like a Vault Lock), Stock Links offer and send nothing (like a Link Gate) and Factory "
+            "Gauges send no requests (like a Gauge Gate). Scroll on the Hub to shut it while it has a signal or while it has none. "
+            "The comparator gives 3 for every host served; goggles list them.",
+            "Compressed",
+            "One Hub replaces up to five plates, but it only shuts and opens: filters, quotas and the other plates still need their own block.")
 
 COPIER_TEXT = ("Copies the _ghost filter settings_ of a Logistics Extension and pastes them onto others.",
                "Right-click an extension to copy it, another to paste. Sneak-click an extension to copy again, sneak-click in "
@@ -475,12 +693,40 @@ def write_lang():
         if family == "magnet":
             lang[k + ".tooltip.condition2"] = "Sable"
             lang[k + ".tooltip.behaviour2"] = "Works on a Sable sub-level too: the search follows the moving vault."
+    hub_key = "block.%s.%s" % (MOD, HUB)
+    lang[hub_key] = "Compressed Hub"
+    lang[hub_key + ".tooltip.summary"] = HUB_TEXT[0]
+    lang[hub_key + ".tooltip.condition1"] = HUB_TEXT[1]
+    lang[hub_key + ".tooltip.behaviour1"] = HUB_TEXT[2]
+    lang[hub_key + ".tooltip.condition2"] = HUB_TEXT[3]
+    lang[hub_key + ".tooltip.behaviour2"] = HUB_TEXT[4]
+    for name in RACK:
+        lang["block.%s.extension_rack_%s" % (MOD, name)] = "Extension Rack " + RACK_NAMES[name]
     lang.update({
         "createevenmorerecipes.logext.on": "On: %s",
         "createevenmorerecipes.logext.not_attached": "Not attached: needs %s",
         "createevenmorerecipes.logext.host.vault": "a vault (any metal, any block of the multiblock)",
         "createevenmorerecipes.logext.host.link": "a Stock Link",
         "createevenmorerecipes.logext.host.gauge": "a Factory Gauge",
+        "createevenmorerecipes.logext.host.any": "a vault, a Stock Link or a Factory Gauge",
+        "createevenmorerecipes.logext.alarm.label": "Alarm below",
+        "createevenmorerecipes.logext.alarm.choose": "Choose an item to watch",
+        "createevenmorerecipes.logext.alarm.low": "%s: only %s in stock, alarm below %s",
+        "createevenmorerecipes.logext.alarm.ok": "%s: %s in stock (alarm below %s)",
+        "createevenmorerecipes.logext.guard.label": "Hold at promised items",
+        "createevenmorerecipes.logext.guard.clear": "Not holding anything (limit %s promised)",
+        "createevenmorerecipes.logext.guard.holding": "Holding: %s panels with too many promised, %s with a full target (limit %s)",
+        "createevenmorerecipes.logext.readout.vault": "Vault %s%% full: signal %s",
+        "createevenmorerecipes.logext.readout.link": "Offers %s item kinds: signal %s",
+        "createevenmorerecipes.logext.readout.gauge": "%s of %s panels satisfied: signal %s",
+        "createevenmorerecipes.logext.readout.none": "Nothing to read",
+        "createevenmorerecipes.logext.hub.label": "Shut while",
+        "createevenmorerecipes.logext.hub.mode.shut_on_signal": "Powered",
+        "createevenmorerecipes.logext.hub.mode.shut_without_signal": "Not powered",
+        "createevenmorerecipes.logext.hub.serving": "Serving %s of %s hosts",
+        "createevenmorerecipes.logext.hub.shut": "Shut: vaults locked, links closed, gauges paused",
+        "createevenmorerecipes.logext.hub.open": "Open",
+        "createevenmorerecipes.display_source.compressed_hub": "Compressed Hub",
         "createevenmorerecipes.logext.display.idle": "Not attached",
         "createevenmorerecipes.logext.display.on": "On: %s",
         "createevenmorerecipes.logext.stack.goggles": "Slots hold x%s as many items",
@@ -608,6 +854,16 @@ def write_lang():
             "The comparator gives 15 for 2 seconds after a request; a redstone signal turning on clears it.",
         "createevenmorerecipes.info.logext.gauge_priority": "A Gauge Priority gives the gauge a priority of 1 to 10 (default 5; plain gauges are 0). While it is short, the inputs of one request "
             "are held back from lower-priority gauges on the same network, so it requests first. Equal priorities share.",
+        "createevenmorerecipes.info.logext.link_alarm": "A Link Alarm gives a redstone signal while the Stock Link's packager holds less than a threshold of the chosen item "
+            "(ghost slot, an item or a filter; threshold 16 to 1024 by scrolling, default 64). It reads the real stock once a second, before any Reserve or Quota.",
+        "createevenmorerecipes.info.logext.gauge_guard": "A Gauge Guard holds a panel's requests back while the items it has promised reach a limit (16 to 1024, default 128) "
+            "or, on a restocker, while the inventory it fills is full for its item. The other panels carry on; stock is still checked.",
+        "createevenmorerecipes.info.logext.readout_gauge": "An Extension Readout Gauge gives a comparator signal for any host: how full a vault is, how many item kinds a Stock Link offers right now, "
+            "or how many of a gauge's panels have their item in stock (as a share of 15). Read once a second.",
+        "createevenmorerecipes.info.logext.compressed_hub": "A Compressed Hub touches up to five hosts, of any kind, and shuts them all together while it is powered (or, scrolled the other way, "
+            "while it is not): vaults give nothing out, Stock Links answer nothing, Factory Gauges send no requests. Its comparator gives 3 per host served.",
+        "createevenmorerecipes.info.logext.extension_rack": "Extension Rack blocks are decor in the logistics blue: casing, plating, panel, grate, vent, lamp, pillar and cabinet. "
+            "Craft the casing from a Brass Casing and an Iron Ingot, then cut the others from it at a Stonecutter (and back).",
         "createevenmorerecipes.info.logext.extension_copier": "The Extension Copier copies the ghost filter settings of a Logistics Extension and pastes them onto others. "
             "Right-click to copy or paste, sneak-click to copy again, sneak-click in the air to clear.",
         # Advancements
@@ -647,6 +903,16 @@ def write_lang():
         "advancements.createevenmorerecipes.logext.orderbook.description": "Build a Gauge Ledger and count what a Factory Gauge has asked for",
         "advancements.createevenmorerecipes.logext.priority.title": "First in Line",
         "advancements.createevenmorerecipes.logext.priority.description": "Build a Gauge Priority and let one gauge request before the others",
+        "advancements.createevenmorerecipes.logext.alarm.title": "Wake-Up Call",
+        "advancements.createevenmorerecipes.logext.alarm.description": "Build a Link Alarm and get a signal when a stock runs low",
+        "advancements.createevenmorerecipes.logext.guard.title": "Sensible Limits",
+        "advancements.createevenmorerecipes.logext.guard.description": "Build a Gauge Guard and stop a gauge over-ordering",
+        "advancements.createevenmorerecipes.logext.readout.title": "Reading the Room",
+        "advancements.createevenmorerecipes.logext.readout.description": "Build an Extension Readout Gauge and read any host with a comparator",
+        "advancements.createevenmorerecipes.logext.hub.title": "Grand Central",
+        "advancements.createevenmorerecipes.logext.hub.description": "Build a Compressed Hub and control a vault, a link and a gauge with one signal",
+        "advancements.createevenmorerecipes.logext.rack.title": "Server Room",
+        "advancements.createevenmorerecipes.logext.rack.description": "Collect every piece of the Extension Rack decor set",
         "advancements.createevenmorerecipes.logext.copier.title": "Copy That",
         "advancements.createevenmorerecipes.logext.copier.description": "Craft an Extension Copier and set up many plates at once",
     })
@@ -660,4 +926,4 @@ if __name__ == "__main__":
     write_advancements()
     write_tags()
     write_lang()
-    print("Logistics Extensions: %d blocks written" % len(BLOCKS))
+    print("Logistics Extensions: %d plates, the Hub and %d rack blocks written" % (len(BLOCKS), len(RACK)))

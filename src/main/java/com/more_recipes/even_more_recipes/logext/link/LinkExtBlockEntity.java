@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link LinkExt}; subclasses override the hooks they use. A packager answers through its links, so an extension also covers
  * a Compressed Packager the link sits on.
  */
-public abstract class LinkExtBlockEntity extends LogExtBlockEntity {
+public abstract class LinkExtBlockEntity extends LogExtBlockEntity implements LinkExtPart {
 
     protected LinkExtBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state, LogExtKind.LINK);

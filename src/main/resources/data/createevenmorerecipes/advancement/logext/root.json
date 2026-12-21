@@ -48,7 +48,11 @@
               "createevenmorerecipes:gauge_output",
               "createevenmorerecipes:gauge_ledger",
               "createevenmorerecipes:gauge_priority",
-              "createevenmorerecipes:extension_copier"
+              "createevenmorerecipes:link_alarm",
+              "createevenmorerecipes:gauge_guard",
+              "createevenmorerecipes:readout_gauge",
+              "createevenmorerecipes:extension_copier",
+              "createevenmorerecipes:compressed_hub"
             ]
           }
         ]

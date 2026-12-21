@@ -62,7 +62,7 @@ public class GaugePriorityBlockEntity extends GaugeExtBlockEntity {
     private static boolean wanting(FactoryPanelBehaviour panel, GaugeExt ext) {
         return !panel.getFilter().isEmpty() && panel.count > 0 && !panel.satisfied && !panel.promisedSatisfied
             && !panel.redstonePowered && !panel.waitingForNetwork && !panel.recipeAddress.isBlank()
-            && (ext == null || !ext.closed());
+            && (ext == null || !ext.closed(panel));
     }
 
     private List<GaugePriorities.Claim> claims() {
