@@ -5,6 +5,7 @@ Usage (repo root):
     python3 tools/token_audit.py [context|files|guides|sessions|batching|window|all] [-n N] [--sessions K]
     python3 tools/token_audit.py batching [--since ISO_DATETIME] [--before K] [--sessions K]
     python3 tools/token_audit.py window [--sessions K]
+    python3 tools/token_audit.py cost [--sessions K] [--saved LABEL:cached=2.4M,input=60k,output=8k ...]
 
     context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings
     files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
@@ -23,7 +24,12 @@ Usage (repo root):
               300), the `autoCompactWindow` set in settings (per model, else top-level, else the ~400k auto default), how
               many sessions came within 10% of it, what each candidate window (250k-450k) would touch and save (an upper
               bound: assumes a restart at ~80k), and a suggestion near p95. Read-only: never edits settings
-    all       everything (default; does not include batching, which sessions already summarises, nor window)
+    cost      what the last K transcripts (default 30) cost per token family at the rates in tools/token_prices.json:
+              cached input (cache reads), input (fresh + cache writes) and output, per model; per session and per request
+              averages (what turns "N requests saved" into tokens); the effective $/MTok of each family at your model mix.
+              `--saved LABEL:cached=..,input=..,output=..` (repeatable; k / M suffixes) converts estimated saved tokens into
+              dollars at those effective rates, one row per label. Read-only
+    all       everything (default; does not include batching, which sessions already summarises, nor window, nor cost)
 
 Token counts are estimates: bytes / 4 (code and JSON run closer to 3.5, prose to 4.5). Good enough to rank, not to bill.
 """
@@ -760,12 +766,139 @@ def audit_window(k):
             print(f"    verdict: window reached by {share}% of sessions: fine (p95 suggests about {fmt(sug)}); no change needed.")
 
 
+PRICES_FILE = ROOT / "tools" / "token_prices.json"
+FAMILIES = (("cached", "cached input"), ("input", "input"), ("output", "output"))
+
+
+def load_prices():
+    """(meta dict, {model: rate card}) from tools/token_prices.json; ({}, {}) when missing or broken."""
+    try:
+        j = json.loads(PRICES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+    return j, j.get("models", {})
+
+
+def request_cost(p, u):
+    """One request's usage dict -> ({family: tokens}, {family: USD}, fresh input tokens).
+    cached = cache reads; input = fresh input + cache writes (each at its own rate: 5-minute and 1-hour); output = output tokens."""
+    fresh, read, wtot = u.get("input_tokens", 0), u.get("cache_read_input_tokens", 0), u.get("cache_creation_input_tokens", 0)
+    cc = u.get("cache_creation") or {}
+    w5, w1 = cc.get("ephemeral_5m_input_tokens"), cc.get("ephemeral_1h_input_tokens")
+    w5, w1 = (wtot, 0) if w5 is None and w1 is None else (w5 or 0, w1 or 0)  # no split recorded: assume the 5-minute rate
+    out = u.get("output_tokens", 0)
+    c = p["long"] if p.get("long") and fresh + read + wtot > p.get("long_over", 0) else p
+    m = 1e6
+    return ({"cached": read, "input": fresh + w5 + w1, "output": out},
+            {"cached": read * c["cache_read"] / m, "input": (fresh * c["input"] + w5 * c["cache_write_5m"] + w1 * c["cache_write_1h"]) / m,
+             "output": out * c["output"] / m},
+            fresh)
+
+
+def usd(x):
+    return f"${x:,.2f}" if abs(x) >= 1 else f"${x:.3f}"
+
+
+def parse_tokens(s):
+    m = re.fullmatch(r"\s*([0-9]*\.?[0-9]+)\s*([kKmM]?)\s*", s)
+    if not m:
+        raise ValueError(f"bad token count {s!r} (use 500000, 500k or 2.4M)")
+    return float(m.group(1)) * {"": 1, "k": 1e3, "m": 1e6}[m.group(2).lower()]
+
+
+def audit_cost(k, saved):
+    section(f"COST BY TOKEN FAMILY (last {k} sessions, USD at first-party API rates)")
+    meta, prices = load_prices()
+    if not prices:
+        print(f"  {PRICES_FILE.relative_to(ROOT)} missing or unreadable: cannot price anything")
+        return
+    age = (date.today() - date.fromisoformat(meta["as_of"])).days if meta.get("as_of") else None
+    print(f"  Rates: {PRICES_FILE.relative_to(ROOT)}, as of {meta.get('as_of', '?')}" + (f" ({age} days old" + ("; REFRESH: prices may have changed)" if age > 90 else ")") if age is not None else ""))
+    d = project_memory_dir()
+    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)[:k]
+    if not files:
+        print("  no transcripts found at", d)
+        return
+    per = defaultdict(lambda: {"req": 0, "tok": Counter(), "usd": Counter(), "fresh": 0})
+    unpriced = Counter()
+    for f in files:
+        seen = set()
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                msg = o.get("message")
+                if o.get("type") != "assistant" or not isinstance(msg, dict) or not msg.get("usage"):
+                    continue
+                mid = msg.get("id")
+                if mid is not None and mid in seen:
+                    continue  # one request is one id (a transcript line per content block repeats the usage)
+                seen.add(mid)
+                m = str(msg.get("model", ""))
+                if not m.startswith("claude"):
+                    continue  # <synthetic> placeholders carry no usage worth pricing
+                if m not in prices:
+                    unpriced[m] += 1
+                    continue
+                tok, cost, fresh = request_cost(prices[m], msg["usage"])
+                e = per[m]
+                e["req"] += 1
+                e["fresh"] += fresh
+                e["tok"].update(tok)
+                e["usd"].update(cost)
+    if unpriced:
+        print("  NOT PRICED (add them to token_prices.json; left out of every number below): " + ", ".join(f"{m} x{n}" for m, n in unpriced.items()))
+    if not per:
+        print("  no priced requests in the sample")
+        return
+    tot_tok, tot_usd, reqs, fresh_all = Counter(), Counter(), 0, 0
+    print(f"\n  {'model':<20}{'requests':>9}   " + "   ".join(f"{lab:^17}" for _, lab in FAMILIES) + f"   {'total':>9}")
+    print(f"  {'':<20}{'':>9}   " + "   ".join(f"{'tokens':>8} {'USD':>8}" for _ in FAMILIES))
+    for m, e in sorted(per.items(), key=lambda kv: -sum(kv[1]["usd"].values())):
+        print(f"  {m:<20}{e['req']:>9}   " + "   ".join(f"{fmt(e['tok'][f]):>8} {usd(e['usd'][f]):>8}" for f, _ in FAMILIES) + f"   {usd(sum(e['usd'].values())):>9}")
+        tot_tok.update(e["tok"])
+        tot_usd.update(e["usd"])
+        reqs += e["req"]
+        fresh_all += e["fresh"]
+    print(f"  {'TOTAL':<20}{reqs:>9}   " + "   ".join(f"{fmt(tot_tok[f]):>8} {usd(tot_usd[f]):>8}" for f, _ in FAMILIES) + f"   {usd(sum(tot_usd.values())):>9}")
+    n = len(files)
+    print(f"\n  Per session ({n} sessions): {reqs // n} requests, " + ", ".join(f"{lab} {fmt(tot_tok[f] // n)} = {usd(tot_usd[f] / n)}" for f, lab in FAMILIES)
+          + f"; {usd(sum(tot_usd.values()) / n)} in all")
+    print("  Per request (average): " + ", ".join(f"{lab} {fmt(tot_tok[f] // max(reqs, 1))}" for f, lab in FAMILIES)
+          + f"  (input = {fmt(fresh_all // max(reqs, 1))} fresh + {fmt((tot_tok['input'] - fresh_all) // max(reqs, 1))} written to cache)")
+    rate = {f: (tot_usd[f] / tot_tok[f] * 1e6 if tot_tok[f] else 0.0) for f, _ in FAMILIES}
+    print("  Effective rate at this model mix, USD per million tokens: " + ", ".join(f"{lab} {rate[f]:.3f}" for f, lab in FAMILIES)
+          + "\n    (a saved token is worth this much; input blends fresh reads and cache writes at their own rates)")
+    print("  How the families move: a CLAUDE.md / memory / skill-description cut of S tokens = S input once (the cache write) + S x (requests per session - 1)"
+          " cached input; a tool result of R tokens avoided = R input + R x later requests cached input;"
+          " a request avoided = one average request's cached input + input + output (above), plus the output of its calls.")
+    if saved:
+        print("\n  Saved-token estimates converted at those rates:")
+        print(f"  {'label':<22}" + "   ".join(f"{lab:^17}" for _, lab in FAMILIES) + f"   {'total USD':>10}")
+        for item in saved:
+            label, _, body = item.partition(":")
+            if not body:
+                label, body = "saved", item
+            vals = {f: 0.0 for f, _ in FAMILIES}
+            for part in body.split(","):
+                key, _, v = part.partition("=")
+                key = {"cache": "cached", "cached": "cached", "input": "input", "in": "input", "output": "output", "out": "output"}.get(key.strip().lower())
+                if key is None or not v:
+                    raise SystemExit(f"bad --saved entry {item!r}: use LABEL:cached=2.4M,input=60k,output=8k")
+                vals[key] += parse_tokens(v)
+            total = sum(vals[f] * rate[f] / 1e6 for f, _ in FAMILIES)
+            print(f"  {label:<22}" + "   ".join(f"{fmt(int(vals[f])):>8} {usd(vals[f] * rate[f] / 1e6):>8}" for f, _ in FAMILIES) + f"   {usd(total):>10}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "batching", "window", "all"])
+    ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "batching", "window", "cost", "all"])
     ap.add_argument("-n", type=int, default=12, help="rows per list")
     ap.add_argument("--sessions", type=int, default=12, help="transcripts to scan (batching: cap on sessions after --since, default 200)")
     ap.add_argument("--since", help="batching: split moment, UTC ISO (default: when tools/ctx.py was added)")
+    ap.add_argument("--saved", nargs="+", metavar="LABEL:cached=N,input=N,output=N", help="cost: convert estimated saved tokens (k / M suffixes) into USD, one row per entry")
     ap.add_argument("--before", type=int, default=25, help="batching: baseline sessions before the split")
     a = ap.parse_args()
     if a.what in ("context", "all"):
@@ -780,6 +913,8 @@ def main():
         audit_batching(a.n, a.since, a.before, a.sessions if "--sessions" in sys.argv else 200)
     if a.what == "window":
         audit_window(a.sessions if "--sessions" in sys.argv else 300)
+    if a.what == "cost":
+        audit_cost(a.sessions if "--sessions" in sys.argv else 30, a.saved)
     return 0
 
 

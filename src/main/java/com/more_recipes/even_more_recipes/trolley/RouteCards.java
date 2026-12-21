@@ -23,7 +23,9 @@ public final class RouteCards {
         MutableComponent text = stop.kind().isEmpty() ? Component.literal("?") : Component.translatable(stop.kind());
         if (!stop.label().isEmpty())
             text.append(" \"" + stop.label() + "\"");
-        return text.append(" (" + stop.pos().getX() + ", " + stop.pos().getY() + ", " + stop.pos().getZ() + ")");
+        text.append(" (" + stop.pos().getX() + ", " + stop.pos().getY() + ", " + stop.pos().getZ() + ")");
+        Component condition = StopConditions.describe(stop);
+        return condition == null ? text : text.append(" - ").append(condition);
     }
 
     /**

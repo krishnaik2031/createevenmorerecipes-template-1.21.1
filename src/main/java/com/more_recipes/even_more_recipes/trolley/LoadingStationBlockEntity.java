@@ -43,6 +43,10 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     private int cooldown = INTERVAL;
     private int idle;
     protected long moved;
+    /** The condition of the stop the held trolley reached ({@link StopConditions}) and, for a wait, when it ends. */
+    private int condition;
+    private int conditionSeconds;
+    private long waitUntil;
     /** Client: what the goggles show. */
     private boolean clientHolds;
     private int clientCount;
@@ -149,7 +153,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         setChanged();
         if (held.isEmpty() && item.stack.getItem() instanceof TrolleyItem) {
             held = item.stack.copy();
-            Routes.arrived(held, worldPosition);
+            setCondition(Routes.arrived(held, worldPosition));
             idle = 0;
             cooldown = INTERVAL;
             landed();
@@ -158,6 +162,22 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
             // Cannot happen while reservations hold; kept so a trolley is never lost silently.
             dropFlight(item);
         }
+    }
+
+    private void setCondition(RouteData.Stop reached) {
+        condition = reached == null ? StopConditions.NONE : reached.cond();
+        conditionSeconds = reached == null ? 0 : reached.seconds();
+        waitUntil = condition == StopConditions.WAIT ? level.getGameTime() + conditionSeconds * 20L : 0;
+    }
+
+    /** Whether the stop condition of the held trolley lets it leave (a wait is a minimum; loaded / empty only apply to the matching mode). */
+    private boolean mayDepart() {
+        return switch (condition) {
+            case StopConditions.WAIT -> level.getGameTime() >= waitUntil;
+            case StopConditions.LOADED -> mode() != StationMode.LOAD || TrolleyItem.isFull(held);
+            case StopConditions.EMPTY -> mode() != StationMode.UNLOAD || TrolleyItem.isEmpty(held);
+            default -> true;
+        };
     }
 
     protected void notifyChange() {
@@ -250,8 +270,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
 
     /** Sends the held trolley on; waits (and retries later) when no destination takes it or the line cannot move it. */
     private void dispatch() {
+        if (!mayDepart())
+            return;
         if (launchTrolley(held, destination -> true)) {
             held = ItemStack.EMPTY;
+            condition = StopConditions.NONE;
             idle = 0;
             notifyChange();
         } else {
@@ -282,6 +305,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         tag.putLong("Moved", moved);
         if (!held.isEmpty())
             tag.put("Held", held.save(registries));
+        if (condition != StopConditions.NONE) {
+            tag.putInt("Cond", condition);
+            tag.putInt("CondSeconds", conditionSeconds);
+            tag.putLong("WaitUntil", waitUntil);
+        }
         if (clientPacket)
             tag.putInt("Count", held.isEmpty() ? 0 : TrolleyItem.count(held));
     }
@@ -291,6 +319,9 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         super.read(tag, registries, clientPacket);
         moved = tag.getLong("Moved");
         held = tag.contains("Held") ? ItemStack.parseOptional(registries, tag.getCompound("Held")) : ItemStack.EMPTY;
+        condition = held.isEmpty() ? StopConditions.NONE : tag.getInt("Cond");
+        conditionSeconds = tag.getInt("CondSeconds");
+        waitUntil = tag.getLong("WaitUntil");
         clientHolds = !held.isEmpty();
         clientCount = tag.getInt("Count");
     }
@@ -303,6 +334,9 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         tooltip.add(Component.literal("    ").append(clientHolds
             ? Component.translatable("createevenmorerecipes.trolley.station.holding", clientCount)
             : Component.translatable("createevenmorerecipes.trolley.station.waiting")).withStyle(ChatFormatting.GRAY));
+        if (clientHolds && condition != StopConditions.NONE)
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.station.condition",
+                StopConditions.describe(new RouteData.Stop(worldPosition, "", "", condition, conditionSeconds)))).withStyle(ChatFormatting.YELLOW));
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.station.moved",
             moved)).withStyle(ChatFormatting.GRAY));
         return true;
