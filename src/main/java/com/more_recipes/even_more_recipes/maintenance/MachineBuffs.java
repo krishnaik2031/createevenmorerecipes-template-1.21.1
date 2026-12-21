@@ -90,6 +90,11 @@ public final class MachineBuffs {
         return be instanceof CuttingMachine || be instanceof BlockBreakingKineticBlockEntity;
     }
 
+    /** Stroke machines Hydraulic Assist speeds up: Create's Mechanical Press and every {@link HydraulicMachine}. */
+    public static boolean isHydraulicMachine(@Nullable BlockEntity be) {
+        return be instanceof HydraulicMachine || be instanceof com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
+    }
+
     /** Any generator except the Creative Motor. */
     public static boolean isGenerator(@Nullable BlockEntity be) {
         return be instanceof GeneratingKineticBlockEntity && !(be instanceof CreativeMotorBlockEntity);
@@ -105,6 +110,8 @@ public final class MachineBuffs {
             case DAMPING -> Lubrications.isMachine(be) || isGenerator(be);
             case FUEL -> isHeater(be);
             case FERTILE -> be instanceof com.more_recipes.even_more_recipes.nature.farm.CropAreaBlockEntity;
+            case ASSIST -> isHydraulicMachine(be);
+            case CATALYSIS -> be instanceof ChemicalMachine;
         };
     }
 
@@ -209,6 +216,12 @@ public final class MachineBuffs {
         BuffGrade hyper = state.active(BuffChannel.HYPER, now);
         if (hyper != null)
             factor *= hyper.value();
+        BuffGrade assist = state.active(BuffChannel.ASSIST, now);
+        if (assist != null)
+            factor *= assist.value();
+        BuffGrade catalysis = state.active(BuffChannel.CATALYSIS, now);
+        if (catalysis != null)
+            factor *= catalysis.value();
         if (state.active(BuffChannel.DAMPING, now) != null)
             serviced++;
         if (state.active(BuffChannel.BYPRODUCT, now) != null)
@@ -738,6 +751,10 @@ public final class MachineBuffs {
             level.addParticle(ParticleTypes.REVERSE_PORTAL, x, y, z, 0, 0.03, 0);
         else if (state.active(BuffChannel.OVERDRIVE, now) != null)
             level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0, 0.02, 0);
+        else if (state.active(BuffChannel.CATALYSIS, now) != null)
+            level.addParticle(ParticleTypes.WITCH, x, y, z, 0, 0.02, 0);
+        else if (state.active(BuffChannel.ASSIST, now) != null)
+            level.addParticle(ParticleTypes.CRIT, x, y, z, 0, 0.02, 0);
         else if (servicedCount(be) >= SERVICED_CHANNELS)
             level.addParticle(ParticleTypes.END_ROD, x, pos.getY() + 1.05, z, 0, 0.01, 0);
         else if (state.active(BuffChannel.COOLING, now) != null)

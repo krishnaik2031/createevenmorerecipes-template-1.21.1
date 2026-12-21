@@ -152,6 +152,8 @@ public class MachineBuffsCategory extends CreateRecipeCategory<MachineBuffsCateg
                 MachineBuffs.time(BuffGrades.OVERDRIVE_COOLDOWN));
             case DAMPING -> Component.translatable(KEY + "generator", Lubrications.formatFactor(2 - grade.value()));
             case CUTTING -> Component.translatable(KEY + "cutting", Lubrications.formatFactor(MachineBuffs.CUTTING_SPEED));
+            case ASSIST -> Component.translatable(KEY + "assist");
+            case CATALYSIS -> Component.translatable(KEY + "catalysis");
             default -> grade.capBonus() > 0 ? Component.translatable("createevenmorerecipes.maintenance.cap_tooltip",
                 Lubrications.formatFactor(grade.capBonus())) : null;
         };

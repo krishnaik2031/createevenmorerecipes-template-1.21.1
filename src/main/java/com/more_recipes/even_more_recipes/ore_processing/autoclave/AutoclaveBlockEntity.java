@@ -59,7 +59,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * The Compressed Autoclave is the same class with the {@code compressed} flag: {@value CompressedMachine#SPEED_MULTIPLIER}x
  * faster, up to {@value #COMPRESSED_RUNS} runs per cycle, 8x the tank size, 8 input and 18 output slots.
  */
-public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander, LubricatedMachine {
+public class AutoclaveBlockEntity extends KineticBlockEntity implements CompressedMachine, HeatDemander, LubricatedMachine, com.more_recipes.even_more_recipes.maintenance.ChemicalMachine {
 
     public static final int MIN_RPM = 64;
     /** Stress per RPM (like Create's Mechanical Press); the compressed one multiplies it. */
