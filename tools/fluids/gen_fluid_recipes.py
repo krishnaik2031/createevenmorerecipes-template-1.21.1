@@ -311,10 +311,12 @@ def other_machines():
     # Spout
     processing("create:filling", "rubberised_canvas", it(m("waterproof_canvas")) + [fl(m("latex"), 100)],
                [ir(m("rubberised_canvas"))], None, None, "fluids")
-    # Wood Ash (it feeds the Lye Leacher): a Millstone grinds Charcoal, a Campfire burns logs down
-    put("milling", "wood_ash_from_charcoal", {"type": "create:milling", "ingredients": [{"item": "minecraft:charcoal"}],
-                                              "processing_time": 100,
-                                              "results": [ir(m("wood_ash"), 2), ir(m("wood_ash"), 1, 0.25)]}, "fluids")
+    # Wood Ash (it feeds the Lye Leacher): Crushing Wheels crush Charcoal, a Campfire burns logs down. NOT a Millstone: Create's own
+    # create:milling/charcoal (Black Dye) already takes Charcoal there, and two recipes on one input make the machine pick one at random
+    # (tools/check_recipe_conflicts.py).
+    put("crushing", "wood_ash_from_charcoal", {"type": "create:crushing", "ingredients": [{"item": "minecraft:charcoal"}],
+                                               "processing_time": 150,
+                                               "results": [ir(m("wood_ash"), 2), ir(m("wood_ash"), 1, 0.25)]}, "fluids")
     put("campfire_cooking", "wood_ash_from_logs", {"type": "minecraft:campfire_cooking", "category": "food",
                                                    "ingredient": {"tag": "minecraft:logs_that_burn"},
                                                    "result": {"id": m("wood_ash")}, "cookingtime": 600,

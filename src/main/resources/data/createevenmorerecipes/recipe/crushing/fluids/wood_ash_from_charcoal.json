@@ -1,11 +1,11 @@
 {
-  "type": "create:milling",
+  "type": "create:crushing",
   "ingredients": [
     {
       "item": "minecraft:charcoal"
     }
   ],
-  "processing_time": 100,
+  "processing_time": 150,
   "results": [
     {
       "id": "createevenmorerecipes:wood_ash",
