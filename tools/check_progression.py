@@ -41,6 +41,8 @@ YIELD_CAP = 10.0
 OWN_NATURAL_SOURCES = {
     # Culinary II chat 6: given back by eating a plated meal (Industrial.onEaten), not by a recipe
     MOD + ":dirty_plate",
+    # Pyro chat 1: caught by the Ash Pan from burning fuel (AshPanBlockEntity), not by a recipe
+    MOD + ":soot",
     # Worldgen / mining / oilworks
     MOD + ":tar_sand",
     MOD + ":oil_shale",

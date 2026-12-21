@@ -60,6 +60,8 @@ public final class FrontierClient {
         com.more_recipes.even_more_recipes.frontier2.client.Frontier2Client.init(modEventBus);
         // Trades update (trades/)
         com.more_recipes.even_more_recipes.trades.client.TradesClient.init(modEventBus);
+        // Pyro (pyro/)
+        com.more_recipes.even_more_recipes.pyro.client.PyroClient.init(modEventBus);
     }
 
     private static void registerFluids(RegisterClientExtensionsEvent event) {
