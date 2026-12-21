@@ -29,6 +29,11 @@ import net.neoforged.neoforge.items.IItemHandler;
  */
 public class MilkerBlockEntity extends CropAreaBlockEntity {
 
+    @Override
+    public boolean isAnimalMachine() {
+        return true;
+    }
+
     public static final int CAPACITY = 8000, PER_MILKING = 250, ANIMAL_COOLDOWN = 1200;
     private static final String KEY = "cemr_milked_until";
 
