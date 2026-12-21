@@ -111,7 +111,10 @@ public class TrolleyItem extends Item {
             trolley.remove(DataComponents.CONTAINER);
     }
 
+    /** Whether the trolley carries nothing (a Tanker Trolley: no fluid). */
     public static boolean isEmpty(ItemStack trolley) {
+        if (trolley.getItem() instanceof TankerTrolleyItem)
+            return TankerTrolleyItem.amount(trolley) == 0;
         return trolley.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().findAny().isEmpty();
     }
 
@@ -141,20 +144,26 @@ public class TrolleyItem extends Item {
 
     /** Whether no slot has room for more (every slot holds a full stack). */
     public static boolean isFull(ItemStack trolley) {
+        if (trolley.getItem() instanceof TankerTrolleyItem)
+            return TankerTrolleyItem.amount(trolley) >= TankerTrolleyItem.capacity(trolley);
         for (ItemStack stack : cargo(trolley))
             if (stack.isEmpty() || stack.getCount() < stack.getMaxStackSize())
                 return false;
         return true;
     }
 
-    /** Items carried (the sum of the stack sizes). */
+    /** Items carried (the sum of the stack sizes); a Tanker Trolley: mB of fluid. */
     public static int count(ItemStack trolley) {
+        if (trolley.getItem() instanceof TankerTrolleyItem)
+            return TankerTrolleyItem.amount(trolley);
         return trolley.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream()
             .mapToInt(ItemStack::getCount).sum();
     }
 
     /** How full the cargo is, 0 to 1: every slot counts its stack against the stack limit, so a half full trolley of 64s and a full one of 32s differ. */
     public static float fill(ItemStack trolley) {
+        if (trolley.getItem() instanceof TankerTrolleyItem)
+            return (float) TankerTrolleyItem.amount(trolley) / Math.max(1, TankerTrolleyItem.capacity(trolley));
         NonNullList<ItemStack> cargo = cargo(trolley);
         float sum = 0;
         for (ItemStack stack : cargo)
@@ -198,6 +207,11 @@ public class TrolleyItem extends Item {
         return rest;
     }
 
+    /** The tooltip line(s) about what the trolley holds: its slots (a Tanker Trolley: its tank). */
+    protected void appendCapacity(ItemStack stack, List<Component> tooltip) {
+        tooltip.add(Component.translatable("createevenmorerecipes.trolley.slots", slotsOf(stack)).withStyle(ChatFormatting.GRAY));
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
@@ -205,7 +219,7 @@ public class TrolleyItem extends Item {
         for (ItemStack slot : cargo(stack))
             if (!slot.isEmpty())
                 shown.add(slot);
-        tooltip.add(Component.translatable("createevenmorerecipes.trolley.slots", slotsOf(stack)).withStyle(ChatFormatting.GRAY));
+        appendCapacity(stack, tooltip);
         if (minTier != RailTier.FRONTIER)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.min_tier",
                 Component.translatable("createevenmorerecipes.trolley.tier." + minTier.name().toLowerCase(java.util.Locale.ROOT)))
