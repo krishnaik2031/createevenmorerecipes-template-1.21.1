@@ -102,6 +102,7 @@ public final class Postal {
     public static void register(IEventBus modEventBus) {
         com.more_recipes.even_more_recipes.postal.frog.PostalFrogs.register(); // before COMPONENTS: it adds one
         PostalShops.register(modEventBus); // before COMPONENTS: it adds two
+        PostalGauges.register(); // before COMPONENTS: it adds two
         COMPONENTS.register(modEventBus);
         PostalMail.register(modEventBus);
         modEventBus.addListener(PostalPackets::register);
@@ -120,6 +121,7 @@ public final class Postal {
         items.addAll(PostalMail.tabItems());
         items.addAll(PostalShops.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.postal.frog.PostalFrogs.tabItems());
+        items.addAll(PostalGauges.tabItems());
         return items;
     }
 }

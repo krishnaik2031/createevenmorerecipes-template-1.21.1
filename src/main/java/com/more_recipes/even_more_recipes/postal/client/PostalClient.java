@@ -27,6 +27,19 @@ public final class PostalClient {
         PostalFrogPartials.init();
         NeoForge.EVENT_BUS.addListener(PostalClient::onScroll);
         modEventBus.addListener(PostalClient::registerRenderers);
+        modEventBus.addListener(PostalClient::clientSetup);
+    }
+
+    /** The Stock Link Compass needle: the vanilla compass {@code angle}, aimed at the stored untracked lodestone target. */
+    private static void clientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(
+            com.more_recipes.even_more_recipes.postal.PostalGauges.STOCK_LINK_COMPASS.get(),
+            net.minecraft.resources.ResourceLocation.withDefaultNamespace("angle"),
+            new net.minecraft.client.renderer.item.CompassItemPropertyFunction((level, stack, entity) -> {
+                net.minecraft.world.item.component.LodestoneTracker tracker =
+                    stack.get(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER);
+                return tracker == null ? null : tracker.target().orElse(null);
+            })));
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

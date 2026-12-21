@@ -164,7 +164,7 @@ public final class LogExt {
 
     /** How a block entity is built from its registered type. */
     @FunctionalInterface
-    private interface BlockEntityFactory {
+    public interface BlockEntityFactory {
         LogExtBlockEntity create(BlockEntityType<?> type, BlockPos pos, BlockState state);
     }
 
@@ -175,18 +175,34 @@ public final class LogExt {
         return add(id, kind, lock ? Shape.LOCK : Shape.PLAIN, factory);
     }
 
+    /** How another update's plate block (its own block class, e.g. with a light level) is built. */
+    @FunctionalInterface
+    public interface BlockFactory {
+        LogExtBlock create(BlockBehaviour.Properties props, LogExtKind kind, Supplier<BlockEntityType<LogExtBlockEntity>> type);
+    }
+
     private static Entry add(String id, LogExtKind kind, Shape shape, BlockEntityFactory factory) {
+        return add(id, kind, (props, k, typeSupplier) -> switch (shape) {
+            case LOCK -> new LogExtLockBlock(props, k, typeSupplier);
+            case SIGNAL -> new LogExtSignalBlock(props, k, typeSupplier);
+            case PLAIN -> new LogExtBlock(props, k, typeSupplier);
+        }, java.util.function.UnaryOperator.identity(), factory);
+    }
+
+    /**
+     * Registers a plate with its own block class (Vanilla+ Logistics' Link Lantern and Gauge Status Frame). It joins
+     * {@link #all()}, so it gets the generic Display Source and a tab entry like the plates above. {@code props} adjusts the
+     * shared plate properties (a light level, say).
+     */
+    public static Entry add(String id, LogExtKind kind, BlockFactory blockFactory,
+                            java.util.function.UnaryOperator<BlockBehaviour.Properties> props, BlockEntityFactory factory) {
         // The type is registered after the block (the block only needs a Supplier of it).
         DeferredHolder<BlockEntityType<?>, BlockEntityType<LogExtBlockEntity>>[] type = newHolderBox();
         Supplier<BlockEntityType<LogExtBlockEntity>> typeSupplier = () -> type[0].get();
         DeferredBlock<LogExtBlock> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
-            props -> switch (shape) {
-                case LOCK -> new LogExtLockBlock(props, kind, typeSupplier);
-                case SIGNAL -> new LogExtSignalBlock(props, kind, typeSupplier);
-                case PLAIN -> new LogExtBlock(props, kind, typeSupplier);
-            },
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5f, 6.0f)
-                .sound(SoundType.METAL).noOcclusion());
+            p -> blockFactory.create(p, kind, typeSupplier),
+            props.apply(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5f, 6.0f)
+                .sound(SoundType.METAL).noOcclusion()));
         DeferredItem<BlockItem> item = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block);
         type[0] = CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register(id, () -> {
             BlockEntityType<LogExtBlockEntity>[] self = newTypeBox();
