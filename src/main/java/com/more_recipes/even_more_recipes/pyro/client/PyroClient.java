@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.pyro.client;
 
 import com.more_recipes.even_more_recipes.pyro.Pyro;
+import com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition;
 import com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks;
 import com.more_recipes.even_more_recipes.pyro.fireworks.StarRollerBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.client.SpinningPartRenderer;
@@ -18,6 +19,7 @@ public final class PyroClient {
     public static final PartialModel FLYWHEEL = SpinningPartRenderer.partial("fuel_briquette_press/flywheel");
     public static final PartialModel STAR_DRUM = SpinningPartRenderer.partial("star_roller/drum");
     public static final PartialModel ROCKET_DRUM = SpinningPartRenderer.partial("rocket_roller/drum");
+    public static final PartialModel DYNAMITE_DRUM = SpinningPartRenderer.partial("dynamite_roller/drum");
 
     private PyroClient() {}
 
@@ -32,12 +34,14 @@ public final class PyroClient {
         SpinningPartRenderer.register(event, Pyro.BRIQUETTE_PRESS.type().get(), FLYWHEEL);
         SpinningPartRenderer.register(event, PyroFireworks.STAR_ROLLER.type().get(), STAR_DRUM);
         SpinningPartRenderer.register(event, PyroFireworks.ROCKET_ROLLER.type().get(), ROCKET_DRUM);
+        SpinningPartRenderer.register(event, PyroDemolition.DYNAMITE_ROLLER.type().get(), DYNAMITE_DRUM);
     }
 
     private static void registerVisuals(FMLClientSetupEvent event) {
         SpinningPartRenderer.visual(Pyro.BRIQUETTE_PRESS.type().get(), FLYWHEEL);
         SpinningPartRenderer.visual(PyroFireworks.STAR_ROLLER.type().get(), STAR_DRUM);
         SpinningPartRenderer.visual(PyroFireworks.ROCKET_ROLLER.type().get(), ROCKET_DRUM);
+        SpinningPartRenderer.visual(PyroDemolition.DYNAMITE_ROLLER.type().get(), DYNAMITE_DRUM);
     }
 
     /** Colourant Salt: the dye colour of the stack tints the grains (an undyed salt is pale cream). */
