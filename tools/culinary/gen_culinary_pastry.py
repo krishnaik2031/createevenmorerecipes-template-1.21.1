@@ -69,7 +69,8 @@ def write_java():
             lines.append("")
             lines.append("    // " + {"pastry": "laminated pastries (Brick Oven)", "cookie": "cookies and bars (Brick Oven)",
                                       "glazed": "glazed donuts and rolls (Glazing Rack)", "sourdough": "sourdough breads (Brick Oven)",
-                                      "filled": "filled pastries and tarts (Decorating Station)"}[grp])
+                                      "filled": "filled pastries and tarts (Decorating Station)",
+                                      "seasonal": "seasonal bakes (Bakery chat 5: Brick Oven and Decorating Station)"}[grp])
             group = grp
         lines.append('    public static final DeferredItem<Item> %s = dish("%s", %d, %sf);' % (ident.upper(), ident, nutrition, saturation))
     lines += [
@@ -170,6 +171,13 @@ BAKES = [
     ("focaccia", ["focaccia_dough"], [("focaccia", 2)], 160),
     # shells for the Decorating Station (an egg keeps it apart from the croissant recipe, which takes Rich Dough alone)
     ("choux_shell", ["rich_dough", "m:egg"], [("choux_shell", 4)], 120),
+    # seasonal bakes (Bakery chat 5)
+    ("spiced_pumpkin_pie", ["pie_crust", "m:pumpkin", "cinnamon_sugar"], [("spiced_pumpkin_pie", 1)], 200),
+    ("hot_cross_bun", ["sweet_dough", "raisins", "cinnamon_sugar"], [("hot_cross_bun", 4)], 160),
+    ("fruitcake", ["rich_dough", "raisins", "candied_berry"], [("fruitcake", 2)], 200),
+    ("stollen", ["brioche_dough", "raisins", "cinnamon_sugar"], [("stollen", 2)], 200),
+    ("panettone", ["brioche_dough", "candied_citrus", "raisins"], [("panettone", 2)], 200),
+    ("mince_pie", ["pie_crust", "raisins", "cinnamon_sugar"], [("mince_pie", 2)], 160),
 ]
 
 # Glazing Rack (glazing, 100 ticks, 50 mB of a frosting per piece): name, ingredients, glaze, result
@@ -200,6 +208,9 @@ FILLED = [
     ("chocolate_tart", ["pie_crust", "pie_crust", "chocolate_shavings"], "chocolate_ganache", ("chocolate_tart", 2)),
     ("apple_strudel", ["laminated_dough", "laminated_dough", "m:apple", "cinnamon_sugar"], "sugar_glaze", ("apple_strudel", 2)),
     ("baklava", ["laminated_dough", "laminated_dough", "honeycomb_crunch", "cinnamon_sugar"], "sugar_glaze", ("baklava", 3)),
+    # seasonal bakes (Bakery chat 5)
+    ("yule_log", ["chocolate_sponge", "chocolate_sponge", "chocolate_shavings"], "chocolate_ganache", ("yule_log", 2)),
+    ("gingerbread_man", ["gingerbread_cookie", "gingerbread_cookie", "candied_berry"], "sugar_glaze", ("gingerbread_man", 2)),
 ]
 
 
