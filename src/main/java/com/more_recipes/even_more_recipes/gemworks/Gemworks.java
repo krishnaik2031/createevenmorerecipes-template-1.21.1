@@ -7,6 +7,10 @@ import com.more_recipes.even_more_recipes.gemworks.cvd.CvdGrowing;
 import com.more_recipes.even_more_recipes.gemworks.cvd.CvdReactorBlockEntity;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressBlockEntity;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressing;
+import com.more_recipes.even_more_recipes.gemworks.lapidary.Faceting;
+import com.more_recipes.even_more_recipes.gemworks.lapidary.LapidaryBenchBlockEntity;
+import com.more_recipes.even_more_recipes.gemworks.verneuil.FlameFusion;
+import com.more_recipes.even_more_recipes.gemworks.verneuil.VerneuilFurnaceBlockEntity;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
@@ -62,6 +66,16 @@ public final class Gemworks {
     /** CVD Feed Gas: a little Liquid Methane in a lot of Liquid Hydrogen (Mixer). Bucketless, blockless, tinted client side. */
     public static final OreProcessing.Slurry CVD_FEED_GAS = OreProcessing.slurry("cvd_feed_gas", 0xFFC8E4F0, false);
 
+    // ---- Chat 2: New Gems (alumina line, dopants; the gems themselves are in LabGems) ---------------------------------
+
+    /** Refined clay: milled from Clay Balls, leached with acid into Aluminium Hydroxide. */
+    public static final DeferredItem<Item> KAOLIN = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("kaolin");
+    public static final DeferredItem<Item> ALUMINIUM_HYDROXIDE = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("aluminium_hydroxide");
+    /** Calcined aluminium hydroxide, the feed of every ruby and sapphire (and topaz). Never smelts to a metal. */
+    public static final DeferredItem<Item> ALUMINA = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("alumina");
+    /** Fluorosilicate Solution: Silica Sol and Hydrofluoric Acid (Mixer), the Autoclave's topaz fluid. Bucketless, tinted client side. */
+    public static final OreProcessing.Slurry FLUOROSILICATE_SOLUTION = OreProcessing.slurry("fluorosilicate_solution", 0xFFE6E8B4, false);
+
     // ---- Machines -----------------------------------------------------------------------------------------------
 
     public static final Machine<GemMachineBlock<HphtPressBlockEntity>, HphtPressBlockEntity> HPHT_PRESS =
@@ -75,7 +89,22 @@ public final class Gemworks {
             (type, pos, state) -> new CvdReactorBlockEntity(type, pos, state),
             WorkshopMachines.properties(MapColor.COLOR_LIGHT_BLUE));
 
+    public static final Machine<GemMachineBlock<VerneuilFurnaceBlockEntity>, VerneuilFurnaceBlockEntity> VERNEUIL_FURNACE =
+        WorkshopMachines.register("verneuil_furnace",
+            props -> new GemMachineBlock<>(props, VerneuilFurnaceBlockEntity.class, () -> Gemworks.VERNEUIL_FURNACE.type().get()),
+            (type, pos, state) -> new VerneuilFurnaceBlockEntity(type, pos, state),
+            WorkshopMachines.properties(MapColor.COLOR_ORANGE));
+
+    /** Chat 3: cuts the gems (Brass tier, no heat); the cuts, lamps, glass and lenses are in {@link GemUses}. */
+    public static final Machine<GemMachineBlock<LapidaryBenchBlockEntity>, LapidaryBenchBlockEntity> LAPIDARY_BENCH =
+        WorkshopMachines.register("lapidary_bench",
+            props -> new GemMachineBlock<>(props, LapidaryBenchBlockEntity.class, () -> Gemworks.LAPIDARY_BENCH.type().get()),
+            (type, pos, state) -> new LapidaryBenchBlockEntity(type, pos, state),
+            WorkshopMachines.properties(MapColor.COLOR_CYAN));
+
     static {
+        WorkshopMachines.armPoint("lapidary_bench", LAPIDARY_BENCH.block());
+        WorkshopMachines.armPoint("verneuil_furnace", VERNEUIL_FURNACE.block());
         WorkshopMachines.armPoint("hpht_press", HPHT_PRESS.block());
         WorkshopMachines.armPoint("cvd_reactor", CVD_REACTOR.block());
     }
@@ -86,6 +115,10 @@ public final class Gemworks {
     public static void init() {
         HphtPressing.init();
         CvdGrowing.init();
+        FlameFusion.init();
+        LabGems.init();
+        Faceting.init();
+        GemUses.init();
     }
 
     /** Mod bus hook: the Diamond Sandpaper's durability (Create's constructor fixes 8, so it is patched afterwards). */
@@ -102,18 +135,29 @@ public final class Gemworks {
     public static void commonSetup() {
         WorkshopMachines.stress(HPHT_PRESS.block(), HphtPressBlockEntity.STRESS_IMPACT, false);
         WorkshopMachines.stress(CVD_REACTOR.block(), CvdReactorBlockEntity.STRESS_IMPACT, false);
+        WorkshopMachines.stress(VERNEUIL_FURNACE.block(), VerneuilFurnaceBlockEntity.STRESS_IMPACT, false);
+        WorkshopMachines.stress(LAPIDARY_BENCH.block(), LapidaryBenchBlockEntity.STRESS_IMPACT, false);
+        DisplaySource.BY_BLOCK.add(LAPIDARY_BENCH.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(HPHT_PRESS.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(CVD_REACTOR.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(VERNEUIL_FURNACE.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         WorkshopMachineBlockEntity.registerCapabilities(event, HPHT_PRESS.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, CVD_REACTOR.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, VERNEUIL_FURNACE.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, LAPIDARY_BENCH.type().get());
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(GRAPHITE.toStack(), GRAPHITE_BLOCK_ITEM.toStack(), INDUSTRIAL_DIAMOND_GRIT.toStack(),
-            DIAMOND_SEED_PLATE.toStack(), LAB_ROUGH_DIAMOND.toStack(), FLAWLESS_LAB_ROUGH_DIAMOND.toStack(),
-            DIAMOND_SANDPAPER.toStack(), HPHT_PRESS.stack(), CVD_REACTOR.stack());
+        List<ItemStack> out = new java.util.ArrayList<>(List.of(GRAPHITE.toStack(), GRAPHITE_BLOCK_ITEM.toStack(),
+            INDUSTRIAL_DIAMOND_GRIT.toStack(), DIAMOND_SEED_PLATE.toStack(), LAB_ROUGH_DIAMOND.toStack(),
+            FLAWLESS_LAB_ROUGH_DIAMOND.toStack(), DIAMOND_SANDPAPER.toStack(), HPHT_PRESS.stack(), CVD_REACTOR.stack(),
+            KAOLIN.toStack(), ALUMINIUM_HYDROXIDE.toStack(), ALUMINA.toStack(), VERNEUIL_FURNACE.stack()));
+        out.addAll(LabGems.tabItems());
+        out.add(LAPIDARY_BENCH.stack());
+        out.addAll(GemUses.tabItems());
+        return out;
     }
 }

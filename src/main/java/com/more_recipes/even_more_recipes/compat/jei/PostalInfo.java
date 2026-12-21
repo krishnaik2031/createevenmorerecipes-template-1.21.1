@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.postal.Postal;
+import com.more_recipes.even_more_recipes.postal.PostalMail;
 
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
@@ -8,7 +9,7 @@ import net.minecraft.network.chat.Component;
 /**
  * JEI info pages of Vanilla+ Logistics ({@code createevenmorerecipes.info.postal.*}). The numbers in that text (bag sizes 8 / 16 /
  * 27 / 36, stamp uses 16, book addresses 16, bell pulse 8 ticks, crate 27 slots) are copied by hand from {@code Postal},
- * {@code AddressStampItem}, {@code AddressBookData}, {@code DeliveryBellBlock} and {@code PackageCrateBlockEntity}: change them together.
+ * {@code AddressStampItem}, {@code AddressBookData}, {@code DeliveryBellBlock} and {@code PackageCrateBlockEntity}; chat 2: mailbox 9 slots, shelf 6, Parcel Cart 9 and Freight Cart 27 slots, dock step 4 ticks, release after 20 idle ticks / 30 s) are in {@code MailboxBlockEntity}, {@code PackageShelfBlockEntity}, {@code PostalCartEntity}, {@code CartDockBlock}: change them together.
  */
 final class PostalInfo {
 
@@ -24,6 +25,14 @@ final class PostalInfo {
         registration.addItemStackInfo(Postal.ADDRESS_STAMP.toStack(), Component.translatable(KEY + "stamp1"), Component.translatable(KEY + "stamp2"));
         registration.addItemStackInfo(Postal.ADDRESS_BOOK.toStack(), Component.translatable(KEY + "book1"), Component.translatable(KEY + "book2"));
         registration.addItemStackInfo(Postal.DELIVERY_BELL_ITEM.toStack(), Component.translatable(KEY + "bell"));
+        // Chat 2: mail + carts
+        registration.addItemStackInfo(PostalMail.MAILBOX_ITEM.toStack(), Component.translatable(KEY + "mailbox1"), Component.translatable(KEY + "mailbox2"));
+        registration.addItemStackInfo(PostalMail.MAIL_SLOT_ITEM.toStack(), Component.translatable(KEY + "slot"));
+        registration.addItemStackInfo(PostalMail.PARCEL_CART.toStack(), Component.translatable(KEY + "parcel1"), Component.translatable(KEY + "parcel2"));
+        registration.addItemStackInfo(PostalMail.FREIGHT_CART.toStack(), Component.translatable(KEY + "freight"));
+        registration.addItemStackInfo(PostalMail.CART_STOP_RAIL_ITEM.toStack(), Component.translatable(KEY + "rail"));
+        registration.addItemStackInfo(PostalMail.CART_DOCK_ITEM.toStack(), Component.translatable(KEY + "dock1"), Component.translatable(KEY + "dock2"));
+        registration.addItemStackInfo(PostalMail.PACKAGE_SHELF_ITEM.toStack(), Component.translatable(KEY + "shelf"));
     }
 
     private PostalInfo() {}

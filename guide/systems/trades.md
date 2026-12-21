@@ -1,8 +1,8 @@
 # Trades (Workshop Machines)
 
 <!-- tldr -->
-**TL;DR** 60 new Workshop-base benches (42 Andesite / 9 Brass / 9 Bronze), each with its own recipe type and sinks, in 12 chats (plan memory `workshop-machines-plan`; chat 1 fibre built). Same machine base as the Workshop and Frontier 2 benches; the numbers are constants at the top of each generator.
-- **Code**: `trades/` (hub `Trades`, one sub-holder per chat: `trades/fibre/Fibrecraft`; shared `TradeBlock`, `TradeBlockEntity`, `TradeRecipe`), client `trades/client/TradesClient` (+ `trades/fibre/client/FibrecraftClient`), JEI `compat/jei/trades/TradesJEI` (generic `compat/jei/frontier2/GridCategory`). Hooked from `Frontier` / `FrontierClient` / `FrontierJEI` with one line per method.
+**TL;DR** 60 new Workshop-base benches (42 Andesite / 9 Brass / 9 Bronze), each with its own recipe type and sinks, in 12 chats (plan memory `workshop-machines-plan`; chats 1 fibre and 2 leather built). Same machine base as the Workshop and Frontier 2 benches; the numbers are constants at the top of each generator.
+- **Code**: `trades/` (hub `Trades`, one sub-holder per chat: `trades/fibre/Fibrecraft`, `trades/leather/Leathercraft`; shared `TradeBlock`, `TradeBlockEntity`, `TradeRecipe`), client `trades/client/TradesClient` (+ `trades/fibre/client/FibrecraftClient`, `trades/leather/client/LeathercraftClient`), JEI `compat/jei/trades/TradesJEI` (generic `compat/jei/frontier2/GridCategory`). Hooked from `Frontier` / `FrontierClient` / `FrontierJEI` with one line per method.
 - **Generated (never hand-edit)**: everything of a chat comes from `tools/trades/gen_trades_<chat>.py` (textures, models, blockstates, loot, recipes, tags, lang, advancements `trades/`); `tools/trades/trades_common.py` holds the advancement builder.
 - **Rules**: tier gates (Andesite: Andesite Mechanism, no Bronze / Cast Iron / Steel / Blazesteel / Thermal; Brass: Precision Mechanism; Bronze: Thermal Mechanism + gated bronze), no infinite metal, hand-copied numbers (lang, JEI, this guide), one input / one recipe per machine (several outputs from one input need a filter slot), no `%` in lang text built by a generator (write "percent": the check wants `%%`).
 - **Start with**: "Machine pattern", then the section of the chat you extend.
@@ -29,3 +29,21 @@ Holder `trades/fibre/Fibrecraft`, generator `tools/trades/gen_trades_fibre.py` (
 - **Decor**: 16 Felt blocks (`<colour>_felt`, White by crafting 2x2 Felt -> 4, the rest 1 White Felt + dye shapeless or at the Trough), Canvas Tarp (`CarpetBlock`), Cargo Net (`LadderBlock`, in `minecraft:climbable`), Safety Net (`SafetyNetBlock extends ShapedBlock`: 6 px sheet, `fallOn` takes 20 percent of the fall damage like a hay bale). Wool-like blocks are flammable.
 - **Extras**: JEI categories `carding`, `fulling`, `knitting`, `dyeing`, `sailmaking`, `net_making` (generic grid) and info pages `createevenmorerecipes.info.trades.*`; Display Source on every bench; advancements `trades/` (14, root = any of the six benches); item tag `trades_items`.
 - **Not verified**: visuals (every texture and the six models are generated, never seen in game), a real powered run of each bench, worn knitwear in game, the Fishing Net on water, Ponder (chat 12).
+
+## Chat 2 as built (Leather and woodcraft)
+Holder `trades/leather/Leathercraft`, client `trades/leather/client/LeathercraftClient`, generator `tools/trades/gen_trades_leather.py` (constants at its top, mirrored by `Leathercraft`). Six Andesite benches, plain (no twin yet: chat 11), 4 SU/RPM (the Hide Scraper 6), crafting `XMX`/`SCS`/`P P` with X = leather / flint / bamboo / feather / barrel / glass pane. The plan's Saddle and Lead are NOT here: the Tanning Vat makes the Saddle and the Loom the Lead.
+
+| Bench | Type | Layout | Recipes |
+|---|---|---|---|
+| Saddler's Bench | `saddlery` | 3 in | 3 Leather + 4 Leather Strap -> Leather Horse Armor (120); Strap + Paper + Ink Sac -> Name Tag (60); 2 Leather + 4 Stick + Strap -> Saddle Rack (100) |
+| Hide Scraper | `fleshing` | 1 in | Rabbit Hide -> Scraped Hide + Fat Scrap (50) |
+| Basket Weaver's Bench | `basket_weaving` | 3 in | 3 Bamboo -> 4 Wicker Strip (60); 4 Strip -> 2 Wicker Weave (80); 5 Strip + String -> Wicker Basket (120) |
+| Brush Maker | `brush_making` | 3 in | 3 Hemp Twine -> 2 Bristle Tuft (40); Tuft + Copper Ingot + Stick -> Brush (80); 3 Tuft + 2 Stick -> Broom (100); 4 Tuft + 2 String -> 2 Bristle Mat (80) |
+| Wheelwright's Bench | `wheelwrighting` | 3 in | 4 `#planks` + 2 Stick -> Wooden Wheel (100); Wheel + 2 `#c:nuggets/iron` -> Shod Wheel (80); Wheel + 2 Stick -> Cart Wheel (80); Shod Wheel + 2 `#c:plates/iron` + 3 Stick -> Wheelbarrow (140) |
+| Lampwright's Bench | `lampwrighting` | 3 in | Torch + 4 Iron Nugget + Glass Pane -> Lantern (80); Soul Torch the same -> Soul Lantern (80); 3 Paper + Tallow Candle + Stick -> 2 Paper Lantern (100); Tallow Candle + 4 Iron Nugget + Glass Pane -> Candle Lantern (100) |
+
+- **Sinks on other machines** (generator-owned): `tanning/trades/leather_from_scraped_hide` (Scraped Hide + 50 mB Tannin -> Leather, 80; a plain Rabbit Hide needs 2) and `rendering/trades/tallow_from_fat_scrap` (2 Fat Scrap + 100 mB water -> 1 Tallow, heated, 100). Nothing turns Leather back into hide or scraps (no loops). A Scraped Hide -> parchment line is a reserve idea for the Scribe's Desk (chat 6).
+- **Items**: Wicker Strip, Bristle Tuft, Scraped Hide, Fat Scrap, Wooden Wheel, Shod Wheel (all plain items; the Wheelbarrow is the Homestead item, now also made at the bench).
+- **Decor** (nine blocks, `ShapedBlock` boxes except where noted): Wicker Weave (cube), Wicker Basket, Bristle Mat (`CarpetBlock`), Broom, Cart Wheel (lies flat), Saddle Rack, Hide Rack, Paper Lantern (light 14), Candle Lantern (light 12, cutout glass). Wood-like ones are in `mineable/axe`; wicker, mat, broom and paper are flammable.
+- **Extras**: JEI categories `saddlery`, `fleshing`, `basket_weaving`, `brush_making`, `wheelwrighting`, `lampwrighting` and info pages `createevenmorerecipes.info.trades.*`; Display Source on every bench; 14 more advancements `trades/` (children of `trades/root`).
+- **Not verified**: visuals (all textures, the six bench models and the nine decor models are generated, never seen in game), powered runs of the benches, the Tanning / Rendering Vat recipes in game, Ponder (chat 12).

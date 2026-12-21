@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_rail_raised_sw",
+  "textures": {
+    "rail": "createevenmorerecipes:block/cart_stop_rail"
+  }
+}

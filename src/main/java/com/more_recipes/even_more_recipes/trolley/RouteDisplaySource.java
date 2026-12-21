@@ -38,6 +38,8 @@ public class RouteDisplaySource extends DisplaySource {
         RouteData fallback = null;
         if (source instanceof LoadingStationBlockEntity station)
             trolley = station.heldTrolley();
+        else if (source instanceof TransshipmentDockBlockEntity dock)
+            trolley = dock.firstTrolley();
         else if (source instanceof WaypointPostBlockEntity post)
             trolley = post.heldTrolley();
         else if (source instanceof TrolleyDepotBlockEntity depot) {
