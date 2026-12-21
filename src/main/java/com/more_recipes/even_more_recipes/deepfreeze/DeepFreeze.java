@@ -161,6 +161,7 @@ public final class DeepFreeze {
     public static void init() {
         FrostArmor.init();
         BoilOff.init();
+        DeepFreezeDecor.init();
     }
 
     /** Called from the mod constructor, after {@link #init()}. */
@@ -192,6 +193,7 @@ public final class DeepFreeze {
         FrostArmor.pieces().forEach(p -> items.add(p.toStack()));
         items.addAll(BoilOff.tabItems());
         items.add(MAGNETIC_COLLECTOR_ITEM.toStack());
+        items.addAll(DeepFreezeDecor.tabItems());
         return items;
     }
 
