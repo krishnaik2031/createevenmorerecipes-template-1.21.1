@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.workshop.Workshop;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
@@ -33,6 +36,10 @@ public final class Feasts {
     public static final DeferredBlock<FeastBlock> FONDUE_SET = feast("fondue_set", MapColor.TERRACOTTA_YELLOW, () -> FeastFoods.FONDUE_SKEWER.get());
     public static final DeferredBlock<FeastBlock> SUSHI_BOAT = feast("sushi_boat", MapColor.WOOD, () -> FeastFoods.SUSHI_SAMPLER.get());
 
+    /** The Display Link source of every placed Feast (the servings left). */
+    public static final DeferredHolder<DisplaySource, FeastDisplaySource> DISPLAY_SOURCE =
+        Workshop.DISPLAY_SOURCES.register("feast", FeastDisplaySource::new);
+
     private Feasts() {}
 
     private static DeferredBlock<FeastBlock> feast(String id, MapColor colour, Supplier<Item> serving) {
@@ -46,6 +53,12 @@ public final class Feasts {
 
     /** Loading the class registers the blocks and items. */
     public static void init() {}
+
+    /** In {@code commonSetup}'s {@code enqueueWork}: a Display Link can read the servings of every Feast. */
+    public static void commonSetup() {
+        for (DeferredBlock<FeastBlock> block : BLOCKS)
+            DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
+    }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();

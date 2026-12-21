@@ -472,7 +472,7 @@ INFO = {
               "Turkey, Pot Roast, Paella Pan, Hot Pot, Fondue Set, Sushi Boat), then place it on any solid block. An empty-handed right "
               "click eats one serving when you are hungry (10 to 13 hunger, counted for Well Fed, the Food Journal and the "
               "Balanced Diet); a Dinner Plate takes a serving as an item instead. The last serving removes the block, and a redstone "
-              "comparator reads the servings left. Servings never turn back into a Feast or an ingredient."),
+              "comparator or a Display Link reads the servings left. Servings never turn back into a Feast or an ingredient."),
     "feast_serving": ("One serving of a Feast. No recipe makes it: right click a placed Feast with a Dinner Plate to take one. It is a "
                       "Feast-tier food that counts for Well Fed, the Food Journal and the Balanced Diet."),
     "lunch_box": ("A tin box with nine slots for food. Sneak and right click to open it; a plain right click eats the first food inside, "
@@ -555,6 +555,8 @@ def lang():
     L["createevenmorerecipes.journal.next"] = "Next milestone: %s foods"
     L["createevenmorerecipes.journal.next_hat"] = "Next milestone: %s foods and a Chef's Hat"
     L["createevenmorerecipes.journal.done"] = "Every milestone reached"
+    L["createevenmorerecipes.display_source.feast"] = "Feast"
+    L["createevenmorerecipes.display_source.feast.servings"] = "Feast: %s of %s servings left"
     write_lang(L)
 
 

@@ -36,6 +36,10 @@ Errors:
                  a Dishwashing recipe without a Dirty Plate, Water and a Dinner Plate result, a Refrigerator not 27 slots, a Dairy & Cannery Plant
                  without its wall, recipes or casing, a decor II piece that differs from IndustrialPieces.java or lacks its blockstate, model,
                  loot, recipe, lang or tool tag, a plated meal missing from the plated_meals tag, a Culinary II station without a twin
+  food2-final    chat 7 (audit): a Culinary II station, twin, tree sapling, Feast, packed item or the Dairy & Cannery Plant without a Ponder
+                 scene registration in CulinaryPonderScenes.java, a station without the workshop_machine Display Source, a Feast without
+                 its Display Source hook, a tick event or inventoryTick in `culinary2/` (the update is event driven), fruit leaves that
+                 keep random ticking when ripe, a Culinary II advancement without a parent, title or description
 Later chats add their machines and foods here.
 """
 
@@ -538,6 +542,45 @@ def check_industrial(ctx):
             ctx.error("food2-industrial", "CulinaryTwins.STATIONS has no %s twin" % s.upper())
 
 
+def check_final(ctx):
+    """Chat 7 audit: Ponder scenes, Display Sources, performance rules and the advancement tree of the whole update."""
+    scenes = read("src/main/java/com/more_recipes/even_more_recipes/culinary/ponder/CulinaryPonderScenes.java")
+    lang = ctx.lang()
+    wanted = []
+    for station in STATIONS2:
+        sid = station[0]
+        wanted.append(sid)
+        if sid != "dishwasher" and not re.search(r'(?:withTwins|twinsOnly)\([^)]*"%s"' % sid, scenes):
+            ctx.error("food2-final", "%s: its Compressed and Supercompressed twins have no Ponder scene (withTwins / twinsOnly)" % sid)
+    wanted += [t[0] + "_sapling" for t in TREES2] + [f[0] for f in FEASTS] + [p[0] for p in PACKED]
+    wanted += ["food_journal", "chefs_hat", "dairy_cannery_plant_controller", "refrigerator", "dirty_plate", "large_spice_rack"]
+    wanted += [p[1] for p in PERENNIALS2] + [c[1] for c in CROPS2]
+    for ident in wanted:
+        if '"%s"' % ident not in scenes:
+            ctx.error("food2-final", "%s has no Ponder scene (CulinaryPonderScenes.java)" % ident, file="src/main/java/com/more_recipes/even_more_recipes/culinary/ponder/CulinaryPonderScenes.java")
+    for holder in ("pressing/Pressing", "meat/Meat", "world/World", "industrial/Industrial"):
+        if "MACHINE_DISPLAY_SOURCE" not in read(JAVA2 + holder + ".java"):
+            ctx.error("food2-final", "%s.java does not hook the workshop_machine Display Source" % holder.split("/")[1])
+    if "BY_BLOCK.add" not in read(JAVA2 + "dining/Feasts.java") or "Dining.commonSetup()" not in read(JAVA2 + "Culinary2.java"):
+        ctx.error("food2-final", "the Feast Display Source is not hooked (Feasts.commonSetup, Culinary2.commonSetup)")
+    for path in sorted((ROOT / JAVA2).rglob("*.java")):
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"TickEvent|inventoryTick|LevelTickEvent|ServerTickEvent|PlayerTickEvent", text):
+            ctx.error("food2-final", "%s uses a tick event or inventoryTick: Culinary II is event driven" % path.name, file=str(path))
+    if "!state.getValue(RIPE)" not in read(JAVA2 + "orchard/FruitLeavesBlock.java"):
+        ctx.error("food2-final", "FruitLeavesBlock.isRandomlyTicking must be true only while a leaf is unripe")
+    tree = DATA / "advancement" / "culinary2"
+    for path in sorted(tree.glob("*.json")):
+        data = ctx.load(path) or {}
+        name = path.stem
+        if "parent" in data and not (tree / (data["parent"].split("/")[-1] + ".json")).exists():
+            ctx.error("food2-final", "advancement %s has the missing parent %s" % (name, data["parent"]), file=str(path))
+        for part in ("title", "description"):
+            key = "advancements.%s.culinary2.%s.%s" % (MOD, name, part)
+            if key not in lang:
+                ctx.error("food2-final", "lang key %s is missing" % key, file=str(path))
+
+
 def run(ctx):
     check_java(ctx)
     check_assets(ctx)
@@ -548,6 +591,7 @@ def run(ctx):
     check_dining(ctx)
     check_industrial(ctx)
     check_spices(ctx)
+    check_final(ctx)
 
 
 if __name__ == "__main__":

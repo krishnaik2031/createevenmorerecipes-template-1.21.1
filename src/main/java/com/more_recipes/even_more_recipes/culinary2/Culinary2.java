@@ -62,6 +62,7 @@ public final class Culinary2 {
     /** In {@code commonSetup}'s {@code enqueueWork}: the fruit leaves burn, the pressing and meat machines get stress and a Display Link source. */
     public static void commonSetup() {
         OrchardTrees.commonSetup();
+        Dining.commonSetup();
         Pressing.commonSetup();
         Meat.commonSetup();
         World.commonSetup();
