@@ -2,7 +2,8 @@
 """Generates the Logistics Extensions update's blocks (guide/systems/logistics-extensions.md).
 
 Chat 1 builds the framework and the vault extensions: Vault Stack I / II / III, Vault Filter, Vault Lock, Vault Magnet
-I / II / III and Vault Ledger (package `logext/`, holder `LogExt`).
+I / II / III and Vault Ledger (package `logext/`, holder `LogExt`). Chat 2 adds the Vault Label, Void, Tidy, Ejector and
+Overflow and the Extension Copier item (an item: texture, model, recipe and lang only, no blockstate or loot).
 
 Usage (repo root, needs Pillow):
 
@@ -15,8 +16,9 @@ Writes, for every block in BLOCKS:
   * loot tables, crafting recipes (`recipe/crafting/logext/`), the `advancement/logext/` tab, the mineable/pickaxe
     entries (through tools/tag_add.py) and the lang block (through tools/lang_add.py).
 Everything is deterministic: a rerun leaves `git status` clean. The numbers in the lang texts (stack x2 / x4 / x8, magnet
-radius 3 / 5 / 8, scan every 10 ticks, 8 items, ledger 8 rows every 20 ticks) are copied from VaultStackBlockEntity,
-VaultMagnetBlockEntity and VaultLedgerBlockEntity: change them together. Later chats of the update add their blocks to
+radius 3 / 5 / 8, scan every 10 ticks, 8 items, ledger 8 rows every 20 ticks, ejector 16 items / 4 drops every 20 ticks and
+8 dropped items cap, tidy once per 20 ticks) are copied from VaultStackBlockEntity, VaultMagnetBlockEntity,
+VaultLedgerBlockEntity, VaultEjectorBlockEntity and VaultTidyBlockEntity: change them together. Later chats of the update add their blocks to
 BLOCKS here.
 """
 
@@ -42,6 +44,8 @@ TITAN = [(0x14, 0x4f, 0x4a), (0x1f, 0x7d, 0x74), (0x35, 0xb0, 0xa3), (0x6b, 0xdc
 BRASS = [(0x6b, 0x4f, 0x12), (0x9c, 0x7a, 0x22), (0xd1, 0xa9, 0x3a), (0xec, 0xca, 0x58)]
 RED = [(0x5a, 0x1a, 0x14), (0x8a, 0x2a, 0x20), (0xc0, 0x42, 0x34), (0xe8, 0x70, 0x5a)]
 LEDGER = [(0x2a, 0x40, 0x3a), (0x3f, 0x62, 0x58), (0x5c, 0x8c, 0x7e), (0x86, 0xb8, 0xa8)]
+VOID = [(0x2a, 0x14, 0x3a), (0x4a, 0x24, 0x66), (0x6e, 0x3a, 0x96), (0x96, 0x60, 0xc0)]
+ORANGE = [(0x6b, 0x3a, 0x12), (0x9c, 0x5c, 0x22), (0xd1, 0x82, 0x3a), (0xec, 0xa0, 0x58)]
 
 BLOCKS = [
     ("vault_stack_i", "stack", "Vault Stack I", 1, IRON),
@@ -53,7 +57,16 @@ BLOCKS = [
     ("vault_magnet_ii", "magnet", "Vault Magnet II", 2, STEEL),
     ("vault_magnet_iii", "magnet", "Vault Magnet III", 3, TITAN),
     ("vault_ledger", "ledger", "Vault Ledger", 0, LEDGER),
+    ("vault_label", "label", "Vault Label", 0, LEDGER),
+    ("vault_void", "void", "Vault Void", 0, VOID),
+    ("vault_tidy", "tidy", "Vault Tidy", 0, BRASS),
+    ("vault_ejector", "ejector", "Vault Ejector", 0, ORANGE),
+    ("vault_overflow", "overflow", "Vault Overflow", 0, TITAN),
 ]
+
+# Blocks whose state has `powered` (a LogExtLockBlock) but the same picture either way.
+POWERED_SAME = {"vault_tidy", "vault_ejector"}
+COPIER = "extension_copier"
 
 PANEL = (0x1c, 0x24, 0x28)
 ICON = (0xe6, 0xf0, 0xf2)
@@ -67,6 +80,12 @@ SYMBOLS = {
     "lock_open": ["..####..", ".##..##.", ".##.....", ".##.....", "########", "###..###", "###..###", "########"],
     "magnet": [".######.", "########", "##....##", "##....##", "##....##", "##....##", "##....##", "##....##"],
     "ledger": ["#.######", "........", "#.######", "........", "#.####..", "........", "#.######", "........"],
+    "label": ["########", "#......#", "#.####.#", "#.#..#.#", "#.####.#", "#......#", "########", "........"],
+    "void": ["..####..", ".#....#.", "#..##..#", "#.#..#.#", "#.#..#.#", "#..##..#", ".#....#.", "..####.."],
+    "tidy": ["......##", ".....###", "....####", "...#####", "..######", ".#######", "########", "########"],
+    "ejector": ["...##...", "..####..", ".######.", "...##...", "...##...", "...##...", "########", "########"],
+    "overflow": ["#......#", "#......#", "#......#", "#......#", "#.####.#", "########", "..####..", "...##..."],
+    "copier": ["..####..", ".#....#.", ".#.##.#.", ".#.##.#.", "########", "#......#", "#.####.#", "########"],
 }
 
 
@@ -159,8 +178,15 @@ def write_assets():
         else:
             texture(family, tier, frame).save(tex_dir / (bid + "_front.png"))
             model(bid, bid + "_front")
-            write_json(ASSETS / ("blockstates/%s.json" % bid), {"variants": {
-                "facing=%s" % f: dict({"model": "%s:block/logext/%s" % (MOD, bid)}, **r) for f, r in rot.items()}})
+            if bid in POWERED_SAME:
+                variants = {}
+                for f, r in rot.items():
+                    for pw in ("false", "true"):
+                        variants["facing=%s,powered=%s" % (f, pw)] = dict({"model": "%s:block/logext/%s" % (MOD, bid)}, **r)
+                write_json(ASSETS / ("blockstates/%s.json" % bid), {"variants": variants})
+            else:
+                write_json(ASSETS / ("blockstates/%s.json" % bid), {"variants": {
+                    "facing=%s" % f: dict({"model": "%s:block/logext/%s" % (MOD, bid)}, **r) for f, r in rot.items()}})
         write_json(ASSETS / ("models/item/%s.json" % bid), {
             "parent": "minecraft:item/generated",
             "textures": {"layer0": "%s:block/logext/%s_front" % (MOD, bid)},
@@ -172,6 +198,13 @@ def write_assets():
                        "conditions": [{"condition": "minecraft:survives_explosion"}]}],
             "random_sequence": "%s:blocks/%s" % (MOD, bid),
         })
+    # The Extension Copier item
+    copier_frame = BRASS
+    texture("copier", 0, copier_frame).save(ASSETS / ("textures/item/%s.png" % COPIER))
+    write_json(ASSETS / ("models/item/%s.json" % COPIER), {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": "%s:item/%s" % (MOD, COPIER)},
+    })
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -204,6 +237,12 @@ def write_recipes():
     shapeless("vault_magnet_ii", [own("vault_magnet_i"), mech, steel, steel, item("minecraft:ender_pearl")])
     shapeless("vault_magnet_iii", [own("vault_magnet_ii"), mech, titan, titan, item("minecraft:ender_eye")])
     shapeless("vault_ledger", [mech, casing, item("minecraft:comparator"), item("create:electron_tube")], "redstone")
+    shapeless("vault_label", [mech, casing, item("minecraft:item_frame")])
+    shapeless("vault_void", [mech, casing, steel, item("minecraft:magma_block")])
+    shapeless("vault_tidy", [mech, casing, item("minecraft:hopper"), item("minecraft:redstone")], "redstone")
+    shapeless("vault_ejector", [mech, casing, item("minecraft:dropper"), item("create:chute")], "redstone")
+    shapeless("vault_overflow", [mech, casing, item("minecraft:hopper"), item("minecraft:cauldron")])
+    shapeless(COPIER, [mech, item("create:brass_sheet"), item("create:clipboard")])
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -228,12 +267,17 @@ def write_advancements():
         data["requirements"] = [["has_item"]]
         write_json(folder / ("%s.json" % name), data)
 
-    allitems = ["%s:%s" % (MOD, b[0]) for b in BLOCKS]
+    allitems = ["%s:%s" % (MOD, b[0]) for b in BLOCKS] + ["%s:%s" % (MOD, COPIER)]
     adv("root", "%s:vault_stack_i" % MOD, None, allitems, background="minecraft:textures/block/terracotta.png")
     adv("stack", "%s:vault_stack_iii" % MOD, "root", ["%s:vault_stack_iii" % MOD], frame="goal")
     adv("lock", "%s:vault_lock" % MOD, "root", ["%s:vault_lock" % MOD])
     adv("magnet", "%s:vault_magnet_iii" % MOD, "root", ["%s:vault_magnet_ii" % MOD, "%s:vault_magnet_iii" % MOD], frame="goal")
     adv("ledger", "%s:vault_ledger" % MOD, "root", ["%s:vault_ledger" % MOD])
+    adv("label", "%s:vault_label" % MOD, "root", ["%s:vault_label" % MOD])
+    adv("void", "%s:vault_void" % MOD, "root", ["%s:vault_void" % MOD])
+    adv("tidy", "%s:vault_tidy" % MOD, "root", ["%s:vault_tidy" % MOD])
+    adv("ejector", "%s:vault_ejector" % MOD, "root", ["%s:vault_ejector" % MOD, "%s:vault_overflow" % MOD])
+    adv("copier", "%s:%s" % (MOD, COPIER), "root", ["%s:%s" % (MOD, COPIER)], frame="goal")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -268,7 +312,33 @@ TEXTS = {
                "Any vault, on any block of the multiblock",
                "Adds up the vault once a second and keeps the _8_ biggest item kinds. Comparator: how full the vault is "
                "(counting a Vault Stack's bigger slots). A Display Link shows the counts, goggles list them."),
+    "label": ("Bolts onto a _vault_ and draws what it holds on its face: an item and the count.",
+              "Any vault, on any block of the multiblock",
+              "Shows the item the vault holds most of, with its count. Put an item or a filter in the ghost slot to count that "
+              "instead (a filter counts every item it lets through). Counts once a second."),
+    "void": ("Bolts onto a _vault_ and _destroys_ the chosen item once the vault has no room left for it.",
+             "Any vault, on any block of the multiblock",
+             "Choose an item in the ghost slot (an empty slot destroys nothing). Only what a hopper, chute or Packager is "
+             "trying to put in is destroyed, and only when the whole vault has no room for it: nothing inside is touched, and an "
+             "item a Vault Filter turns away is never destroyed. A Vault Overflow gets first pick of what does not fit."),
+    "tidy": ("Bolts onto a _vault_ and sorts it when the redstone signal _turns on_.",
+             "Any vault, on any block of the multiblock",
+             "Merges stacks of the same kind (up to the slot size, a Vault Stack's bigger slots count) and lays everything out "
+             "by item id from the first slot. Nothing is lost or made. At most one sort per second."),
+    "ejector": ("Bolts onto a _vault_ and pushes items out of it into the inventory or open space _in front_ of the plate.",
+                "Any vault, on any block of the multiblock",
+                "Every second it moves one kind of item: up to _16_ into an inventory in front, or up to _4_ dropped into open space "
+                "there (drops need an item in the ghost slot, and stop while 8 items already lie in front). A redstone signal "
+                "pauses it; a powered Vault Lock stops it too."),
+    "overflow": ("Bolts onto a _vault_ and passes what does not fit on to the inventory _in front_ of the plate.",
+                 "Any vault, on any block of the multiblock",
+                 "Only items that were turned away because the whole vault has no room for them are forwarded; nothing inside "
+                 "is moved. Chain it into a second vault or a chest. Two Overflows facing each other cannot loop."),
 }
+
+COPIER_TEXT = ("Copies the _ghost filter settings_ of a Logistics Extension and pastes them onto others.",
+               "Right-click an extension to copy it, another to paste. Sneak-click an extension to copy again, sneak-click in "
+               "the air to clear.")
 
 
 def write_lang():
@@ -289,6 +359,9 @@ def write_lang():
             lang[k + ".tooltip.summary"] = summary
             lang[k + ".tooltip.behaviour1"] = behaviour
         lang[k + ".tooltip.condition1"] = where
+        if family == "void":
+            lang[k + ".tooltip.condition2"] = "Warning"
+            lang[k + ".tooltip.behaviour2"] = "Destroyed items are gone for good. Choose the item carefully."
         if family == "magnet":
             lang[k + ".tooltip.condition2"] = "Sable"
             lang[k + ".tooltip.behaviour2"] = "Works on a Sable sub-level too: the search follows the moving vault."
@@ -311,6 +384,32 @@ def write_lang():
         "createevenmorerecipes.logext.magnet.range": "Range %s blocks",
         "createevenmorerecipes.logext.ledger.full": "Vault %s%% full",
         "createevenmorerecipes.logext.ledger.empty": "Nothing inside",
+        "createevenmorerecipes.logext.label.shows": "Showing %s x %s",
+        "createevenmorerecipes.logext.label.empty": "Nothing to show",
+        "createevenmorerecipes.logext.void.none": "Nothing chosen: destroys nothing",
+        "createevenmorerecipes.logext.void.item": "Destroys %s when the vault has no room",
+        "createevenmorerecipes.logext.void.destroyed": "Destroyed so far: %s",
+        "createevenmorerecipes.logext.tidy.goggles": "Sorts the vault when the signal turns on",
+        "createevenmorerecipes.logext.tidy.idle": "Not sorted yet",
+        "createevenmorerecipes.logext.tidy.done": "Last sort: %s stacks",
+        "createevenmorerecipes.logext.ejector.paused": "Paused by redstone",
+        "createevenmorerecipes.logext.ejector.inventory": "Pushes up to %s items a second into the inventory in front",
+        "createevenmorerecipes.logext.ejector.drops": "Drops up to %s items a second in front",
+        "createevenmorerecipes.logext.ejector.needs_filter": "Nothing in front takes items: choose an item to drop",
+        "createevenmorerecipes.logext.ejector.item": "Moves: %s",
+        "createevenmorerecipes.logext.overflow.ready": "Passes surplus items on to the inventory in front",
+        "createevenmorerecipes.logext.overflow.none": "Nothing in front takes items",
+        "createevenmorerecipes.logext.copier.empty": "Right-click an extension to copy its settings",
+        "createevenmorerecipes.logext.copier.holds": "Holds the settings of: %s",
+        "createevenmorerecipes.logext.copier.copied": "Copied the settings of %s",
+        "createevenmorerecipes.logext.copier.nothing": "%s has no settings to copy",
+        "createevenmorerecipes.logext.copier.pasted": "Pasted the settings onto %s",
+        "createevenmorerecipes.logext.copier.no_match": "%s has nothing to paste onto",
+        "createevenmorerecipes.logext.copier.cleared": "Cleared the copied settings",
+        "item.createevenmorerecipes.%s" % COPIER: "Extension Copier",
+        "item.createevenmorerecipes.%s.tooltip.summary" % COPIER: COPIER_TEXT[0],
+        "item.createevenmorerecipes.%s.tooltip.condition1" % COPIER: "Right-click an extension",
+        "item.createevenmorerecipes.%s.tooltip.behaviour1" % COPIER: COPIER_TEXT[1],
         "createevenmorerecipes.display_source.logext": "Logistics Extension",
         "createevenmorerecipes.display_source.vault_ledger": "Vault Ledger",
         # JEI info pages
@@ -328,6 +427,20 @@ def write_lang():
             "up to 8 items every 10 ticks, nearest first. A Vault Filter keeps unwanted items on the ground.",
         "createevenmorerecipes.info.logext.vault_ledger": "A Vault Ledger adds the vault up once a second: comparator signal = how full it is, a Display Link lists the 8 biggest item kinds, "
             "goggles show them too.",
+        "createevenmorerecipes.info.logext.vault_label": "A Vault Label draws an item and its count on its face: the item the vault holds most of, "
+            "or the one chosen in its ghost slot (a filter counts everything it lets through). It counts once a second.",
+        "createevenmorerecipes.info.logext.vault_void": "A Vault Void destroys the chosen item when it arrives and the whole vault has no room for it. "
+            "An empty slot destroys nothing, nothing inside is touched, and an item a Vault Filter turns away is not destroyed. "
+            "A Vault Overflow gets first pick of what does not fit.",
+        "createevenmorerecipes.info.logext.vault_tidy": "A Vault Tidy sorts the vault when its redstone signal turns on: stacks are merged up to the slot size "
+            "and laid out by item id from the first slot. At most one sort per second.",
+        "createevenmorerecipes.info.logext.vault_ejector": "A Vault Ejector moves one kind of item a second out of the vault: up to 16 into the inventory in front, "
+            "or up to 4 dropped into open space there (drops need an item in the ghost slot and stop while 8 items lie in front). "
+            "Redstone pauses it.",
+        "createevenmorerecipes.info.logext.vault_overflow": "A Vault Overflow passes the items the vault has no room for on to the inventory in front of its plate. "
+            "Nothing inside is moved, and two Overflows facing each other cannot loop.",
+        "createevenmorerecipes.info.logext.extension_copier": "The Extension Copier copies the ghost filter settings of a Logistics Extension and pastes them onto others. "
+            "Right-click to copy or paste, sneak-click to copy again, sneak-click in the air to clear.",
         # Advancements
         "advancements.createevenmorerecipes.logext.root.title": "Logistics Extensions",
         "advancements.createevenmorerecipes.logext.root.description": "Bolt a plate onto a vault and change what it does",
@@ -339,6 +452,16 @@ def write_lang():
         "advancements.createevenmorerecipes.logext.magnet.description": "Build a Vault Magnet II and let the vault tidy the floor",
         "advancements.createevenmorerecipes.logext.ledger.title": "Counting the Stock",
         "advancements.createevenmorerecipes.logext.ledger.description": "Build a Vault Ledger and read what the vault holds",
+        "advancements.createevenmorerecipes.logext.label.title": "Well Labelled",
+        "advancements.createevenmorerecipes.logext.label.description": "Build a Vault Label and see what is inside without opening anything",
+        "advancements.createevenmorerecipes.logext.void.title": "Into the Void",
+        "advancements.createevenmorerecipes.logext.void.description": "Build a Vault Void: what does not fit is simply gone",
+        "advancements.createevenmorerecipes.logext.tidy.title": "Everything in Its Place",
+        "advancements.createevenmorerecipes.logext.tidy.description": "Build a Vault Tidy and sort a vault with one pulse",
+        "advancements.createevenmorerecipes.logext.ejector.title": "Overflowing",
+        "advancements.createevenmorerecipes.logext.ejector.description": "Build a Vault Ejector or a Vault Overflow and move items out of a vault",
+        "advancements.createevenmorerecipes.logext.copier.title": "Copy That",
+        "advancements.createevenmorerecipes.logext.copier.description": "Craft an Extension Copier and set up many plates at once",
     })
     subprocess.run([sys.executable, str(ROOT / "tools/lang_add.py"), "-f", "-"], input=json.dumps(lang), text=True,
                    check=True, stdout=subprocess.DEVNULL)

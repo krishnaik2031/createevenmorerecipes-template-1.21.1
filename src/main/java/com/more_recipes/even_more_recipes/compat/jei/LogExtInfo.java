@@ -8,7 +8,8 @@ import net.minecraft.network.chat.Component;
 /**
  * JEI info pages of the Logistics Extensions (guide: {@code guide/systems/logistics-extensions.md}). The numbers quoted in
  * the lang text come from {@code VaultStackBlockEntity.MULTIPLIERS} (2 / 4 / 8) and {@code VaultMagnetBlockEntity}
- * (radius 3 / 5 / 8, a scan every 10 ticks, 8 items): change them together.
+ * (radius 3 / 5 / 8, a scan every 10 ticks, 8 items), {@code VaultEjectorBlockEntity} (16 items / 4 drops every 20 ticks, cap 8)
+ * and {@code VaultTidyBlockEntity} (one sort per 20 ticks): change them together.
  */
 final class LogExtInfo {
 
@@ -21,6 +22,7 @@ final class LogExtInfo {
             String family = entry.id().replaceAll("_(i|ii|iii)$", "");
             registration.addItemStackInfo(entry.item().toStack(), general1, general2, Component.translatable(KEY + family));
         }
+        registration.addItemStackInfo(LogExt.EXTENSION_COPIER.toStack(), general1, Component.translatable(KEY + "extension_copier"));
     }
 
     private LogExtInfo() {}

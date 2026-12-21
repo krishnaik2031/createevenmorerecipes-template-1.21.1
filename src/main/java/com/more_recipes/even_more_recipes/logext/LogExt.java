@@ -5,7 +5,12 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.logext.vault.VaultEjectorBlockEntity;
 import com.more_recipes.even_more_recipes.logext.vault.VaultFilterBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultLabelBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultOverflowBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultTidyBlockEntity;
+import com.more_recipes.even_more_recipes.logext.vault.VaultVoidBlockEntity;
 import com.more_recipes.even_more_recipes.logext.vault.VaultLedgerBlockEntity;
 import com.more_recipes.even_more_recipes.logext.vault.VaultLedgerDisplaySource;
 import com.more_recipes.even_more_recipes.logext.vault.VaultLockBlockEntity;
@@ -16,6 +21,7 @@ import com.simibubi.create.api.registry.CreateRegistries;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -31,7 +37,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The Logistics Extensions update (guide: {@code guide/systems/logistics-extensions.md}): passive plates that bolt onto a
  * vault, a Stock Link or a Factory Gauge and change what it does. Chat 1 registers the framework and the vault
- * extensions: Vault Stack I to III, Vault Filter, Vault Lock, Vault Magnet I to III and Vault Ledger. Each block has its
+ * extensions: Vault Stack I to III, Vault Filter, Vault Lock, Vault Magnet I to III and Vault Ledger. Chat 2 adds the
+ * Vault Label, Void, Tidy, Ejector and Overflow and the Extension Copier item. Each block has its
  * own block entity type (the repo's pattern), registered by {@link #add}.
  */
 public final class LogExt {
@@ -65,6 +72,16 @@ public final class LogExt {
     public static final Entry VAULT_MAGNET_III = add("vault_magnet_iii", LogExtKind.VAULT, false,
         (t, p, s) -> new VaultMagnetBlockEntity(t, p, s, VaultMagnetBlockEntity.RADII[2]));
     public static final Entry VAULT_LEDGER = add("vault_ledger", LogExtKind.VAULT, false, VaultLedgerBlockEntity::new);
+
+    // Chat 2: vault extras and the Extension Copier.
+    public static final Entry VAULT_LABEL = add("vault_label", LogExtKind.VAULT, false, VaultLabelBlockEntity::new);
+    public static final Entry VAULT_VOID = add("vault_void", LogExtKind.VAULT, false, VaultVoidBlockEntity::new);
+    public static final Entry VAULT_TIDY = add("vault_tidy", LogExtKind.VAULT, true, VaultTidyBlockEntity::new);
+    public static final Entry VAULT_EJECTOR = add("vault_ejector", LogExtKind.VAULT, true, VaultEjectorBlockEntity::new);
+    public static final Entry VAULT_OVERFLOW = add("vault_overflow", LogExtKind.VAULT, false, VaultOverflowBlockEntity::new);
+
+    public static final DeferredItem<ExtensionCopierItem> EXTENSION_COPIER = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "extension_copier", ExtensionCopierItem::new, new Item.Properties().stacksTo(1));
 
     private LogExt() {}
 
@@ -125,6 +142,7 @@ public final class LogExt {
         List<ItemStack> stacks = new ArrayList<>();
         for (Entry entry : ALL)
             stacks.add(entry.item().toStack());
+        stacks.add(EXTENSION_COPIER.toStack());
         return stacks;
     }
 }

@@ -79,6 +79,23 @@ public final class VaultExt {
         return false;
     }
 
+    /** Whether a Vault Overflow or Vault Void is attached (the insert then checks if the vault is full for the item). */
+    public boolean hasOverflow() {
+        for (VaultExtBlockEntity extension : extensions)
+            if (!extension.isRemoved() && extension.overflowOrder() > 0)
+                return true;
+        return false;
+    }
+
+    /** Runs the overflow extensions in order (Overflow before Void) on an item the vault has no room for. */
+    public ItemStack overflow(ItemStack rest, boolean simulate) {
+        for (int order = 1; order <= 2 && !rest.isEmpty(); order++)
+            for (VaultExtBlockEntity extension : List.copyOf(extensions))
+                if (!extension.isRemoved() && extension.overflowOrder() == order)
+                    rest = extension.overflow(rest, simulate);
+        return rest;
+    }
+
     /** Largest stack of {@code stack} the vault takes in one slot, including the Vault Stack boost. */
     public int slotLimitFor(ItemStack stack) {
         int max = stack.getMaxStackSize();
