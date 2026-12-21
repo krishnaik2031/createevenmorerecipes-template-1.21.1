@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.booster.BoosterAdvancements;
 import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.lubrication.Lubrications;
 import com.more_recipes.even_more_recipes.maintenance.BuffChannel;
@@ -24,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -44,6 +46,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
     public static final int FLUID_CAPACITY = 1000;
+    /** Booster Injector tank (Booster Fluids): 2,000 mB, 16,000 mB Compressed. */
+    public static final int BOOSTER_CAPACITY = 2000;
     public static final int SPENT_CAPACITY = 2000;
     public static final int COMPRESSED_FACTOR = 8;
     /** Ticks between checks of a Supercompressed attachment ({@link Lubrications#CHECK_INTERVAL} / 1.5, rounded). */
@@ -51,7 +55,8 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
     private static final int SEND_INTERVAL = 10;
     private static final String KEY = "createevenmorerecipes.maintenance.attachment.";
 
-    private final BuffChannel channel;
+    /** Null for a Booster Injector: it takes any booster fluid and feeds the channel of whatever it holds. */
+    private final @Nullable BuffChannel channel;
     private final boolean compressed;
     private final CompressionTier tier;
     private final FluidTank tank;
@@ -62,14 +67,14 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
     private long lastSent;
     private int lastSignal;
 
-    public BuffAttachmentBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, BuffChannel channel,
-                                     boolean compressed) {
+    public BuffAttachmentBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state,
+                                     @Nullable BuffChannel channel, boolean compressed) {
         super(type, pos, state);
         this.channel = channel;
         this.compressed = compressed;
         this.tier = WorkshopMachines.tierOf(compressed, state);
         int factor = compressed ? tier.tanks(COMPRESSED_FACTOR) : 1;
-        tank = new FluidTank(FLUID_CAPACITY * factor, this::accepts) {
+        tank = new FluidTank((channel == null ? BOOSTER_CAPACITY : FLUID_CAPACITY) * factor, this::accepts) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -84,7 +89,7 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
             }
         };
         // Return tank (B12: Cooling too): whatever the paid grade gives back, one fluid at a time (BuffReturns).
-        spentTank = channel == BuffChannel.CUTTING || channel == BuffChannel.COOLING ? new FluidTank(SPENT_CAPACITY * factor,
+        spentTank = channel == null || channel == BuffChannel.CUTTING || channel == BuffChannel.COOLING ? new FluidTank(SPENT_CAPACITY * factor,
             stack -> BuffReturns.isReturnFluid(stack.getFluid())) {
             @Override
             protected void onContentsChanged() {
@@ -96,11 +101,21 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
 
     private boolean accepts(FluidStack stack) {
         BuffGrade grade = BuffGrades.forFluid(stack.getFluid());
+        if (channel == null)
+            return BuffGrades.isBooster(grade);
         return grade != null && grade.channel() == channel;
     }
 
+    /** The channel this attachment feeds now: its own, or for a Booster Injector the one of the fluid it holds (Cooling when empty). */
     public BuffChannel channel() {
-        return channel;
+        if (channel != null)
+            return channel;
+        BuffGrade grade = tank.isEmpty() ? null : BuffGrades.forFluid(tank.getFluid().getFluid());
+        return grade == null ? BuffChannel.COOLING : grade.channel();
+    }
+
+    public boolean isBooster() {
+        return channel == null;
     }
 
     public boolean isCompressed() {
@@ -147,7 +162,7 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
     }
 
     private void addTarget(List<BlockEntity> targets, BlockPos pos) {
-        BlockEntity machine = MachineBuffs.targetAt(level, pos, channel);
+        BlockEntity machine = MachineBuffs.targetAt(level, pos, channel());
         if (machine != null && !targets.contains(machine))
             targets.add(machine);
     }
@@ -180,6 +195,9 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
                 continue;
             if (!MachineBuffs.apply(target, grade, MachineBuffs.GRANT_TICKS))
                 continue;
+            if (grade.channel() == BuffChannel.HYPER && level.getNearestPlayer(worldPosition.getX() + 0.5,
+                worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 12, false) instanceof ServerPlayer player)
+                BoosterAdvancements.HYPER.get().trigger(player);
             tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
             spentRemainder = BuffReturns.give(spentTank, spentRemainder, grade, cost);
             setChanged();
@@ -226,7 +244,7 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
         FluidStack fluid = tank.getFluid();
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "fluid", tank.getFluidAmount(),
             tank.getCapacity(), fluid.isEmpty() ? Component.translatable(KEY + "empty") : fluid.getHoverName()))
-            .withStyle(channel.color()));
+            .withStyle(channel().color()));
         if (spentTank != null)
             tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "spent", spentTank.getFluidAmount(),
                 spentTank.getCapacity(), spentTank.isEmpty() ? Component.translatable(KEY + "empty")
@@ -236,12 +254,12 @@ public class BuffAttachmentBlockEntity extends BlockEntity implements IHaveGoggl
             tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "no_machine"))
                 .withStyle(ChatFormatting.DARK_GRAY));
         for (BlockEntity target : targets) {
-            BuffGrade active = MachineBuffs.active(target, channel);
+            BuffGrade active = MachineBuffs.active(target, channel());
             Component name = target.getBlockState().getBlock().getName();
             tooltip.add(Component.literal("    ").append(active == null
                 ? Component.translatable(KEY + "target_off", name).withStyle(ChatFormatting.DARK_GRAY)
                 : Component.translatable(KEY + "target_on", name, MachineBuffs.effect(target, active))
-                    .withStyle(channel.color())));
+                    .withStyle(channel().color())));
         }
         return true;
     }

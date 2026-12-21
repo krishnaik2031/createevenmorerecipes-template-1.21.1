@@ -81,6 +81,14 @@
     "createevenmorerecipes:topaz_lens",
     "createevenmorerecipes:topaz_lens_kit",
     "createevenmorerecipes:diamond_lens",
-    "createevenmorerecipes:diamond_lens_kit"
+    "createevenmorerecipes:diamond_lens_kit",
+    "createevenmorerecipes:compressed_hpht_press",
+    "createevenmorerecipes:compressed_cvd_reactor",
+    "createevenmorerecipes:compressed_verneuil_furnace",
+    "createevenmorerecipes:compressed_lapidary_bench",
+    "createevenmorerecipes:supercompressed_hpht_press",
+    "createevenmorerecipes:supercompressed_cvd_reactor",
+    "createevenmorerecipes:supercompressed_verneuil_furnace",
+    "createevenmorerecipes:supercompressed_lapidary_bench"
   ]
 }
