@@ -4,6 +4,10 @@
     "createevenmorerecipes:checkered_rubber_mat",
     "createevenmorerecipes:thatch",
     "createevenmorerecipes:thatch_stairs",
-    "createevenmorerecipes:thatch_slab"
+    "createevenmorerecipes:thatch_slab",
+    "createevenmorerecipes:lemon_leaves",
+    "createevenmorerecipes:orange_leaves",
+    "createevenmorerecipes:olive_leaves",
+    "createevenmorerecipes:peach_leaves"
   ]
 }

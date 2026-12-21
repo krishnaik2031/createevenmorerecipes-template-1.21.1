@@ -144,9 +144,149 @@ def seed_ids2():
 def edible_ids2():
     out = [c[2] for c in CROPS2 if c[3] > 0]
     out += [p[2] for p in PERENNIALS2 if p[3]]
+    out += [t[2] for t in TREES2]
     return out
 
 
 def spice_tag_ids2():
     """Ids of the item tag `culinary_spices` that Culinary II adds: its spices and its herbs."""
     return [s[0] for s in SPICES2] + HERBS2
+
+
+# ---- Chat 2: Orchard and Pressing ----------------------------------------------------------------------------------------
+# Four fruit trees: id, name, fruit id, nutrition, saturation, fruit count (min, max), leaf colours, ripe fruit colour, trunk base height,
+# extra random height, foliage height. Block ids `<id>_sapling` / `<id>_leaves` (a `FruitLeavesBlock` with a `ripe` state); the grown tree
+# is the configured feature `<id>_tree` (oak log trunk). Saplings only from trades (farmers level 4 and 5, the Wandering Trader) and a rare
+# leaf drop; the fruit is picked by right click and the leaf ripens again by random tick.
+TREES2 = [
+    ("lemon", "Lemon", "lemon", 1, 0.1, (1, 2), [(52, 120, 46), (72, 146, 58), (98, 172, 72)], (246, 222, 60), 4, 2, 3),
+    ("orange", "Orange", "orange", 3, 0.3, (1, 2), [(44, 108, 44), (64, 136, 54), (90, 164, 68)], (244, 150, 34), 4, 2, 3),
+    ("olive", "Olive", "olives", 1, 0.1, (1, 3), [(96, 124, 84), (122, 150, 104), (150, 176, 128)], (86, 98, 52), 3, 1, 2),
+    ("peach", "Peach", "peach", 3, 0.3, (1, 2), [(60, 130, 52), (84, 158, 66), (112, 182, 82)], (248, 170, 124), 3, 2, 3),
+]
+FRUIT_RIPEN_ODDS = 8  # a random tick ripens an unripe leaf 1 time in this many
+
+TREE_FRUIT_ART = {  # produce id -> (item template, colour, extra)
+    "lemon": ("round", (246, 222, 60)), "orange": ("round", (244, 150, 34)), "olives": ("pile", (86, 98, 52)),
+    "peach": ("round", (248, 170, 124)),
+}
+
+NAMES2.update({"olives": "Olives", "orange_marmalade": "Orange Marmalade", "peach_jam": "Peach Jam", "citrus_zest": "Citrus Zest",
+               "soy_sauce": "Soy Sauce", "rice_vinegar": "Rice Vinegar", "olive_oil": "Olive Oil", "sesame_oil": "Sesame Oil",
+               "soy_milk": "Soy Milk", "cold_press": "Cold Press", "culturing_crock": "Culturing Crock",
+               "tempeh_rice_bowl": "Tempeh Rice Bowl"})
+
+# Ingredients (not edible), the same 4 fields as `culinary_table.INGREDIENTS`: id, shape, (base, accent), tooltip
+ORCHARD_INGREDIENTS = [
+    ("tofu", "lump", ((246, 242, 224), (214, 206, 176)), "Culture _Soy Milk_ with a Lemon in a Culturing Crock."),
+    ("tempeh", "lump", ((214, 190, 130), (160, 132, 84)), "Culture _Soybeans_ and Rice Vinegar in a Culturing Crock."),
+    ("miso", "jar", ((196, 150, 84), (140, 100, 50)), "Culture _Soybeans, Rice_ and Salt in a Culturing Crock."),
+    ("soy_sauce", "jar", ((64, 36, 22), (110, 70, 40)), "Culture _Soybeans, Wheat_ and Salt with Water in a Culturing Crock."),
+    ("rice_vinegar", "jar", ((236, 224, 170), (190, 170, 110)), "Culture _Rice_ and Sugar with Water in a Culturing Crock."),
+    ("citrus_zest", "lump", ((246, 190, 60), (250, 224, 120)), "A by-product of pressing _Lemons or Oranges_ in a Cold Press."),
+    ("orange_marmalade", "jar", ((240, 140, 30), (252, 190, 80)), "Cook _Oranges_ and Sugar in a Confectionery Kettle."),
+    ("peach_jam", "jar", ((244, 150, 90), (252, 200, 140)), "Cook _Peaches_ and Sugar in a Confectionery Kettle."),
+    ("preserved_lemon", "jar", ((240, 214, 70), (198, 216, 226)), "Pickle _Lemons_ and Salt in a Pickling Crock."),
+    ("pesto", "jar", ((84, 150, 60), (150, 190, 100)), "Mix _Basil, Peanuts_, Garlic Powder and Olive Oil in a Mixer."),
+    ("vinaigrette", "jar", ((226, 200, 96), (160, 170, 70)), "Mix _Olive Oil, Rice Vinegar_ and Salt in a Mixer."),
+]
+
+# Dishes (foods), the shape of `culinary_table.DISHES`: id, nutrition, saturation, shape, (base, accent, topping), group
+ORCHARD_DISHES = [
+    ("candied_citrus", 3, 0.3, "candy", ((248, 170, 40), (252, 214, 100), (255, 240, 200)), "sweet"),
+    ("lemon_curd", 4, 0.4, "jarfood", ((248, 224, 80), (198, 216, 226), (255, 244, 170)), "sweet"),
+    ("lemon_sorbet", 4, 0.4, "cupscoop", ((250, 236, 120), (236, 240, 250), (255, 248, 190)), "frozen"),
+    ("orange_sorbet", 4, 0.4, "cupscoop", ((250, 160, 56), (236, 240, 250), (252, 200, 120)), "frozen"),
+    ("peach_ice_cream", 6, 0.5, "scoop", ((250, 200, 150), (236, 170, 120), (255, 230, 200)), "frozen"),
+    ("pickled_olives", 3, 0.3, "jarfood", ((104, 120, 56), (198, 216, 226), (150, 160, 84)), "pickled"),
+    ("pickled_ginger", 3, 0.3, "jarfood", ((248, 200, 200), (198, 216, 226), (255, 226, 226)), "pickled"),
+    ("canned_peaches", 5, 0.5, "can", ((250, 170, 110), (190, 196, 208), (255, 210, 160)), "canned"),
+    ("olive_pizza", 8, 0.7, "pizza", ((236, 196, 120), (96, 108, 52), (250, 240, 200)), "baked"),
+    ("natto", 4, 0.4, "blob", ((176, 140, 84), (120, 90, 50), (220, 200, 160)), "fermented"),
+    ("sweet_potato_fries", 5, 0.5, "fries", ((236, 150, 60), (250, 190, 100), (200, 110, 40)), "fried"),
+    ("zucchini_fritters", 5, 0.5, "blob", ((120, 170, 80), (226, 196, 90), (250, 240, 150)), "fried"),
+    ("fried_tofu", 5, 0.5, "square", ((232, 176, 84), (250, 222, 150), (196, 130, 50)), "fried"),
+    ("raisins", 3, 0.3, "truffle", ((90, 40, 96), (60, 24, 66), (140, 80, 140)), "dried"),
+    ("dried_citrus_wheels", 3, 0.3, "ring", ((250, 190, 50), (252, 226, 130), (255, 244, 200)), "dried"),
+    ("dried_peaches", 3, 0.3, "slice", ((246, 170, 90), (226, 130, 60), (255, 210, 150)), "dried"),
+    ("fruit_leather", 4, 0.4, "flat", ((200, 60, 90), (150, 36, 66), (230, 110, 130)), "dried"),
+    ("tofu_scramble", 10, 0.7, "plate_mound", ((250, 226, 120), (120, 190, 84), (196, 120, 60)), "meal"),
+    ("eggplant_parmesan", 12, 0.8, "plate_mound", ((120, 60, 110), (210, 56, 44), (250, 236, 170)), "meal"),
+    ("stuffed_peppers", 11, 0.8, "plate_mound", ((214, 52, 40), (240, 224, 170), (250, 240, 200)), "meal"),
+    ("greek_salad", 10, 0.7, "plate_mound", ((110, 190, 84), (210, 56, 44), (104, 110, 52)), "meal"),
+    ("lemon_herb_chicken", 13, 0.8, "plate_roast", ((226, 176, 96), (248, 226, 84), (96, 160, 64)), "meal"),
+    ("orange_glazed_salmon", 13, 0.8, "plate_roast", ((232, 130, 96), (250, 160, 40), (96, 160, 64)), "meal"),
+    ("candied_yams", 10, 0.7, "plate_mound", ((226, 120, 50), (250, 190, 110), (150, 70, 30)), "meal"),
+    ("cabbage_rolls", 11, 0.7, "plate_rolls", ((150, 206, 110), (210, 56, 44), (240, 220, 160)), "meal"),
+    ("miso_glazed_tofu", 11, 0.7, "plate_mound", ((236, 206, 150), (150, 100, 50), (250, 246, 230)), "meal"),
+    ("peanut_noodles", 12, 0.8, "plate_noodles", ((246, 226, 150), (196, 140, 76), (96, 160, 64)), "meal"),
+    ("pesto_pasta", 12, 0.8, "plate_noodles", ((244, 220, 140), (86, 150, 60), (250, 244, 220)), "meal"),
+    ("tempeh_rice_bowl", 12, 0.8, "plate_mound", ((250, 248, 236), (150, 110, 60), (96, 160, 64)), "meal"),
+]
+
+# The two machines, the same columns as `culinary_table.STATIONS`: id, name, heated, stress per RPM, input slots, output slots,
+# input tank (mB), map colour. The Cold Press also has an output tank (2000 mB) and takes one fluid in / makes one fluid out.
+STATIONS2 = [
+    ("cold_press", "Cold Press", False, 3, 3, 1, 2000, "green"),
+    ("culturing_crock", "Culturing Crock", False, 2, 3, 3, 2000, "yellow"),
+]
+STATION_RECIPE_TYPES2 = {"cold_press": "cold_pressing", "culturing_crock": "culturing"}
+
+# Fluids pressed by the Cold Press, the shape of `culinary_drinks_table.FLUIDS`: id, kind, tint, flags, temperature, light, title,
+# made by, used by. Four are drinks (a bottle, a filling recipe, the Beverage Tap), two are cooking oils.
+PRESS_DRINKS = [
+    # id, title, tint, nutrition, saturation, effect (MobEffects constant, seconds, amplifier), kind, flags
+    ("lemon_juice", "Lemon Juice", "F4E050", 2, 0.2, ("JUMP", 60, 0), "WATERY", ""),
+    ("orange_juice", "Orange Juice", "F2962A", 3, 0.3, ("ABSORPTION", 90, 0), "WATERY", ""),
+    ("peach_juice", "Peach Juice", "F6B07A", 3, 0.3, ("MOVEMENT_SPEED", 60, 0), "WATERY", ""),
+    ("soy_milk", "Soy Milk", "E6DEB8", 3, 0.3, ("DAMAGE_RESISTANCE", 45, 0), "OILY", "V2"),
+]
+PRESS_OILS = [
+    ("olive_oil", "Olive Oil", "9CA040", "OILY", "V2"),
+    ("sesame_oil", "Sesame Oil", "C8923C", "OILY", "V2"),
+]
+PRESS_FLUID_USE = {
+    "lemon_juice": ("Cold Press (3 Lemons)", "Beverage Tap, Spout"),
+    "orange_juice": ("Cold Press (3 Oranges)", "Beverage Tap, Spout"),
+    "peach_juice": ("Cold Press (3 Peaches)", "Beverage Tap, Spout"),
+    "soy_milk": ("Cold Press (3 Soybeans + Water)", "Beverage Tap, Spout, Culturing Crock (Tofu)"),
+    "olive_oil": ("Cold Press (4 Olives)", "Mixer (Pesto, Vinaigrette)"),
+    "sesame_oil": ("Cold Press (3 Toasted Sesame)", "Mixer"),
+}
+FLUIDS2 = ([(d[0], d[6], d[2], d[7], 0, -1, d[1], PRESS_FLUID_USE[d[0]][0], PRESS_FLUID_USE[d[0]][1]) for d in PRESS_DRINKS]
+           + [(o[0], o[3], o[2], o[4], 0, -1, o[1], PRESS_FLUID_USE[o[0]][0], PRESS_FLUID_USE[o[0]][1]) for o in PRESS_OILS])
+
+
+def press_item(drink_id):
+    return "%s_bottle" % drink_id
+
+
+# ---- Orchard decor: the farm decor's DiningBlock pattern (boxes are model and collision shape; generated `OrchardPieces.java`) ----
+ORCHARD_DECOR2 = {
+    "fruit_crate": ("Fruit Crate", [
+        (1, 0, 1, 15, 1, 15, "wood"), (1, 1, 1, 15, 7, 2, "wood"), (1, 1, 14, 15, 7, 15, "wood"),
+        (1, 1, 2, 2, 7, 14, "wood"), (14, 1, 2, 15, 7, 14, "wood"), (2, 1, 2, 14, 6, 14, "fruit")],
+     "A wooden crate heaped with lemons, oranges and peaches."),
+    "orchard_ladder": ("Orchard Ladder", [
+        (3, 0, 5, 5, 16, 6, "wood"), (11, 0, 5, 13, 16, 6, "wood"), (5, 2, 5, 11, 3, 6, "wood"), (5, 6, 5, 11, 7, 6, "wood"),
+        (5, 10, 5, 11, 11, 6, "wood"), (5, 14, 5, 11, 15, 6, "wood"), (3, 0, 10, 5, 12, 11, "wood"), (11, 0, 10, 13, 12, 11, "wood")],
+     "A tall wooden stepladder for picking fruit."),
+    "picking_basket": ("Picking Basket", [
+        (3, 0, 3, 13, 1, 13, "straw"), (3, 1, 3, 13, 6, 4, "straw"), (3, 1, 12, 13, 6, 13, "straw"), (3, 1, 4, 4, 6, 12, "straw"),
+        (12, 1, 4, 13, 6, 12, "straw"), (4, 1, 4, 12, 5, 12, "fruit"), (3, 6, 7.5, 13, 11, 8.5, "straw")],
+     "A woven basket for carrying the harvest."),
+}
+ORCHARD_DECOR_RECIPES2 = {
+    "fruit_crate": (2, ["PSP", "S S", "PSP"], {"P": {"tag": "minecraft:planks"}, "S": {"item": "minecraft:stick"}}),
+    "orchard_ladder": (1, ["S S", "SSS", "S S"], {"S": {"item": "minecraft:stick"}}),
+    "picking_basket": (1, ["S S", "SSS"], {"S": {"item": "minecraft:sugar_cane"}}),
+}
+
+# ---- Rows added to the shared tables (see the hook at the end of `culinary_table.py`) ----
+DISHES2_ALL = DISHES2 + ORCHARD_DISHES
+INGREDIENTS2_ALL = INGREDIENTS2 + ORCHARD_INGREDIENTS
+for _t in TREES2:
+    RANKS2[_t[0] + "_sapling"] = 0
+    RANKS2[_t[2]] = 1
+for _i in ORCHARD_INGREDIENTS:
+    RANKS2[_i[0]] = 2
