@@ -536,7 +536,7 @@ def jei_lang(lang):
         lang[f"{MOD}.recipe.{rn}"] = t
     lang[f"{MOD}.jei.armory.time"] = "%s s"
     lang[f"{MOD}.info.tacz_armory.tools"] = ("The Rifling Bench and Receiver Mill cut with a tool you place in the machine: a Rifling Die or an End Mill. "
-        "Steel lasts 512 cuts, Tool Steel 1536 and Carbide 4096. Right-click with the tool, or sneak with an empty hand to take it back. Maintenance Cutting Fluid slows the wear.")
+        "Steel lasts 512 cuts, Tool Steel 1536, Carbide 4096 and Cryo-Treated 8192. Right-click with the tool, or sneak with an empty hand to take it back. Maintenance Cutting Fluid slows the wear.")
     lang[f"{MOD}.info.tacz_armory.forge"] = "The Forge-Fold Anvil folds and forges blades, heads and hafts. It needs heat from a Blaze Burner or other heater underneath, and works faster the hotter that is."
     lang[f"{MOD}.info.tacz_armory.filling"] = ("The Ordnance Filling Station turns a Grenade Shell, a fuze and a fluid into a finished grenade (two per run): "
         "Tear Gas (Chlorine), Napalm (Gasoline), Smoke (Pyroligneous Acid), Cluster (Petroleum Gas), Shaped Charge (Nitric Acid) and Concussion (Nitrogen).")

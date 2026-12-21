@@ -75,8 +75,8 @@ public class MagneticCollectorBlock extends Block {
             Vec3 toCenter = center.subtract(from);
             double dist = toCenter.length();
             if (dist <= CATCH) {
-                insert(level, pos, item);
-                moved++;
+                if (insert(level, pos, item))
+                    moved++; // an item with nowhere to go does not use up the pulse
                 continue;
             }
             Vec3 target = from.add(toCenter.scale(Math.min(HOP, dist - CATCH * 0.5) / dist));
@@ -91,8 +91,9 @@ public class MagneticCollectorBlock extends Block {
             level.sendParticles(ParticleTypes.SNOWFLAKE, center.x, center.y + 0.6, center.z, 3, 0.25, 0.1, 0.25, 0.01);
     }
 
-    private static void insert(ServerLevel level, BlockPos pos, ItemEntity item) {
+    private static boolean insert(ServerLevel level, BlockPos pos, ItemEntity item) {
         ItemStack stack = item.getItem();
+        int before = stack.getCount();
         for (Direction dir : Direction.values()) {
             IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos.relative(dir), dir.getOpposite());
             if (handler == null)
@@ -105,5 +106,6 @@ public class MagneticCollectorBlock extends Block {
             item.discard();
         else
             item.setItem(stack);
+        return stack.getCount() < before;
     }
 }
