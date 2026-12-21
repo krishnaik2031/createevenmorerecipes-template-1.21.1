@@ -18,6 +18,8 @@ OUT = MODID_DATA / "advancement/culinary2"
 
 PRODUCE2 = [c[2] for c in CROPS2]
 BERRY_BUSHES = [p[0] for p in PERENNIALS2 if p[3]]
+BERRIES2 = [p[2] for p in PERENNIALS2 if p[3]]
+HERBS2 = [p[2] for p in PERENNIALS2 if not p[3]]
 HERB_BUSHES = [p[0] for p in PERENNIALS2 if not p[3]]
 ICON_OF_BLOCK = {p[0]: p[1] for p in PERENNIALS2}  # a planted bush has no item: show its cuttings
 
@@ -88,6 +90,27 @@ TREE = [
     ("refrigerator", "root", "place", "refrigerator", "task", "Cold Storage", "Place a Refrigerator: it keeps 27 stacks of food, but only takes them while a Cold Plate chills it"),
     ("kitchen_decor_ii", "refrigerator", "own", ["range_hood", "stove", "prep_counter", "hanging_pot_rack"], "task", "Pro Kitchen",
      "Craft a Range Hood, Stove, Prep Counter or Hanging Pot Rack"),
+    # Chat 7: collections and cuisine goals
+    ("berry_basket", "berry_patch", "all", BERRIES2, "challenge", "Berry Basket", "Hold Strawberries, Blueberries and Raspberries at once"),
+    ("fresh_herbs", "herb_garden", "all", HERBS2, "challenge", "Fresh Herbs", "Hold Basil, Mint, Rosemary and Thyme at once"),
+    ("fruit_salad", "first_fruit", "all", [t[2] for t in TREES2], "challenge", "Fruit Salad", "Hold a Lemon, an Orange, Olives and a Peach at once"),
+    ("stocked_pantry", "pantry_staples", "all", [i[0] for i in INGREDIENTS2], "goal", "Stocked Pantry",
+     "Hold Soy Flour, Sweet Potato Flour, Peanut Butter and Tahini at once"),
+    ("charcuterie", "bbq_smoker", "all", ["bacon", "smoked_sausage", "beef_jerky", "smoked_brisket"], "goal", "Charcuterie Board",
+     "Hold Bacon, Smoked Sausage, Beef Jerky and Smoked Brisket at once"),
+    ("stir_fry_night", "wok_station", "own", ["beef_stir_fry", "chicken_stir_fry", "veggie_stir_fry", "teriyaki_chicken", "kung_pao_chicken", "chow_mein", "mapo_tofu"],
+     "task", "Hot Wok", "Stir fry a dish in the Wok Station"),
+    ("breakfast_club", "griddle", "all", ["fried_eggs", "scrambled_eggs", "omelette", "hash_browns"], "goal", "Breakfast Club",
+     "Hold Fried Eggs, Scrambled Eggs, an Omelette and Hash Browns at once"),
+    ("sushi_chef", "sushi_counter", "all", ["salmon_maki", "nigiri", "california_roll", "temaki"], "goal", "Sushi Chef",
+     "Hold Salmon Maki, Nigiri, a California Roll and a Temaki at once"),
+    ("dim_sum", "steamer", "all", ["pork_bao", "siu_mai", "mantou", "rice_roll"], "goal", "Dim Sum Cart", "Hold Pork Bao, Siu Mai, Mantou and a Rice Roll at once"),
+    ("tandoori_night", "tandoor_oven", "all", ["naan", "chicken_tikka", "seekh_kebab", "samosa"], "goal", "Tandoori Night",
+     "Hold Naan, Chicken Tikka, Seekh Kebab and a Samosa at once"),
+    ("burger_flipper", "sandwich_station", "own", ["cheeseburger", "bacon_burger"], "task", "Burger Flipper", "Stack a Cheeseburger or a Bacon Burger"),
+    ("supercompressed_kitchen", "compressed_kitchen", "place",
+     ["supercompressed_" + n for n in ("cold_press", "culturing_crock", "butchers_block", "sausage_stuffer", "bbq_smoker", "wok_station", "soup_pot", "griddle", "tortilla_press", "tandoor_oven", "sushi_counter", "sandwich_station", "steamer")],
+     "goal", "Industrial Gourmet", "Place a Supercompressed twin of a Culinary II kitchen machine"),
 ]
 
 

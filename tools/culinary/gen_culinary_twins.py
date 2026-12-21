@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Culinary chat 5, Compressed twins: assets, recipes and lang of the 20 Compressed kitchen machines (the seven of chat 5: Brick Oven, Deep Fryer,
+"""Culinary chat 5, Compressed twins: assets, recipes and lang of the 26 Compressed kitchen machines (the seven of chat 5: Brick Oven, Deep Fryer,
 Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, Coffee Roaster, plus the 13 Culinary II stations of chat 6). Mirrors `culinary/twins/CulinaryTwins.java`
 (STATIONS) and the machine rows of `culinary_table.py`; `tools/check_food.py` (`food-twins`) compares them.
 
@@ -38,6 +38,9 @@ TWINS = {
     "cold_press": "bronze", "culturing_crock": "bronze", "butchers_block": "bronze", "sausage_stuffer": "bronze",
     "tortilla_press": "bronze", "sushi_counter": "bronze", "sandwich_station": "bronze",
     "bbq_smoker": "steel", "wok_station": "steel", "soup_pot": "steel", "griddle": "steel", "tandoor_oven": "steel", "steamer": "steel",
+    # Bakery chat 5: the six Bakery machines (none is heated: all Bronze)
+    "decorating_station": "bronze", "pastry_sheeter": "bronze", "glazing_rack": "bronze", "sourdough_crock": "bronze",
+    "cooling_rack": "bronze", "chocolate_fountain": "bronze",
 }
 COLD = {"ice_cream_churn"}
 FACES = ("front", "side", "top")
@@ -133,7 +136,8 @@ def lang(rows):
     entries["createevenmorerecipes.info.culinary.twins"] = (
         "A Compressed twin of a kitchen machine (the Brick Oven, Deep Fryer, Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, "
         "Coffee Roaster and the thirteen Culinary II stations: Cold Press, Culturing Crock, Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok "
-        "Station, Soup Pot, Griddle, Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station and Steamer): the plain machine with a "
+        "Station, Soup Pot, Griddle, Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station and Steamer, and the six Bakery machines: "
+        "Decorating Station, Pastry Sheeter, Glazing Rack, Sourdough Crock, Cooling Rack and Chocolate Fountain): the plain machine with a "
         "Thermal Mechanism and four Sheet Blocks (Bronze or Steel, as the machine's tooltip says). It works at 2x speed, finishes up to 16 "
         "runs per cycle, has 2x the output slots and 8x the tanks, for 8x the stress. The recipes, heat and Cold Plate are the plain "
         "machine's. It upgrades again to a Supercompressed twin (Titanium or Blazesteel Sheet Blocks).")

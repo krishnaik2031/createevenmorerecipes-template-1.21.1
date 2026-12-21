@@ -236,6 +236,16 @@
         ]
       }
     },
+    "supercompressed_chocolate_fountain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_chocolate_fountain"
+          }
+        ]
+      }
+    },
     "supercompressed_cinnabar_retort": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -332,6 +342,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_coolant_jacket"
+          }
+        ]
+      }
+    },
+    "supercompressed_cooling_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cooling_rack"
           }
         ]
       }
@@ -472,6 +492,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_dairy_churn"
+          }
+        ]
+      }
+    },
+    "supercompressed_decorating_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_decorating_station"
           }
         ]
       }
@@ -682,6 +712,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_glassworks"
+          }
+        ]
+      }
+    },
+    "supercompressed_glazing_rack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_glazing_rack"
           }
         ]
       }
@@ -962,6 +1002,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_ozone_generator"
+          }
+        ]
+      }
+    },
+    "supercompressed_pastry_sheeter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pastry_sheeter"
           }
         ]
       }
@@ -1266,6 +1316,16 @@
         ]
       }
     },
+    "supercompressed_sourdough_crock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sourdough_crock"
+          }
+        ]
+      }
+    },
     "supercompressed_spinning_wheel": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1461,6 +1521,7 @@
       "supercompressed_centrifuge",
       "supercompressed_charge_infuser",
       "supercompressed_chemical_reactor",
+      "supercompressed_chocolate_fountain",
       "supercompressed_cinnabar_retort",
       "supercompressed_cobbler_bench",
       "supercompressed_coffee_roaster",
@@ -1471,6 +1532,7 @@
       "supercompressed_concrete_mixer",
       "supercompressed_confectionery_kettle",
       "supercompressed_coolant_jacket",
+      "supercompressed_cooling_rack",
       "supercompressed_coopers_bench",
       "supercompressed_copper_kettle",
       "supercompressed_core_oven",
@@ -1485,6 +1547,7 @@
       "supercompressed_culturing_crock",
       "supercompressed_cutting_fluid_nozzle",
       "supercompressed_dairy_churn",
+      "supercompressed_decorating_station",
       "supercompressed_deep_fryer",
       "supercompressed_delayed_coker",
       "supercompressed_desalter",
@@ -1506,6 +1569,7 @@
       "supercompressed_geothermal_well",
       "supercompressed_glass_tank_furnace",
       "supercompressed_glassworks",
+      "supercompressed_glazing_rack",
       "supercompressed_griddle",
       "supercompressed_heat_pump",
       "supercompressed_honey_extractor",
@@ -1534,6 +1598,7 @@
       "supercompressed_ordnance_filling_station",
       "supercompressed_oxygen_lance",
       "supercompressed_ozone_generator",
+      "supercompressed_pastry_sheeter",
       "supercompressed_pattern_shop_bench",
       "supercompressed_pharmacy_reactor",
       "supercompressed_planer",
@@ -1564,6 +1629,7 @@
       "supercompressed_solvent_extractor",
       "supercompressed_soul_still",
       "supercompressed_soup_pot",
+      "supercompressed_sourdough_crock",
       "supercompressed_spinning_wheel",
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",

@@ -7,7 +7,9 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
+import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -43,6 +45,14 @@ final class CulinarySceneKit {
             tag.putInt("Time", time);
             tag.putFloat("Progress", progress);
         });
+    }
+
+    /** Shows a machine's motor and shaft and spins them at 16 RPM, with the speed indicator on the machine. */
+    static void spin(CreateSceneBuilder scene, Selection kinetics, BlockPos machine) {
+        scene.world().showSection(kinetics, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 16);
+        scene.effects().rotationSpeedIndicator(machine);
     }
 
     /** Puts a stack in an input slot of a machine. */

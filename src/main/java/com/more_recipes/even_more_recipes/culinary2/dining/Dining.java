@@ -24,6 +24,11 @@ public final class Dining {
         FoodJournal.init();
     }
 
+    /** In {@code commonSetup}'s {@code enqueueWork}. */
+    public static void commonSetup() {
+        Feasts.commonSetup();
+    }
+
     public static void register(IEventBus modEventBus) {
         FoodJournal.register(modEventBus);
         BalancedDiet.register(modEventBus);
