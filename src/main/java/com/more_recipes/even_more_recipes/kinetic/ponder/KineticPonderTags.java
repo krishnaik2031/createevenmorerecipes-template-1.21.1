@@ -130,5 +130,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.logext.ponder.LogExtPonderTags.register(helper);
         // The Frontier + Workshop expansion's tag (same plugin)
         com.more_recipes.even_more_recipes.frontier2.ponder.Frontier2PonderTags.register(helper);
+        // The Gemworks update's tag (same plugin)
+        com.more_recipes.even_more_recipes.gemworks.ponder.GemworksPonderTags.register(helper);
     }
 }

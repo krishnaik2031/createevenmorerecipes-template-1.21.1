@@ -119,6 +119,7 @@ public final class Gemworks {
         LabGems.init();
         Faceting.init();
         GemUses.init();
+        GemTiers.init();
     }
 
     /** Mod bus hook: the Diamond Sandpaper's durability (Create's constructor fixes 8, so it is patched afterwards). */
@@ -141,6 +142,7 @@ public final class Gemworks {
         DisplaySource.BY_BLOCK.add(HPHT_PRESS.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(CVD_REACTOR.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(VERNEUIL_FURNACE.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        GemTiers.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -148,6 +150,7 @@ public final class Gemworks {
         WorkshopMachineBlockEntity.registerCapabilities(event, CVD_REACTOR.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, VERNEUIL_FURNACE.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, LAPIDARY_BENCH.type().get());
+        GemTiers.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -158,6 +161,7 @@ public final class Gemworks {
         out.addAll(LabGems.tabItems());
         out.add(LAPIDARY_BENCH.stack());
         out.addAll(GemUses.tabItems());
+        out.addAll(GemTiers.tabItems());
         return out;
     }
 }

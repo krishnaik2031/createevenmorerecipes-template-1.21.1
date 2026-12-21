@@ -241,6 +241,9 @@ AUTO = [
     ("compressed_retting_tank", True), ("compressed_spinning_wheel", False), ("compressed_rope_walk", True),
     ("compressed_cobbler_bench", False), ("compressed_fletchers_bench", False), ("compressed_wood_chipper", False),
     ("compressed_planer", False), ("compressed_coopers_bench", False), ("compressed_stone_dresser", False),
+    # gemworks chat 4 (GemTiers)
+    ("compressed_hpht_press", False), ("compressed_cvd_reactor", True), ("compressed_verneuil_furnace", False),
+    ("compressed_lapidary_bench", False),
 ]
 OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in ("bronze", "steel", "cast_iron"))
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel"}
@@ -338,7 +341,7 @@ GOLD_FRAME = {(0xF2, 0xCC, 0x6A): 0.85, (0x8E, 0x62, 0x18): 0.25, (0xFF, 0xEE, 0
 
 # Textures whose copper-red-looking pixels are the machine's own colours (bricks, terracotta, tea green): only the gold frame turns
 # into the line's metal. Culinary chat 5's Compressed kitchen twins.
-FRAME_ONLY = ("culinary/compressed_", "frontier2/tiers/compressed_")
+FRAME_ONLY = ("culinary/compressed_", "frontier2/tiers/compressed_", "gemworks/tiers/compressed_")
 
 
 def recolour(img, ramp, metal=True):

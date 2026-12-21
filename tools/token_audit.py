@@ -66,8 +66,20 @@ def git_files():
     return [p for p in out.split("\0") if p]
 
 
+def main_checkout():
+    """The main checkout (first `git worktree list` entry): chats run from worktrees, but their transcripts live under the main path."""
+    try:
+        out = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
+        first = out.split("\n")[0]
+        if first.startswith("worktree "):
+            return Path(first[9:])
+    except OSError:
+        pass
+    return ROOT
+
+
 def project_memory_dir():
-    slug = "-" + str(ROOT).strip("/").replace("/", "-").replace(".", "-")
+    slug = "-" + str(main_checkout()).strip("/").replace("/", "-").replace(".", "-")
     return HOME / ".claude" / "projects" / slug
 
 
@@ -528,8 +540,9 @@ def audit_batching(n, since, before_k, after_cap):
     solo = Counter(call_label(r["calls"][0][1], r["calls"][0][2]) for s in after for r in s["seq"] if r and len(r["calls"]) == 1)
     print("\n  Tools most often called alone (one call in the request), count:")
     print("    " + ", ".join(f"{k} {v}" for k, v in solo.most_common(n)))
-    ctx_s = sum(1 for s in after if any("tools/ctx.py" in (c[2].get("command") or "") for r in s["seq"] if r for c in r["calls"] if c[1] == "Bash"))
-    print(f"\n  tools/ctx.py used in {ctx_s} of {a['n']} sessions")
+    def used(needle):
+        return sum(1 for s in after if any(needle in (c[2].get("command") or "") for r in s["seq"] if r for c in r["calls"] if c[1] == "Bash"))
+    print("\n  Batching helpers used (sessions of %d): " % a["n"] + ", ".join(f"{t} {used(t)}" for t in ("tools/ctx.py", "tools/grep_ctx.py", "tools/precommit.py")))
     serial, opening = 0, []
     for s in after:
         firsts = [r for r in s["seq"] if r and r["calls"]][:3]
