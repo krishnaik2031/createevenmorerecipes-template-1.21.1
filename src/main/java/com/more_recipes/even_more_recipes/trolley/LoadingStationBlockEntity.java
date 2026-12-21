@@ -78,12 +78,22 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         return TrolleyItem.address(trolley).isEmpty();
     }
 
+    /** Whether a Trolley Lock lets this station unload the trolley (only an Addressed Station with a matching address filter does). */
+    protected boolean lockAllows(ItemStack trolley, ItemStack cargo) {
+        return false;
+    }
+
+    /** {@link #unloadsHere} plus the trolley's lock. */
+    protected final boolean unloadAllowed(ItemStack trolley, ItemStack cargo) {
+        return unloadsHere(trolley, cargo) && (!TrolleyItem.isLocked(trolley) || lockAllows(trolley, cargo));
+    }
+
     /** Called when a stack of {@code cargo} was unloaded here (for Display Link counters). */
     protected void unloaded(ItemStack trolley, ItemStack cargo) {}
 
     private boolean anyUnloadable(ItemStack trolley) {
         for (ItemStack cargo : TrolleyItem.cargo(trolley))
-            if (!cargo.isEmpty() && unloadsHere(trolley, cargo))
+            if (!cargo.isEmpty() && unloadAllowed(trolley, cargo))
                 return true;
         return false;
     }
@@ -118,7 +128,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         if (!addressAccepted(stack))
             return 0;
         for (ItemStack cargo : TrolleyItem.cargo(stack))
-            if (!cargo.isEmpty() && unloadsHere(stack, cargo))
+            if (!cargo.isEmpty() && unloadAllowed(stack, cargo))
                 return ItemHandlerHelper.insertItem(inventory, cargo.copyWithCount(1), true).isEmpty() ? 1 : 0;
         return 0;
     }
@@ -213,7 +223,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         NonNullList<ItemStack> cargo = TrolleyItem.cargo(held);
         for (int i = 0; i < cargo.size(); i++) {
             ItemStack stack = cargo.get(i);
-            if (stack.isEmpty() || !unloadsHere(held, stack))
+            if (stack.isEmpty() || !unloadAllowed(held, stack))
                 continue;
             ItemStack left = ItemHandlerHelper.insertItem(inventory, stack, false);
             if (left.getCount() == stack.getCount())
