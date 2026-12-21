@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Boots the mod in a headless server and runs the permanent game tests, then greps the log. Standard library only.
 
-Usage (repo root):  python3 tools/check_boot.py [--boot-only] [--sable] [--offline] [--timeout SECONDS] [--no-log] [--no-warn]
+Usage (repo root):  python3 tools/check_boot.py [--boot-only] [--sable] [--offline] [--timeout SECONDS] [--no-log] [--no-warn] [--grep REGEX [-m N] [-C N]]
 
 Default: `./gradlew runGameTestServer` (no EULA needed, ~30 s once Gradle is warm). It loads every mod and mixin,
 registers every block, item and fluid, loads every recipe and loot table, runs the game tests in
@@ -12,6 +12,8 @@ src/main/java/.../gametest/SmokeGameTests.java and exits. Then check_log's rules
     --offline     pass --offline to Gradle (dependencies already cached)
     --timeout     kill the run after this many seconds (default 900)
     --no-log      skip the log grep
+    --grep REGEX  after the run print the log lines matching REGEX (numbered; -m N lines, default 30; -C N context), so a
+                  temporary game test's own lines need no `grep -n ... latest.log` / `sed -n` calls afterwards
 
 Errors:
   boot-fail      Gradle or the server exited non-zero (a crash on boot, e.g. a duplicate registration, a bad mixin target)
@@ -125,4 +127,8 @@ def run(ctx):
 
 
 if __name__ == "__main__":
-    sys.exit(cli(NAME, run))
+    code = cli(NAME, run)
+    if "--grep" in sys.argv:
+        import check_log
+        check_log.grep_log()
+    sys.exit(code)

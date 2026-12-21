@@ -83,6 +83,7 @@ public class BrazierBlockEntity extends BlockEntity implements IHaveGoggleInform
             return fuel.isItemValid(slot, stack);
         }
     };
+    private final com.more_recipes.even_more_recipes.pyro.FlueDraft.Burner flue = new com.more_recipes.even_more_recipes.pyro.FlueDraft.Burner();
     private int burnTime;
     private boolean syncedBurning;
 
@@ -119,7 +120,7 @@ public class BrazierBlockEntity extends BlockEntity implements IHaveGoggleInform
         if (level == null || level.isClientSide)
             return;
         if (burnTime > 0)
-            burnTime--;
+            burnTime -= flue.step(level, worldPosition, 1f); // Flue Pipes above save fuel (Pyro, FlueDraft)
         if (burnTime <= 0) {
             ItemStack stack = fuel.getStackInSlot(0);
             if (!stack.isEmpty()) {

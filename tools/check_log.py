@@ -2,7 +2,7 @@
 """Greps a dev-run log (./gradlew runClient / runServer) for the problems guide/testing.md lists.
 
 Usage (repo root, standard library only):
-    python3 tools/check_log.py [--log run/logs/latest.log] [--sable] [--only s] [--no-warn]
+    python3 tools/check_log.py [--log run/logs/latest.log] [--sable] [--only s] [--no-warn] [--grep REGEX [-m N] [-C N]]
 
 Reads run/logs/latest.log (and run/logs/debug.log next to it, for the mixin lines) by default. Messages are grouped
 (numbers, coordinates and timestamps stripped) and counted.
@@ -16,6 +16,10 @@ Warnings:
   log-stale      the log is older than the newest file under src/ (a run of an older build)
   log-sable      --sable given but Sable is not among the loaded mods (run with -Pwith_sable=true)
   log-mixin      fewer of this mod's mixins applied than are listed (lazily loaded targets that the run never reached)
+
+--grep REGEX prints the matching lines of the log (numbered, at most -m, default 30, each cut to 300 chars, -C N lines of
+context, default 0) after the checks, so a test run's results need no separate `grep -n ... latest.log` or `sed -n` calls
+(`check_boot.py --grep REGEX` does the same after its run).
 
 Known expected lines (the TaCZ `minecraft:placeable` tag error) are filtered; add more under "log" in
 tools/check_allow.json (glob on the normalised message).
@@ -39,6 +43,38 @@ def normalise(line):
     line = re.sub(r"\[[^\]]*/(?:ERROR|WARN|INFO|DEBUG)\]\s*", "", line)
     line = re.sub(r"-?\d+(\.\d+)?", "#", line)
     return line.strip()[:240]
+
+
+def grep_log(argv=None):
+    """--grep REGEX [-m N] [-C N]: print matching lines of the log (see the module docstring)."""
+    argv = sys.argv[1:] if argv is None else argv
+    if "--grep" not in argv:
+        return
+    def val(flag, default):
+        return int(argv[argv.index(flag) + 1]) if flag in argv else default
+    rx = re.compile(argv[argv.index("--grep") + 1], re.I)
+    latest = Path(argv[argv.index("--log") + 1]) if "--log" in argv else ROOT / "run/logs/latest.log"
+    if not latest.is_absolute():
+        latest = ROOT / latest
+    if not latest.exists():
+        print("no log at %s" % rel(latest))
+        return
+    lines = latest.read_text(encoding="utf-8", errors="replace").splitlines()
+    limit, ctx_n = val("-m", 30), val("-C", 0)
+    hits = [i for i, l in enumerate(lines) if rx.search(l)]
+    print("== log lines matching /%s/ in %s: %d ==" % (rx.pattern, rel(latest), len(hits)))
+    last = -2
+    for h in hits[:limit]:
+        lo, hi = max(0, h - ctx_n), min(len(lines) - 1, h + ctx_n)
+        if lo <= last + 1:
+            lo = last + 1
+        elif last >= 0:
+            print("--")
+        for i in range(lo, hi + 1):
+            print("%d%s%s" % (i + 1, ":" if i == h else "-", lines[i][:300]))
+        last = max(last, hi)
+    if len(hits) > limit:
+        print("[%d more: raise -m or narrow the regex]" % (len(hits) - limit))
 
 
 def run(ctx):
@@ -81,4 +117,6 @@ def run(ctx):
 
 
 if __name__ == "__main__":
-    sys.exit(cli(NAME, run))
+    code = cli(NAME, run)
+    grep_log()
+    sys.exit(code)
