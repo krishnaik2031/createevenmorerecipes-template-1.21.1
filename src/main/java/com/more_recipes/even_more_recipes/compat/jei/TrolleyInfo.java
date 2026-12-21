@@ -57,6 +57,11 @@ public final class TrolleyInfo {
         add(reg, Trolleys.TITANIUM_STATION_ITEM.get(), "titanium_loading_station");
         add(reg, Trolleys.HANGAR_ITEM.get(), "trolley_hangar");
         add(reg, Trolleys.FILL_DETECTOR_ITEM.get(), "fill_detector");
+        add(reg, Trolleys.OVERFLOW_SWITCH_ITEM.get(), "overflow_switch");
+        add(reg, Trolleys.RATIO_SWITCH_ITEM.get(), "ratio_switch");
+        add(reg, Trolleys.MERGE_GATE_ITEM.get(), "merge_gate");
+        add(reg, Trolleys.CARGO_DETECTOR_ITEM.get(), "cargo_detector");
+        add(reg, Trolleys.LINE_MONITOR_ITEM.get(), "line_monitor");
         add(reg, TrolleyDecor.GANTRY_SUPPORT_ITEM.get(), "gantry_support");
         add(reg, TrolleyDecor.PLATFORM_CANOPY_ITEM.get(), "platform_canopy");
         add(reg, TrolleyDecor.STATION_SIGN_ITEM.get(), "station_sign");
