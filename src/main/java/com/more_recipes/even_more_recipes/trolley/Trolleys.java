@@ -84,6 +84,8 @@ public final class Trolleys {
     public static final float BRAKE_SPEED = 0.15f;
     /** Ticks a Trolley Detector's redstone pulse lasts. */
     public static final int PULSE = 8;
+    /** Ticks a Fill Detector keeps the reading of the trolley that passed on its comparator output. */
+    public static final int FILL_HOLD = 20;
 
     private static BlockBehaviour.Properties props(MapColor colour, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(colour).sound(sound).strength(2.0f, 6.0f).noOcclusion()
@@ -128,6 +130,21 @@ public final class Trolleys {
     public static final DeferredBlock<RailControlBlock> DETECTOR = BLOCKS.registerBlock("trolley_detector",
         props -> new RailControlBlock(props, ControlKind.DETECTOR), props(MapColor.COLOR_GRAY, SoundType.COPPER));
 
+    public static final DeferredBlock<RailControlBlock> FILL_DETECTOR = BLOCKS.registerBlock("fill_detector",
+        props -> new RailControlBlock(props, ControlKind.FILL), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<FilteredStationBlock> FILTERED = BLOCKS.registerBlock("filtered_station",
+        FilteredStationBlock::new, props(MapColor.COLOR_YELLOW, SoundType.COPPER));
+    public static final DeferredBlock<TierStationBlock> BRONZE_STATION = BLOCKS.registerBlock("bronze_loading_station",
+        props -> new TierStationBlock(props, StationTier.BRONZE), props(MapColor.COLOR_ORANGE, SoundType.COPPER));
+    public static final DeferredBlock<TierStationBlock> STEEL_STATION = BLOCKS.registerBlock("steel_loading_station",
+        props -> new TierStationBlock(props, StationTier.STEEL), props(MapColor.COLOR_LIGHT_GRAY, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<TierStationBlock> TITANIUM_STATION = BLOCKS.registerBlock("titanium_loading_station",
+        props -> new TierStationBlock(props, StationTier.TITANIUM), props(MapColor.COLOR_LIGHT_BLUE, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<TrolleyHangarBlock> HANGAR = BLOCKS.registerBlock("trolley_hangar", TrolleyHangarBlock::new,
+        props(MapColor.COLOR_LIGHT_BLUE, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<TransshipmentDockBlock> DOCK = BLOCKS.registerBlock("transshipment_dock",
+        TransshipmentDockBlock::new, props(MapColor.COLOR_ORANGE, SoundType.COPPER));
+
     public static final DeferredBlock<WaypointPostBlock> WAYPOINT =
         BLOCKS.registerBlock("waypoint_post", WaypointPostBlock::new, props(MapColor.COLOR_RED, SoundType.COPPER));
     public static final DeferredBlock<TimetableDepotBlock> TIMETABLE =
@@ -169,6 +186,13 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> SORTER_ITEM = ITEMS.registerSimpleBlockItem(SORTER);
     public static final DeferredItem<BlockItem> COPIER_ITEM = ITEMS.registerSimpleBlockItem(COPIER);
     public static final DeferredItem<BlockItem> BELL_ITEM = ITEMS.registerSimpleBlockItem(BELL);
+    public static final DeferredItem<BlockItem> FILL_DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(FILL_DETECTOR);
+    public static final DeferredItem<BlockItem> FILTERED_ITEM = ITEMS.registerSimpleBlockItem(FILTERED);
+    public static final DeferredItem<BlockItem> BRONZE_STATION_ITEM = ITEMS.registerSimpleBlockItem(BRONZE_STATION);
+    public static final DeferredItem<BlockItem> STEEL_STATION_ITEM = ITEMS.registerSimpleBlockItem(STEEL_STATION);
+    public static final DeferredItem<BlockItem> TITANIUM_STATION_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_STATION);
+    public static final DeferredItem<BlockItem> HANGAR_ITEM = ITEMS.registerSimpleBlockItem(HANGAR);
+    public static final DeferredItem<BlockItem> DOCK_ITEM = ITEMS.registerSimpleBlockItem(DOCK);
     public static final DeferredItem<RouteCardItem> ROUTE_CARD = ITEMS.registerItem("route_card", RouteCardItem::new);
     public static final DeferredItem<TrolleyItem> TROLLEY =
         ITEMS.registerItem("trolley", props -> new TrolleyItem(props, FRONTIER_SLOTS));
@@ -229,7 +253,7 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailControlBlockEntity>> CONTROL_BE =
         BLOCK_ENTITY_TYPES.register("rail_control", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailControlBlockEntity(Trolleys.CONTROL_BE.get(), pos, state), SIGNAL.get(), BOOSTER.get(),
-            BRAKE.get(), DETECTOR.get()).build(null));
+            BRAKE.get(), DETECTOR.get(), FILL_DETECTOR.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaypointPostBlockEntity>> WAYPOINT_BE =
         BLOCK_ENTITY_TYPES.register("waypoint_post", () -> BlockEntityType.Builder.of(
@@ -244,6 +268,20 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RouteCopierBlockEntity>> COPIER_BE =
         BLOCK_ENTITY_TYPES.register("route_copier", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RouteCopierBlockEntity(Trolleys.COPIER_BE.get(), pos, state), COPIER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FilteredStationBlockEntity>> FILTERED_BE =
+        BLOCK_ENTITY_TYPES.register("filtered_station", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new FilteredStationBlockEntity(Trolleys.FILTERED_BE.get(), pos, state), FILTERED.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TierStationBlockEntity>> TIER_STATION_BE =
+        BLOCK_ENTITY_TYPES.register("tier_loading_station", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TierStationBlockEntity(Trolleys.TIER_STATION_BE.get(), pos, state), BRONZE_STATION.get(),
+            STEEL_STATION.get(), TITANIUM_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyHangarBlockEntity>> HANGAR_BE =
+        BLOCK_ENTITY_TYPES.register("trolley_hangar", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TrolleyHangarBlockEntity(Trolleys.HANGAR_BE.get(), pos, state), HANGAR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransshipmentDockBlockEntity>> DOCK_BE =
+        BLOCK_ENTITY_TYPES.register("transshipment_dock", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TransshipmentDockBlockEntity(Trolleys.DOCK_BE.get(), pos, state), DOCK.get()).build(null));
 
     public static final DeferredHolder<DisplaySource, RouteDisplaySource> ROUTE_SOURCE =
         Logistics2.DISPLAY_SOURCES.register("route", RouteDisplaySource::new);
@@ -265,7 +303,10 @@ public final class Trolleys {
         DisplaySource.BY_BLOCK.add(STATION.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ADDRESSED.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_STOP.get(), DISPLAY_SOURCE.get());
-        for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT))
+        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK))
+            DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
+        for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
+            FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK))
             DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
     }
@@ -276,7 +317,8 @@ public final class Trolleys {
             BLAZESTEEL_RAIL_ITEM, CRYOSTEEL_RAIL_ITEM, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
             BEARING_UPGRADE, RACK_UPGRADE, LOCK_UPGRADE, YARD_ITEM, ROUTE_CARD, WAYPOINT_ITEM, TIMETABLE_ITEM, CALL_BUTTON_ITEM,
             TrolleyDecor.GANTRY_SUPPORT_ITEM, TrolleyDecor.PLATFORM_CANOPY_ITEM, TrolleyDecor.STATION_SIGN_ITEM,
-            TrolleyDecor.HANGING_LANTERN_ITEM, PAINTER_ITEM, SORTER_ITEM, COPIER_ITEM, BELL_ITEM);
+            TrolleyDecor.HANGING_LANTERN_ITEM, PAINTER_ITEM, SORTER_ITEM, COPIER_ITEM, BELL_ITEM, FILTERED_ITEM, DOCK_ITEM,
+            BRONZE_STATION_ITEM, STEEL_STATION_ITEM, TITANIUM_STATION_ITEM, HANGAR_ITEM, FILL_DETECTOR_ITEM);
     }
 
     /** Every trolley kind (the client tints them with the trolley's paint). */

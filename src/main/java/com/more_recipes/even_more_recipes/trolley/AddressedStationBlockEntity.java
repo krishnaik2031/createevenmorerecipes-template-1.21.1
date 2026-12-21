@@ -42,7 +42,7 @@ public class AddressedStationBlockEntity extends LoadingStationBlockEntity {
         behaviours.add(filtering);
     }
 
-    private static Direction filterSide(BlockState state) {
+    static Direction filterSide(BlockState state) {
         Direction facing = state.getValue(LoadingStationBlock.FACING);
         return facing.getAxis() == Direction.Axis.Y ? Direction.NORTH : Direction.UP;
     }

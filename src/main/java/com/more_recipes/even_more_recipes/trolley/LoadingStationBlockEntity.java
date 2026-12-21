@@ -107,6 +107,16 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         return false;
     }
 
+    /** Ticks between two working rounds (the Bronze, Steel and Titanium Loading Stations are faster). */
+    protected int interval() {
+        return INTERVAL;
+    }
+
+    /** Stacks moved per working round. */
+    protected int stacksPerRound() {
+        return 1;
+    }
+
     protected IItemHandler inventory() {
         Direction facing = getBlockState().getValue(LoadingStationBlock.FACING);
         return level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(facing), facing.getOpposite());
@@ -134,9 +144,11 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         if (mode() == StationMode.LOAD) {
             if (!TrolleyItem.isEmpty(stack))
                 return 0;
-            for (int slot = 0; slot < inventory.getSlots(); slot++)
-                if (cargoAllowed(inventory.extractItem(slot, 1, true)))
+            for (int slot = 0; slot < inventory.getSlots(); slot++) {
+                ItemStack probe = inventory.extractItem(slot, 1, true);
+                if (!probe.isEmpty() && cargoAllowed(probe))
                     return 1;
+            }
             return 0;
         }
         if (!addressAccepted(stack))
@@ -155,7 +167,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
             held = item.stack.copy();
             setCondition(Routes.arrived(held, worldPosition));
             idle = 0;
-            cooldown = INTERVAL;
+            cooldown = interval();
             landed();
             notifyChange();
         } else {
@@ -194,7 +206,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         super.serverTick();
         if (--cooldown > 0 || held.isEmpty())
             return;
-        cooldown = INTERVAL;
+        cooldown = interval();
         if (level.hasNeighborSignal(worldPosition))
             return;
         IItemHandler inventory = inventory();
@@ -207,9 +219,12 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     private void workLoad(IItemHandler inventory) {
-        if (loadOneStack(inventory)) {
+        int stacks = 0;
+        while (stacks < stacksPerRound() && loadOneStack(inventory))
+            stacks++;
+        if (stacks > 0) {
             idle = 0;
-            moved++;
+            moved += stacks;
             notifyChange();
             return;
         }
@@ -220,9 +235,12 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     private void workUnload(IItemHandler inventory) {
-        if (unloadOneStack(inventory)) {
+        int stacks = 0;
+        while (stacks < stacksPerRound() && unloadOneStack(inventory))
+            stacks++;
+        if (stacks > 0) {
             idle = 0;
-            moved++;
+            moved += stacks;
             notifyChange();
             return;
         }
