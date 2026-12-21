@@ -19,6 +19,8 @@ import json
 import sys
 from pathlib import Path
 
+import gemworks_table as T  # noqa: E402  (HERE is on sys.path when run as a script)
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "workshop"))
 from workshop_common import (ASSETS, MOD, ROOT, TEXTURES, box, create_texture, minecraft_texture, recolour,  # noqa: E402
@@ -35,7 +37,25 @@ SANDPAPER = [(0.0, (60, 90, 110)), (0.5, (150, 210, 228)), (1.0, (232, 250, 255)
 GUNMETAL = [(0.0, (20, 22, 28)), (0.5, (66, 72, 84)), (1.0, (128, 136, 150))]
 TITANIUM = [(0.0, (34, 36, 48)), (0.5, (108, 114, 134)), (1.0, (190, 196, 218))]
 
-MACHINES = ("hpht_press", "cvd_reactor")
+MACHINES = ("hpht_press", "cvd_reactor", "verneuil_furnace")
+
+# ---- Chat 2: lab gem colours (dark, mid, light), the source vanilla textures, the dopant / alumina-line ramps -------------
+GEM_RAMPS = {
+    "ruby": [(0.0, (70, 0, 14)), (0.5, (210, 24, 48)), (1.0, (255, 150, 160))],
+    "sapphire": [(0.0, (8, 18, 96)), (0.5, (44, 84, 224)), (1.0, (176, 206, 255))],
+    "topaz": [(0.0, (130, 68, 0)), (0.5, (242, 172, 30)), (1.0, (255, 238, 160))],
+    "peridot": [(0.0, (38, 78, 0)), (0.5, (132, 202, 30)), (1.0, (224, 255, 150))],
+    "opal": [(0.0, (150, 158, 190)), (0.5, (238, 234, 246)), (1.0, (255, 255, 255))],
+}
+GEM_SOURCE = {"ruby": "item/diamond", "sapphire": "item/diamond", "topaz": "item/emerald", "peridot": "item/quartz",
+              "opal": "item/lapis_lazuli"}
+BLOCK_SOURCE = {"ruby": "block/diamond_block", "sapphire": "block/diamond_block", "topaz": "block/emerald_block",
+                "peridot": "block/emerald_block", "opal": "block/lapis_block"}
+OPAL_SPECKS = ((255, 150, 210), (120, 230, 255), (255, 235, 130), (170, 255, 190))
+KAOLIN = [(0.0, (176, 170, 156)), (0.5, (226, 222, 210)), (1.0, (252, 250, 244))]
+HYDROXIDE = [(0.0, (120, 140, 166)), (0.5, (196, 212, 230)), (1.0, (244, 249, 253))]
+ALUMINA = [(0.0, (176, 170, 164)), (0.5, (236, 232, 226)), (1.0, (255, 255, 255))]
+KILN = [(0.0, (30, 14, 10)), (0.5, (110, 56, 40)), (1.0, (196, 120, 82))]
 
 
 def write_json(path, data):
@@ -138,6 +158,41 @@ def tex_graphite_block():
     return img
 
 
+def dim(ramp, factor=0.78):
+    """A duller copy of a ramp for the rough stones (the cut gem is the bright one)."""
+    return [(p, tuple(int(c * factor * 0.85 + 70 * (1 - factor)) for c in col)) for p, col in ramp]
+
+
+def tex_gem(gem):
+    return recolour(minecraft_texture(GEM_SOURCE[gem]), GEM_RAMPS[gem])
+
+
+def tex_rough(gem, flawless):
+    img = recolour(own_texture("item/rough_diamond.png"), GEM_RAMPS[gem] if flawless else dim(GEM_RAMPS[gem]))
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            if px[x, y][3] and hash01(x, y, 7 + len(gem)) > (0.93 if flawless else 0.985):
+                px[x, y] = (255, 255, 255, 255)
+    return img
+
+
+def tex_dopant(gem):
+    ramp = [(0.0, tuple(c // 3 for c in GEM_RAMPS[gem][1][1])), (0.6, GEM_RAMPS[gem][1][1]), (1.0, GEM_RAMPS[gem][2][1])]
+    return recolour(minecraft_texture("item/gunpowder"), ramp)
+
+
+def tex_gem_block(gem):
+    img = recolour(minecraft_texture(BLOCK_SOURCE[gem]), GEM_RAMPS[gem])
+    if gem == "opal":
+        px = img.load()
+        for y in range(img.height):
+            for x in range(img.width):
+                if hash01(x, y, 5) > 0.9:
+                    px[x, y] = OPAL_SPECKS[int(hash01(x, y, 9) * 4) % 4] + (255,)
+    return img
+
+
 ITEMS = {
     "graphite": tex_graphite,
     "industrial_diamond_grit": tex_grit,
@@ -145,7 +200,16 @@ ITEMS = {
     "lab_rough_diamond": tex_lab_rough,
     "flawless_lab_rough_diamond": tex_flawless_lab_rough,
     "diamond_sandpaper": tex_sandpaper,
+    "kaolin": lambda: recolour(minecraft_texture("item/clay_ball"), KAOLIN),
+    "aluminium_hydroxide": lambda: recolour(minecraft_texture("item/gunpowder"), HYDROXIDE),
+    "alumina": lambda: recolour(minecraft_texture("item/sugar"), ALUMINA),
 }
+for _g in T.GEMS:
+    ITEMS[_g] = (lambda g=_g: tex_gem(g))
+    ITEMS["lab_rough_" + _g] = (lambda g=_g: tex_rough(g, False))
+    ITEMS["flawless_lab_rough_" + _g] = (lambda g=_g: tex_rough(g, True))
+for _g in T.DOPANT_GEMS:
+    ITEMS[_g + "_dopant"] = (lambda g=_g: tex_dopant(g))
 
 
 # ---- Machine models -----------------------------------------------------------------------------------------------------
@@ -224,7 +288,38 @@ def cvd_stub():
     ]
 
 
-FRAMES = {"hpht_press": (hpht_frame, hpht_stub, GUNMETAL), "cvd_reactor": (cvd_frame, cvd_stub, TITANIUM)}
+def verneuil_frame():
+    return [
+        box([0, 0, 0], [16, 3, 16], "#casing", name="footing"),
+        # The muffle: a squat ceramic jacket round the flame port, and the tall crystal tube above it.
+        box([2, 3, 2], [14, 8, 14], "#casing", name="muffle"),
+        box([6, 3, 0], [10, 6, 2], "#casing", name="flame_port_n"),
+        box([6, 3, 14], [10, 6, 16], "#casing", name="flame_port_s"),
+        box([5, 8, 5], [11, 13, 11], "#glass", name="tube", uv=[0, 0, 16, 16]),
+        box([4.5, 8, 4.5], [5, 13, 11.5], "#casing", name="rib_w"),
+        box([11, 8, 4.5], [11.5, 13, 11.5], "#casing", name="rib_e"),
+        # The powder hopper on the west side and the tapping hammer on the east side.
+        box([0, 8, 5.5], [4.5, 12, 10.5], "#casing", name="hopper"),
+        box([1, 12, 6.5], [3.5, 14, 9.5], "#casing", name="hopper_lid"),
+        box([11.5, 9, 7], [16, 11, 9], "#casing", name="hammer_arm"),
+        box([14.5, 7, 6.5], [16, 9, 9.5], "#casing", name="hammer_head"),
+        box([0, 13, 0], [16, 14, 16], "#casing", name="head"),
+    ]
+
+
+def verneuil_stub():
+    side = [6, 0, 10, 2]
+    end = [6, 6, 10, 10]
+    axis = {f: "#axis" for f in SIDES} | {"up": "#axis_top", "down": "#axis_top"}
+    return [
+        box([6, 14, 6], [10, 16, 10], axis, uv={"north": side, "east": side, "south": side, "west": side,
+                                                  "up": end, "down": end}, name="shaft"),
+        box([4, 14, 4], [12, 15, 12], "#casing", name="flange"),
+    ]
+
+
+FRAMES = {"hpht_press": (hpht_frame, hpht_stub, GUNMETAL), "cvd_reactor": (cvd_frame, cvd_stub, TITANIUM),
+          "verneuil_furnace": (verneuil_frame, verneuil_stub, KILN)}
 
 
 def model(block_id, elements):
@@ -259,6 +354,15 @@ def main():
                {"variants": {"": {"model": MOD + ":block/gemworks/graphite_block"}}})
     write_json(ASSETS / "models/item/graphite_block.json", {"parent": MOD + ":block/gemworks/graphite_block"})
     write_json(DATA / "loot_table/blocks/graphite_block.json", loot("graphite_block"))
+
+    for gem in T.GEMS:
+        bid = gem + "_block"
+        save_texture("block/gemworks/" + bid, tex_gem_block(gem))
+        write_json(ASSETS / "models/block/gemworks" / (bid + ".json"),
+                   {"parent": "minecraft:block/cube_all", "textures": {"all": "%s:block/gemworks/%s" % (MOD, bid)}})
+        write_json(ASSETS / "blockstates" / (bid + ".json"), {"variants": {"": {"model": "%s:block/gemworks/%s" % (MOD, bid)}}})
+        write_json(ASSETS / "models/item" / (bid + ".json"), {"parent": "%s:block/gemworks/%s" % (MOD, bid)})
+        write_json(DATA / "loot_table/blocks" / (bid + ".json"), loot(bid))
 
     for block_id in MACHINES:
         frame, stub, ramp = FRAMES[block_id]

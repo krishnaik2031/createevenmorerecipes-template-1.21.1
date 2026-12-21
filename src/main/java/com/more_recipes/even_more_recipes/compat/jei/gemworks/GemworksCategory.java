@@ -15,6 +15,8 @@ import com.more_recipes.even_more_recipes.gemworks.cvd.CvdGrowing;
 import com.more_recipes.even_more_recipes.gemworks.cvd.CvdGrowingRecipe;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressing;
 import com.more_recipes.even_more_recipes.gemworks.hpht.HphtPressingRecipe;
+import com.more_recipes.even_more_recipes.gemworks.verneuil.FlameFusion;
+import com.more_recipes.even_more_recipes.gemworks.verneuil.FlameFusionRecipe;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -79,6 +81,17 @@ public class GemworksCategory<R extends GemRecipe> extends CreateRecipeCategory<
                 info -> new GemworksCategory<>(info, machine));
     }
 
+    public static CreateRecipeCategory<FlameFusionRecipe> verneuil() {
+        Supplier<Block> machine = () -> Gemworks.VERNEUIL_FURNACE.block().get();
+        return new CreateRecipeCategory.Builder<FlameFusionRecipe>(FlameFusionRecipe.class)
+            .addTypedRecipes(FlameFusion.TYPE)
+            .catalyst(machine::get)
+            .itemIcon(machine.get())
+            .emptyBackground(178, 100)
+            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "flame_fusion"),
+                info -> new GemworksCategory<>(info, machine));
+    }
+
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, R recipe, IFocusGroup focuses) {
         int i = 0;
@@ -135,5 +148,6 @@ public class GemworksCategory<R extends GemRecipe> extends CreateRecipeCategory<
     public static void registerInfo(IRecipeRegistration registration) {
         registration.addItemStackInfo(Gemworks.HPHT_PRESS.stack(), Component.translatable("createevenmorerecipes.info.gemworks.hpht_press"));
         registration.addItemStackInfo(Gemworks.CVD_REACTOR.stack(), Component.translatable("createevenmorerecipes.info.gemworks.cvd_reactor"));
+        registration.addItemStackInfo(Gemworks.VERNEUIL_FURNACE.stack(), Component.translatable("createevenmorerecipes.info.gemworks.verneuil_furnace"));
     }
 }

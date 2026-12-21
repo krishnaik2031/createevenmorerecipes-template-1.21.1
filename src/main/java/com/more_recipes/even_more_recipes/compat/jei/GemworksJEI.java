@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.gemworks.GemworksCategory;
 import com.more_recipes.even_more_recipes.gemworks.Gemworks;
+import com.more_recipes.even_more_recipes.gemworks.LabGems;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -24,6 +25,8 @@ public final class GemworksJEI {
         // Chat 1 Lab Diamond
         categories.add(GemworksCategory.hpht());
         categories.add(GemworksCategory.cvd());
+        // Chat 2 New Gems
+        categories.add(GemworksCategory.verneuil());
     }
 
     /** Info pages and extra recipes. */
@@ -37,6 +40,18 @@ public final class GemworksJEI {
         info(registration, Gemworks.LAB_ROUGH_DIAMOND.toStack(), "lab_rough_diamond");
         info(registration, Gemworks.FLAWLESS_LAB_ROUGH_DIAMOND.toStack(), "lab_rough_diamond");
         info(registration, Gemworks.DIAMOND_SANDPAPER.toStack(), "diamond_sandpaper");
+        // Chat 2 New Gems
+        info(registration, Gemworks.KAOLIN.toStack(), "kaolin");
+        info(registration, Gemworks.ALUMINIUM_HYDROXIDE.toStack(), "aluminium_hydroxide");
+        info(registration, Gemworks.ALUMINA.toStack(), "alumina");
+        for (String id : LabGems.IDS) {
+            if (LabGems.DOPANT.containsKey(id))
+                info(registration, LabGems.DOPANT.get(id).toStack(), "dopant");
+            info(registration, LabGems.ROUGH.get(id).toStack(), "rough_" + id);
+            info(registration, LabGems.FLAWLESS.get(id).toStack(), "rough_" + id);
+            info(registration, LabGems.CUT.get(id).toStack(), "gem_" + id);
+            info(registration, LabGems.BLOCK_ITEM.get(id).toStack(), "gem_" + id);
+        }
     }
 
     private static void info(IRecipeRegistration registration, net.minecraft.world.item.ItemStack stack, String key) {
