@@ -6,6 +6,7 @@
     "createevenmorerecipes:basalt_gravel",
     "createevenmorerecipes:blackstone_gravel",
     "createevenmorerecipes:calcite_gravel",
+    "createevenmorerecipes:cob",
     "createevenmorerecipes:composted_soil",
     "createevenmorerecipes:crimsite_gravel",
     "createevenmorerecipes:deepslate_gravel",
@@ -27,6 +28,7 @@
     "createevenmorerecipes:slag_sand",
     "createevenmorerecipes:tar_sand",
     "createevenmorerecipes:tuff_gravel",
-    "createevenmorerecipes:veridium_gravel"
+    "createevenmorerecipes:veridium_gravel",
+    "createevenmorerecipes:wattle_and_daub"
   ]
 }
