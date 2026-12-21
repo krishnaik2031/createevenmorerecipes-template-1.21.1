@@ -12,6 +12,8 @@ import com.more_recipes.even_more_recipes.frontier2.gear.FletchingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.gear.Gear;
 import com.more_recipes.even_more_recipes.frontier2.textile.Textile;
 import com.more_recipes.even_more_recipes.frontier2.mining.Mining;
+import com.more_recipes.even_more_recipes.frontier2.tiers.Tiers;
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.frontier2.wood.ChippingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.wood.CooperingRecipe;
 import com.more_recipes.even_more_recipes.frontier2.wood.DressingRecipe;
@@ -19,7 +21,9 @@ import com.more_recipes.even_more_recipes.frontier2.wood.PlaningRecipe;
 import com.more_recipes.even_more_recipes.frontier2.wood.Woodworks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -117,6 +121,17 @@ public final class Frontier2JEI {
         for (var timber : List.of(Mining.MINE_TIMBER, Mining.MINE_TIMBER_BEAM, Mining.MINE_TIMBER_PLANKING, Mining.MINE_TIMBER_CRIBBING,
             Mining.MINE_TIMBER_BRACE))
             info(registration, timber.get().asItem().getDefaultInstance(), "mine_timber");
+        // chat 6: the tier twins
+        for (Tiers.Twin twin : Tiers.TWINS)
+            info(registration, twin.machine().stack(), twin.tier() == CompressionTier.CALLOY ? "tier_calloy" : "tier_compressed");
+    }
+
+    /** Chat 6: every tier twin is a catalyst of the plain machine's category ({@code createevenmorerecipes:<category>}). */
+    public static void registerCatalysts(IRecipeCatalystRegistration registration) {
+        for (Tiers.Twin twin : Tiers.TWINS)
+            registration.getJeiHelpers()
+                .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", twin.category()))
+                .ifPresent(type -> registration.addRecipeCatalysts(type, twin.machine().block().get()));
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

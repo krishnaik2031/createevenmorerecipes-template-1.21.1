@@ -26,7 +26,7 @@ public class LineFeederBlockEntity extends ProductionPortBlockEntity {
     @Override
     protected int maxBatches() {
         return LINE_BATCHES * switch (TieredLogistics.of(getBlockState())) {
-            case NONE -> 1;
+            case NONE, CALLOY -> 1;
             case COMPRESSED -> 4;
             case SUPER -> 16;
         };

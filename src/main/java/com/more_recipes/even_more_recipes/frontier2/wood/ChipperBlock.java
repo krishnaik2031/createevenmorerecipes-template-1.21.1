@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier2.wood;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -18,6 +19,6 @@ public class ChipperBlock extends WorkshopMachineBlock<ChipperBlockEntity> {
 
     @Override
     public BlockEntityType<? extends ChipperBlockEntity> getBlockEntityType() {
-        return Woodworks.WOOD_CHIPPER.type().get();
+        return WorkshopMachines.typeOf(this, Woodworks.WOOD_CHIPPER.type().get());
     }
 }

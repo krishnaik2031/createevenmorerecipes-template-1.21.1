@@ -17,7 +17,7 @@ public interface TieredLogistics {
     /** Fluid or batch throughput relative to the plain machine: 1, 8, 24 (as the Fluid Expansion III twins). */
     static int throughput(CompressionTier tier) {
         return switch (tier) {
-            case NONE -> 1;
+            case NONE, CALLOY -> 1;
             case COMPRESSED -> 8;
             case SUPER -> 24;
         };

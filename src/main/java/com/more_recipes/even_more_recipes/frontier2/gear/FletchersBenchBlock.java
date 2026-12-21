@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.frontier2.gear;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -18,6 +19,6 @@ public class FletchersBenchBlock extends WorkshopMachineBlock<FletchersBenchBloc
 
     @Override
     public BlockEntityType<? extends FletchersBenchBlockEntity> getBlockEntityType() {
-        return Gear.FLETCHERS_BENCH.type().get();
+        return WorkshopMachines.typeOf(this, Gear.FLETCHERS_BENCH.type().get());
     }
 }
