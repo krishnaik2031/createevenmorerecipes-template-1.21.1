@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
+import com.more_recipes.even_more_recipes.deepfreeze.DeepFreezeDecor;
 import net.minecraft.network.chat.Component;
 
 import com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze;
@@ -33,6 +34,17 @@ final class DeepFreezeJEI {
         for (String id : java.util.List.of("superconductor_foundry", "deep_freeze_hall"))
             registration.addItemStackInfo(com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.CONTROLLER_ITEMS.get(id).toStack(),
                 Component.translatable("createevenmorerecipes.info.deepfreeze." + id));
+        registration.addItemStackInfo(java.util.stream.Stream.of(DeepFreezeDecor.FROSTED_COBBLE, DeepFreezeDecor.PERMAFROST,
+                DeepFreezeDecor.RIME_BRICKS, DeepFreezeDecor.GLACIAL_BRICKS).map(set -> set.base.get().asItem().getDefaultInstance()).toList(),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.permafrost"));
+        registration.addItemStackInfo(java.util.List.of(DeepFreezeDecor.CRYO_INSULATION_CASING.get().asItem().getDefaultInstance(),
+            DeepFreezeDecor.CRYO_INSULATION_PANEL_BLOCK.get().asItem().getDefaultInstance(), DeepFreezeDecor.CRYO_HATCH_DOOR_ITEM.toStack(),
+            DeepFreezeDecor.CRYO_LAMP.get().asItem().getDefaultInstance()), Component.translatable("createevenmorerecipes.info.deepfreeze.cryo_insulation"));
+        registration.addItemStackInfo(java.util.List.of(DeepFreezeDecor.RIME_CRYSTAL_CLUSTER.get().asItem().getDefaultInstance(),
+            DeepFreezeDecor.RIME_LANTERN.get().asItem().getDefaultInstance(), DeepFreezeDecor.INSULATED_GLASS_PANE.get().asItem().getDefaultInstance(),
+            DeepFreezeDecor.MIRROR_GLASS_PANE.get().asItem().getDefaultInstance()), Component.translatable("createevenmorerecipes.info.deepfreeze.rime_decor"));
+        registration.addItemStackInfo(DeepFreezeDecor.FROST_VENT.get().asItem().getDefaultInstance(),
+            Component.translatable("createevenmorerecipes.info.deepfreeze.frost_vent"));
         registration.addItemStackInfo(DeepFreeze.CRYO_GRENADE.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.cryo_grenade"));
         registration.addItemStackInfo(DeepFreeze.CRYOSTEEL_SABER.toStack(), Component.translatable("createevenmorerecipes.info.deepfreeze.cryosteel_saber"));
         registration.addItemStackInfo(com.more_recipes.even_more_recipes.deepfreeze.FrostArmor.pieces().stream().map(p -> p.toStack()).toList(),
