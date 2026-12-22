@@ -1,0 +1,28 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:diorite_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:cryosteel_mesh"
+  },
+  "results": [
+    {
+      "id": "create:zinc_nugget",
+      "chance": 0.192
+    }
+  ],
+  "tag_results": [
+    {
+      "tag": "c:nuggets/aluminum",
+      "chance": 0.16
+    },
+    {
+      "tag": "c:nuggets/nickel",
+      "chance": 0.096
+    }
+  ],
+  "processing_time": 15
+}

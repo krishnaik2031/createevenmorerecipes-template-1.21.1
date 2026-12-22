@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import json  # noqa: E402
 
 import genlib as g  # noqa: E402
+from culinary_candy_table import CANDY_DISHES  # noqa: E402
 
 SCOOPS = [f + "_ice_cream" for f in ("vanilla", "chocolate", "berry", "caramel", "honey")] + [
     f + "_gelato" for f in ("vanilla", "chocolate", "stracciatella", "berry", "matcha", "caramel")]
@@ -25,6 +26,7 @@ TOPPINGS = ["cream_dollop", "sprinkles", "candied_cherry", "caramel", "cocoa_pow
             "toffee", "marshmallow", "honeycomb_crunch", "minecraft:cookie", "minecraft:sweet_berries"]
 CANDIES = ["hard_candy", "lollipop", "toffee", "fudge", "chocolate_truffle", "marshmallow", "gummy_bears", "caramel",
            "honeycomb_crunch", "caramel_praline", "honey_praline", "berry_praline", "matcha_praline", "candied_cherry"]
+CANDIES += [d[0] for d in CANDY_DISHES]
 BLOCKS = ["sundae_counter", "dessert_display_case", "candy_jar", "dessert_vending_machine"]
 
 
