@@ -74,6 +74,8 @@
     "createevenmorerecipes:brushed_stainless_panel_wall",
     "createevenmorerecipes:mirror_stainless_panel_wall",
     "createevenmorerecipes:corrugated_weathering_facade_wall",
-    "createevenmorerecipes:riveted_weathering_facade_wall"
+    "createevenmorerecipes:riveted_weathering_facade_wall",
+    "createevenmorerecipes:cobbled_white_iron_wall",
+    "createevenmorerecipes:ribbed_white_iron_panel_wall"
   ]
 }
