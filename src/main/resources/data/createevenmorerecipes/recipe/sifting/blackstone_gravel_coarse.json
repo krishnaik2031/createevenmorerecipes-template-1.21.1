@@ -1,0 +1,19 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:blackstone_gravel"
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:coarse_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 2,
+      "chance": 0.68
+    }
+  ],
+  "processing_time": 35
+}
