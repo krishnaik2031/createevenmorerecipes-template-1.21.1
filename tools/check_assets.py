@@ -29,6 +29,8 @@ PREFIXES = ("asset",)  # finding ids this check emits (stale-allowlist detection
 NO_ITEM_SUFFIXES = ("_encased_fluid_pipe", "_glass_fluid_pipe")
 # Row-machine lane blocks: no item, no loot. One id per line so parallel branches can each add theirs.
 LANES = (
+    "parallel_hydrocracker_lane",
+    "routed_hydrocracker_lane",
     "parallel_mold_row_lane",
     "routed_mold_row_lane",
     "parallel_coil_winder_lane",
