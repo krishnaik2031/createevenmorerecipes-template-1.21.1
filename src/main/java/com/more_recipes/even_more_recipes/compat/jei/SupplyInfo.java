@@ -17,6 +17,9 @@ public final class SupplyInfo {
         addInfo(reg, SupplyChain.FLUID_MARKER.get(), "fluid_marker");
         addInfo(reg, SupplyChain.DISPENSING_TAP_ITEM.get(), "dispensing_tap");
         addInfo(reg, SupplyChain.TANK_FARM_BOARD_ITEM.get(), "tank_farm_board");
+        addInfo(reg, SupplyChain.TRACKING_TABLET.get(), "tracking_tablet");
+        addInfo(reg, SupplyChain.SCAN_POST_ITEM.get(), "scan_post");
+        addInfo(reg, SupplyChain.LOST_OFFICE_ITEM.get(), "lost_package_office");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String name) {

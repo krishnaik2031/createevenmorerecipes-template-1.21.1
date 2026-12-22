@@ -18,7 +18,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `ore-refining.md`: Centrifuge, Flotation, Autoclave, yields (`ore_processing/`, `centrifuge/`, `flotation/`, `autoclave/`)
 - `parallel.md`: Parallel / Routed / Compressed Parallel (`parallel/`)
 - `logistics.md` (`compressed_packager/`, `compressed_frogport/`, `logistics_node/`, `advanced_gauge/`, `advanced_logistics/`); `network.md` (`network/`); `logistics2.md` (`logistics2/`, plus the Switch / Balancer nodes in `logistics_node/`); `trolley.md`, Overhead Trolleys: ceiling rails on the tube engine (`trolley/`); `fast-travel.md`, rider seats on those rails (`travel/`); `kinetic.md` incl. Ponder (`kinetic/`); `tacz.md` (`tacz/`); `thermal.md` (`thermal/`)
-- `supply-chain.md`: Supply Chain: fluids as network stock (Fluid Stock Link, Fluid Marker, Dispensing Tap, Tank Farm Board, Factory Gauge fluid mode) (`supply/`).
+- `supply-chain.md`: Supply Chain: fluids as network stock (Fluid Stock Link, Fluid Marker, Dispensing Tap, Tank Farm Board, Factory Gauge fluid mode), package tracking (Tracking Tablet, Scan Post, Lost Package Office, order priorities, queue viewer) (`supply/`).
 - `workshop.md` + Bulk Drying (`workshop/`, `drying/`); `industry.md` + Distillation, Bulk Freezing (`industry/`, `freezing/`)
 - `sifting.md`: Sifting Industry (plan memory `sifting-industry-plan`; chats 1-4 built): the ladder and side-grade sifter meshes and their generator profiles
 - `components.md`: Small Items (5 of 5 chats built): component parts (Resistor, Diode, Circuit Board, ...) only component machines make, four machines + Compressed twins, gadgets, kits, Circuit Panel decor, Ponder; Component / Precision Assembler (`components/`, `tools/components/`)
