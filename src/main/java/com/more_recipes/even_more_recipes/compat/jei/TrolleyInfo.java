@@ -69,6 +69,12 @@ public final class TrolleyInfo {
         add(reg, Trolleys.PARKING_ITEM.get(), "parking_yard");
         add(reg, Trolleys.DISPATCH_MONITOR_ITEM.get(), "dispatch_monitor");
         add(reg, Trolleys.PRIORITY_TAG.get(), "priority_tag");
+        add(reg, Trolleys.ORDER_TICKET.get(), "order_ticket");
+        add(reg, Trolleys.REQUESTER_ITEM.get(), "freight_requester");
+        add(reg, Trolleys.STOCK_STATION_ITEM.get(), "stock_loading_station");
+        add(reg, Trolleys.RESTOCK_STATION_ITEM.get(), "restock_station");
+        add(reg, Trolleys.FREIGHT_BOARD_ITEM.get(), "freight_board");
+        add(reg, Trolleys.ADDRESS_SWITCH_ITEM.get(), "address_switch");
         add(reg, Trolleys.ROUTE_CARD.get(), "route_card");
         add(reg, Trolleys.WAYPOINT_ITEM.get(), "waypoint_post");
         add(reg, Trolleys.TIMETABLE_ITEM.get(), "timetable_depot");

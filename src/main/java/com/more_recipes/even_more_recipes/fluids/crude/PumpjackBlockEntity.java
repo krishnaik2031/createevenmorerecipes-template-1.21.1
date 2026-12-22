@@ -6,6 +6,10 @@ import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.crude.WellheadBlockEntity.Status;
 import com.more_recipes.even_more_recipes.fluids.drilling.DeepReservoir;
 import com.more_recipes.even_more_recipes.fluids.drilling.DeepReservoirs;
+import com.more_recipes.even_more_recipes.fluids.recovery.GasLiftValveBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.recovery.InjectionWellBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.recovery.OilRecovery;
+import com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -42,7 +46,7 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
     public static final double DRILLED_RATE = 1.25;
     /** ... and gets this much oil per mB it takes out of the ground. */
     public static final double DRILLED_YIELD = 1.2;
-    /** Cap on Drilling Mud x Fracking drain x drilled together. */
+    /** Cap on Drilling Mud x Fracking drain x drilled x gas lift together. */
     public static final double COMBINED_CAP = 3.5;
 
     private final boolean steel;
@@ -104,9 +108,10 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
             well.report(deposit, 0, false, Status.OTHER_WELL);
             return;
         }
-        // Oil Works: a heavy deposit gives Heavy Crude at 0.7x.
-        FluidStack oil = new FluidStack((deposit.sour() ? ExpansionFluids.SOUR_CRUDE : deposit.heavy() ? ExpansionFluids.HEAVY_CRUDE
-            : ExpansionFluids.CRUDE_OIL).source().get(), 1);
+        // Oil Works: a heavy deposit gives Heavy Crude at 0.7x. A drilled well brings up the live stream to be separated.
+        FluidStack oil = new FluidStack((deposit.heavy() && !deposit.sour() ? ExpansionFluids.HEAVY_CRUDE
+            : deposit.sour() ? (drilled ? RecoveryWorks.SOUR_LIVE_CRUDE : ExpansionFluids.SOUR_CRUDE)
+            : drilled ? RecoveryWorks.LIVE_CRUDE : ExpansionFluids.CRUDE_OIL).source().get(), 1);
         var output = well.output();
         boolean compatible = output.isEmpty() || output.getFluid().getFluid() == oil.getFluid();
         if (!compatible || output.getSpace() <= 0) {
@@ -116,10 +121,12 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
         boolean mud = well.hasMud();
         // Fluid Expansion II X5: Fracking Fluid in the Wellhead drains 2x and yields 1.5x (2x with Proppant Slurry).
         double frackYield = com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.boost(server, well, chunk, INTERVAL);
-        double boost = Math.min(COMBINED_CAP, (mud ? WellheadBlockEntity.MUD_BOOST : 1.0) * (drilled ? DRILLED_RATE : 1.0)
+        GasLiftValveBlockEntity lift = GasLiftValveBlockEntity.beside(server, well.getBlockPos());
+        double boost = Math.min(COMBINED_CAP, (lift != null ? GasLiftValveBlockEntity.BOOST : 1.0) * (mud ? WellheadBlockEntity.MUD_BOOST : 1.0) * (drilled ? DRILLED_RATE : 1.0)
             * (frackYield > 0 ? com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.DRAIN_FACTOR : 1.0));
         double perSecond = baseRate() * deposit.richness() * (rpm / REFERENCE_RPM) * boost
-            * (deposit.heavy() ? HEAVY_FACTOR : 1.0) * well.rateMultiplier();
+            * (deposit.heavy() ? (OilRecovery.get(chunk).steamed(server.getGameTime()) ? InjectionWellBlockEntity.STEAM_HEAVY
+                : HEAVY_FACTOR) : 1.0) * well.rateMultiplier();
         pending += perSecond * INTERVAL / 20.0;
         int whole = (int) pending;
         pending -= whole;
@@ -134,6 +141,8 @@ public class PumpjackBlockEntity extends KineticBlockEntity {
         }
         if (mud && got > 0)
             well.useMud(got);
+        if (lift != null && got > 0)
+            lift.use(got);
         well.report(useDeep ? DeepReservoirs.get(server, chunk).asDeposit() : OilDeposits.get(server, chunk), (float) (perSecond * OilDeposits.factor(deposit)), mud, Status.PUMPING);
     }
 

@@ -66,6 +66,12 @@ final class FluidExpansionJEI {
         info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.LOGGER.stack(), "well_logger");
         info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.SHAKER.stack(), "shale_shaker");
         info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.COMPRESSED_SHAKER.stack(), "shale_shaker");
+        info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.SEPARATOR.stack(), "three_phase_separator");
+        info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.COMPRESSED_SEPARATOR.stack(), "three_phase_separator");
+        info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.TREATER.stack(), "produced_water_treater");
+        info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.COMPRESSED_TREATER.stack(), "produced_water_treater");
+        info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.INJECTION_WELL.stack(), "injection_well");
+        info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.GAS_LIFT_VALVE.stack(), "gas_lift_valve");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);

@@ -57,7 +57,11 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Gas Expansion Carbon Black Furnace: a gas burnt short of air into soot and hydrogen. */
         GAS_PYROLYSIS("gas_pyrolysis", 1, 1, 1, true, true, false),
         /** Oil Expansion Shale Shaker: spent mud in, drilling mud and cuttings out. */
-        SHALE_SHAKING("shale_shaking", 1, 1, 2, false, false, false);
+        SHALE_SHAKING("shale_shaking", 1, 1, 2, false, false, false),
+        /** Oil Expansion Three-Phase Separator: live crude in, crude, gas and produced water out. */
+        THREE_PHASE_SEPARATING("three_phase_separating", 1, 3, 0, false, false, false),
+        /** Oil Expansion Produced Water Treater: produced water in (with wash water or heat). */
+        WATER_TREATING("water_treating", 2, 2, 0, true, false, false);
 
         public final String id;
         public final int maxFluidIn;

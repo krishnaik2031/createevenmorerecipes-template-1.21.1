@@ -140,7 +140,9 @@
     "BlockBreakingMovementLubricationMixin",
     "ContraptionLubricationMixin",
     "ContraptionBuffMixin",
-    "FactoryPanelBehaviourFluidMixin"
+    "FactoryPanelBehaviourFluidMixin",
+    "PackagerBlockEntityTrackingMixin",
+    "PackagerUnwrapTrackingMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

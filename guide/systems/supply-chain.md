@@ -1,6 +1,6 @@
 # Supply Chain
 
-Fluids, tracking, factories and contracts on top of Create's logistics (plan `guide/plans/supply-chain-plan.md`). Code: `supply/`; generator `tools/supply/gen_supply_chat1.py`; lang, recipes, models, loot, tags and the `kinetic/fluid_network` advancement come from it.
+Fluids, tracking, factories and contracts on top of Create's logistics (plan `guide/plans/supply-chain-plan.md`). Code: `supply/` (chat 2: `supply/tracking/`); generators `tools/supply/gen_supply_chat1.py` and `gen_supply_chat2.py`; lang, recipes, models, loot, tags and the advancements come from them.
 
 ## Fluid stock (chat 1)
 
@@ -37,3 +37,31 @@ Fluids, tracking, factories and contracts on top of Create's logistics (plan `gu
 ### Tested (chat 1)
 - Temporary game test (deleted): water 7,000 mB beside 40 iron on one network; a mixed order packed exactly 2,500 mB; Tank Port unpacked it; restocker gauge filled the tank to 4,000+ mB and cleared its promise; tap filled a bucket.
 - Not seen in a client: stand-in icon, Stock Keeper counts and clicks, the three block models, goggles, Display Link.
+
+## Tracking (chat 2)
+
+### Numbers and history
+- Components `tracking_number` and `package_priority` on the package; history in `PackageLedger` (SavedData `createevenmorerecipes_packages` on the overworld): 2000 shipments, 12 events each (the first is kept), priority rules (32).
+- Numbered when a packager puts a box on the tray or into its exit queue (`PackagerBlockEntityTrackingMixin`; `FluidPacking.send` calls `Tracking.packed` itself). A re-sent box keeps its number. The Repackager's new boxes are not numbered.
+- Arrival (`DELIVERED`): a packager's `unwrapBox` (`PackagerUnwrapTrackingMixin`, also the Repackager; the Fluid Packager calls `Tracking.delivered`), or a player opening the box. A box that ends in a depot or frogport stays in transit.
+- Overdue = in transit with no event for 10 minutes (`PackageLedger.OVERDUE`).
+
+### Priorities and the queue
+- A rule (address pattern as Create matches addresses, level 1-3, the trolley Priority Tag's names) gives a box its level when packed; `Tracking.enqueue` puts it before the first lower one in the exit queue. The box already on the tray is not displaced.
+- Only the packager's `queuedExitingPackages` is reordered: Create has no separate request queue, so the order's fragments are unchanged (a Repackager waits for all of them anyway).
+- Queue viewer: up, down, cycle priority, take out (the player gets the box; a gauge's promise for it expires by itself; a taken fragment leaves its order incomplete until that box is sent on).
+
+### Blocks and items
+| Id | What |
+| --- | --- |
+| `tracking_tablet` | use: shipments, history, rules (offhand package selects it); sneak-use a packager: its queue |
+| `scan_post` | inline (belt, chute, funnel): logs tracked boxes; right-click a package numbers and scans it, a Name Tag names the post; comparator 15 for 1 s; Display Source `scan_post` |
+| `lost_package_office` | every 2 s takes `PackageEntity`s lying 30 s within 12 blocks (18 held); hopper or empty hand extracts; comparator, goggles; Display Source `lost_package_office` (minutes overdue) |
+
+- Recipes: tablet = Brass Sheet + Electron Tube + Display Board + Logistics Mechanism; post = Brass Casing + Electron Tube + Redstone + Logistics Mechanism; office = Brass Casing + Barrel + Package Frogport + Logistics Mechanism.
+- Packets (`TrackingPackets`): rule and queue changes need the tablet in hand; queue changes also 12 blocks reach and the row's tracking number still at that index.
+
+### Tested (chat 2)
+- Temporary game test (deleted), also with Sable: tray box numbered, an "urgent" box jumped two queued ones, unwrap marked delivered, hand scan numbered a loose box, the Office took a lying box, ledger saved.
+- Not seen in a client: both screens, the three models, goggles, Display Links, queue buttons, reload of a saved ledger.
+

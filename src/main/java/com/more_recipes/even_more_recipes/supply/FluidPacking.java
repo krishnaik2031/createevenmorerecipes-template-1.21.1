@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.supply;
 
 import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterStock;
 import com.more_recipes.even_more_recipes.logistics2.fluid.FluidPackagerBlockEntity;
+import com.more_recipes.even_more_recipes.supply.tracking.Tracking;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
@@ -92,8 +93,9 @@ public final class FluidPacking {
 
         deductSummary(packager, wanted, moved);
 
+        Tracking.packed(packager.getLevel(), packager.getBlockPos(), box);
         if (!packager.heldBox.isEmpty() || packager.animationTicks != 0) {
-            packager.queuedExitingPackages.add(new BigItemStack(box, 1));
+            Tracking.enqueue(packager.queuedExitingPackages, new BigItemStack(box, 1));
             return;
         }
         packager.heldBox = box;
