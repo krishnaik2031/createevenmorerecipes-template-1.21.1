@@ -123,6 +123,23 @@ def drilling_rig():
     return s
 
 
+def well_control():
+    """A Wellhead (3, 1, 3) with its Rotary Table and masts, a Blowout Preventer west of it and a Well Logger south; a
+    second Wellhead (6, 1, 3) carries a Production Choke with a tank piped to it."""
+    s = Structure("fluids/well_control", 9, 7, 7)
+    s.put(3, 1, 3, ours("wellhead"))
+    s.put(3, 2, 3, ours("rotary_table"), facing="north")
+    for y in (3, 4, 5):
+        s.put(3, y, 3, ours("derrick_mast"))
+    s.put(2, 1, 3, ours("blowout_preventer"))
+    s.put(3, 1, 2, ours("well_logger"))
+    s.put(6, 1, 3, ours("wellhead"))
+    s.put(6, 2, 3, ours("production_choke"))
+    pipe(s, 7, 1, 3, "west", "east")
+    tank(s, 8, 1, 3)
+    return s
+
+
 def tree_tap():
     """An oak with leaves (log x = 9, z = 3, y 1-5) carrying a Tree Tap at (10, 2, 3) facing east, a pipe and a tank beside
     it; a bare log at (1, 1-3, 7) with a second tap at (2, 2, 7), more than 7 blocks away so no leaf is in range."""
@@ -221,5 +238,5 @@ def pyrolysis_retort():
     return s
 
 
-STRUCTURES = [corrosion, viscosity, cold, oil_deposits, drilling_rig, tree_tap, fermentation_vat, evaporation_pan, settling_tank,
+STRUCTURES = [corrosion, viscosity, cold, oil_deposits, drilling_rig, well_control, tree_tap, fermentation_vat, evaporation_pan, settling_tank,
               dip_tank, vulcanizer, pyrolysis_retort]

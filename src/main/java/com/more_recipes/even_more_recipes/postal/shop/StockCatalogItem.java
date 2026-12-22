@@ -101,6 +101,7 @@ public class StockCatalogItem extends WrittenBookItem {
     public static void snapshot(ServerPlayer player, ItemStack stack, UUID network) {
         InventorySummary summary = LogisticsManager.getSummaryOfNetwork(network, true);
         List<BigItemStack> entries = new ArrayList<>(summary.getStacks());
+        entries.removeIf(e -> com.more_recipes.even_more_recipes.supply.FluidStock.is(e.stack));
         entries.removeIf(entry -> entry.count <= 0);
         entries.sort(Comparator.comparingInt((BigItemStack entry) -> entry.count).reversed());
         List<Filterable<Component>> pages = new ArrayList<>();

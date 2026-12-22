@@ -47,6 +47,8 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     private int condition;
     private int conditionSeconds;
     private long waitUntil;
+    /** Game time the held trolley arrived (0 = unknown). */
+    private long arrivedAt;
     /** Client: what the goggles show. */
     private boolean clientHolds;
     private int clientCount;
@@ -167,6 +169,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
             held = item.stack.copy();
             setCondition(Routes.arrived(held, worldPosition));
             idle = 0;
+            arrivedAt = level.getGameTime();
             cooldown = interval();
             landed();
             notifyChange();
@@ -180,6 +183,34 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         condition = reached == null ? StopConditions.NONE : reached.cond();
         conditionSeconds = reached == null ? 0 : reached.seconds();
         waitUntil = condition == StopConditions.WAIT ? level.getGameTime() + conditionSeconds * 20L : 0;
+    }
+
+    /** Whether a Dispatch Controller may send an idle empty trolley here back to a depot (not an Ejector, which waits to be emptied). */
+    protected boolean returnsWhenIdle() {
+        return true;
+    }
+
+    /** Whether the held trolley is an idle empty one: Load mode, no route, no stop condition, here for {@code ticks} ticks. */
+    public boolean isIdleEmpty(long ticks) {
+        if (held.isEmpty() || !returnsWhenIdle() || mode() != StationMode.LOAD || condition != StopConditions.NONE
+            || !TrolleyItem.isEmpty(held) || Routes.routed(held))
+            return false;
+        if (arrivedAt == 0)
+            arrivedAt = level.getGameTime();
+        return level.getGameTime() - arrivedAt >= ticks;
+    }
+
+    /** Sends the idle trolley to {@code stop} with a one-stop route (a Dispatch Controller's auto return). */
+    public boolean sendHome(RouteData.Stop stop) {
+        if (held.isEmpty())
+            return false;
+        ItemStack trolley = held.copy();
+        Routes.set(trolley, RouteData.single(stop));
+        if (!launchTrolley(trolley, destination -> destination.equals(stop.pos())))
+            return false;
+        held = ItemStack.EMPTY;
+        notifyChange();
+        return true;
     }
 
     /** Whether the "until loaded" and "until empty" stop conditions apply here (not at an Upgrade Bench). */
@@ -330,6 +361,8 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
+        if (!clientPacket && arrivedAt > 0)
+            tag.putLong("ArrivedAt", arrivedAt);
         tag.putLong("Moved", moved);
         if (!held.isEmpty())
             tag.put("Held", held.save(registries));
@@ -345,6 +378,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
+        arrivedAt = tag.getLong("ArrivedAt");
         moved = tag.getLong("Moved");
         held = tag.contains("Held") ? ItemStack.parseOptional(registries, tag.getCompound("Held")) : ItemStack.EMPTY;
         condition = held.isEmpty() ? StopConditions.NONE : tag.getInt("Cond");

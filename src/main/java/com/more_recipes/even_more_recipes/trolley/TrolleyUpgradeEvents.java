@@ -18,6 +18,10 @@ public final class TrolleyUpgradeEvents {
             routeCard(event, left, right);
             return;
         }
+        if (left.getItem() instanceof TrolleyItem && right.getItem() instanceof PriorityTagItem) {
+            priorityTag(event, left, right);
+            return;
+        }
         if (!(left.getItem() instanceof TrolleyItem) || !(right.getItem() instanceof TrolleyUpgradeItem item))
             return;
         if (!TrolleyUpgrades.canInstall(left, right)) {
@@ -42,6 +46,23 @@ public final class TrolleyUpgradeEvents {
         ItemStack old = TrolleyUpgrades.installed(event.getLeft(), item.upgrade().family());
         if (!old.isEmpty())
             event.getEntity().getInventory().placeItemBackInInventory(old);
+    }
+
+    /** A trolley and a Priority Tag: the trolley gets the tag's level (the tag is used up); the same level is refused. */
+    private static void priorityTag(AnvilUpdateEvent event, ItemStack left, ItemStack right) {
+        int level = PriorityTagItem.levelOf(right);
+        if (TrolleyItem.priorityOf(left) == level) {
+            event.setCanceled(true);
+            return;
+        }
+        ItemStack out = left.copy();
+        out.set(Trolleys.PRIORITY.get(), level);
+        String name = event.getName();
+        if (name != null && !name.isBlank())
+            out.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+        event.setOutput(out);
+        event.setCost(1);
+        event.setMaterialCost(1);
     }
 
     /** A trolley and a Route Card: the trolley gets the card's route (the card is used up); a blank card clears the trolley's route. */

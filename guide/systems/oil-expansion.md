@@ -16,11 +16,30 @@ A Pumpjack on a Wellhead works unchanged; drilling is the upgrade path.
   Wellhead is used first); 1 Drill Pipe per 5 m. Automation may only insert items.
 - **Bits**: Cast Iron (100 m, 128 m of wear), Hardened Steel (160 m, 256), Titanium (220 m, 512).
 - **Drilled well** (`drilled >= shallow depth`, in `PumpjackBlockEntity`): rate x1.25, oil x1.2 per mB taken. Mud x fracking x
-  drilled is capped at 3.5 (`COMBINED_CAP`). With `drilled >= deep depth` the Pumpjack drains the deep reservoir first.
+  drilled is capped at 3.5 (`COMBINED_CAP`). A deep reservoir drilled, cased and
+  perforated (chat 2) is pumped first.
 - **Shale Shaker / Compressed** (8 / 64 SU/RPM, `ChemRecipe.Kind.SHALE_SHAKING`): 500 mB Spent Mud to 400 mB Drilling Mud + 1.5
   Drill Cuttings on average; cuttings wash into gravel and sand. No Supercompressed twin yet (listed in `check_supercompressed.py`).
 
 Assets, recipes, lang, advancements: `python3 tools/fluids/gen_drilling.py`; Spent Mud bucket: `gen_fluid_textures.py`;
 Ponder: `tools/ponder/fluids_a.py` (`drilling_rig`) + `gen_ponder_structures.py`, `gen_ponder_lang.py`.
 
-For later chats: `DeepReservoir.pressureBar` is stored for chat 2's pressure rules.
+## Chat 2: well control (`fluids/drilling/`)
+
+The state of a well is in the chunk's `DeepReservoir` (`drilled`, `cased`, `perforated`, `gushing`).
+
+- **Casing** (`RotaryTableBlockEntity`): once the hole is at its target, 1 Well Casing + 100 mB Cement Slurry per 10 m, at the
+  drilling speed (needs the masts). Third item slot and third tank; old saves are resized on load.
+- **Perforating Gun** (`WellToolItem`, used on the Wellhead or what stands on it): needs a deep reservoir drilled and cased to
+  its depth. `accessible()` needs it, so a deep reservoir is only pumped after perforation.
+- **Blowout Preventer**: beside the Wellhead (4 sides). Without it, the metre that reaches the deep reservoir starts a
+  `Gusher` (ticked by the Wellhead every 10 ticks): 400 mB/s of the reservoir lost, flammable gas in `VapourField`, up to 8
+  Oil Slick sources on open ground (config `gusherSpills` in `createevenmorerecipes-oilworks.toml`), no blocks broken. Ends with
+  a **Capping Stack** or when the pressure can no longer flow.
+- **Pressure**: `currentBar = pressureBar x (0.4 + 0.6 x share left)`; flows while `>= 0.75 x depth`.
+- **Production Choke**: on a perforated deep Wellhead in the Pumpjack's place; 200 mB/s x richness x opening (0-100% in 25%
+  steps), oil x1.2 per mB taken, redstone shuts it, no mud or fracking. Claims the chunk like a Pumpjack. Comparator: spare
+  pressure.
+- **Well Logger**: beside the Wellhead; goggles, Display Source `well_logger`, comparator = share left of the reservoir in use.
+
+Assets, recipes, lang, advancements: `python3 tools/fluids/gen_well_control.py`; Ponder `well_control`.
