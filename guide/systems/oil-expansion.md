@@ -98,3 +98,24 @@ Superheated, `tar_stilling`): 1000 mB Tar to 450 Creosote + 150 Naphtha + 2 Naph
   Creosote (5 Treated Planks a log). Hand-coded, no recipe type.
 - No Supercompressed twins (`check_supercompressed.py`). Assets, recipes, lang, advancements: `tools/fluids/gen_tar.py`.
   No Ponder.
+
+## Chat 6: lube, wax and road (`fluids/lube/`)
+
+Lube Cut and Asphalt Binder get a second use each; Toluene, Slack Wax and Asphaltene feed the line.
+
+- **Dewaxing Unit / Compressed** (Cast Iron, 8 / 64 SU/RPM, no heat, `dewaxing`): 1000 mB Lube Cut + 100 mB Toluene to
+  750 mB Motor Oil + 2 Slack Wax (200 ticks).
+- **Motor Oil:** lubricant grade x1.75 (Trip Hammer x2.25), 1 mB / 50 ticks, between Gear Oil and Synthetic Lubricant;
+  oilers give Spent Oil back, which distils as before.
+- **Bunker Fuel:** Fuel Blending Tank, 750 Fuel Oil + 250 Asphalt Binder to 1000 mB. Burner fuel (100 mB = 1800 ticks) and
+  Heat Exchanger (Heated, 15 mB / 60 ticks). Not an engine fuel.
+- **Slack Wax** uses: Petroleum Jelly (heated Mixer with 250 mB Base Oil; Gear Grease, torches), 16 Crayons
+  (`CrayonItem`, a `SignApplicator`, not a dye), Waxed Paper (Wax Press; 4 rockets, or Tar Paper in a Spout).
+- **Asphalt Batch Plant / Compressed** (8 / 64 SU/RPM, shaft below, `asphalt_batching`, a Workshop machine): 4 Graded
+  Aggregate (Mixer: gravel, sand, flint) + 250 mB Asphalt Binder to 8 Asphalt, with Blown Bitumen 10, or 3 aggregate +
+  Asphaltene + 100 mB Binder to 8.
+- **Detergent** (heated Mixer: Kerosene + Sulfuric Acid): washes wool, carpets and beds in the Pressure Cooker, makes
+  Degreaser; Kerosene + Toluene also makes Thinner.
+- No Supercompressed twins (`check_supercompressed.py`). Assets, recipes, lang, advancements: `tools/fluids/gen_lube.py`;
+  fluid textures: `gen_fluid_textures.py`. No Ponder.
+
