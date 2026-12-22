@@ -22,12 +22,17 @@ public class RangefinderBlockEntity extends PanelBlockEntity {
         super(type, pos, state, 0);
     }
 
+    protected int range() {
+        return RANGE;
+    }
+
     @Override
     protected Reading measure() {
         Direction facing = getBlockState().getValue(PanelBlock.FACING);
         int reach = 0;
-        while (reach < RANGE && level.isLoaded(worldPosition.relative(facing, Math.min(RANGE, reach + 8))))
-            reach = Math.min(RANGE, reach + 8);
+        int range = range();
+        while (reach < range && level.isLoaded(worldPosition.relative(facing, Math.min(range, reach + 8))))
+            reach = Math.min(range, reach + 8);
         Vec3 step = Vec3.atLowerCornerOf(facing.getNormal());
         // The face of the plate is 3/16 in front of the block behind.
         Vec3 local = Vec3.atCenterOf(worldPosition).add(step.scale(-0.3));
@@ -40,8 +45,8 @@ public class RangefinderBlockEntity extends PanelBlockEntity {
         double distance = Math.max(0, Math.sqrt(SableCompat.distanceSqr(level, from, hit.getLocation())) - 0.2);
         // Whole blocks of air between the face and what it sees.
         int blocks = (int) Math.round(distance);
-        float share = Math.min(1f, (float) blocks / RANGE);
-        return new Reading(share, String.valueOf(blocks), Math.min(15, blocks), false, false,
+        float share = Math.min(1f, (float) blocks / range);
+        return new Reading(share, String.valueOf(blocks), range == RANGE ? Math.min(15, blocks) : Math.min(15, (blocks * 15 + range - 1) / range), false, false,
             List.of(line("range", blocks)));
     }
 }

@@ -29,11 +29,15 @@ public class EntityRadarBlockEntity extends PanelBlockEntity {
         super(type, pos, state, 0);
     }
 
+    protected int[] radii() {
+        return RADII;
+    }
+
     @Override
     public boolean onEmptyHandUse(Player player) {
         if (level != null && !level.isClientSide) {
             if (player.isShiftKeyDown())
-                radius = (radius + 1) % RADII.length;
+                radius = (radius + 1) % radii().length;
             else
                 mode = (mode + 1) % MODES.length;
             scanned = Long.MIN_VALUE;
@@ -45,7 +49,7 @@ public class EntityRadarBlockEntity extends PanelBlockEntity {
 
     private int scan() {
         Vec3 centre = SableCompat.toGlobal(level, worldPosition, Vec3.atCenterOf(worldPosition));
-        AABB box = AABB.ofSize(centre, 1, 1, 1).inflate(RADII[radius]);
+        AABB box = AABB.ofSize(centre, 1, 1, 1).inflate(radii()[radius]);
         return level.getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive() && switch (mode) {
             case 0 -> e instanceof Enemy;
             case 1 -> e instanceof Player p && !p.isSpectator();
@@ -61,7 +65,7 @@ public class EntityRadarBlockEntity extends PanelBlockEntity {
             scanned = time;
         }
         return new Reading(Math.min(1f, count / 15f), String.valueOf(count), Math.min(15, count), count > 0, false,
-            List.of(line("radar." + MODES[mode], count), line("radar_radius", RADII[radius])));
+            List.of(line("radar." + MODES[mode], count), line("radar_radius", radii()[radius])));
     }
 
     @Override

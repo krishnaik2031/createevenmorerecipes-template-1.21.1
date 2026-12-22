@@ -25,6 +25,8 @@ final class MeasuringInfo {
                 Component.translatable(KEY + gate.item().getId().getPath()));
         registration.addItemStackInfo(new ItemStack(Panels.CALIBRATION_KEY.get()),
             Component.translatable(KEY + "calibration_key"));
+        registration.addItemStackInfo(new ItemStack(Panels.SURVEYOR_TABLET.get()),
+            Component.translatable(KEY + "surveyor_tablet"));
     }
 
     private MeasuringInfo() {}
