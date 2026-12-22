@@ -139,7 +139,8 @@
     "SawLubricationMixin",
     "BlockBreakingMovementLubricationMixin",
     "ContraptionLubricationMixin",
-    "ContraptionBuffMixin"
+    "ContraptionBuffMixin",
+    "FactoryPanelBehaviourFluidMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",
@@ -167,7 +168,8 @@
     "client.SteamEngineVisualMixin",
     "client.StockKeeperRequestMenuMixin",
     "client.StockKeeperRequestScreenMixin",
-    "client.TripAnvilBeltRendererMixin"
+    "client.TripAnvilBeltRendererMixin",
+    "client.StockKeeperFluidMixin"
   ],
   "injectors": {
     "defaultRequire": 1

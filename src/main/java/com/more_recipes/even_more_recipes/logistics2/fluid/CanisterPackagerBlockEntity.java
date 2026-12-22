@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.logistics2.fluid;
 
+import com.more_recipes.even_more_recipes.supply.FluidStockLinkBlockEntity;
+import com.simibubi.create.content.logistics.packager.IdentifiedInventory;
+import com.more_recipes.even_more_recipes.supply.FluidGauge;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -111,6 +114,14 @@ public abstract class CanisterPackagerBlockEntity extends CompressedPackagerBloc
         return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, facing);
     }
 
+    public boolean hasFluidLink() {
+        for (Direction d : Direction.values())
+            if (level.getBlockEntity(worldPosition.relative(d)) instanceof FluidStockLinkBlockEntity link
+                && link.getPackager() == this)
+                return true;
+        return false;
+    }
+
     public int emptiesInBuffer() {
         int count = 0;
         ItemStackHandler buffer = buffer();
@@ -140,13 +151,19 @@ public abstract class CanisterPackagerBlockEntity extends CompressedPackagerBloc
         if (simulate)
             return true;
 
+        FluidStack arrived = FluidStack.EMPTY;
+        int total = 0;
         for (ItemStack stack : items)
             for (int i = 0; i < stack.getCount(); i++) {
                 FluidStack inside = CanisterItem.contents(stack);
-                if (!inside.isEmpty())
+                if (!inside.isEmpty()) {
                     tank.fill(inside, FluidAction.EXECUTE);
+                    arrived = inside;
+                    total += inside.getAmount();
+                }
                 storeEmpty(stack, false);
             }
+        FluidGauge.arrived(this, arrived, total);
         previouslyUnwrapped = box;
         animationInward = true;
         animationTicks = CYCLE;
@@ -264,6 +281,17 @@ public abstract class CanisterPackagerBlockEntity extends CompressedPackagerBloc
         @Override
         public boolean hasInventory() {
             return getInventory() != null;
+        }
+
+        /**
+         * With a Fluid Stock Link attached there is no identifier: Create would otherwise count only one link per tank
+         * and could drop the fluid stock for another block's canister list ({@code FluidStockLinkBlockEntity}
+         * counts a tank once itself).
+         */
+        @Override
+        @Nullable
+        public IdentifiedInventory getIdentifiedInventory() {
+            return owner.hasFluidLink() ? null : super.getIdentifiedInventory();
         }
     }
 }
