@@ -95,6 +95,8 @@ public final class Measuring {
         Panels.all().forEach(p -> items.add(p.item()));
         FlowGates.all().forEach(g -> items.add(g.item()));
         items.add(Panels.CALIBRATION_KEY);
+        items.add(Panels.SURVEYOR_TABLET);
+        items.addAll(Panels.DECOR);
         return items;
     }
 }

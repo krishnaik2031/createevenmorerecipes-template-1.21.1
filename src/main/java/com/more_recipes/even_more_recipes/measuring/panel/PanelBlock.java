@@ -59,7 +59,11 @@ public class PanelBlock extends Block implements IBE<PanelBlockEntity>, IWrencha
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+        return shape(state.getValue(FACING));
+    }
+
+    static VoxelShape shape(Direction facing) {
+        return switch (facing) {
             case SOUTH -> SOUTH;
             case WEST -> WEST;
             case EAST -> EAST;

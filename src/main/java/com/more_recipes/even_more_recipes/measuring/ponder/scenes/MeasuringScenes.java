@@ -325,4 +325,34 @@ public final class MeasuringScenes {
             "The Server Tick Meter shows how long a tick takes.",
             "Above 50 milliseconds the server is lagging, and it signals.");
     }
+
+    public static void dayMoonDial(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.DAY_MOON_DIAL, "Day and Moon",
+            "The Day and Moon Dial shows the time of day and the day count.",
+            "At night its lamp lights and it gives a redstone signal.");
+    }
+
+    public static void xpMeter(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.XP_METER, "Counting Experience",
+            "The XP Meter shows the level of the nearest player.",
+            "At level 30 it gives a redstone signal.");
+    }
+
+    public static void apiaryMeter(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.APIARY_METER, "Watching the Hive",
+            "Hung on a beehive or nest, the Apiary Meter shows honey and bees.",
+            "When the honey is ready, it gives a redstone signal.");
+    }
+
+    public static void compressedEntityRadar(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.COMPRESSED_ENTITY_RADAR, "A Wider Watch",
+            "The Compressed Entity Radar counts creatures much further out.",
+            "Sneaking steps the radius through 32, 48 and 64 blocks.");
+    }
+
+    public static void compressedRangefinder(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.COMPRESSED_RANGEFINDER, "A Longer Sight",
+            "The Compressed Rangefinder sees up to 256 blocks ahead.",
+            "Its comparator spans the whole range.");
+    }
 }
