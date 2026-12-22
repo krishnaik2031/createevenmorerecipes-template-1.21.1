@@ -10,6 +10,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.logistics2.Logistics2;
+import com.more_recipes.even_more_recipes.travel.launch.Launchers;
 import com.more_recipes.even_more_recipes.travel.rope.Ropeways;
 import com.more_recipes.even_more_recipes.travel.zip.Ziplines;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -79,6 +80,7 @@ public final class Travel {
         Ziplines.init(modEventBus);
         Ropeways.init(modEventBus);
         Rails.init();
+        Launchers.init();
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -86,6 +88,7 @@ public final class Travel {
         DisplaySource.BY_BLOCK.add(BOARDING_STATION.get(), DEPARTURE_BOARD.get());
         Ziplines.commonSetup();
         Ropeways.commonSetup();
+        Launchers.commonSetup();
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -94,6 +97,7 @@ public final class Travel {
         items.addAll(Ziplines.tabItems());
         items.addAll(Ropeways.tabItems());
         items.addAll(Rails.tabItems());
+        items.addAll(Launchers.tabItems());
         return items;
     }
 }
