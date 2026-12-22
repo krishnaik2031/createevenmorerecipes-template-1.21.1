@@ -20,6 +20,7 @@ import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
+import com.simibubi.create.foundation.item.ItemHelper;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -289,9 +290,10 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
                 int step = (int) burnCarry;
                 if (step > 0) {
                     burnCarry -= step;
-                    burnTime -= MachineBuffs.burnScale(this, step); // Maintenance Fuel Economy
+                    int spent = MachineBuffs.burnScale(this, step); // Maintenance Fuel Economy
+                    burnTime -= spent;
                     if (kind.itemFuel())
-                        ashTicks += step * EngineKind.ITEM_DIVISOR;
+                        ashTicks += spent * EngineKind.ITEM_DIVISOR;
                 }
                 if (burnTime <= 0) {
                     burnTime = 0;
@@ -362,6 +364,12 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
         unitRpm = rpm;
         dirty = true;
         setChanged();
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        ItemHelper.dropContents(level, worldPosition, fuelSlot);
     }
 
     // ---- Ash ----------------------------------------------------------------------------------------------------------

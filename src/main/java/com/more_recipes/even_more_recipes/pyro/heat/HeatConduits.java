@@ -21,12 +21,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * heater sits right under a conduit, the Heat Vent right on top of one; the vent copies the heater's heat (Seething drops to Kindled
  * after {@value #SEETHING_REACH} conduits, Ultra never passes) and the heater gets the vent's demand through
  * {@code HeatDemand.required}, so a Coke Firebox, Lava Heater or Pyro burner under a conduit only burns while the machine on the vent
- * works. One heater per vent: the vent picks the nearest heater, and only that heater sees the demand.
+ * works. One heater per vent and one vent per heater: a heater serves only the vent nearest to it, and a vent draws from the nearest
+ * heater that serves it, so a second vent never gives heat nobody burns for.
  */
 public final class HeatConduits {
 
     public static final int MAX_CONDUITS = 16;
     public static final int SEETHING_REACH = 8;
+    /** Conduits one search looks at, so a solid mass of conduits stays cheap. */
+    private static final int MAX_VISITED = 64;
 
     /** Nesting guard: vent -> conduit -> vent chains are allowed, loops are cut here. */
     private static final ThreadLocal<int[]> DEPTH = ThreadLocal.withInitial(() -> new int[1]);
@@ -46,7 +49,7 @@ public final class HeatConduits {
     /** The heater feeding the vent at {@code vent} and how many conduits away it is. */
     public record Source(BlockPos pos, int conduits) {}
 
-    /** The nearest heater under a conduit of the line that starts right below the vent, or null. */
+    /** The nearest heater under the line that starts right below the vent and that serves this vent ({@link #findVent}), or null. */
     public static @Nullable Source findSource(Level level, BlockPos vent) {
         BlockPos start = vent.below();
         if (!isConduit(level.getBlockState(start)))
@@ -57,11 +60,11 @@ public final class HeatConduits {
         queue.add(start);
         depth.add(1);
         seen.add(start);
-        while (!queue.isEmpty()) {
+        for (int visited = 0; visited < MAX_VISITED && !queue.isEmpty(); visited++) {
             BlockPos at = queue.poll();
             int d = depth.poll();
             BlockPos below = at.below();
-            if (!below.equals(vent) && isHeater(level.getBlockState(below)))
+            if (!below.equals(vent) && isHeater(level.getBlockState(below)) && vent.equals(findVent(level, below)))
                 return new Source(below.immutable(), d);
             if (d >= MAX_CONDUITS)
                 continue;
@@ -76,7 +79,7 @@ public final class HeatConduits {
         return null;
     }
 
-    /** The vent at the end of the line that starts right above {@code heater}, or null. */
+    /** The vent nearest to {@code heater} on the line that starts right above it (the one it serves), or null. */
     public static @Nullable BlockPos findVent(Level level, BlockPos heater) {
         BlockPos start = heater.above();
         if (!isConduit(level.getBlockState(start)))
@@ -87,7 +90,7 @@ public final class HeatConduits {
         queue.add(start);
         depth.add(1);
         seen.add(start);
-        while (!queue.isEmpty()) {
+        for (int visited = 0; visited < MAX_VISITED && !queue.isEmpty(); visited++) {
             BlockPos at = queue.poll();
             int d = depth.poll();
             BlockPos above = at.above();

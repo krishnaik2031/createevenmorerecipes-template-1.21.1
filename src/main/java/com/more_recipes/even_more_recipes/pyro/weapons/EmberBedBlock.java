@@ -68,7 +68,7 @@ public class EmberBedBlock extends Block implements EntityBlock, IWrenchable, Ig
 
     @Override
     public boolean canIgnite(Level level, BlockPos pos, BlockState state) {
-        return !state.getValue(LIT);
+        return !state.getValue(LIT) && level.getBlockEntity(pos) instanceof EmberBedBlockEntity be && be.fuel() > 0;
     }
 
     @Override
