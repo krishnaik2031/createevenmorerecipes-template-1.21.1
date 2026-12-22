@@ -317,58 +317,6 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ribbed_white_iron_panel_wall.json"
     ]
   },
-<<<<<<< HEAD
-  "lagged_pipe_cladding": {
-    "shape": "pillar",
-    "tool": "pickaxe",
-    "files": [
-      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/lagged_pipe_cladding_side.png",
-      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/lagged_pipe_cladding_end.png",
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_pipe_cladding.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_pipe_cladding_horizontal.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/lagged_pipe_cladding.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/lagged_pipe_cladding.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/lagged_pipe_cladding.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/lagged_pipe_cladding.json"
-    ]
-  },
-  "lagged_tank_cladding": {
-    "shape": "cube",
-    "tool": "pickaxe",
-    "files": [
-      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/lagged_tank_cladding.png",
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_tank_cladding.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/lagged_tank_cladding.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/lagged_tank_cladding.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/lagged_tank_cladding.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/lagged_tank_cladding.json"
-    ]
-  },
-  "lagged_tank_cladding_slab": {
-    "shape": "slab",
-    "tool": "pickaxe",
-    "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_tank_cladding_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_tank_cladding_slab_top.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_tank_cladding_slab_double.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/lagged_tank_cladding_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/lagged_tank_cladding_slab.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/lagged_tank_cladding_slab.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/lagged_tank_cladding_slab.json"
-    ]
-  },
-  "lagged_tank_cladding_stairs": {
-    "shape": "stairs",
-    "tool": "pickaxe",
-    "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_tank_cladding_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_tank_cladding_stairs_inner.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/lagged_tank_cladding_stairs_outer.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/lagged_tank_cladding_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/lagged_tank_cladding_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/lagged_tank_cladding_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/lagged_tank_cladding_stairs.json"
-=======
   "silal_stovework": {
     "shape": "cube",
     "tool": "pickaxe",
@@ -477,7 +425,6 @@
       "src/main/resources/assets/createevenmorerecipes/models/item/silal_grille_panel_wall.json",
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_grille_panel_wall.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_grille_panel_wall.json"
->>>>>>> main
     ]
   }
 }
