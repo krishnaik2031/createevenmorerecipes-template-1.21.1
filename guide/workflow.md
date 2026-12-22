@@ -1,6 +1,6 @@
 # Workflow: planning, models, subagents, worktrees (full text)
 
-Moved verbatim from CLAUDE.md, which keeps a short version of each rule. Read it when planning a big update or before spawning a subagent. The skills `/plan-update`, `/chat <plan>`, `/ask` and `/finish` (`.claude/skills/`) carry the procedure.
+Moved verbatim from CLAUDE.md, which keeps a short version of each rule. Read it when planning a big update or before spawning a subagent. The skills `/plan-update`, `/chat <plan>`, `/ask` and `/finish` (`.claude/skills/`) carry the procedure. `/playtest` makes the in-game checklist for what a headless run cannot see.
 
 ## Splitting big updates across sessions
 When planning an update that looks pretty big (many features, several systems, or more than one session of work), recommend splitting it across multiple Claude chats/sessions, if it can be split: say where the cuts go (e.g. foundation blocks and gates, then content and tiers, then Ponder/JEI/lang/guide polish), and that each piece is committed and merged into `main` before the next starts. If it can't be split sensibly (shared core system, same shared files, recipes that only make sense together), say so and why instead.
