@@ -84,6 +84,13 @@ TREE = [
     ("candy_jar", "sundae_counter", "place", "candy_jar", "task", "Hands Off the Jar", "Place a Candy Jar"),
     ("dessert_vending_machine", "dessert_display_case", "place", "dessert_vending_machine", "goal", "Exact Change Only",
      "Place a Dessert Vending Machine"),
+    # Dessert Expansion chat 5, the candy works
+    ("cotton_candy_spinner", "candy_jar", "place", "cotton_candy_spinner", "task", "Spun Sugar", "Place a Cotton Candy Spinner"),
+    ("taffy_puller", "candy_jar", "place", "taffy_puller", "task", "Pull Your Weight", "Place a Taffy Puller"),
+    ("rock_candy_crystallizer", "candy_jar", "place", "rock_candy_crystallizer", "task", "Grow Your Own", "Place a Rock Candy Crystallizer"),
+    ("jawbreaker_drum", "candy_jar", "place", "jawbreaker_drum", "task", "Round and Round", "Place a Jawbreaker Drum"),
+    ("sweet_shop", "cotton_candy_spinner", "all", ["pink_cotton_candy", "blue_cotton_candy", "golden_cotton_candy", "vanilla_taffy", "berry_taffy", "chocolate_taffy", "candy_cane", "clear_rock_candy", "berry_rock_candy", "amber_rock_candy", "jawbreaker", "gummy_worms", "apple_jelly", "grape_gumdrop"], "challenge",
+     "Sweet Shop", "Make every candy works sweet"),
     ("cheese_cave", "proofing_cabinet", "place", "cheese_cave", "task", "Aged to Perfection", "Place a Cheese Cave"),
     ("aged_cheese", "cheese_cave", "own", ["aged_cheddar", "gouda", "blue_cheese", "garlic_herb_cheese", "pepper_jack"], "goal",
      "Say Cheese", "Age a cheese in the Cheese Cave"),
