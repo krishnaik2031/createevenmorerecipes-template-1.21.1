@@ -46,6 +46,7 @@ public final class OilUnitsJEI {
         categories.add(ChemCategory.create(ChemRecipe.Kind.VISBREAKING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.VISBREAKER.block().get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.DEASPHALTING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.DEASPHALTER.block().get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.BITUMEN_OXIDISING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.OXIDISER.block().get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.TAR_STILLING, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.STILL.block().get()));
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
@@ -70,6 +71,9 @@ public final class OilUnitsJEI {
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_OXIDISER.stack(), type(ChemRecipe.Kind.BITUMEN_OXIDISING));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.PARALLEL.item().toStack(), type(ChemRecipe.Kind.HYDROCRACKING));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.ROUTED.item().toStack(), type(ChemRecipe.Kind.HYDROCRACKING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.tar.TarWorks.COMPRESSED_STILL.stack(), type(ChemRecipe.Kind.TAR_STILLING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.tar.TarWorks.PARALLEL.item().toStack(), type(ChemRecipe.Kind.TAR_STILLING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.tar.TarWorks.ROUTED.item().toStack(), type(ChemRecipe.Kind.TAR_STILLING));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FUEL_BLENDING_TANK.stack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.PARALLEL.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.ROUTED.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));

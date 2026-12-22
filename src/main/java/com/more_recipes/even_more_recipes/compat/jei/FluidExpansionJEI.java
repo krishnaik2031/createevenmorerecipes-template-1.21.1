@@ -81,6 +81,16 @@ final class FluidExpansionJEI {
         info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.OXIDISER.stack(), "bitumen_oxidiser");
         info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_OXIDISER.stack(), "bitumen_oxidiser");
         info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.ASPHALTENE.toStack(), "asphaltene");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.STILL.stack(), "tar_still");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.COMPRESSED_STILL.stack(), "tar_still");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.CYLINDER.stack(), "pressure_treating_cylinder");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.COMPRESSED_CYLINDER.stack(), "pressure_treating_cylinder");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.TAR_PIT_ITEM.toStack(), "tar_pit");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.NAPHTHALENE.toStack(), "naphthalene");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.COAL_TAR_PITCH.toStack(), "coal_tar_pitch");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.MOTHBALLS.toStack(), "mothballs");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.OAKUM.toStack(), "oakum");
+        info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.TAR_COATING.toStack(), "tar_coating");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
