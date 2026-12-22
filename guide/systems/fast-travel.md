@@ -115,3 +115,14 @@ Generator `tools/travel/gen_travel_chat7.py`; no new mixins, `trolley/` untouche
 - **Mid-Station** (`ropeway_mid_station`, a `SupportTowerBlock` subclass): a boarding rider's car ends at the next unpowered one (checked at boarding); `RopeLine.nodeAt` finds the set-down tower.
 - **Compressed Drive Station** (`compressed_ropeway_drive_station`, own block entity type, Thermal gated): 32 carriers, 64 spans, stress 16.
 - **Tested** with a temporary game test (deleted): switch stop and branch choice, two-leg planning, junction routes and parcels, block entities placing. Not tested (no rider in a test world): the actual swap at a switch, junction or transfer, Tandem passengers, the Mid-Station set-down, models and textures in a client, Sable.
+
+## Walkways and lifts (chat 8)
+Package `travel/walk/` (`Walks` registers), generator `tools/travel/gen_travel_chat8.py`, no mixins.
+- **Moving / Express Walkway** (`moving_walkway` pre-Bronze, `express_walkway` Steel): kinetic, shaft along the travel axis, rotation sign sets the direction. rpm/320 up to 0.4 blocks per tick (express rpm/160, up to 0.8), stress 1 / 4. `stepOn` adds velocity on both sides; sneaking stands still. The plate must stay 4 px high or `stepOn` hits the block below.
+- **Escalator** (`escalator`, facing = uphill): same, up to 0.3, stress 2. `EscalatorBlockEntity` passes rotation diagonally to the next step (custom propagation), so one motor runs a flight.
+- **Paternoster Lift** (`paternoster_lift`, shaft Y): positive rotation lifts, rpm/256 up to 0.5, sneak hovers, unpowered slows falls; stress 2. Back wall is the only collision.
+- **Passenger Tube + Tube Station** (`passenger_tube`, `tube_station`, Brass): `TubeRoutes` searches the tube (1024 blocks) on click only; sneak-click cycles the destination. Station powered from below, rpm/128 clamped 0.2..1.5, stress 8. `TubeRideEntity` follows the block path on both sides; dismounting early or a broken tube sets the rider beside the closer end. Stations in the air drop the rider (soft landing).
+- **Slide Pole** (0.45, sneaking 0.1) and **Spiral Chute** (0.9, sneaking 0.3): unpowered, down only, no fall damage.
+- **Flow state:** walkways, escalator and lift carry `flow` (still / forward / back) set by `FlowBlockEntity` for the animated belt textures.
+- Advancements `kinetic/walkways`, `kinetic/passenger_tube`.
+- **Tested** with a temporary game test (deleted): diagonal rotation up a 4-step flight, walkway carry and lift speed, tube routing and a full ride with a pig. Not tested: a player riding any of them, models and animation in game, slide pole and chute, Sable.

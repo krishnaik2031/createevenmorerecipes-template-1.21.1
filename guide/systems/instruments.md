@@ -1,6 +1,6 @@
 # Measuring Blocks (instruments)
 
-**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key, chat 3 four item sensor panels and two fluid blocks. Plan: `guide/plans/measuring-blocks-plan.md`.
+**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key, chat 3 four item sensor panels and two fluid blocks, chat 4 six world sensor panels, chat 5 five more panels, the Surveyor's Tablet and a decor set. Plan: `guide/plans/archive/measuring-blocks-plan.md`.
 
 ## Framework (reuse for later chats)
 
@@ -61,6 +61,34 @@ Four **sensor panels** (`SensorPanelBlockEntity`, 0 link slots, own reading) wat
 | Fluid Totalizer | counts every mB let in; sneak + empty hand clears | Precision Mechanism + fluid pipe + glass pane |
 | Batching Valve | lets in one batch (value box, 250 mB steps, 250..64000, default 1000), then shuts; redstone rising edge or empty hand restarts; comparator = progress, 15 when done (no strong output, so it cannot reset itself) | Precision Mechanism + fluid valve + redstone |
 
+## Chat 4: world and entities (built)
+
+Six panels with their own reading (`PanelBlockEntity` with 0 slots; no link slots, so they can be linked into the chat 2 panels). Scans run at most once a second.
+
+| Block | Reads | Comparator | Recipe (with Andesite Casing) |
+| --- | --- | --- | --- |
+| Light Meter | light on its face (`getMaxLocalRawBrightness`) | the level | Andesite Mechanism + glass pane + daylight detector |
+| Altimeter | global Y (Sable aware); dial spans the build height | height share x 15 | Andesite Mechanism + glass pane + iron ingot |
+| Rangefinder | blocks to the first collider ahead, up to 64; loaded chunks only | distance (max 15), 0 if nothing | Precision Mechanism + glass pane + spyglass |
+| Entity Radar | monsters / players / animals in a cube of radius 8/16/32 (empty hand: kind, sneak: radius) | count (max 15) | Precision Mechanism + compass + redstone |
+| Crop Meter | average `age` of crops in 9 x 9 ahead, at its height and 2 below; lamp and signal when all ripe | ripeness x 15 | Andesite Mechanism + glass pane + wheat seeds |
+| Server Tick Meter | average ms per tick; lamp and signal above 50 | ms / 50 x 15 | Precision Mechanism + clock + comparator |
+
+The rangefinder and radar go through `SableCompat`; neither was tried on a live sub-level.
+
+## Chat 5: extras (built)
+
+| Block | Reads | Comparator | Recipe (shapeless) |
+| --- | --- | --- | --- |
+| Day and Moon Dial | time to 10 minutes, day count; lamp and signal at night (13000 to 23000) | moon phase 1 (full) to 8 | Andesite Casing + Andesite Mechanism + clock + daylight detector |
+| XP Meter | level of the nearest player within 8 (global position), progress on the dial; signal from level 30 | level (max 15) | Andesite Casing + Precision Mechanism + glass pane + experience nugget |
+| Apiary Meter | honey level and bees of the hive or nest behind it; signal when full | honey x 3 | Andesite Casing + Andesite Mechanism + glass pane + honeycomb |
+| Compressed Entity Radar | radius 32/48/64 | count (max 15) | Entity Radar + Thermal Mechanism + Precision Mechanism + compass |
+| Compressed Rangefinder | up to 256 blocks of loaded chunks | the whole range over 1 to 15 | Rangefinder + Thermal Mechanism + Precision Mechanism + spyglass |
+
+- **Surveyor's Tablet** (`surveyor_tablet`, component `survey_targets`, up to 8): click a `Readings.readable` block to add or remove it, use in the air to print every reading to chat, sneak-use in the air to forget. Loaded chunks, same dimension, else "Offline". Calibration Key + Precision Mechanism + glass pane + paper.
+- **Decor set** (`DecorPlateBlock`, no block entity): Dial Face, Control Panel, Switch Panel, Lamp Panel and Gauge Cluster plates; 2 Andesite Alloy + paper / iron nugget / lever / glowstone dust / glass pane = 4.
+
 ## Not verified
 
-Needle, digit and lamp placement, the panel faces, the calibration screen, the flow gate digits and textures and the Ponder scenes have not been seen in game.
+Needle, digit and lamp placement, the panel faces, the calibration screen, the flow gate digits and textures, the decor plates, the tablet messages and the Ponder scenes have not been seen in game.

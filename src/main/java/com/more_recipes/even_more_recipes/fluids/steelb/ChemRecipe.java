@@ -69,7 +69,9 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Oil Expansion Propane Deasphalter: residue and propane in, deasphalted oil and asphaltene out. */
         DEASPHALTING("deasphalting", 2, 1, 1, false, false, false),
         /** Oil Expansion Bitumen Oxidiser: residue and air in, blown bitumen out, heat. */
-        BITUMEN_OXIDISING("bitumen_oxidising", 2, 1, 0, true, false, false);
+        BITUMEN_OXIDISING("bitumen_oxidising", 2, 1, 0, true, false, false),
+        /** Oil Expansion Tar Still: tar in; creosote, light oil, naphthalene and pitch out, heat. */
+        TAR_STILLING("tar_stilling", 1, 2, 2, true, false, false);
 
         public final String id;
         public final int maxFluidIn;
