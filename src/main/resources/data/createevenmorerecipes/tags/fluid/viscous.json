@@ -175,6 +175,14 @@
     "createevenmorerecipes:sesame_oil",
     "createevenmorerecipes:flowing_sesame_oil",
     "createevenmorerecipes:gulab_syrup",
-    "createevenmorerecipes:flowing_gulab_syrup"
+    "createevenmorerecipes:flowing_gulab_syrup",
+    "createevenmorerecipes:tempered_dark_chocolate",
+    "createevenmorerecipes:flowing_tempered_dark_chocolate",
+    "createevenmorerecipes:tempered_milk_chocolate",
+    "createevenmorerecipes:flowing_tempered_milk_chocolate",
+    "createevenmorerecipes:tempered_white_chocolate",
+    "createevenmorerecipes:flowing_tempered_white_chocolate",
+    "createevenmorerecipes:tempered_ruby_chocolate",
+    "createevenmorerecipes:flowing_tempered_ruby_chocolate"
   ]
 }

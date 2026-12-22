@@ -262,6 +262,15 @@ ALL_DISHES += MITHAI_DISHES
 ALL_INGREDIENTS += MITHAI_INGREDIENTS
 ALL_STATIONS += MITHAI_STATIONS
 
+# ---- Dessert Expansion chat 1, bean to bar: the table is culinary_chocolate_table.py ----
+from culinary_chocolate_table import (CHOCOLATE_DISHES, CHOCOLATE_INGREDIENTS, CHOCOLATE_RECIPE_TYPES,  # noqa: E402
+                                      CHOCOLATE_STATIONS)
+
+STATION_RECIPE_TYPES.update(CHOCOLATE_RECIPE_TYPES)
+ALL_DISHES += CHOCOLATE_DISHES
+ALL_INGREDIENTS += CHOCOLATE_INGREDIENTS
+ALL_STATIONS += CHOCOLATE_STATIONS
+
 # ---- Culinary II: the table is tools/culinary2/culinary2_table.py (one hook; its crops, bushes and spices have their own lists there) ----
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary2"))
 from culinary2_table import DISHES2_ALL, INGREDIENTS2_ALL, STATION_RECIPE_TYPES2, STATIONS2, edible_ids2, seed_ids2  # noqa: E402

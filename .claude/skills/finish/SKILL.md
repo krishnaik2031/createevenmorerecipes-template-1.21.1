@@ -39,7 +39,7 @@ python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; l
 
 - **Guide:** the system's guide in `guide/systems/` (new classes, numbers, recipes, what is NOT done, e.g. "no Ponder"); `guide/generated-files.md` for any new generator output; then `python3 tools/gen_guide_toc.py`. Lang/JEI text that quotes a number must match the code (rule "Hand-copied numbers").
 - **Hand-listed tags:** a new metal, alloy or gem needs the advancement item tags updated (`ore_dusts`, `crystals`, ...); a new gated form/metal pair needs its `gated/` tag file.
-- **Memory** (`~/.claude/projects/<slug>/memory/`, shared by concurrent sessions: re-read right before each edit, replace small spans, re-check `MEMORY.md` afterwards): in the plan file mark the chat `DONE <date>, merged as vX` plus the facts the guide does not hold (verified hooks, deviations, free parts); in the `MEMORY.md` line update the status and the "next" chat. When the last chat of a plan merges: add the update to `finished-updates.md` and move the plan file to `memory/archive/`. Keep index lines under about 200 chars.
+- **Memory** (`~/.claude/projects/<slug>/memory/`, shared by concurrent sessions: re-read right before each edit, replace small spans, re-check `MEMORY.md` afterwards): in the plan file (find the chat's line with `python3 tools/plan_section.py <plan> <N>` and Read only that range, never the whole file) mark the chat `DONE <date>, merged as vX` plus the facts the guide does not hold (verified hooks, deviations, free parts); in the `MEMORY.md` line update the status and the "next" chat. When the last chat of a plan merges: add the update to `finished-updates.md` and move the plan file to `memory/archive/`. Keep index lines under about 200 chars.
 
 ## 5. Commit and merge
 

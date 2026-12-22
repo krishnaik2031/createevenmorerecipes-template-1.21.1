@@ -296,6 +296,16 @@
         ]
       }
     },
+    "supercompressed_chocolate_moulder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_chocolate_moulder"
+          }
+        ]
+      }
+    },
     "supercompressed_cinnabar_retort": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -322,6 +332,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_cobbler_bench"
+          }
+        ]
+      }
+    },
+    "supercompressed_cocoa_conche": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cocoa_conche"
           }
         ]
       }
@@ -1616,6 +1636,16 @@
         ]
       }
     },
+    "supercompressed_tempering_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_tempering_table"
+          }
+        ]
+      }
+    },
     "supercompressed_thresher": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1777,9 +1807,11 @@
       "supercompressed_charge_infuser",
       "supercompressed_chemical_reactor",
       "supercompressed_chocolate_fountain",
+      "supercompressed_chocolate_moulder",
       "supercompressed_cinnabar_retort",
       "supercompressed_cob_mixer",
       "supercompressed_cobbler_bench",
+      "supercompressed_cocoa_conche",
       "supercompressed_coffee_roaster",
       "supercompressed_coil_winder",
       "supercompressed_coke_oven_controller",
@@ -1909,6 +1941,7 @@
       "supercompressed_tandoor_oven",
       "supercompressed_tanning_vat",
       "supercompressed_tea_press",
+      "supercompressed_tempering_table",
       "supercompressed_thresher",
       "supercompressed_tortilla_press",
       "supercompressed_tree_planter",

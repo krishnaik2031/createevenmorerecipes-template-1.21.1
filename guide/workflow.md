@@ -7,7 +7,7 @@ When planning an update that looks pretty big (many features, several systems, o
 
 **Default: sequential.** Run the pieces one chat after another, each merged into `main` before the next starts. Use parallel worktrees only when the user asks and the pieces share no systems, generator scripts or tag files (see Worktrees below).
 
-**Size guide:** one system or theme per chat, about 4-6 features each. A 15-feature update is proposed as about 3 chats, for example 4 + 6 + 5, with the foundation blocks and gates in the first chat and Ponder/JEI/lang/guide polish spread over the others. Don't cut the feature count to fit; spread it over more chats.
+**Size guide:** one system or theme per chat, about 3-4 features each (every request re-sends the whole context, so a short chat costs less than a long one). A 15-feature update is proposed as about 4 chats, for example 4 + 4 + 4 + 3, with the foundation blocks and gates in the first chat and Ponder/JEI/lang/guide polish spread over the others. Don't cut the feature count to fit; spread it over more chats.
 
 **Model + effort per chat:** when proposing the plan, say for each chat which model and effort level to implement it with, and why in a few words (e.g. Sonnet low for recipe, lang and Ponder passes, single machines and several machines on an existing base; Sonnet medium for a new framework; Opus high for mixins against Create internals or cross-system work; measured in `guide/model-choice.md`, "Effort trial"). Planning itself stays on Sonnet.
 
