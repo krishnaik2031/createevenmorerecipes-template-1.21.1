@@ -68,6 +68,11 @@ public final class CanisterStock {
         return total;
     }
 
+    /** As {@link #amountOf}, canisters only: what can be ordered as canister items. */
+    public static long inCanisters(InventorySummary summary, FluidStack fluid) {
+        return amountOf(summary, fluid) - summary.getCountOf(FluidStock.of(fluid));
+    }
+
     /** Every fluid in canisters in the summary with its total in mB, the largest first. */
     public static List<FluidStack> fluids(InventorySummary summary) {
         List<FluidStack> totals = new ArrayList<>();

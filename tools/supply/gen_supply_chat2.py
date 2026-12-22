@@ -142,7 +142,7 @@ LANG = {
     "advancements.%s.kinetic.package_tracking.title" % MOD: "Where Is It Now?",
     "advancements.%s.kinetic.package_tracking.description" % MOD: "Follow your packages",
     C + "info.supply.tracking_tablet":
-        "Every package a Packager makes gets a tracking number. Right-click to see shipments and their history (hold a "
+        "Every package a Packager makes for an order or an address gets a tracking number. Right-click to see shipments and their history (hold a "
         "package in the other hand to jump to it) and to set priority rules by address. Sneak-right-click a Packager "
         "to reorder, prioritise or take out what waits in its queue.",
     C + "info.supply.scan_post":

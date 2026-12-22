@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.supply;
 
+import com.simibubi.create.content.logistics.packagerLink.LogisticallyLinkedBehaviour;
+import net.minecraft.core.BlockPos;
+import java.util.UUID;
+import java.util.Set;
+import java.util.HashSet;
 import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterStock;
 import com.more_recipes.even_more_recipes.logistics2.fluid.FluidPackagerBlockEntity;
 import com.more_recipes.even_more_recipes.supply.tracking.Tracking;
@@ -9,7 +14,6 @@ import com.simibubi.create.content.logistics.packager.InventorySummary;
 import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
 import com.simibubi.create.content.logistics.packager.PackagingRequest;
 import com.simibubi.create.content.logistics.packagerLink.LogisticsManager;
-import com.simibubi.create.content.logistics.packagerLink.PackagerLinkBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -34,10 +38,6 @@ public final class FluidPacking {
         for (int slot = 0; slot < buffer.getSlots(); slot++)
             total += CanisterStock.capacity(buffer.getStackInSlot(slot));
         return (int) Math.min(Integer.MAX_VALUE, total);
-    }
-
-    public static boolean handles(List<PackagingRequest> queue) {
-        return queue != null && !queue.isEmpty() && FluidStock.is(queue.get(0).item());
     }
 
     public static void send(FluidPackagerBlockEntity packager, List<PackagingRequest> queue) {
@@ -104,15 +104,23 @@ public final class FluidPacking {
         packager.notifyUpdate();
     }
 
+    /** Takes the packed fluid off the networks' fresh summaries and off the level the tank's links compare with. */
     private static void deductSummary(FluidPackagerBlockEntity packager, FluidStack fluid, int moved) {
-        for (Direction d : Direction.values()) {
-            if (!(packager.getLevel().getBlockEntity(packager.getBlockPos().relative(d)) instanceof PackagerLinkBlockEntity link))
-                continue;
-            InventorySummary summary = LogisticsManager.ACCURATE_SUMMARIES.getIfPresent(link.behaviour.freqId);
-            if (summary == null)
-                continue;
-            ItemStack standIn = FluidStock.of(fluid);
-            summary.add(standIn, -Math.min(summary.getCountOf(standIn), moved));
+        ItemStack standIn = FluidStock.of(fluid);
+        BlockPos tank = packager.tankKey();
+        Set<UUID> networks = new HashSet<>();
+        for (Direction d : Direction.values())
+            if (packager.getLevel().getBlockEntity(packager.getBlockPos().relative(d)) instanceof FluidStockLinkBlockEntity link
+                && link.getPackager() == packager)
+                networks.add(link.behaviour.freqId);
+        for (UUID network : networks) {
+            InventorySummary summary = LogisticsManager.ACCURATE_SUMMARIES.getIfPresent(network);
+            if (summary != null)
+                summary.add(standIn, -Math.min(summary.getCountOf(standIn), moved));
+            for (LogisticallyLinkedBehaviour other : LogisticallyLinkedBehaviour.getAllPresent(network, false))
+                if (other.blockEntity instanceof FluidStockLinkBlockEntity link && link.getLevel() == packager.getLevel()
+                    && link.fluidPackager() != null && tank != null && tank.equals(link.fluidPackager().tankKey()))
+                    link.sent(moved);
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.logistics2.fluid;
 
+import com.more_recipes.even_more_recipes.supply.FluidStock;
+import java.util.Comparator;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.supply.FluidPacking;
@@ -53,13 +55,23 @@ public class FluidPackagerBlockEntity extends CanisterPackagerBlockEntity {
         return handler;
     }
 
-    /** A fluid order (from a Fluid Stock Link) is packed by {@link FluidPacking}; canisters as Create packs them. */
+    /**
+     * A fluid order (from a Fluid Stock Link) is packed by {@link FluidPacking}; canisters as Create packs them. An order
+     * can ask for both when a Stock Link sits here too: Create's code gets the canister requests alone, because it does
+     * not look at the link index and would leave that link's last package unmarked, so the order never completes.
+     */
     @Override
     public void attemptToSend(List<PackagingRequest> queuedRequests) {
-        if (FluidPacking.handles(queuedRequests))
+        if (queuedRequests == null || queuedRequests.stream().noneMatch(r -> FluidStock.is(r.item()))) {
+            super.attemptToSend(queuedRequests);
+            return;
+        }
+        queuedRequests.sort(Comparator.comparing(r -> FluidStock.is(r.item())));
+        int canisters = (int) queuedRequests.stream().filter(r -> !FluidStock.is(r.item())).count();
+        if (canisters == 0)
             FluidPacking.send(this, queuedRequests);
         else
-            super.attemptToSend(queuedRequests);
+            super.attemptToSend(queuedRequests.subList(0, canisters));
     }
 
     @Override
@@ -97,7 +109,7 @@ public class FluidPackagerBlockEntity extends CanisterPackagerBlockEntity {
      * The buffer seen through the tank: slot i shows its empty filled with the tank's fluid if the tank holds enough
      * for it and every filled slot before it, else nothing. Recomputed once per tick or buffer change.
      */
-    static final class FilledView implements IItemHandler {
+    static final class FilledView implements CanisterView {
 
         private final FluidPackagerBlockEntity owner;
         private ItemStack[] shown = new ItemStack[0];
@@ -106,6 +118,11 @@ public class FluidPackagerBlockEntity extends CanisterPackagerBlockEntity {
 
         FilledView(FluidPackagerBlockEntity owner) {
             this.owner = owner;
+        }
+
+        @Override
+        public CanisterPackagerBlockEntity owner() {
+            return owner;
         }
 
         private ItemStack[] shown() {

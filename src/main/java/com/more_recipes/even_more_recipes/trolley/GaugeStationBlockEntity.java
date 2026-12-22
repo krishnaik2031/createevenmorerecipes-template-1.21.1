@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBehaviour;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity;
@@ -43,7 +44,7 @@ public class GaugeStationBlockEntity extends RestockStationBlockEntity {
                 continue;
             for (FactoryPanelBehaviour gauge : panels.panels.values())
                 if (gauge.isActive() && !gauge.getFilter().isEmpty() && !(gauge.getFilter().getItem() instanceof FilterItem)
-                    && gauge.getAmount() > 0)
+                    && !FluidStock.is(gauge.getFilter()) && gauge.getAmount() > 0)
                     gauges.add(gauge);
         }
         return gauges;

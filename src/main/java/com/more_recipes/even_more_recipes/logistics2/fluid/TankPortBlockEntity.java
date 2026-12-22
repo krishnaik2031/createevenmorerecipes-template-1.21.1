@@ -75,7 +75,7 @@ public class TankPortBlockEntity extends CanisterPackagerBlockEntity {
     }
 
     /** The empties, given out (never taken in) for the packager code to pack. */
-    private record EmptiesView(TankPortBlockEntity owner) implements IItemHandler {
+    private record EmptiesView(TankPortBlockEntity owner) implements CanisterView {
 
         @Override
         public int getSlots() {

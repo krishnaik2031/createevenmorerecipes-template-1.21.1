@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.mixin;
 
+import com.more_recipes.even_more_recipes.supply.FluidGauge;
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
@@ -67,6 +69,9 @@ public abstract class FactoryPanelBehaviourLogExtMixin {
     private int createevenmorerecipes$priorityStock(InventorySummary summary, ItemStack stack, Operation<Integer> original) {
         int count = original.call(summary, stack);
         int held = GaugePriorities.heldBack(createevenmorerecipes$checkedNetwork, stack, GaugeExt.priorityOf(createevenmorerecipes$self()));
+        // Gauges claim fluid in buckets; the summary counts it in mB.
+        if (FluidStock.is(stack))
+            held = FluidGauge.mb(held);
         return held == 0 ? count : Math.max(0, count - held);
     }
 

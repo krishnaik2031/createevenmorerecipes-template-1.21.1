@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.indlog.feeder;
 
+import com.more_recipes.even_more_recipes.supply.tracking.Tracking;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -142,7 +143,7 @@ public class FluidProductionPortBlockEntity extends ProductionPortBlockEntity {
             FluidStack best = options[0];
             long bestStock = -1;
             for (FluidStack option : options) {
-                long have = CanisterStock.amountOf(stock, option);
+                long have = CanisterStock.inCanisters(stock, option);
                 if (have > bestStock) {
                     best = option;
                     bestStock = have;
@@ -252,6 +253,7 @@ public class FluidProductionPortBlockEntity extends ProductionPortBlockEntity {
                 ItemHandlerHelper.insertItemStacked(empties, CanisterStock.emptied(stack), false);
             promises.itemEnteredSystem(stack, stack.getCount());
         }
+        Tracking.delivered(level, worldPosition, box);
         previouslyUnwrapped = box;
         animationInward = true;
         animationTicks = CYCLE;

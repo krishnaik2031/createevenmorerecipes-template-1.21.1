@@ -1,7 +1,6 @@
 package com.more_recipes.even_more_recipes.logistics2.fluid;
 
-import com.more_recipes.even_more_recipes.supply.FluidStockLinkBlockEntity;
-import com.simibubi.create.content.logistics.packager.IdentifiedInventory;
+import com.more_recipes.even_more_recipes.supply.NetworkTanks;
 import com.more_recipes.even_more_recipes.supply.FluidGauge;
 import java.util.List;
 
@@ -114,12 +113,19 @@ public abstract class CanisterPackagerBlockEntity extends CompressedPackagerBloc
         return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, facing);
     }
 
-    public boolean hasFluidLink() {
-        for (Direction d : Direction.values())
-            if (level.getBlockEntity(worldPosition.relative(d)) instanceof FluidStockLinkBlockEntity link
-                && link.getPackager() == this)
-                return true;
-        return false;
+    /** The tank in front as one position for the whole multiblock ({@link NetworkTanks#key}), or null without a tank. */
+    @Nullable
+    public BlockPos tankKey() {
+        return tank() == null ? null : NetworkTanks.key(level, worldPosition.relative(getBlockState()
+            .getOptionalValue(PackagerBlock.FACING).orElse(Direction.UP).getOpposite()));
+    }
+
+    /**
+     * The canister inventories shown to Create. Create has no inventory identifier for a tank, so whoever is told to
+     * ignore "this inventory" (a restocker's own target) finds the tank through its owner.
+     */
+    public interface CanisterView extends IItemHandler {
+        CanisterPackagerBlockEntity owner();
     }
 
     public int emptiesInBuffer() {
@@ -282,17 +288,6 @@ public abstract class CanisterPackagerBlockEntity extends CompressedPackagerBloc
         @Override
         public boolean hasInventory() {
             return getInventory() != null;
-        }
-
-        /**
-         * With a Fluid Stock Link attached there is no identifier: Create would otherwise count only one link per tank
-         * and could drop the fluid stock for another block's canister list ({@code FluidStockLinkBlockEntity}
-         * counts a tank once itself).
-         */
-        @Override
-        @Nullable
-        public IdentifiedInventory getIdentifiedInventory() {
-            return owner.hasFluidLink() ? null : super.getIdentifiedInventory();
         }
     }
 }

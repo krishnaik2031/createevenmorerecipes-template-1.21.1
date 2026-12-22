@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.logistics2.gateway;
 
+import com.more_recipes.even_more_recipes.supply.FluidStockLinkBlockEntity;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -303,7 +304,7 @@ public class NetworkGatewayBlockEntity extends SmartBlockEntity implements IHave
     /** As Create's {@code LogisticsManager.getInventoryIdentifierFromLink} (private there). */
     @Nullable
     private static InventoryIdentifier inventoryOf(LogisticallyLinkedBehaviour link) {
-        if (!(link.blockEntity instanceof PackagerLinkBlockEntity plbe))
+        if (!(link.blockEntity instanceof PackagerLinkBlockEntity plbe) || plbe instanceof FluidStockLinkBlockEntity)
             return null;
         PackagerBlockEntity packager = plbe.getPackager();
         if (packager == null || !packager.targetInventory.hasInventory())

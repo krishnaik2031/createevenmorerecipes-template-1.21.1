@@ -81,7 +81,8 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
                 pending.add(promise.promisedStack.stack, promise.promisedStack.count);
         List<IntAttached<MutableComponent>> entries = new ArrayList<>();
         for (BigItemStack stack : pending.getStacksByCount())
-            entries.add(IntAttached.with(stack.count, stack.stack.getHoverName().copy()));
+            entries.add(IntAttached.with(FluidStock.is(stack.stack) ? CanisterStock.buckets(stack.count) : stack.count,
+                stack.stack.getHoverName().copy()));
         return entries;
     }
 
@@ -109,12 +110,13 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
         RequestPromiseQueue queue = Create.LOGISTICS.getQueuedPromises(network);
         if (queue != null)
             for (RequestPromise promise : queue.flatten(false))
-                onTheWay += promise.promisedStack.count;
+                if (!FluidStock.is(promise.promisedStack.stack))
+                    onTheWay += promise.promisedStack.count;
         long fluid = 0;
         for (FluidStack each : CanisterStock.fluids(stock))
             fluid += each.getAmount();
         return List.of(
-            IntAttached.with(stock.getTotalCount() - FluidStock.totals(stock).stream().mapToInt(FluidStack::getAmount).sum(),
+            IntAttached.with(FluidStock.itemsMatching(stock, stack -> true),
                 Component.translatable(KEY + "stock")),
             IntAttached.with(stock.getStacks().size() - FluidStock.totals(stock).size(),
                 Component.translatable(KEY + "item_types")),

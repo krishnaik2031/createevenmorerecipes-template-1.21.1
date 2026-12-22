@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.logext.gauge;
 
+import com.more_recipes.even_more_recipes.supply.FluidGauge;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,7 +79,8 @@ public class GaugePriorityBlockEntity extends GaugeExtBlockEntity {
                 ItemStack item = panel.getFilter();
                 int max = item.getMaxStackSize();
                 int demand = panel.getAmount() * (panel.upTo ? 1 : max);
-                int missing = Math.clamp(demand - panel.getLevelInStorage(), 0, max * RESTOCK_STACKS);
+                int missing = Math.clamp(demand - panel.getLevelInStorage(), 0,
+                    FluidGauge.isFluid(panel) ? FluidGauge.RESTOCK_CAP : max * RESTOCK_STACKS);
                 if (missing > 0)
                     claims.add(new GaugePriorities.Claim(panel.network, item.copyWithCount(1), missing));
                 continue;
