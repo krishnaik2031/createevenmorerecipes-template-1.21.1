@@ -1,6 +1,6 @@
 ---
 name: oil-expansion-plan
-description: "Oil Expansion plan, 2026-12-22: 60 features, 10 chats of 6 + polish/audit chat 11; production lines from drilling to rubber, plastics, fuel and refinery control; chats 4-6 moved here from Gas Expansion; chats 1-5 built, next chat 6 Sonnet low"
+description: "Oil Expansion plan, 2026-12-22: 60 features, 10 chats of 6 + polish/audit chat 11; production lines from drilling to rubber, plastics, fuel and refinery control; chats 4-6 moved here from Gas Expansion; chats 1-6 built, next chat 7 Sonnet low"
 metadata:
   node_type: memory
   type: project
@@ -29,7 +29,7 @@ Planned 2026-12-22 (`/plan-update Expansion on oil industry`). Approved as prese
 3. **Well stream and recovery (Sonnet medium, deposit balance) - DONE 2026-12-22**, as built in `guide/systems/oil-expansion.md`: (13) Live Crude from drilled wells; (14) Three-Phase Separator; (15) Produced Water Treater (skims oil, gives injection water or Brine); (16) Injection Well (water or CO2, revives a drained deposit once); (17) steam flood for heavy deposits; (18) Gas Lift Valve (Petroleum Gas back in, faster flow).
 4. **Heavy crude (Sonnet medium, pressure recipes; moved) - DONE 2026-12-22:** (19) Hydrocracker (High pressure + hydrogen); (20) Visbreaker; (21) Propane Deasphalter; (22) Asphaltene + uses; (23) Bitumen Oxidiser + blown bitumen; (24) bitumen upgrading to Synthetic Crude.
 5. **Tar (Sonnet low; moved) - DONE 2026-12-22, v1.0.299:** (25) Tar Still; (26) naphthalene: mothballs, Plasticizer route; (27) oakum caulking that seals leaking pipes; (28) waterproof tar coating; (29) tar pit trap; (30) Pressure Treating Cylinder (creosotes logs, beams, planks in bulk).
-6. **Lube, wax and road (Sonnet low; moved):** (31) Dewaxing Unit; (32) petroleum jelly + uses; (33) waxed paper + crayons; (34) Bunker Fuel; (35) Asphalt Batch Plant (Asphalt Binder + graded aggregate -> Asphalt for the existing Asphalt Paver); (36) oil-based detergent and solvents.
+6. **Lube, wax and road (Sonnet low; moved) - DONE 2026-12-22, v1.0.304:** (31) Dewaxing Unit; (32) petroleum jelly + uses; (33) waxed paper + crayons; (34) Bunker Fuel; (35) Asphalt Batch Plant (Asphalt Binder + graded aggregate -> Asphalt for the existing Asphalt Paver); (36) oil-based detergent and solvents. As built: Motor Oil is a lubricant grade only (Turbocharger / engine use left to chat 9); solvents are new recipes for the existing Degreaser and Thinner.
 7. **Rubber (Sonnet low):** (37) latex coagulation -> Crumb Rubber; (38) Banbury Mixer -> rubber compound; (39) Calender -> rubberised fabric, tyre cord; (40) Tyre Press, 3 sizes; (41) tyre goods: contraption wheels, dock bumpers, waders; (42) Tyre Shredder.
 8. **Plastics (Sonnet low):** (43) Blow Moulder (bottles, drums, cans); (44) Film Blower; (45) film goods: greenhouse sheeting, wrapped bales; (46) Thermoformer (Acrylic Sheet -> domes, curved windows, trays); (47) foam boards (Polystyrene Pellets + Butane / Isobutane); (48) Plastics Recycler (regrind, at a loss).
 9. **Fuel and power (Sonnet medium, long-distance links):** (49) Drum Filling Line for the Steel Drum and Jerrycan; (50) buried trunk pipeline between two stations; (51) Filling Station with item prices (extends the Fuel Pump); (52) Heavy Marine Diesel on Bunker Fuel; (53) Turbocharger for the Combustion Engine; (54) Motor Oil, gives Spent Oil back.

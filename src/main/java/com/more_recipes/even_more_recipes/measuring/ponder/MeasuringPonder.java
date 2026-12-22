@@ -48,6 +48,11 @@ public final class MeasuringPonder implements PonderPlugin {
         helper.addStoryBoard(id("entity_radar"), PANEL, MeasuringScenes::entityRadar, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("crop_meter"), PANEL, MeasuringScenes::cropMeter, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("tick_meter"), PANEL, MeasuringScenes::tickMeter, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("day_moon_dial"), PANEL, MeasuringScenes::dayMoonDial, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("xp_meter"), PANEL, MeasuringScenes::xpMeter, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("apiary_meter"), PANEL, MeasuringScenes::apiaryMeter, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("compressed_entity_radar"), PANEL, MeasuringScenes::compressedEntityRadar, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("compressed_rangefinder"), PANEL, MeasuringScenes::compressedRangefinder, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("fluid_totalizer"), PANEL, MeasuringScenes::fluidTotalizer, AllCreatePonderTags.FLUIDS);
         helper.addStoryBoard(id("batching_valve"), PANEL, MeasuringScenes::batchingValve, AllCreatePonderTags.FLUIDS);
     }

@@ -55,17 +55,37 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
     /** A Hopper Trolley drops cargo into the inventory under a part it passes (never under a stop). */
     @Override
     protected void onEnter(TubeItem item) {
-        if (level != null && !isTerminal() && item.stack.getItem() instanceof HopperTrolleyItem)
+        if (level == null || isTerminal())
+            return;
+        if (item.stack.getItem() instanceof HopperTrolleyItem)
             HopperTrolleyItem.drop(level, worldPosition.below(), item.stack);
+        else if (Trains.count(item.stack) > 0) {
+            List<ItemStack> wagons = Trains.wagons(item.stack);
+            boolean hopper = false;
+            for (ItemStack wagon : wagons)
+                if (wagon.getItem() instanceof HopperTrolleyItem) {
+                    HopperTrolleyItem.drop(level, worldPosition.below(), wagon);
+                    hopper = true;
+                }
+            if (hopper)
+                Trains.setWagons(item.stack, wagons);
+        }
     }
 
-    /** Trolleys only; a rail also refuses a trolley that needs a higher tier than itself. */
+    /** Trolleys only; a rail also refuses a trolley (or a train with a wagon) that needs a higher tier than itself. */
     @Override
     protected boolean carries(ItemStack stack) {
         if (!(stack.getItem() instanceof TrolleyItem trolley))
             return false;
         RailTier tier = railTier();
-        return tier == null || tier.atLeast(trolley.minTier());
+        if (tier == null)
+            return true;
+        if (!tier.atLeast(trolley.minTier()))
+            return false;
+        for (ItemStack wagon : Trains.wagons(stack))
+            if (wagon.getItem() instanceof TrolleyItem car && !tier.atLeast(car.minTier()))
+                return false;
+        return true;
     }
 
     /** A rail caps its line at its tier's speed; every other part does not cap. */
@@ -120,6 +140,7 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
             target.reserve(level.getGameTime() + (long) Math.ceil(plan.route().length / speed) + 60);
         ItemStack sent = trolley.copy();
         TrolleyCondition.travel(sent, plan.route().length, TrolleyCondition.wearOn(level));
+        Trains.travel(sent, plan.route().length, level);
         TubeItem flight = new TubeItem(level.getRandom().nextLong(), sent, plan.route(), worldPosition, speed, 0f);
         launch(flight);
         network.addFlight(1);

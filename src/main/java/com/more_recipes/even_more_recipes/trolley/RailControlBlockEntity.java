@@ -37,6 +37,10 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
     private int lastItems;
     /** Game time of the last trolley a signal let through (transient). */
     private long lastPass = -1_000_000L;
+    /** Train Signal: game time the next train may pass (transient). */
+    private long nextFree;
+    /** Train Board: wagons of the last train (saved). */
+    private int lastWagons;
     /** Game time the detector's pulse ends (transient). */
     private long pulseUntil;
     /** Fill Detector: the comparator strength of the trolley that just passed (transient) and the percent it showed (saved, for goggles and Display Links). */
@@ -156,6 +160,11 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         return Component.translatable("createevenmorerecipes.trolley.fluid_detector.none");
     }
 
+    /** Train Board: wagons behind the last train that passed. */
+    public int lastWagons() {
+        return lastWagons;
+    }
+
     /** Trolleys a signal holds right now. */
     public int holding() {
         int held = 0;
@@ -255,6 +264,28 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 }
             }
             case MONITOR, DISPATCH -> {}
+            case TRAIN_SIGNAL -> {
+                if (powered() || now < nextFree || holding() > 0) {
+                    hold(item);
+                    light(true);
+                } else {
+                    nextFree = now + headway(item.stack);
+                }
+            }
+            case TRAIN_BOARD -> {
+                if (Trains.isTractor(item.stack)) {
+                    passed++;
+                    lastWagons = Trains.count(item.stack);
+                    lastAddress = TrolleyItem.address(item.stack);
+                    lastItems = Trains.cargoItems(item.stack);
+                    fillSignal = Trains.signal(lastWagons);
+                    light(true);
+                    level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+                    pulseUntil = now + Trolleys.FILL_HOLD;
+                    setChanged();
+                    sendData();
+                }
+            }
             case WEAR -> {
                 TrolleyCondition condition = TrolleyCondition.of(item.stack);
                 boolean wearing = TrolleyCondition.wearOn(level);
@@ -313,17 +344,28 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
             passMerge(item, wait == null ? null : wait.side(), now);
             return true;
         }
+        if (kind() == ControlKind.TRAIN_SIGNAL) {
+            if (powered() || now < nextFree)
+                return false;
+            nextFree = now + headway(item.stack);
+            return true;
+        }
         if (powered() || now - lastPass < Trolleys.HEADWAY)
             return false;
         lastPass = now;
         return true;
     }
 
+    /** Train Signal: ticks the line stays closed behind a train. */
+    private static long headway(ItemStack train) {
+        return (long) Trolleys.HEADWAY * (1 + Trains.count(train));
+    }
+
     @Override
     protected void serverTick() {
         super.serverTick();
-        if (kind() == ControlKind.SIGNAL || kind() == ControlKind.MERGE) {
-            boolean red = (kind() == ControlKind.SIGNAL && powered()) || holding() > 0;
+        if (kind() == ControlKind.SIGNAL || kind() == ControlKind.MERGE || kind() == ControlKind.TRAIN_SIGNAL) {
+            boolean red = ((kind() == ControlKind.SIGNAL || kind() == ControlKind.TRAIN_SIGNAL) && powered()) || holding() > 0;
             if (red != getBlockState().getValue(RailControlBlock.LIT))
                 light(red);
         } else if (kind() == ControlKind.MONITOR) {
@@ -414,6 +456,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         tag.putInt("LastFill", lastFill);
         tag.putInt("LastWear", lastWear);
         tag.putInt("LastOdometer", lastOdometer);
+        tag.putInt("LastWagons", lastWagons);
         if (kind() == ControlKind.FLUID) {
             tag.putString("LastFluid", lastFluid);
             tag.putInt("LastMb", lastMb);
@@ -434,6 +477,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         lastFill = tag.getInt("LastFill");
         lastWear = tag.getInt("LastWear");
         lastOdometer = tag.getInt("LastOdometer");
+        lastWagons = tag.getInt("LastWagons");
         lastFluid = tag.getString("LastFluid");
         lastMb = tag.getInt("LastMb");
         flight = tag.getInt("Flight");
@@ -490,7 +534,11 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 ? Component.translatable("createevenmorerecipes.trolley.control.filter", filtering.getFilter().getHoverName())
                 : Component.translatable("createevenmorerecipes.trolley.control.filter_any")).withStyle(ChatFormatting.GRAY));
         }
-        if (kind() == ControlKind.DETECTOR || kind() == ControlKind.CARGO || kind() == ControlKind.MERGE) {
+        if (kind() == ControlKind.TRAIN_BOARD)
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.train.last",
+                lastWagons, lastItems)).withStyle(ChatFormatting.GRAY));
+        if (kind() == ControlKind.DETECTOR || kind() == ControlKind.CARGO || kind() == ControlKind.MERGE
+            || kind() == ControlKind.TRAIN_BOARD) {
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
                 passed)).withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.logistics2.tube.last",

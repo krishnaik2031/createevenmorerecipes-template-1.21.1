@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.TubeItem;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.ClientFlights;
+import com.more_recipes.even_more_recipes.trolley.Trains;
 import com.more_recipes.even_more_recipes.trolley.TrolleyItem;
 
 import net.minecraft.client.Minecraft;
@@ -15,6 +16,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -30,6 +32,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class PneumaticsClient {
 
     private static final double MAX_DISTANCE_SQR = 96 * 96;
+    private static final float WAGON_SPACING = 0.9f;
 
     private PneumaticsClient() {}
 
@@ -89,10 +92,31 @@ public final class PneumaticsClient {
             mc.getItemRenderer().renderStatic(flight.item().stack, ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY,
                 ms, buffer, level, (int) flight.item().id);
             ms.popPose();
+            if (flight.item().stack.getItem() instanceof TrolleyItem && Trains.count(flight.item().stack) > 0)
+                drawWagons(mc, level, ms, buffer, camera, flight.item(), d);
             drew = true;
         }
         if (drew)
             buffer.endBatch();
+    }
+
+    /** A train's wagons trail the tractor along the route, one car length apart (none before the start of the route). */
+    private static void drawWagons(Minecraft mc, ClientLevel level, PoseStack ms, MultiBufferSource buffer, Vec3 camera,
+                                   TubeItem train, float head) {
+        float d = Math.min(head, train.length());
+        for (ItemStack wagon : Trains.wagons(train.stack)) {
+            d -= WAGON_SPACING;
+            if (d < 0)
+                return;
+            Vec3 at = train.position(d);
+            ms.pushPose();
+            ms.translate(at.x - camera.x, at.y - camera.y - 0.3, at.z - camera.z);
+            ms.mulPose(Axis.YP.rotationDegrees(heading(train, d)));
+            int light = LevelRenderer.getLightColor(level, BlockPos.containing(at));
+            mc.getItemRenderer().renderStatic(wagon, ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, ms, buffer,
+                level, (int) train.id);
+            ms.popPose();
+        }
     }
 
     /** Yaw of the route's horizontal step at distance {@code d} (vertical steps keep the last horizontal one). */
