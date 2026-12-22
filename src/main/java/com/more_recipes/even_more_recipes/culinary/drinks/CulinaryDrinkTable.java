@@ -49,5 +49,9 @@ final class CulinaryDrinkTable {
         Fluids2Drinks.register("cream_soda", "cream_soda_bottle", false, false, 2, 0.4f, false, false, Fluids2Drinks.effect(MobEffects.JUMP, 30, 1), Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 30, 0));
         Fluids2Drinks.register("berry_soda", "berry_soda_bottle", false, false, 2, 0.4f, false, false, Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 30, 0), Fluids2Drinks.effect(MobEffects.JUMP, 30, 0));
         Fluids2Drinks.register("apple_soda", "apple_soda_bottle", false, false, 2, 0.4f, false, false, Fluids2Drinks.effect(MobEffects.ABSORPTION, 45, 0));
+        Fluids2Drinks.register("cola_float", "cola_float_bottle", false, false, 5, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 60, 1), Fluids2Drinks.effect(MobEffects.DIG_SPEED, 45, 0));
+        Fluids2Drinks.register("cream_soda_float", "cream_soda_float_bottle", false, false, 5, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.JUMP, 60, 1), Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 45, 0));
+        Fluids2Drinks.register("berry_float", "berry_float_bottle", false, false, 5, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 45, 0), Fluids2Drinks.effect(MobEffects.JUMP, 45, 0), Fluids2Drinks.effect(MobEffects.REGENERATION, 4, 0));
+        Fluids2Drinks.register("apple_float", "apple_float_bottle", false, false, 5, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.ABSORPTION, 90, 0), Fluids2Drinks.effect(MobEffects.REGENERATION, 4, 0));
     }
 }

@@ -131,6 +131,14 @@
     "createevenmorerecipes:spiced_hot_chocolate",
     "createevenmorerecipes:flowing_spiced_hot_chocolate",
     "createevenmorerecipes:ruby_hot_chocolate",
-    "createevenmorerecipes:flowing_ruby_hot_chocolate"
+    "createevenmorerecipes:flowing_ruby_hot_chocolate",
+    "createevenmorerecipes:cola_float",
+    "createevenmorerecipes:flowing_cola_float",
+    "createevenmorerecipes:cream_soda_float",
+    "createevenmorerecipes:flowing_cream_soda_float",
+    "createevenmorerecipes:berry_float",
+    "createevenmorerecipes:flowing_berry_float",
+    "createevenmorerecipes:apple_float",
+    "createevenmorerecipes:flowing_apple_float"
   ]
 }

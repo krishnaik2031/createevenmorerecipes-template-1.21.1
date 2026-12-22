@@ -13,6 +13,10 @@ public final class FoodTable {
 
     private static final FoodSet FOODS = new FoodSet();
 
+    public static final DeferredItem<Item> BANANA = FOODS.dish("banana", 4, 0.4f);
+    public static final DeferredItem<Item> CREAM_DOLLOP = FOODS.ingredient("cream_dollop");
+    public static final DeferredItem<Item> CANDIED_CHERRY = FOODS.ingredient("candied_cherry");
+
     private FoodTable() {}
 
     /** Loading the class registers everything above. */

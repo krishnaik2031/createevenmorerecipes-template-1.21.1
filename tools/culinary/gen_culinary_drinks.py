@@ -225,6 +225,9 @@ SODAS = [
     ("berry_soda", ["berry_jam"]),
     ("apple_soda", ["apple_jam"]),
 ]
+# Dessert Expansion chat 4: float, soda fluid, ice cream
+FLOATS = [("cola_float", "cola", "vanilla_ice_cream"), ("cream_soda_float", "cream_soda", "honey_ice_cream"),
+          ("berry_float", "berry_soda", "berry_ice_cream"), ("apple_float", "apple_soda", "caramel_ice_cream")]
 
 
 def other_sources():
@@ -270,6 +273,8 @@ def recipes():
         brew("shaking", drink, items, fluid, drink, 80)
     for drink, items in SODAS:
         brew("soda_dispensing", drink, items, "sparkling_water", drink, 80)
+    for drink, soda, scoop in FLOATS:
+        brew("soda_dispensing", drink, [scoop], soda, drink, 60)
     other_sources()
     shaped("tea_press", ["PKP", "PMP", "PCP"],
            {"P": "#minecraft:planks", "K": "m:cauldron", "M": "andesite_mechanism", "C": "c:andesite_casing"}, "tea_press")
@@ -338,7 +343,7 @@ STATION_TEXT = {
                        "juice, milk, water, tea or espresso), the other ingredients are items.",
         "When it is fed", "Pipes fill the 2000 mB tank and take the drink from the 2000 mB output tank; funnels and arms feed the items."),
     "soda_fountain": (
-        "A chilled fountain that mixes _sodas_ from Sparkling Water and syrups.",
+        "A chilled fountain that mixes _sodas_ from Sparkling Water and syrups, and _floats_ from a soda and ice cream.",
         "When it fizzes", "It needs a _Cold Plate_ at Chilled or colder against any side but the bottom, like the Ice Cream Churn. "
                           "At 16 RPM a soda takes 4 seconds and pours 250 mB.",
         "When it is fed", "Pipes fill the 2000 mB tank with Sparkling Water and take the soda from the output tank; funnels and arms "
@@ -359,7 +364,8 @@ INFO = {
                        "cream), smoothies, cucumber water and six cocktails. Spirits come from the Cellar (whiskey, vodka, rum) and "
                        "the Pot Still (gin).",
     "soda_fountain": "Mixes 250 mB of Sparkling Water with a syrup (Caramel and Vanilla Extract for Cola, Vanilla and Sugar for Cream "
-                     "Soda, Berry Jam or Apple Jam for fruit sodas). It makes no progress until a Cold Plate at Chilled or colder "
+                     "Soda, Berry Jam or Apple Jam for fruit sodas). A soda with a scoop of ice cream makes a float (Vanilla for Cola, Honey "
+                     "for Cream Soda, Berry for Berry Soda, Caramel for Apple Soda). It makes no progress until a Cold Plate at Chilled or colder "
                      "touches it.",
     "tea": "A tea ingredient: Tea Leaves wilt into Withered Tea Leaves and Black Tea Leaves on a Withering Rack; Withered Tea Leaves "
            "mill into Matcha Powder; Dandelions and Ferns dry into Dried Herbs. The Tea Press steeps them.",

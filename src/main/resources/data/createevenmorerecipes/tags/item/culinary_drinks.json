@@ -38,6 +38,10 @@
     "createevenmorerecipes:cola_bottle",
     "createevenmorerecipes:cream_soda_bottle",
     "createevenmorerecipes:berry_soda_bottle",
-    "createevenmorerecipes:apple_soda_bottle"
+    "createevenmorerecipes:apple_soda_bottle",
+    "createevenmorerecipes:cola_float_bottle",
+    "createevenmorerecipes:cream_soda_float_bottle",
+    "createevenmorerecipes:berry_float_bottle",
+    "createevenmorerecipes:apple_float_bottle"
   ]
 }

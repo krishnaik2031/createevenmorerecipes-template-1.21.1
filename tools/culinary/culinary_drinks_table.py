@@ -98,6 +98,15 @@ DRINKS = [
      "Soda Fountain (Sparkling Water + Berry Jam)", "Beverage Tap, Spout"),
     ("apple_soda", "Apple Soda", "D8C040", "bottle", False, 2, 0.4, [(ABSORB, 45, 0)], "", "WATERY", "",
      "Soda Fountain (Sparkling Water + Apple Jam)", "Beverage Tap, Spout"),
+    # --- floats (Soda Fountain: a soda and a scoop) ---
+    ("cola_float", "Cola Float", "8A5A40", "bottle", False, 5, 0.5, [(SPEED, 60, 1), (HASTE, 45, 0)], "", "OILY", "",
+     "Soda Fountain (Cola + Vanilla Ice Cream)", "Beverage Tap, Spout"),
+    ("cream_soda_float", "Cream Soda Float", "F4E4B8", "bottle", False, 5, 0.5, [(JUMP, 60, 1), (SPEED, 45, 0)], "", "OILY", "",
+     "Soda Fountain (Cream Soda + Honey Ice Cream)", "Beverage Tap, Spout"),
+    ("berry_float", "Berry Float", "DC6C9C", "bottle", False, 5, 0.5, [(SPEED, 45, 0), (JUMP, 45, 0), (REGEN, 4, 0)], "", "OILY", "",
+     "Soda Fountain (Berry Soda + Berry Ice Cream)", "Beverage Tap, Spout"),
+    ("apple_float", "Apple Float", "E0CC78", "bottle", False, 5, 0.5, [(ABSORB, 90, 0), (REGEN, 4, 0)], "", "OILY", "",
+     "Soda Fountain (Apple Soda + Caramel Ice Cream)", "Beverage Tap, Spout"),
 ]
 
 # Shared FE-style rows for tools/fluids/gen_fluid_textures.py: (id, kind, tint, flags, temp, light, title, made, used)
