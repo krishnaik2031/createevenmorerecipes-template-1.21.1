@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.measuring.client;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.measuring.Measuring;
+import com.more_recipes.even_more_recipes.measuring.flow.FlowGates;
 import com.more_recipes.even_more_recipes.measuring.panel.Panels;
 import com.more_recipes.even_more_recipes.measuring.ponder.MeasuringPonder;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
@@ -37,6 +38,8 @@ public final class MeasuringClient {
             event.registerBlockEntityRenderer(instrument.type().get(), InstrumentRenderer::new);
         for (var panel : Panels.all())
             event.registerBlockEntityRenderer(panel.type().get(), PanelRenderer::new);
+        for (var gate : FlowGates.all())
+            event.registerBlockEntityRenderer(gate.type().get(), FlowGateRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {

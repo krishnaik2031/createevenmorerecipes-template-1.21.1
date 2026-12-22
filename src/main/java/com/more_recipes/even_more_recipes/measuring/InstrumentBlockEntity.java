@@ -164,7 +164,7 @@ public abstract class InstrumentBlockEntity extends KineticBlockEntity implement
     }
 
     /** A number short enough for a face: 9,999 / 12.3k / 4.5M. */
-    protected static String compact(double number) {
+    public static String compact(double number) {
         if (number < 10_000)
             return String.format(Locale.ROOT, "%.0f", number);
         if (number < 1_000_000)

@@ -38,6 +38,12 @@ public final class MeasuringPonder implements PonderPlugin {
         helper.addStoryBoard(id("big_digit_display"), PANEL, MeasuringScenes::bigDigitDisplay, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("annunciator"), PANEL, MeasuringScenes::annunciator, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("remote_dial"), PANEL, MeasuringScenes::remoteDial, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("rate_meter"), PANEL, MeasuringScenes::rateMeter, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("item_totalizer"), PANEL, MeasuringScenes::itemTotalizer, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("idle_monitor"), PANEL, MeasuringScenes::idleMonitor, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("jam_detector"), PANEL, MeasuringScenes::jamDetector, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("fluid_totalizer"), PANEL, MeasuringScenes::fluidTotalizer, AllCreatePonderTags.FLUIDS);
+        helper.addStoryBoard(id("batching_valve"), PANEL, MeasuringScenes::batchingValve, AllCreatePonderTags.FLUIDS);
     }
 
     private static ResourceLocation id(String path) {
