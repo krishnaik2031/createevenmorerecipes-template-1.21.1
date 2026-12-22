@@ -1,0 +1,82 @@
+package com.more_recipes.even_more_recipes.measuring.panel;
+
+import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
+import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
+import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.ITEMS;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Registration of the wall panels and the Calibration Key (Measuring Blocks, chat 2). */
+public final class Panels {
+
+    private static final DeferredRegister.DataComponents COMPONENTS =
+        DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, CreateEvenMoreRecipes.MODID);
+
+    /** The source a Calibration Key has picked up. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINK_TARGET =
+        COMPONENTS.registerComponentType("link_target",
+            b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+
+    public static final DeferredItem<CalibrationKeyItem> CALIBRATION_KEY =
+        ITEMS.registerItem("calibration_key", CalibrationKeyItem::new, new Item.Properties().stacksTo(1));
+
+    /** One panel: block, item and block entity type. */
+    public record Panel(DeferredBlock<PanelBlock> block, DeferredItem<BlockItem> item,
+                        DeferredHolder<BlockEntityType<?>, BlockEntityType<? extends PanelBlockEntity>> type) {}
+
+    private static final List<Panel> ALL = new ArrayList<>();
+
+    public static final Panel PEAK_HOLD_DIAL = panel("peak_hold_dial", PeakHoldDialBlockEntity::new);
+    public static final Panel INSTRUMENT_PANEL = panel("instrument_panel", InstrumentPanelBlockEntity::new);
+    public static final Panel BIG_DIGIT_DISPLAY = panel("big_digit_display", BigDigitDisplayBlockEntity::new);
+    public static final Panel ANNUNCIATOR = panel("annunciator", AnnunciatorBlockEntity::new);
+    public static final Panel REMOTE_DIAL = panel("remote_dial", RemoteDialBlockEntity::new);
+
+    private interface Factory {
+        PanelBlockEntity create(BlockEntityType<?> type, BlockPos pos, BlockState state);
+    }
+
+    private static Panel panel(String name, Factory factory) {
+        @SuppressWarnings("unchecked")
+        DeferredHolder<BlockEntityType<?>, BlockEntityType<? extends PanelBlockEntity>>[] holder = new DeferredHolder[1];
+        DeferredBlock<PanelBlock> block = BLOCKS.registerBlock(name, p -> new PanelBlock(p, () -> holder[0].get()),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.PODZOL).noOcclusion());
+        DeferredItem<BlockItem> item = ITEMS.registerSimpleBlockItem(block);
+        holder[0] = BLOCK_ENTITY_TYPES.register(name, () -> BlockEntityType.Builder
+            .of((pos, state) -> factory.create(holder[0].get(), pos, state), block.get()).build(null));
+        Panel panel = new Panel(block, item, holder[0]);
+        ALL.add(panel);
+        return panel;
+    }
+
+    public static List<Panel> all() {
+        return ALL;
+    }
+
+    private Panels() {}
+
+    public static void register(IEventBus modEventBus) {
+        COMPONENTS.register(modEventBus);
+        modEventBus.addListener(PanelPackets::register);
+    }
+}

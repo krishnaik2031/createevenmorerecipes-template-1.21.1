@@ -23,7 +23,7 @@ Guide per system (`guide/systems/<file>`; packages under `com/more_recipes/even_
 - `sifting.md`: Sifting Industry (plan memory `sifting-industry-plan`; chats 1-4 built): the ladder and side-grade sifter meshes and their generator profiles
 - `components.md`: Small Items (5 of 5 chats built): component parts (Resistor, Diode, Circuit Board, ...) only component machines make, four machines + Compressed twins, gadgets, kits, Circuit Panel decor, Ponder; Component / Precision Assembler (`components/`, `tools/components/`)
 - `fabrication.md` (`fabrication/`); `bitsbobs.md`, small parts only new machines make + gear shaper, upgrades, sprocket chain drive, soft parts, packs, plating, Parts Hopper / Cabinet, kegs (`bitsbobs/`); `hardware.md` (`hardware/`); `foundry.md`, Cast Iron (`foundry/`); `frontier.md`, pre-Bronze (`frontier/`)
-- `instruments.md`, Measuring Blocks: kinetic instruments and their dial framework (`measuring/`)
+- `instruments.md`, Measuring Blocks: kinetic instruments, wall panels, linking (`measuring/`)
 - `infrastructure.md` (`infrastructure/`); `lubrication.md` (`lubrication/`); `maintenance.md`, Maintenance machine buffs (`maintenance/`); `millworks.md` (`millworks/`); `quartz.md` (`quartz/`); `redstone.md`, Redstone Synthesis (`redstone/`); `sable.md` (`compat/sable/`)
 - `nature.md`: Nature: farming area machines (Crop Harvester / Planter, Tree Planter, Cane Cutter, Fertilizer Spreader, Irrigation Pump), animal machines and Apiary, Mushroom Cellar, Kelp Tank, Sawmill and plant materials, fertilizers, Loam, Crop Genetics, the Fertile buff channel (`nature/`)
 - `ironworks.md`: Iron Works: Cast Iron expansion (Cupola, Ladle, Rolling Mill, Trip Hammer, Radiator, Ductile Iron, Gunmetal; `ironworks/`)

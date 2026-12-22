@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * walks the network) and syncs it when it changed. The client eases the needle towards the reading. The same text
  * lines serve the goggles and the Display Link.
  */
-public abstract class InstrumentBlockEntity extends KineticBlockEntity {
+public abstract class InstrumentBlockEntity extends KineticBlockEntity implements InstrumentSource {
 
     public static final int SAMPLE_TICKS = 5;
     protected static final String KEY = "createevenmorerecipes.instrument.";
@@ -63,6 +63,7 @@ public abstract class InstrumentBlockEntity extends KineticBlockEntity {
         return false;
     }
 
+    @Override
     public Reading reading() {
         return reading;
     }

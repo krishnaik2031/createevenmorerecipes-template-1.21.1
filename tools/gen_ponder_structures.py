@@ -570,7 +570,16 @@ def measuring_instrument():
     return s
 
 
-STRUCTURES = [measuring_instrument, engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
+def measuring_panel():
+    """The stage of the wall panel scenes: a casing wall; the scenes place the panels on its front."""
+    s = Structure("measuring/panel", 5, 3, 5)
+    for x in range(5):
+        for y in (1, 2):
+            s.put(x, y, 3, "create:andesite_casing")
+    return s
+
+
+STRUCTURES = [measuring_instrument, measuring_panel, engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
               bearings, drills, harvester, plough, casing, wireless, steel_piston, steel_pulley, steel_gantry,
               goggles, saws, steel_crucible, distillation_column, hardened_steel, salvager, pressure_forge]
 

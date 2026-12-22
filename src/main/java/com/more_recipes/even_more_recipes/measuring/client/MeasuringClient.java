@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.measuring.client;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.measuring.Measuring;
+import com.more_recipes.even_more_recipes.measuring.panel.Panels;
 import com.more_recipes.even_more_recipes.measuring.ponder.MeasuringPonder;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 
@@ -21,6 +22,7 @@ public final class MeasuringClient {
 
     public static final PartialModel NEEDLE = partial("needle");
     public static final PartialModel MARKER = partial("marker");
+    public static final PartialModel LAMP = partial("lamp");
 
     private MeasuringClient() {}
 
@@ -33,6 +35,8 @@ public final class MeasuringClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         for (var instrument : Measuring.all())
             event.registerBlockEntityRenderer(instrument.type().get(), InstrumentRenderer::new);
+        for (var panel : Panels.all())
+            event.registerBlockEntityRenderer(panel.type().get(), PanelRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
