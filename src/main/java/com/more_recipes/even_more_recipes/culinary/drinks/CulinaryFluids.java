@@ -46,6 +46,10 @@ public final class CulinaryFluids {
     public static final ExpansionFluid CREAM_SODA = ExpansionFluids.def("cream_soda:WATERY:E8D49C");
     public static final ExpansionFluid BERRY_SODA = ExpansionFluids.def("berry_soda:WATERY:C8386C");
     public static final ExpansionFluid APPLE_SODA = ExpansionFluids.def("apple_soda:WATERY:D8C040");
+    public static final ExpansionFluid COLA_FLOAT = ExpansionFluids.def("cola_float:OILY:8A5A40");
+    public static final ExpansionFluid CREAM_SODA_FLOAT = ExpansionFluids.def("cream_soda_float:OILY:F4E4B8");
+    public static final ExpansionFluid BERRY_FLOAT = ExpansionFluids.def("berry_float:OILY:DC6C9C");
+    public static final ExpansionFluid APPLE_FLOAT = ExpansionFluids.def("apple_float:OILY:E0CC78");
 
     /** Loading the class registers the fluids. */
     public static void init() {}

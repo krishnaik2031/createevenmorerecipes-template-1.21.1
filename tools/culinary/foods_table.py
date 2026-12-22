@@ -19,6 +19,14 @@ Example:
 """
 
 FOODS = [
+    # Dessert Expansion chat 4: the parlour. Bananas only drop from jungle leaves (gen_culinary_parlour.py).
+    ("banana", (4, 0.4), ("crescent", (246, 214, 70), (214, 170, 40), (120, 86, 30)), []),
+    ("cream_dollop", None, ("dish", (250, 248, 240), (210, 222, 232)),
+     ("create:compacting", [("createevenmorerecipes:whipped_cream", 250)], 2),
+     {"tip": "A sundae topping. Compacted from Whipped Cream."}),
+    ("candied_cherry", None, ("lump", (200, 24, 52), (250, 120, 140)),
+     ("shapeless", ["minecraft:sweet_berries", "minecraft:sweet_berries", "minecraft:sugar"], 2),
+     {"tip": "A sundae topping. Crafted from Sweet Berries and Sugar."}),
 ]
 
 FOOD_DISHES = [(line[0], *line[1]) for line in FOODS if line[1]]

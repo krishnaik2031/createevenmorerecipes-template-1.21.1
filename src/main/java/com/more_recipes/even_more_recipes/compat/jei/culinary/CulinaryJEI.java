@@ -242,6 +242,10 @@ public final class CulinaryJEI {
         info(registration, Frozen.ICE_SHAVER.stack(), "ice_shaver");
         for (ItemStack stack : FrozenFoods.tabItems())
             info(registration, stack, "frozen_treats");
+        var parlour = com.more_recipes.even_more_recipes.culinary.parlour.Parlour.tabItems();
+        for (ItemStack stack : parlour)
+            info(registration, stack, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
+        info(registration, com.more_recipes.even_more_recipes.culinary.FoodTable.BANANA.get().getDefaultInstance(), "banana");
         info(registration, Larder.CHEESE_CAVE.stack(), "cheese_cave");
         info(registration, Larder.PICKLING_CROCK.stack(), "pickling_crock");
         info(registration, Larder.CANNING_LINE.stack(), "canning_line");
