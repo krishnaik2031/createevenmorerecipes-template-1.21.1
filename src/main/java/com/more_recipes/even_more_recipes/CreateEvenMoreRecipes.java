@@ -665,6 +665,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.init(modEventBus);
         // Fortified Steel: Molten Fortified Steel (the part set comes from UtilityMetal)
         com.more_recipes.even_more_recipes.fortified.Fortified.init();
+        // Steel Variants: casing sets, the Alloy Annealer and its signature parts (the alloys themselves come from UtilityMetal)
+        com.more_recipes.even_more_recipes.steelvariants.SteelVariants.init();
         // Cryosteel: the Cryo Core line, Blend, Cryo Mechanism, Molten Cryosteel (the part set comes from UtilityMetal)
         com.more_recipes.even_more_recipes.cryosteel.Cryosteel.init();
         // Deep Freeze: the Chilled / Frozen / Ice Mechanisms (the cold gate)
@@ -862,6 +864,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.industry2.Industry2C.commonSetup();
             com.more_recipes.even_more_recipes.titanium.Titanium.commonSetup();
             com.more_recipes.even_more_recipes.fortified.Fortified.commonSetup();
+            com.more_recipes.even_more_recipes.steelvariants.SteelVariants.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.Amalgamators.commonSetup();
             com.more_recipes.even_more_recipes.redstone.amalgamator.AmalgamatorTiers.commonSetup();
             com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.commonSetup();
@@ -960,6 +963,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.still.StillTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.foundry.Foundry.registerCapabilities(event);
         com.more_recipes.even_more_recipes.frontier.Frontier.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.steelvariants.SteelVariants.registerCapabilities(event);
         com.more_recipes.even_more_recipes.homestead.Homestead.registerCapabilities(event);
         com.more_recipes.even_more_recipes.supercompressed.Supercompressed.registerCapabilities(event);
         com.more_recipes.even_more_recipes.drivetrain.Drivetrain.registerCapabilities(event);
@@ -1041,6 +1045,7 @@ public class CreateEvenMoreRecipes {
             out.accept(BRASS_SHEET_BLOCK_ITEM);
             com.more_recipes.even_more_recipes.titanium.Titanium.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.fortified.Fortified.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.steelvariants.SteelVariants.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.industry4.Industry4.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.tabItems().forEach(out);
             Blazesteel.tabItems().forEach(out);

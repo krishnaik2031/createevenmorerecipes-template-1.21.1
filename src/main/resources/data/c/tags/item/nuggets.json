@@ -21,6 +21,11 @@
     "#c:nuggets/calloy",
     "#c:nuggets/carbon_steel",
     "#c:nuggets/fortified_steel",
-    "#c:nuggets/cryosteel"
+    "#c:nuggets/cryosteel",
+    "#c:nuggets/electrical_steel",
+    "#c:nuggets/weathering_steel",
+    "#c:nuggets/armour_steel",
+    "#c:nuggets/white_iron",
+    "#c:nuggets/silal"
   ]
 }
