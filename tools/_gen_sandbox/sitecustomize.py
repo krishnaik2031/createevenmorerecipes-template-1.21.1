@@ -3,7 +3,8 @@
 Python loads `sitecustomize` at start-up, so this covers the generator AND every Python script it spawns (lang_add.py,
 tag_add.py, ...). It lets all generators run at the same time in one copy of the repo, in any order:
 
-  * a file opened for writing is buffered; on close it is compared with the file on disk. Equal: the disk is not touched, so
+  * a file opened for writing is buffered; on close it is compared with the file on disk. Equal (for a .png: the same size
+    and pixels, whatever the encoding): the disk is not touched, so
     no other generator can ever see a half-written file. Different: the new text is held in memory (this process reads it
     back) until the process ends or starts another one, so "write, then patch" counts by its final text only; what still
     differs then is replaced atomically and recorded as "changed".
@@ -31,6 +32,8 @@ def _install(root, out_dir):
     import shutil
     import sys
 
+    from pngsame import same_png
+
     root = os.path.realpath(root)
     real_open, real_unlink, real_exists, real_isfile = io.open, os.unlink, os.path.exists, os.path.isfile
     changed, unsure, pending = set(), set(), set()  # pending: absolute paths of files deleted so far and not written again
@@ -57,8 +60,14 @@ def _install(root, out_dir):
         held.pop(path, None)
         try:
             with real_open(path, "rb") as f:
-                if f.read() != data:
-                    held[path] = data
+                old = f.read()
+            if old != data:
+                busy[0] = True  # same_png imports Pillow on first use
+                try:
+                    if not same_png(path, old, data):
+                        held[path] = data
+                finally:
+                    busy[0] = False
         except FileNotFoundError:
             replace(path, data)  # a new file: put it there now, so that a listing shows it
 
