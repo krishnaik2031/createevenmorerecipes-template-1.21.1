@@ -45,7 +45,9 @@ public final class CulinaryTwins {
         // Dessert Expansion chat 1: bean to bar
         Station.COCOA_CONCHE, Station.TEMPERING_TABLE, Station.CHOCOLATE_MOULDER,
         // Dessert Expansion chat 2
-        Station.ENROBER);
+        Station.ENROBER,
+        // Dessert Expansion chat 3: the frozen parlour
+        Station.GELATO_FREEZER, Station.SOFT_SERVE_MACHINE, Station.CONE_IRON, Station.ICE_SHAVER);
 
     private static final Map<Station, Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> TWINS =
         new EnumMap<>(Station.class);
@@ -53,7 +55,7 @@ public final class CulinaryTwins {
     static {
         for (Station station : STATIONS) {
             String id = "compressed_" + station.id;
-            if (station == Station.ICE_CREAM_CHURN)
+            if (station.chilled())
                 TWINS.put(station, build(id, station, ChilledStationBlockEntity.class,
                     (type, pos, state) -> new ChilledStationBlockEntity(type, pos, state, station, true)));
             else if (station == Station.CHOCOLATE_MOULDER)

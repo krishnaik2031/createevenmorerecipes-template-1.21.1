@@ -11,6 +11,12 @@ import com.more_recipes.even_more_recipes.culinary2.world.WorldRecipes;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
+import com.more_recipes.even_more_recipes.culinary.frozen.ConeBakingRecipe;
+import com.more_recipes.even_more_recipes.culinary.frozen.Frozen;
+import com.more_recipes.even_more_recipes.culinary.frozen.FrozenFoods;
+import com.more_recipes.even_more_recipes.culinary.frozen.GelatoRecipe;
+import com.more_recipes.even_more_recipes.culinary.frozen.IceShavingRecipe;
+import com.more_recipes.even_more_recipes.culinary.frozen.SoftServeRecipe;
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryCakes;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryFoods;
@@ -107,6 +113,18 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(EnrobingRecipe.class, Chocolate.ENROBING, "enrobing",
             Chocolate.ENROBER.block(), Chocolate.ENROBER::stack, false,
             twin(Station.ENROBER), supertwin(Station.ENROBER)));
+        categories.add(KitchenCategory.station(GelatoRecipe.class, Frozen.GELATO, "gelato_freezing",
+            Frozen.GELATO_FREEZER.block(), Frozen.GELATO_FREEZER::stack, false,
+            twin(Station.GELATO_FREEZER), supertwin(Station.GELATO_FREEZER)));
+        categories.add(KitchenCategory.station(SoftServeRecipe.class, Frozen.SOFT_SERVE, "soft_serve",
+            Frozen.SOFT_SERVE_MACHINE.block(), Frozen.SOFT_SERVE_MACHINE::stack, false,
+            twin(Station.SOFT_SERVE_MACHINE), supertwin(Station.SOFT_SERVE_MACHINE)));
+        categories.add(KitchenCategory.station(ConeBakingRecipe.class, Frozen.CONE_BAKING, "cone_baking",
+            Frozen.CONE_IRON.block(), Frozen.CONE_IRON::stack, true,
+            twin(Station.CONE_IRON), supertwin(Station.CONE_IRON)));
+        categories.add(KitchenCategory.station(IceShavingRecipe.class, Frozen.SHAVING, "ice_shaving",
+            Frozen.ICE_SHAVER.block(), Frozen.ICE_SHAVER::stack, false,
+            twin(Station.ICE_SHAVER), supertwin(Station.ICE_SHAVER)));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
             Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
             twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
@@ -218,6 +236,12 @@ public final class CulinaryJEI {
                 info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "dough");
         info(registration, Larder.CONFECTIONERY_KETTLE.stack(), "confectionery_kettle");
         info(registration, Larder.ICE_CREAM_CHURN.stack(), "ice_cream_churn");
+        info(registration, Frozen.GELATO_FREEZER.stack(), "gelato_freezer");
+        info(registration, Frozen.SOFT_SERVE_MACHINE.stack(), "soft_serve_machine");
+        info(registration, Frozen.CONE_IRON.stack(), "cone_iron");
+        info(registration, Frozen.ICE_SHAVER.stack(), "ice_shaver");
+        for (ItemStack stack : FrozenFoods.tabItems())
+            info(registration, stack, "frozen_treats");
         info(registration, Larder.CHEESE_CAVE.stack(), "cheese_cave");
         info(registration, Larder.PICKLING_CROCK.stack(), "pickling_crock");
         info(registration, Larder.CANNING_LINE.stack(), "canning_line");
