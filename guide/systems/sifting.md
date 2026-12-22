@@ -13,11 +13,11 @@ Items in `Sifters` (all `MeshItem`, so Unbreaking, Mending and Trip Anvil repair
 
 | Mesh | Uses | Time | Metals | Crafted from (corners / wires) | Repair |
 |---|---|---|---|---|---|
-| Titanium | 10240 | 0.25 | x2.5 | gated Titanium Rods / Titanium Blind Rivets | Titanium Blind Rivet |
+| Titanium | 10240 | 0.25 | x2.5 | gated Titanium Rods / Titanium Nuggets | Titanium Nugget |
 | Cryosteel | 24576 | 0.15 | x3.2 | gated Cryosteel Rods / Cryosteel Wire | Cryosteel Wire |
 | Coarse | 1024 | 0.35 | none | Andesite Alloy / flint | flint |
 | Fine | 512 | 0.7 | none | Copper Sheets / Netting | Netting |
-| Magnetic | 1536 | 0.5 | iron, nickel x2.5 | Iron Rods / Iron Nails, Ferrite Magnet in the middle | Iron Nails |
+| Magnetic | 1536 | 0.5 | iron, nickel x2.5 | Iron Rods / Iron Nails, Electron Tube in the middle | Iron Nails |
 | Silk | 384 | 1.0 | none | Golden Sheets / string | string |
 
 - Ladder organics above Bronze are the Bronze value x `EXTEND` (cast iron 1.1, steel 1.2, titanium 1.3, blazesteel 1.4, cryosteel 1.6). Sherds: steel 0.3%, titanium 0.4%, blazesteel 0.5%, cryosteel 0.7%.
@@ -25,4 +25,5 @@ Items in `Sifters` (all `MeshItem`, so Unbreaking, Mending and Trip Anvil repair
 - Coarse keeps `COARSE_ITEMS`; Fine keeps everything outside `MINERALS`; Silk keeps results worth at most `RARE_EV` (0.1) on the Iron Mesh column. None gives cobblestone or anything that crushes back into gravel.
 - `red_rock_grit` washes on every mesh.
 - JEI: `info.workshop.sifter_meshes_high` and `sifter_meshes_special` (hand-copied numbers). Advancements `workshop/titanium_mesh`, `cryosteel_mesh`, `specialty_mesh`.
+- `gen_components.py` and `gen_smallparts.py` fail when a hand recipe consumes a component or Bits & Bobs part (why titanium uses nuggets).
 - Not seen in a client.
