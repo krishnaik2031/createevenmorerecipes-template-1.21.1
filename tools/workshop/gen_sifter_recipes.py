@@ -46,13 +46,14 @@ DATA = ROOT / "src/main/resources/data"
 OUT = DATA / "createevenmorerecipes/recipe/sifting"
 MOD = "createevenmorerecipes"
 
-MESHES = ["string", "netting", "iron", "bronze", "cast_iron", "steel", "blazesteel"]
+MESHES = ["string", "netting", "iron", "bronze", "cast_iron", "steel", "titanium", "blazesteel", "cryosteel"]
 # Time = base time of the material x factor (ticks at 16 RPM): better meshes are faster.
-TIME_FACTOR = [1.0, 0.8, 0.6, 0.4, 0.35, 0.3, 0.2]
+TIME_FACTOR = [1.0, 0.8, 0.6, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15]
 # Metal nuggets scale with the mesh (string and netting find no metal at all).
-METAL_MULT = [0.0, 0.0, 1.0, 1.5, 1.75, 2.0, 3.0]
-# Organic tables: cast iron, steel and blazesteel continue the bronze trend (expected value x 1.1, x 1.2 and x 1.4).
-EXTEND = [1.1, 1.2, 1.4]
+METAL_MULT = [0.0, 0.0, 1.0, 1.5, 1.75, 2.0, 2.5, 3.0, 3.2]
+# Organic tables: cast iron and every mesh above it continue the bronze trend (expected value x these).
+EXTEND = [1.1, 1.2, 1.3, 1.4, 1.6]
+LAVA_MESHES = ("blazesteel", "cryosteel")  # only these two take the lava hot wash
 IRON_UP = 2  # the first mesh tier that finds metal
 MAX_NUGGETS = 4.0
 WATER = {"type": "neoforge:single", "fluid": "minecraft:water", "amount": 100}
@@ -76,9 +77,29 @@ def _norm(ev, count):
     return (count, round(chance, 3 if chance < 0.02 else 2))
 
 
+# Specialty meshes are side-grades, not rungs of the ladder: each reads one ladder column of a group's table and keeps only
+# some of it. access = the highest group minimum (index into MESHES) it works on, column = the table column it reads,
+# keep = which organic results it keeps, factor = their expected value x, metals = the only metals it finds (at mult),
+# sherds = pottery sherd chance.
+MINERALS = {"minecraft:flint", "minecraft:sand", "minecraft:clay_ball", "%s:brimstone" % MOD, "minecraft:glowstone_dust",
+            "minecraft:magma_cream", "minecraft:ender_pearl", "minecraft:pointed_dripstone"}
+COARSE_ITEMS = {"minecraft:flint", "minecraft:stick", "%s:brimstone" % MOD, "minecraft:clay_ball", "minecraft:magma_cream",
+                "minecraft:pointed_dripstone"}
+RARE_EV = 0.1  # "rare" = an expected value of at most this on the Iron Mesh
+SPECIALTY = {
+    "coarse": dict(time=0.35, access=2, column=2, keep=lambda item, table: item in COARSE_ITEMS, factor=1.6),
+    "fine": dict(time=0.7, access=2, column=2, keep=lambda item, table: item not in MINERALS, factor=1.6),
+    "magnetic": dict(time=0.5, access=3, column=3, keep=lambda item, table: False, factor=0.0,
+                     metals=("iron", "nickel"), mult=2.5),
+    "silk": dict(time=1.0, access=3, column=3,
+                 keep=lambda item, table: table[2] is not None and table[2][0] * table[2][1] <= RARE_EV, factor=3.0,
+                 sherds=0.006),
+}
+
+
 def p(*chances):
     """A chance table from the four hand-set meshes (string, netting, iron, bronze): each a chance (count 1) or a
-    (count, chance) pair. Cast iron, steel and blazesteel are derived from bronze (expected value x 1.1 / x 1.2 / x 1.4)."""
+    (count, chance) pair. Every mesh above bronze is derived from bronze (expected value x EXTEND)."""
     assert len(chances) == 4
     table = [c if isinstance(c, tuple) else (1, c) for c in chances]
     count, chance = table[3]
@@ -88,13 +109,14 @@ def p(*chances):
 
 
 def p_up(*chances):
-    """A table for the metal-only gravels: four values (iron, bronze, steel, blazesteel), no string or netting; the
-    cast iron value is derived from bronze (expected value x 1.1)."""
+    """A table for the metal-only gravels: four values (iron, bronze, steel, blazesteel), no string or netting; cast iron
+    is derived from bronze, titanium lies between steel and blazesteel, cryosteel is blazesteel x 1.15."""
     assert len(chances) == 4
-    table = [c if isinstance(c, tuple) else (1, c) for c in chances]
-    count, chance = table[1]
-    table.insert(2, _norm(count * chance * EXTEND[0], count))
-    return [None, None] + table
+    iron, bronze, steel, blazesteel = [c if isinstance(c, tuple) else (1, c) for c in chances]
+    cast = _norm(bronze[0] * bronze[1] * EXTEND[0], bronze[0])
+    titanium = _norm((steel[0] * steel[1] + blazesteel[0] * blazesteel[1]) / 2, blazesteel[0])
+    cryosteel = _norm(blazesteel[0] * blazesteel[1] * 1.15, blazesteel[0])
+    return [None, None, iron, bronze, cast, steel, titanium, blazesteel, cryosteel]
 
 
 def P(*percents):
@@ -175,7 +197,7 @@ GROUPS = {
 
 
 BRONZE_UP = 3
-STEEL_UP = 5
+STEEL_UP = MESHES.index("steel")
 
 
 def gravel_group(gid, base_time, organics, metals, first=IRON_UP):
@@ -296,7 +318,7 @@ for wood in ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove
     organic_group(wood + "_leaves", {"item": "minecraft:%s_leaves" % wood}, 40, rows)
 
 # Archaeology: pottery sherds on the Steel and Blazesteel meshes only (a plain result each), dry and wet.
-SHERD_CHANCE = {5: 0.003, 6: 0.005}
+SHERD_CHANCE = {"steel": 0.003, "titanium": 0.004, "blazesteel": 0.005, "cryosteel": 0.007}
 SHERDS = {
     "sand": ["archer", "miner", "prize", "skull", "arms_up", "brewer"],
     "gravel": ["angler", "shelter", "snort", "blade", "explorer", "mourner", "plenty"],
@@ -352,29 +374,42 @@ def entry(count, chance):
     return out
 
 
-def build(group, tier, mode):
-    """The recipe dict of one (group, mesh tier, mode) combination (mode: dry, wet or lava), its expected nuggets per
-    sifted item and its expected count of every result item."""
-    ingredient, base_time, _first, organics, metals = GROUPS[group]
+def build(group, mesh, mode):
+    """The recipe dict of one (group, mesh, mode) combination (mode: dry, wet or lava), its expected nuggets per sifted
+    item and its expected count of every result item."""
+    ingredient, base_time, first, organics, metals = GROUPS[group]
     fluid, heavy_mult, light_mult = MODES[mode]
+    spec = SPECIALTY.get(mesh)
+    if spec:
+        column = max(spec["column"], first)
+        time_factor, metal_mult = spec["time"], spec.get("mult", 0.0)
+        organics = [(item, scaled(table, spec["factor"])) for item, table in organics if spec["keep"](item, table)]
+        metals = [m for m in metals if m[0] in spec.get("metals", ())]
+        sherd_chance = spec.get("sherds")
+    else:
+        column = MESHES.index(mesh)
+        time_factor, metal_mult = TIME_FACTOR[column], METAL_MULT[column]
+        sherd_chance = SHERD_CHANCE.get(mesh)
     results, tag_results = [], []
     expected = {}
     for item, table in organics:
-        count, chance = table[tier]
+        if table[column] is None:
+            continue
+        count, chance = table[column]
         if count * chance <= 0:
             continue  # not found on this mesh (e.g. a trace that only bronze and up find)
         results.append(dict(id=item, **entry(count, chance)))
         organic(item, count, chance)
         expected[item] = expected.get(item, 0.0) + count * chance
-    if tier in SHERD_CHANCE and mode != "lava":
+    if sherd_chance and mode != "lava":
         for sherd in SHERDS.get(group, []):
             item = "minecraft:%s_pottery_sherd" % sherd
-            results.append(dict(id=item, chance=SHERD_CHANCE[tier]))
-            organic(item, 1, SHERD_CHANCE[tier])
+            results.append(dict(id=item, chance=sherd_chance))
+            organic(item, 1, sherd_chance)
     nuggets = 0.0
-    for metal, count, chance in metals if METAL_MULT[tier] > 0 else []:
+    for metal, count, chance in metals if metal_mult > 0 else []:
         factor = heavy_mult if metal in HEAVY else light_mult
-        for n, c in metal_rolls(count, chance, METAL_MULT[tier] * factor):
+        for n, c in metal_rolls(count, chance, metal_mult * factor):
             nuggets += n * c
             if metal in ITEM_METALS:
                 item = ITEM_METALS[metal]
@@ -390,12 +425,12 @@ def build(group, tier, mode):
     recipe = {
         "type": "%s:sifting" % MOD,
         "ingredients": [ingredient, dict(fluid)] if fluid else [ingredient],
-        "mesh": {"item": "%s:%s_mesh" % (MOD, MESHES[tier])},
+        "mesh": {"item": "%s:%s_mesh" % (MOD, mesh)},
         "results": results,
     }
     if tag_results:
         recipe["tag_results"] = tag_results
-    recipe["processing_time"] = round(base_time * TIME_FACTOR[tier])
+    recipe["processing_time"] = round(base_time * time_factor)
     return recipe, nuggets, len(results) + len(tag_results), expected
 
 
@@ -537,7 +572,7 @@ def tooltip_lines():
         sifted += " Better meshes find more, and faster."
         washed = "With water in the Sifter's tank (100 mB per item): %s." % wash_sentence(metals, WET_HEAVY, WET_LIGHT)
         if gid in LAVA_GROUPS:
-            washed += (" On a _Blazesteel Mesh_, lava in the tank (100 mB per item) finds %s."
+            washed += (" On a _Blazesteel_ or _Cryosteel Mesh_, lava in the tank (100 mB per item) finds %s."
                        % wash_sentence(metals, LAVA_HEAVY, LAVA_LIGHT))
         summary = "Sifted on a _Kinetic Sifter_ with %s or better, it gives metal nuggets%s." % (
             mesh, " and the odd byproduct" if organics else "")
@@ -574,16 +609,25 @@ def main():
     check_input_tags()
     wanted, peak, peak_results = {}, {}, {}
     for group, (_ing, _time, first, _org, metals) in GROUPS.items():
-        for tier, mesh in enumerate(MESHES):
-            if tier < first:
-                continue
+        for mesh in MESHES + list(SPECIALTY):
+            spec = SPECIALTY.get(mesh)
+            if spec:
+                if first > spec["access"]:
+                    continue
+                finds_metal = any(m[0] in spec.get("metals", ()) for m in metals)
+            else:
+                if MESHES.index(mesh) < first:
+                    continue
+                finds_metal = bool(metals) and METAL_MULT[MESHES.index(mesh)] > 0
             modes = ["dry"]
-            if metals and METAL_MULT[tier] > 0:
+            if finds_metal:
                 modes.append("wet")
-                if group in LAVA_GROUPS and tier == len(MESHES) - 1:
+                if group in LAVA_GROUPS and mesh in LAVA_MESHES:
                     modes.append("lava")
             for mode in modes:
-                recipe, nuggets, n_results, expected = build(group, tier, mode)
+                recipe, nuggets, n_results, expected = build(group, mesh, mode)
+                if not n_results:
+                    continue
                 label = "%s %s%s" % (group, mesh, "" if mode == "dry" else " " + mode)
                 if nuggets > MAX_NUGGETS:
                     fail("%s gives %.2f nuggets per item (max %.1f)" % (label, nuggets, MAX_NUGGETS))
@@ -597,16 +641,16 @@ def main():
                 wanted["%s_%s%s.json" % (group, mesh, suffix)] = recipe
     # Redstone Synthesis step 2: wet-only Red Rock Grit -> Cinnabar Flakes (+ Red Silt), any mesh, no dry recipe.
     # Flakes are not metal (the token check runs on them); the grit is only an input.
-    for tier, mesh in enumerate(MESHES):
+    for mesh in MESHES + list(SPECIALTY):
         results = [dict(id=item, **entry(count, chance)) for item, count, chance in RED_ROCK_RESULTS]
         for item, count, chance in RED_ROCK_RESULTS:
             organic(item, count, chance)
         wanted["red_rock_grit_%s_wet.json" % mesh] = {
             "type": "%s:sifting" % MOD,
             "ingredients": [{"item": "%s:red_rock_grit" % MOD}, dict(WATER)],
-            "mesh": {"item": "%s:%s_mesh" % (MOD, MESHES[tier])},
+            "mesh": {"item": "%s:%s_mesh" % (MOD, mesh)},
             "results": results,
-            "processing_time": round(RED_ROCK_TIME * TIME_FACTOR[tier]),
+            "processing_time": round(RED_ROCK_TIME * (SPECIALTY[mesh]["time"] if mesh in SPECIALTY else TIME_FACTOR[MESHES.index(mesh)])),
         }
     for old in OUT.glob("*.json"):
         if old.name not in wanted:
