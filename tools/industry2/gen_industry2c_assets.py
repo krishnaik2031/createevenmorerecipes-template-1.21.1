@@ -108,6 +108,8 @@ def make_models():
     for lvl in ("none", "chilled", "frozen", "cryogenic"):
         wj(mb / f"world/cryogenic_trap_{lvl}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tx("cryogenic_trap_" + lvl)}})
         states[f"cold={lvl}"] = {"model": M + f"block/world/cryogenic_trap_{lvl}"}
+    # The COLD property is the Cold Plate's and also has "absolute"; the trap never gets that cold, but every state needs a model.
+    states["cold=absolute"] = states["cold=cryogenic"]
     wj(A / "blockstates/cryogenic_trap.json", {"variants": states})
     wj(mi / "cryogenic_trap.json", {"parent": M + "block/world/cryogenic_trap_none"})
     # Asphalt Paver (faces its Asphalt output)
