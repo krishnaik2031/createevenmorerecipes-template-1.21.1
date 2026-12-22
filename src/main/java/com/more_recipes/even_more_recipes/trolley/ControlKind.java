@@ -23,5 +23,9 @@ public enum ControlKind {
     /** Reads the fluid in a passing Tanker Trolley: comparator = how full the tank is for {@value Trolleys#FILL_HOLD} ticks, goggles and Display Link show the fluid and mB; plain trolleys are ignored; holds nothing. */
     FLUID,
     /** Reads the line's Dispatch Controller: comparator = unmet requests, goggles and Display Link also give parked trolleys and dispatches per minute; holds nothing. */
-    DISPATCH
+    DISPATCH,
+    /** Holds trains and trolleys while powered and keeps the next one back for {@value Trolleys#HEADWAY} ticks per car of the last. */
+    TRAIN_SIGNAL,
+    /** Reads a passing train: redstone pulse, comparator = wagons, goggles and Display Link give address, wagons and items; holds nothing. */
+    TRAIN_BOARD
 }

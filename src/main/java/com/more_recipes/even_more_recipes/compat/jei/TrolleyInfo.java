@@ -87,6 +87,12 @@ public final class TrolleyInfo {
         add(reg, Trolleys.FLOOR_GRABBER_ITEM.get(), "floor_grabber");
         add(reg, Trolleys.FREIGHT_TROLLEY.get(), "freight_trolley");
         add(reg, Trolleys.HOPPER_TROLLEY.get(), "hopper_trolley");
+        add(reg, Trolleys.TRACTOR_TROLLEY.get(), "tractor_trolley");
+        add(reg, Trolleys.COUPLER_ITEM.get(), "trolley_coupler");
+        add(reg, Trolleys.DECOUPLING_YARD_ITEM.get(), "decoupling_yard");
+        add(reg, Trolleys.TRAIN_STATION_ITEM.get(), "train_station");
+        add(reg, Trolleys.TRAIN_SIGNAL_ITEM.get(), "train_signal");
+        add(reg, Trolleys.TRAIN_BOARD_ITEM.get(), "train_board");
         add(reg, Trolleys.ROUTE_CARD.get(), "route_card");
         add(reg, Trolleys.WAYPOINT_ITEM.get(), "waypoint_post");
         add(reg, Trolleys.TIMETABLE_ITEM.get(), "timetable_depot");
