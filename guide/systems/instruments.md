@@ -1,6 +1,6 @@
 # Measuring Blocks (instruments)
 
-**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key, chat 3 four item sensor panels and two fluid blocks. Plan: `guide/plans/measuring-blocks-plan.md`.
+**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key, chat 3 four item sensor panels and two fluid blocks, chat 4 six world sensor panels. Plan: `guide/plans/measuring-blocks-plan.md`.
 
 ## Framework (reuse for later chats)
 
@@ -60,6 +60,21 @@ Four **sensor panels** (`SensorPanelBlockEntity`, 0 link slots, own reading) wat
 | --- | --- | --- |
 | Fluid Totalizer | counts every mB let in; sneak + empty hand clears | Precision Mechanism + fluid pipe + glass pane |
 | Batching Valve | lets in one batch (value box, 250 mB steps, 250..64000, default 1000), then shuts; redstone rising edge or empty hand restarts; comparator = progress, 15 when done (no strong output, so it cannot reset itself) | Precision Mechanism + fluid valve + redstone |
+
+## Chat 4: world and entities (built)
+
+Six panels with their own reading (`PanelBlockEntity` with 0 slots; no link slots, so they can be linked into the chat 2 panels). Scans run at most once a second.
+
+| Block | Reads | Comparator | Recipe (with Andesite Casing) |
+| --- | --- | --- | --- |
+| Light Meter | light on its face (`getMaxLocalRawBrightness`) | the level | Andesite Mechanism + glass pane + daylight detector |
+| Altimeter | global Y (Sable aware); dial spans the build height | height share x 15 | Andesite Mechanism + glass pane + iron ingot |
+| Rangefinder | blocks to the first collider ahead, up to 64; loaded chunks only | distance (max 15), 0 if nothing | Precision Mechanism + glass pane + spyglass |
+| Entity Radar | monsters / players / animals in a cube of radius 8/16/32 (empty hand: kind, sneak: radius) | count (max 15) | Precision Mechanism + compass + redstone |
+| Crop Meter | average `age` of crops in 9 x 9 ahead, at its height and 2 below; lamp and signal when all ripe | ripeness x 15 | Andesite Mechanism + glass pane + wheat seeds |
+| Server Tick Meter | average ms per tick; lamp and signal above 50 | ms / 50 x 15 | Precision Mechanism + clock + comparator |
+
+The rangefinder and radar go through `SableCompat`; neither was tried on a live sub-level.
 
 ## Not verified
 
