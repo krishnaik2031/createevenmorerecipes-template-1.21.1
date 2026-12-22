@@ -64,6 +64,12 @@
     "createevenmorerecipes:mortared_bricks_wall",
     "createevenmorerecipes:mortared_stone_wall",
     "createevenmorerecipes:riveted_plate_wall",
-    "createevenmorerecipes:boiler_plate_wall"
+    "createevenmorerecipes:boiler_plate_wall",
+    "createevenmorerecipes:stainless_steel_plating_wall",
+    "createevenmorerecipes:electrical_steel_plating_wall",
+    "createevenmorerecipes:weathering_steel_plating_wall",
+    "createevenmorerecipes:armour_steel_plating_wall",
+    "createevenmorerecipes:white_iron_plating_wall",
+    "createevenmorerecipes:silal_plating_wall"
   ]
 }
