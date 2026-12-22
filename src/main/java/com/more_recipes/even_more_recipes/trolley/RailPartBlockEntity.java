@@ -111,7 +111,9 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
             return false;
         if (level.getBlockEntity(plan.destination()) instanceof RailPartBlockEntity target)
             target.reserve(level.getGameTime() + (long) Math.ceil(plan.route().length / speed) + 60);
-        TubeItem flight = new TubeItem(level.getRandom().nextLong(), trolley.copy(), plan.route(), worldPosition, speed, 0f);
+        ItemStack sent = trolley.copy();
+        TrolleyCondition.travel(sent, plan.route().length, TrolleyCondition.wearOn(level));
+        TubeItem flight = new TubeItem(level.getRandom().nextLong(), sent, plan.route(), worldPosition, speed, 0f);
         launch(flight);
         network.addFlight(1);
         PneumaticPackets.sendStart(server, flight);
