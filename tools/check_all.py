@@ -4,8 +4,8 @@
 Usage (repo root):
     python3 tools/check_all.py [--fast] [--with-log] [--with-boot] [--only <substr>] [--changed] [--no-warn] [--checks a,b] [--serial] [--list]
 
-Default: every static check plus check_generated (reruns all generators in a throwaway copy; ~40 s in all).
-    --fast       skip check_generated (about 7 s; what CI runs)
+Default: every static check plus check_generated (reruns all generators in a throwaway copy; about 30-60 s in all).
+    --fast       skip check_generated (about 10 s; what CI runs)
     --with-log   also run check_log on run/logs/latest.log (after a runClient / runServer)
     --with-boot  also run check_boot: boots a headless server and runs the game tests (~30 s, needs no EULA)
     --checks     only these checks, comma separated (names without the check_ prefix, e.g. recipes,gates)
@@ -14,8 +14,6 @@ Default: every static check plus check_generated (reruns all generators in a thr
     --serial     run the checks one after another (default: side by side in forked processes sharing one cache)
     --list       list the checks and exit
 Exit code 1 when any check reports an error. Each check also runs alone: python3 tools/check_<name>.py (same options).
-
-check_assets.py and check_gated_tags.py are the older standalone scripts; they run as subprocesses.
 """
 
 import contextlib
@@ -23,31 +21,25 @@ import importlib
 import io
 import multiprocessing
 import os
-import subprocess
 import sys
 import time
 
-from _check_common import ROOT, TOOLS, Ctx
+from _check_common import Ctx
 
-# (name, kind): "module" = tools/check_<name>.py with run(ctx); "script" = a standalone older script.
+# Each name is tools/check_<name>.py with run(ctx).
 CHECKS = [
-    ("assets", "script"), ("gated_tags", "script"), ("json", "module"), ("recipes", "module"), ("recipe_conflicts", "module"), ("limits", "module"),
-    ("registry", "module"), ("bus", "module"), ("mixins", "module"),
-    ("tags", "module"), ("lang", "module"), ("gates", "module"), ("progression", "module"),
-    ("numbers", "module"), ("balance", "module"), ("jei", "module"), ("jei_text", "module"), ("advancements", "module"),
-    ("ponder", "module"), ("loot", "module"), ("unused", "module"), ("perf", "module"), ("version", "module"),
-    ("guide", "module"), ("textures", "module"), ("occlusion", "module"), ("tabs", "module"),
-    ("assembly_routes", "module"), ("filter_items", "module"), ("supercompressed", "module"), ("actors", "module"), ("food", "module"), ("food2", "module"), ("frontier2", "module"),
-    ("generated", "module"), ("log", "module"), ("boot", "module"),
+    "assets", "gated_tags", "json", "recipes", "recipe_conflicts", "limits", "registry", "bus", "mixins", "tags", "lang", "gates",
+    "progression", "numbers", "balance", "jei", "jei_text", "advancements", "ponder", "loot", "unused", "perf", "version", "guide",
+    "textures", "occlusion", "tabs", "assembly_routes", "filter_items", "supercompressed", "actors", "food", "food2", "frontier2",
+    "generated", "log", "boot",
 ]
-SCRIPT_FILES = {"assets": "check_assets.py", "gated_tags": "check_gated_tags.py"}
 SLOW = {"generated", "boot"}
 OPT_IN = {"log", "boot"}
 
 
 # Slowest first, so the pool is never left waiting on one long check at the end.
-LONGEST_FIRST = ["generated", "boot", "bus", "assets", "unused", "registry", "gated_tags", "jei", "advancements", "textures",
-                 "recipes", "json", "perf", "numbers", "progression"]
+LONGEST_FIRST = ["generated", "boot", "bus", "jei", "progression", "gates", "advancements", "version", "textures", "unused", "food",
+                 "numbers", "perf", "registry", "recipes", "mixins"]
 _CTX = None  # the parent's Ctx, inherited by forked workers (so the preloaded files are shared, not re-read)
 
 
@@ -60,62 +52,45 @@ def _preload(ctx):
     ctx.java_files()
 
 
-def _run_check(name, kind, only, show_warnings):
-    """Run one check; returns (name, kind, findings, stdout text, seconds, script returncode)."""
+def _run_module(name, ctx):
+    module = importlib.import_module("check_" + name)
+    try:
+        if name == "registry":
+            module.run(ctx, deep=True)
+        else:
+            module.run(ctx)
+    except Exception as e:  # a crashing check is itself a failure, not a pass
+        ctx.error(module.PREFIXES[0].rstrip("-"), "check_%s crashed: %s: %s" % (name, type(e).__name__, e))
+
+
+def _run_check(name):
+    """Run one check in a worker; returns (name, findings, stdout text, seconds)."""
     ctx = _CTX
     started = time.time()
     before = len(ctx.findings)
     out = io.StringIO()
-    rc = 0
     with contextlib.redirect_stdout(out):
-        if kind == "script":
-            proc = subprocess.run([sys.executable, str(TOOLS / SCRIPT_FILES[name])] + (["--only", only] if only else []),
-                                  cwd=ROOT, capture_output=True, text=True)
-            rc = proc.returncode
-            print(proc.stdout, end="")
-        else:
-            module = importlib.import_module("check_" + name)
-            try:
-                if name == "registry":
-                    module.run(ctx, deep=True)
-                else:
-                    module.run(ctx)
-            except Exception as e:  # a crashing check is itself a failure, not a pass
-                ctx.error(module.PREFIXES[0].rstrip("-"), "check_%s crashed: %s: %s" % (name, type(e).__name__, e))
-    return name, kind, ctx.findings[before:], out.getvalue(), time.time() - started, rc
+        _run_module(name, ctx)
+    return name, ctx.findings[before:], out.getvalue(), time.time() - started
 
 
-def _script_rows(name, text, rc, secs, show_warnings):
-    lines = [l for l in text.splitlines() if l.strip()]
-    for l in lines[:-1]:
-        level = "ERROR" if l.startswith("ERROR") else "WARNING" if l.startswith("WARNING") else None
-        if level and not (level == "WARNING" and not show_warnings):
-            print("%-7s [%s] %s" % (level, name, l.split(None, 1)[1] if " " in l else l))
-    return (name, "FAIL" if rc != 0 else "ok", lines[-1] if lines else "(no output)", secs)
-
-
-def _run_parallel(todo, ctx, only, show_warnings, show_allowed):
+def _run_parallel(todo, ctx, show_warnings, show_allowed):
     """Run the checks in forked workers; returns (rows, ran_prefixes) with the output printed in CHECKS order."""
     global _CTX
-    started = time.time()
     _preload(ctx)
     preload_findings = list(ctx.findings)  # JSON parse errors found while loading: reported under the json check
     ctx.findings.clear()
     _CTX = ctx
-    names = [n for n, _ in todo]
-    order = sorted(todo, key=lambda nk: LONGEST_FIRST.index(nk[0]) if nk[0] in LONGEST_FIRST else len(LONGEST_FIRST))
+    order = sorted(todo, key=lambda n: LONGEST_FIRST.index(n) if n in LONGEST_FIRST else len(LONGEST_FIRST))
     results = {}
     with multiprocessing.get_context("fork").Pool(min(len(todo), os.cpu_count() or 4)) as pool:
-        for res in pool.starmap(_run_check, [(n, k, only, show_warnings) for n, k in order], chunksize=1):
+        for res in pool.map(_run_check, order, chunksize=1):
             results[res[0]] = res
     rows, ran_prefixes = [], []
-    for i, (name, kind) in enumerate(todo):
-        _, _, findings, text, secs, rc = results[name]
-        if i == (names.index("json") if "json" in names else 0):
+    for i, name in enumerate(todo):
+        _, findings, text, secs = results[name]
+        if i == (todo.index("json") if "json" in todo else 0):
             findings = preload_findings + findings
-        if kind == "script":
-            rows.append(_script_rows(name, text, rc, secs, show_warnings))
-            continue
         ran_prefixes += list(importlib.import_module("check_" + name).PREFIXES)
         print(text, end="")
         ctx.findings.extend(findings)
@@ -126,9 +101,9 @@ def _run_parallel(todo, ctx, only, show_warnings, show_allowed):
 
 def main(argv):
     if "--list" in argv:
-        for name, kind in CHECKS:
+        for name in CHECKS:
             tag = " (slow)" if name in SLOW else " (opt-in: --with-%s)" % name if name in OPT_IN else ""
-            print("%-12s %s%s" % (name, kind, tag))
+            print("%-16s%s" % (name, tag))
         return 0
     only = argv[argv.index("--only") + 1] if "--only" in argv else None
     selected = argv[argv.index("--checks") + 1].split(",") if "--checks" in argv else None
@@ -136,7 +111,7 @@ def main(argv):
     show_warnings = "--no-warn" not in argv
     rows, ran_prefixes = [], []
     todo = []
-    for name, kind in CHECKS:
+    for name in CHECKS:
         if selected is not None:
             if name not in selected:
                 continue
@@ -144,27 +119,15 @@ def main(argv):
             continue
         elif name in SLOW and "--fast" in argv and "--with-%s" % name not in argv:
             continue
-        todo.append((name, kind))
+        todo.append(name)
     if len(todo) > 1 and "--serial" not in argv and hasattr(os, "fork"):
-        rows, ran_prefixes = _run_parallel(todo, ctx, only, show_warnings, "--allow-report" in argv)
+        rows, ran_prefixes = _run_parallel(todo, ctx, show_warnings, "--allow-report" in argv)
         todo = []
-    for name, kind in todo:
+    for name in todo:
         started = time.time()
         before = len(ctx.findings)
-        if kind == "script":
-            proc = subprocess.run([sys.executable, str(TOOLS / SCRIPT_FILES[name])] + (["--only", only] if only else []),
-                                  cwd=ROOT, capture_output=True, text=True)
-            rows.append(_script_rows(name, proc.stdout, proc.returncode, time.time() - started, show_warnings))
-            continue
-        module = importlib.import_module("check_" + name)
-        ran_prefixes += list(module.PREFIXES)
-        try:
-            if name == "registry":
-                module.run(ctx, deep=True)
-            else:
-                module.run(ctx)
-        except Exception as e:  # a crashing check is itself a failure, not a pass
-            ctx.error(module.PREFIXES[0].rstrip("-"), "check_%s crashed: %s: %s" % (name, type(e).__name__, e))
+        ran_prefixes += list(importlib.import_module("check_" + name).PREFIXES)
+        _run_module(name, ctx)
         mine = ctx.findings[before:]
         errs, warns = _emit(mine, ctx, show_warnings, "--allow-report" in argv)
         rows.append((name, "FAIL" if errs else "ok", "%d error(s), %d warning(s)" % (errs, warns), time.time() - started))
