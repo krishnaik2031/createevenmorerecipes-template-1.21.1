@@ -3,12 +3,12 @@ package com.more_recipes.even_more_recipes.util;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 
-/** The outside item view of a one-slot fuel or supply inventory: items can be put in, never taken out. */
+/** The outside item view of a fuel or supply inventory: items can be put in, never taken out. */
 public record InsertOnlyItemHandler(IItemHandler inventory) implements IItemHandler {
 
     @Override
     public int getSlots() {
-        return 1;
+        return inventory.getSlots();
     }
 
     @Override

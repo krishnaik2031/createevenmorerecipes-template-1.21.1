@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -56,37 +57,7 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
         }
     };
 
-    private final IItemHandler exposed = new IItemHandler() {
-        @Override
-        public int getSlots() {
-            return inventory.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return inventory.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return inventory.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return inventory.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return true;
-        }
-    };
+    private final IItemHandler exposed = new InsertOnlyItemHandler(inventory);
 
     public RopewayDriveBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.transport.router;
 
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -80,14 +81,7 @@ public class RouterBlockEntity extends SmartBlockEntity {
     public IItemHandler handlerFor(Direction side) {
         if (side != null && !kind.acceptsFrom(side, facing()))
             return null;
-        return new IItemHandler() {
-            @Override public int getSlots() { return buffer.getSlots(); }
-            @Override public ItemStack getStackInSlot(int slot) { return buffer.getStackInSlot(slot); }
-            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return buffer.insertItem(slot, stack, simulate); }
-            @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
-            @Override public int getSlotLimit(int slot) { return buffer.getSlotLimit(slot); }
-            @Override public boolean isItemValid(int slot, ItemStack stack) { return buffer.isItemValid(slot, stack); }
-        };
+        return new InsertOnlyItemHandler(buffer);
     }
 
     public int comparatorSignal() {

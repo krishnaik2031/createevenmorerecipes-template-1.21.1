@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionItems;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -60,7 +61,8 @@ public class IceChestBlockEntity extends SmartBlockEntity implements IHaveGoggle
             setChanged();
         }
     };
-    private final IItemHandler insertOnly = new InsertOnly();
+    /** Hoppers and pipes put fuel in; nothing comes out by automation (a player empties it with a click). */
+    private final IItemHandler insertOnly = new InsertOnlyItemHandler(inventory);
 
     private boolean changed = true;
     private int checkCooldown;
@@ -232,38 +234,5 @@ public class IceChestBlockEntity extends SmartBlockEntity implements IHaveGoggle
             .add(Component.translatable("createevenmorerecipes.ice_chest.items", itemCount()).withStyle(ChatFormatting.GRAY))
             .forGoggles(tooltip, 1);
         return true;
-    }
-
-    /** Hoppers and pipes put fuel in; nothing comes out by automation (a player empties it with a click). */
-    private class InsertOnly implements IItemHandler {
-        @Override
-        public int getSlots() {
-            return SLOTS;
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return inventory.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return inventory.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return inventory.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return inventory.isItemValid(slot, stack);
-        }
     }
 }

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.culinary.parlour;
 
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import java.util.Arrays;
 import java.util.UUID;
 
@@ -48,37 +49,7 @@ public class VendingMachineBlockEntity extends BlockEntity {
             setChanged();
         }
     };
-    private final IItemHandler restock = new IItemHandler() {
-        @Override
-        public int getSlots() {
-            return stock.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return stock.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return stock.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return stock.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return stock.isItemValid(slot, stack);
-        }
-    };
+    private final IItemHandler restock = new InsertOnlyItemHandler(stock);
 
     public VendingMachineBlockEntity(BlockPos pos, BlockState state) {
         super(Parlour.VENDING_BE.get(), pos, state);

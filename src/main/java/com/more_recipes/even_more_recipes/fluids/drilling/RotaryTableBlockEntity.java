@@ -8,6 +8,7 @@ import com.more_recipes.even_more_recipes.fluids.crude.OilDeposit;
 import com.more_recipes.even_more_recipes.fluids.crude.OilDeposits;
 import com.more_recipes.even_more_recipes.fluids.crude.WellheadBlockEntity;
 import com.more_recipes.even_more_recipes.fluids2.Fluids2;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -77,37 +78,7 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
         }
     };
     /** Automation may only put items in. */
-    private final IItemHandler insertOnly = new IItemHandler() {
-        @Override
-        public int getSlots() {
-            return items.getSlots();
-        }
-
-        @Override
-        public ItemStack getStackInSlot(int slot) {
-            return items.getStackInSlot(slot);
-        }
-
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return items.insertItem(slot, stack, simulate);
-        }
-
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return ItemStack.EMPTY;
-        }
-
-        @Override
-        public int getSlotLimit(int slot) {
-            return items.getSlotLimit(slot);
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return items.isItemValid(slot, stack);
-        }
-    };
+    private final IItemHandler insertOnly = new InsertOnlyItemHandler(items);
     private final FluidTank mud = new FluidTank(MUD_CAPACITY, stack -> stack.getFluid() == ExpansionFluids.DRILLING_MUD.source().get()) {
         @Override
         protected void onContentsChanged() {
