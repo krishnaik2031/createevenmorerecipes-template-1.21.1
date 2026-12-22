@@ -164,5 +164,6 @@ public final class KineticPonderScenes {
         // The Gemworks update's scenes (same plugin)
         com.more_recipes.even_more_recipes.gemworks.ponder.GemworksPonderScenes.register(helper);
         com.more_recipes.even_more_recipes.trades.ponder.TradesPonderScenes.register(helper);
+        com.more_recipes.even_more_recipes.pyro.ponder.PyroPonderScenes.register(helper);
     }
 }
