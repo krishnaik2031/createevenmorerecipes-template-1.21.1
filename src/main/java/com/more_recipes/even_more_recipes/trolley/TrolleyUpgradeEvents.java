@@ -4,8 +4,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import net.neoforged.neoforge.event.entity.player.AnvilRepairEvent;
 
-/** The anvil recipes of the trolley upgrades and Route Cards: a trolley on the left, a Bearing / Rack / Lock on the right, one level and one upgrade item. */
+/** The anvil recipes of the trolley upgrades and Route Cards: a trolley on the left, an upgrade on the right, one level and one upgrade item. */
 public final class TrolleyUpgradeEvents {
 
     private TrolleyUpgradeEvents() {}
@@ -19,19 +20,28 @@ public final class TrolleyUpgradeEvents {
         }
         if (!(left.getItem() instanceof TrolleyItem) || !(right.getItem() instanceof TrolleyUpgradeItem item))
             return;
-        if (TrolleyItem.hasUpgrade(left, item.upgrade()) || right.getCount() < 1
-            || item.upgrade() == TrolleyUpgrade.RACK && TankerTrolleyItem.is(left)) { // a tanker has no slots for a rack
-            event.setCanceled(true); // each upgrade only once
+        if (!TrolleyUpgrades.canInstall(left, right)) {
+            event.setCanceled(true); // the same or a better one is on it, a blank plate or filter, or a tanker (no slots for a rack)
             return;
         }
         ItemStack out = left.copy();
-        TrolleyItem.addUpgrade(out, item.upgrade());
+        TrolleyUpgrades.change(out, item.upgrade().family(), right);
         String name = event.getName();
         if (name != null && !name.isBlank())
             out.set(DataComponents.CUSTOM_NAME, Component.literal(name));
         event.setOutput(out);
         event.setCost(1);
         event.setMaterialCost(1);
+    }
+
+    /** The trolley was taken out of the anvil: the player gets the upgrade that was replaced (a lower tier, the old plate or filter) back. */
+    public static void onTaken(AnvilRepairEvent event) {
+        if (event.getEntity().level().isClientSide || !(event.getLeft().getItem() instanceof TrolleyItem)
+            || !(event.getRight().getItem() instanceof TrolleyUpgradeItem item))
+            return;
+        ItemStack old = TrolleyUpgrades.installed(event.getLeft(), item.upgrade().family());
+        if (!old.isEmpty())
+            event.getEntity().getInventory().placeItemBackInInventory(old);
     }
 
     /** A trolley and a Route Card: the trolley gets the card's route (the card is used up); a blank card clears the trolley's route. */

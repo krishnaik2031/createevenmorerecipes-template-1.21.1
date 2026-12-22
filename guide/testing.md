@@ -45,7 +45,7 @@ Looked at and left (check speed): nothing yet.
 
 | Script | Catches |
 | --- | --- |
-| `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles |
+| `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles, a `FluidTier` without the partial models `TieredFluidPartials` loads (pipe `connection/`, `drain/`, `rim/`, `rim_connector/`, casing, pump cog, valve pointer) |
 | `check_gated_tags.py` | a recipe or Java check using `c:<form>/<metal>` where `gated/` is required |
 | `check_json.py` | invalid JSON, duplicate keys (the parser silently keeps the last), BOM / non-UTF-8 |
 | `check_recipes.py` | dangling own items / fluids / tags, `amount` vs `count` mixups, fluid ingredient shape, shaped pattern vs key, `chance` / `count` range, unregistered recipe types, duplicate files |
@@ -102,6 +102,7 @@ what the code does at runtime; these tests can. Each test collects every problem
 | `everyBlockStateAnswersQueries` | any state (up to 4096 per block) of any block throwing from shape / collision / render shape / light / destroy speed / clone item |
 | `everyBlockPlacesTicksAndBreaks` | a block entity missing or invalid for its block after placing, an NBT key lost by save/load, a ticker that throws in its first 20 ticks, drops that throw, breaking that throws. A block that only has a block entity in some states (`TrackBlock`, `HAS_BE`) is judged by `newBlockEntity` on the default state |
 | `everyBlockHasLootTable` | a block (not `BuiltInLootTables.EMPTY`) whose loot table file is missing |
+| `everyBlockstateFileFitsItsBlock` | a blockstate JSON the client could not load: a property or value the block's class does not have (`variants` and `multipart` `when`), a state with no variant or with two, a block with no blockstate file |
 | `everyBlockEntityTypeHasBlocks` | a registered block entity type that no block uses |
 | `everyItemBuildsStackAndTooltip` | an item whose stack, name, tooltip or NBT round trip throws |
 | `everyItemIsInACreativeTab` | an own item in no creative tab (so not in JEI), or listed twice (`CreateEvenMoreRecipes.TAB_DUPLICATES`); hide on purpose via `SmokeGameTests.HIDDEN_FROM_TABS` |
