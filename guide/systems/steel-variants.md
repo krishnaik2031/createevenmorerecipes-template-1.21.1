@@ -1,9 +1,9 @@
 # Steel Variants
 
 <!-- tldr -->
-**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-3 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels).
+**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-4 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor).
 - **Code**: `steelvariants/` (`SteelVariants`, `AlloyAnnealerBlockEntity`, `AnnealingRecipe`, `AlloyEncased*Block`), client `steelvariants/client/SteelVariantsClient`, JEI `compat/jei/SteelVariantsJEI`.
-- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3).
+- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3), `gen_electrical.py` (chat 4).
 - **Rules**: never more ingots out than in; inputs use `gated/` tags; all Thermal gated; no part turns back into metal.
 <!-- /tldr -->
 
@@ -58,6 +58,20 @@ Two recipes of one machine must differ in items (the first match wins: cheese an
 - **Transport tier**: `TransportTier.STAINLESS` (ids `stainless_steel_*`): Steel's numbers, chute, filtered chute, funnel, tunnel, belt connector, vault, depot (`guide/systems/transport.md`). It must stay the **last** enum entry, since belts save the ordinal. Its lang is copied from the Steel tier by `gen_stainless_logistics.py`.
 - **Kitchen** (`KitchenBlock`, `gen_stainless_logistics.py`): Stainless Steel Counter, Shelving (decor, no inventory) and the **Food Conveyor Cover**, a glazed hood placed in the block above a belt. The mod has no food freshness, so the cover only keeps hands and dropped items off the belt (by its shape, no code).
 - **Panels**: Brushed and Mirror Stainless Panel + slab / stairs / wall, lines in `tools/decor/gen_decor.py`, stonecut from Stainless plating.
+
+## Electrical Steel (chat 4)
+Generator `gen_electrical.py` (uses `genlib`). All crafting is in `recipe/crafting/steel_variants/`.
+
+| Block / item | What it does |
+|---|---|
+| Electrical Steel Motor Coil | Machine Upgrade, `Kind.MOTOR` (`hardware/upgrade/`): speed x1.75, stress x0.90, minimum RPM x2 |
+| Magnetic Separator | Workshop bench (8 SU/RPM), type `magnetic_separating`: motors, coils, relays back into some parts, always less than their cost |
+| Magnetic Belt Puller | No power. Two blocks above a belt / depot (`BeltProcessingBehaviour`); moves whole magnetic stacks into the faced inventory; redstone pauses |
+| Electromagnet Crane | 8 SU/RPM, shaft from above; up to 64 magnetic items from the first inventory within 8 below into the faced one, every `max(10, 1280/RPM)` ticks; redstone pauses |
+| Induction Billet Heater | 16 SU/RPM, 64+ RPM, placed like a press; blasting / smelting recipes on magnetic items, one per `max(5, 1280/RPM)` ticks. Not the Kinetic Induction Heater (Basin heat) |
+| Transformer, Pylon Mast, Pylon Crossarm | decor (`ElectricalDecorBlock`) |
+
+`#createevenmorerecipes:magnetic` = iron, common iron goods and the `gated/` forms of the magnetic steels and irons (not Stainless). Keep Blazesteel and Cryosteel out of it: the heater smelts whatever it holds.
 
 ## Not done
 No Ponder (chat 10), no Compressed machines (chat 9). Never seen in a client; Sable not run (no mixins).

@@ -368,6 +368,13 @@
     "createevenmorerecipes:stainless_steel_belt_funnel",
     "createevenmorerecipes:stainless_steel_tunnel",
     "createevenmorerecipes:stainless_steel_vault",
-    "createevenmorerecipes:stainless_steel_depot"
+    "createevenmorerecipes:stainless_steel_depot",
+    "createevenmorerecipes:magnetic_separator",
+    "createevenmorerecipes:magnetic_belt_puller",
+    "createevenmorerecipes:electromagnet_crane",
+    "createevenmorerecipes:induction_billet_heater",
+    "createevenmorerecipes:transformer",
+    "createevenmorerecipes:pylon_mast",
+    "createevenmorerecipes:pylon_crossarm"
   ]
 }
