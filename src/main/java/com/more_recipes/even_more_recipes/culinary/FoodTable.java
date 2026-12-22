@@ -16,6 +16,18 @@ public final class FoodTable {
     public static final DeferredItem<Item> BANANA = FOODS.dish("banana", 4, 0.4f);
     public static final DeferredItem<Item> CREAM_DOLLOP = FOODS.ingredient("cream_dollop");
     public static final DeferredItem<Item> CANDIED_CHERRY = FOODS.ingredient("candied_cherry");
+    public static final DeferredItem<Item> CUSTARD = FOODS.dish("custard", 4, 0.4f);
+    public static final DeferredItem<Item> UNTORCHED_CREME_BRULEE = FOODS.dish("untorched_creme_brulee", 3, 0.3f);
+    public static final DeferredItem<Item> CHOCOLATE_MOUSSE = FOODS.dish("chocolate_mousse", 6, 0.5f);
+    public static final DeferredItem<Item> LADYFINGER = FOODS.dish("ladyfinger", 3, 0.3f);
+    public static final DeferredItem<Item> MERINGUE_MIX = FOODS.ingredient("meringue_mix");
+    public static final DeferredItem<Item> MERINGUE = FOODS.dish("meringue", 3, 0.3f);
+    public static final DeferredItem<Item> VANILLA_MACARON = FOODS.dish("vanilla_macaron", 4, 0.4f);
+    public static final DeferredItem<Item> BERRY_MACARON = FOODS.dish("berry_macaron", 4, 0.4f);
+    public static final DeferredItem<Item> CHOCOLATE_MACARON = FOODS.dish("chocolate_macaron", 4, 0.4f);
+    public static final DeferredItem<Item> CHOCOLATE_SOUFFLE = FOODS.dish("chocolate_souffle", 7, 0.6f);
+    public static final DeferredItem<Item> TIRAMISU = FOODS.dish("tiramisu", 8, 0.7f);
+    public static final DeferredItem<Item> TRIFLE = FOODS.dish("trifle", 8, 0.6f);
 
     private FoodTable() {}
 
