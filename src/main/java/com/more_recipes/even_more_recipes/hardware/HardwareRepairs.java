@@ -39,7 +39,13 @@ public final class HardwareRepairs {
         Map.entry(mod("bronze_mesh"), mod("bronze_rivets")),
         Map.entry(mod("cast_iron_mesh"), mod("cast_iron_nugget")),
         Map.entry(mod("steel_mesh"), mod("steel_wire")),
-        Map.entry(mod("blazesteel_mesh"), mod("blazesteel_rod")));
+        Map.entry(mod("blazesteel_mesh"), mod("blazesteel_rod")),
+        Map.entry(mod("titanium_mesh"), mod("titanium_nugget")),
+        Map.entry(mod("cryosteel_mesh"), mod("cryosteel_wire")),
+        Map.entry(mod("coarse_mesh"), ResourceLocation.withDefaultNamespace("flint")),
+        Map.entry(mod("fine_mesh"), mod("netting")),
+        Map.entry(mod("magnetic_mesh"), mod("iron_nails")),
+        Map.entry(mod("silk_mesh"), ResourceLocation.withDefaultNamespace("string")));
 
     private HardwareRepairs() {}
 

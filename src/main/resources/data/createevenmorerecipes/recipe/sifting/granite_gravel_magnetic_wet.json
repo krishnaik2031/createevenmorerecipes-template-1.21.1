@@ -1,0 +1,23 @@
+{
+  "type": "createevenmorerecipes:sifting",
+  "ingredients": [
+    {
+      "item": "createevenmorerecipes:granite_gravel"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 100
+    }
+  ],
+  "mesh": {
+    "item": "createevenmorerecipes:magnetic_mesh"
+  },
+  "results": [
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.156
+    }
+  ],
+  "processing_time": 50
+}

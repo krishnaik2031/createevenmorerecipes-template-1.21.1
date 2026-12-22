@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from culinary_common import ASSETS, DATA, MOD, MODID_DATA, append_tag, asset, mod, write_json, write_lang  # noqa: E402
+from culinary_candy_table import CANDY_MOULDS  # noqa: E402
 from culinary_chocolate_table import (BOX_ORDER, CHOCOLATE_DISHES, CHOCOLATE_FLUIDS, CHOCOLATE_INGREDIENTS,  # noqa: E402
                                       CHOCOLATE_STATIONS, CHOCOLATES, ENROBED, FILLED, GIANT_BARS, MOULDS, SCULPTURES,
                                       SCULPTURE_COLOURS)
@@ -383,7 +384,7 @@ def tags():
     write_json(MODID_DATA / "tags/item/culinary_chocolates.json", {"values": [mod(c) for c in CHOCOLATES]})
     append_tag(DATA / "minecraft/tags/block/mineable/pickaxe.json", [mod("chocolate_fondue_pot")])
     prizes()
-    write_json(MODID_DATA / "tags/item/chocolate_moulds.json", {"values": [mod(m) for m in MOULDS]})
+    write_json(MODID_DATA / "tags/item/chocolate_moulds.json", {"values": [mod(m) for m in MOULDS + CANDY_MOULDS]})
     append_tag(DATA / "minecraft/tags/block/mineable/pickaxe.json", [mod(s[0]) for s in CHOCOLATE_STATIONS])
     for f in CHOCOLATE_FLUIDS:
         append_tag(MODID_DATA / "tags/fluid/viscous.json", [mod(f[0]), mod("flowing_" + f[0])])
