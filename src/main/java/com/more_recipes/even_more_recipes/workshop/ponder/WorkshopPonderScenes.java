@@ -84,7 +84,8 @@ public final class WorkshopPonderScenes {
 
         // ---- D. Collection (CollectionScenes) ----
         helper.forComponents(id("kinetic_sifter"), id("compressed_kinetic_sifter"), id("string_mesh"), id("netting_mesh"),
-                id("iron_mesh"), id("bronze_mesh"), id("steel_mesh"), id("blazesteel_mesh"))
+                id("iron_mesh"), id("bronze_mesh"), id("steel_mesh"), id("blazesteel_mesh"),
+                id("titanium_mesh"), id("cryosteel_mesh"), id("coarse_mesh"), id("fine_mesh"), id("magnetic_mesh"), id("silk_mesh"))
             .addStoryBoard("kinetic_sifter", CollectionScenes::kineticSifter, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("kinetic_sifter"), id("compressed_kinetic_sifter"))
             .addStoryBoard("wet_sifting", CollectionScenes::wetSifting, tag);
