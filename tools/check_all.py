@@ -13,12 +13,14 @@ Default: every static check plus check_generated (reruns all generators in a thr
     --no-warn    hide warnings                                       --allow-report  also list findings hidden by tools/check_allow.json
     --serial     run the checks one after another (default: side by side in forked processes sharing one cache)
     --list       list the checks and exit
+A full run saves its times to build/check_times.json (read by tools/check_times.py).
 Exit code 1 when any check reports an error. Each check also runs alone: python3 tools/check_<name>.py (same options).
 """
 
 import contextlib
 import importlib
 import io
+import json
 import multiprocessing
 import os
 import sys
@@ -63,19 +65,24 @@ def _run_module(name, ctx):
         ctx.error(module.PREFIXES[0].rstrip("-"), "check_%s crashed: %s: %s" % (name, type(e).__name__, e))
 
 
+def _cpu():
+    """CPU seconds of this process and its finished children (javap, generators)."""
+    return sum(os.times()[:4])
+
+
 def _run_check(name):
-    """Run one check in a worker; returns (name, findings, stdout text, seconds)."""
+    """Run one check in a worker; returns (name, findings, stdout text, seconds, CPU seconds)."""
     ctx = _CTX
-    started = time.time()
+    started, cpu = time.time(), _cpu()
     before = len(ctx.findings)
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         _run_module(name, ctx)
-    return name, ctx.findings[before:], out.getvalue(), time.time() - started
+    return name, ctx.findings[before:], out.getvalue(), time.time() - started, _cpu() - cpu
 
 
 def _run_parallel(todo, ctx, show_warnings, show_allowed):
-    """Run the checks in forked workers; returns (rows, ran_prefixes) with the output printed in CHECKS order."""
+    """Run the checks in forked workers; returns (rows, ran_prefixes, {check: CPU seconds}) with the output printed in CHECKS order."""
     global _CTX
     _preload(ctx)
     preload_findings = list(ctx.findings)  # JSON parse errors found while loading: reported under the json check
@@ -88,7 +95,7 @@ def _run_parallel(todo, ctx, show_warnings, show_allowed):
             results[res[0]] = res
     rows, ran_prefixes = [], []
     for i, name in enumerate(todo):
-        _, findings, text, secs = results[name]
+        _, findings, text, secs, _ = results[name]
         if i == (todo.index("json") if "json" in todo else 0):
             findings = preload_findings + findings
         ran_prefixes += list(importlib.import_module("check_" + name).PREFIXES)
@@ -96,10 +103,23 @@ def _run_parallel(todo, ctx, show_warnings, show_allowed):
         ctx.findings.extend(findings)
         errs, warns = _emit(findings, ctx, show_warnings, show_allowed)
         rows.append((name, "FAIL" if errs else "ok", "%d error(s), %d warning(s)" % (errs, warns), secs))
-    return rows, ran_prefixes
+    return rows, ran_prefixes, {name: results[name][4] for name in todo}
+
+
+def _save_times(rows, cpu, wall, cold):
+    """Keep the times of a full run in build/check_times.json for tools/check_times.py; never fails the check run."""
+    import check_times
+    try:
+        check_times.LAST.parent.mkdir(parents=True, exist_ok=True)
+        check_times.LAST.write_text(json.dumps({
+            "wall": round(wall, 1), "cold": cold, "failed": [r[0] for r in rows if r[1] == "FAIL"],
+            "checks": {name: {"wall": round(secs, 2), "cpu": round(cpu[name], 2)} for name, _, _, secs in rows}}))
+    except OSError as e:
+        print("note: could not save the check times: %s" % e)
 
 
 def main(argv):
+    run_started = time.time()
     if "--list" in argv:
         for name in CHECKS:
             tag = " (slow)" if name in SLOW else " (opt-in: --with-%s)" % name if name in OPT_IN else ""
@@ -109,7 +129,7 @@ def main(argv):
     selected = argv[argv.index("--checks") + 1].split(",") if "--checks" in argv else None
     ctx = Ctx(only=only, changed="--changed" in argv)
     show_warnings = "--no-warn" not in argv
-    rows, ran_prefixes = [], []
+    rows, ran_prefixes, cpu = [], [], None
     todo = []
     for name in CHECKS:
         if selected is not None:
@@ -121,7 +141,9 @@ def main(argv):
             continue
         todo.append(name)
     if len(todo) > 1 and "--serial" not in argv and hasattr(os, "fork"):
-        rows, ran_prefixes = _run_parallel(todo, ctx, show_warnings, "--allow-report" in argv)
+        import check_times
+        caches = check_times.cache_state()
+        rows, ran_prefixes, cpu = _run_parallel(todo, ctx, show_warnings, "--allow-report" in argv)
         todo = []
     for name in todo:
         started = time.time()
@@ -150,6 +172,8 @@ def main(argv):
     # A FULL run is every check with no narrowing option; only a full pass leaves the stamp tools/finish_merge.sh demands.
     full = not any(a in argv for a in ("--fast", "--changed", "--checks", "--only"))
     if full:
+        if cpu is not None:
+            _save_times(rows, cpu, time.time() - run_started, check_times.was_cold(caches))
         import tree_stamp
         tree_stamp.clear() if failed else tree_stamp.write()
     # The very last line, so a `| tail` can never hide the verdict.

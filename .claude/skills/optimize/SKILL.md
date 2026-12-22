@@ -1,20 +1,20 @@
 ---
 name: optimize
-description: One-shot repo optimizer. Triages token usage, tick-time performance, missing safety checks and duplicated code, skips any area that is already fine (with a one-line reason), audits the rest in depth, and reports one ranked plan. Use when the user types /optimize or asks to optimize or tidy the repo.
+description: One-shot repo optimizer. Triages token usage, tick-time performance, missing safety checks, duplicated code and how long the checks take, skips any area that is already fine (with a one-line reason), audits the rest in depth, and reports one ranked plan. Use when the user types /optimize or asks to optimize or tidy the repo.
 ---
 
-The user typed `/optimize`. This one skill replaced the separate `/token`, `/checks` and `/efficiency` audits: **triage all four areas cheaply, skip the ones that need nothing, audit the rest, report once, apply only what the user picks.** Measure before judging; never guess from file names. Write nothing before the user picks (CLAUDE.md edits change behaviour, so never trim it unasked).
+The user typed `/optimize`. This one skill replaced the separate `/token`, `/checks` and `/efficiency` audits: **triage all five areas cheaply, skip the ones that need nothing, audit the rest, report once, apply only what the user picks.** Measure before judging; never guess from file names. Write nothing before the user picks (CLAUDE.md edits change behaviour, so never trim it unasked).
 
 Arguments (all optional):
-- `token`, `perf`, `checks` or `efficiency`: run only that area (still triaged, so it can still skip).
+- `token`, `perf`, `checks`, `efficiency` or `speed`: run only that area (still triaged, so it can still skip).
 - `force`: skip the triage gate and audit every selected area in depth.
 - anything else is a path regex or system name (`ponder`, `redstone/`) passed to the efficiency scan.
 
-Area IDs used in the report: **T** (token), **P** (perf), **C** (checks), **E** (efficiency). Items are numbered `T1`, `P1`, `C2`, `E3`, ...
+Area IDs used in the report: **T** (token), **P** (perf), **C** (checks), **E** (efficiency), **S** (check speed: how long `check_all.py` takes; **P** is the mod's own tick time). Items are numbered `T1`, `P1`, `C2`, `E3`, ...
 
 **Default answer per area is "nothing to do".** An audit that invents work is a regression: a new check costs run time on every `check_all.py`, a perf "fix" on a cold path only adds risk, a wrong abstraction costs more than copy-paste, and a trimmed CLAUDE.md that loses a rule costs a bug. Only recommend what clears that area's bar (below).
 
-## 1. Triage (ONE Bash call, all four areas)
+## 1. Triage (ONE Bash call, all five areas)
 
 ```bash
 cd <repo root>; [ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch -q --unshallow origin   # cloud clones are shallow: the baselines below need the history
@@ -23,7 +23,10 @@ python3 tools/token_audit.py window 2>&1 | grep -E '^  claude|window now|verdict
 echo '== PERF'; python3 tools/check_perf.py 2>&1 | sed 's#src/main/java/com/more_recipes/even_more_recipes/#~/#' | tail -15
 echo '== CHECKS'; C=$(git log -1 --no-merges --format=%h -i -E --grep='^feat\(tools\): check_|^[a-z]+\(optimize\)'); echo "last check commit: $C ($(git log --oneline $C..HEAD | wc -l) commits ago)"; echo "fixes since:"; git log $C..HEAD -i --grep='^fix' --format='%h %s' | grep -v -i 'fix(tools)' | head -12; echo "rule edits since:"; git log $C..HEAD --format='%h %s' -- guide/rules.md | head -8; echo "NOT verified notes: $(grep -rn 'NOT verified' guide --include='*.md' --exclude-dir=archive | wc -l)"; ls tools/check_*.py | wc -l
 echo '== EFFICIENCY'; python3 tools/dup_find.py -n 8 --min-files 2 2>&1 | sed 's#src/main/java/com/more_recipes/even_more_recipes/#~/#' | head -45; E=$(git log -1 --no-merges --format=%h -i -E --grep='efficiency|dedup|^refactor\(optimize\)'); echo "last dedup commit: $E"; git diff --shortstat $E..HEAD -- src/main/java | tail -1
+echo '== SPEED'; python3 tools/check_times.py -n 5 || python3 tools/check_times.py -n 5 --run   # reads the last full run; about 45 s when there is none
 ```
+
+**Speed numbers**: `check_times.py` names what to run first when the build is missing (a fresh cloud VM); do that, never time a run without it (a run with failing generators takes minutes). On `verdict: not comparable`, or `slower` from a stored run (something may have run beside it), run it once more with `--run` and use that. Nothing else may run beside a measurement.
 
 The baselines are commit-message searches, not "last commit touching `tools/check_*.py`": feature chats edit check files all the time, and a path baseline resets on every one of them. `token_audit.py` section names and flags may drift: if a grep above prints nothing, run that part unfiltered once before concluding "no signal". Confirm flags with `<tool> -h`, never guess.
 
@@ -50,6 +53,13 @@ If there are zero fix commits and zero rule edits since the last check commit, s
 
 **Efficiency needs work** if the top clusters contain at least one that clears the bar: **3+ copies, or 2 copies of 30+ lines**, differing only in names/ids/numbers/textures, with one obvious home and **over ~40 net lines saved**, and not in a "leave alone" category (section 4E). Skip if every top cluster is a mixin, Ponder scene, renderer/Flywheel visual, generated file, separate-`BlockEntityType` pair, or already diverged in numbers/gates; also skip if `git diff --shortstat` since the last dedup shows under ~300 changed Java lines (little new code to duplicate) and the top clusters are all ones the guide `architecture.md` "Shared bases and kits" already judged (its folded bullets, and its "Looked at and left" line for rejects: never re-propose a reject unless its reason no longer holds).
 
+**Speed needs work** if ANY of these shows (otherwise skip, quoting the wall time and the baseline):
+- `verdict: slower`, unless every line of it is a new check or generator that costs what it should;
+- a check other than `generated` over ~8 s of CPU, or one generator over ~8 s;
+- `timing:` lines (`--run` only) with plain reruns over ~3 s, or `copies` + `comparison` over ~10 s.
+
+`no baseline` for this machine is not a reason to audit: offer `--save` in the report. Skip whatever the "Looked at and left (check speed)" line of `guide/testing.md` already judged.
+
 ### Print the triage as this table before going deeper
 
 | Area | Verdict | Evidence (numbers from the run above) |
@@ -58,8 +68,9 @@ If there are zero fix commits and zero rule edits since the last check commit, s
 | Perf | audit / skip | one line |
 | Checks | audit / skip | one line |
 | Efficiency | audit / skip | one line |
+| Speed | audit / skip | one line |
 
-A skipped area gets its row and **nothing else**: no deep scan, no recommendations. One sentence of reason with a number ("always-loaded context 3.4k, no `!!` files, no repeated session habits: nothing worth cutting"). If all four skip, the run ends here with that table and "Nothing to optimize."; offer `/optimize force` in one line.
+A skipped area gets its row and **nothing else**: no deep scan, no recommendations. One sentence of reason with a number ("always-loaded context 3.4k, no `!!` files, no repeated session habits: nothing worth cutting"). If all five skip, the run ends here with that table and "Nothing to optimize."; offer `/optimize force` in one line.
 
 ## 2. Deep passes (only audited areas; batch independent reads in one message)
 
@@ -117,9 +128,19 @@ Read at most 2 copies per cluster, by range; `diff <(sed -n A,Bp x) <(sed -n C,D
 
 Blast radius for each Extract/Soft-code candidate: `python3 tools/reg_find.py <class>` or `grep -rn "extends <Class>" src/main/java | wc -l`. Clusters of one family overlap (same files, different slices): merge them into one candidate.
 
+### 2S. Check speed audit
+
+What decides the wait: `generated` is most of a full run and its generators already fill every core, so the full run gets shorter by about (seconds saved in generators) / (cores); a faster ordinary check mostly helps `--fast`, which every iteration uses. **Bar: ~3 s of wall time off the full run or ~2 s off `--fast`**, one candidate or several with the same fix. Below that, leave it.
+
+1. **Find the cost, do not guess**: profile the slow ones alone, `python3 -m cProfile -s cumtime tools/check_<name>.py --no-warn 2>&1 | head -40`. A generator writes files, so profile it only on a clean `git status` and look at `git status` again afterwards (a run must leave it clean).
+2. **Usual causes, best first**: the same files read, globbed or parsed again instead of through the `Ctx` caches (`ctx.load`, `ctx.json_text`, `ctx.files`, `ctx.java_files()`); a subprocess per file (`javap`, `git`) that could be one call or a cache in `build/` keyed by the jar or file; a regex compiled or a whole-tree scan repeated inside a loop; an image drawn or re-encoded again for each copy; one long script that could be two independent ones (the pool cannot split a single generator); a slow name missing from `LONGEST_FIRST`; a cost shared by all generators (imports in `genlib.py`), where 0.05 s each counts hundreds of times.
+3. **Boot, client and compile** (`check_boot.py`, `check_client.py`, `build_quiet.py`) print their own seconds: compare with the table in `guide/cloud.md` when this session ran them anyway; run `check_boot.py` for its time only if the user asked for `speed`.
+
+**Never** make a check faster by checking less: no skipped files, sampled input, raised thresholds, moving a check out of the full run, `--fast` where the full run is required, or more workers than cores. A cache needs a key that changes with everything the result depends on; if you cannot name that key, do not cache.
+
 ## 3. Report (one message)
 
-1. The triage table (all three rows, skipped ones included).
+1. The triage table (every row, skipped ones included).
 2. For each **audited** area only, a ranked table, biggest value first, with IDs. Name files by package, not every copy. Mark **Rec.** yes/no (a "no" row is validated but left alone, with the reason). Include things you checked that were already fine in one line.
 
    **T**: `| # | Finding | Tokens saved (per session / per use / one-off, say which and the source) | Effort | Proposed change | Rec. |` A new helper names its file, CLI (style of `lang_find.py`) and what it prints.
@@ -129,6 +150,8 @@ Blast radius for each Extract/Soft-code candidate: `python3 tools/reg_find.py <c
    **C**: `| # | Proposed check | New file or extend | Bug class + evidence | Scans | Hits now | FP risk | Runtime | Rec. |` Say which of the three bars each clears; if none are recommended, write "No new checks needed" plus what you examined (fix commits reviewed, rules mapped to their check, closest rejects) and one line on what checks cannot see on purpose (client visuals).
 
    **E**: `| # | Cluster (family, copies x lines) | Verdict | Proposed home | Net lines saved | Risk | Check after |` Risk: `low` (compiles = correct), `medium` (needs `check_boot.py` or a game test), `high` (client rendering or Sable: "NOT verified by eye").
+
+   **S**: `| # | Check or generator | Seconds now (wall / CPU) | Cause (from the profile) | Fix | Saved (full run / --fast, estimate) | Risk | Rec. |` Above it one line: wall time of the full run now vs the baseline. Risk `low` (same work done once), `medium` (a cache: name its key).
 3. If T was audited: one savings table with columns Recommended / All items and rows Per session, Per use (number of uses assumed), One-off, **Per week** (session x sessions/week from the `Cadence:` line + uses + one-offs). One line under it: the per-session saving as a % of always-loaded context and as cache-read tokens (context saved x turns/session) vs an average session's cache-read volume. Sum only numbers shown, mark rough ones `~`; money goes in item 4.
 4. If T was audited: **tokens and dollars saved per token family.** Run `python3 tools/token_audit.py cost` once (prices come from `tools/token_prices.json`; it prints their date, the per-session and per-request averages, and the effective $ per million tokens of each family at the model mix of the sampled sessions). Then:
    - **Split every estimated saving into the three families** (the script prints the same rules): **cached input** = cache reads, **input** = fresh input plus cache writes, **output**.
@@ -147,13 +170,15 @@ Blast radius for each Extract/Soft-code candidate: `python3 tools/reg_find.py <c
 
 **First, before any edit, whatever was picked:** cloud: stay on the session branch; local: a worktree (`git worktree add -q ../optimize-<topic> -b optimize-<topic>`, tell the user; CLAUDE.md: every file-changing task, memory-only edits excepted).
 
-**Order: E, then P, then C, then T.** Refactors change what perf and the new checks see; token numbers must be measured last because E and C edit guides and CLAUDE.md.
+**Order: E, then P, then C, then S, then T.** Refactors change what perf and the new checks see; new checks add time, so speed comes after them; token numbers must be measured last because E and C edit guides and CLAUDE.md.
 
 **E (refactor).** One cluster family per commit-sized step. Main agent; subagents only for 2+ independent families of 10+ files each (`sonnet`; the brief names the cluster ranges and the target helper). After each step `python3 tools/build_quiet.py`. Registry ids, block/item names, lang keys and recipe JSON stay byte-identical. Update the guide section of every touched system.
 
 **P (perf).** One class per edit, behaviour unchanged (same ids, timings players see, saved NBT). A throttle that delays something visible is noted in the system's guide. After all P edits: `python3 tools/check_perf.py` shows the warning gone, `build_quiet.py`.
 
 **C (new check).** Copy the closest sibling (`check_filter_items.py` for a Java regex scan, `check_tabs.py` for registration shape, `check_gates.py` for recipe/loot JSON): docstring with usage, `Errors:` list and `Not seen:` line; `NAME`, `PREFIXES`, `run(ctx)`; `sys.exit(cli(NAME, run))`; stdlib only; reads through `Ctx` caches; findings via `ctx.error(id, msg)` / `ctx.warn(...)` (warning while false positives are possible). Wire it: a line in `CHECKS` in `tools/check_all.py` (`LONGEST_FIRST` only if slow), a row in the `guide/testing.md` table, and a word in the CLAUDE.md "Validation & assets" line only for a cross-system rule. Deliberate exceptions go in `tools/check_allow.json`, never as a loosened pattern. Fix real hits first (in the generator if generated: `which_gen.py <path>`). Prove it fires on the pre-fix file.
+
+**S (check speed).** One check or generator per edit; its findings must stay exactly the same. Before the edit save `python3 tools/check_<name>.py --allow-report > <scratchpad>/before.txt`, after it `diff` the same command's output (empty). Then prove it still catches its error: break one file on purpose, see the finding, undo it. For a generator: `python3 tools/check_generated.py --script <name>` passes and `git status` shows only the script.
 
 **T (token).** New helper: `tools/`, stdlib only, usage in the module docstring, tested on a real file, added to the token-tools line in CLAUDE.md (keep it short) and the tool list in `guide/testing.md`. CLAUDE.md/guide cuts: move the full text into the guide that should hold it *before* deleting it from CLAUDE.md, leave a one-line pointer. Memory cuts: edit or delete the file and fix its index line. Settings: only the rule the user chose.
 
@@ -162,6 +187,7 @@ Blast radius for each Extract/Soft-code candidate: `python3 tools/reg_find.py <c
 **Close out.**
 - E: re-run `python3 tools/dup_find.py -n 25 --min-files 2` and quote the "~N duplicated lines" header before and after. Every cluster you validated and left alone (Rec. no, or not picked for a lasting reason) gets added to the "Looked at and left" line of `guide/architecture.md` "Shared bases and kits", with the reason, so the next run skips it.
 - P: warnings before/after.
+- S: `python3 tools/check_times.py --run` with nothing else running: wall time and the changed checks before/after. Then `--save` the new baseline (only on a passing run, and also when a slowdown is accepted: say which), refresh the table in `guide/cloud.md` if a number there moved, and add every rejected candidate with its reason to "Looked at and left (check speed)" in `guide/testing.md`.
 - C: per new check, what it flagged on the pre-fix file and how many findings the tree had.
 - T: re-run `python3 tools/token_audit.py context`; report before/after tokens and the realised total next to your estimate (recommended vs all) per session, day and week, and the realised dollars for the measured items (`token_audit.py cost --saved ...` with the measured cached input / input / output). Measured numbers (file sizes, always-loaded context) are realised; per-use numbers stay assumptions until sessions have run, so label them.
-- Commit per area with the `(optimize)` scope where there is no better one, so the triage baselines find the run: `refactor(optimize): ...`, `perf(optimize): ...`, `feat(tools): check_<name> - <what it catches>`, `chore(token): ...`). Then run `/finish` yourself (CLAUDE.md: do not wait to be asked). If the user picked nothing, change nothing and do not run `/finish`.
+- Commit per area with the `(optimize)` scope where there is no better one, so the triage baselines find the run: `refactor(optimize): ...`, `perf(optimize): ...`, `feat(tools): check_<name> - <what it catches>`, `perf(tools): ...` for S (not `(optimize)`, which would reset the Checks baseline), `chore(token): ...`). Then run `/finish` yourself (CLAUDE.md: do not wait to be asked). If the user picked nothing, change nothing and do not run `/finish`.
