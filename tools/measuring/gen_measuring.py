@@ -141,6 +141,12 @@ RECIPES = {
     "big_digit_display": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:glowstone_dust"],
     "annunciator": ["create:andesite_casing", AM, "minecraft:redstone_lamp", "minecraft:note_block"],
     "remote_dial": ["create:andesite_casing", PM, "minecraft:glass_pane", "create:redstone_link"],
+    "rate_meter": ["create:andesite_casing", AM, "minecraft:glass_pane", "create:belt_connector"],
+    "item_totalizer": ["create:andesite_casing", PM, "minecraft:glass_pane", "create:content_observer"],
+    "idle_monitor": ["create:andesite_casing", AM, "minecraft:clock", "minecraft:redstone_torch"],
+    "jam_detector": ["create:andesite_casing", AM, "minecraft:observer", "minecraft:redstone_lamp"],
+    "fluid_totalizer": ["create:andesite_casing", PM, "create:fluid_pipe", "minecraft:glass_pane"],
+    "batching_valve": ["create:andesite_casing", PM, "create:fluid_valve", "minecraft:redstone"],
 }
 
 
@@ -148,13 +154,18 @@ RECIPES = {
 
 def panel_face(name):
     img = casing()
-    if name in ("peak_hold_dial", "remote_dial"):
+    if name in ("peak_hold_dial", "remote_dial", "rate_meter", "idle_monitor", "jam_detector"):
         return face("dial", PANELS[name])
     if name == "instrument_panel":
         for cx in (0, 8):
             for cy in (0, 8):
                 rect(img, cx, cy, cx + 8, cy + 8, RIM)
                 rect(img, cx + 1, cy + 1, cx + 7, cy + 7, CREAM)
+    elif name == "item_totalizer":
+        rect(img, 1, 4, 15, 12, RIM)
+        rect(img, 2, 5, 14, 11, WINDOW)
+        for x in (0, 1, 14, 15):
+            img.putpixel((x, 15), PANELS[name])
     elif name == "annunciator":
         rect(img, 0, 0, 16, 16, RIM)
         for column in (0, 1):
@@ -217,12 +228,47 @@ PANELS = {
     "big_digit_display": (0x3A, 0x9A, 0x4A, 255),
     "annunciator": (0xD6, 0x8A, 0x20, 255),
     "remote_dial": (0x8A, 0x4A, 0xB0, 255),
+    "rate_meter": (0x3A, 0x9A, 0x4A, 255),
+    "item_totalizer": (0xC8, 0xA8, 0x30, 255),
+    "idle_monitor": (0x2F, 0x7A, 0xC8, 255),
+    "jam_detector": (0xD6, 0x8A, 0x20, 255),
 }
+
+# Flow gates (chat 3): id -> accent colour
+GATES = {"fluid_totalizer": (0x2F, 0x7A, 0xC8, 255), "batching_valve": (0xB4, 0x2A, 0x20, 255)}
+
+# blockstate rotation of a model whose front (the output) faces north
+ROTATIONS = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
+
+
+def port(colour):
+    img = casing()
+    disc(img, 8, 8, 5.4, RIM)
+    disc(img, 8, 8, 4.2, colour)
+    disc(img, 8, 8, 2.4, (0x14, 0x12, 0x10, 255))
+    return img
+
+
+def make_gate_art():
+    g.save_texture("block/measuring/flow_in", port((0x9A, 0x94, 0x86, 255)))
+    for name, accent in GATES.items():
+        g.save_texture("block/measuring/" + name, face("counter", accent))
+        g.save_texture("block/measuring/" + name + "_out", port(accent))
+        faces = {side: {"texture": "#face", "cullface": side} for side in ("east", "west", "up", "down")}
+        faces["north"] = {"texture": "#out", "cullface": "north"}
+        faces["south"] = {"texture": "#in", "cullface": "south"}
+        g.write_model("block/measuring/" + name, {
+            "parent": "minecraft:block/block",
+            "textures": {"particle": T + "flow_in", "face": T + name, "out": T + name + "_out", "in": T + "flow_in"},
+            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces}]})
+        g.write_json(g.ASSETS / ("blockstates/%s.json" % name), {"variants": {
+            "facing=%s" % side: {"model": T + name, **turn} for side, turn in ROTATIONS.items()}})
+        g.block_item(name, T + name)
 
 
 def make_data():
     g.shapeless("crafting/measuring/calibration_key", RECIPES["calibration_key"], "calibration_key")
-    for name in [*INSTRUMENTS, *PANELS]:
+    for name in [*INSTRUMENTS, *PANELS, *GATES]:
         g.loot(name)
         g.shapeless("crafting/measuring/" + name, RECIPES[name], name, 2 if name == "big_digit_display" else 1)
         g.write_json(g.DATA / ("advancement/kinetic/%s.json" % name), {
@@ -236,7 +282,7 @@ def make_data():
                 "condition": "minecraft:any_of",
                 "terms": [{"condition": "minecraft:block_state_property", "block": g.ref(name)}]}]}}},
             "requirements": [["got_it"]]})
-    g.tag("minecraft:block/mineable/pickaxe", [*INSTRUMENTS, *PANELS])
+    g.tag("minecraft:block/mineable/pickaxe", [*INSTRUMENTS, *PANELS, *GATES])
 
 
 NAMES = {
@@ -262,6 +308,18 @@ NAMES = {
                     "Its lamp lights, beeps and blinks until you click the panel."),
     "remote_dial": ("Remote Dial", "A _wireless copy_ of another instrument.", "Calibration Key on it",
                     "Shows the picked-up source, with its comparator output."),
+    "rate_meter": ("Rate Meter", "_Items per minute_ on the block behind it.", "Empty-hand clicking it",
+                   "Steps the full scale of the dial; sneaking clears the count."),
+    "item_totalizer": ("Item Totalizer", "_Lifetime counts_ of what passes, by item.", "Sneak-clicking it",
+                       "Clears the counts. Goggles list the biggest."),
+    "idle_monitor": ("Idle Monitor", "Signals when a _machine sits idle_.", "Empty-hand clicking it",
+                     "Steps the time it must be idle for."),
+    "jam_detector": ("Jam Detector", "Signals when an _item is stuck_.", "Empty-hand clicking it",
+                     "Steps the time an item may sit still."),
+    "fluid_totalizer": ("Fluid Totalizer", "Counts _every millibucket_ passing through.", "Back in, front out",
+                        "Sneak-click it with an empty hand to clear the total."),
+    "batching_valve": ("Batching Valve", "Passes a _set amount_, then _shuts_.", "A redstone pulse",
+                       "Starts the next batch, like an empty-hand click."),
 }
 
 ADVANCEMENTS = {
@@ -276,6 +334,12 @@ ADVANCEMENTS = {
     "big_digit_display": ("Writ Large", "Place a Big Digit Display"),
     "annunciator": ("All Lamps Green", "Place an Annunciator"),
     "remote_dial": ("Action at a Distance", "Place a Remote Dial"),
+    "rate_meter": ("Keeping Pace", "Place a Rate Meter"),
+    "item_totalizer": ("Stock Take", "Place an Item Totalizer"),
+    "idle_monitor": ("No Slacking", "Place an Idle Monitor"),
+    "jam_detector": ("Stuck Fast", "Place a Jam Detector"),
+    "fluid_totalizer": ("Every Drop", "Place a Fluid Totalizer"),
+    "batching_valve": ("Measured Pour", "Place a Batching Valve"),
 }
 
 JEI = {
@@ -311,6 +375,26 @@ JEI = {
                    "comparator counts them.",
     "remote_dial": "Copies one linked source: its needle or digits, comparator and redstone signal, at any distance in "
                    "the same dimension while the source is loaded.",
+    "rate_meter": "Mounted on a belt, depot, chute, chest or machine, it shows the items per minute over the last 60 "
+                  "seconds: items leaving a belt or depot, items arriving in an inventory. An empty hand steps the dial's "
+                  "full scale (60, 120, 600, 1200 or 3600), sneaking clears it. A comparator reads the needle.",
+    "item_totalizer": "Counts, by item, what leaves the belt or depot behind it or arrives in the inventory behind it. "
+                      "The face shows the total; goggles and a Display Link list the 5 biggest. It keeps up to 64 kinds. "
+                      "Sneak-click it with an empty hand to clear. The comparator rises one level each time the total "
+                      "doubles.",
+    "idle_monitor": "Gives a redstone signal when the block behind it has stood still, or its items and fluids have not "
+                    "changed, for the set time: 10, 30, 60, 120 or 300 seconds (30 to begin with, an empty hand steps "
+                    "it). A comparator reads the progress, 15 when idle.",
+    "jam_detector": "Gives a redstone signal when the same item sits on the belt segment or depot behind it, or an "
+                    "inventory stays full and unchanged, for the set time: 5, 10, 20, 30 or 60 seconds (10 to begin "
+                    "with, an empty hand steps it). A comparator reads the progress, 15 when jammed.",
+    "fluid_totalizer": "Sits in a fluid line: pipes or pumps fill its back, and it pushes into the tank in front or a "
+                       "pump pulls from there (it does not push into a pipe by itself). It counts every mB let in. "
+                       "Sneak-click it with an empty hand to clear. The comparator rises one level each time the total "
+                       "doubles, starting at 1 bucket.",
+    "batching_valve": "Fills like the Fluid Totalizer but lets in exactly one batch, then shuts. Set the batch on a side "
+                      "face in steps of 250 mB, up to 64,000 mB (1,000 to begin with). A redstone pulse or an empty hand "
+                      "starts the next batch. A comparator reads the progress, 15 once the batch is through.",
 }
 
 TEXT = {
@@ -324,6 +408,11 @@ TEXT = {
     "never": "No trip recorded",
 }
 
+GATE_TEXT = {
+    "batch": "Batch size", "total": "Total: %1$s mB", "through": "Batch: %1$s of %2$s mB",
+    "shut": "Shut: pulse to start the next", "open": "Open",
+}
+
 PANEL_TEXT = {
     "unlinked": "Not linked. Use a Calibration Key.", "offline": "Offline", "alarm": "ALARM", "ok": "ok",
     "signal": "Signal: %1$s", "now": "Now: %1$s", "low": "Lowest: %1$s", "high": "Highest: %1$s",
@@ -331,12 +420,15 @@ PANEL_TEXT = {
     "key.invalid": "That source cannot be linked here", "key.holding": "Holding source at %1$s %2$s %3$s",
     "screen.title": "Calibrate slot %1$s", "screen.label": "Label (blank: block name)",
     "screen.range": "Dial ends: low and high (blank: as is)", "screen.unit": "Unit", "screen.done": "Done",
-    "screen.unlink": "Unlink",
+    "screen.unlink": "Unlink", "rate": "Rate: %1$s items/min", "rate_scale": "Full scale: %1$s",
+    "total": "Total: %1$s", "more_kinds": "and %1$s more kinds", "nothing": "Nothing to watch behind it",
+    "limit": "Limit: %1$s s", "idle": "IDLE for %1$s s", "quiet": "Quiet for %1$s s",
+    "jammed": "JAMMED for %1$s s", "waiting": "Unchanged for %1$s s",
 }
 
 
 def make_lang():
-    entries = {"createevenmorerecipes.display_source.instrument": "Kinetic Instrument"}
+    entries = {"createevenmorerecipes.display_source.instrument": "Instrument"}
     for name, (title, summary, condition, behaviour) in NAMES.items():
         key = "block.createevenmorerecipes." + name
         entries[key] = title
@@ -350,11 +442,14 @@ def make_lang():
         entries["createevenmorerecipes.panel." + key] = text
     for key, text in TEXT.items():
         entries["createevenmorerecipes.instrument." + key] = text
+    for key, text in GATE_TEXT.items():
+        entries["createevenmorerecipes.flow_gate." + key] = text
     g.lang(entries)
 
 
 if __name__ == "__main__":
     make_art()
     make_panel_art()
+    make_gate_art()
     make_data()
     make_lang()
