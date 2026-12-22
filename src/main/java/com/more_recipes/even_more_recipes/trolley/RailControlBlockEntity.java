@@ -232,7 +232,8 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
             case MERGE -> {
                 Direction side = entrySide(item);
                 if (holding() > 0 || now - lastPass < Trolleys.HEADWAY
-                    || (side != null && side == mergeLast && now - lastPass < Trolleys.MERGE_WAIT)) {
+                    || (TrolleyItem.priorityOf(item.stack) == 0 && side != null && side == mergeLast
+                        && now - lastPass < Trolleys.MERGE_WAIT)) {
                     waiting.put(item, new Waiting(side, now));
                     hold(item);
                     light(true);
@@ -252,7 +253,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                     sendData();
                 }
             }
-            case MONITOR -> {}
+            case MONITOR, DISPATCH -> {}
             case WEAR -> {
                 TrolleyCondition condition = TrolleyCondition.of(item.stack);
                 boolean wearing = TrolleyCondition.wearOn(level);
@@ -304,7 +305,8 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
             if (now - lastPass < Trolleys.HEADWAY)
                 return false;
             Waiting wait = waiting.get(item);
-            if (wait != null && wait.side() != null && wait.side() == mergeLast && now - wait.since() < Trolleys.MERGE_WAIT)
+            if (TrolleyItem.priorityOf(item.stack) == 0 && wait != null && wait.side() != null && wait.side() == mergeLast
+                && now - wait.since() < Trolleys.MERGE_WAIT)
                 return false;
             waiting.remove(item);
             passMerge(item, wait == null ? null : wait.side(), now);
@@ -326,6 +328,9 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         } else if (kind() == ControlKind.MONITOR) {
             if (level.getGameTime() % Trolleys.MONITOR_REFRESH == 0)
                 refreshMonitor();
+        } else if (kind() == ControlKind.DISPATCH) {
+            if (level.getGameTime() % Trolleys.MONITOR_REFRESH == 0)
+                refreshDispatch();
         } else if (pulseUntil != 0 && level.getGameTime() >= pulseUntil) {
             pulseUntil = 0;
             light(false);
@@ -354,6 +359,51 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         sendData();
     }
 
+    /** Dispatch Monitor comparator: the number of unmet requests (capped at 15). */
+    public int dispatchSignal() {
+        return Math.min(15, Math.max(0, flight));
+    }
+
+    /**
+     * Dispatch Monitor: reads the line's Dispatch Controller (found once and remembered; the line's cached part list is
+     * walked again only when it is gone). The counters are reused: {@code flight} = unmet requests (-1 = no controller),
+     * {@code maxFlight} = trolleys parked, {@code rate} = dispatches per minute.
+     */
+    private void refreshDispatch() {
+        PneumaticNetwork network = network();
+        DispatchControllerBlockEntity controller = controller(network);
+        int pending = controller == null ? -1 : controller.pending();
+        int parked = controller == null ? 0 : controller.parked();
+        int sent = controller == null ? 0 : controller.sentPerMinute();
+        if (pending == flight && parked == maxFlight && sent == rate)
+            return;
+        int before = dispatchSignal();
+        flight = pending;
+        maxFlight = parked;
+        rate = sent;
+        if (dispatchSignal() != before)
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        setChanged();
+        sendData();
+    }
+
+    private BlockPos controllerPos;
+
+    private DispatchControllerBlockEntity controller(PneumaticNetwork network) {
+        if (controllerPos != null && network.partPositions().contains(controllerPos.asLong())
+            && level.getBlockEntity(controllerPos) instanceof DispatchControllerBlockEntity found)
+            return found;
+        controllerPos = null;
+        for (long key : network.partPositions()) {
+            BlockPos pos = BlockPos.of(key);
+            if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof DispatchControllerBlockEntity found) {
+                controllerPos = pos;
+                return found;
+            }
+        }
+        return null;
+    }
+
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
@@ -367,7 +417,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
             tag.putString("LastFluid", lastFluid);
             tag.putInt("LastMb", lastMb);
         }
-        if (kind() == ControlKind.MONITOR) {
+        if (kind() == ControlKind.MONITOR || kind() == ControlKind.DISPATCH) {
             tag.putInt("Flight", flight);
             tag.putInt("MaxFlight", maxFlight);
             tag.putInt("Rate", rate);
@@ -386,7 +436,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         lastFluid = tag.getString("LastFluid");
         lastMb = tag.getInt("LastMb");
         flight = tag.getInt("Flight");
-        maxFlight = Math.max(1, tag.getInt("MaxFlight"));
+        maxFlight = kind() == ControlKind.DISPATCH ? tag.getInt("MaxFlight") : Math.max(1, tag.getInt("MaxFlight"));
         rate = tag.getInt("Rate");
     }
 
@@ -420,6 +470,19 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 flight, maxFlight)).withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.monitor.rate",
                 rate)).withStyle(ChatFormatting.GRAY));
+        }
+        if (kind() == ControlKind.DISPATCH) {
+            if (flight < 0) {
+                tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.dispatch.none"))
+                    .withStyle(ChatFormatting.RED));
+            } else {
+                tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.dispatch.pending", flight))
+                    .withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.dispatch.parked", maxFlight))
+                    .withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.dispatch.rate", rate))
+                    .withStyle(ChatFormatting.GRAY));
+            }
         }
         if (kind() == ControlKind.CARGO) {
             tooltip.add(Component.literal("    ").append(hasFilter()
