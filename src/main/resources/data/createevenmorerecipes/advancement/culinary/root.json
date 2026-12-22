@@ -135,6 +135,16 @@
           }
         ]
       }
+    },
+    "cardamom_cuttings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:cardamom_cuttings"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -150,7 +160,8 @@
       "vanilla_cuttings",
       "peppercorns",
       "tea_cuttings",
-      "grape_cuttings"
+      "grape_cuttings",
+      "cardamom_cuttings"
     ]
   ]
 }

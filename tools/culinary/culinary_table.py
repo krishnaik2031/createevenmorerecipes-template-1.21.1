@@ -34,6 +34,7 @@ PERENNIALS = [
     # id, cuttings, produce, edible
     ("tea_bush", "tea_cuttings", "tea_leaves", False),
     ("grape_trellis", "grape_cuttings", "grapes", True),
+    ("cardamom_bush", "cardamom_cuttings", "cardamom", False),
 ]
 
 # id, colour of the spice, how the player gets it (lang tooltip)
@@ -252,6 +253,14 @@ STATION_RECIPE_TYPES.update(BAKERY_STATION_RECIPE_TYPES)
 ALL_DISHES = DISHES + LARDER_DISHES + BAKERY_DISHES + PASTRY_DISHES + SHOWPIECE_DISHES + CHOC_DISHES
 ALL_INGREDIENTS = INGREDIENTS + LARDER_INGREDIENTS + DRINK_INGREDIENTS + BAKERY_INGREDIENTS + PASTRY_INGREDIENTS + SHOWPIECE_INGREDIENTS
 ALL_STATIONS = STATIONS + LARDER_STATIONS + DRINK_STATIONS + BAKERY_STATIONS + PASTRY_STATIONS + CHOC_STATIONS
+
+# ---- Gulab jamun: the table is culinary_mithai_table.py ----
+from culinary_mithai_table import MITHAI_DISHES, MITHAI_INGREDIENTS, MITHAI_STATIONS  # noqa: E402
+
+STATION_RECIPE_TYPES["syrup_vat"] = "syrup_soaking"
+ALL_DISHES += MITHAI_DISHES
+ALL_INGREDIENTS += MITHAI_INGREDIENTS
+ALL_STATIONS += MITHAI_STATIONS
 
 # ---- Culinary II: the table is tools/culinary2/culinary2_table.py (one hook; its crops, bushes and spices have their own lists there) ----
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary2"))

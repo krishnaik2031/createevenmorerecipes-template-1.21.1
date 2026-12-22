@@ -173,6 +173,8 @@
     "createevenmorerecipes:olive_oil",
     "createevenmorerecipes:flowing_olive_oil",
     "createevenmorerecipes:sesame_oil",
-    "createevenmorerecipes:flowing_sesame_oil"
+    "createevenmorerecipes:flowing_sesame_oil",
+    "createevenmorerecipes:gulab_syrup",
+    "createevenmorerecipes:flowing_gulab_syrup"
   ]
 }

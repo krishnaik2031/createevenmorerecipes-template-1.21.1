@@ -41,6 +41,7 @@ TWINS = {
     # Bakery chat 5: the six Bakery machines (none is heated: all Bronze)
     "decorating_station": "bronze", "pastry_sheeter": "bronze", "glazing_rack": "bronze", "sourdough_crock": "bronze",
     "cooling_rack": "bronze", "chocolate_fountain": "bronze",
+    "syrup_vat": "steel",
 }
 COLD = {"ice_cream_churn"}
 FACES = ("front", "side", "top")
@@ -137,7 +138,7 @@ def lang(rows):
         "A Compressed twin of a kitchen machine (the Brick Oven, Deep Fryer, Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, "
         "Coffee Roaster and the thirteen Culinary II stations: Cold Press, Culturing Crock, Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok "
         "Station, Soup Pot, Griddle, Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station and Steamer, and the six Bakery machines: "
-        "Decorating Station, Pastry Sheeter, Glazing Rack, Sourdough Crock, Cooling Rack and Chocolate Fountain): the plain machine with a "
+        "Decorating Station, Pastry Sheeter, Glazing Rack, Sourdough Crock, Cooling Rack and Chocolate Fountain, plus the Syrup Vat): the plain machine with a "
         "Thermal Mechanism and four Sheet Blocks (Bronze or Steel, as the machine's tooltip says). It works at 2x speed, finishes up to 16 "
         "runs per cycle, has 2x the output slots and 8x the tanks, for 8x the stress. The recipes, heat and Cold Plate are the plain "
         "machine's. It upgrades again to a Supercompressed twin (Titanium or Blazesteel Sheet Blocks).")

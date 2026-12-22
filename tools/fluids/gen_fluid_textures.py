@@ -85,6 +85,12 @@ from culinary_drinks_table import FLUIDS as CULINARY_FLUIDS  # noqa: E402
 for _f in CULINARY_FLUIDS:
     FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
 
+# Gulab Syrup (tools/culinary/culinary_mithai_table.py)
+from culinary_mithai_table import MITHAI_FLUIDS  # noqa: E402
+
+for _f in MITHAI_FLUIDS:
+    FLUIDS.append((_f[0], _f[1], tuple(int(_f[2][i:i + 2], 16) for i in (0, 2, 4)), "P" in _f[3].split(",")))
+
 # Bakery frosting fluids (tools/culinary/culinary_bakery_table.py)
 from culinary_bakery_table import FLUIDS as BAKERY_FLUIDS  # noqa: E402
 
