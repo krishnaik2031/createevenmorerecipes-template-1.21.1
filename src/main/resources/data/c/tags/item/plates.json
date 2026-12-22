@@ -28,6 +28,11 @@
     "#c:plates/calloy",
     "#c:plates/carbon_steel",
     "#c:plates/fortified_steel",
-    "#c:plates/cryosteel"
+    "#c:plates/cryosteel",
+    "#c:plates/electrical_steel",
+    "#c:plates/weathering_steel",
+    "#c:plates/armour_steel",
+    "#c:plates/white_iron",
+    "#c:plates/silal"
   ]
 }

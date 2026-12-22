@@ -5,6 +5,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import com.more_recipes.even_more_recipes.culinary.chocolate.MoulderBlockEntity;
 import com.more_recipes.even_more_recipes.culinary.kitchen.HeatedStationBlockEntity;
 import com.more_recipes.even_more_recipes.culinary.kitchen.Station;
 import com.more_recipes.even_more_recipes.culinary.kitchen.StationBlockEntity;
@@ -40,7 +41,9 @@ public final class CulinaryTwins {
         Station.DECORATING_STATION, Station.PASTRY_SHEETER, Station.GLAZING_RACK, Station.SOURDOUGH_CROCK, Station.COOLING_RACK,
         Station.CHOCOLATE_FOUNTAIN,
         // gulab jamun
-        Station.SYRUP_VAT);
+        Station.SYRUP_VAT,
+        // Dessert Expansion chat 1: bean to bar
+        Station.COCOA_CONCHE, Station.TEMPERING_TABLE, Station.CHOCOLATE_MOULDER);
 
     private static final Map<Station, Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> TWINS =
         new EnumMap<>(Station.class);
@@ -51,6 +54,9 @@ public final class CulinaryTwins {
             if (station == Station.ICE_CREAM_CHURN)
                 TWINS.put(station, build(id, station, ChilledStationBlockEntity.class,
                     (type, pos, state) -> new ChilledStationBlockEntity(type, pos, state, station, true)));
+            else if (station == Station.CHOCOLATE_MOULDER)
+                TWINS.put(station, build(id, station, MoulderBlockEntity.class,
+                    (type, pos, state) -> new MoulderBlockEntity(type, pos, state, station, true)));
             else if (station.heated)
                 TWINS.put(station, build(id, station, HeatedStationBlockEntity.class,
                     (type, pos, state) -> new HeatedStationBlockEntity(type, pos, state, station, true)));

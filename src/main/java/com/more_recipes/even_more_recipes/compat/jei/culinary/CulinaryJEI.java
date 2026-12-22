@@ -36,6 +36,10 @@ import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachine
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderFoods;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderRecipes;
+import com.more_recipes.even_more_recipes.culinary.chocolate.Chocolate;
+import com.more_recipes.even_more_recipes.culinary.chocolate.ConchingRecipe;
+import com.more_recipes.even_more_recipes.culinary.chocolate.ChocolateTemperingRecipe;
+import com.more_recipes.even_more_recipes.culinary.chocolate.MouldingRecipe;
 import com.more_recipes.even_more_recipes.culinary.mithai.Mithai;
 import com.more_recipes.even_more_recipes.culinary.mithai.MithaiFoods;
 import com.more_recipes.even_more_recipes.culinary.mithai.SyrupSoakingRecipe;
@@ -90,6 +94,15 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(SyrupSoakingRecipe.class, Mithai.SYRUP_SOAKING, "syrup_soaking",
             Mithai.SYRUP_VAT.block(), Mithai.SYRUP_VAT::stack, true,
             twin(Station.SYRUP_VAT), supertwin(Station.SYRUP_VAT)));
+        categories.add(KitchenCategory.station(ConchingRecipe.class, Chocolate.CONCHING, "conching",
+            Chocolate.CONCHE.block(), Chocolate.CONCHE::stack, false,
+            twin(Station.COCOA_CONCHE), supertwin(Station.COCOA_CONCHE)));
+        categories.add(KitchenCategory.station(ChocolateTemperingRecipe.class, Chocolate.TEMPERING, "chocolate_tempering",
+            Chocolate.TEMPERING_TABLE.block(), Chocolate.TEMPERING_TABLE::stack, true,
+            twin(Station.TEMPERING_TABLE), supertwin(Station.TEMPERING_TABLE)));
+        categories.add(KitchenCategory.station(MouldingRecipe.class, Chocolate.MOULDING, "chocolate_moulding",
+            Chocolate.MOULDER.block(), Chocolate.MOULDER::stack, false,
+            twin(Station.CHOCOLATE_MOULDER), supertwin(Station.CHOCOLATE_MOULDER)));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
             Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
             twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
@@ -211,6 +224,10 @@ public final class CulinaryJEI {
         info(registration, Mithai.BOWL_ITEM.toStack(), "gulab_jamun_bowl");
         for (ItemStack stack : MithaiFoods.tabItems())
             info(registration, stack, "mithai");
+        for (var machine : Chocolate.machines())
+            info(registration, machine.stack(), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(machine.block().get()).getPath());
+        for (ItemStack stack : Chocolate.tabItems().subList(Chocolate.machines().size(), Chocolate.tabItems().size()))
+            info(registration, stack, "bean_to_bar");
         info(registration, Drinks.TEA_PRESS.stack(), "tea_press");
         info(registration, Drinks.WITHERING_RACK.stack(), "withering_rack");
         info(registration, Drinks.COFFEE_ROASTER.stack(), "coffee_roaster");

@@ -206,6 +206,12 @@
     "createevenmorerecipes:mortared_bricks_slab",
     "createevenmorerecipes:mortared_stone_slab",
     "createevenmorerecipes:riveted_plate_slab",
-    "createevenmorerecipes:boiler_plate_slab"
+    "createevenmorerecipes:boiler_plate_slab",
+    "createevenmorerecipes:stainless_steel_plating_slab",
+    "createevenmorerecipes:electrical_steel_plating_slab",
+    "createevenmorerecipes:weathering_steel_plating_slab",
+    "createevenmorerecipes:armour_steel_plating_slab",
+    "createevenmorerecipes:white_iron_plating_slab",
+    "createevenmorerecipes:silal_plating_slab"
   ]
 }

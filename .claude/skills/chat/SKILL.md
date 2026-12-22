@@ -7,7 +7,7 @@ Argument: `<plan> [N]` (e.g. `logistics-2 5`). No plan: take the one in `MEMORY.
 
 ## 1. Orient (batch in one message)
 
-- Read `memory/<plan>-plan.md` and its `MEMORY.md` line: the chat's features, the user decisions, the VERIFY items, the model + effort suggested. Rename this chat `<chat_topic>Execute` using the plan memory's `chat_topic` frontmatter field (never derive it from the plan file name); if the field is missing, ask the user and add it.
+- `python3 tools/plan_section.py <plan> [N]` (never `cat` or Read the whole plan or as-built file; add `--built M ...` for the as-built notes of the chats this one builds on) and the plan's `MEMORY.md` line: the chat's features, the user decisions, the VERIFY items, the model + effort suggested. Rename this chat `<chat_topic>Execute` using the plan memory's `chat_topic` frontmatter field (never derive it from the plan file name); if the field is missing, ask the user and add it.
 - `git log --oneline -n 8; git status --short | head; git worktree list; grep -n '^mod_version' gradle.properties`. All earlier chats of the plan must be merged into `main`; if not, stop and say which one is missing. If you are already in the chat's worktree or branch, do not create another.
 - Never `cat` a whole guide or Java file (a guide is 4k+ tokens): `guide_section.py` for guide sections, `java_outline.py` plus a line range for Java.
 - `python3 tools/ctx.py <block / system names of this chat> --head <guide>` and `guide_section.py` for the sections it needs; the system's guide `guide/systems/<name>.md` holds what earlier chats built (reuse their base classes, generators and patterns; do not redo them).

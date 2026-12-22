@@ -188,6 +188,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FabricationJEI.addCategories(categories);
         HardwareJEI.addCategories(categories);
         UtilityAlloysJEI.addCategories(categories);
+        SteelVariantsJEI.addCategories(categories);
         LubricationJEI.addCategories(categories);
         // Foundry F7: Bessemer Converter
         categories.add(ConvertingCategory.create());
@@ -250,6 +251,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FabricationJEI.registerRecipes(registration);
         HardwareJEI.registerRecipes(registration);
         UtilityAlloysJEI.registerRecipes(registration);
+        SteelVariantsJEI.registerRecipes(registration);
         LubricationJEI.registerRecipes(registration);
         MaintenanceJEI.registerRecipes(registration);
         RevolutionJEI.registerRecipes(registration);
@@ -293,6 +295,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         FabricationJEI.registerCatalysts(registration);
         HardwareJEI.registerCatalysts(registration);
         UtilityAlloysJEI.registerCatalysts(registration);
+        SteelVariantsJEI.registerCatalysts(registration);
         QuartzJEI.registerCatalysts(registration);
         GemworksJEI.registerCatalysts(registration);
         FluidExpansionJEI.registerCatalysts(registration);

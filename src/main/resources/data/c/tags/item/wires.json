@@ -21,6 +21,11 @@
     "#c:wires/stainless_steel",
     "#c:wires/carbon_steel",
     "#c:wires/fortified_steel",
-    "#c:wires/cryosteel"
+    "#c:wires/cryosteel",
+    "#c:wires/electrical_steel",
+    "#c:wires/weathering_steel",
+    "#c:wires/armour_steel",
+    "#c:wires/white_iron",
+    "#c:wires/silal"
   ]
 }
