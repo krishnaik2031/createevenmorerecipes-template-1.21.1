@@ -358,6 +358,7 @@ public class SmokeGameTests {
      */
     private static final Set<String> HIDDEN_FROM_TABS = Set.of(
         "cluster_bomblet",  // the payload a Cluster Rocket scatters; spawned by the rocket, not a player item
+        "mesh_frame",       // left by a broken mesh, carrying which one; never exists blank
         "cargo_crate",      // a filled crate carrying its contents, made by the Cargo network, never crafted empty
         "freight_container", "pallet"); // the same for freight: made by the Container Packager and Pallet Wrapper
 
