@@ -56,4 +56,4 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 
 **Faster checks (v1.0.231, tooling):** check_generated runs all generators at once in a write sandbox, fast checks share one tree read (`guide/testing.md`, plan and numbers in `archive/faster-checks-plan.md`).
 
-**Measuring Blocks (v1.0.287-v1.0.302, 5 chats, 30 features):** `measuring/` (`guide/systems/instruments.md`, plan in `archive/measuring-blocks-plan.md`): kinetic instruments, wall panels + Calibration Key, item sensors + flow gates, world sensors, extras + Surveyor's Tablet + decor set. Never seen in game: everything visual and the Ponder scenes.
+**Measuring Blocks (v1.0.287-v1.0.303, 5 chats, 30 features):** `measuring/` (`guide/systems/instruments.md`, plan in `archive/measuring-blocks-plan.md`): kinetic instruments, wall panels + Calibration Key, item sensors + flow gates, world sensors, extras + Surveyor's Tablet + decor set. Never seen in game: everything visual and the Ponder scenes.
