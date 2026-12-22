@@ -74,10 +74,12 @@ public final class Trolleys {
     /** Hyper Trolley: slots and speed factor (5 x 1.6 = 8 on a Cryosteel rail, the engine's top speed; Cryosteel rail only). */
     public static final int HYPER_SLOTS = 2;
     public static final float HYPER_FACTOR = 1.6f;
-    /** Trolley Bearing: added to the trolley's speed factor. */
+    /** Trolley Bearing: added to the trolley's speed factor per tier (Bearing II twice, III three times). */
     public static final float BEARING_BONUS = 0.25f;
-    /** Trolley Rack: cargo slots added. */
+    /** Trolley Rack: cargo slots added per tier (Rack II twice, III three times). */
     public static final int RACK_SLOTS = 3;
+    /** Self-Drive Motor: blocks per tick a trolley drives itself at (a Drive Wheel at 32 RPM); a faster Drive Wheel still wins. */
+    public static final float MOTOR_SPEED = 0.5f;
 
     /** Tanker Trolleys: tank size in mB (Bronze rail; Titanium rail; Steel rail, hot and cold fluids). */
     public static final int TANKER_CAPACITY = 4000;
@@ -182,6 +184,9 @@ public final class Trolleys {
     public static final DeferredBlock<FluidStationBlock> ADDRESSED_FLUID_STATION = BLOCKS.registerBlock("addressed_fluid_station",
         props -> new FluidStationBlock(props, true), props(MapColor.COLOR_ORANGE, SoundType.COPPER));
 
+    public static final DeferredBlock<UpgradeBenchBlock> UPGRADE_BENCH = BLOCKS.registerBlock("upgrade_bench", UpgradeBenchBlock::new,
+        props(MapColor.COLOR_PURPLE, SoundType.COPPER));
+
     public static final DeferredBlock<WaypointPostBlock> WAYPOINT =
         BLOCKS.registerBlock("waypoint_post", WaypointPostBlock::new, props(MapColor.COLOR_RED, SoundType.COPPER));
     public static final DeferredBlock<TimetableDepotBlock> TIMETABLE =
@@ -242,6 +247,7 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> DOCK_ITEM = ITEMS.registerSimpleBlockItem(DOCK);
     public static final DeferredItem<BlockItem> FLUID_STATION_ITEM = ITEMS.registerSimpleBlockItem(FLUID_STATION);
     public static final DeferredItem<BlockItem> ADDRESSED_FLUID_STATION_ITEM = ITEMS.registerSimpleBlockItem(ADDRESSED_FLUID_STATION);
+    public static final DeferredItem<BlockItem> UPGRADE_BENCH_ITEM = ITEMS.registerSimpleBlockItem(UPGRADE_BENCH);
     public static final DeferredItem<RouteCardItem> ROUTE_CARD = ITEMS.registerItem("route_card", RouteCardItem::new);
     public static final DeferredItem<TrolleyItem> TROLLEY =
         ITEMS.registerItem("trolley", props -> new TrolleyItem(props, FRONTIER_SLOTS));
@@ -269,11 +275,36 @@ public final class Trolleys {
     public static final DeferredItem<TrolleyUpgradeItem> LOCK_UPGRADE = ITEMS.registerItem("trolley_lock",
         props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.LOCK));
 
+    public static final DeferredItem<TrolleyUpgradeItem> BEARING_II_UPGRADE = ITEMS.registerItem("trolley_bearing_ii",
+        props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.BEARING_II));
+    public static final DeferredItem<TrolleyUpgradeItem> BEARING_III_UPGRADE = ITEMS.registerItem("trolley_bearing_iii",
+        props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.BEARING_III));
+    public static final DeferredItem<TrolleyUpgradeItem> RACK_II_UPGRADE = ITEMS.registerItem("trolley_rack_ii",
+        props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.RACK_II));
+    public static final DeferredItem<TrolleyUpgradeItem> RACK_III_UPGRADE = ITEMS.registerItem("trolley_rack_iii",
+        props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.RACK_III));
+    public static final DeferredItem<TrolleyUpgradeItem> PLATE_UPGRADE = ITEMS.registerItem("trolley_address_plate",
+        props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.ADDRESS_PLATE));
+    public static final DeferredItem<CargoFilterItem> FILTER_UPGRADE = ITEMS.registerItem("trolley_cargo_filter", CargoFilterItem::new);
+    public static final DeferredItem<TrolleyUpgradeItem> MOTOR_UPGRADE = ITEMS.registerItem("self_drive_motor",
+        props -> new TrolleyUpgradeItem(props, TrolleyUpgrade.SELF_DRIVE));
+    public static final DeferredItem<UpgradeTemplateItem> UPGRADE_TEMPLATE = ITEMS.registerItem("upgrade_template", UpgradeTemplateItem::new);
+
     /** The upgrades a trolley carries: a bit mask of {@link TrolleyUpgrade#bit()}. */
     public static final DeferredRegister.DataComponents COMPONENTS =
         DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> UPGRADES =
         COMPONENTS.registerComponentType("trolley_upgrades", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** The address of a trolley's Address Plate. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> PLATE =
+        COMPONENTS.registerComponentType("trolley_plate", b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+    /** The filter of a Cargo Filter upgrade, on the item and on the trolley that has it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CargoFilter>> FILTER =
+        COMPONENTS.registerComponentType("trolley_filter", b -> b.persistent(CargoFilter.CODEC).networkSynchronized(CargoFilter.STREAM_CODEC));
+    /** The upgrades an Upgrade Template remembers. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<UpgradeSetup>> SETUP =
+        COMPONENTS.registerComponentType("trolley_setup", b -> b.persistent(UpgradeSetup.CODEC).networkSynchronized(UpgradeSetup.STREAM_CODEC));
 
     /** The fluid a Tanker Trolley carries (also its fluid-handler item capability's storage). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> TANK =
@@ -337,6 +368,9 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FilteredStationBlockEntity>> FILTERED_BE =
         BLOCK_ENTITY_TYPES.register("filtered_station", () -> BlockEntityType.Builder.of(
             (pos, state) -> new FilteredStationBlockEntity(Trolleys.FILTERED_BE.get(), pos, state), FILTERED.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<UpgradeBenchBlockEntity>> UPGRADE_BENCH_BE =
+        BLOCK_ENTITY_TYPES.register("upgrade_bench", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new UpgradeBenchBlockEntity(Trolleys.UPGRADE_BENCH_BE.get(), pos, state), UPGRADE_BENCH.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TierStationBlockEntity>> TIER_STATION_BE =
         BLOCK_ENTITY_TYPES.register("tier_loading_station", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TierStationBlockEntity(Trolleys.TIER_STATION_BE.get(), pos, state), BRONZE_STATION.get(),
@@ -380,26 +414,49 @@ public final class Trolleys {
         DisplaySource.BY_BLOCK.add(STATION.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ADDRESSED.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_STOP.get(), DISPLAY_SOURCE.get());
-        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, FLUID_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK,
+        for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, FLUID_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK, UPGRADE_BENCH,
             FLUID_STATION, ADDRESSED_FLUID_STATION))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
-            FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK, FLUID_STATION, ADDRESSED_FLUID_STATION))
+            FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK, UPGRADE_BENCH, FLUID_STATION, ADDRESSED_FLUID_STATION))
             DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
+        NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onTaken);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(RAIL_ITEM, SWITCH_ITEM, DEPOT_ITEM, STATION_ITEM, WHEEL_ITEM, TROLLEY, ADDRESSED_ITEM, PACKAGE_STOP_ITEM,
             BUFFER_ITEM, SIGNAL_ITEM, BOOSTER_ITEM, BRAKE_ITEM, DETECTOR_ITEM, BRONZE_RAIL_ITEM, STEEL_RAIL_ITEM, TITANIUM_RAIL_ITEM,
             BLAZESTEEL_RAIL_ITEM, CRYOSTEEL_RAIL_ITEM, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
-            BEARING_UPGRADE, RACK_UPGRADE, LOCK_UPGRADE, YARD_ITEM, ROUTE_CARD, WAYPOINT_ITEM, TIMETABLE_ITEM, CALL_BUTTON_ITEM,
+            BEARING_UPGRADE, BEARING_II_UPGRADE, BEARING_III_UPGRADE, RACK_UPGRADE, RACK_II_UPGRADE, RACK_III_UPGRADE, LOCK_UPGRADE,
+            PLATE_UPGRADE, FILTER_UPGRADE, MOTOR_UPGRADE, UPGRADE_TEMPLATE, UPGRADE_BENCH_ITEM, YARD_ITEM, ROUTE_CARD, WAYPOINT_ITEM, TIMETABLE_ITEM, CALL_BUTTON_ITEM,
             TrolleyDecor.GANTRY_SUPPORT_ITEM, TrolleyDecor.PLATFORM_CANOPY_ITEM, TrolleyDecor.STATION_SIGN_ITEM,
             TrolleyDecor.HANGING_LANTERN_ITEM, PAINTER_ITEM, SORTER_ITEM, COPIER_ITEM, BELL_ITEM, FILTERED_ITEM, DOCK_ITEM,
             BRONZE_STATION_ITEM, STEEL_STATION_ITEM, TITANIUM_STATION_ITEM, HANGAR_ITEM, FILL_DETECTOR_ITEM, OVERFLOW_SWITCH_ITEM, RATIO_SWITCH_ITEM, MERGE_GATE_ITEM, CARGO_DETECTOR_ITEM,
             LINE_MONITOR_ITEM, TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FLUID_STATION_ITEM,
             ADDRESSED_FLUID_STATION_ITEM, FLUID_DETECTOR_ITEM, COMPRESSED_RAIL_ITEM, RAIL_COVER_ITEM, WALL_HATCH_ITEM, DISPLAY_STAND_ITEM,
             TrolleyPlatforms.FLOOR_ITEM, TrolleyPlatforms.EDGE_ITEM, TrolleyPlatforms.RAILING_ITEM);
+    }
+
+    /** The item of an upgrade. */
+    static Item upgradeItem(TrolleyUpgrade upgrade) {
+        return (switch (upgrade) {
+            case BEARING -> BEARING_UPGRADE;
+            case BEARING_II -> BEARING_II_UPGRADE;
+            case BEARING_III -> BEARING_III_UPGRADE;
+            case RACK -> RACK_UPGRADE;
+            case RACK_II -> RACK_II_UPGRADE;
+            case RACK_III -> RACK_III_UPGRADE;
+            case LOCK -> LOCK_UPGRADE;
+            case ADDRESS_PLATE -> PLATE_UPGRADE;
+            case CARGO_FILTER -> FILTER_UPGRADE;
+            case SELF_DRIVE -> MOTOR_UPGRADE;
+        }).get();
+    }
+
+    /** Cargo slots a Rack adds (null = no Rack). */
+    static int rackSlots(TrolleyUpgrade rack) {
+        return rack == null ? 0 : rack.tier() * RACK_SLOTS;
     }
 
     /** Every trolley kind (the client tints them with the trolley's paint). */
@@ -418,11 +475,13 @@ public final class Trolleys {
      * Blocks per tick a trolley launches at: the line's Drive Wheel (|RPM| / 64, cap 4) or, with none running, gravity
      * ({@link #GRAVITY_SPEED}) on a route that never climbs and drops at least one block per {@link #GRAVITY_SLOPE}
      * parts; never above the lowest rail cap on the route (times the trolley's {@link TrolleyItem#speedFactorOf}, at most
-     * {@link #HARD_SPEED}). 0 = it cannot move.
+     * {@link #HARD_SPEED}). A Self-Drive Motor gives at least {@link #MOTOR_SPEED} on any route. 0 = it cannot move.
      */
     static float launchSpeed(Level level, PneumaticNetwork network, PneumaticNetwork.Plan plan, ItemStack trolley) {
         float cap = effectiveCap(plan.cap(), trolley);
         float drive = network.speed(level);
+        if (TrolleyItem.hasUpgrade(trolley, TrolleyUpgrade.SELF_DRIVE))
+            drive = Math.max(drive, MOTOR_SPEED);
         if (drive > 0)
             return Math.min(drive, cap);
         int ups = 0;

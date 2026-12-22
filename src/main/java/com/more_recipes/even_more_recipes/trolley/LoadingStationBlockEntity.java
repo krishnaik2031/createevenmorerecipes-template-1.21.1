@@ -146,7 +146,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
                 return 0;
             for (int slot = 0; slot < inventory.getSlots(); slot++) {
                 ItemStack probe = inventory.extractItem(slot, 1, true);
-                if (!probe.isEmpty() && cargoAllowed(probe))
+                if (!probe.isEmpty() && cargoAllowed(probe) && TrolleyItem.mayCarry(level, stack, probe))
                     return 1;
             }
             return 0;
@@ -182,12 +182,17 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         waitUntil = condition == StopConditions.WAIT ? level.getGameTime() + conditionSeconds * 20L : 0;
     }
 
+    /** Whether the "until loaded" and "until empty" stop conditions apply here (not at an Upgrade Bench). */
+    protected boolean cargoConditions() {
+        return true;
+    }
+
     /** Whether the stop condition of the held trolley lets it leave (a wait is a minimum; loaded / empty only apply to the matching mode). */
     private boolean mayDepart() {
         return switch (condition) {
             case StopConditions.WAIT -> level.getGameTime() >= waitUntil;
-            case StopConditions.LOADED -> mode() != StationMode.LOAD || TrolleyItem.isFull(held);
-            case StopConditions.EMPTY -> mode() != StationMode.UNLOAD || TrolleyItem.isEmpty(held);
+            case StopConditions.LOADED -> !cargoConditions() || mode() != StationMode.LOAD || TrolleyItem.isFull(held);
+            case StopConditions.EMPTY -> !cargoConditions() || mode() != StationMode.UNLOAD || TrolleyItem.isEmpty(held);
             default -> true;
         };
     }
@@ -257,7 +262,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     private boolean loadOneStack(IItemHandler inventory) {
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
             ItemStack probe = inventory.extractItem(slot, 64, true);
-            if (probe.isEmpty() || !cargoAllowed(probe))
+            if (probe.isEmpty() || !cargoAllowed(probe) || !TrolleyItem.mayCarry(level, held, probe))
                 continue;
             int fits = probe.getCount() - TrolleyItem.insert(held, probe, true).getCount();
             if (fits <= 0)
