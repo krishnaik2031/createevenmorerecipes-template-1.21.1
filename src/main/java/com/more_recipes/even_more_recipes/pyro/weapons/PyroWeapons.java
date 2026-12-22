@@ -110,7 +110,7 @@ public final class PyroWeapons {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLAME_JET_BE.get(), (be, side) -> be.tank);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, NAPALM_PIT_BE.get(), (be, side) -> be.tank);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SMOKE_SCREEN_BE.get(), (be, side) -> be.items);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SMOKE_SCREEN_BE.get(), (be, side) -> be.automation);
     }
 
     public static List<ItemStack> tabItems() {

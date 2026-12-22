@@ -28,7 +28,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The Firing Board: a timed sequencer for fireworks. Empty hand starts or stops the programme, sneaking with an empty hand changes the
  * number of steps (1-14), a Clock in hand changes the tempo. While running it emits redstone strength {@code POWER} = the current step
- * on every side ({@link FiringBoardBlockEntity}).
+ * on every side ({@link FiringBoardBlockEntity}). It powers its neighbours only, never through a block: strongly powering the floor would
+ * make the board read its own signal as the input and miss the next start pulse.
  */
 public class FiringBoardBlock extends Block implements EntityBlock {
 
@@ -57,11 +58,6 @@ public class FiringBoardBlock extends Block implements EntityBlock {
 
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return state.getValue(POWER);
-    }
-
-    @Override
-    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return state.getValue(POWER);
     }
 
