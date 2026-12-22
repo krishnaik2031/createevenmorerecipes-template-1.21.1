@@ -47,6 +47,10 @@ public class TrolleyDisplaySource extends DisplaySource {
                 return List.of(Component.translatable("createevenmorerecipes.trolley.dispatch.none"));
             return dispatchLines(stats, control.flight(), control.maxFlight(), control.rate());
         }
+        if (context.getSourceBlockEntity() instanceof FreightBoardBlockEntity board)
+            return board.displayLines(Math.max(1, stats.maxRows()));
+        if (context.getSourceBlockEntity() instanceof FreightRequesterBlockEntity requester)
+            return List.of(Component.translatable("createevenmorerecipes.trolley.requester.orders", requester.orders()));
         if (context.getSourceBlockEntity() instanceof DispatchControllerBlockEntity controller)
             return dispatchLines(stats, controller.pending(), controller.parked(), controller.sentPerMinute());
         if (context.getSourceBlockEntity() instanceof LubricatorArmBlockEntity arm)
