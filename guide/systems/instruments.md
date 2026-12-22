@@ -1,6 +1,6 @@
 # Measuring Blocks (instruments)
 
-**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key. Plan: `guide/plans/measuring-blocks-plan.md`.
+**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key, chat 3 four item sensor panels and two fluid blocks. Plan: `guide/plans/measuring-blocks-plan.md`.
 
 ## Framework (reuse for later chats)
 
@@ -43,6 +43,24 @@ Code in `measuring/panel/` (holder `Panels`), renderer `client/PanelRenderer`. O
 
 Calibration Key: iron nugget + andesite alloy + Andesite Mechanism.
 
+## Chat 3: throughput and items (built)
+
+Four **sensor panels** (`SensorPanelBlockEntity`, 0 link slots, own reading) watch the block behind them through `util/ItemWatcher` (also used by the millworks Item Counter): belts and depots by stacks leaving the segment (every 2 ticks), inventories by per-item increases (one slot every tick, else every 4), fluids as activity when asked. No hooks, no world scan. Funnels hold nothing: read the belt or chest they feed. `TimerPanelBlockEntity` is the base of the two that signal after a time.
+
+| Block | Does | Recipe (with Andesite Casing) |
+| --- | --- | --- |
+| Rate Meter | items/min over 60 s; empty hand steps full scale 60/120/600/1200/3600, sneak clears | Andesite Mechanism + glass pane + belt connector |
+| Item Totalizer | lifetime total on the face, top 5 kinds in goggles (64 kinds kept); sneak + empty hand clears; comparator +1 per doubling | Precision Mechanism + glass pane + content observer |
+| Idle Monitor | signal when the shaft behind stands still or items/fluids do not change for 10/30/60/120/300 s | Andesite Mechanism + clock + redstone torch |
+| Jam Detector | signal when a stack stays on the segment, or a non-empty inventory is unchanged, for 5/10/20/30/60 s | Andesite Mechanism + observer + redstone lamp |
+
+**Flow gates** (`measuring/flow/`, holder `FlowGates`, `FlowGateRenderer`): full blocks in a fluid line with a 1000 mB buffer. The back fills, the front drains and pushes into a handler in front (not into a bare pipe: a pump pulls there), like the One-Way Valve, so amounts are exact. Copper-network blocks, no metal gate.
+
+| Block | Does | Recipe (with Andesite Casing) |
+| --- | --- | --- |
+| Fluid Totalizer | counts every mB let in; sneak + empty hand clears | Precision Mechanism + fluid pipe + glass pane |
+| Batching Valve | lets in one batch (value box, 250 mB steps, 250..64000, default 1000), then shuts; redstone rising edge or empty hand restarts; comparator = progress, 15 when done (no strong output, so it cannot reset itself) | Precision Mechanism + fluid valve + redstone |
+
 ## Not verified
 
-Needle, digit and lamp placement, the panel faces, the calibration screen and the Ponder scenes have not been seen in game.
+Needle, digit and lamp placement, the panel faces, the calibration screen, the flow gate digits and textures and the Ponder scenes have not been seen in game.

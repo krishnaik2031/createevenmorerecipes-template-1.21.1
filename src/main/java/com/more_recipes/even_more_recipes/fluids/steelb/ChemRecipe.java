@@ -61,7 +61,15 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Oil Expansion Three-Phase Separator: live crude in, crude, gas and produced water out. */
         THREE_PHASE_SEPARATING("three_phase_separating", 1, 3, 0, false, false, false),
         /** Oil Expansion Produced Water Treater: produced water in (with wash water or heat). */
-        WATER_TREATING("water_treating", 2, 2, 0, true, false, false);
+        WATER_TREATING("water_treating", 2, 2, 0, true, false, false),
+        /** Oil Expansion Hydrocracker: heavy feed and hydrogen in, light fuels and H2S out, heat, pressure, catalyst. */
+        HYDROCRACKING("hydrocracking", 2, 3, 0, true, false, true),
+        /** Oil Expansion Visbreaker: a heavy residue mildly cracked, heat. */
+        VISBREAKING("visbreaking", 2, 3, 0, true, false, false),
+        /** Oil Expansion Propane Deasphalter: residue and propane in, deasphalted oil and asphaltene out. */
+        DEASPHALTING("deasphalting", 2, 1, 1, false, false, false),
+        /** Oil Expansion Bitumen Oxidiser: residue and air in, blown bitumen out, heat. */
+        BITUMEN_OXIDISING("bitumen_oxidising", 2, 1, 0, true, false, false);
 
         public final String id;
         public final int maxFluidIn;

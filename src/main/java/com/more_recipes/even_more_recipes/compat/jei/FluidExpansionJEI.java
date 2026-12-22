@@ -72,6 +72,15 @@ final class FluidExpansionJEI {
         info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.COMPRESSED_TREATER.stack(), "produced_water_treater");
         info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.INJECTION_WELL.stack(), "injection_well");
         info(registration, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.GAS_LIFT_VALVE.stack(), "gas_lift_valve");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.HYDROCRACKER.stack(), "hydrocracker");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_HYDROCRACKER.stack(), "hydrocracker");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.VISBREAKER.stack(), "visbreaker");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_VISBREAKER.stack(), "visbreaker");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.DEASPHALTER.stack(), "propane_deasphalter");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_DEASPHALTER.stack(), "propane_deasphalter");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.OXIDISER.stack(), "bitumen_oxidiser");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_OXIDISER.stack(), "bitumen_oxidiser");
+        info(registration, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.ASPHALTENE.toStack(), "asphaltene");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
