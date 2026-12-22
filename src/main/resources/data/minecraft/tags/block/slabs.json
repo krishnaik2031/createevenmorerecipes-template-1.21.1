@@ -214,6 +214,16 @@
     "createevenmorerecipes:white_iron_plating_slab",
     "createevenmorerecipes:silal_plating_slab",
     "createevenmorerecipes:brushed_stainless_panel_slab",
-    "createevenmorerecipes:mirror_stainless_panel_slab"
+    "createevenmorerecipes:mirror_stainless_panel_slab",
+    "createevenmorerecipes:weathering_steel_sheeting_slab",
+    "createevenmorerecipes:exposed_weathering_steel_sheeting_slab",
+    "createevenmorerecipes:weathered_weathering_steel_sheeting_slab",
+    "createevenmorerecipes:oxidized_weathering_steel_sheeting_slab",
+    "createevenmorerecipes:waxed_weathering_steel_sheeting_slab",
+    "createevenmorerecipes:waxed_exposed_weathering_steel_sheeting_slab",
+    "createevenmorerecipes:waxed_weathered_weathering_steel_sheeting_slab",
+    "createevenmorerecipes:waxed_oxidized_weathering_steel_sheeting_slab",
+    "createevenmorerecipes:corrugated_weathering_facade_slab",
+    "createevenmorerecipes:riveted_weathering_facade_slab"
   ]
 }

@@ -39,6 +39,9 @@ YIELD_CAP = 10.0
 
 # Vanilla / Create / TaCZ / worldgen / in-world-created items/fluids that are available without a recipe.
 OWN_NATURAL_SOURCES = {
+    # Steel Variants: Weathering Steel Sheeting rusts into these in the world (oxidizables data map)
+    *[MOD + ":" + stage + "_weathering_steel_sheeting" + shape
+      for stage in ("exposed", "weathered", "oxidized") for shape in ("", "_slab", "_stairs")],
     # Culinary II chat 6: given back by eating a plated meal (Industrial.onEaten), not by a recipe
     MOD + ":dirty_plate",
     # Pyro chat 1: caught by the Ash Pan from burning fuel (AshPanBlockEntity), not by a recipe

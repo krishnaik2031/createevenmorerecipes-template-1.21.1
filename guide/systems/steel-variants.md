@@ -1,9 +1,9 @@
 # Steel Variants
 
 <!-- tldr -->
-**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-4 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor).
+**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-5 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor; Weathering Steel patina sheeting, facades, girder, truss, canopy, Rail Freight Buffer, garden pieces).
 - **Code**: `steelvariants/` (`SteelVariants`, `AlloyAnnealerBlockEntity`, `AnnealingRecipe`, `AlloyEncased*Block`), client `steelvariants/client/SteelVariantsClient`, JEI `compat/jei/SteelVariantsJEI`.
-- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3), `gen_electrical.py` (chat 4).
+- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3), `gen_electrical.py` (chat 4), `gen_weathering.py` (chat 5, then `tools/decor/gen_decor.py`).
 - **Rules**: never more ingots out than in; inputs use `gated/` tags; all Thermal gated; no part turns back into metal.
 <!-- /tldr -->
 
@@ -72,6 +72,14 @@ Generator `gen_electrical.py` (uses `genlib`). All crafting is in `recipe/crafti
 | Transformer, Pylon Mast, Pylon Crossarm | decor (`ElectricalDecorBlock`) |
 
 `#createevenmorerecipes:magnetic` = iron, common iron goods and the `gated/` forms of the magnetic steels and irons (not Stainless). Keep Blazesteel and Cryosteel out of it: the heater smelts whatever it holds.
+
+## Weathering Steel (chat 5)
+Java `WeatheringSteel` (registration), `PlanterBlock`, `FreightBufferBlock(Entity)`; generator `gen_weathering.py`.
+- **Patina sheeting**: 4 Weathering Cladding Sheets -> 8 `weathering_steel_sheeting` (+ slab, stairs). Four stages (`exposed_`, `weathered_`, `oxidized_`), each with a `waxed_` twin: 24 blocks. Vanilla weathering block classes; aging, honeycomb, axe and lightning come from NeoForge's `oxidizables` / `waxables` data maps. Aged stages are listed in `check_progression.py`.
+- **Facades**: Corrugated and Riveted Weathering Facade + slab / stairs / wall (`gen_decor.py`, stonecut from Weathering plating).
+- **Bridge and belt**: girder (I-beam, keeps its axis), truss (open cube), Weathering Belt Canopy (`KitchenBlock` `COVER`: shape only).
+- **Rail Freight Buffer**: 54 slots; every 8 ticks takes one stack from a chest / hopper minecart in the block it faces (through `SableCompat`); redstone pauses; comparator and item capability.
+- **Garden**: Monolith and Ring sculptures; Planter and Trough Planter (`canSustainPlant` on top).
 
 ## Not done
 No Ponder (chat 10), no Compressed machines (chat 9). Never seen in a client; Sable not run (no mixins).
