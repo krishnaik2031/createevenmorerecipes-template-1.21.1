@@ -292,6 +292,13 @@ STATION_RECIPE_TYPES.update(CUSTARD_RECIPE_TYPES)
 ALL_DISHES += CUSTARD_DISHES
 ALL_STATIONS += CUSTARD_STATIONS
 
+# ---- Dessert Expansion chat 7, world desserts: the table is culinary_worldsweets_table.py ----
+from culinary_worldsweets_table import WORLD_SWEETS_DISHES, WORLD_SWEETS_RECIPE_TYPES, WORLD_SWEETS_STATIONS  # noqa: E402
+
+STATION_RECIPE_TYPES.update(WORLD_SWEETS_RECIPE_TYPES)
+ALL_DISHES += WORLD_SWEETS_DISHES
+ALL_STATIONS += WORLD_SWEETS_STATIONS
+
 # ---- Culinary II: the table is tools/culinary2/culinary2_table.py (one hook; its crops, bushes and spices have their own lists there) ----
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary2"))
 from culinary2_table import DISHES2_ALL, INGREDIENTS2_ALL, STATION_RECIPE_TYPES2, STATIONS2, edible_ids2, seed_ids2  # noqa: E402

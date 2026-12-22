@@ -49,6 +49,8 @@ TWINS = {
     "gelato_freezer": "steel", "soft_serve_machine": "steel", "cone_iron": "steel", "ice_shaver": "bronze",
     # Dessert Expansion chat 6
     "custard_pot": "steel",
+    # Dessert Expansion chat 7
+    "waffle_iron": "steel", "crepe_griddle": "steel", "mochi_mortar": "bronze",
     # Dessert Expansion chat 5: the candy works
     "cotton_candy_spinner": "steel", "taffy_puller": "bronze", "rock_candy_crystallizer": "bronze", "jawbreaker_drum": "bronze",
 }

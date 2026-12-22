@@ -17,6 +17,7 @@
     "createevenmorerecipes:straw_bale_stairs",
     "createevenmorerecipes:straw_bale_slab",
     "createevenmorerecipes:fodder_bale_stairs",
-    "createevenmorerecipes:fodder_bale_slab"
+    "createevenmorerecipes:fodder_bale_slab",
+    "createevenmorerecipes:tatami_mat_block"
   ]
 }

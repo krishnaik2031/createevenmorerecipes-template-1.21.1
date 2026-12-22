@@ -18,6 +18,7 @@ import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
 import com.more_recipes.even_more_recipes.culinary.custard.Custard;
+import com.more_recipes.even_more_recipes.culinary.worldsweets.WorldSweets;
 import com.more_recipes.even_more_recipes.culinary2.world.World;
 import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
@@ -79,6 +80,10 @@ public enum Station {
     JAWBREAKER_DRUM("jawbreaker_drum", false, 4, MachineLayout.items(3, 3), () -> Candy.COATING, MapColor.COLOR_RED),
     // Dessert Expansion chat 6: the Custard Pot takes Milk
     CUSTARD_POT("custard_pot", true, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Custard.COOKING, MapColor.COLOR_YELLOW),
+    // Dessert Expansion chat 7, world desserts: the Crepe Griddle takes Milk, the Mochi Mortar Water
+    WAFFLE_IRON("waffle_iron", true, 2, MachineLayout.items(3, 3), () -> WorldSweets.WAFFLE, MapColor.COLOR_GRAY),
+    CREPE_GRIDDLE("crepe_griddle", true, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> WorldSweets.CREPE, MapColor.COLOR_BLACK),
+    MOCHI_MORTAR("mochi_mortar", false, 3, MachineLayout.items(3, 3).withInputTank(2000), () -> WorldSweets.MOCHI, MapColor.WOOD),
     // Culinary II chat 2: the Cold Press pours a pressed oil or juice into a 2000 mB output tank, the Culturing Crock takes an optional fluid
     COLD_PRESS("cold_press", false, 3, MachineLayout.items(3, 1).withInputTank(2000).withOutputTanks(1, 2000), () -> Pressing.COLD_PRESSING, MapColor.COLOR_LIGHT_GREEN),
     CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW),
