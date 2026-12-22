@@ -13,6 +13,11 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
 import com.more_recipes.even_more_recipes.culinary.frozen.ConeBakingRecipe;
 import com.more_recipes.even_more_recipes.culinary.frozen.Frozen;
+import com.more_recipes.even_more_recipes.culinary.candy.Candy;
+import com.more_recipes.even_more_recipes.culinary.candy.CottonSpinningRecipe;
+import com.more_recipes.even_more_recipes.culinary.candy.TaffyPullingRecipe;
+import com.more_recipes.even_more_recipes.culinary.candy.SugarCrystallizingRecipe;
+import com.more_recipes.even_more_recipes.culinary.candy.CandyCoatingRecipe;
 import com.more_recipes.even_more_recipes.culinary.frozen.FrozenFoods;
 import com.more_recipes.even_more_recipes.culinary.frozen.GelatoRecipe;
 import com.more_recipes.even_more_recipes.culinary.frozen.IceShavingRecipe;
@@ -125,6 +130,18 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(IceShavingRecipe.class, Frozen.SHAVING, "ice_shaving",
             Frozen.ICE_SHAVER.block(), Frozen.ICE_SHAVER::stack, false,
             twin(Station.ICE_SHAVER), supertwin(Station.ICE_SHAVER)));
+        categories.add(KitchenCategory.station(CottonSpinningRecipe.class, Candy.SPINNING, "cotton_spinning",
+            Candy.COTTON_CANDY_SPINNER.block(), Candy.COTTON_CANDY_SPINNER::stack, true,
+            twin(Station.COTTON_CANDY_SPINNER), supertwin(Station.COTTON_CANDY_SPINNER)));
+        categories.add(KitchenCategory.station(TaffyPullingRecipe.class, Candy.PULLING, "taffy_pulling",
+            Candy.TAFFY_PULLER.block(), Candy.TAFFY_PULLER::stack, false,
+            twin(Station.TAFFY_PULLER), supertwin(Station.TAFFY_PULLER)));
+        categories.add(KitchenCategory.station(SugarCrystallizingRecipe.class, Candy.CRYSTALLIZING, "sugar_crystallizing",
+            Candy.ROCK_CANDY_CRYSTALLIZER.block(), Candy.ROCK_CANDY_CRYSTALLIZER::stack, false,
+            twin(Station.ROCK_CANDY_CRYSTALLIZER), supertwin(Station.ROCK_CANDY_CRYSTALLIZER)));
+        categories.add(KitchenCategory.station(CandyCoatingRecipe.class, Candy.COATING, "candy_coating",
+            Candy.JAWBREAKER_DRUM.block(), Candy.JAWBREAKER_DRUM::stack, false,
+            twin(Station.JAWBREAKER_DRUM), supertwin(Station.JAWBREAKER_DRUM)));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
             Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
             twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
@@ -246,6 +263,14 @@ public final class CulinaryJEI {
         for (ItemStack stack : parlour)
             info(registration, stack, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
         info(registration, com.more_recipes.even_more_recipes.culinary.FoodTable.BANANA.get().getDefaultInstance(), "banana");
+        info(registration, Candy.COTTON_CANDY_SPINNER.stack(), "cotton_candy_spinner");
+        info(registration, Candy.TAFFY_PULLER.stack(), "taffy_puller");
+        info(registration, Candy.ROCK_CANDY_CRYSTALLIZER.stack(), "rock_candy_crystallizer");
+        info(registration, Candy.JAWBREAKER_DRUM.stack(), "jawbreaker_drum");
+        for (ItemStack stack : com.more_recipes.even_more_recipes.culinary.candy.CandyFoods.tabItems())
+            info(registration, stack, "candy_sweets");
+        info(registration, Candy.GUMMY_WORM_MOULD.toStack(), "gummy_worm_mould");
+        info(registration, Candy.JELLY_MOULD.toStack(), "jelly_mould");
         info(registration, Larder.CHEESE_CAVE.stack(), "cheese_cave");
         info(registration, Larder.PICKLING_CROCK.stack(), "pickling_crock");
         info(registration, Larder.CANNING_LINE.stack(), "canning_line");

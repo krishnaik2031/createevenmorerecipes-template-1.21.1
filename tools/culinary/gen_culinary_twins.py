@@ -47,6 +47,8 @@ TWINS = {
     "enrober": "bronze",
     # Dessert Expansion chat 3: the frozen parlour
     "gelato_freezer": "steel", "soft_serve_machine": "steel", "cone_iron": "steel", "ice_shaver": "bronze",
+    # Dessert Expansion chat 5: the candy works
+    "cotton_candy_spinner": "steel", "taffy_puller": "bronze", "rock_candy_crystallizer": "bronze", "jawbreaker_drum": "bronze",
 }
 COLD = {"ice_cream_churn", "gelato_freezer", "soft_serve_machine", "ice_shaver"}
 FACES = ("front", "side", "top")
@@ -143,7 +145,7 @@ def lang(rows):
         "A Compressed twin of a kitchen machine (the Brick Oven, Deep Fryer, Noodle Press, Confectionery Kettle, Ice Cream Churn, Tea Press, "
         "Coffee Roaster and the thirteen Culinary II stations: Cold Press, Culturing Crock, Butcher's Block, Sausage Stuffer, BBQ Smoker, Wok "
         "Station, Soup Pot, Griddle, Tortilla Press, Tandoor Oven, Sushi Counter, Sandwich Station and Steamer, and the six Bakery machines: "
-        "Decorating Station, Pastry Sheeter, Glazing Rack, Sourdough Crock, Cooling Rack and Chocolate Fountain, plus the Syrup Vat, the bean to bar and the frozen parlour machines): the plain machine with a "
+        "Decorating Station, Pastry Sheeter, Glazing Rack, Sourdough Crock, Cooling Rack and Chocolate Fountain, plus the Syrup Vat, the bean to bar, the frozen parlour and the candy works machines): the plain machine with a "
         "Thermal Mechanism and four Sheet Blocks (Bronze or Steel, as the machine's tooltip says). It works at 2x speed, finishes up to 16 "
         "runs per cycle, has 2x the output slots and 8x the tanks, for 8x the stress. The recipes, heat and Cold Plate are the plain "
         "machine's. It upgrades again to a Supercompressed twin (Titanium or Blazesteel Sheet Blocks).")

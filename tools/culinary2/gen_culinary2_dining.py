@@ -366,7 +366,7 @@ TAG_WORDS = [("grain", ("flour", "dough", "wheat", "grain", "rice", "bread")), (
              ("dairy", ("milk", "cheese", "dairy")), ("sweets", ("sugar", "honey", "chocolate", "candy"))]
 SWEET_DISH = re.compile(r"cake|cookie|doughnut|brownie|blondie|pie|tart|candy|ice_cream|sorbet|fudge|truffle|toffee|lollipop|marshmallow|gummy|"
                         r"churro|caramel|baklava|eclair|cannoli|cream_puff|danish|cinnamon|strudel|jam|jelly|popsicle|fruit_leather|candied|palmier|"
-                        r"turnover|flapjack|muffin|cupcake|shortbread|biscotti|chocolate|honey|curd|croissant_sweet|marmalade|raisins|gelato|soft_serve|shaved_ice|choc_ice")
+                        r"turnover|flapjack|muffin|cupcake|shortbread|biscotti|chocolate|honey|curd|croissant_sweet|marmalade|raisins|gelato|soft_serve|shaved_ice|choc_ice|taffy|jawbreaker")
 PRIORITY = ["sweets", "protein", "grain", "vegetable", "dairy", "fruit"]
 SERVING_GROUPS = {"sliced_turkey": "protein,vegetable", "pot_roast_plate": "protein,vegetable,grain", "paella_portion": "grain,protein,vegetable",
                   "hot_pot_bowl": "protein,vegetable", "fondue_skewer": "dairy,grain,fruit", "sushi_sampler": "protein,grain,vegetable"}

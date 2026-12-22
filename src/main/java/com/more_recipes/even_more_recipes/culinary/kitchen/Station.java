@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.culinary.chocolate.Chocolate;
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryChocolatier;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
+import com.more_recipes.even_more_recipes.culinary.candy.Candy;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.frozen.Frozen;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
@@ -70,6 +71,11 @@ public enum Station {
     SOFT_SERVE_MACHINE("soft_serve_machine", false, 3, MachineLayout.items(3, 3).withInputTank(2000), () -> Frozen.SOFT_SERVE, MapColor.COLOR_PINK),
     CONE_IRON("cone_iron", true, 2, MachineLayout.items(2, 3), () -> Frozen.CONE_BAKING, MapColor.COLOR_BROWN),
     ICE_SHAVER("ice_shaver", false, 2, MachineLayout.items(2, 3), () -> Frozen.SHAVING, MapColor.COLOR_LIGHT_BLUE),
+    // Dessert Expansion chat 5, the candy works
+    COTTON_CANDY_SPINNER("cotton_candy_spinner", true, 2, MachineLayout.items(3, 3), () -> Candy.SPINNING, MapColor.COLOR_PINK),
+    TAFFY_PULLER("taffy_puller", false, 3, MachineLayout.items(3, 3), () -> Candy.PULLING, MapColor.COLOR_YELLOW),
+    ROCK_CANDY_CRYSTALLIZER("rock_candy_crystallizer", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Candy.CRYSTALLIZING, MapColor.COLOR_LIGHT_BLUE),
+    JAWBREAKER_DRUM("jawbreaker_drum", false, 4, MachineLayout.items(3, 3), () -> Candy.COATING, MapColor.COLOR_RED),
     // Culinary II chat 2: the Cold Press pours a pressed oil or juice into a 2000 mB output tank, the Culturing Crock takes an optional fluid
     COLD_PRESS("cold_press", false, 3, MachineLayout.items(3, 1).withInputTank(2000).withOutputTanks(1, 2000), () -> Pressing.COLD_PRESSING, MapColor.COLOR_LIGHT_GREEN),
     CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW),
