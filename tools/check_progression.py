@@ -118,6 +118,9 @@ OWN_NATURAL_FLUIDS = {
     MOD + ":spent_oil",
     # Oil Expansion: the Rotary Table returns it from Drilling Mud
     MOD + ":spent_mud",
+    # Oil Expansion: a drilled well's Pumpjack or Production Choke brings up the live stream; its water comes out of the
+    # Three-Phase Separator
+    MOD + ":live_crude", MOD + ":sour_live_crude",
     # Fluid Expansion III: pumped by wells / collected by machines straight from the world (no recipe JSON)
     MOD + ":rain_water", MOD + ":atmospheric_water", MOD + ":artesian_water", MOD + ":hard_water", MOD + ":warm_water",
     MOD + ":deep_brine", MOD + ":sulfur_water", MOD + ":carbonic_water", MOD + ":geothermal_brine",

@@ -3,11 +3,12 @@ package com.more_recipes.even_more_recipes.fluids.drilling;
 import java.util.List;
 import java.util.Locale;
 
-import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
 import com.more_recipes.even_more_recipes.fluids.crude.OilDeposit;
 import com.more_recipes.even_more_recipes.fluids.crude.PumpjackBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.crude.WellClaims;
 import com.more_recipes.even_more_recipes.fluids.crude.WellheadBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.recovery.GasLiftValveBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -105,17 +106,18 @@ public class ProductionChokeBlockEntity extends SmartBlockEntity implements IHav
         LevelChunk chunk = server.getChunk(chunkPos.x, chunkPos.z);
         DeepReservoir deep = DeepReservoirs.get(server, chunk);
         pressure = deep.currentBar();
-        needed = (int) Math.ceil(deep.depth() * DeepReservoir.FLOW_SHARE);
+        GasLiftValveBlockEntity lift = GasLiftValveBlockEntity.beside(server, well.getBlockPos());
+        needed = (int) Math.ceil(deep.depth() * (lift != null ? GasLiftValveBlockEntity.FLOW_SHARE : DeepReservoir.FLOW_SHARE));
         if (!deep.accessible())
             return Status.NOT_PERFORATED;
         OilDeposit deposit = deep.asDeposit();
         well.reportWell(deep.drilled(), true);
-        Status result = !deep.flows() ? Status.LOW_PRESSURE
+        Status result = deep.remainingMb() <= 0 || pressure < needed ? Status.LOW_PRESSURE
             : opening == 0 || server.hasNeighborSignal(worldPosition) ? Status.SHUT : Status.FLOWING;
         if (result == Status.FLOWING && !WellClaims.claim(server, well.getBlockPos(), chunkPos))
             result = Status.OTHER_WELL;
         var output = well.output();
-        FluidStack oil = new FluidStack((deep.sour() ? ExpansionFluids.SOUR_CRUDE : ExpansionFluids.CRUDE_OIL).source().get(), 1);
+        FluidStack oil = new FluidStack((deep.sour() ? RecoveryWorks.SOUR_LIVE_CRUDE : RecoveryWorks.LIVE_CRUDE).source().get(), 1);
         if (result == Status.FLOWING
             && (output.getSpace() <= 0 || !output.isEmpty() && output.getFluid().getFluid() != oil.getFluid()))
             result = Status.FULL;
@@ -124,11 +126,14 @@ public class ProductionChokeBlockEntity extends SmartBlockEntity implements IHav
                 : result == Status.FULL ? WellheadBlockEntity.Status.FULL : WellheadBlockEntity.Status.IDLE);
             return result;
         }
-        double perSecond = FULL_RATE * deep.richness() * opening / 100.0 * well.rateMultiplier();
+        double perSecond = FULL_RATE * deep.richness() * opening / 100.0 * well.rateMultiplier()
+            * (lift != null ? GasLiftValveBlockEntity.BOOST : 1.0);
         pending += perSecond * INTERVAL / 20.0;
         int whole = (int) pending;
         pending -= whole;
         double got = whole <= 0 ? 0 : DeepReservoirs.drain(server, chunk, whole);
+        if (lift != null && got > 0)
+            lift.use(got);
         carry += got * PumpjackBlockEntity.DRILLED_YIELD;
         int moved = (int) carry;
         if (moved > 0) {

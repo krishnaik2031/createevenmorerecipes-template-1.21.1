@@ -191,6 +191,10 @@
     "createevenmorerecipes:ruby_hot_chocolate",
     "createevenmorerecipes:flowing_ruby_hot_chocolate",
     "createevenmorerecipes:spent_mud",
-    "createevenmorerecipes:flowing_spent_mud"
+    "createevenmorerecipes:flowing_spent_mud",
+    "createevenmorerecipes:live_crude",
+    "createevenmorerecipes:flowing_live_crude",
+    "createevenmorerecipes:sour_live_crude",
+    "createevenmorerecipes:flowing_sour_live_crude"
   ]
 }
