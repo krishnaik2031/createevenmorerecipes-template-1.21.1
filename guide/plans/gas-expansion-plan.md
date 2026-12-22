@@ -1,6 +1,6 @@
 ---
 name: gas-expansion-plan
-description: "Gas Expansion plan, 2026-12-21: 60 features, 10 chats of 6 + polish/audit chat 11; pressure levels, light gases, acetylene, gas gear/hazards, heavy crude and tar; chats 1-3 DONE (v1.0.257); next chat 4 Sonnet medium"
+description: "Gas Expansion plan, 2026-12-21: 60 features, 10 chats of 6 + polish/audit chat 11; pressure levels, light gases, acetylene, gas gear/hazards; chats 1-3 DONE (v1.0.257); oil chats 6-8 moved to oil-expansion-plan 2026-12-22 (left: chats 4, 5, 9, 10, 11); next chat 4 Sonnet medium"
 metadata:
   node_type: memory
   type: project
@@ -15,6 +15,7 @@ Planned 2026-12-21 (`/plan-update Gas Expansion (distilling, more recipes, more 
 - Themes: gas refining, welding and cutting, gas gear and hazards, plus a lot of oil (crude, heavy crude, tar: more uses for all). No lifting gas / balloons.
 - New mechanic: pressure levels (like the heat and cold levels). No leaking gas clouds.
 - Size: 60 features, 10 chats of 6, then a polish + audit chat (11 chats).
+- 2026-12-22: the oil part (chats 6-8, features 31-48, and feature 52) moved to [[oil-expansion-plan]]. The chat numbers here stay the same.
 
 ## Features and chats (sequential, each merged via /finish before the next)
 1. **Pressure and light gases (Sonnet medium, new framework):** (1) pressure levels NONE / PRESSURISED / HIGH / EXTREME as an optional recipe field on our own machines (ChemRecipe, distilling), goggles + JEI; (2) Bronze Pressure Booster; (3) Steel and Titanium boosters; (4) Methane, Ethane, Propane, Butane; (5) natural gas and petroleum gas splitting in the Distillation Column; (6) Gas Dehydrator. **DONE 2026-12-22, merged as v1.0.239** (guide `gas-expansion.md`). Added a 5th fluid, Dry Natural Gas. The new gases are not yet engine/burner fuels (chat 2, feature 9). `tags/fluid/lamp_gases.json` is owned by `tools/millworks/gen_gas.py`: add gases there.
@@ -22,10 +23,10 @@ Planned 2026-12-21 (`/plan-update Gas Expansion (distilling, more recipes, more 
 3. **Acetylene and welding (Sonnet medium, new tools):** (13) Carbide Furnace (Calcium Carbide); (14) Acetylene Generator; (15) Cutting Torch; (16) Welding Torch (repairs gear, corroded pipes); (17) Carbide Lamp + helmet lamp; (18) acetylene plastics recipes. DONE 2026-12-22, v1.0.257
 4. **Gas gear (Sonnet medium, worn items):** (19) Gas Mask + filters; (20) Gas Suit; (21) wearable gas tanks; (22) Tank Filling Station; (23) gas-powered saw and chisel; (24) handheld Gas Analyser.
 5. **Hazards and safety (Sonnet low):** (25) gas grenades; (26) Gas Vent Trap; (27) Flame Jet Trap; (28) fuel-air charge; (29) Extractor Fan clearing vapour; (30) Gas Alarm Siren.
-6. **Heavy crude upgrading (Sonnet medium):** (31) Hydrocracker (High pressure + hydrogen); (32) Visbreaker; (33) Propane Deasphalter; (34) Asphaltene + uses; (35) Bitumen Oxidiser + blown bitumen; (36) bitumen upgrading to synthetic crude.
-7. **Tar (Sonnet low):** (37) Tar Still; (38) naphthalene products; (39) tarred rope + tarpaulin; (40) waterproof tar coating; (41) tar pit trap; (42) treated timber.
-8. **Oil products (Sonnet low):** (43) Dewaxing Unit; (44) petroleum jelly + uses; (45) wax goods; (46) heavy bunker fuel; (47) Asphalt Paver; (48) oil-based detergent and solvents.
-9. **Tiers and big builds (Sonnet medium, multiblock):** (49) gas meter + display source; (50) horizontal LPG Bullet Tank; (51) Compressed versions; (52) Parallel / Routed Hydrocracker and Tar Still; (53) Gas Processing Plant grand multiblock (Titanium); (54) booster upgrade items.
+6. **Heavy crude upgrading:** MOVED to [[oil-expansion-plan]] chat 4 (features 31-36); nothing to build here, counts as DONE.
+7. **Tar:** MOVED to [[oil-expansion-plan]] chat 5 (features 37-42); nothing to build here, counts as DONE.
+8. **Oil products:** MOVED to [[oil-expansion-plan]] chat 6 (features 43-48); nothing to build here, counts as DONE.
+9. **Tiers and big builds (Sonnet medium, multiblock):** (49) gas meter + display source; (50) horizontal LPG Bullet Tank; (51) Compressed versions; (52) moved to [[oil-expansion-plan]]; (53) Gas Processing Plant grand multiblock (Titanium); (54) booster upgrade items.
 10. **Decor (Sonnet low, generator):** (55) pipeline pieces; (56) refinery catwalks + railings; (57) cylinder and barrel stacks; (58) tar / bitumen building blocks; (59) gas lamp variants; (60) flare and chimney pieces.
 11. **Polish + audit (Sonnet low; optional Opus high final review):** Ponder, advancements, JEI pages, performance, Sable run, balance, guide.
 

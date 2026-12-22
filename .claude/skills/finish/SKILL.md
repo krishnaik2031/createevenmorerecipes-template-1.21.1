@@ -1,13 +1,13 @@
 ---
 name: finish
-description: Close out finished work in this repo - sync with main, bump the version, run the full checks and the jar build, update the guide, commit, then push the branch and open a PR (cloud) or merge into main and delete the worktree (local). Use when the user types /finish, and invoke it yourself as soon as a task or plan chat is built and compiles (no need to wait to be asked).
+description: Close out finished work in this repo - sync with main, bump the version, run the full checks and the jar build, update the guide, commit, then push the branch, open a PR and merge it (cloud) or merge into main and delete the worktree (local). Use when the user types /finish, and invoke it yourself as soon as a task or plan chat is built and compiles (no need to wait to be asked).
 ---
 
 The work is built. Bump the version, verify it, build the jar, record it, commit it, publish it. Stop at the first failing step and report it with the output; never publish on red, never weaken a check to get green.
 
 Steps 1-4 are the same everywhere; step 5 depends on where you run:
 
-- **Cloud** (`CLAUDE_CODE_REMOTE=true`, the normal case, `guide/cloud.md`): everything on the session branch, then step **5A**: `tools/cloud_finish.sh` pushes it and opens a pull request to `main`. Never merge into or push `main`, never run `tools/finish_merge.sh`.
+- **Cloud** (`CLAUDE_CODE_REMOTE=true`, the normal case, `guide/cloud.md`): everything on the session branch, then step **5A**: `tools/cloud_finish.sh` pushes it, opens a pull request to `main` and merges it, without asking the user. Never push `main` directly, never run `tools/finish_merge.sh`.
 - **Local:** the work is in a worktree; step **5B**: `tools/finish_merge.sh` merges it into `main`, pushes and cleans up.
 
 Optional argument: a version number to force, or (local) `--no-merge` (commit and push the branch only) or `--no-push`.
@@ -22,7 +22,7 @@ Local only: the last section (`main checkout`) is the main checkout's state: if 
 
 ## 2. Sync and bump the version
 
-- **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, prints both versions). **Local:** `git merge main` in the worktree. Resolve conflicts here, on the branch; regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 3 must run again.
+- **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, prints both versions). **Local:** `git merge main` in the worktree. Resolve conflicts yourself, here on the branch (ask the user only if you have no idea how); regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 3 must run again.
 - **Every `/finish` bumps `mod_version`** in `gradle.properties`, unless a version number was passed as the argument. Set it to the next patch above the larger of `main`'s and the branch's version. Parallel branches and open PRs collide on the number, so take it after the merge. If the planned number was taken, say so in the commit (`chore: bump to X (Y took ...)`).
 - The bump is committed with the work in step 5, so the jar name matches the merged version.
 
@@ -51,7 +51,7 @@ python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; l
 1. Stage by name (never `git add -A` blindly; no `run/`, `build/`, screenshots, `.claude/settings.local.json`). `gradle.properties` is staged with the bump.
 2. Commit: `feat(<system>): chat N - <features, comma separated>; JEI, advancement, guide, <version>` (small work: `fix(<system>): ...`, `docs(...)`, `chore(...)`). End with the Co-Authored-By line from the system reminder.
 
-### 5A. Cloud: push and open the PR
+### 5A. Cloud: push, open the PR and merge it
 
 The stamp of step 3 is for exact code, so commit everything (guide and plan too) and make sure the full check ran on that code. Write the PR text to a file in the scratchpad (what changed, checks with results, what was NOT verified, then the attribution lines from the system reminder), and run:
 
@@ -59,9 +59,9 @@ The stamp of step 3 is for exact code, so commit everything (guide and plan too)
 tools/cloud_finish.sh "<system>: <features> (v<version>)" <body file>
 ```
 
-It refuses dirty or unchecked code, pushes the branch, and creates the PR or updates the one that is open. Exit codes: `0` done; `4` uncommitted changes or on `main`; `5` `main` moved: `tools/cloud_finish.sh --sync`, version, full check, commit, again; `8` no full `check_all` pass for this exact code: run `python3 tools/precommit.py --check`, fix, again; `9` conflict markers; `10` version not above `main`'s; `7` push or PR failed: report it, never force-push.
+It refuses dirty or unchecked code, pushes the branch, creates the PR or updates the one that is open, and merges it into `main`. Exit codes: `0` merged; `4` uncommitted changes or on `main`; `5` `main` moved: `tools/cloud_finish.sh --sync`, version, full check, commit, again; `8` no full `check_all` pass for this exact code: run `python3 tools/precommit.py --check`, fix, again; `9` conflict markers; `10` version not above `main`'s; `7` push or PR failed: report it, never force-push; `11` GitHub refused the merge: fix the cause it prints (a conflict: `--sync` and resolve it) and run the script again.
 
-The user merges the PR on GitHub. Say so in the report, and that the next chat of the plan has to start after the merge.
+Do not ask the user before merging. Say in the report that the PR was merged.
 
 ### 5B. Local: merge, push and clean up
 

@@ -9,8 +9,8 @@ Most work on this repo happens in Claude Code cloud sessions; local sessions fol
 | Branch | the session branch, no worktree | a worktree per task |
 | GitHub remote | `origin` | `fork` |
 | Get the latest `main` | `tools/cloud_finish.sh --sync` | `git pull --no-rebase fork main` on `main` |
-| `/finish` | `tools/cloud_finish.sh`: pushes the branch, opens a PR | `tools/finish_merge.sh`: merges into `main`, pushes |
-| Merge into `main` | the user, on GitHub | `/finish` |
+| `/finish` | `tools/cloud_finish.sh`: pushes the branch, opens a PR and merges it | `tools/finish_merge.sh`: merges into `main`, pushes |
+| Merge into `main` | `/finish`, through the PR | `/finish` |
 | Rename the chat | `mcp__claude-code-remote__set_session_title` (`get_session` gives the id) | `mcp__claude-vscode__renameSession` |
 | Client check | `python3 tools/check_client.py`: loads the real client, no world | `./gradlew runClient`, by eye |
 | GitHub commands | `gh api` only (`gh pr` is refused) | any |
@@ -21,9 +21,9 @@ Most work on this repo happens in Claude Code cloud sessions; local sessions fol
 1. Start it from claude.ai/code, or `claude --cloud "/chat <plan>"` in a terminal. The `SessionStart` hook runs `tools/cloud_setup.sh` (Pillow, the Maven mirror, Create's sources, TaCZ's default pack).
 2. `/chat <plan>` or a plain request. Build and check with the usual tools.
 3. `/finish`: sync, version, full checks, commit, `tools/cloud_finish.sh "<title>" <body file>`.
-4. The user merges the PR. **Merge it before the next chat of the plan starts**, or that chat works without it. The local checkout then needs `git pull --no-rebase fork main`.
+4. The script merges the PR without asking. The local checkout then needs `git pull --no-rebase fork main`.
 
-**Several sessions at once** each have their own VM, so they never disturb each other's files; they meet in the PRs. The second PR to be merged finds `main` moved: in that session run `tools/cloud_finish.sh --sync`, take a new version number, rerun the full check, then `tools/cloud_finish.sh` again (it updates the same PR). Regenerate `en_us.json` and other generated files instead of merging them by hand.
+**Several sessions at once** each have their own VM, so they never disturb each other's files; they meet in the PRs. The second session to finish finds `main` moved: in that session run `tools/cloud_finish.sh --sync`, take a new version number, rerun the full check, then `tools/cloud_finish.sh` again (it updates the same PR and merges it). Resolve conflicts yourself; ask the user only if there is no telling how. Regenerate `en_us.json` and other generated files instead of merging them by hand.
 
 ## Checks and their cost (4 cores, 16 GB; measured 2026-12-22)
 
@@ -31,12 +31,14 @@ Most work on this repo happens in Claude Code cloud sessions; local sessions fol
 |---|---|
 | first build, empty caches | 4 min 17 s |
 | `build_quiet.py compileJava`, warm Gradle caches, no `build/` | 12 s |
+| `build_quiet.py build`, warm | 20-30 s |
 | `check_all.py --fast` | about 26 s |
-| `check_generated.py` (part of the full `check_all.py`) | about 34 s |
-| `check_boot.py` | about 80 s |
+| full `check_all.py` (`check_generated.py` is most of it; per check: `check_times.py`) | about 45 s |
+| `check_boot.py` | about 46 s, 80 s the first time |
+| `precommit.py --check --boot`: both at once | about 65 s (74 s with `--serial`) |
 | `check_client.py` | about 1-2 min |
 
-Build before the first full check of a session: `check_mixins` reads Minecraft's classes from `build/moddev`. Don't run `check_boot.py` and `check_client.py` at the same time (both use `run/`).
+Build before the first full check of a session: `check_mixins` reads Minecraft's classes from `build/moddev`. Don't run `check_boot.py` and `check_client.py` at the same time (both use `run/`). `precommit.py --check --boot` overlaps the full check and the game run by itself, but only after a first game run in this clone: that run writes TaCZ's files, which some generators read. `--serial` turns it off.
 
 `check_client.py` starts the client on a virtual screen with software OpenGL, waits for the title screen, saves `build/client.png` and greps the log. It finds missing models, bad blockstates, broken client mixins and shader errors. It does not enter a world: how a block, a renderer or a GUI looks is still "not seen in game" and belongs in the report.
 

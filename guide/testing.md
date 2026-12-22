@@ -38,7 +38,10 @@ lists every use of a registry name (register line and constant users, assets, re
 
 `/optimize checks` (checks area of the `/optimize` skill) reviews fix commits, unenforced rules and the checks' own "Not seen" notes, and recommends new `check_*.py` files (each validated against the pre-fix file) or says none are needed.
 
-`/optimize` (skill in `.claude/skills/optimize/`) is the one audit skill (it replaced the separate `/token`, `/checks` and `/efficiency`); it runs the token, checks and efficiency areas as one pass: a cheap triage first, an area with nothing to gain is skipped with a one-line reason, the rest are audited and reported as one plan (`T`/`C`/`E` ids) before anything is changed; `/optimize force` skips the triage.
+`/optimize speed` (speed area of the `/optimize` skill) looks for slow checks and ways to make them faster without checking less. It reads `python3 tools/check_times.py [--run] [-n N] [--save]`: every full `check_all.py` run saves its wall and CPU seconds per check in `build/check_times.json`, and this prints the slowest checks and generators and a verdict against `tools/check_times_baseline.json` (one baseline per system and core count; `--save` replaces it, commit the file). `--run` does a fresh full run (about 45 s) and needs a compile first.
+Looked at and left (check speed): nothing yet.
+
+`/optimize` (skill in `.claude/skills/optimize/`) is the one audit skill (it replaced the separate `/token`, `/checks` and `/efficiency`); it runs the token, perf, checks, efficiency and speed areas as one pass: a cheap triage first, an area with nothing to gain is skipped with a one-line reason, the rest are audited and reported as one plan (`T`/`P`/`C`/`E`/`S` ids) before anything is changed; `/optimize force` skips the triage.
 
 | Script | Catches |
 | --- | --- |

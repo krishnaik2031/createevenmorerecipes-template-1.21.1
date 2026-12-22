@@ -63,13 +63,23 @@ def _clonefile(src, dst):
         return False
 
 
+def _cp(src, dst):
+    """Copy a directory with GNU cp, about twice as fast as shutil.copytree for the 50k small files; False = use the slow way."""
+    if sys.platform != "linux" or not src.is_dir() or src.parts[-2] != "main":  # tools/ holds __pycache__, which must stay behind
+        return False
+    try:
+        return subprocess.run(["cp", "-a", "--reflink=auto", "-T", str(src), str(dst)], capture_output=True).returncode == 0
+    except OSError:
+        return False
+
+
 def make_copy(source=None):
     """A new throwaway copy of COPY (from the working tree, or from another copy); returns its path."""
     work = Path(os.path.realpath(tempfile.mkdtemp(prefix="cemr_generated_")))
     for sub in COPY:
         src, dst = (source or ROOT) / sub, work / sub
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if _clonefile(src, dst):
+        if _clonefile(src, dst) or _cp(src, dst):
             continue
         if src.is_dir():
             shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
