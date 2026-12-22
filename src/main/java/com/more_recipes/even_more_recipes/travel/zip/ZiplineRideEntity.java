@@ -185,7 +185,7 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
                 boolean thrown = arrived && !braked && speed > 0.6 && level().noCollision(player,
                     player.getDimensions(player.getPose()).makeBoundingBox(position()));
                 Vec3 spot = thrown || !arrived ? position()
-                    : SableCompat.toGlobal(level(), stop, dismountSpot(stop));
+                    : SableCompat.toGlobal(level(), stop, dismountSpot(level(), stop));
                 player.teleportTo(spot.x, spot.y, spot.z);
                 if (thrown) {
                     Vec3 along = SableCompat.toGlobal(level(), stop, Vec3.atCenterOf(stop).add(heading))
@@ -214,21 +214,21 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
     }
 
     /** Two free blocks with a floor beside or below the anchor. */
-    private Vec3 dismountSpot(BlockPos anchor) {
+    public static Vec3 dismountSpot(Level level, BlockPos anchor) {
         for (int dy = -1; dy >= -5; dy--)
             for (Direction dir : new Direction[] { Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST }) {
                 BlockPos pos = anchor.above(dy);
                 if (dir != Direction.UP)
                     pos = pos.relative(dir);
-                if (free(pos) && free(pos.above()) && !free(pos.below()))
+                if (free(level, pos) && free(level, pos.above()) && !free(level, pos.below()))
                     return Vec3.atBottomCenterOf(pos);
             }
         return Vec3.atCenterOf(anchor).add(0, -RIDER_DROP, 0);
     }
 
-    private boolean free(BlockPos pos) {
-        BlockState state = level().getBlockState(pos);
-        return state.getCollisionShape(level(), pos).isEmpty() && state.getFluidState().isEmpty();
+    private static boolean free(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
     }
 
     @Override

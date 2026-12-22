@@ -22,6 +22,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import com.more_recipes.even_more_recipes.fluidindustry.foundry.BronzeFoundry;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
@@ -47,6 +48,10 @@ public final class FluidIndustryJEI {
         info(registration, new ItemStack(BronzePlumbing.HAND_TRANSFER_PUMP_ITEM.get()), "hand_transfer_pump");
         info(registration, BronzePlumbing.SAFETY_SHOWER.stack(), "safety_shower");
         info(registration, BronzePlumbing.DRIP_FEEDER.stack(), "drip_feeder");
+        info(registration, BronzeFoundry.TIDE_MILL.stack(), "tide_mill");
+        info(registration, BronzeFoundry.BUCKET_DREDGE.stack(), "bucket_dredge");
+        info(registration, BronzeFoundry.COMPRESSED_BUCKET_DREDGE.stack(), "compressed_bucket_dredge");
+        info(registration, new ItemStack(BronzeFoundry.TUNED_ALARM_BELL_ITEM.get()), "tuned_alarm_bell");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

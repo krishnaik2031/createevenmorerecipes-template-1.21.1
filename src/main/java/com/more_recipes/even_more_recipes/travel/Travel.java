@@ -9,6 +9,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.logistics2.Logistics2;
+import com.more_recipes.even_more_recipes.travel.rope.Ropeways;
 import com.more_recipes.even_more_recipes.travel.zip.Ziplines;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 
@@ -75,18 +76,21 @@ public final class Travel {
         ENTITIES.register(modEventBus);
         modEventBus.addListener(RiderPackets::register);
         Ziplines.init(modEventBus);
+        Ropeways.init(modEventBus);
     }
 
     /** Called inside commonSetup's enqueueWork. */
     public static void commonSetup() {
         DisplaySource.BY_BLOCK.add(BOARDING_STATION.get(), DEPARTURE_BOARD.get());
         Ziplines.commonSetup();
+        Ropeways.commonSetup();
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         List<DeferredItem<? extends Item>> items = new ArrayList<>(
             List.of(TROLLEY_SEAT, EXPRESS_SEAT, TITANIUM_SEAT, BOARDING_STATION_ITEM, CALL_BUTTON_ITEM));
         items.addAll(Ziplines.tabItems());
+        items.addAll(Ropeways.tabItems());
         return items;
     }
 }

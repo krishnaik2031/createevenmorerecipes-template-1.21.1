@@ -57,7 +57,10 @@
               "createevenmorerecipes:compressed_cryo_shatter_mill",
               "createevenmorerecipes:compressed_flash_freezer",
               "createevenmorerecipes:compressed_cryo_crystallizer",
-              "createevenmorerecipes:compressed_vacuum_deposition_chamber"
+              "createevenmorerecipes:compressed_vacuum_deposition_chamber",
+              "createevenmorerecipes:compressed_lost_wax_bench",
+              "createevenmorerecipes:compressed_bell_casting_pit",
+              "createevenmorerecipes:compressed_centrifugal_caster"
             ]
           }
         ]
