@@ -331,7 +331,7 @@ def lang():
                               "Pellet: II; Brick and Coal Brick: III). Firework stars in the other slots go into the product, one per slot (rocket: up to "
                               "%d; shell I, II, III: up to %d, %d, %d); more and it does not start. A rocket is a vanilla firework rocket." %
                               ((ROCKET_STARS,) + SHELL_STARS))
-    L[K + "colourant_salt"] = ("Craft 4 from 4 Salt and a Bone Meal. Craft it with dyes (up to three, like leather armour) to dye it: the dyes blend to any "
+    L[K + "colourant_salt"] = ("Craft 4 from 4 Salt and a Bone Meal. Craft it with any number of dyes, like leather armour, to dye it: the dyes blend to any "
                                "colour. In a Basin, 4 Colourant Salt, a dye and 250 mB Water give 4 salts of that exact dye colour. The Star Roller turns "
                                "the colour into the star's colour.")
     L[K + "aerial_shell_1"] = ("An Aerial Shell I: flight 1, 1 star. Roll it on the Rocket Roller from Paper, Clay Ball and Black Powder. A Mortar launches it "
