@@ -20,6 +20,11 @@
     "#c:springs/stainless_steel",
     "#c:springs/carbon_steel",
     "#c:springs/fortified_steel",
-    "#c:springs/cryosteel"
+    "#c:springs/cryosteel",
+    "#c:springs/electrical_steel",
+    "#c:springs/weathering_steel",
+    "#c:springs/armour_steel",
+    "#c:springs/white_iron",
+    "#c:springs/silal"
   ]
 }
