@@ -91,6 +91,12 @@ TREE = [
     ("jawbreaker_drum", "candy_jar", "place", "jawbreaker_drum", "task", "Round and Round", "Place a Jawbreaker Drum"),
     ("sweet_shop", "cotton_candy_spinner", "all", ["pink_cotton_candy", "blue_cotton_candy", "golden_cotton_candy", "vanilla_taffy", "berry_taffy", "chocolate_taffy", "candy_cane", "clear_rock_candy", "berry_rock_candy", "amber_rock_candy", "jawbreaker", "gummy_worms", "apple_jelly", "grape_gumdrop"], "challenge",
      "Sweet Shop", "Make every candy works sweet"),
+    # Dessert Expansion chat 6, custards and meringue
+    ("custard_pot", "candy_jar", "place", "custard_pot", "task", "Low and Slow", "Place a Custard Pot"),
+    ("dessert_trolley", "custard_pot", "all", ["flan", "chocolate_pudding", "panna_cotta", "creme_brulee", "chocolate_mousse", "tiramisu",
+                                              "meringue", "vanilla_macaron", "berry_macaron", "chocolate_macaron", "chocolate_souffle",
+                                              "trifle"], "challenge",
+     "Dessert Trolley", "Make every custard and meringue dessert"),
     ("cheese_cave", "proofing_cabinet", "place", "cheese_cave", "task", "Aged to Perfection", "Place a Cheese Cave"),
     ("aged_cheese", "cheese_cave", "own", ["aged_cheddar", "gouda", "blue_cheese", "garlic_herb_cheese", "pepper_jack"], "goal",
      "Say Cheese", "Age a cheese in the Cheese Cave"),

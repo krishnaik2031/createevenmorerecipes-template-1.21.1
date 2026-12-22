@@ -29,5 +29,126 @@
       "item.createevenmorerecipes.candied_cherry",
       "item.createevenmorerecipes.candied_cherry.tooltip.summary"
     ]
+  },
+  "custard": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/custard.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/custard.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/custard_cooking/culinary/custard.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.custard"
+    ]
+  },
+  "untorched_creme_brulee": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/untorched_creme_brulee.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/untorched_creme_brulee.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/custard_cooking/culinary/untorched_creme_brulee.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.untorched_creme_brulee"
+    ]
+  },
+  "chocolate_mousse": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chocolate_mousse.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chocolate_mousse.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/custard_cooking/culinary/chocolate_mousse.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chocolate_mousse"
+    ]
+  },
+  "ladyfinger": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/ladyfinger.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ladyfinger.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/ladyfinger.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.ladyfinger"
+    ]
+  },
+  "meringue_mix": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/meringue_mix.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/meringue_mix.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/mixing/culinary/meringue_mix.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.meringue_mix",
+      "item.createevenmorerecipes.meringue_mix.tooltip.summary"
+    ]
+  },
+  "meringue": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/meringue.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/meringue.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/meringue.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.meringue"
+    ]
+  },
+  "vanilla_macaron": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/vanilla_macaron.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/vanilla_macaron.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/vanilla_macaron.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.vanilla_macaron"
+    ]
+  },
+  "berry_macaron": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/berry_macaron.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/berry_macaron.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/berry_macaron.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.berry_macaron"
+    ]
+  },
+  "chocolate_macaron": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chocolate_macaron.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chocolate_macaron.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/chocolate_macaron.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chocolate_macaron"
+    ]
+  },
+  "chocolate_souffle": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chocolate_souffle.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chocolate_souffle.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/baking/culinary/chocolate_souffle.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chocolate_souffle"
+    ]
+  },
+  "tiramisu": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/tiramisu.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tiramisu.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/tiramisu.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.tiramisu"
+    ]
+  },
+  "trifle": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/trifle.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/trifle.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/trifle.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.trifle"
+    ]
   }
 }
