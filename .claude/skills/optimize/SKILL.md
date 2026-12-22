@@ -17,7 +17,7 @@ Area IDs used in the report: **T** (token), **P** (perf), **C** (checks), **E** 
 ## 1. Triage (ONE Bash call, all four areas)
 
 ```bash
-cd <repo root>
+cd <repo root>; [ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch -q --unshallow origin   # cloud clones are shallow: the baselines below need the history
 echo '== TOKEN'; python3 tools/token_audit.py context 2>&1 | head -45; python3 tools/token_audit.py files -n 8 2>&1 | grep -E '!!|NO TOOL' | head -12; python3 tools/token_audit.py guides -n 6 2>&1 | head -20; python3 tools/token_audit.py sessions --sessions 5 -n 6 2>&1 | grep -E 'Cadence|Models|Batchable|whole-file|3\+|Read [0-9]+x|big output' | head -20
 python3 tools/token_audit.py window 2>&1 | grep -E '^  claude|window now|verdict' | head -12; python3 tools/token_audit.py batching 2>&1 | grep -E 'Verdict|no sessions'
 echo '== PERF'; python3 tools/check_perf.py 2>&1 | sed 's#src/main/java/com/more_recipes/even_more_recipes/#~/#' | tail -15
@@ -26,6 +26,8 @@ echo '== EFFICIENCY'; python3 tools/dup_find.py -n 8 --min-files 2 2>&1 | sed 's
 ```
 
 The baselines are commit-message searches, not "last commit touching `tools/check_*.py`": feature chats edit check files all the time, and a path baseline resets on every one of them. `token_audit.py` section names and flags may drift: if a grep above prints nothing, run that part unfiltered once before concluding "no signal". Confirm flags with `<tool> -h`, never guess.
+
+**Cloud sessions** have no older transcripts and no memory folder: `sessions`, `window`, `batching`, `cost` and the skill-use count see only this chat. Judge Token by the always-loaded context, the `!!` files and the guides, give savings in tokens only (no per-week or dollar tables), and say so; the transcript parts need a local run.
 
 ### Verdict per area
 
@@ -143,7 +145,7 @@ Blast radius for each Extract/Soft-code candidate: `python3 tools/reg_find.py <c
 
 ## 4. Apply (only what the user picks)
 
-**First, before any edit, whatever was picked:** a worktree (`git worktree add -q ../optimize-<topic> -b optimize-<topic>`, tell the user; CLAUDE.md: every file-changing task, memory-only edits excepted).
+**First, before any edit, whatever was picked:** cloud: stay on the session branch; local: a worktree (`git worktree add -q ../optimize-<topic> -b optimize-<topic>`, tell the user; CLAUDE.md: every file-changing task, memory-only edits excepted).
 
 **Order: E, then P, then C, then T.** Refactors change what perf and the new checks see; token numbers must be measured last because E and C edit guides and CLAUDE.md.
 

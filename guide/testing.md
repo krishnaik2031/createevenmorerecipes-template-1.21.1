@@ -108,6 +108,13 @@ what the code does at runtime; these tests can. Each test collects every problem
 Not covered: machine behaviour (inputs to outputs), client code, visuals, and states other than the default one for
 block entities. The template is the empty `data/createevenmorerecipes/structure/smoke.nbt`
 
+## Client load check (`check_client.py`)
+
+`python3 tools/check_client.py [--sable]` starts the real client on a virtual screen (Xvfb, software OpenGL; Linux, made for cloud
+sessions), waits for the title screen, saves `build/client.png`, stops the game and greps the log with `check_log`. It catches what a
+server never loads: client setup and client mixins, blockstates, models, atlases, shaders. 1-2 minutes. It enters no world, so the
+checklist below still needs a person. Not part of `check_all.py`.
+
 ### Client-side manual checklist
 
 Static scripts and `check_boot.py` run headless and cannot execute client renderers, Flywheel visuals, or model baking:
@@ -144,7 +151,7 @@ Per-system tips are in each guide under `guide/systems/`.
 ## Batching hooks (`.claude/settings.json`)
 
 A `PreToolUse` hook (`tools/hooks/batch_guard.py`, matcher `Bash|Read|Edit|Write|NotebookEdit`) denies the calls that waste a
-context re-send and says what to do instead: a lone `git add`/`commit`/`push` (chain them or run `/finish`), a lone `grep -n` /
+context re-send and says what to do instead: a lone `git add`/`commit`/`push` (chain them or run `/finish`), in a cloud session a push to `main`, `git worktree add` or `tools/finish_merge.sh` (use `tools/cloud_finish.sh`), a lone `grep -n` /
 `sed -n 'A,Bp'` (use `tools/grep_ctx.py`), a `cat` of more than 8 KB of
 `.java`/`.md`/`.py` files (`CAT_LIMIT`; outline tools, `guide_section.py`, `plan_section.py`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
 read or edit of `en_us.json`, `fabrication/yields.json` or `mineable/pickaxe.json` (use `lang_find/lang_add`, the generator,

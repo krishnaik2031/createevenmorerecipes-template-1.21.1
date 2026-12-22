@@ -10,7 +10,9 @@ Rules (Bash command, or Read/Edit/Write file_path):
   3. Raw `./gradlew build|compileJava|classes|jar`                             -> tools/build_quiet.py [task]
   4. Reading/editing en_us.json, fabrication/yields.json, mineable/pickaxe.json -> lang_find/lang_add, the generator, tag_find/tag_add
   5. `cat` of more than 8 KB of .java / .md / .py files (guides, memory)        -> outline + Read a range, guide_section.py, plan_section.py
-Escape hatch: put `#single` anywhere in a Bash command to skip rules 1-3 and 5 when one lone call is really what is needed.
+  6. Cloud sessions only: a push to `main`, `git worktree add`, tools/finish_merge.sh -> the session branch and tools/cloud_finish.sh
+Escape hatch: put `#single` anywhere in a Bash command to skip rules 1-3 and 5 when one lone call is really what is needed (and rule 6
+when the user asked for exactly that).
 Wired up in .claude/settings.json; documented in guide/testing.md ("Batching hooks").
 """
 import glob
@@ -39,6 +41,8 @@ GIT_LONE = re.compile(r"^\s*git\s+(add|commit|push)\b")
 GREP_N = re.compile(r"^\s*grep\s+(?:-\S*\s+)*-\S*n\S*\s")
 SED_N = re.compile(r"^\s*sed\s+-n\s+['\"]?\d+(,\d+)?p")
 GRADLE_RAW = re.compile(r"(^|[\s;&|])(\./)?gradlew\s+(?:-\S+\s+)*(build|compileJava|classes|jar)\b")
+CLOUD_ONLY = re.compile(r"(?:^|&&|\|\||[;|(\n])\s*(?:git\s+(?:-\S+\s+(?:[^-\s]\S*\s+)?)*push\b[^;&|\n]*[\s:]main(?=\s|$|[;&|)])"
+                        r"|git\s+(?:-\S+\s+(?:[^-\s]\S*\s+)?)*worktree\s+add\b|(?:bash\s+)?(?:\S*/)?finish_merge\.sh\s)")
 CHAINED = re.compile(r"&&|;|\|\||\||\n")
 
 
@@ -99,10 +103,14 @@ def check_bash(cmd, cwd=None):
     if GRADLE_RAW.search(cmd) and "build_quiet" not in cmd:
         deny("Blocked by batch_guard: use `python3 tools/build_quiet.py [task]` (prints OK or only the javac errors; full log in "
              "build/quiet-build.log). If you really need the raw Gradle output, add `#single` to the command.")
+    if os.environ.get("CLAUDE_CODE_REMOTE") == "true" and CLOUD_ONLY.search(cmd):
+        deny("Blocked by batch_guard: this is a cloud session (guide/cloud.md). Work on the session branch without a worktree and publish "
+             "with `tools/cloud_finish.sh \"<title>\" <body file>` (pushes the branch, opens the PR); `main` is the user's to merge. "
+             "Only if the user asked for exactly this, add `#single`.")
     if not CHAINED.search(cmd.strip()):
         if GIT_LONE.search(cmd):
             deny("Blocked by batch_guard: a lone git step costs a full context re-send per call. Chain the steps in ONE Bash call "
-                 "(`git add <paths> && git commit -m ... && git push origin main`), or run /finish. For a single deliberate step add `#single`.")
+                 "(`git add <paths> && git commit -m ... && git push`), or run /finish. For a single deliberate step add `#single`.")
         if GREP_N.search(cmd) or SED_N.search(cmd):
             deny("Blocked by batch_guard: use `python3 tools/grep_ctx.py REGEX PATH [-C N]` (match + context in one call) instead of "
                  "`grep -n` then `sed -n`. For one deliberate lookup add `#single`.")

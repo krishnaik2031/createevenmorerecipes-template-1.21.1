@@ -15,7 +15,7 @@ The user plays; you write the checklist and fix what fails. Never mark an item p
 
 ## 2. Write the checklist
 
-Only things a person has to see or do in game. Leave out what `check_all.py` and `check_boot.py` already cover (recipes parse, tags, loot, lang keys, server boot).
+Only things a person has to see or do in game. Leave out what `check_all.py`, `check_boot.py` and `check_client.py` already cover (recipes parse, tags, loot, lang keys, server boot, the client starting, missing models). In a cloud session run `check_client.py` first and fix what it finds in the changed blocks, so the user does not play to find it.
 
 - Group by system, riskiest first: new renderers and Flywheel visuals, mixins, moving or connected blocks, screens, then JEI and Ponder, then plain items.
 - One line per item: **what to do -> what should happen**, with the exact block names (`lang_find.py`) and the numbers from the guide.
