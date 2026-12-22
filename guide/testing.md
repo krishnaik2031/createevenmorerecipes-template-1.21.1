@@ -22,7 +22,7 @@ picks some, `--only <substr>` and `--changed` narrow the report to a name or to 
 and prints every long-standing warning. A full run (no `--fast`, `--changed`, `--checks`, `--only`) takes 3-4 min, ends with a `CHECK_ALL: PASS/FAIL` line and, on a pass, writes a stamp (`tools/tree_stamp.py`) that `tools/finish_merge.sh` requires for the exact code it merges (exit 8 without it). While working use `check_all.py --fast --changed --no-warn` (about 7 s) or `--checks recipes,lang`;
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
-`tools/guide_find.py` and `tools/guide_section.py` (several section titles per call) do the same for the guides. `tools/ctx.py <names>` runs `guide_find`, `reg_find`, `which_gen`, `lang_find` and `java_outline` in one call (plus `--head GUIDE`, `--section GUIDE=Title,Title`, `--class X`): the first call of a task. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
+`tools/guide_find.py` and `tools/guide_section.py` (several section titles per call) do the same for the guides. `tools/plan_section.py <plan> [N] [--built M ...]` prints a saved update plan from memory with only chat N in full (and only the named as-built notes). `tools/ctx.py <names>` runs `guide_find`, `reg_find`, `which_gen`, `lang_find` and `java_outline` in one call (plus `--head GUIDE`, `--section GUIDE=Title,Title`, `--class X`): the first call of a task. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
 file's types and methods with line ranges (Read just that range; the 1,000-line files cost ~19k tokens whole), `tools/py_outline.py <script> [-g REGEX] [-n]`
 does the same for a generator script (defs, classes, data tables such as `MACHINES = dict[21]`, and its `# ---- section` banners; `gen_industry4.py` is 17k
 tokens whole and ~0.8k as an outline; a script name under `tools/` is enough), `tools/which_gen.py <path or name>`
@@ -142,9 +142,10 @@ Per-system tips are in each guide under `guide/systems/`.
 
 A `PreToolUse` hook (`tools/hooks/batch_guard.py`, matcher `Bash|Read|Edit|Write|NotebookEdit`) denies the calls that waste a
 context re-send and says what to do instead: a lone `git add`/`commit`/`push` (chain them or run `/finish`), a lone `grep -n` /
-`sed -n 'A,Bp'` (use `tools/grep_ctx.py`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
+`sed -n 'A,Bp'` (use `tools/grep_ctx.py`), a `cat` of more than 8 KB of
+`.java`/`.md`/`.py` files (`CAT_LIMIT`; outline tools, `guide_section.py`, `plan_section.py`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
 read or edit of `en_us.json`, `fabrication/yields.json` or `mineable/pickaxe.json` (use `lang_find/lang_add`, the generator,
-`tag_find/tag_add`). Put `#single` anywhere in a Bash command to skip the git, grep/sed and gradle rules once. To add a rule, edit the
+`tag_find/tag_add`). Put `#single` anywhere in a Bash command to skip the git, grep/sed, `cat` and gradle rules once. To add a rule, edit the
 regexes at the top of the script and pipe-test it (`echo '{"tool_name":"Bash","tool_input":{"command":"..."}}' | python3 tools/hooks/batch_guard.py`:
 a deny prints JSON, an allow prints nothing). A new hook only loads after `/hooks` is opened once or the session restarts.
 
