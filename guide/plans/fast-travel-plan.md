@@ -1,6 +1,6 @@
 ---
 name: fast-travel-plan
-description: "Fast Travel plan, 2026-12-21, expanded 2026-12-22: 66 features; chats 1-5 DONE, next chat 6 Sonnet medium; 4-11 build, 12 polish, 13 audit (Opus high)"
+description: "Fast Travel plan, 2026-12-21, expanded 2026-12-22: 66 features; chats 1-6 DONE, next chat 7 Sonnet medium; 4-11 build, 12 polish, 13 audit (Opus high)"
 metadata:
   node_type: memory
   type: project
@@ -34,6 +34,7 @@ Planned 2026-12-21 (`/plan-update Transportation, like faster ways to get to pla
 4. **Minecart lines (Sonnet low, single blocks):** (19) Steel Speed Rail; (20) Titanium Express Rail; (21) Timed Station Stop for ridden carts (Postal's `cart_stop_rail` and Trades' `minecart_station` already exist: don't redo them); (22) Brake Rail; (23) Cart Dispenser; (24) Cart Catcher. VERIFY first: a NeoForge hook lets a rail raise the minecart speed cap. No Steel or above in pre-Bronze recipes. DONE 2026-12-22 (`travel/rail/`, `gen_travel_chat4.py`; NeoForge `getRailMaxSpeed` verified; ids `timed_station_rail`, `cart_dispenser_rail`, `cart_catcher_rail`).
 5. **Launchers (Sonnet medium, aimed flight paths):** (25) Launch Cannon (aimed, safe landing); (26) Launch Marker; (27) Compressed Launch Cannon; (28) Landing Net; (29) Angled Launch Pad; (30) Updraft Vent. Cannons Fire gated. DONE 2026-12-22 (v1.0.283, `travel/launch/`, `gen_travel_chat5.py`; feature 28 is `rescue_net` "Rescue Net", as `landing_net` is a Package Cannon block).
 6. **Personal flight (Sonnet medium, flight controls):** (31) Canvas Glider; (32) Steel Glider; (33) Jetpack (burns our fuels); (34) Titanium Jetpack; (35) Glider Booster; (36) Fuelling Stand. Jetpacks Combustion gated. VERIFY first: a glider item can use elytra flight without a mixin; if not, the chat may need Opus.
+   - DONE 2026-12-22 (`travel/flight/`, `gen_travel_chat6.py`; guide section "Personal flight (chat 6)"). Elytra hooks needed no glider mixin; one vanilla accessor mixin stops the floating kick.
 7. **Deeper lines (Sonnet medium):** (37) Rider Switch (per-rider branch choice); (38) multi-leg rider routes with transfers; (39) Tandem Seat; (40) zipline Cable Junction; (41) Ropeway Mid-Station; (42) Compressed Drive Station (more carriers, longer lines). Don't edit the `trolley/` engine (`trolley-automation-plan.md` changes it).
 8. **Walkways and lifts (Sonnet medium, moves players):** (43) Moving Walkway (pre-Bronze); (44) Express Walkway (Steel); (45) Escalator; (46) Paternoster Lift; (47) Passenger Tube with stations (Brass, riders on a fixed path, id distinct from the item `pneumatic_tube`); (48) Slide Pole + Spiral Chute (down only).
 9. **Water routes (Sonnet medium, acts on boats):** (49) Current Jet; (50) Express Jet (Steel); (51) Boat Tow Line (on chat 2 cables); (52) Boat Lock (gate + chamber); (53) Mooring Stage (holds, relaunches); (54) Guide Buoys (boats follow the chain). No new vehicles. VERIFY first: a player-steered boat is moved on the client, so pushes must apply there.

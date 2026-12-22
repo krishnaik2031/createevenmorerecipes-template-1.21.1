@@ -172,7 +172,7 @@
       "^(iron|bronze|steel|blazesteel)_flame_jet_trap$",
       "^smoke_screen_generator$",
       "^incendiary_mine$",
-      "^ember_bed$", "^(cutting|welding)_torch$", "^carbide_(helmet_)?lamp$", "^(compressed_)?launch_cannon$"
+      "^ember_bed$", "^(cutting|welding)_torch$", "^carbide_(helmet_)?lamp$", "^(compressed_)?launch_cannon$", "^glider_booster$"
     ]
   },
   "combustion": {
@@ -190,7 +190,7 @@
       "^turbocharger$",
       "^nitrous_injector$",
       "^exhaust_recuperator$",
-      "^catalytic_converter$"
+      "^catalytic_converter$", "^(titanium_)?jetpack$"
     ]
   }
 }
