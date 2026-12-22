@@ -87,6 +87,7 @@ public class CreateEvenMoreRecipesClient {
         BlazesteelClient.register(modEventBus);
         // Kinetic tier: Gear Oil's tinted fluid textures
         KineticClient.register(modEventBus);
+        com.more_recipes.even_more_recipes.supply.client.SupplyClient.register(modEventBus);
         // Logistics Node: its screen and its model drawn on chain conveyor links
         LogisticsNodeClient.register(modEventBus);
         com.more_recipes.even_more_recipes.culinary.client.PantryClient.init(modEventBus); // Culinary: Pantry Cabinet screen, Display Case renderer
