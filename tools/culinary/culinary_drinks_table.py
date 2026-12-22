@@ -40,6 +40,12 @@ DRINKS = [
     # --- chocolate, milk drinks ---
     ("hot_chocolate", "Hot Chocolate", "5C3420", "mug", False, 3, 0.5, [(REGEN, 8, 0), (ABSORB, 60, 0)], "", "OILY", "V2",
      "Tea Press (Cocoa Nibs + Sugar + Milk)", "Beverage Tap, Spout"),
+    ("white_hot_chocolate", "White Hot Chocolate", "EAD8B0", "mug", False, 3, 0.5, [(REGEN, 6, 0), (ABSORB, 60, 0)], "", "OILY", "V2",
+     "Tea Press (Cocoa Butter + Sugar + Milk)", "Beverage Tap, Spout"),
+    ("spiced_hot_chocolate", "Spiced Hot Chocolate", "6A2A18", "mug", False, 3, 0.5, [(FIRE, 45, 0), (ABSORB, 60, 0)], "", "OILY", "V2",
+     "Tea Press (Cocoa Powder + Cinnamon Stick + Sugar + Milk)", "Beverage Tap, Spout"),
+    ("ruby_hot_chocolate", "Ruby Hot Chocolate", "B8566A", "mug", False, 3, 0.5, [(SPEED, 60, 0), (ABSORB, 60, 0)], "", "OILY", "V2",
+     "Tea Press (Cocoa Butter + Sweet Berries + Milk)", "Beverage Tap, Spout"),
     ("chocolate_milk", "Chocolate Milk", "8A5A3C", "bottle", False, 3, 0.4, [(ABSORB, 60, 0)], "", "OILY", "V2",
      "Cocktail Shaker (Milk + Chocolate Bar)", "Beverage Tap, Spout"),
     ("vanilla_milkshake", "Vanilla Milkshake", "F4E8C0", "bottle", False, 4, 0.5, [(REGEN, 6, 0)], "", "OILY", "V2",

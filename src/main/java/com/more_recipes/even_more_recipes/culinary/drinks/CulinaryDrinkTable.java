@@ -22,6 +22,9 @@ final class CulinaryDrinkTable {
         Fluids2Drinks.register("mocha", "mug_of_mocha", true, false, 4, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 120, 0), Fluids2Drinks.effect(MobEffects.REGENERATION, 6, 0), Fluids2Drinks.effect(MobEffects.DIG_SPEED, 90, 0));
         Fluids2Drinks.register("iced_coffee", "iced_coffee_bottle", false, false, 2, 0.4f, false, false, Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 90, 0), Fluids2Drinks.effect(MobEffects.JUMP, 60, 0));
         Fluids2Drinks.register("hot_chocolate", "mug_of_hot_chocolate", true, false, 3, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.REGENERATION, 8, 0), Fluids2Drinks.effect(MobEffects.ABSORPTION, 60, 0));
+        Fluids2Drinks.register("white_hot_chocolate", "mug_of_white_hot_chocolate", true, false, 3, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.REGENERATION, 6, 0), Fluids2Drinks.effect(MobEffects.ABSORPTION, 60, 0));
+        Fluids2Drinks.register("spiced_hot_chocolate", "mug_of_spiced_hot_chocolate", true, false, 3, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.FIRE_RESISTANCE, 45, 0), Fluids2Drinks.effect(MobEffects.ABSORPTION, 60, 0));
+        Fluids2Drinks.register("ruby_hot_chocolate", "mug_of_ruby_hot_chocolate", true, false, 3, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 60, 0), Fluids2Drinks.effect(MobEffects.ABSORPTION, 60, 0));
         Fluids2Drinks.register("chocolate_milk", "chocolate_milk_bottle", false, false, 3, 0.4f, false, false, Fluids2Drinks.effect(MobEffects.ABSORPTION, 60, 0));
         Fluids2Drinks.register("vanilla_milkshake", "vanilla_milkshake_bottle", false, false, 4, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.REGENERATION, 6, 0));
         Fluids2Drinks.register("berry_milkshake", "berry_milkshake_bottle", false, false, 4, 0.5f, false, false, Fluids2Drinks.effect(MobEffects.MOVEMENT_SPEED, 60, 0));

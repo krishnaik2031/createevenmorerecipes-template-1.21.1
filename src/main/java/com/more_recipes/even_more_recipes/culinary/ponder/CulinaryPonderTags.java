@@ -30,6 +30,7 @@ public final class CulinaryPonderTags {
         "cocoa_conche", "tempering_table", "chocolate_moulder", "compressed_cocoa_conche", "compressed_tempering_table",
         "compressed_chocolate_moulder", "supercompressed_cocoa_conche", "supercompressed_tempering_table",
         "supercompressed_chocolate_moulder",
+        "enrober", "compressed_enrober", "supercompressed_enrober",
         // drinks
         "withering_rack", "tea_press", "coffee_roaster", "espresso_machine", "cocktail_shaker", "soda_fountain",
         // bakery (scenes in CulinaryBakeryScenes)
