@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.gametest;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import net.minecraft.core.BlockPos;
@@ -28,16 +31,24 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -242,6 +253,121 @@ public class SmokeGameTests {
             }
         }
         p.finish(helper, checked);
+    }
+
+    /**
+     * Every blockstate JSON fits its block, by the rules of the client's model loader (which only logs a mistake and
+     * shows the missing model): no property or value the block does not have, and with {@code variants} exactly one
+     * variant for every state. The files are read from the mod itself, so this needs no client.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_blockstates")
+    public static void everyBlockstateFileFitsItsBlock(GameTestHelper helper) {
+        Problems p = new Problems("blockstate_files");
+        var modFile = ModList.get().getModFileById(CreateEvenMoreRecipes.MODID).getFile();
+        int checked = 0;
+        for (var entry : ownBlocks()) {
+            String id = entry.getKey().toString();
+            Path file = modFile.findResource("assets", CreateEvenMoreRecipes.MODID, "blockstates", entry.getKey().getPath() + ".json");
+            if (!Files.exists(file)) {
+                p.add(id, "has no blockstate file");
+                continue;
+            }
+            checked++;
+            p.attempt(id, () -> {
+                JsonObject json;
+                try (Reader reader = Files.newBufferedReader(file)) {
+                    json = JsonParser.parseReader(reader).getAsJsonObject();
+                } catch (java.io.IOException e) {
+                    throw new java.io.UncheckedIOException(e);
+                }
+                StateDefinition<Block, BlockState> states = entry.getValue().getStateDefinition();
+                if (json.has("variants")) {
+                    checkVariants(p, id, states, json.getAsJsonObject("variants").keySet());
+                }
+                if (json.has("multipart")) {
+                    for (JsonElement part : json.getAsJsonArray("multipart")) {
+                        if (part.getAsJsonObject().has("when")) {
+                            checkCondition(p, id, states, part.getAsJsonObject().getAsJsonObject("when"));
+                        }
+                    }
+                }
+            });
+        }
+        p.finish(helper, checked);
+    }
+
+    private static void checkVariants(Problems p, String id, StateDefinition<Block, BlockState> states, Set<String> variants) {
+        List<Map<Property<?>, Comparable<?>>> selectors = new ArrayList<>();
+        Set<String> unknown = new LinkedHashSet<>(); // each mistake once, not once per variant
+        for (String variant : variants) {
+            Map<Property<?>, Comparable<?>> selector = new HashMap<>();
+            for (String term : variant.split(",")) {
+                if (term.isEmpty()) {
+                    continue;
+                }
+                String[] pair = term.split("=", 2);
+                Property<?> property = states.getProperty(pair[0]);
+                Comparable<?> value = property == null || pair.length < 2 ? null : property.getValue(pair[1]).orElse(null);
+                if (value == null) {
+                    unknown.add(unknown(states, pair[0], pair.length < 2 ? "" : pair[1]));
+                } else {
+                    selector.put(property, value);
+                }
+            }
+            selectors.add(selector);
+        }
+        unknown.forEach(msg -> p.add(id, "variants: " + msg));
+        if (!unknown.isEmpty()) {
+            return; // the loader drops the whole file; the states it leaves without a model are not news
+        }
+        int missing = 0;
+        int doubled = 0;
+        BlockState firstMissing = null;
+        BlockState firstDoubled = null;
+        for (BlockState state : states.getPossibleStates()) {
+            int hits = 0;
+            for (var selector : selectors) {
+                if (selector.entrySet().stream().allMatch(e -> state.getValue(e.getKey()).equals(e.getValue()))) {
+                    hits++;
+                }
+            }
+            if (hits == 0 && missing++ == 0) {
+                firstMissing = state;
+            } else if (hits > 1 && doubled++ == 0) {
+                firstDoubled = state;
+            }
+        }
+        if (missing > 0) {
+            p.add(id, "no variant for " + missing + " state(s), first " + firstMissing);
+        }
+        if (doubled > 0) {
+            p.add(id, "more than one variant for " + doubled + " state(s), first " + firstDoubled);
+        }
+    }
+
+    /** A multipart {@code when}: {@code property: "a|b"} or {@code "!a"} pairs, or a list of conditions under OR / AND. */
+    private static void checkCondition(Problems p, String id, StateDefinition<Block, BlockState> states, JsonObject when) {
+        for (var e : when.entrySet()) {
+            if (e.getKey().equals("OR") || e.getKey().equals("AND")) {
+                for (JsonElement inner : e.getValue().getAsJsonArray()) {
+                    checkCondition(p, id, states, inner.getAsJsonObject());
+                }
+                continue;
+            }
+            Property<?> property = states.getProperty(e.getKey());
+            String values = e.getValue().getAsString();
+            for (String value : (values.startsWith("!") ? values.substring(1) : values).split("\\|")) {
+                if (property == null || property.getValue(value).isEmpty()) {
+                    p.add(id, "multipart when: " + unknown(states, e.getKey(), value));
+                }
+            }
+        }
+    }
+
+    private static String unknown(StateDefinition<Block, BlockState> states, String property, String value) {
+        return states.getProperty(property) == null
+                ? "unknown property '" + property + "' (the block has " + states.getProperties().stream().map(Property::getName).toList() + ")"
+                : "unknown value '" + value + "' of property '" + property + "'";
     }
 
     /** Every block entity type of the mod is valid for at least one block (a type nothing uses is a wiring slip). */
