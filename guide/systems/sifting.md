@@ -54,7 +54,7 @@ Same package and generator as chat 2 (the generator also draws the five item ico
 
 ## Gravel supply (chat 4)
 
-Holder `GravelSupply`, client `client/GravelSupplyClient`, JEI `WeavingCategory.createRockBreaking` + `GravelSupplyInfo`. `tools/sifting/gen_gravel_supply.py` owns `recipe/rock_breaking/`, the three blocks' assets, the tailings and River Silt recipes, `recipe/settling/silt_water.json`, `tags/item/gravel_bin_contents`, advancements `workshop/{rock_breaker,gravel_bin,gravel_tailings}` and lang.
+Holder `GravelSupply`, client `client/GravelSupplyClient`, JEI `WeavingCategory.createRockBreaking` + `GravelSupplyInfo`. `tools/sifting/gen_gravel_supply.py` owns `recipe/rock_breaking/`, the three blocks' assets, the tailings and River Silt recipes, `recipe/settling/sifting/silt_water.json`, `tags/item/gravel_bin_contents`, advancements `workshop/{rock_breaker,gravel_bin,gravel_tailings}` and lang.
 
 - **Rock Breaker** (`rock_breaker`, 8 SU/RPM, shaft below, 1 in / 4 out, arm point, `rock_breaking`, `RockBreakingRecipe extends WeavingRecipe`): 150 ticks, the stone's gravel plus 10% flint. Inputs are copied from the `milling/` and `crushing/` gravel recipes, plus cobblestone -> Gravel. **Rule:** the side filter only limits what it takes, never what a stone becomes. Ochrum, Veridium, Asurine and Crimsite gravel are left out on purpose (compacted from flint; their stones are free and their tables are the richest).
 - **Gravel Bin** (`gravel_bin`): 32 stacks of one item from `gravel_bin_contents`, item handler on every side, comparator; every 8 ticks moves up to a stack into a Sifter directly below.

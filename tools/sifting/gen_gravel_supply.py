@@ -44,7 +44,7 @@ def recipes():
     g.processing("glaze_milling", "glaze_milling/trades/river_silt_slip", [silt, water(100)], [("clay_slip", 2)], time=50)
     g.shapeless("crafting/nature/basic_fertilizer_silt", [silt, silt, "minecraft:bone_meal"], "basic_fertilizer", 2)
     g.shapeless("crafting/frontier/glaze_brown_silt", ["minecraft:brown_dye", silt, "#c:sands"], "glaze_brown", 4)
-    g.write_json(g.RECIPES / "settling/silt_water.json", {
+    g.write_json(g.RECIPES / "settling/sifting/silt_water.json", {
         "type": g.ref("settling"), "ingredients": [g.fluid("silt_water", 1000)],
         "results": [g.fluid_out("minecraft:water", 900), g.out(silt, chance=0.5)], "processing_time": 800})
     g.shaped("crafting/tailings_path", ["TT", "CC"], {"T": "gravel_tailings", "C": "minecraft:clay_ball"},
