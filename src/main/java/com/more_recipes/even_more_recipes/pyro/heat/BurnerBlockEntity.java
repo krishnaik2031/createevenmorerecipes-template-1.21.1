@@ -223,10 +223,14 @@ public class BurnerBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
             if (fuel <= 0 && startUnit())
                 changed = true;
             if (fuel > 0) {
-                fuel = Math.max(0, fuel - MachineBuffs.burnScale(this, rate)); // Maintenance Fuel Economy
+                int spent = MachineBuffs.burnScale(this, rate); // Maintenance Fuel Economy
+                fuel = Math.max(0, fuel - spent);
                 if (kind != BurnerKind.GAS)
-                    ashTicks += rate;
-                setChanged();
+                    ashTicks += spent;
+                if (fuel == 0)
+                    setChanged(); // the comparator tells the last unit from an empty burner
+                else
+                    level.blockEntityChanged(worldPosition); // save only, no comparator update every tick
             }
             if (syncCooldown-- <= 0) {
                 syncCooldown = SYNC_INTERVAL - 1;

@@ -77,13 +77,17 @@ public class AshPanBlockEntity extends BlockEntity implements IHaveGoggleInforma
             && burner.getRemainingBurnTime() > 0) {
             ticks = INTERVAL;
         }
-        if (com.more_recipes.even_more_recipes.pyro.upgrades.PyroUpgrades.scrubbed(level, worldPosition.above()))
-            soot = 0;
         if (ticks <= 0)
             return;
+        if (com.more_recipes.even_more_recipes.pyro.upgrades.PyroUpgrades.scrubbed(level, worldPosition.above()))
+            soot = 0;
+        int before = items.getStackInSlot(ASH).getCount() + items.getStackInSlot(SOOT).getCount();
         ashCarry = stock(ASH, ExpansionItems.WOOD_ASH.get(), ashCarry + ash * ticks / 1000f);
         sootCarry = stock(SOOT, Pyro.SOOT.get(), sootCarry + soot * ticks / 1000f);
-        sync();
+        if (items.getStackInSlot(ASH).getCount() + items.getStackInSlot(SOOT).getCount() != before)
+            sync();
+        else
+            level.blockEntityChanged(worldPosition); // only the carried fraction moved
     }
 
     /** Moves the whole items of {@code amount} into the slot (room permitting) and returns the fraction left, capped below 1 when full. */
