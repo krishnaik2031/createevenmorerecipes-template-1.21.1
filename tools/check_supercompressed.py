@@ -44,7 +44,10 @@ PENDING = {"compressed_" + base for base in (
     # Deep Freeze chat 3: the Steel-graded Cryo Works II twins; Supercompressed twins were dropped in chat 6 (accepted)
     "flash_freezer", "cryo_crystallizer", "vacuum_deposition_chamber",
     # Deep Freeze chat 5: the Compressed Boil-Off Turbine (a TankGenerator; its Supercompressed twin was dropped in chat 6)
-    "boil_off_turbine")}
+    "boil_off_turbine",
+    # Pyro chat 10: the Compressed Pyro twins; no Supercompressed siblings (by design, the update stops at Compressed)
+    "fuel_briquette_press", "star_roller", "rocket_roller", "dynamite_roller", "stirling_engine", "two_stroke_engine", "gas_engine",
+    "rotary_engine", "cogeneration_unit", "pellet_burner", "gas_burner", "oil_burner")}
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")

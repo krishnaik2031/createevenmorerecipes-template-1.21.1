@@ -54,6 +54,17 @@ public final class PyroHeat {
         BurnerGaugeBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1f).sound(SoundType.COPPER)
             .noOcclusion().noCollission());
 
+    private static final List<DeferredBlock<BurnerBlock>> TWINS = new ArrayList<>();
+
+    static {
+        for (BurnerKind kind : BurnerKind.values())
+            TWINS.add(CreateEvenMoreRecipes.BLOCKS.registerBlock("compressed_" + kind.id(), p -> new BurnerBlock(p, kind, true),
+                metal(MapColor.COLOR_BROWN).lightLevel(BurnerBlock::light)));
+    }
+
+    private static final List<DeferredItem<BlockItem>> TWIN_ITEMS =
+        TWINS.stream().map(CreateEvenMoreRecipes.ITEMS::registerSimpleBlockItem).toList();
+
     public static final DeferredItem<BlockItem> PELLET_BURNER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(PELLET_BURNER);
     public static final DeferredItem<BlockItem> GAS_BURNER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(GAS_BURNER);
     public static final DeferredItem<BlockItem> OIL_BURNER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(OIL_BURNER);
@@ -66,7 +77,8 @@ public final class PyroHeat {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BurnerBlockEntity>> BURNER_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("pyro_burner", () -> BlockEntityType.Builder.of(
             (pos, state) -> new BurnerBlockEntity(PyroHeat.BURNER_BE.get(), pos, state),
-            PELLET_BURNER.get(), GAS_BURNER.get(), OIL_BURNER.get()).build(null));
+            java.util.stream.Stream.concat(java.util.stream.Stream.of(PELLET_BURNER, GAS_BURNER, OIL_BURNER), TWINS.stream())
+                .map(DeferredBlock::get).toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatVentBlockEntity>> VENT_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("heat_vent", () -> BlockEntityType.Builder.of(
             (pos, state) -> new HeatVentBlockEntity(PyroHeat.VENT_BE.get(), pos, state), HEAT_VENT.get()).build(null));
@@ -103,6 +115,8 @@ public final class PyroHeat {
     public static void commonSetup() {
         for (DeferredBlock<? extends Block> block : List.of(PELLET_BURNER, GAS_BURNER, OIL_BURNER, HEAT_VENT, STORAGE_HEATER))
             BoilerHeater.REGISTRY.register(block.get(), (level, pos, state) -> boilerHeat(state));
+        for (DeferredBlock<BurnerBlock> twin : TWINS)
+            BoilerHeater.REGISTRY.register(twin.get(), (level, pos, state) -> boilerHeat(state));
         DisplaySource.BY_BLOCK.add(BURNER_GAUGE.get(), GAUGE_DISPLAY_SOURCE.get());
     }
 
@@ -115,6 +129,8 @@ public final class PyroHeat {
         List<ItemStack> items = new ArrayList<>();
         for (DeferredItem<BlockItem> item : List.of(PELLET_BURNER_ITEM, GAS_BURNER_ITEM, OIL_BURNER_ITEM, HEAT_CONDUIT_ITEM, HEAT_VENT_ITEM,
             STORAGE_HEATER_ITEM, BURNER_GAUGE_ITEM))
+            items.add(item.toStack());
+        for (DeferredItem<BlockItem> item : TWIN_ITEMS)
             items.add(item.toStack());
         return items;
     }
