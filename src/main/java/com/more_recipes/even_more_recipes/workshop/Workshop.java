@@ -22,6 +22,7 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
+import com.more_recipes.even_more_recipes.workshop.gravel.GravelSupply;
 import com.more_recipes.even_more_recipes.workshop.gravel.Gravels;
 import com.more_recipes.even_more_recipes.workshop.sifter.Sifters;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuums;
@@ -65,6 +66,7 @@ public final class Workshop {
         OilPresses.init();
         Sifters.init();
         Gravels.init();
+        GravelSupply.init();
         MeshUpkeep.init();
         Looms.init();
         Bellows.init();
@@ -99,6 +101,7 @@ public final class Workshop {
         OilPresses.commonSetup();
         Sifters.commonSetup();
         MeshUpkeep.commonSetup();
+        GravelSupply.commonSetup();
         Looms.commonSetup();
         Bellows.commonSetup();
         HoneyExtractors.commonSetup();
@@ -110,7 +113,7 @@ public final class Workshop {
 
         for (Machine<?, ?> machine : List.of(OilPresses.PRESS, OilPresses.COMPRESSED_PRESS, Looms.LOOM, ComposterDrums.DRUM,
             ComposterDrums.COMPRESSED_DRUM, Sifters.SIFTER, Sifters.COMPRESSED_SIFTER, HoneyExtractors.EXTRACTOR,
-            MeshUpkeep.LOOM))
+            MeshUpkeep.LOOM, GravelSupply.BREAKER))
             DisplaySource.BY_BLOCK.add(machine.block().get(), MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(Fishers.FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(Fishers.COMPRESSED_FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
@@ -124,6 +127,7 @@ public final class Workshop {
         OilPresses.registerCapabilities(event);
         Sifters.registerCapabilities(event);
         MeshUpkeep.registerCapabilities(event);
+        GravelSupply.registerCapabilities(event);
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
         HoneyExtractors.registerCapabilities(event);
@@ -142,6 +146,7 @@ public final class Workshop {
         items.addAll(Sifters.tabItems());
         items.addAll(Gravels.tabItems());
         items.addAll(MeshUpkeep.tabItems());
+        items.addAll(GravelSupply.tabItems());
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());

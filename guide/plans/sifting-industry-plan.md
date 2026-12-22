@@ -1,6 +1,6 @@
 ---
 name: sifting-industry-plan
-description: "Sifting Industry plan, 2026-12-22: 54 features, 9 build chats of 6 + polish/audit chat 10; specialty meshes, two mesh upkeep chats, gravel supply, screening machines, treasure, soil, new materials; chats 1-3 DONE, next chat 4 Sonnet medium"
+description: "Sifting Industry plan, 2026-12-22: 54 features, 9 build chats of 6 + polish/audit chat 10; specialty meshes, two mesh upkeep chats, gravel supply, screening machines, treasure, soil, new materials; chats 1-4 DONE, next chat 5 Sonnet medium"
 metadata:
   node_type: memory
   type: project
@@ -20,7 +20,7 @@ Planned 2026-12-22 (`/plan-update More on the sifting industry`). Approved after
 1. **New meshes (Sonnet medium, generator must handle non-ladder meshes):** (1) Coarse Mesh (stone, flint); (2) Fine Mesh (seeds, organics); (3) Magnetic Mesh (iron/nickel nuggets); (4) Silk Mesh (rare finds); (5) Titanium Mesh; (6) Cryosteel Mesh. **DONE 2026-12-22, merged as v1.0.243** (titanium/cryosteel on the ladder, other four are `SPECIALTY` profiles; notes in `guide/systems/sifting.md`; never seen in a client).
 2. **Mesh upkeep 1 (Sonnet medium):** (7) Mesh Loom; (8) mesh repair on it; (9) waxed coating (longer life); (10) gilded coating (luck); (11) hand sieve (pre-Bronze); (12) Mesh Rack. DONE 2026-12-22, merged as v1.0.249 (`workshop/meshes/`, `tools/sifting/gen_mesh_upkeep.py`; loom reuses `WeavingRecipe`; repair = 50% per part; no Ponder, not seen in a client; chat 3 reuses `MeshCoatings.wear` for wear hooks).
 3. **Mesh upkeep 2 (Sonnet medium):** (13) Mesh Patch Kit (repair by hand); (14) broken mesh leaves a Mesh Frame, rewoven cheaper; (15) mesh tempering (heat treatment, more durability); (16) Mesh Oiler attachment fed by Lubricator oils (slower wear); (17) Auto-Mender upgrade (repairs the fitted mesh from a wire slot); (18) wear alarm: comparator + Display Link. DONE 2026-12-22, v1.0.255 (guide/systems/sifting.md; Oiler and Auto-Mender are Sifter attachments outside upgrade capacity; Sifter has a third input slot).
-4. **Gravel supply (Sonnet medium, filter machine):** (19) Rock Breaker (stone to filtered gravel); (20) Gravel Bin; (21) tailings byproduct; (22) tailings bricks/concrete/path blocks; (23) River Silt uses (clay, fertiliser, glaze); (24) Settling Tank recovers wash water.
+4. DONE 2026-12-22, v1.0.261 **Gravel supply (Sonnet medium, filter machine):** (19) Rock Breaker (stone to filtered gravel); (20) Gravel Bin; (21) tailings byproduct; (22) tailings bricks/concrete/path blocks; (23) River Silt uses (clay, fertiliser, glaze); (24) Settling Tank recovers wash water. As built: the Settling Tank is the existing bronze one (a wet Sifter beside it sends it Silt Water); Ochrum, Veridium, Asurine and Crimsite gravel are not Rock Breaker outputs.
 5. **Screening machines (Sonnet medium):** (25) Deck Sifter (3 meshes); (26) Mixed Spoil; (27) Rotary Screen; (28) Shaker Table (belt-fed); (29) Mesh Changer; (30) Yield Monitor.
 6. **Big screening (Sonnet medium, multiblock):** (31) Grand Screening Plant; (32) its Titanium parts; (33) Compressed Deck Sifter; (34) Compressed Rotary Screen; (35) Supercompressed twins; (36) Vibration Motor upgrade.
 7. **Treasure (Sonnet medium):** (37) fossils + skeleton displays; (38) relics and coins; (39) Appraisal Bench; (40) museum cases; (41) collector trades; (42) treasure maps.
