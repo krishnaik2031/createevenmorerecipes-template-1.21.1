@@ -68,7 +68,7 @@
   },
   "thermal": {
     "mechanism": "thermal_mechanism",
-    "gated_item_patterns": ["^(trolley_bearing(_ii|_iii)?|trolley_rack_ii|trolley_rack_iii|self_drive_motor)$", "^(compressed_)?(river_intake|strainer)$", "^(flow_regulator|hand_transfer_pump|safety_shower|drip_feeder)$", 
+    "gated_item_patterns": ["^(trolley_bearing(_ii|_iii)?|trolley_rack_ii|trolley_rack_iii|self_drive_motor|sealed_bearing)$", "^(compressed_)?(river_intake|strainer)$", "^(flow_regulator|hand_transfer_pump|safety_shower|drip_feeder)$", 
       "^alloy_annealer$", "^(magnetic_separator|magnetic_belt_puller|electromagnet_crane|induction_billet_heater|electrical_steel_motor_coil)$", "^(pasteuriser|hygienic_mixer|cip_washer|pickling_bath)$", "^stainless_steel_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|smart_mechanical_pump)$", "^centrifuge$", "^(carbide_furnace|acetylene_generator)$",
       "^(fan|press|mixer|millstone|deployer|cutter|crusher|arm|pump|bellows|crafter|machine|compressed)_extension$",
       "^pressurized_nozzle$",

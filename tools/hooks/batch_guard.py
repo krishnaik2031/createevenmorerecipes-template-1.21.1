@@ -105,7 +105,7 @@ def check_bash(cmd, cwd=None):
              "build/quiet-build.log). If you really need the raw Gradle output, add `#single` to the command.")
     if os.environ.get("CLAUDE_CODE_REMOTE") == "true" and CLOUD_ONLY.search(cmd):
         deny("Blocked by batch_guard: this is a cloud session (guide/cloud.md). Work on the session branch without a worktree and publish "
-             "with `tools/cloud_finish.sh \"<title>\" <body file>` (pushes the branch, opens the PR); `main` is the user's to merge. "
+             "with `tools/cloud_finish.sh \"<title>\" <body file>` (pushes the branch, opens the PR and merges it). "
              "Only if the user asked for exactly this, add `#single`.")
     if not CHAINED.search(cmd.strip()):
         if GIT_LONE.search(cmd):
