@@ -52,7 +52,7 @@ public final class DeepReservoirs {
         int pressure = depth + random.nextInt(61);
         boolean sour = random.nextFloat() < 0.5f;
         float richness = 0.75f + random.nextFloat();
-        return new DeepReservoir(buckets, buckets * 1000L, depth, pressure, sour, richness, 0);
+        return new DeepReservoir(buckets, buckets * 1000L, depth, pressure, sour, richness, 0, 0, false, false);
     }
 
     /** Metres down to the chunk's shallow deposit (from the seed alone). */

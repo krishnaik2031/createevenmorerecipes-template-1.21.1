@@ -1,6 +1,6 @@
 ---
 name: oil-expansion-plan
-description: "Oil Expansion plan, 2026-12-22: 60 features, 10 chats of 6 + polish/audit chat 11; production lines from drilling to rubber, plastics, fuel and refinery control; chats 4-6 moved here from Gas Expansion; chat 1 (drilling) built, next chat 2 Sonnet medium"
+description: "Oil Expansion plan, 2026-12-22: 60 features, 10 chats of 6 + polish/audit chat 11; production lines from drilling to rubber, plastics, fuel and refinery control; chats 4-6 moved here from Gas Expansion; chats 1-2 (drilling, well control) built, next chat 3 Sonnet medium"
 metadata:
   node_type: memory
   type: project
@@ -25,7 +25,7 @@ Planned 2026-12-22 (`/plan-update Expansion on oil industry`). Approved as prese
 
 ## Features and chats (sequential, each merged via /finish before the next)
 1. **Drilling (Sonnet medium, new framework) - DONE 2026-12-22, v1.0.275:** (1) Core Sampler (one chunk's oil, depth, pressure); (2) deep reservoirs under some chunks; (3) Derrick + Rotary Table; (4) drill bits in tiers, better bits reach deeper, they wear; (5) drill pipe used up by depth + mud circulation; (6) Shale Shaker (spent mud -> mud + cuttings -> gravel, sand).
-2. **Well control (Sonnet medium, pressure rules):** (7) Well Casing + cement job (existing Cement Slurry); (8) free-flowing wellhead with a choke, needs a Pumpjack once pressure falls; (9) Blowout Preventer + gushers without one; (10) Capping Stack; (11) Well Logger + display source; (12) Perforating Gun (opens the deep reservoir).
+2. **Well control (Sonnet medium, pressure rules) - DONE 2026-12-22** (casing by the Rotary Table; choke on the Wellhead in the Pumpjack's place; deep oil now needs casing + Perforating Gun; gusher state in `DeepReservoir`, see the guide): (7) Well Casing + cement job (existing Cement Slurry); (8) free-flowing wellhead with a choke, needs a Pumpjack once pressure falls; (9) Blowout Preventer + gushers without one; (10) Capping Stack; (11) Well Logger + display source; (12) Perforating Gun (opens the deep reservoir).
 3. **Well stream and recovery (Sonnet medium, deposit balance):** (13) Live Crude from drilled wells; (14) Three-Phase Separator; (15) Produced Water Treater (skims oil, gives injection water or Brine); (16) Injection Well (water or CO2, revives a drained deposit once); (17) steam flood for heavy deposits; (18) Gas Lift Valve (Petroleum Gas back in, faster flow).
 4. **Heavy crude (Sonnet medium, pressure recipes; moved):** (19) Hydrocracker (High pressure + hydrogen); (20) Visbreaker; (21) Propane Deasphalter; (22) Asphaltene + uses; (23) Bitumen Oxidiser + blown bitumen; (24) bitumen upgrading to Synthetic Crude.
 5. **Tar (Sonnet low; moved):** (25) Tar Still; (26) naphthalene: mothballs, Plasticizer route; (27) oakum caulking that seals leaking pipes; (28) waterproof tar coating; (29) tar pit trap; (30) Pressure Treating Cylinder (creosotes logs, beams, planks in bulk).

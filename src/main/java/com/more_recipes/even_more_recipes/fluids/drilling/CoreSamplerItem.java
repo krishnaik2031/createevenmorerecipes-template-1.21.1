@@ -46,11 +46,14 @@ public class CoreSamplerItem extends Item {
             player.sendSystemMessage(Component.translatable(KEY + "shallow_none").withStyle(ChatFormatting.GRAY));
         if (deep.exists())
             player.sendSystemMessage(Component.translatable(KEY + (deep.sour() ? "deep_sour" : "deep_sweet"), deep.depth(),
-                deep.pressureBar(), deep.remainingMb() / 1000, deep.capacityBuckets()).withStyle(ChatFormatting.GOLD));
+                deep.currentBar(), deep.remainingMb() / 1000, deep.capacityBuckets()).withStyle(ChatFormatting.GOLD));
         else
             player.sendSystemMessage(Component.translatable(KEY + "deep_none").withStyle(ChatFormatting.GRAY));
         if (deep.drilled() > 0)
             player.sendSystemMessage(Component.translatable(KEY + "drilled", deep.drilled()).withStyle(ChatFormatting.AQUA));
+        if (deep.cased() > 0)
+            player.sendSystemMessage(Component.translatable(KEY + (deep.perforated() ? "cased_perforated" : "cased"), deep.cased())
+                .withStyle(ChatFormatting.AQUA));
 
         context.getItemInHand().hurtAndBreak(1, player, context.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
             ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
