@@ -168,6 +168,7 @@ public abstract class CanisterPackagerBlockEntity extends CompressedPackagerBloc
         animationInward = true;
         animationTicks = CYCLE;
         notifyUpdate();
+        com.more_recipes.even_more_recipes.supply.tracking.Tracking.delivered(level, worldPosition, box);
         return true;
     }
 

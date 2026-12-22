@@ -957,6 +957,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.logistics2.Logistics2.registerCapabilities(event);
         com.more_recipes.even_more_recipes.indlog.IndLog.registerCapabilities(event); // Industrial Logistics
         com.more_recipes.even_more_recipes.postal.Postal.registerCapabilities(event); // Postal
+        com.more_recipes.even_more_recipes.supply.SupplyChain.registerCapabilities(event);
         KineticTier.registerCapabilities(event);
         Centrifuges.registerCapabilities(event);
         com.more_recipes.even_more_recipes.redstone.infuser.ChargeInfusers.registerCapabilities(event);
