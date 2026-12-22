@@ -123,6 +123,13 @@ public final class ExpansionFluids {
     public static final ExpansionFluid ROAD_PAINT = def("road_paint:WATERY:F8F8F0");
     public static final ExpansionFluid OIL_SLICK = def("oil_slick:OILY:0C0A08:P,F,V4");
 
+    // Gas Expansion (guide/systems/gas-expansion.md)
+    public static final ExpansionFluid METHANE = def("methane:GAS:DCEFF2:F");
+    public static final ExpansionFluid ETHANE = def("ethane:GAS:E4E0F4:F");
+    public static final ExpansionFluid PROPANE = def("propane:GAS:F4DCD0:F");
+    public static final ExpansionFluid BUTANE = def("butane:GAS:F0E4B8:F");
+    public static final ExpansionFluid DRY_NATURAL_GAS = def("dry_natural_gas:GAS:F2F4E0:F");
+
     private ExpansionFluids() {}
 
     public static List<ExpansionFluid> all() {
