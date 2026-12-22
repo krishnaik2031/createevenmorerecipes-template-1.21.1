@@ -37,10 +37,16 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 public class BurnerBlock extends HorizontalDirectionalBlock implements IBE<BurnerBlockEntity> {
 
     private final BurnerKind kind;
+    private final boolean compressed;
 
     public BurnerBlock(Properties properties, BurnerKind kind) {
+        this(properties, kind, false);
+    }
+
+    public BurnerBlock(Properties properties, BurnerKind kind, boolean compressed) {
         super(properties);
         this.kind = kind;
+        this.compressed = compressed;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.NONE));
     }
 
@@ -48,9 +54,13 @@ public class BurnerBlock extends HorizontalDirectionalBlock implements IBE<Burne
         return kind;
     }
 
+    public boolean compressed() {
+        return compressed;
+    }
+
     @Override
     protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new BurnerBlock(p, kind));
+        return simpleCodec(p -> new BurnerBlock(p, kind, compressed));
     }
 
     @Override

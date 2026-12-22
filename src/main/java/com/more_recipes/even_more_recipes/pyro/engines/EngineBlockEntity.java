@@ -10,6 +10,9 @@ import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import com.more_recipes.even_more_recipes.pyro.AshSource;
 import com.more_recipes.even_more_recipes.pyro.OpenFireBlock;
 import com.more_recipes.even_more_recipes.pyro.PyroFuels;
+import com.more_recipes.even_more_recipes.pyro.upgrades.NitrousInjectorBlockEntity;
+import com.more_recipes.even_more_recipes.pyro.upgrades.PyroUpgrades;
+import com.simibubi.create.infrastructure.config.AllConfigs;
 import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
@@ -51,6 +54,10 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
     private final FluidTank tank;
     private final IItemHandler itemHandler;
     private final IFluidHandler fluidHandler;
+    /** 4 for a Compressed engine (capacity, tank and fuel use; the Stirling Engine only doubles its capacity), else 1. */
+    private final int factor;
+    private boolean turbo;
+    private boolean nitro;
 
     private int burnTime;
     private int unitRpm;
@@ -67,6 +74,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
     public EngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         kind = state.getBlock() instanceof EngineBlock engine ? engine.kind() : EngineKind.STIRLING;
+        factor = state.getBlock() instanceof EngineBlock engine && engine.compressed() ? PyroEngines.COMPRESSED_FACTOR : 1;
         fuelSlot = new ItemStackHandler(1) {
             @Override
             public int getSlotLimit(int slot) {
@@ -84,7 +92,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
                 setChanged();
             }
         };
-        tank = new FluidTank(Math.max(1, kind.tankSize()), stack -> isFuelFluid(kind, stack)) {
+        tank = new FluidTank(Math.max(1, kind.tankSize() * factor), stack -> isFuelFluid(kind, stack)) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -138,7 +146,39 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
         if (!isRunning())
             return 0;
         int base = kind == EngineKind.STIRLING ? heatRpm : unitRpm;
-        return Math.max(1, Math.round(base * throttle));
+        float boosted = base * throttle * (nitro ? PyroUpgrades.NITRO_RPM : 1);
+        return Math.min(AllConfigs.server().kinetics.maxRotationSpeed.get(), Math.max(1, Math.round(boosted)));
+    }
+
+    @Override
+    public float calculateAddedStressCapacity() {
+        float capacity = super.calculateAddedStressCapacity() * (turbo ? PyroUpgrades.TURBO_CAPACITY : 1);
+        lastCapacityProvided = capacity;
+        return capacity;
+    }
+
+    private int fuelFactor() {
+        return factor * (turbo ? PyroUpgrades.TURBO_FUEL : 1);
+    }
+
+    /** Turbocharger and Nitrous Injector on any face (fuel engines only). Returns whether either changed. */
+    private boolean readUpgrades() {
+        boolean nowTurbo = false;
+        boolean nowNitro = false;
+        for (Direction dir : Direction.values()) {
+            BlockPos at = worldPosition.relative(dir);
+            if (level.getBlockState(at).is(PyroUpgrades.TURBOCHARGER.get()))
+                nowTurbo = true;
+            else if (!nowNitro && !powered && burnTime > 0 && level.getBlockEntity(at) instanceof NitrousInjectorBlockEntity injector)
+                nowNitro = injector.boost();
+        }
+        boolean turboChanged = nowTurbo != turbo;
+        boolean changed = turboChanged || nowNitro != nitro;
+        turbo = nowTurbo;
+        nitro = nowNitro;
+        if (turboChanged && hasNetwork())
+            notifyStressCapacityChange(calculateAddedStressCapacity());
+        return changed;
     }
 
     @Override
@@ -172,7 +212,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
             ticks += (long) stack.getCount() * (PyroFuels.burnTime(stack) / EngineKind.ITEM_DIVISOR);
         if (!tank.isEmpty())
             ticks += (long) tank.getFluidAmount() * ticksPerMb(tank.getFluid());
-        return ticks / 20f;
+        return ticks / 20f / fuelFactor();
     }
 
     private int ticksPerMb(FluidStack fluid) {
@@ -231,6 +271,8 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
                 throttle = t;
                 changed = true;
             }
+            if (kind.burnsFuel() && readUpgrades())
+                changed = true;
         }
 
         if (kind == EngineKind.STIRLING) {
@@ -243,7 +285,7 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
             }
         } else if (!powered) {
             if (burnTime > 0) {
-                burnCarry += throttle;
+                burnCarry += throttle * fuelFactor();
                 int step = (int) burnCarry;
                 if (step > 0) {
                     burnCarry -= step;
@@ -353,6 +395,8 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
         compound.putBoolean("Powered", powered);
         compound.putFloat("Throttle", throttle);
         compound.putInt("HeatRpm", heatRpm);
+        compound.putBoolean("Turbo", turbo);
+        compound.putBoolean("Nitro", nitro);
         if (!clientPacket) {
             compound.putFloat("BurnCarry", burnCarry);
             compound.putInt("AshTicks", ashTicks);
@@ -371,6 +415,8 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
         powered = compound.getBoolean("Powered");
         throttle = compound.contains("Throttle") ? compound.getFloat("Throttle") : 1f;
         heatRpm = compound.getInt("HeatRpm");
+        turbo = compound.getBoolean("Turbo");
+        nitro = compound.getBoolean("Nitro");
         if (!clientPacket) {
             burnCarry = compound.getFloat("BurnCarry");
             ashTicks = compound.getInt("AshTicks");
@@ -392,6 +438,10 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity implements A
             line(tooltip, Component.translatable(key + (kind == EngineKind.STIRLING ? "no_heat" : "idle")), ChatFormatting.GRAY);
         if (throttle < 1f)
             line(tooltip, Component.translatable(key + "throttled", Math.round(throttle * 100)), ChatFormatting.YELLOW);
+        if (turbo)
+            line(tooltip, Component.translatable(key + "turbo"), ChatFormatting.AQUA);
+        if (nitro)
+            line(tooltip, Component.translatable(key + "nitro"), ChatFormatting.AQUA);
         if (kind.burnsFuel() && remainingSeconds() > 0)
             line(tooltip, Component.translatable(key + "fuel_left", Math.round(remainingSeconds())), ChatFormatting.GOLD);
         if (kind.itemFuel() && !fuelSlot.getStackInSlot(0).isEmpty())

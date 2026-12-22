@@ -69,10 +69,13 @@ public class BurnerBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     private int ashTicks;
     private ItemStack lastFuel = ItemStack.EMPTY;
     private boolean dirty;
+    /** Compressed: 4x the tank, and every fuel unit lasts half as long again. */
+    private final boolean compressed;
 
     public BurnerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         kind = state.getBlock() instanceof BurnerBlock burner ? burner.kind() : BurnerKind.PELLET;
+        compressed = state.getBlock() instanceof BurnerBlock burner && burner.compressed();
         fuelSlot = new ItemStackHandler(1) {
             @Override
             public int getSlotLimit(int slot) {
@@ -90,7 +93,7 @@ public class BurnerBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
                 setChanged();
             }
         };
-        tank = new FluidTank(Math.max(1, kind.tankSize()), stack -> isFuelFluid(kind, stack)) {
+        tank = new FluidTank(Math.max(1, kind.tankSize() * (compressed ? 4 : 1)), stack -> isFuelFluid(kind, stack)) {
             @Override
             protected void onContentsChanged() {
                 dirty = true;
@@ -150,14 +153,18 @@ public class BurnerBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         return kind.itemFuel() ? !fuelSlot.getStackInSlot(0).isEmpty() : tank.getFluidAmount() > 0;
     }
 
+    private int stretch(int ticks) {
+        return compressed ? ticks * 3 / 2 : ticks;
+    }
+
     /** Kindled ticks of fuel held: the unit plus the slot or tank. */
     public long storedTicks() {
         long ticks = fuel;
         ItemStack stack = fuelSlot.getStackInSlot(0);
         if (!stack.isEmpty())
-            ticks += (long) stack.getCount() * itemTicks(stack);
+            ticks += (long) stack.getCount() * stretch(itemTicks(stack));
         if (!tank.isEmpty())
-            ticks += (long) tank.getFluidAmount() * ticksPerMb(kind, tank.getFluid());
+            ticks += (long) tank.getFluidAmount() * stretch(ticksPerMb(kind, tank.getFluid()));
         return ticks;
     }
 
@@ -242,7 +249,7 @@ public class BurnerBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
                 return false;
             lastFuel = stack.copyWithCount(1);
             unitFactor = factorOf(stack);
-            fuel = Math.max(1, itemTicks(stack));
+            fuel = Math.max(1, stretch(itemTicks(stack)));
             fuelSlot.extractItem(0, 1, false);
             return true;
         }
@@ -253,7 +260,7 @@ public class BurnerBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         int mb = Math.min(BurnerKind.FLUID_UNIT, fluid.getAmount());
         tank.drain(mb, IFluidHandler.FluidAction.EXECUTE);
         unitFactor = 1;
-        fuel = mb * perMb;
+        fuel = stretch(mb * perMb);
         return true;
     }
 

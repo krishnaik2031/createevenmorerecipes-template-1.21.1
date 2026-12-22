@@ -77,6 +77,8 @@ public class AshPanBlockEntity extends BlockEntity implements IHaveGoggleInforma
             && burner.getRemainingBurnTime() > 0) {
             ticks = INTERVAL;
         }
+        if (com.more_recipes.even_more_recipes.pyro.upgrades.PyroUpgrades.scrubbed(level, worldPosition.above()))
+            soot = 0;
         if (ticks <= 0)
             return;
         ashCarry = stock(ASH, ExpansionItems.WOOD_ASH.get(), ashCarry + ash * ticks / 1000f);

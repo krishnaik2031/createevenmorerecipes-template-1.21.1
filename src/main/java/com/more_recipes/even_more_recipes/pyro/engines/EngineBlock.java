@@ -36,11 +36,21 @@ public class EngineBlock extends HorizontalKineticBlock implements IBE<EngineBlo
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     private final EngineKind kind;
+    private final boolean compressed;
 
     public EngineBlock(Properties properties, EngineKind kind) {
+        this(properties, kind, false);
+    }
+
+    public EngineBlock(Properties properties, EngineKind kind, boolean compressed) {
         super(properties);
         this.kind = kind;
+        this.compressed = compressed;
         registerDefaultState(defaultBlockState().setValue(LIT, false));
+    }
+
+    public boolean compressed() {
+        return compressed;
     }
 
     public EngineKind kind() {
