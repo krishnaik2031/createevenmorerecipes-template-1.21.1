@@ -26,6 +26,7 @@ public final class FluidExpansionClient {
             com.more_recipes.even_more_recipes.fluids.mechanics.heater.PipeHeaters.PIPE_HEATER.getId(),
             model -> new com.more_recipes.even_more_recipes.tiered_fluids.client.TieredPipeAttachmentModel(model, partials));
         com.more_recipes.even_more_recipes.fluids.crude.client.CrudeWorksClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.drilling.client.DrillingClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.loading.client.SteelCClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.reactor.client.ReactorClient.init(modEventBus);
         com.more_recipes.even_more_recipes.fluids.reactor.client.ReactorTiersClient.init(modEventBus);

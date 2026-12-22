@@ -55,7 +55,9 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Gas Expansion Isomerisation Unit: a gas in, its isomer out, heat and catalyst. */
         ISOMERISING("isomerising", 1, 1, 0, true, false, true),
         /** Gas Expansion Carbon Black Furnace: a gas burnt short of air into soot and hydrogen. */
-        GAS_PYROLYSIS("gas_pyrolysis", 1, 1, 1, true, true, false);
+        GAS_PYROLYSIS("gas_pyrolysis", 1, 1, 1, true, true, false),
+        /** Oil Expansion Shale Shaker: spent mud in, drilling mud and cuttings out. */
+        SHALE_SHAKING("shale_shaking", 1, 1, 2, false, false, false);
 
         public final String id;
         public final int maxFluidIn;

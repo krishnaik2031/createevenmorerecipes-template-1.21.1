@@ -33,7 +33,7 @@ CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.
 TABLE = """
 crude_oil:OILY:1A1410:P sour_crude:OILY:2A2412 shale_oil:OILY:3A2A18 bio_crude:OILY:3B3015 bitumen:OILY:0C0A08:P
 base_oil:OILY:C8A040 diesel:OILY:D6C25A gasoline:OILY:F0D878 petroleum_gas:GAS:D9D2C0 lpg:OILY:E8E4F0
-ethylene:GAS:E0F0E8 propylene:GAS:F0E8D8 benzene:WATERY:F4F0C8 drilling_mud:OILY:6B5038 seawater:WATERY:2E6FA8
+ethylene:GAS:E0F0E8 propylene:GAS:F0E8D8 benzene:WATERY:F4F0C8 drilling_mud:OILY:6B5038 spent_mud:OILY:4A3A2C seawater:WATERY:2E6FA8
 brine:WATERY:A8C8D8:P purified_brine:WATERY:D0E4EE chilled_brine:CRYO:98D8F0 spent_coolant:WATERY:3A9AA8
 lye:WATERY:E8E0F0:P chlorine:GAS:C8E870 crude_hydrogen:GAS:D8E0F0 dry_hydrogen:GAS:F4F8FF oxygen:GAS:B8D8FF
 compressed_air:GAS:E8F0F8 liquid_air:CRYO:B0E0F8 liquid_nitrogen:CRYO:D8F4FF:P nitrogen:GAS:E0E8F0
@@ -56,7 +56,7 @@ FLUIDS = []
 for tok in TABLE.split():
     p = tok.split(":")
     FLUIDS.append((p[0], p[1], tuple(int(p[2][i:i + 2], 16) for i in (0, 2, 4)), len(p) > 3))
-assert len(FLUIDS) == 89
+assert len(FLUIDS) == 90
 
 # Fluid Expansion II fluids (tools/fluids2/fe2_fluids.py is their single table)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fluids2"))
