@@ -1,6 +1,6 @@
 # Workflow: planning, models, subagents, worktrees (full text)
 
-Moved verbatim from CLAUDE.md, which keeps a short version of each rule. Read it when planning a big update or before spawning a subagent. The skills `/plan-update`, `/chat <plan>`, `/ask` and `/finish` (`.claude/skills/`) carry the procedure.
+Moved verbatim from CLAUDE.md, which keeps a short version of each rule. Read it when planning a big update or before spawning a subagent. The skills `/plan-update`, `/chat <plan>`, `/ask` and `/finish` (`.claude/skills/`) carry the procedure. `/playtest` makes the in-game checklist for what a headless run cannot see.
 
 **Cloud sessions are the normal case** (`guide/cloud.md`): where this file says worktree, use the session branch; where it says "merge into `main`", `/finish` opens a PR and the user merges it. The worktree and `tools/finish_merge.sh` rules are for local sessions.
 
