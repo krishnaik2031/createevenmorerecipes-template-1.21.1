@@ -21,6 +21,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -103,6 +104,12 @@ public final class Trolleys {
     public static final int TANKER_CAPACITY = 4000;
     public static final int COMPRESSED_TANKER_CAPACITY = 16000;
     public static final int INSULATED_TANKER_CAPACITY = 8000;
+
+    /** Trolley trains: the Tractor Trolley's own slots, wagons it pulls, speed lost per wagon; ticks between two rounds of a Coupler or Decoupling Yard. */
+    public static final int TRACTOR_SLOTS = 3;
+    public static final int MAX_WAGONS = 4;
+    public static final float WAGON_DRAG = 0.1f;
+    public static final int YARD_INTERVAL = 20;
 
     /** Ticks a Signal Block keeps between two trolleys. */
     public static final int HEADWAY = 20;
@@ -450,6 +457,39 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailSwitchBlockEntity>> SWITCH_BE =
         BLOCK_ENTITY_TYPES.register("rail_switch", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailSwitchBlockEntity(Trolleys.SWITCH_BE.get(), pos, state), SWITCH.get()).build(null));
+    // ---- Trolley trains (Trolley Automation chat 8) -------------------------------------------------------------
+
+    public static final DeferredItem<TrolleyItem> TRACTOR_TROLLEY = ITEMS.registerItem("tractor_trolley",
+        props -> new TrolleyItem(props, TRACTOR_SLOTS));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> TRAIN =
+        COMPONENTS.registerComponentType("trolley_train",
+            b -> b.persistent(ItemContainerContents.CODEC).networkSynchronized(ItemContainerContents.STREAM_CODEC));
+
+    public static final DeferredBlock<TrainYardBlock> COUPLER = BLOCKS.registerBlock("trolley_coupler",
+        props -> new TrainYardBlock(props, false), props(MapColor.COLOR_YELLOW, SoundType.COPPER));
+    public static final DeferredBlock<TrainYardBlock> DECOUPLING_YARD = BLOCKS.registerBlock("decoupling_yard",
+        props -> new TrainYardBlock(props, true), props(MapColor.COLOR_ORANGE, SoundType.COPPER));
+    public static final DeferredBlock<TrainStationBlock> TRAIN_STATION = BLOCKS.registerBlock("train_station",
+        TrainStationBlock::new, props(MapColor.COLOR_YELLOW, SoundType.COPPER));
+    public static final DeferredBlock<RailControlBlock> TRAIN_SIGNAL = BLOCKS.registerBlock("train_signal",
+        props -> new RailControlBlock(props, ControlKind.TRAIN_SIGNAL), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<RailControlBlock> TRAIN_BOARD = BLOCKS.registerBlock("train_board",
+        props -> new RailControlBlock(props, ControlKind.TRAIN_BOARD), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+
+    public static final DeferredItem<BlockItem> COUPLER_ITEM = ITEMS.registerSimpleBlockItem(COUPLER);
+    public static final DeferredItem<BlockItem> DECOUPLING_YARD_ITEM = ITEMS.registerSimpleBlockItem(DECOUPLING_YARD);
+    public static final DeferredItem<BlockItem> TRAIN_STATION_ITEM = ITEMS.registerSimpleBlockItem(TRAIN_STATION);
+    public static final DeferredItem<BlockItem> TRAIN_SIGNAL_ITEM = ITEMS.registerSimpleBlockItem(TRAIN_SIGNAL);
+    public static final DeferredItem<BlockItem> TRAIN_BOARD_ITEM = ITEMS.registerSimpleBlockItem(TRAIN_BOARD);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrainYardBlockEntity>> YARD_TRAIN_BE =
+        BLOCK_ENTITY_TYPES.register("train_yard", () -> BlockEntityType.Builder.<TrainYardBlockEntity>of(
+            (pos, state) -> new TrainYardBlockEntity(Trolleys.YARD_TRAIN_BE.get(), pos, state), COUPLER.get(),
+            DECOUPLING_YARD.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> TRAIN_STATION_BE =
+        BLOCK_ENTITY_TYPES.register("train_station", () -> BlockEntityType.Builder.<LoadingStationBlockEntity>of(
+            (pos, state) -> new TrainStationBlockEntity(Trolleys.TRAIN_STATION_BE.get(), pos, state), TRAIN_STATION.get()).build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyDepotBlockEntity>> DEPOT_BE =
         BLOCK_ENTITY_TYPES.register("trolley_depot", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TrolleyDepotBlockEntity(Trolleys.DEPOT_BE.get(), pos, state), DEPOT.get()).build(null));
@@ -472,7 +512,7 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailControlBlockEntity>> CONTROL_BE =
         BLOCK_ENTITY_TYPES.register("rail_control", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RailControlBlockEntity(Trolleys.CONTROL_BE.get(), pos, state), SIGNAL.get(), BOOSTER.get(),
-            BRAKE.get(), DETECTOR.get(), WEAR_DETECTOR.get(), FILL_DETECTOR.get(), MERGE_GATE.get(), CARGO_DETECTOR.get(), LINE_MONITOR.get(), FLUID_DETECTOR.get(), DISPATCH_MONITOR.get()).build(null));
+            BRAKE.get(), DETECTOR.get(), TRAIN_SIGNAL.get(), TRAIN_BOARD.get(), WEAR_DETECTOR.get(), FILL_DETECTOR.get(), MERGE_GATE.get(), CARGO_DETECTOR.get(), LINE_MONITOR.get(), FLUID_DETECTOR.get(), DISPATCH_MONITOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DispatchControllerBlockEntity>> DISPATCH_BE =
         BLOCK_ENTITY_TYPES.register("dispatch_controller", () -> BlockEntityType.Builder.of(
             (pos, state) -> new DispatchControllerBlockEntity(Trolleys.DISPATCH_BE.get(), pos, state), DISPATCH.get()).build(null));
@@ -642,12 +682,12 @@ public final class Trolleys {
             ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR, DISPATCH, DEMAND, DISPATCH_MONITOR,
             REQUESTER, STOCK_STATION, RESTOCK_STATION, FREIGHT_BOARD,
             GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE, SHORTAGE_ALARM,
-            VAULT_DOCK, COMPRESSED_VAULT_DOCK, FLUID_DOCK, FLOOR_GRABBER))
+            VAULT_DOCK, COMPRESSED_VAULT_DOCK, FLUID_DOCK, FLOOR_GRABBER, COUPLER, DECOUPLING_YARD, TRAIN_STATION, TRAIN_BOARD))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
             FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK, UPGRADE_BENCH, FLUID_STATION, ADDRESSED_FLUID_STATION,
             SERVICE_BAY, ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR, DEMAND, PARKING, STOCK_STATION, RESTOCK_STATION,
-            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE, VAULT_DOCK, COMPRESSED_VAULT_DOCK, FLUID_DOCK, FLOOR_GRABBER))
+            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE, VAULT_DOCK, COMPRESSED_VAULT_DOCK, FLUID_DOCK, FLOOR_GRABBER, COUPLER, DECOUPLING_YARD, TRAIN_STATION))
             DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onTaken);
@@ -670,7 +710,8 @@ public final class Trolleys {
             DISPATCH_ITEM, DEMAND_ITEM, PARKING_ITEM, DISPATCH_MONITOR_ITEM, PRIORITY_TAG,
             ORDER_TICKET, REQUESTER_ITEM, STOCK_STATION_ITEM, RESTOCK_STATION_ITEM, FREIGHT_BOARD_ITEM, ADDRESS_SWITCH_ITEM,
             GAUGE_STATION_ITEM, BATCH_STATION_ITEM, CROSS_DOCK_ITEM, WAREHOUSE_ITEM, SHORTAGE_ALARM_ITEM, RETURN_STAMP,
-            VAULT_DOCK_ITEM, COMPRESSED_VAULT_DOCK_ITEM, FLUID_DOCK_ITEM, FLOOR_GRABBER_ITEM, FREIGHT_TROLLEY, HOPPER_TROLLEY);
+            VAULT_DOCK_ITEM, COMPRESSED_VAULT_DOCK_ITEM, FLUID_DOCK_ITEM, FLOOR_GRABBER_ITEM, FREIGHT_TROLLEY, HOPPER_TROLLEY,
+            TRACTOR_TROLLEY, COUPLER_ITEM, DECOUPLING_YARD_ITEM, TRAIN_STATION_ITEM, TRAIN_SIGNAL_ITEM, TRAIN_BOARD_ITEM);
     }
 
     /** The item of an upgrade. */
@@ -698,7 +739,8 @@ public final class Trolleys {
     /** Every trolley kind (the client tints them with the trolley's paint). */
     public static List<DeferredItem<? extends TrolleyItem>> trolleyItems() {
         return List.of(TROLLEY, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
-            TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FREIGHT_TROLLEY, HOPPER_TROLLEY);
+            TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FREIGHT_TROLLEY, HOPPER_TROLLEY,
+            TRACTOR_TROLLEY);
     }
 
     /** The Tanker Trolleys are fluid-handler items (Create's spouts, drains and pipes can fill and empty them). */

@@ -65,6 +65,8 @@ public class TrolleyItem extends Item {
 
     /** Whether {@code stack} may go into this trolley: Cargo Crates only into the crate trolley, which takes packages only. */
     public boolean accepts(ItemStack stack) {
+        if (Trains.count(stack) > 0)
+            return false;
         if (kind == Kind.PACKAGES)
             return PackageItem.isPackage(stack);
         return !CargoCrates.isCrate(stack);
@@ -82,7 +84,8 @@ public class TrolleyItem extends Item {
         if (!(trolley.getItem() instanceof TrolleyItem item))
             return 1.0f;
         TrolleyUpgrade bearing = TrolleyUpgrade.on(trolley, TrolleyUpgrade.Family.BEARING);
-        return item.speedFactor + (bearing == null ? 0f : bearing.tier() * Trolleys.BEARING_BONUS);
+        float factor = item.speedFactor + (bearing == null ? 0f : bearing.tier() * Trolleys.BEARING_BONUS);
+        return factor * (1f - Trains.count(trolley) * Trolleys.WAGON_DRAG);
     }
 
     public static boolean hasUpgrade(ItemStack trolley, TrolleyUpgrade upgrade) {
@@ -132,6 +135,8 @@ public class TrolleyItem extends Item {
 
     /** Whether the trolley carries nothing (a Tanker Trolley: no fluid). */
     public static boolean isEmpty(ItemStack trolley) {
+        if (Trains.count(trolley) > 0) // a train is never "an empty trolley"
+            return false;
         if (trolley.getItem() instanceof TankerTrolleyItem)
             return TankerTrolleyItem.amount(trolley) == 0;
         return trolley.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().findAny().isEmpty();
@@ -148,6 +153,11 @@ public class TrolleyItem extends Item {
         for (ItemStack stack : cargo(trolley))
             if (PackageItem.isPackage(stack) && !PackageItem.getAddress(stack).isBlank())
                 return PackageItem.getAddress(stack);
+        for (ItemStack wagon : Trains.wagons(trolley)) {
+            String own = address(wagon);
+            if (!own.isEmpty())
+                return own;
+        }
         return "";
     }
 
@@ -245,6 +255,12 @@ public class TrolleyItem extends Item {
             if (!slot.isEmpty())
                 shown.add(slot);
         appendCapacity(stack, tooltip);
+        if (Trains.count(stack) > 0) {
+            tooltip.add(Component.translatable("createevenmorerecipes.trolley.train.wagons", Trains.count(stack), Trolleys.MAX_WAGONS)
+                .withStyle(ChatFormatting.YELLOW));
+            for (ItemStack wagon : Trains.wagons(stack))
+                tooltip.add(Component.literal("  ").append(wagon.getHoverName()).withStyle(ChatFormatting.DARK_GRAY));
+        }
         if (minTier != RailTier.FRONTIER)
             tooltip.add(Component.translatable("createevenmorerecipes.trolley.min_tier",
                 Component.translatable("createevenmorerecipes.trolley.tier." + minTier.name().toLowerCase(java.util.Locale.ROOT)))

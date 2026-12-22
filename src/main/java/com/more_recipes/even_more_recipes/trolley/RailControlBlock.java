@@ -54,18 +54,19 @@ public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
 
     @Override
     protected boolean isSignalSource(BlockState state) {
-        return kind == ControlKind.DETECTOR || kind == ControlKind.CARGO || kind == ControlKind.WEAR;
+        return kind == ControlKind.DETECTOR || kind == ControlKind.CARGO || kind == ControlKind.WEAR || kind == ControlKind.TRAIN_BOARD;
     }
 
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return (kind == ControlKind.DETECTOR || kind == ControlKind.CARGO || kind == ControlKind.WEAR) && state.getValue(LIT) ? 15 : 0;
+        return isSignalSource(state) && state.getValue(LIT) ? 15 : 0;
     }
 
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
         return kind == ControlKind.SIGNAL || kind == ControlKind.FILL || kind == ControlKind.MERGE || kind == ControlKind.MONITOR
-            || kind == ControlKind.FLUID || kind == ControlKind.WEAR || kind == ControlKind.DISPATCH;
+            || kind == ControlKind.FLUID || kind == ControlKind.WEAR || kind == ControlKind.DISPATCH
+            || kind == ControlKind.TRAIN_SIGNAL || kind == ControlKind.TRAIN_BOARD;
     }
 
     /**
@@ -75,7 +76,7 @@ public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return getBlockEntityOptional(level, pos).map(control -> switch (kind) {
-            case FILL, FLUID, WEAR -> control.fillSignal();
+            case FILL, FLUID, WEAR, TRAIN_BOARD -> control.fillSignal();
             case MONITOR -> control.monitorSignal();
             case DISPATCH -> control.dispatchSignal();
             default -> control.holding() > 0 ? 15 : 0;
