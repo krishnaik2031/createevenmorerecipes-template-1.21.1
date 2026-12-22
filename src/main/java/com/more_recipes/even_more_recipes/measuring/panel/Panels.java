@@ -26,7 +26,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Registration of the wall panels and the Calibration Key (Measuring Blocks, chats 2 and 3). */
+/** Registration of the wall panels and the Calibration Key (Measuring Blocks, chats 2 to 4). */
 public final class Panels {
 
     private static final DeferredRegister.DataComponents COMPONENTS =
@@ -55,6 +55,12 @@ public final class Panels {
     public static final Panel ITEM_TOTALIZER = panel("item_totalizer", ItemTotalizerBlockEntity::new);
     public static final Panel IDLE_MONITOR = panel("idle_monitor", IdleMonitorBlockEntity::new);
     public static final Panel JAM_DETECTOR = panel("jam_detector", JamDetectorBlockEntity::new);
+    public static final Panel LIGHT_METER = panel("light_meter", LightMeterBlockEntity::new);
+    public static final Panel ALTIMETER = panel("altimeter", AltimeterBlockEntity::new);
+    public static final Panel RANGEFINDER = panel("rangefinder", RangefinderBlockEntity::new);
+    public static final Panel ENTITY_RADAR = panel("entity_radar", EntityRadarBlockEntity::new);
+    public static final Panel CROP_METER = panel("crop_meter", CropMeterBlockEntity::new);
+    public static final Panel TICK_METER = panel("tick_meter", TickMeterBlockEntity::new);
 
     private interface Factory {
         PanelBlockEntity create(BlockEntityType<?> type, BlockPos pos, BlockState state);

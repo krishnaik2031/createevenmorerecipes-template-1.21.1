@@ -289,4 +289,40 @@ public final class MeasuringScenes {
             "The Batching Valve lets a set amount through, then shuts. Set the amount on a side.",
             "A redstone pulse or an empty hand starts the next batch.");
     }
+
+    public static void lightMeter(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.LIGHT_METER, "Reading the Light",
+            "The Light Meter shows the light level on its face.",
+            "Its comparator output is the same number, from 0 to 15.");
+    }
+
+    public static void altimeter(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.ALTIMETER, "Knowing Your Height",
+            "The Altimeter shows the height it is at.",
+            "Its dial and comparator span the whole build height.");
+    }
+
+    public static void rangefinder(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.RANGEFINDER, "Measuring Distance",
+            "The Rangefinder looks straight out from its face.",
+            "It reads the blocks of space before the first solid block, up to 64.");
+    }
+
+    public static void entityRadar(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.ENTITY_RADAR, "Watching for Creatures",
+            "The Entity Radar counts creatures around it.",
+            "An empty hand picks monsters, players or animals. Sneaking changes the radius.");
+    }
+
+    public static void cropMeter(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.CROP_METER, "Checking the Harvest",
+            "The Crop Meter averages the ripeness of the field in front of it.",
+            "When every crop is ripe, it gives a redstone signal.");
+    }
+
+    public static void tickMeter(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.TICK_METER, "Watching for Lag",
+            "The Server Tick Meter shows how long a tick takes.",
+            "Above 50 milliseconds the server is lagging, and it signals.");
+    }
 }

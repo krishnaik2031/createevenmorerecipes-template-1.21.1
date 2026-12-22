@@ -42,6 +42,12 @@ public final class MeasuringPonder implements PonderPlugin {
         helper.addStoryBoard(id("item_totalizer"), PANEL, MeasuringScenes::itemTotalizer, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("idle_monitor"), PANEL, MeasuringScenes::idleMonitor, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("jam_detector"), PANEL, MeasuringScenes::jamDetector, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("light_meter"), PANEL, MeasuringScenes::lightMeter, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("altimeter"), PANEL, MeasuringScenes::altimeter, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("rangefinder"), PANEL, MeasuringScenes::rangefinder, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("entity_radar"), PANEL, MeasuringScenes::entityRadar, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("crop_meter"), PANEL, MeasuringScenes::cropMeter, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("tick_meter"), PANEL, MeasuringScenes::tickMeter, AllCreatePonderTags.DISPLAY_SOURCES);
         helper.addStoryBoard(id("fluid_totalizer"), PANEL, MeasuringScenes::fluidTotalizer, AllCreatePonderTags.FLUIDS);
         helper.addStoryBoard(id("batching_valve"), PANEL, MeasuringScenes::batchingValve, AllCreatePonderTags.FLUIDS);
     }

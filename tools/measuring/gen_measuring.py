@@ -147,6 +147,12 @@ RECIPES = {
     "jam_detector": ["create:andesite_casing", AM, "minecraft:observer", "minecraft:redstone_lamp"],
     "fluid_totalizer": ["create:andesite_casing", PM, "create:fluid_pipe", "minecraft:glass_pane"],
     "batching_valve": ["create:andesite_casing", PM, "create:fluid_valve", "minecraft:redstone"],
+    "light_meter": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:daylight_detector"],
+    "altimeter": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:iron_ingot"],
+    "rangefinder": ["create:andesite_casing", PM, "minecraft:glass_pane", "minecraft:spyglass"],
+    "entity_radar": ["create:andesite_casing", PM, "minecraft:compass", "minecraft:redstone"],
+    "crop_meter": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:wheat_seeds"],
+    "tick_meter": ["create:andesite_casing", PM, "minecraft:clock", "minecraft:comparator"],
 }
 
 
@@ -154,7 +160,8 @@ RECIPES = {
 
 def panel_face(name):
     img = casing()
-    if name in ("peak_hold_dial", "remote_dial", "rate_meter", "idle_monitor", "jam_detector"):
+    if name in ("peak_hold_dial", "remote_dial", "rate_meter", "idle_monitor", "jam_detector", "light_meter",
+                "altimeter", "rangefinder", "entity_radar", "crop_meter", "tick_meter"):
         return face("dial", PANELS[name])
     if name == "instrument_panel":
         for cx in (0, 8):
@@ -232,6 +239,12 @@ PANELS = {
     "item_totalizer": (0xC8, 0xA8, 0x30, 255),
     "idle_monitor": (0x2F, 0x7A, 0xC8, 255),
     "jam_detector": (0xD6, 0x8A, 0x20, 255),
+    "light_meter": (0xC8, 0xA8, 0x30, 255),
+    "altimeter": (0x2F, 0x7A, 0xC8, 255),
+    "rangefinder": (0x8A, 0x4A, 0xB0, 255),
+    "entity_radar": (0xB4, 0x2A, 0x20, 255),
+    "crop_meter": (0x3A, 0x9A, 0x4A, 255),
+    "tick_meter": (0x55, 0x55, 0x55, 255),
 }
 
 # Flow gates (chat 3): id -> accent colour
@@ -320,6 +333,18 @@ NAMES = {
                         "Sneak-click it with an empty hand to clear the total."),
     "batching_valve": ("Batching Valve", "Passes a _set amount_, then _shuts_.", "A redstone pulse",
                        "Starts the next batch, like an empty-hand click."),
+    "light_meter": ("Light Meter", "The _light level_ on its face.", "On a wall",
+                    "Needle and comparator read 0 to 15, daylight included."),
+    "altimeter": ("Altimeter", "Shows its _height_ in the world.", "On a wall",
+                  "Goggles add the height above sea level."),
+    "rangefinder": ("Rangefinder", "_Distance_ to the first block ahead.", "Looking across a gap",
+                    "Reads up to 64 blocks. A comparator reads the distance, up to 15."),
+    "entity_radar": ("Entity Radar", "Counts _monsters, players or animals_ around it.", "Empty-hand clicking it",
+                     "Picks what it counts; sneaking steps the radius."),
+    "crop_meter": ("Crop Meter", "Average _ripeness_ of the field in front.", "Every crop ripe",
+                   "Its lamp lights and it gives a _redstone signal_."),
+    "tick_meter": ("Server Tick Meter", "_Milliseconds per tick_ of the server.", "Above 50 ms",
+                   "The server is _lagging_: lamp and redstone signal."),
 }
 
 ADVANCEMENTS = {
@@ -340,6 +365,12 @@ ADVANCEMENTS = {
     "jam_detector": ("Stuck Fast", "Place a Jam Detector"),
     "fluid_totalizer": ("Every Drop", "Place a Fluid Totalizer"),
     "batching_valve": ("Measured Pour", "Place a Batching Valve"),
+    "light_meter": ("Bright Idea", "Place a Light Meter"),
+    "altimeter": ("Head for Heights", "Place an Altimeter"),
+    "rangefinder": ("Measure Twice", "Place a Rangefinder"),
+    "entity_radar": ("Who Goes There", "Place an Entity Radar"),
+    "crop_meter": ("Harvest Time?", "Place a Crop Meter"),
+    "tick_meter": ("Watching the Clock", "Place a Server Tick Meter"),
 }
 
 JEI = {
@@ -395,6 +426,19 @@ JEI = {
     "batching_valve": "Fills like the Fluid Totalizer but lets in exactly one batch, then shuts. Set the batch on a side "
                       "face in steps of 250 mB, up to 64,000 mB (1,000 to begin with). A redstone pulse or an empty hand "
                       "starts the next batch. A comparator reads the progress, 15 once the batch is through.",
+    "light_meter": "Shows the light level on its face, 0 to 15, daylight included. A comparator reads the same level; "
+                   "goggles split it into block and sky light.",
+    "altimeter": "Shows the height (Y) of the block it is on. The dial and comparator span the build height, bottom to "
+                 "top; goggles add the height above sea level.",
+    "rangefinder": "Looks straight out from its face and shows how many blocks of space there are before the first solid "
+                   "block, up to 64. A comparator reads the distance up to 15, and 0 when nothing is in range.",
+    "entity_radar": "Counts monsters, players or animals in a cube around it once a second: empty hand picks which, "
+                    "sneaking steps the radius (8, 16 or 32 blocks). A comparator reads the count, up to 15.",
+    "crop_meter": "Averages the ripeness of crops in the 9 by 9 field in front of it, at its height and two blocks "
+                  "below. A comparator reads it; when every crop is ripe its lamp lights and it gives a redstone signal.",
+    "tick_meter": "Shows the server's average milliseconds per tick. At 50 and below the server keeps its 20 ticks a "
+                  "second; above that the lamp lights and it gives a redstone signal. A comparator reads 0 to 15 for 0 "
+                  "to 50 ms.",
 }
 
 TEXT = {
@@ -424,6 +468,11 @@ PANEL_TEXT = {
     "total": "Total: %1$s", "more_kinds": "and %1$s more kinds", "nothing": "Nothing to watch behind it",
     "limit": "Limit: %1$s s", "idle": "IDLE for %1$s s", "quiet": "Quiet for %1$s s",
     "jammed": "JAMMED for %1$s s", "waiting": "Unchanged for %1$s s",
+    "light": "Light: %1$s", "light_parts": "Block %1$s, sky %2$s", "height": "Height: Y %1$s",
+    "sea": "Above sea level: %1$s", "range": "Clear ahead: %1$s blocks", "range_none": "Nothing within %1$s blocks",
+    "radar.monsters": "Monsters: %1$s", "radar.players": "Players: %1$s", "radar.animals": "Animals: %1$s",
+    "radar_radius": "Radius: %1$s", "no_crops": "No crops in front", "ripeness": "Ripeness: %1$s%%",
+    "ripe_count": "Ripe: %1$s of %2$s", "mspt": "Tick: %1$s ms", "tps": "TPS: %1$s",
 }
 
 
