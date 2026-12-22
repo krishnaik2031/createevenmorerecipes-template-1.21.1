@@ -730,6 +730,7 @@ public class CreateEvenMoreRecipes {
         // Quartz update: ten quartz types, budding blocks, crystal_growing recipe type (loading the class registers them)
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
         com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
+        com.more_recipes.even_more_recipes.decor.GeneratedDecor.init(); // tools/decor/gen_decor.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.init();
         com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();
@@ -1128,6 +1129,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.extras.QuartzExtras.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.decor.GeneratedDecor.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(out); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(out);
