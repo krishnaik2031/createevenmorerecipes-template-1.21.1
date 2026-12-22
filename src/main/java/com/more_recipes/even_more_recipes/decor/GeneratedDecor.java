@@ -31,6 +31,14 @@ public final class GeneratedDecor {
         add("mirror_stainless_panel_slab", SlabBlock::new, Blocks.ANDESITE);
         add("mirror_stainless_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
         add("mirror_stainless_panel_wall", WallBlock::new, Blocks.ANDESITE);
+        add("corrugated_weathering_facade", Block::new, Blocks.ANDESITE);
+        add("corrugated_weathering_facade_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("corrugated_weathering_facade_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("corrugated_weathering_facade_wall", WallBlock::new, Blocks.ANDESITE);
+        add("riveted_weathering_facade", Block::new, Blocks.ANDESITE);
+        add("riveted_weathering_facade_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("riveted_weathering_facade_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("riveted_weathering_facade_wall", WallBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}

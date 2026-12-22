@@ -21,3 +21,13 @@
 ## Testing
 
 Temporary game test: a Creative Motor facing down on top of a booster sets the speed (`generatedSpeed.setValue`). Not yet seen in a client: booster models, shaft, gauges, JEI text placement.
+
+## Chat 2 (built)
+
+- Cracking: `steam_cracking/gasworks/` ethane (Ethylene 800) and propane (Ethylene 450, Propylene 350, Fuel Gas 150), superheated.
+- **Isomerisation Unit** (`isomerising`, heat, High pressure, Zeolite Catalyst): Butane 1000 -> Isobutane 950; Fuel Blending: Gasoline 750 + Isobutane 250 -> Premium Gasoline 1000.
+- **Carbon Black Furnace** (`gas_pyrolysis`, superheated): Methane / Ethane 1000 -> Carbon Black (Oil Works' item) 2 / 3 (no hydrogen output: it closed a fluid loop). Carbon Black also crafts into Black Dye.
+- Fuels (`gasworks/GasFuels`): Turbine ticks/mB Methane 7, Ethane 8, Propane 10, Butane and Isobutane 11; Engine ticks/mB Propane 24, Butane 28, Isobutane 30; Heat Exchanger mB per 60 ticks 38 / 34 / 32.
+- Generator `tools/gasworks/gen_gas_chemistry.py`; lang added by hand with `lang_add.py`. Not yet seen in a client.
+- **Camp Stove** (`gasworks/stove/`): Propane / Butane / LPG (1000 mB, filled from a Gas Cylinder or pipe, 1 mB/t while cooking); campfire recipes at 3x speed.
+- **Aerosol Canner** and **Spray Can** (`gasworks/spray/`): canner tanks of paint and Propane / Butane; right-click with an empty can (250 mB paint + 100 mB gas = 32 blocks, the Spray Painter's `PaintTargets`).

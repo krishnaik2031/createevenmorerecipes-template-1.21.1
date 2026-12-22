@@ -51,7 +51,11 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Oil Works Fuel Blending Tank: 2 fluids in, 1 fluid out, no heat. */
         FUEL_BLENDING("fuel_blending", 2, 1, 0, false, false, false),
         /** Gas Expansion Gas Dehydrator: 1 gas in, up to 2 fluids out, heat to regenerate, desiccant catalyst. */
-        GAS_DRYING("gas_drying", 2, 2, 0, true, false, true);
+        GAS_DRYING("gas_drying", 2, 2, 0, true, false, true),
+        /** Gas Expansion Isomerisation Unit: a gas in, its isomer out, heat and catalyst. */
+        ISOMERISING("isomerising", 1, 1, 0, true, false, true),
+        /** Gas Expansion Carbon Black Furnace: a gas burnt short of air into soot and hydrogen. */
+        GAS_PYROLYSIS("gas_pyrolysis", 1, 1, 1, true, true, false);
 
         public final String id;
         public final int maxFluidIn;

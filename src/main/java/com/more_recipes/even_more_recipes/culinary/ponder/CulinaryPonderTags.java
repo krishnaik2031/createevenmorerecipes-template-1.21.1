@@ -32,6 +32,7 @@ public final class CulinaryPonderTags {
         "supercompressed_chocolate_moulder",
         "enrober", "compressed_enrober", "supercompressed_enrober",
         "gelato_freezer", "compressed_gelato_freezer", "supercompressed_gelato_freezer", "soft_serve_machine", "compressed_soft_serve_machine", "supercompressed_soft_serve_machine", "cone_iron", "compressed_cone_iron", "supercompressed_cone_iron", "ice_shaver", "compressed_ice_shaver", "supercompressed_ice_shaver",
+        "cotton_candy_spinner", "compressed_cotton_candy_spinner", "supercompressed_cotton_candy_spinner", "taffy_puller", "compressed_taffy_puller", "supercompressed_taffy_puller", "rock_candy_crystallizer", "compressed_rock_candy_crystallizer", "supercompressed_rock_candy_crystallizer", "jawbreaker_drum", "compressed_jawbreaker_drum", "supercompressed_jawbreaker_drum",
         // drinks
         "withering_rack", "tea_press", "coffee_roaster", "espresso_machine", "cocktail_shaker", "soda_fountain",
         // bakery (scenes in CulinaryBakeryScenes)

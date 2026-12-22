@@ -15,6 +15,7 @@ import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.chocolate.Chocolate;
 import com.more_recipes.even_more_recipes.culinary.mithai.Mithai;
 import com.more_recipes.even_more_recipes.culinary.parlour.Parlour;
+import com.more_recipes.even_more_recipes.culinary.candy.Candy;
 import com.more_recipes.even_more_recipes.culinary.pantry.Pantry;
 import com.more_recipes.even_more_recipes.culinary.spices.Spices;
 import com.more_recipes.even_more_recipes.culinary.twins.CulinaryTwins;
@@ -44,6 +45,7 @@ public final class Culinary {
         Chocolate.init();
         Frozen.init();
         Parlour.init();
+        Candy.init();
         Drinks.init();
         Bakery.init();
         CulinaryTwins.init();
@@ -60,6 +62,7 @@ public final class Culinary {
         Chocolate.commonSetup();
         Frozen.commonSetup();
         Parlour.commonSetup();
+        Candy.commonSetup();
         Drinks.commonSetup();
         Bakery.commonSetup();
         CulinaryTwins.commonSetup();
@@ -85,6 +88,7 @@ public final class Culinary {
         Chocolate.registerCapabilities(event);
         Frozen.registerCapabilities(event);
         Parlour.registerCapabilities(event);
+        Candy.registerCapabilities(event);
         Drinks.registerCapabilities(event);
         Bakery.registerCapabilities(event);
         CulinaryTwins.registerCapabilities(event);
@@ -102,6 +106,7 @@ public final class Culinary {
         items.addAll(Chocolate.tabItems());
         items.addAll(Frozen.tabItems());
         items.addAll(Parlour.tabItems());
+        items.addAll(Candy.tabItems());
         items.addAll(Drinks.tabItems());
         items.addAll(Bakery.tabItems());
         items.addAll(CulinaryTwins.tabItems());

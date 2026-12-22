@@ -47,7 +47,9 @@ public final class CulinaryTwins {
         // Dessert Expansion chat 2
         Station.ENROBER,
         // Dessert Expansion chat 3: the frozen parlour
-        Station.GELATO_FREEZER, Station.SOFT_SERVE_MACHINE, Station.CONE_IRON, Station.ICE_SHAVER);
+        Station.GELATO_FREEZER, Station.SOFT_SERVE_MACHINE, Station.CONE_IRON, Station.ICE_SHAVER,
+        // Dessert Expansion chat 5: the candy works
+        Station.COTTON_CANDY_SPINNER, Station.TAFFY_PULLER, Station.ROCK_CANDY_CRYSTALLIZER, Station.JAWBREAKER_DRUM);
 
     private static final Map<Station, Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> TWINS =
         new EnumMap<>(Station.class);
