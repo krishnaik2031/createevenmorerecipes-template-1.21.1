@@ -186,6 +186,7 @@
     "createevenmorerecipes:silal_stovework_slab",
     "createevenmorerecipes:silal_grille_panel_slab",
     "createevenmorerecipes:tailings_bricks_slab",
-    "createevenmorerecipes:tailings_concrete_slab"
+    "createevenmorerecipes:tailings_concrete_slab",
+    "createevenmorerecipes:lagged_tank_cladding_slab"
   ]
 }

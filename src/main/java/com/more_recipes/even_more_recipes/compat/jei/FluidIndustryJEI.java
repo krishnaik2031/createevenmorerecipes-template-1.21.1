@@ -23,6 +23,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import com.more_recipes.even_more_recipes.fluidindustry.foundry.BronzeFoundry;
+import com.more_recipes.even_more_recipes.fluidindustry.heat.HeatLoops;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
@@ -52,6 +53,12 @@ public final class FluidIndustryJEI {
         info(registration, BronzeFoundry.BUCKET_DREDGE.stack(), "bucket_dredge");
         info(registration, BronzeFoundry.COMPRESSED_BUCKET_DREDGE.stack(), "compressed_bucket_dredge");
         info(registration, new ItemStack(BronzeFoundry.TUNED_ALARM_BELL_ITEM.get()), "tuned_alarm_bell");
+        info(registration, HeatLoops.HEATER.stack(), "thermal_oil_heater");
+        info(registration, HeatLoops.COMPRESSED_HEATER.stack(), "compressed_thermal_oil_heater");
+        info(registration, HeatLoops.HEAT_JACKET.stack(), "heat_jacket");
+        info(registration, HeatLoops.EXPANSION_TANK.stack(), "expansion_tank");
+        info(registration, HeatLoops.HEAT_METER.stack(), "heat_meter");
+        info(registration, HeatLoops.LAGGING.toStack(), "slag_wool_lagging");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
