@@ -57,6 +57,10 @@ BLOCKS = [
     ("ribbed_white_iron_panel_slab", "slab", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Slab"),
     ("ribbed_white_iron_panel_stairs", "stairs", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Stairs"),
     ("ribbed_white_iron_panel_wall", "wall", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Wall"),
+    ("lagged_pipe_cladding", "pillar", "createevenmorerecipes:slag_wool", "minecraft:block/white_wool@#b6ae9c|minecraft:block/iron_block@#8d9197", "Lagged Pipe Cladding"),
+    ("lagged_tank_cladding", "cube", "createevenmorerecipes:slag_wool", "minecraft:block/white_wool@#b6ae9c", "Lagged Tank Cladding"),
+    ("lagged_tank_cladding_slab", "slab", "lagged_tank_cladding", "createevenmorerecipes:block/decor/lagged_tank_cladding", "Lagged Tank Cladding Slab"),
+    ("lagged_tank_cladding_stairs", "stairs", "lagged_tank_cladding", "createevenmorerecipes:block/decor/lagged_tank_cladding", "Lagged Tank Cladding Stairs"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
