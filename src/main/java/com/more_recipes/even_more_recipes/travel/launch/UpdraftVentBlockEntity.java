@@ -63,7 +63,8 @@ public class UpdraftVentBlockEntity extends KineticBlockEntity {
         double top = worldPosition.getY() + 1 + height;
         AABB column = new AABB(worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(),
             worldPosition.getX() + 1, top, worldPosition.getZ() + 1);
-        for (Entity entity : level.getEntitiesOfClass(Entity.class, column,
+        // The lift must push every tick, so this cannot be throttled; one column, only while powered.
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, column, // perf-ok
                 e -> (e instanceof LivingEntity || e instanceof ItemEntity) && !e.isPassenger() && !e.isSpectator())) {
             entity.resetFallDistance();
             // A player's movement is decided by their own client.
