@@ -304,5 +304,95 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ribbed_white_iron_panel_wall.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ribbed_white_iron_panel_wall.json"
     ]
+  },
+  "tailings_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tailings_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks.json"
+    ]
+  },
+  "tailings_bricks_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks_slab.json"
+    ]
+  },
+  "tailings_bricks_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks_stairs.json"
+    ]
+  },
+  "tailings_bricks_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks_wall.json"
+    ]
+  },
+  "tailings_concrete": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tailings_concrete.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_concrete.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_concrete.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_concrete.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_concrete.json"
+    ]
+  },
+  "tailings_concrete_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_concrete_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_concrete_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_concrete_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_concrete_slab.json"
+    ]
+  },
+  "tailings_concrete_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_concrete_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_concrete_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_concrete_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_concrete_stairs.json"
+    ]
   }
 }

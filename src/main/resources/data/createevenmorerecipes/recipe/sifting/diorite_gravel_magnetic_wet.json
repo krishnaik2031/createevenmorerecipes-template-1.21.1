@@ -13,7 +13,12 @@
   "mesh": {
     "item": "createevenmorerecipes:magnetic_mesh"
   },
-  "results": [],
+  "results": [
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
+    }
+  ],
   "tag_results": [
     {
       "tag": "c:nuggets/nickel",

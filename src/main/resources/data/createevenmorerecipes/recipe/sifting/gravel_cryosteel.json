@@ -90,6 +90,10 @@
     {
       "id": "create:zinc_nugget",
       "chance": 0.096
+    },
+    {
+      "id": "createevenmorerecipes:gravel_tailings",
+      "chance": 0.2
     }
   ],
   "processing_time": 15

@@ -182,6 +182,8 @@
     "createevenmorerecipes:corrugated_weathering_facade_slab",
     "createevenmorerecipes:riveted_weathering_facade_slab",
     "createevenmorerecipes:cobbled_white_iron_slab",
-    "createevenmorerecipes:ribbed_white_iron_panel_slab"
+    "createevenmorerecipes:ribbed_white_iron_panel_slab",
+    "createevenmorerecipes:tailings_bricks_slab",
+    "createevenmorerecipes:tailings_concrete_slab"
   ]
 }

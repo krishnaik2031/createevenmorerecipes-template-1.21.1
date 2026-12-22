@@ -57,6 +57,13 @@ BLOCKS = [
     ("ribbed_white_iron_panel_slab", "slab", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Slab"),
     ("ribbed_white_iron_panel_stairs", "stairs", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Stairs"),
     ("ribbed_white_iron_panel_wall", "wall", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Wall"),
+    ("tailings_bricks", "cube", "createevenmorerecipes:gravel_tailings", "minecraft:block/stone_bricks@#857b69", "Tailings Bricks"),
+    ("tailings_bricks_slab", "slab", "tailings_bricks", "createevenmorerecipes:block/decor/tailings_bricks", "Tailings Bricks Slab"),
+    ("tailings_bricks_stairs", "stairs", "tailings_bricks", "createevenmorerecipes:block/decor/tailings_bricks", "Tailings Bricks Stairs"),
+    ("tailings_bricks_wall", "wall", "tailings_bricks", "createevenmorerecipes:block/decor/tailings_bricks", "Tailings Bricks Wall"),
+    ("tailings_concrete", "cube", "createevenmorerecipes:gravel_tailings", "minecraft:block/white_concrete_powder@#8d877b", "Tailings Concrete"),
+    ("tailings_concrete_slab", "slab", "tailings_concrete", "createevenmorerecipes:block/decor/tailings_concrete", "Tailings Concrete Slab"),
+    ("tailings_concrete_stairs", "stairs", "tailings_concrete", "createevenmorerecipes:block/decor/tailings_concrete", "Tailings Concrete Stairs"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
