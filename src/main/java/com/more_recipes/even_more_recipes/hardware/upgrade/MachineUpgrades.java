@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.hardware.upgrade;
 
+import com.more_recipes.even_more_recipes.workshop.sifter.SifterBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -182,6 +183,11 @@ public final class MachineUpgrades {
                                            MachineUpgradeItem item, net.minecraft.core.Direction face) {
         if (player.level().isClientSide)
             return InteractionResult.SUCCESS;
+        if ((item.kind() == MachineUpgradeItem.Kind.OILER || item.kind() == MachineUpgradeItem.Kind.MENDER)
+            && !(machine instanceof SifterBlockEntity)) {
+            player.displayClientMessage(Component.translatable("createevenmorerecipes.upgrade.sifter_only"), true);
+            return InteractionResult.FAIL;
+        }
         MachineUpgradeState.Refusal refusal = machine.upgrades.check(item);
         if (refusal != null) {
             player.displayClientMessage(Component.translatable(refusal == MachineUpgradeState.Refusal.FULL

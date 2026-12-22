@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.machine;
 
+import com.more_recipes.even_more_recipes.workshop.sifter.SifterBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,6 +44,8 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
             lines.add(status(machine));
         if (mode != 1) {
             lines.add(inputs(machine));
+            if (machine instanceof SifterBlockEntity sifter)
+                lines.add(mesh(sifter));
             if (machine.inputTank != null && !machine.inputTank.isEmpty())
                 lines.add(tank("input_tank", machine.inputTank));
             for (FluidTank output : machine.outputTanks)
@@ -80,6 +83,15 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
             return line.append(Component.translatable(KEY + "empty"));
         line.append(first.getHoverName()).append(" x" + first.getCount());
         return kinds > 1 ? line.append(Component.translatable(KEY + "more", kinds - 1)) : line;
+    }
+
+    /** The Sifter's mesh and how much of it is left, flagged when nearly worn out. */
+    private static MutableComponent mesh(SifterBlockEntity sifter) {
+        ItemStack mesh = sifter.inputInv.getStackInSlot(SifterBlockEntity.MESH_SLOT);
+        if (mesh.isEmpty())
+            return Component.translatable(KEY + "no_mesh");
+        int left = (mesh.getMaxDamage() - mesh.getDamageValue()) * 100 / Math.max(1, mesh.getMaxDamage());
+        return Component.translatable(KEY + (left <= 10 ? "mesh_worn" : "mesh"), left);
     }
 
     private static MutableComponent tank(String label, FluidTank tank) {
