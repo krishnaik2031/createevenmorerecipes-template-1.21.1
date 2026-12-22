@@ -14,6 +14,8 @@ import com.more_recipes.even_more_recipes.compat.jei.KitchenCategory;
 import com.more_recipes.even_more_recipes.culinary.frozen.ConeBakingRecipe;
 import com.more_recipes.even_more_recipes.culinary.frozen.Frozen;
 import com.more_recipes.even_more_recipes.culinary.candy.Candy;
+import com.more_recipes.even_more_recipes.culinary.custard.Custard;
+import com.more_recipes.even_more_recipes.culinary.custard.CustardCookingRecipe;
 import com.more_recipes.even_more_recipes.culinary.candy.CottonSpinningRecipe;
 import com.more_recipes.even_more_recipes.culinary.candy.TaffyPullingRecipe;
 import com.more_recipes.even_more_recipes.culinary.candy.SugarCrystallizingRecipe;
@@ -142,6 +144,9 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(CandyCoatingRecipe.class, Candy.COATING, "candy_coating",
             Candy.JAWBREAKER_DRUM.block(), Candy.JAWBREAKER_DRUM::stack, false,
             twin(Station.JAWBREAKER_DRUM), supertwin(Station.JAWBREAKER_DRUM)));
+        categories.add(KitchenCategory.station(CustardCookingRecipe.class, Custard.COOKING, "custard_cooking",
+            Custard.CUSTARD_POT.block(), Custard.CUSTARD_POT::stack, true,
+            twin(Station.CUSTARD_POT), supertwin(Station.CUSTARD_POT)));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
             Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
             twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
@@ -263,6 +268,10 @@ public final class CulinaryJEI {
         for (ItemStack stack : parlour)
             info(registration, stack, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
         info(registration, com.more_recipes.even_more_recipes.culinary.FoodTable.BANANA.get().getDefaultInstance(), "banana");
+        info(registration, Custard.CUSTARD_POT.stack(), "custard_pot");
+        info(registration, Custard.KITCHEN_TORCH.toStack(), "kitchen_torch");
+        for (ItemStack stack : java.util.List.of(Custard.FLAN.toStack(), Custard.CHOCOLATE_PUDDING.toStack(), Custard.PANNA_COTTA.toStack()))
+            info(registration, stack, "wobble_desserts");
         info(registration, Candy.COTTON_CANDY_SPINNER.stack(), "cotton_candy_spinner");
         info(registration, Candy.TAFFY_PULLER.stack(), "taffy_puller");
         info(registration, Candy.ROCK_CANDY_CRYSTALLIZER.stack(), "rock_candy_crystallizer");
