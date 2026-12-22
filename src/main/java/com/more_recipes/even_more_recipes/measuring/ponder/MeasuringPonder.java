@@ -9,10 +9,11 @@ import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.resources.ResourceLocation;
 
-/** Ponder of the kinetic instruments: all scenes share one structure, a shaft line with a lamp beside it. Client only. */
+/** Ponder of the instruments (a shaft line with a lamp beside it) and wall panels (a casing wall). Client only. */
 public final class MeasuringPonder implements PonderPlugin {
 
     private static final String STRUCTURE = "measuring/instrument";
+    private static final String PANEL = "measuring/panel";
 
     public static void register() {
         PonderIndex.addPlugin(new MeasuringPonder());
@@ -32,6 +33,11 @@ public final class MeasuringPonder implements PonderPlugin {
         helper.addStoryBoard(id("power_meter"), STRUCTURE, MeasuringScenes::powerMeter, AllCreatePonderTags.KINETIC_APPLIANCES);
         helper.addStoryBoard(id("overstress_alarm"), STRUCTURE, MeasuringScenes::overstressAlarm,
             AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.addStoryBoard(id("peak_hold_dial"), PANEL, MeasuringScenes::peakHoldDial, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("instrument_panel"), PANEL, MeasuringScenes::instrumentPanel, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("big_digit_display"), PANEL, MeasuringScenes::bigDigitDisplay, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("annunciator"), PANEL, MeasuringScenes::annunciator, AllCreatePonderTags.DISPLAY_SOURCES);
+        helper.addStoryBoard(id("remote_dial"), PANEL, MeasuringScenes::remoteDial, AllCreatePonderTags.DISPLAY_SOURCES);
     }
 
     private static ResourceLocation id(String path) {

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.measuring.panel.Panels;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.stress.BlockStressValues;
@@ -71,6 +72,7 @@ public final class Measuring {
     /** Called from the mod constructor: loading the class adds the blocks to our registers. */
     public static void register(IEventBus modEventBus) {
         DISPLAY_SOURCES.register(modEventBus);
+        Panels.register(modEventBus);
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -79,9 +81,15 @@ public final class Measuring {
             BlockStressValues.IMPACTS.register(instrument.block().get(), () -> 0);
             DisplaySource.BY_BLOCK.add(instrument.block().get(), SOURCE.get());
         }
+        for (Panels.Panel panel : Panels.all())
+            DisplaySource.BY_BLOCK.add(panel.block().get(), SOURCE.get());
     }
 
-    public static List<DeferredItem<BlockItem>> tabItems() {
-        return ALL.stream().map(Instrument::item).toList();
+    public static List<DeferredItem<? extends net.minecraft.world.item.Item>> tabItems() {
+        List<DeferredItem<? extends net.minecraft.world.item.Item>> items = new ArrayList<>();
+        ALL.forEach(i -> items.add(i.item()));
+        Panels.all().forEach(p -> items.add(p.item()));
+        items.add(Panels.CALIBRATION_KEY);
+        return items;
     }
 }

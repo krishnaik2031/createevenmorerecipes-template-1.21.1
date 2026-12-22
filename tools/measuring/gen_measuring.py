@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the kinetic instruments (Measuring Blocks, chat 1): textures, models, blockstates, item models, loot,
+"""Generates the instruments and wall panels (Measuring Blocks, chats 1 and 2): textures, models, blockstates, item models, loot,
 recipes, advancements, the mineable tag and lang. Never hand-edit the output; rerun this (from the repo root, needs
 Pillow and Create's jar in the Gradle cache).
 
@@ -135,13 +135,96 @@ RECIPES = {
     "power_meter": ["create:stressometer", "create:andesite_casing", PM, "minecraft:clock"],
     "overstress_alarm": ["create:stressometer", "create:andesite_casing", AM, "minecraft:note_block",
                          "minecraft:redstone_lamp"],
+    "calibration_key": ["minecraft:iron_nugget", "create:andesite_alloy", AM],
+    "peak_hold_dial": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:comparator"],
+    "instrument_panel": ["create:andesite_casing", PM, "minecraft:glass_pane", "minecraft:redstone"],
+    "big_digit_display": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:glowstone_dust"],
+    "annunciator": ["create:andesite_casing", AM, "minecraft:redstone_lamp", "minecraft:note_block"],
+    "remote_dial": ["create:andesite_casing", PM, "minecraft:glass_pane", "create:redstone_link"],
+}
+
+
+# ---- Wall panels (chat 2) ----
+
+def panel_face(name):
+    img = casing()
+    if name in ("peak_hold_dial", "remote_dial"):
+        return face("dial", PANELS[name])
+    if name == "instrument_panel":
+        for cx in (0, 8):
+            for cy in (0, 8):
+                rect(img, cx, cy, cx + 8, cy + 8, RIM)
+                rect(img, cx + 1, cy + 1, cx + 7, cy + 7, CREAM)
+    elif name == "annunciator":
+        rect(img, 0, 0, 16, 16, RIM)
+        for column in (0, 1):
+            for row in range(4):
+                rect(img, column * 8 + 1, row * 4, column * 8 + 7, row * 4 + 3, WINDOW)
+    else:  # big digit display: open at both sides, so a row of them joins
+        rect(img, 0, 2, 16, 14, RIM)
+        rect(img, 0, 3, 16, 13, WINDOW)
+    accent = PANELS[name]
+    if name in ("instrument_panel", "annunciator"):
+        img.putpixel((0, 15), accent)
+        img.putpixel((15, 15), accent)
+    return img
+
+
+def plate_model(face_tex):
+    faces = {side: {"texture": "#face" if side == "north" else "#side"} for side in
+             ("north", "south", "east", "west", "up", "down")}
+    faces["north"]["uv"] = [0, 0, 16, 16]
+    faces["south"]["cullface"] = "south"
+    return {"parent": "minecraft:block/block", "textures": {"particle": T + "plate", "face": face_tex, "side": T + "plate"},
+            "elements": [{"from": [0, 0, 13], "to": [16, 16, 16], "faces": faces}]}
+
+
+def key_texture():
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    brass = (0xD8, 0xA8, 0x40, 255)
+    dark = (0x7A, 0x58, 0x20, 255)
+    disc(img, 5, 5, 3.6, dark)
+    disc(img, 5, 5, 2.8, brass)
+    disc(img, 5, 5, 1.2, (0, 0, 0, 0))
+    for i in range(7):
+        rect(img, 6 + i, 6 + i, 8 + i, 8 + i, brass)
+    for x, y in ((11, 14), (13, 14), (13, 10)):
+        rect(img, x, y - 1, x + 1, y + 1, dark)
+    return img
+
+
+def make_panel_art():
+    g.save_texture("block/measuring/plate", casing())
+    g.save_texture("block/measuring/lamp", solid((0xFF, 0xB0, 0x20, 255)))
+    g.write_model("block/measuring/lamp", {
+        "textures": {"particle": T + "lamp", "lamp": T + "lamp"},
+        "elements": [part((0, 0, -0.2), (6, 3, -0.05), "lamp")]})
+    g.save_texture("item/calibration_key", key_texture())
+    g.flat_item("calibration_key")
+    for name in PANELS:
+        g.save_texture("block/measuring/" + name, panel_face(name))
+        g.write_model("block/measuring/" + name, plate_model(T + name))
+        model = T + name
+        g.write_json(g.ASSETS / ("blockstates/%s.json" % name), {"variants": {
+            "facing=%s" % side: {"model": model, "y": y} if y else {"model": model}
+            for side, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+        g.block_item(name, model)
+
+
+PANELS = {
+    "peak_hold_dial": (0xB4, 0x2A, 0x20, 255),
+    "instrument_panel": (0x2F, 0x7A, 0xC8, 255),
+    "big_digit_display": (0x3A, 0x9A, 0x4A, 255),
+    "annunciator": (0xD6, 0x8A, 0x20, 255),
+    "remote_dial": (0x8A, 0x4A, 0xB0, 255),
 }
 
 
 def make_data():
-    for name in INSTRUMENTS:
+    g.shapeless("crafting/measuring/calibration_key", RECIPES["calibration_key"], "calibration_key")
+    for name in [*INSTRUMENTS, *PANELS]:
         g.loot(name)
-        g.shapeless("crafting/measuring/" + name, RECIPES[name], name)
+        g.shapeless("crafting/measuring/" + name, RECIPES[name], name, 2 if name == "big_digit_display" else 1)
         g.write_json(g.DATA / ("advancement/kinetic/%s.json" % name), {
             "display": {
                 "icon": {"id": g.ref(name)},
@@ -153,7 +236,7 @@ def make_data():
                 "condition": "minecraft:any_of",
                 "terms": [{"condition": "minecraft:block_state_property", "block": g.ref(name)}]}]}}},
             "requirements": [["got_it"]]})
-    g.tag("minecraft:block/mineable/pickaxe", list(INSTRUMENTS))
+    g.tag("minecraft:block/mineable/pickaxe", [*INSTRUMENTS, *PANELS])
 
 
 NAMES = {
@@ -169,6 +252,16 @@ NAMES = {
                     "Resets the counters. Top row is used, bottom row is offered, in SU-minutes."),
     "overstress_alarm": ("Overstress Alarm", "Lights, rings and signals when the network is _overstressed_.",
                          "Empty-hand clicking it", "Clears the trip count and the time of the last trip."),
+    "peak_hold_dial": ("Peak Hold Dial", "Remembers the _lowest and highest_ signal behind it.", "Empty-hand clicking it",
+                       "Forgets both marks. A comparator reads the highest signal."),
+    "instrument_panel": ("Instrument Panel", "Up to _four readings_ on one wall plate.", "Calibration Key on a quarter",
+                         "Puts the picked-up source in that quarter."),
+    "big_digit_display": ("Big Digit Display", "One _large number_ across a row of plates.", "Side by side",
+                          "Up to eight join into one wide display. Link any of them."),
+    "annunciator": ("Annunciator", "Eight _named warning lamps_.", "A linked source signals",
+                    "Its lamp lights, beeps and blinks until you click the panel."),
+    "remote_dial": ("Remote Dial", "A _wireless copy_ of another instrument.", "Calibration Key on it",
+                    "Shows the picked-up source, with its comparator output."),
 }
 
 ADVANCEMENTS = {
@@ -178,6 +271,11 @@ ADVANCEMENTS = {
     "load_meter": ("Room to Spare", "Place a Load Meter"),
     "power_meter": ("Reading the Meter", "Place a Power Meter"),
     "overstress_alarm": ("Red Alert", "Place an Overstress Alarm and hope it stays quiet"),
+    "peak_hold_dial": ("High Water Mark", "Place a Peak Hold Dial"),
+    "instrument_panel": ("Control Room", "Place an Instrument Panel"),
+    "big_digit_display": ("Writ Large", "Place a Big Digit Display"),
+    "annunciator": ("All Lamps Green", "Place an Annunciator"),
+    "remote_dial": ("Action at a Distance", "Place a Remote Dial"),
 }
 
 JEI = {
@@ -196,6 +294,23 @@ JEI = {
     "overstress_alarm": "While its network is overstressed its lamp is lit, it gives a redstone signal and rings every "
                         "3 seconds. It counts the trips and keeps the time of the last one. Click it with an empty hand "
                         "to clear them. A comparator reads the trip count, up to 15.",
+    "calibration_key": "Links sources to wall panels. Click any instrument, Speedometer, Stressometer or block with a "
+                       "comparator or redstone output to pick it up, then click a panel to put it there. A key renamed "
+                       "in an anvil labels the slot with its name. Sneak-click a linked slot to set its label, unit "
+                       "and scale (the ends a dial shows) or to unlink it.",
+    "peak_hold_dial": "Sits on a wall and reads the block behind it, or the redstone reaching it. The needle is the "
+                      "signal now, the two marks the lowest and highest so far. A comparator reads the highest. Click "
+                      "it with an empty hand to start over.",
+    "instrument_panel": "Shows up to four linked readings, one per quarter. The comparator reads the highest of them. "
+                        "Links reach any distance in the same dimension but only read loaded chunks.",
+    "big_digit_display": "Displays with the same facing placed side by side join into one, up to 8 wide. It shows the "
+                         "first linked source among them, or the redstone signal at its left end when none is linked.",
+    "annunciator": "Eight lamps in two columns, each linked to a source and named. A lamp lights while its switch or "
+                   "alarm signals (other blocks: while their output is above 0). New lamps beep and blink until the "
+                   "panel is clicked with an empty hand. It gives a redstone signal while any lamp is lit; a "
+                   "comparator counts them.",
+    "remote_dial": "Copies one linked source: its needle or digits, comparator and redstone signal, at any distance in "
+                   "the same dimension while the source is loaded.",
 }
 
 TEXT = {
@@ -209,6 +324,16 @@ TEXT = {
     "never": "No trip recorded",
 }
 
+PANEL_TEXT = {
+    "unlinked": "Not linked. Use a Calibration Key.", "offline": "Offline", "alarm": "ALARM", "ok": "ok",
+    "signal": "Signal: %1$s", "now": "Now: %1$s", "low": "Lowest: %1$s", "high": "Highest: %1$s",
+    "key.picked": "Picked up %1$s", "key.empty": "Pick up a source first", "key.linked": "Linked to slot %1$s",
+    "key.invalid": "That source cannot be linked here", "key.holding": "Holding source at %1$s %2$s %3$s",
+    "screen.title": "Calibrate slot %1$s", "screen.label": "Label (blank: block name)",
+    "screen.range": "Dial ends: low and high (blank: as is)", "screen.unit": "Unit", "screen.done": "Done",
+    "screen.unlink": "Unlink",
+}
+
 
 def make_lang():
     entries = {"createevenmorerecipes.display_source.instrument": "Kinetic Instrument"}
@@ -219,6 +344,10 @@ def make_lang():
         entries["advancements.createevenmorerecipes.kinetic.%s.title" % name] = ADVANCEMENTS[name][0]
         entries["advancements.createevenmorerecipes.kinetic.%s.description" % name] = ADVANCEMENTS[name][1]
         entries["createevenmorerecipes.jei.info.measuring." + name] = JEI[name]
+    entries["item.createevenmorerecipes.calibration_key"] = "Calibration Key"
+    entries["createevenmorerecipes.jei.info.measuring.calibration_key"] = JEI["calibration_key"]
+    for key, text in PANEL_TEXT.items():
+        entries["createevenmorerecipes.panel." + key] = text
     for key, text in TEXT.items():
         entries["createevenmorerecipes.instrument." + key] = text
     g.lang(entries)
@@ -226,5 +355,6 @@ def make_lang():
 
 if __name__ == "__main__":
     make_art()
+    make_panel_art()
     make_data()
     make_lang()
