@@ -54,7 +54,9 @@ PENDING = {"compressed_" + base for base in (
     "river_intake", "strainer",
     # Oil Expansion chat 1: possible Supercompressed twin in the polish chat
     "shale_shaker",
-    "three_phase_separator", "produced_water_treater")}
+    "three_phase_separator", "produced_water_treater",
+    # Oil Expansion chat 4: heavy crude units, possible Supercompressed twins in the polish chat
+    "hydrocracker", "visbreaker", "propane_deasphalter", "bitumen_oxidiser")}
 
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")

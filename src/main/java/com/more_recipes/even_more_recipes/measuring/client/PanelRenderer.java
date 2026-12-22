@@ -7,7 +7,6 @@ import com.more_recipes.even_more_recipes.measuring.panel.BigDigitDisplayBlockEn
 import com.more_recipes.even_more_recipes.measuring.panel.InstrumentPanelBlockEntity;
 import com.more_recipes.even_more_recipes.measuring.panel.PanelBlock;
 import com.more_recipes.even_more_recipes.measuring.panel.PanelBlockEntity;
-import com.more_recipes.even_more_recipes.measuring.panel.PeakHoldDialBlockEntity;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
@@ -58,10 +57,13 @@ public class PanelRenderer extends SafeBlockEntityRenderer<PanelBlockEntity> {
             digits(display, ms, buffer, light);
         else {
             var reading = be.reading();
-            boolean peak = be instanceof PeakHoldDialBlockEntity;
-            var cell = peak ? null : be.cell(0);
-            if (peak || cell.linked())
-                gauge(ms, buffer, state, light, reading.dial(), reading.readout(), peak ? "" : cell.label(), be.markers());
+            boolean own = be.slots() == 0; // shows its own reading, not a linked one
+            var cell = own ? null : be.cell(0);
+            if (own || cell.linked())
+                gauge(ms, buffer, state, light, reading.dial(), reading.readout(), own ? "" : cell.label(), be.markers());
+            if (own && reading.lamp())
+                CachedBuffers.partial(MeasuringClient.LAMP, state).translate(5 / 16f, 13 / 16f, 0)
+                    .light(LightTexture.FULL_BRIGHT).renderInto(ms, buffer.getBuffer(RenderType.cutout()));
         }
         ms.popPose();
     }

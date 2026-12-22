@@ -42,6 +42,10 @@ public final class OilUnitsJEI {
             com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.SHAKER.block().get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.THREE_PHASE_SEPARATING, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.SEPARATOR.block().get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.WATER_TREATING, com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.TREATER.block().get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.HYDROCRACKING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.HYDROCRACKER.block().get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.VISBREAKING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.VISBREAKER.block().get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.DEASPHALTING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.DEASPHALTER.block().get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.BITUMEN_OXIDISING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.OXIDISER.block().get()));
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
@@ -60,6 +64,12 @@ public final class OilUnitsJEI {
             type(ChemRecipe.Kind.SHALE_SHAKING));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.COMPRESSED_SEPARATOR.stack(), type(ChemRecipe.Kind.THREE_PHASE_SEPARATING));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.COMPRESSED_TREATER.stack(), type(ChemRecipe.Kind.WATER_TREATING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_HYDROCRACKER.stack(), type(ChemRecipe.Kind.HYDROCRACKING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_VISBREAKER.stack(), type(ChemRecipe.Kind.VISBREAKING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_DEASPHALTER.stack(), type(ChemRecipe.Kind.DEASPHALTING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.COMPRESSED_OXIDISER.stack(), type(ChemRecipe.Kind.BITUMEN_OXIDISING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.PARALLEL.item().toStack(), type(ChemRecipe.Kind.HYDROCRACKING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.ROUTED.item().toStack(), type(ChemRecipe.Kind.HYDROCRACKING));
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FUEL_BLENDING_TANK.stack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.PARALLEL.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.ROUTED.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));

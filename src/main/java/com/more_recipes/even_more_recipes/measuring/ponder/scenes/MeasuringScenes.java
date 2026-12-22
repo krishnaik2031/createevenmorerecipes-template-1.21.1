@@ -2,7 +2,9 @@ package com.more_recipes.even_more_recipes.measuring.ponder.scenes;
 
 import com.more_recipes.even_more_recipes.measuring.InstrumentBlock;
 import com.more_recipes.even_more_recipes.measuring.Measuring;
+import com.more_recipes.even_more_recipes.measuring.flow.FlowGates;
 import com.more_recipes.even_more_recipes.measuring.panel.Panels;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
@@ -11,6 +13,8 @@ import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.RedstoneLampBlock;
@@ -199,5 +203,90 @@ public final class MeasuringScenes {
         panelScene(builder, util, Panels.REMOTE_DIAL, 1, "Reading from Afar",
             "The Remote Dial copies another instrument, however far away it is.",
             "Carry the source to it with the Calibration Key.");
+    }
+
+    /** A panel on a depot; {@code second} is shown after an item arrives. */
+    private static void sensorScene(SceneBuilder builder, SceneBuildingUtil util, Panels.Panel panel, String title,
+                                    String first, String second) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title(panel.item().getId().getPath(), title);
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        BlockPos depot = util.grid().at(2, 1, 2);
+        BlockPos pos = util.grid().at(2, 1, 1);
+        scene.world().setBlock(depot, AllBlocks.DEPOT.getDefaultState(), false);
+        scene.world().setBlock(pos, panel.block().get().defaultBlockState(), false);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(depot), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(pos), Direction.SOUTH);
+        scene.idle(15);
+        scene.overlay().showText(90).attachKeyFrame().placeNearTarget().pointAt(util.vector().blockSurface(pos, Direction.NORTH))
+            .text(first);
+        scene.idle(100);
+        scene.world().createItemOnBeltLike(depot, Direction.UP, new ItemStack(Items.IRON_INGOT));
+        scene.overlay().showText(100).attachKeyFrame().placeNearTarget().colored(PonderPalette.MEDIUM)
+            .pointAt(util.vector().topOf(depot)).text(second);
+        scene.idle(110);
+        scene.markAsFinished();
+    }
+
+    public static void rateMeter(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.RATE_METER, "Items per Minute",
+            "Mounted on a belt, depot, chute or chest, the Rate Meter reads it.",
+            "It shows items per minute. An empty hand changes the full scale.");
+    }
+
+    public static void itemTotalizer(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.ITEM_TOTALIZER, "Lifetime Counts",
+            "The Item Totalizer counts what passes the block behind it.",
+            "Goggles list the biggest counts by item. A sneaking empty hand clears them.");
+    }
+
+    public static void idleMonitor(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.IDLE_MONITOR, "Finding Idle Machines",
+            "The Idle Monitor signals when the machine behind it sits idle.",
+            "Stopped, or with nothing changing, for the set time. An empty hand changes the time.");
+    }
+
+    public static void jamDetector(SceneBuilder builder, SceneBuildingUtil util) {
+        sensorScene(builder, util, Panels.JAM_DETECTOR, "Detecting Jams",
+            "The Jam Detector watches for an item that does not move on.",
+            "Once one has sat for the set time, the lamp lights and it gives a redstone signal.");
+    }
+
+    /** A flow gate between two tanks. */
+    private static void gateScene(SceneBuilder builder, SceneBuildingUtil util, FlowGates.Gate gate, String title,
+                                  String first, String second) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title(gate.item().getId().getPath(), title);
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        BlockPos pos = util.grid().at(2, 1, 2);
+        scene.world().setBlock(pos.east(), AllBlocks.FLUID_TANK.getDefaultState(), false);
+        scene.world().setBlock(pos.west(), AllBlocks.FLUID_TANK.getDefaultState(), false);
+        scene.world().setBlock(pos, gate.block().get().defaultBlockState()
+            .setValue(DirectionalBlock.FACING, Direction.WEST), false);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(90).attachKeyFrame().placeNearTarget().pointAt(util.vector().topOf(pos)).text(first);
+        scene.idle(100);
+        scene.overlay().showText(100).attachKeyFrame().placeNearTarget().colored(PonderPalette.MEDIUM)
+            .pointAt(util.vector().blockSurface(pos, Direction.NORTH)).text(second);
+        scene.idle(110);
+        scene.markAsFinished();
+    }
+
+    public static void fluidTotalizer(SceneBuilder builder, SceneBuildingUtil util) {
+        gateScene(builder, util, FlowGates.FLUID_TOTALIZER, "Totalling Fluid",
+            "Fluid goes in at the back of the Fluid Totalizer and leaves at the front.",
+            "Every millibucket is counted. A sneaking empty hand clears the total.");
+    }
+
+    public static void batchingValve(SceneBuilder builder, SceneBuildingUtil util) {
+        gateScene(builder, util, FlowGates.BATCHING_VALVE, "Exact Batches",
+            "The Batching Valve lets a set amount through, then shuts. Set the amount on a side.",
+            "A redstone pulse or an empty hand starts the next batch.");
     }
 }
