@@ -40,7 +40,8 @@ public class ExpansionTankBlockEntity extends LoopBlockEntity {
     protected void serverTick() {
         if (tank.isEmpty())
             return;
-        IFluidHandler below = level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.below(), Direction.UP);
+        // One lookup a tick for each tank that holds oil: too cheap to keep a capability cache for.
+        IFluidHandler below = level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.below(), Direction.UP); // perf-ok
         if (below != null)
             FluidUtil.tryFluidTransfer(below, tank, FEED, true);
     }
