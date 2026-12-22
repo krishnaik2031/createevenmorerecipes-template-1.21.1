@@ -27,9 +27,12 @@ BLAZE = [(0.0, (36, 22, 26)), (0.25, (73, 39, 34)), (0.5, (107, 50, 36)), (0.75,
 
 CRYO = [(0.0, (22, 38, 52)), (0.25, (46, 84, 116)), (0.5, (86, 150, 186)), (0.75, (168, 222, 244)), (1.0, (236, 250, 255))]
 
+STAINLESS = [(0.0, (78, 84, 90)), (0.35, (130, 138, 146)), (0.65, (180, 188, 196)), (1.0, (232, 238, 242))]
+
 LOCKED = [(0.0, (28, 20, 24)), (0.35, (66, 40, 44)), (0.7, (110, 62, 62)), (1.0, (168, 98, 88))]
 
-TIERS = {"bronze": BRONZE, "cast_iron": CAST, "steel": STEEL, "titanium": TITANIUM, "blazesteel": BLAZE, "cryosteel": CRYO}
+TIERS = {"bronze": BRONZE, "cast_iron": CAST, "steel": STEEL, "titanium": TITANIUM, "blazesteel": BLAZE, "cryosteel": CRYO,
+         "stainless_steel": STAINLESS}
 
 
 def tex(name):

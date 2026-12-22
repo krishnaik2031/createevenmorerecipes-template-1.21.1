@@ -23,7 +23,14 @@ public final class GeneratedDecor {
     private static final List<DeferredItem<BlockItem>> ITEMS = new ArrayList<>();
 
     static {
-
+        add("brushed_stainless_panel", Block::new, Blocks.ANDESITE);
+        add("brushed_stainless_panel_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("brushed_stainless_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("brushed_stainless_panel_wall", WallBlock::new, Blocks.ANDESITE);
+        add("mirror_stainless_panel", Block::new, Blocks.ANDESITE);
+        add("mirror_stainless_panel_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("mirror_stainless_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("mirror_stainless_panel_wall", WallBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}

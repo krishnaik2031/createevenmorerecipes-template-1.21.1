@@ -70,6 +70,8 @@
     "createevenmorerecipes:weathering_steel_plating_wall",
     "createevenmorerecipes:armour_steel_plating_wall",
     "createevenmorerecipes:white_iron_plating_wall",
-    "createevenmorerecipes:silal_plating_wall"
+    "createevenmorerecipes:silal_plating_wall",
+    "createevenmorerecipes:brushed_stainless_panel_wall",
+    "createevenmorerecipes:mirror_stainless_panel_wall"
   ]
 }

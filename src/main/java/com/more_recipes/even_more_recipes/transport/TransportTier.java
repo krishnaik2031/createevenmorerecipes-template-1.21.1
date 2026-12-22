@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The six metal tiers of the Transportation and Storage update (Bronze, Cast Iron, Steel, Titanium, Blazesteel, Cryosteel) and every number
+ * The metal tiers of the Transportation and Storage update (Bronze, Cast Iron, Steel, Titanium, Blazesteel, Cryosteel, plus the Stainless side-grade) and every number
  * that scales with them. The lang text and {@code guide/systems/transport.md} quote these numbers: change them together.
  */
 public enum TransportTier {
@@ -17,7 +17,9 @@ public enum TransportTier {
     STEEL("steel", "Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f),
     TITANIUM("titanium", "Titanium", 6f, 64, 3, 48, 3, 2f, 6, 18, 28, 12, 3f),
     BLAZESTEEL("blazesteel", "Blazesteel", 9f, 64, 2, 64, 2, 2.5f, 7, 21, 32, 16, 4f),
-    CRYOSTEEL("cryosteel", "Cryosteel", 12f, 64, 1, 64, 1, 3f, 8, 24, 36, 20, 4f);
+    CRYOSTEEL("cryosteel", "Cryosteel", 12f, 64, 1, 64, 1, 3f, 8, 24, 36, 20, 4f),
+    // Side-grade with Steel's numbers. Keep it last: belts save the tier's ordinal.
+    STAINLESS("stainless_steel", "Stainless Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f);
 
     public final String id;
     public final String displayName;
@@ -86,6 +88,7 @@ public enum TransportTier {
             case TITANIUM -> base.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(4.5f, 7.0f);
             case BLAZESTEEL -> base.mapColor(MapColor.COLOR_ORANGE).strength(5.0f, 8.0f);
             case CRYOSTEEL -> base.mapColor(MapColor.ICE).strength(5.5f, 9.0f);
+            case STAINLESS -> base.mapColor(MapColor.METAL).strength(4.0f, 6.0f);
         };
     }
 
@@ -98,6 +101,7 @@ public enum TransportTier {
             case TITANIUM -> DyeColor.LIGHT_BLUE;
             case BLAZESTEEL -> DyeColor.ORANGE;
             case CRYOSTEEL -> DyeColor.CYAN;
+            case STAINLESS -> DyeColor.LIGHT_GRAY;
         };
     }
 
