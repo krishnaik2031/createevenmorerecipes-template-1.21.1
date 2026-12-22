@@ -1,6 +1,6 @@
 # Measuring Blocks (instruments)
 
-**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key, chat 3 four item sensor panels and two fluid blocks, chat 4 six world sensor panels, chat 5 five more panels, the Surveyor's Tablet and a decor set. Plan: `guide/plans/measuring-blocks-plan.md`.
+**TL;DR** Instruments in the spirit of Create's Speedometer and Stressometer (`measuring/`, holder `Measuring`). Chat 1 built the framework and six kinetic instruments, chat 2 five wall panels and the Calibration Key, chat 3 four item sensor panels and two fluid blocks, chat 4 six world sensor panels, chat 5 five more panels, the Surveyor's Tablet and a decor set. Plan: `guide/plans/archive/measuring-blocks-plan.md`.
 
 ## Framework (reuse for later chats)
 

@@ -41,6 +41,9 @@
     },
     "createevenmorerecipes:asphaltene": {
       "burn_time": 1600
+    },
+    "createevenmorerecipes:coal_tar_pitch": {
+      "burn_time": 1200
     }
   }
 }
