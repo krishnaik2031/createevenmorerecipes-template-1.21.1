@@ -72,6 +72,7 @@ PONDERS = [
     (JAVA / "trades/ponder", "TradesPonderTags.java"),
     (JAVA / "deepfreeze/ponder", "DeepFreezePonderTags.java"),
     (JAVA / "pyro/ponder", "PyroPonderTags.java"),
+    (JAVA / "fluidindustry/ponder", "FluidIndustryPonderTags.java"),
 ]
 LANG = ROOT / "src/main/resources/assets" / MOD / "lang/en_us.json"
 
