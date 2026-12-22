@@ -49,6 +49,9 @@ public final class Ziplines {
     public static final DeferredBlock<PackageRunnerBlock> RUNNER =
         BLOCKS.registerBlock("package_runner", PackageRunnerBlock::new, props());
 
+    public static final DeferredBlock<CableJunctionBlock> JUNCTION =
+        BLOCKS.registerBlock("cable_junction", CableJunctionBlock::new, props());
+    public static final DeferredItem<BlockItem> JUNCTION_ITEM = ITEMS.registerSimpleBlockItem(JUNCTION);
     public static final DeferredItem<BlockItem> ANCHOR_ITEM = ITEMS.registerSimpleBlockItem(ANCHOR);
     public static final DeferredItem<BlockItem> WINCH_ITEM = ITEMS.registerSimpleBlockItem(WINCH);
     public static final DeferredItem<BlockItem> BRAKE_ITEM = ITEMS.registerSimpleBlockItem(BRAKE);
@@ -63,7 +66,8 @@ public final class Ziplines {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CableAnchorBlockEntity>> ANCHOR_BE =
         BLOCK_ENTITY_TYPES.register("cable_anchor", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new CableAnchorBlockEntity(Ziplines.ANCHOR_BE.get(), pos, state), ANCHOR.get()).build(null));
+            (pos, state) -> new CableAnchorBlockEntity(Ziplines.ANCHOR_BE.get(), pos, state), ANCHOR.get(), JUNCTION.get())
+            .build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CableWinchBlockEntity>> WINCH_BE =
         BLOCK_ENTITY_TYPES.register("motorised_winch", () -> BlockEntityType.Builder.of(
             (pos, state) -> new CableWinchBlockEntity(Ziplines.WINCH_BE.get(), pos, state), WINCH.get()).build(null));
@@ -111,6 +115,6 @@ public final class Ziplines {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(ANCHOR_ITEM, ROPE_CABLE, STEEL_CABLE, POWERED_PULLEY, WINCH_ITEM, BRAKE_ITEM, RUNNER_ITEM);
+        return List.of(ANCHOR_ITEM, JUNCTION_ITEM, ROPE_CABLE, STEEL_CABLE, POWERED_PULLEY, WINCH_ITEM, BRAKE_ITEM, RUNNER_ITEM);
     }
 }

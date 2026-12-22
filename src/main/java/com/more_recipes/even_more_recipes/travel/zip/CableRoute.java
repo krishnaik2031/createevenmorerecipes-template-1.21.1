@@ -42,6 +42,11 @@ public record CableRoute(List<BlockPos> nodes, float[] speeds, boolean[] steel) 
      * Package Runner. Returns null when no cable can be ridden.
      */
     public static CableRoute find(Level level, BlockPos start, Vec3 heading, boolean powered, boolean cargo) {
+        return find(level, start, heading, powered, cargo, null);
+    }
+
+    /** As above, never taking the cable back to {@code from}. A rider's route also ends at a Cable Junction. */
+    public static CableRoute find(Level level, BlockPos start, Vec3 heading, boolean powered, boolean cargo, BlockPos from) {
         List<BlockPos> nodes = new ArrayList<>(List.of(start));
         float[] speeds = new float[MAX_SPANS];
         boolean[] steel = new boolean[MAX_SPANS];
@@ -57,7 +62,7 @@ public record CableRoute(List<BlockPos> nodes, float[] speeds, boolean[] steel) 
             boolean bestSteel = false;
             for (CableAnchorBlockEntity.Link link : anchor.links()) {
                 BlockPos next = here.offset(link.offset());
-                if (nodes.contains(next) || cargo && !level.isLoaded(next)
+                if (nodes.contains(next) || next.equals(from) || cargo && !level.isLoaded(next)
                         || !(level.getBlockEntity(next) instanceof CableAnchorBlockEntity other) || other.linkTo(here) == null)
                     continue;
                 double score = new Vec3(link.offset().getX(), 0, link.offset().getZ()).normalize().dot(direction);
@@ -76,6 +81,8 @@ public record CableRoute(List<BlockPos> nodes, float[] speeds, boolean[] steel) 
             direction = new Vec3(best.getX() - here.getX(), 0, best.getZ() - here.getZ()).normalize();
             nodes.add(best);
             if (cargo && PackageRunnerBlockEntity.beside(level, best) != null)
+                break;
+            if (!cargo && level.getBlockState(best).getBlock() instanceof CableJunctionBlock)
                 break;
         }
         return nodes.size() < 2 ? null : new CableRoute(nodes, speeds, steel);

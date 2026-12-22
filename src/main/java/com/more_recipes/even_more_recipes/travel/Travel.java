@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.logistics2.Logistics2;
 import com.more_recipes.even_more_recipes.travel.launch.Launchers;
 import com.more_recipes.even_more_recipes.travel.rope.Ropeways;
 import com.more_recipes.even_more_recipes.travel.zip.Ziplines;
+import com.more_recipes.even_more_recipes.trolley.RailPartBlockEntity;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 import net.minecraft.core.registries.Registries;
@@ -47,16 +48,24 @@ public final class Travel {
     public static final DeferredBlock<RiderCallButtonBlock> CALL_BUTTON =
         BLOCKS.registerBlock("rider_call_button", RiderCallButtonBlock::new, props());
 
+    public static final DeferredBlock<RiderSwitchBlock> SWITCH =
+        BLOCKS.registerBlock("rider_switch", RiderSwitchBlock::new, props());
+    public static final DeferredItem<BlockItem> SWITCH_ITEM = ITEMS.registerSimpleBlockItem(SWITCH);
     public static final DeferredItem<BlockItem> BOARDING_STATION_ITEM = ITEMS.registerSimpleBlockItem(BOARDING_STATION);
     public static final DeferredItem<BlockItem> CALL_BUTTON_ITEM = ITEMS.registerSimpleBlockItem(CALL_BUTTON);
 
     public static final DeferredItem<RiderSeatItem> TROLLEY_SEAT = seat(SeatTier.TROLLEY);
     public static final DeferredItem<RiderSeatItem> EXPRESS_SEAT = seat(SeatTier.EXPRESS);
     public static final DeferredItem<RiderSeatItem> TITANIUM_SEAT = seat(SeatTier.TITANIUM);
+    public static final DeferredItem<RiderSeatItem> TANDEM_SEAT = seat(SeatTier.TANDEM);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoardingStationBlockEntity>> BOARDING_BE =
         BLOCK_ENTITY_TYPES.register("boarding_station", () -> BlockEntityType.Builder.of(
             (pos, state) -> new BoardingStationBlockEntity(Travel.BOARDING_BE.get(), pos, state), BOARDING_STATION.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailPartBlockEntity>> SWITCH_BE =
+        BLOCK_ENTITY_TYPES.register("rider_switch", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new RailPartBlockEntity(Travel.SWITCH_BE.get(), pos, state), SWITCH.get()).build(null));
 
     public static final DeferredHolder<EntityType<?>, EntityType<RiderSeatEntity>> SEAT_ENTITY =
         ENTITIES.register("rider_seat", () -> EntityType.Builder.<RiderSeatEntity>of(RiderSeatEntity::new, MobCategory.MISC)
@@ -95,7 +104,8 @@ public final class Travel {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         List<DeferredItem<? extends Item>> items = new ArrayList<>(
-            List.of(TROLLEY_SEAT, EXPRESS_SEAT, TITANIUM_SEAT, BOARDING_STATION_ITEM, CALL_BUTTON_ITEM));
+            List.of(TROLLEY_SEAT, EXPRESS_SEAT, TITANIUM_SEAT, TANDEM_SEAT, BOARDING_STATION_ITEM, CALL_BUTTON_ITEM,
+                SWITCH_ITEM));
         items.addAll(Ziplines.tabItems());
         items.addAll(Ropeways.tabItems());
         items.addAll(Rails.tabItems());

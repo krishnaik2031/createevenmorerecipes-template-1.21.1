@@ -33,7 +33,10 @@ public class DestinationScreen extends Screen {
         int from = page * PER_PAGE;
         for (int i = from; i < Math.min(from + PER_PAGE, data.destinations().size()); i++) {
             RiderPackets.Destination stop = data.destinations().get(i);
-            addRenderableWidget(Button.builder(Component.translatable("createevenmorerecipes.travel.picker_row", stop.name(), stop.blocks()),
+            Component row = stop.changes() == 0
+                ? Component.translatable("createevenmorerecipes.travel.picker_row", stop.name(), stop.blocks())
+                : Component.translatable("createevenmorerecipes.travel.picker_row_change", stop.name(), stop.blocks(), stop.changes());
+            addRenderableWidget(Button.builder(row,
                 button -> {
                     PacketDistributor.sendToServer(new RiderPackets.Ride(data.station(), stop.pos()));
                     onClose();

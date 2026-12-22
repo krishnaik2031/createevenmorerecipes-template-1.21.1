@@ -88,7 +88,7 @@ public class RopewayCarEntity extends Entity implements IEntityWithComplexSpawn 
         if (getPassengers().isEmpty() && tickCount > 10 || !line.intact(level(), travelled))
             finish(null);
         else if (travelled >= end - 0.02)
-            finish(line.nodes().get(end > line.length() + 0.5 ? 0 : line.nodes().size() - 1));
+            finish(line.nodeAt(end));
     }
 
     /** Sets everyone down, beside {@code tower} when the car arrived, where they are otherwise. */

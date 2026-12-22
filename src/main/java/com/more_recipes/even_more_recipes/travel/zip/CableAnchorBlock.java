@@ -79,7 +79,7 @@ public class CableAnchorBlock extends DirectionalBlock implements IBE<CableAncho
                 player.displayClientMessage(Component.translatable(Ziplines.TEXT + "cut", refund), true);
             } else {
                 player.displayClientMessage(Component.translatable(Ziplines.TEXT + "links", anchor.links().size(),
-                    CableAnchorBlockEntity.MAX_LINKS), true);
+                    anchor.maxLinks()), true);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

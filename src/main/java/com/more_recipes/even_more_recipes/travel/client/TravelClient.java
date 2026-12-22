@@ -32,6 +32,7 @@ public final class TravelClient {
             event.registerEntityRenderer(Ropeways.CAR.get(), RopewayCarRenderer::new);
             event.registerBlockEntityRenderer(Ropeways.TOWER_BE.get(), CableAnchorRenderer::new);
             event.registerBlockEntityRenderer(Ropeways.DRIVE_BE.get(), RopewayDriveRenderer::new);
+            event.registerBlockEntityRenderer(Ropeways.COMPRESSED_DRIVE_BE.get(), RopewayDriveRenderer::new);
         });
         modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() ->
             SimpleBlockEntityVisualizer.builder(Ziplines.WINCH_BE.get())
@@ -49,10 +50,15 @@ public final class TravelClient {
                 .apply();
         }));
         // The drive's renderer also draws the cars, so it stays on beside the shaft visual.
-        modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() ->
+        modEventBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             SimpleBlockEntityVisualizer.builder(Ropeways.DRIVE_BE.get())
                 .factory(SingleAxisRotatingVisual::shaft)
                 .skipVanillaRender(be -> false)
-                .apply()));
+                .apply();
+            SimpleBlockEntityVisualizer.builder(Ropeways.COMPRESSED_DRIVE_BE.get())
+                .factory(SingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(be -> false)
+                .apply();
+        }));
     }
 }

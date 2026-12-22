@@ -56,8 +56,7 @@ public class CableItem extends Item {
             problem = "frame";
         else if (CableMath.length(first, pos) > CableMath.maxSpan(steel))
             problem = "too_long";
-        else if (anchor.links().size() >= CableAnchorBlockEntity.MAX_LINKS
-                || other.links().size() >= CableAnchorBlockEntity.MAX_LINKS)
+        else if (anchor.links().size() >= anchor.maxLinks() || other.links().size() >= other.maxLinks())
             problem = "full";
         else if (!player.hasInfiniteMaterials() && stack.getCount() < cost)
             problem = "short";
