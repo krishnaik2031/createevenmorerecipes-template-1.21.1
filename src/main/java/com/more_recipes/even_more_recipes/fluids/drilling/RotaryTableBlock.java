@@ -62,7 +62,10 @@ public class RotaryTableBlock extends HorizontalKineticBlock implements IBE<Rota
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection()))
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        if (stack.getItem() instanceof DrillBitItem || stack.is(DrillingWorks.DRILL_PIPE.get())) {
+        if (stack.getItem() instanceof WellToolItem)
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (stack.getItem() instanceof DrillBitItem || stack.is(DrillingWorks.DRILL_PIPE.get())
+            || stack.is(DrillingWorks.WELL_CASING.get())) {
             if (!level.isClientSide)
                 withBlockEntityDo(level, pos, table -> table.insert(stack));
             return ItemInteractionResult.sidedSuccess(level.isClientSide);

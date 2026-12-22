@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.fluids.drilling.Gusher;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -15,6 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -81,6 +83,9 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
     private boolean repMud;
     private int repDrilled;
     private boolean repDeep;
+    private boolean repGushing;
+    /** Oil Slick sources the current gusher has put down. */
+    private int spills;
     private Status status = Status.IDLE;
     private long lastSync;
 
@@ -90,6 +95,31 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level instanceof ServerLevel server && (server.getGameTime() + worldPosition.asLong()) % Gusher.INTERVAL == 0)
+            Gusher.tick(server, this);
+    }
+
+    public int spills() {
+        return spills;
+    }
+
+    public void setSpills(int count) {
+        spills = count;
+        setChanged();
+    }
+
+    /** Synced to clients at once when it changes. */
+    public void reportGushing(boolean gushing) {
+        if (repGushing == gushing)
+            return;
+        repGushing = gushing;
+        setChanged();
+        sendData();
+    }
 
     public FluidTank output() {
         return output;
@@ -226,6 +256,9 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "mud", mud.getFluidAmount(), MUD_CAPACITY)
             .withStyle(ChatFormatting.GOLD)));
         com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.goggleLines(tooltip, frack, proppant);
+        if (repGushing)
+            tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "gushing")
+                .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)));
         wellLines(tooltip, reportedDeposit(), repRate, repMud, status);
         drilledLines(tooltip);
         return true;
@@ -296,6 +329,8 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         tag.putBoolean("RepMud", repMud);
         tag.putInt("RepDrilled", repDrilled);
         tag.putBoolean("RepDeep", repDeep);
+        tag.putBoolean("RepGushing", repGushing);
+        tag.putInt("Spills", spills);
         tag.putInt("Status", status.ordinal());
     }
 
@@ -317,6 +352,8 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         repMud = tag.getBoolean("RepMud");
         repDrilled = tag.getInt("RepDrilled");
         repDeep = tag.getBoolean("RepDeep");
+        repGushing = tag.getBoolean("RepGushing");
+        spills = tag.getInt("Spills");
         status = Status.values()[Math.min(tag.getInt("Status"), Status.values().length - 1)];
     }
 
