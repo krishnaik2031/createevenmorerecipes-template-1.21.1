@@ -195,6 +195,10 @@
     "createevenmorerecipes:live_crude",
     "createevenmorerecipes:flowing_live_crude",
     "createevenmorerecipes:sour_live_crude",
-    "createevenmorerecipes:flowing_sour_live_crude"
+    "createevenmorerecipes:flowing_sour_live_crude",
+    "createevenmorerecipes:deasphalted_oil",
+    "createevenmorerecipes:flowing_deasphalted_oil",
+    "createevenmorerecipes:blown_bitumen",
+    "createevenmorerecipes:flowing_blown_bitumen"
   ]
 }

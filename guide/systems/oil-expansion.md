@@ -62,3 +62,23 @@ Assets, recipes, lang, advancements: `python3 tools/fluids/gen_well_control.py`;
 
 Assets, recipes, lang, advancements: `python3 tools/fluids/gen_recovery.py`; fluid textures: `gen_fluid_textures.py`; Ponder
 `well_recovery`.
+
+## Chat 4: heavy crude (`fluids/heavy/`)
+
+Bitumen and Asphalt Binder are now a line: deasphalt -> hydrocrack or hydrotreat, visbreak -> hydrocrack, or oxidise.
+
+| unit (+ Compressed) | tier, drive | recipe type and recipes (1000 mB feed) |
+|---|---|---|
+| Hydrocracker (+ Parallel, Routed rows) | Steel, 24 SU/RPM, Superheated, Zeolite, **High** pressure | `hydrocracking`: Deasphalted Oil + 250 Crude Hydrogen -> Jet Fuel 400, Diesel 450, H2S 80; Fuel Oil -> Diesel 600, Naphtha 250, H2S 80 (240 ticks) |
+| Visbreaker | Cast Iron, non-kinetic, Superheated | `visbreaking`: Bitumen -> Fuel Oil 700, Naphtha 100, Petroleum Gas 100; Asphalt Binder -> Fuel Oil 600, Diesel 150, Gas 80 |
+| Propane Deasphalter | Steel, 12 SU/RPM, **Pressurised**, no heat | `deasphalting`: + 200 Propane: Bitumen -> Deasphalted Oil 600 + 3 Asphaltene; Asphalt Binder -> 450 + 4 |
+| Bitumen Oxidiser | Cast Iron, 8 SU/RPM, Heated | `bitumen_oxidising`: + 500 Compressed Air (or 200 Oxygen, faster) -> Blown Bitumen; Asphalt Binder + 300 Air -> 900 |
+
+- **Upgrading:** `hydrotreating/heavy/deasphalted_oil` (Crude Hydrogen 200, Zeolite) -> Synthetic Crude 950 + H2S 50; the Column
+  splits Synthetic Crude as before.
+- **Blown Bitumen:** Mixer asphalt x6, Spout Tar Paper. **Asphaltene** (item): furnace fuel 1600, asphalt x5 (Mixer), 4 ->
+  Petroleum Coke (compacting), Carbon Black 60% (crushing). Chat 6 (Asphalt Batch Plant) takes Asphalt Binder.
+- Rows reuse `oilworks/units/OilUnitRows`; each lane reads its own pressure booster. No Supercompressed twins yet
+  (`check_supercompressed.py`). Renderers: `oilworks/client/OilUnitsClient` (also the chat 3 Separator and Treater shafts).
+
+Assets, recipes, lang, advancements: `python3 tools/fluids/gen_heavy.py`; fluid textures: `gen_fluid_textures.py`. No Ponder.
