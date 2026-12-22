@@ -154,7 +154,7 @@ public class TransshipmentDockBlockEntity extends RailPartBlockEntity implements
         NonNullList<ItemStack> cargo = TrolleyItem.cargo(source);
         for (int i = 0; i < cargo.size(); i++) {
             ItemStack stack = cargo.get(i);
-            if (stack.isEmpty())
+            if (stack.isEmpty() || !TrolleyItem.mayCarry(level, target, stack))
                 continue;
             ItemStack rest = TrolleyItem.insert(target, stack, false);
             if (rest.getCount() == stack.getCount())

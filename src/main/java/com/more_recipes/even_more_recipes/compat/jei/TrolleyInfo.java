@@ -43,6 +43,15 @@ public final class TrolleyInfo {
         add(reg, Trolleys.BEARING_UPGRADE.get(), "trolley_bearing");
         add(reg, Trolleys.RACK_UPGRADE.get(), "trolley_rack");
         add(reg, Trolleys.LOCK_UPGRADE.get(), "trolley_lock");
+        add(reg, Trolleys.BEARING_II_UPGRADE.get(), "trolley_bearing_ii");
+        add(reg, Trolleys.BEARING_III_UPGRADE.get(), "trolley_bearing_iii");
+        add(reg, Trolleys.RACK_II_UPGRADE.get(), "trolley_rack_ii");
+        add(reg, Trolleys.RACK_III_UPGRADE.get(), "trolley_rack_iii");
+        add(reg, Trolleys.PLATE_UPGRADE.get(), "trolley_address_plate");
+        add(reg, Trolleys.FILTER_UPGRADE.get(), "trolley_cargo_filter");
+        add(reg, Trolleys.MOTOR_UPGRADE.get(), "self_drive_motor");
+        add(reg, Trolleys.UPGRADE_TEMPLATE.get(), "upgrade_template");
+        add(reg, Trolleys.UPGRADE_BENCH_ITEM.get(), "upgrade_bench");
         add(reg, Trolleys.ROUTE_CARD.get(), "route_card");
         add(reg, Trolleys.WAYPOINT_ITEM.get(), "waypoint_post");
         add(reg, Trolleys.TIMETABLE_ITEM.get(), "timetable_depot");
