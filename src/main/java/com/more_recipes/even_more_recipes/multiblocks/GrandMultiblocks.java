@@ -144,7 +144,7 @@ public final class GrandMultiblocks {
             WALL_ITEMS.put(wallId, CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(wall));
         }
 
-        // 13 shared passive hatches (no ticker)
+        // The shared passive hatches (no ticker)
         for (HatchRole role : HatchRole.values()) {
             DeferredBlock<MultiblockHatchBlock> hatch = CreateEvenMoreRecipes.BLOCKS.registerBlock(
                 role.id,
@@ -155,7 +155,9 @@ public final class GrandMultiblocks {
                     .sound(SoundType.METAL)
                     .requiresCorrectToolForDrops());
             HATCHES.put(role, hatch);
-            HATCH_ITEMS.put(role, CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(hatch));
+            HATCH_ITEMS.put(role, role.networked()
+                ? CreateEvenMoreRecipes.ITEMS.registerItem(role.id, p -> new SupplyHatchItem(hatch.get(), p, role))
+                : CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(hatch));
             HATCH_BE.put(role, CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register(role.id,
                 () -> BlockEntityType.Builder.<MultiblockHatchBlockEntity>of(
                     (pos, state) -> new MultiblockHatchBlockEntity(HATCH_BE.get(role).get(), pos, state, role),
@@ -214,6 +216,7 @@ public final class GrandMultiblocks {
     private GrandMultiblocks() {}
 
     public static void init(IEventBus modEventBus) {
+        FloorBoard.init();
         DISPLAY_SOURCES.register(modEventBus);
     }
 
@@ -221,6 +224,7 @@ public final class GrandMultiblocks {
         for (MultiblockDef def : MultiblockDef.values()) {
             DisplaySource.BY_BLOCK.add(CONTROLLERS.get(def.id).get(), DISPLAY_SOURCE.get());
         }
+        DisplaySource.BY_BLOCK.add(FloorBoard.BLOCK.get(), FloorBoard.DISPLAY_SOURCE.get());
         BlockStressValues.IMPACTS.register(KINETIC_PORT.get(), () -> 16.0);
     }
 
@@ -245,6 +249,7 @@ public final class GrandMultiblocks {
         List<ItemStack> items = new ArrayList<>();
         items.add(new ItemStack(STRUCTURE_PROJECTOR.get()));
         items.add(new ItemStack(LINK_TOOL.get()));
+        items.add(new ItemStack(FloorBoard.ITEM.get()));
         items.add(new ItemStack(STEEL_HATCH_UPGRADE.get()));
         items.add(new ItemStack(TITANIUM_HATCH_UPGRADE.get()));
         items.add(new ItemStack(CARBON_STEEL_HATCH_UPGRADE.get()));

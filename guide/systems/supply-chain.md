@@ -94,3 +94,24 @@ Code `supply/control/` (holder `ControlCentre`, registered from `SupplyChain`), 
 ### Tested (chat 4)
 - Temporary game test (deleted), with and without Sable: reserve 80 of 100 cuts a slip to 20, a later request sends nothing; alarm row and redstone; scheduler send, save/load, redstone pulse; monitor counts arrivals.
 - Not seen in a client: both screens and the graph, the three models, goggles, Display Links, the Remote; no gauge test with a reservation.
+
+## Smart factories (chat 5)
+
+Four Grand Multiblock hatch roles (`HatchRole.SUPPLY`, `DISPATCH`, `FLUID_SUPPLY`, `MAINTENANCE_BIN`; blocks, textures and recipes from `gen_multiblocks.py`) and the Factory Floor Board (`multiblocks/FloorBoard*`, `tools/supply/gen_supply_chat5.py`). Hatches have no ticker: `MultiblockControllerBlockEntity.driveSupply` runs `multiblocks/FactorySupply` every 5 s for the hatches the last scan found.
+
+| Id | What |
+| --- | --- |
+| `gm_supply_hatch` | orders item ingredients (one slot per ingredient, one to two cycles, at most a stack) |
+| `gm_fluid_supply_hatch` | orders fluid ingredients as stand-ins (never more than the tank holds) |
+| `gm_maintenance_bin` | best lubricant below 2000 mB up to 4000; catalyst below 8 up to 32 (with a Catalyst Basket) |
+| `gm_dispatch_hatch` | packs up to 9 output stacks into an addressed package held until taken |
+| `factory_floor_board` | Link Tool: click board, then up to 8 controllers within 64 blocks; goggles, chat, Display Source, comparator = problem count |
+
+- Tuning: `SupplyHatchItem` (Create's `LogisticallyLinkedBlockItem.assignFrequency` casts the block to `IBE`, so it is not used). Address: named Name Tag or Order Slip on the hatch.
+- Arrivals: the Supply / Fluid / Bin capabilities count what is put in; what was ordered and not yet seen is "pending" (forgotten after 60 s, not saved). Arrival needs a Packager (items) or Fluid Packager (fluid) against the hatch; a Packager with a Stock Link would offer the inputs back to the network.
+- Recipe choice: a Recipe Card or set Fluid Marker on the controller or a supply / dispatch hatch (`choose`); it also restricts what the structure runs. Sneak + empty hand on either clears it. Order target: the locked recipe, else the last one run, else (with a choice) the first matching.
+- Comparator: supply hatches 15 while the network lacks something; Dispatch 15 while a package waits.
+
+### Tested (chat 5)
+- Temporary game test (deleted): Charcoal Pit Mound, barrel + packager + Stock Link: supply ordered and packed 32 logs, dispatch boxed the output, board listed the structure. Force-load chunks around any network in such a test (a link outside ticking chunks drops off the network).
+- Not tested in game: fluid and maintenance ordering, Recipe Card / Marker choice, hatch tuning by clicking a link, arrivals through a real Packager, visuals.
