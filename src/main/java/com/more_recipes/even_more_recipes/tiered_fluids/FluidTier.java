@@ -50,7 +50,9 @@ public enum FluidTier implements StringRepresentable {
     COMPRESSED_CARBON_STEEL("compressed_carbon_steel_", Material.CARBON_STEEL, true),
     // Cryosteel chat 2: Cryosteel (grade 9) above Blazesteel, appended so ordinals don't move.
     CRYOSTEEL("cryosteel_", Material.CRYOSTEEL, false),
-    COMPRESSED_CRYOSTEEL("compressed_cryosteel_", Material.CRYOSTEEL, true);
+    COMPRESSED_CRYOSTEEL("compressed_cryosteel_", Material.CRYOSTEEL, true),
+    // Steel Variants chat 2: Stainless Steel, a food-grade side-grade of Steel (grade 4, no steam engine), appended.
+    STAINLESS("stainless_steel_", Material.STAINLESS, false);
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -81,6 +83,8 @@ public enum FluidTier implements StringRepresentable {
         BLAZESTEEL(8, Blocks.IRON_BLOCK, true, 2),
         // Cryosteel: the cold metal above Blazesteel, grade 9; like Blazesteel its boilers only take Ultra heat.
         CRYOSTEEL(9, Blocks.IRON_BLOCK, true, 2),
+        // Stainless: Steel's numbers, food-grade (see FluidViscosity), no steam engine.
+        STAINLESS(4, Blocks.IRON_BLOCK, false, 2),
         // Plastic: corrosion resistant, but melts in any fluid at 400 K or hotter (lava 1300, molten metals 1500).
         PVC(0.5, Blocks.WHITE_CONCRETE, false, 2, 400),
         // Fluid Expansion III: fluoropolymer, resists every corrosion level incl. superacids (C3); melts above 590 K.
@@ -155,9 +159,9 @@ public enum FluidTier implements StringRepresentable {
         return compressed || material.grade >= 2;
     }
 
-    /** Fluid Expansion: the plastics (PVC, PTFE) have no steam engine (so no boiler); every other tier does. */
+    /** Fluid Expansion: the plastics (PVC, PTFE) and Stainless have no steam engine (so no boiler); every other tier does. */
     public boolean hasSteamEngine() {
-        return !material.plastic();
+        return !material.plastic() && material != Material.STAINLESS;
     }
 
     /** Block properties of this tier's blocks: the material's base block, PVC softened to strength 1, PTFE to 1.5. */

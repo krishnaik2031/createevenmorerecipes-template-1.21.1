@@ -4,6 +4,10 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.steelvariants.AnnealingRecipe;
+import com.more_recipes.even_more_recipes.steelvariants.AcidPicklingRecipe;
+import com.more_recipes.even_more_recipes.steelvariants.CipWashingRecipe;
+import com.more_recipes.even_more_recipes.steelvariants.HygienicMixingRecipe;
+import com.more_recipes.even_more_recipes.steelvariants.PasteurisingRecipe;
 import com.more_recipes.even_more_recipes.steelvariants.SteelVariants;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
@@ -12,7 +16,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-/** JEI of Steel Variants: the Annealing category and the info pages of the Annealer and the casing sets. */
+/** JEI of Steel Variants: the machines' categories and the info pages of the machines, casings and Stainless fluid set. */
 final class SteelVariantsJEI {
 
     private static final String KEY = "createevenmorerecipes.info.steel_variants.";
@@ -22,10 +26,24 @@ final class SteelVariantsJEI {
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         categories.add(GridCategory.create(AnnealingRecipe.class, SteelVariants.ANNEALING,
             SteelVariants.ALLOY_ANNEALER.block()::get, "annealing"));
+        categories.add(GridCategory.create(PasteurisingRecipe.class, SteelVariants.PASTEURISING,
+            SteelVariants.PASTEURISER.block()::get, "pasteurising"));
+        categories.add(GridCategory.create(HygienicMixingRecipe.class, SteelVariants.HYGIENIC_MIXING,
+            SteelVariants.HYGIENIC_MIXER.block()::get, "hygienic_mixing"));
+        categories.add(GridCategory.create(CipWashingRecipe.class, SteelVariants.CIP_WASHING,
+            SteelVariants.CIP_WASHER.block()::get, "cip_washing"));
+        categories.add(GridCategory.create(AcidPicklingRecipe.class, SteelVariants.ACID_PICKLING,
+            SteelVariants.PICKLING_BATH.block()::get, "acid_pickling"));
     }
 
     static void registerRecipes(IRecipeRegistration registration) {
         registration.addItemStackInfo(SteelVariants.ALLOY_ANNEALER.stack(), Component.translatable(KEY + "alloy_annealer"));
+        registration.addItemStackInfo(SteelVariants.PASTEURISER.stack(), Component.translatable(KEY + "pasteuriser"));
+        registration.addItemStackInfo(SteelVariants.HYGIENIC_MIXER.stack(), Component.translatable(KEY + "hygienic_mixer"));
+        registration.addItemStackInfo(SteelVariants.CIP_WASHER.stack(), Component.translatable(KEY + "cip_washer"));
+        registration.addItemStackInfo(SteelVariants.PICKLING_BATH.stack(), Component.translatable(KEY + "pickling_bath"));
+        registration.addItemStackInfo(SteelVariants.FLUIDS.items().stream().map(i -> new ItemStack(i.get())).toList(),
+            Component.translatable(KEY + "stainless_fluids"));
         registration.addItemStackInfo(SteelVariants.SETS.stream().map(s -> new ItemStack(s.casing.get())).toList(),
             Component.translatable(KEY + "casing"));
     }

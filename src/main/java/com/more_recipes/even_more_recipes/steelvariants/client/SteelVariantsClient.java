@@ -9,10 +9,14 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-/** Client side of Steel Variants: casing connectivity of the six sets and the Alloy Annealer's spinning drum. */
+/** Client side of Steel Variants: casing connectivity of the six sets and the machines' spinning parts. */
 public final class SteelVariantsClient {
 
-    public static final PartialModel DRUM = SpinningPartRenderer.partial("alloy_annealer/drum");
+    /** The Workshop-base machines and the spinning part of each, in {@code SteelVariants.machines()} order. */
+    private static final PartialModel[] SPINNING = {
+        SpinningPartRenderer.partial("alloy_annealer/drum"), SpinningPartRenderer.partial("pasteuriser/drum"),
+        SpinningPartRenderer.partial("hygienic_mixer/paddle"), SpinningPartRenderer.partial("cip_washer/rotor"),
+        SpinningPartRenderer.partial("pickling_bath/rack")};
 
     /** Ids of {@code SteelVariants.SETS}, in order (also the texture prefixes). */
     private static final String[] IDS = {"stainless_steel", "electrical_steel", "weathering_steel", "armour_steel", "white_iron", "silal"};
@@ -26,9 +30,15 @@ public final class SteelVariantsClient {
             EncasedCasingClient.init(modEventBus, IDS[i], set.casing, set.shaft, set.cogwheel, set.largeCogwheel,
                 set.shaftBe, set.cogwheelBe, set.largeCogwheelBe);
         }
-        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
-            SpinningPartRenderer.register(event, SteelVariants.ALLOY_ANNEALER.type().get(), DRUM));
-        modEventBus.addListener((FMLClientSetupEvent event) ->
-            SpinningPartRenderer.visual(SteelVariants.ALLOY_ANNEALER.type().get(), DRUM));
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            var machines = SteelVariants.machines();
+            for (int i = 0; i < SPINNING.length; i++)
+                SpinningPartRenderer.register(event, machines.get(i).type().get(), SPINNING[i]);
+        });
+        modEventBus.addListener((FMLClientSetupEvent event) -> {
+            var machines = SteelVariants.machines();
+            for (int i = 0; i < SPINNING.length; i++)
+                SpinningPartRenderer.visual(machines.get(i).type().get(), SPINNING[i]);
+        });
     }
 }
