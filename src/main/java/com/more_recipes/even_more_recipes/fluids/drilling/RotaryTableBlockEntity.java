@@ -7,6 +7,7 @@ import com.more_recipes.even_more_recipes.fluids.crude.MudPumpBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.crude.OilDeposit;
 import com.more_recipes.even_more_recipes.fluids.crude.OilDeposits;
 import com.more_recipes.even_more_recipes.fluids.crude.WellheadBlockEntity;
+import com.more_recipes.even_more_recipes.fluids2.Fluids2;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -33,6 +34,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * {@value #MIN_RPM} RPM). Each metre wears the bit by 1 and turns {@value #MUD_PER_METRE} mB of Drilling Mud into Spent
  * Mud; each Drill Pipe lasts {@value #METRES_PER_PIPE} m. It stops at the chunk's target depth (deep reservoir, else the
  * shallow deposit) or at the bit's reach. The depth is stored in the chunk ({@link DeepReservoirs}).
+ * <p>
+ * Chat 2: a finished hole is then cased and cemented, one Well Casing and {@value #CEMENT_PER_CASING} mB of Cement Slurry
+ * per {@value #METRES_PER_CASING} m. Reaching a deep reservoir with no Blowout Preventer starts a {@link Gusher}.
  */
 public class RotaryTableBlockEntity extends KineticBlockEntity {
 
@@ -44,16 +48,22 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
     public static final int MUD_PER_METRE = 25;
     public static final int METRES_PER_PIPE = 5;
     public static final int MAST_HEIGHT = 3;
+    public static final int METRES_PER_CASING = 10;
+    public static final int CEMENT_PER_CASING = 100;
 
     private static final int BIT = 0;
     private static final int PIPE = 1;
+    private static final int CASING = 2;
+    private static final int SLOTS = 3;
 
-    public enum Status { IDLE, DRILLING, SLOW, NO_DERRICK, NO_OIL, DONE, NO_BIT, TOO_SHORT, NO_PIPE, NO_MUD, SPENT_FULL }
+    public enum Status { IDLE, DRILLING, SLOW, NO_DERRICK, NO_OIL, DONE, NO_BIT, TOO_SHORT, NO_PIPE, NO_MUD, SPENT_FULL,
+        GUSHING, CASING, NO_CASING, NO_CEMENT }
 
-    private final ItemStackHandler items = new ItemStackHandler(2) {
+    private final ItemStackHandler items = new ItemStackHandler(SLOTS) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot == BIT ? stack.getItem() instanceof DrillBitItem : stack.is(DrillingWorks.DRILL_PIPE.get());
+            return slot == BIT ? stack.getItem() instanceof DrillBitItem
+                : stack.is(slot == PIPE ? DrillingWorks.DRILL_PIPE.get() : DrillingWorks.WELL_CASING.get());
         }
 
         @Override
@@ -110,11 +120,21 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
             setChanged();
         }
     };
+    private final FluidTank cement = new FluidTank(MUD_CAPACITY, stack -> stack.getFluid() == Fluids2.CEMENT_SLURRY.source().get()) {
+        @Override
+        protected void onContentsChanged() {
+            setChanged();
+        }
+    };
     private final IFluidHandler fluids = new Fluids();
 
     private double progress;
     /** Metres the pipe string can still go down before the next Drill Pipe. */
     private int pipeLeft;
+    /** Metres the last Well Casing and its cement still cover. */
+    private int casingLeft;
+    private int repCased;
+    private boolean repNoPreventer;
     private Status status = Status.IDLE;
     private int repDrilled;
     private int repTarget;
@@ -144,7 +164,7 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
     }
 
     public void insert(ItemStack held) {
-        int slot = held.getItem() instanceof DrillBitItem ? BIT : PIPE;
+        int slot = held.getItem() instanceof DrillBitItem ? BIT : held.is(DrillingWorks.WELL_CASING.get()) ? CASING : PIPE;
         ItemStack rest = items.insertItem(slot, held.copy(), false);
         held.setCount(rest.getCount());
         sendData();
@@ -176,8 +196,10 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
             return;
         Status before = status;
         int drilledBefore = repDrilled;
+        int casedBefore = repCased;
+        boolean warned = repNoPreventer;
         status = drill(server);
-        if (status != before || drilledBefore != repDrilled) {
+        if (status != before || drilledBefore != repDrilled || casedBefore != repCased || warned != repNoPreventer) {
             setChanged();
             sendData();
         }
@@ -191,16 +213,23 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
         DeepReservoir deep = DeepReservoirs.get(server, chunk);
         OilDeposit shallow = OilDeposits.get(server, chunk);
         repDrilled = deep.drilled();
+        repCased = deep.cased();
         repTarget = deep.exists() ? deep.depth() : shallow.exists() ? DeepReservoirs.shallowDepth(server.getSeed(), pos) : 0;
+        repNoPreventer = deep.exists() && deep.drilled() < deep.depth() && !BlowoutPreventerBlock.beside(server, well.getBlockPos());
+        if (deep.gushing())
+            return Status.GUSHING;
         if (repTarget == 0)
             return Status.NO_OIL;
-        if (deep.drilled() >= repTarget)
+        boolean drilling = deep.drilled() < repTarget;
+        if (!drilling && !wantsCasing(deep))
             return Status.DONE;
         float rpm = Math.abs(getSpeed());
         if (rpm < MIN_RPM)
             return rpm == 0 ? Status.IDLE : Status.SLOW;
         if (!hasDerrick())
             return Status.NO_DERRICK;
+        if (!drilling)
+            return casing(chunk, deep, rpm);
 
         progress += rpm / 64.0 * INTERVAL / 20.0;
         int drilled = deep.drilled();
@@ -217,12 +246,56 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
         if (drilled != deep.drilled()) {
             DeepReservoirs.set(chunk, deep.withDrilled(drilled));
             repDrilled = drilled;
+            // The bit breaks into the reservoir: without a Blowout Preventer the well gets away.
+            if (deep.exists() && drilled >= deep.depth() && !BlowoutPreventerBlock.beside(server, well.getBlockPos())) {
+                Gusher.start(server, chunk, well);
+                return Status.GUSHING;
+            }
         }
         if (result == Status.DRILLING) {
             // Report a missing bit, pipe or mud straight away, not only once a whole metre is due.
             return drilled >= repTarget ? Status.DONE : ready(well, drilled);
         }
         return result;
+    }
+
+    /** True while there is an uncased stretch of hole and something to case it with. */
+    private boolean wantsCasing(DeepReservoir deep) {
+        return deep.cased() < deep.drilled()
+            && (casingLeft > 0 || !items.getStackInSlot(CASING).isEmpty() || !cement.isEmpty());
+    }
+
+    /** Runs casing down the finished hole and cements it, at the drilling speed. */
+    private Status casing(LevelChunk chunk, DeepReservoir deep, float rpm) {
+        progress += rpm / 64.0 * INTERVAL / 20.0;
+        int cased = deep.cased();
+        Status result = Status.CASING;
+        while (progress >= 1 && cased < deep.drilled()) {
+            if (casingLeft <= 0) {
+                if (items.getStackInSlot(CASING).isEmpty())
+                    result = Status.NO_CASING;
+                else if (cement.getFluidAmount() < CEMENT_PER_CASING)
+                    result = Status.NO_CEMENT;
+                if (result != Status.CASING) {
+                    progress = 0;
+                    break;
+                }
+                items.extractItem(CASING, 1, false);
+                cement.drain(CEMENT_PER_CASING, IFluidHandler.FluidAction.EXECUTE);
+                casingLeft = METRES_PER_CASING;
+            }
+            casingLeft--;
+            progress -= 1;
+            cased++;
+        }
+        if (cased != deep.cased()) {
+            // The shoe: metres left over from the last casing are wasted when the bottom is reached.
+            if (cased >= deep.drilled())
+                casingLeft = 0;
+            DeepReservoirs.set(chunk, deep.withCased(cased));
+            repCased = cased;
+        }
+        return cased >= deep.drilled() ? Status.DONE : result;
     }
 
     /** DRILLING if the next metre below {@code drilled} has its bit, pipe, mud and room. */
@@ -275,7 +348,7 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(getBlockState().getBlock().getName()));
-        boolean good = status == Status.DRILLING || status == Status.DONE;
+        boolean good = status == Status.DRILLING || status == Status.DONE || status == Status.CASING;
         line(tooltip, Component.translatable(KEY + "status." + status.name().toLowerCase(java.util.Locale.ROOT)),
             good ? ChatFormatting.GREEN : ChatFormatting.RED);
         if (repTarget > 0)
@@ -287,6 +360,11 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
         line(tooltip, Component.translatable(KEY + "pipes", items.getStackInSlot(PIPE).getCount()), ChatFormatting.GRAY);
         line(tooltip, Component.translatable(KEY + "mud", mud.getFluidAmount(), spent.getFluidAmount(), MUD_CAPACITY),
             ChatFormatting.GOLD);
+        if (repDrilled > 0)
+            line(tooltip, Component.translatable(KEY + "cased", repCased, repDrilled, items.getStackInSlot(CASING).getCount(),
+                cement.getFluidAmount()), ChatFormatting.GRAY);
+        if (repNoPreventer)
+            line(tooltip, Component.translatable(KEY + "no_preventer"), ChatFormatting.RED);
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         return true;
     }
@@ -305,12 +383,28 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
         compound.putInt("Status", status.ordinal());
         compound.putInt("Drilled", repDrilled);
         compound.putInt("Target", repTarget);
+        compound.put("Cement", cement.writeToNBT(registries, new CompoundTag()));
+        compound.putInt("CasingLeft", casingLeft);
+        compound.putInt("Cased", repCased);
+        compound.putBoolean("NoPreventer", repNoPreventer);
         super.write(compound, registries, clientPacket);
     }
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         items.deserializeNBT(registries, compound.getCompound("Items"));
+        if (items.getSlots() < SLOTS) {
+            // Saved before the casing slot existed: keep the bit and pipe.
+            ItemStack bit = items.getStackInSlot(BIT);
+            ItemStack pipe = items.getStackInSlot(PIPE);
+            items.setSize(SLOTS);
+            items.setStackInSlot(BIT, bit);
+            items.setStackInSlot(PIPE, pipe);
+        }
+        cement.readFromNBT(registries, compound.getCompound("Cement"));
+        casingLeft = compound.getInt("CasingLeft");
+        repCased = compound.getInt("Cased");
+        repNoPreventer = compound.getBoolean("NoPreventer");
         mud.readFromNBT(registries, compound.getCompound("Mud"));
         spent.readFromNBT(registries, compound.getCompound("Spent"));
         progress = compound.getDouble("Progress");
@@ -321,16 +415,16 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
         super.read(compound, registries, clientPacket);
     }
 
-    /** Tank 0: Spent Mud, drain only. Tank 1: Drilling Mud, fill only. */
+    /** Tank 0: Spent Mud, drain only. Tank 1: Drilling Mud, tank 2: Cement Slurry, both fill only. */
     private final class Fluids implements IFluidHandler {
         @Override
         public int getTanks() {
-            return 2;
+            return 3;
         }
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            return tank == 0 ? spent.getFluid() : mud.getFluid();
+            return tank == 0 ? spent.getFluid() : tank == 1 ? mud.getFluid() : cement.getFluid();
         }
 
         @Override
@@ -340,12 +434,12 @@ public class RotaryTableBlockEntity extends KineticBlockEntity {
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 1 && mud.isFluidValid(stack);
+            return tank == 1 ? mud.isFluidValid(stack) : tank == 2 && cement.isFluidValid(stack);
         }
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            return mud.fill(resource, action);
+            return cement.isFluidValid(resource) ? cement.fill(resource, action) : mud.fill(resource, action);
         }
 
         @Override
