@@ -26,6 +26,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
+import java.util.stream.Stream;
+import com.more_recipes.even_more_recipes.supply.control.ControlCentre;
 
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
@@ -152,6 +154,7 @@ public final class SupplyChain {
         COMPONENTS.register(modEventBus);
         DISPLAY_SOURCES.register(modEventBus);
         modEventBus.addListener(TrackingPackets::register);
+        ControlCentre.register(modEventBus);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -161,13 +164,15 @@ public final class SupplyChain {
 
     /** Called inside commonSetup's enqueueWork. */
     public static void commonSetup() {
+        ControlCentre.commonSetup();
         DisplaySource.BY_BLOCK.add(TANK_FARM_BOARD.get(), TANK_FARM_SOURCE.get());
         DisplaySource.BY_BLOCK.add(SCAN_POST.get(), SCAN_POST_SOURCE.get());
         DisplaySource.BY_BLOCK.add(LOST_OFFICE.get(), LOST_OFFICE_SOURCE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(FLUID_STOCK_LINK_ITEM, FLUID_MARKER, DISPENSING_TAP_ITEM, TANK_FARM_BOARD_ITEM,
-            TRACKING_TABLET, SCAN_POST_ITEM, LOST_OFFICE_ITEM);
+        return Stream.concat(Stream.of(FLUID_STOCK_LINK_ITEM, FLUID_MARKER, DISPENSING_TAP_ITEM, TANK_FARM_BOARD_ITEM,
+            TRACKING_TABLET, SCAN_POST_ITEM, LOST_OFFICE_ITEM), ControlCentre.tabItems().stream())
+            .<DeferredItem<? extends Item>>map(item -> item).toList();
     }
 }

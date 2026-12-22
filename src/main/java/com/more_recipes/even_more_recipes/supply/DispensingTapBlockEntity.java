@@ -20,6 +20,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
 
 import java.util.List;
+import com.more_recipes.even_more_recipes.supply.control.Reservations;
 
 /**
  * Dispensing Tap: fills the container in the player's hand straight from the network's tanks (the ones behind Fluid
@@ -63,7 +64,13 @@ public class DispensingTapBlockEntity extends NetworkBlockEntity {
                 return;
             }
         }
-        IFluidHandler source = new Source(NetworkTanks.handlers(level, network), wanted);
+        ItemStack standIn = FluidStock.of(wanted);
+        int limit = Integer.MAX_VALUE;
+        if (Reservations.reserved(network, standIn) > 0)
+            limit = Reservations.free(network, standIn, NetworkTanks.totals(level, network).stream()
+                .filter(entry -> FluidStack.isSameFluidSameComponents(entry.fluid(), FluidStock.fluid(standIn)))
+                .mapToInt(entry -> (int) Math.min(Integer.MAX_VALUE, entry.amount())).sum());
+        IFluidHandler source = new Source(NetworkTanks.handlers(level, network), wanted, limit);
         FluidActionResult result = FluidUtil.tryFillContainerAndStow(stack, source,
             new PlayerMainInvWrapper(player.getInventory()), Integer.MAX_VALUE, player, true);
         if (!result.isSuccess()) {
@@ -93,7 +100,7 @@ public class DispensingTapBlockEntity extends NetworkBlockEntity {
     }
 
     /** The tanks' stock of one fluid as a single drain-only tank. */
-    private record Source(List<IFluidHandler> tanks, FluidStack fluid) implements IFluidHandler {
+    private record Source(List<IFluidHandler> tanks, FluidStack fluid, int limit) implements IFluidHandler {
 
         @Override
         public int getTanks() {
@@ -128,6 +135,7 @@ public class DispensingTapBlockEntity extends NetworkBlockEntity {
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
+            maxDrain = Math.min(maxDrain, limit);
             int total = 0;
             for (IFluidHandler tank : tanks) {
                 if (total >= maxDrain)

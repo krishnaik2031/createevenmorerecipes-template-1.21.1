@@ -71,3 +71,26 @@ Fluids, tracking, factories and contracts on top of Create's logistics (plan `gu
 - Fixed: the bugs behind the bold and mixin notes above, plus a multiblock tank counted once per block position, promises made without empties, bucket/mB mix-ups in the gauge plates, filled containers from the tap landing in armour slots, the Fluid Production Port not marking arrivals.
 - Temporary game tests (deleted), with and without Sable, 50 checks: 12 B multiblock counted once; restock of 5 B conserved, delivered and settled; two packagers on one tank asked for 9,000 of 7,000 mB pack exactly 7,000 and the order completes in a Repackager; iron + fluid completes with and without empties; canisters + fluid from one packager; plain iron orders unchanged; promises and ledger equal after a save and reload; priority, pass-on, throw and open.
 - `StockKeeperFluidMixin` applies in a real client (class loaded); its drawing and clicks were not seen. The recipe-mode input limit has no test of its own, and tick cost was judged by reading, not profiled.
+
+## Control centre (chat 4)
+
+Code `supply/control/` (holder `ControlCentre`, registered from `SupplyChain`), screens `supply/client/StockScreen` and `RulesScreen`, generator `tools/supply/gen_supply_chat4.py`.
+
+| Id | What |
+| --- | --- |
+| `network_monitor` (network tier block, extended) | right-click: stock list, reserve, order to an address, graph; samples every 10 s (180 kept, items only): arrived, left, watched stack's level; goggles items per minute; Display Source mode "Throughput" |
+| `stock_alarm_panel` | 6 rows of min / max (0 = no max), read every 20 ticks; redstone 15 while any row is out, comparator = rows out; Display Source lists them |
+| `order_scheduler` | 6 rows of counts, address, timer off / 30 s / 1 / 5 / 10 / 30 min, rising redstone edge, "Send now"; a filled Order Slip on it copies order and address; partial stock is sent; Display Source seconds left |
+| `network_remote` | tuned on a link or control block; the monitor's screen (no graph) anywhere |
+
+- Rows: right-click with an item or Fluid Marker (mB, shown in buckets); empty hand opens the screen. Recipes: Brass Casing / Sheet + Electron Tube + Logistics Mechanism + lamp (alarm), clock (scheduler), Transmitter (remote).
+- Packets (`ControlPackets`): every press checks the network lock (`Create.LOGISTICS.mayInteract`) and 12 blocks' reach (through `SableCompat`), or the held remote.
+
+### Reservations (`Reservations`, SavedData per network, 32 stacks)
+- Mixins: `LogisticsManagerMixin` cuts the order at the head of `findPackagersForRequest` (an order with crafting recipes that would be cut is emptied) and lowers `getStockOf` (restocking gauges); `FactoryPanelBehaviourReserveMixin` lowers the input count of recipe gauges, so no gauge promises what will not be sent.
+- A caller that records what it ordered must count with `Reservations.free` / `unreserved` (Order Slips, both Production Ports; trolley `OrderBook` is covered by `getStockOf`). `Dispensing Tap` respects them too.
+- The Stock Keeper still shows the full stock and sends less; Stock Sensors and the Tank Farm Board count reserved stock.
+
+### Tested (chat 4)
+- Temporary game test (deleted), with and without Sable: reserve 80 of 100 cuts a slip to 20, a later request sends nothing; alarm row and redstone; scheduler send, save/load, redstone pulse; monitor counts arrivals.
+- Not seen in a client: both screens and the graph, the three models, goggles, Display Links, the Remote; no gauge test with a reservation.

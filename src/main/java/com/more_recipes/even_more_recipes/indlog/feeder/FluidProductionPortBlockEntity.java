@@ -133,7 +133,8 @@ public class FluidProductionPortBlockEntity extends ProductionPortBlockEntity {
         if (wanted <= 0)
             return null;
 
-        InventorySummary stock = LogisticsManager.getSummaryOfNetwork(network, true);
+        InventorySummary stock = com.more_recipes.even_more_recipes.supply.control.Reservations.unreserved(network,
+            LogisticsManager.getSummaryOfNetwork(network, true));
         List<BigItemStack> order = new ArrayList<>();
         ItemStack gap = ItemStack.EMPTY;
         for (SizedFluidIngredient need : recipe.fluidNeeds()) {

@@ -51,6 +51,7 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
             case 1 -> orders(network);
             case 2 -> summary(network);
             case 3 -> fluids(network);
+            case 4 -> throughput(monitor);
             default -> ports(network);
         }).stream().limit(maxRows);
     }
@@ -128,6 +129,11 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
             IntAttached.with(CanisterStock.buckets(fluid), Component.translatable(KEY + "fluid_buckets")));
     }
 
+    public static List<IntAttached<MutableComponent>> throughput(NetworkMonitorBlockEntity monitor) {
+        return List.of(IntAttached.with(monitor.inPerMinute(), Component.translatable(KEY + "arrived")),
+            IntAttached.with(monitor.outPerMinute(), Component.translatable(KEY + "left")));
+    }
+
     @Override
     protected boolean valueFirst() {
         return true;
@@ -147,7 +153,8 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
         }
         builder.addSelectionScrollInput(0, 120, (si, label) -> si
             .forOptions(List.of(Component.translatable(KEY + "mode.ports"), Component.translatable(KEY + "mode.orders"),
-                Component.translatable(KEY + "mode.summary"), Component.translatable(KEY + "mode.fluids")))
+                Component.translatable(KEY + "mode.summary"), Component.translatable(KEY + "mode.fluids"),
+                Component.translatable(KEY + "mode.throughput")))
             .titled(Component.translatable(KEY + "mode")), "Mode");
     }
 }

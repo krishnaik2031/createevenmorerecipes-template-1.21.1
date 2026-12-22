@@ -18,6 +18,9 @@ import java.util.List;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import com.more_recipes.even_more_recipes.supply.control.Reservations;
+import net.minecraft.world.item.ItemStack;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -63,5 +66,20 @@ public abstract class LogisticsManagerMixin {
         // Create shares one flag between all requests of the link it numbered last.
         cir.getReturnValue().values().stream().max(Comparator.comparingInt(PackagingRequest::linkIndex))
             .ifPresent(request -> request.finalLink().setTrue());
+    }
+
+    /** Reserved stock is not ordered: the planner gets the order cut down to what is free (see Reservations). */
+    @ModifyVariable(method = "findPackagersForRequest", at = @At("HEAD"), argsOnly = true, remap = false)
+    private static PackageOrderWithCrafts createevenmorerecipes$holdReserved(PackageOrderWithCrafts order, UUID network) {
+        return Reservations.limit(network, order);
+    }
+
+    /** A restocking gauge asks here what it can have: what is reserved is not there for it. */
+    @Inject(method = "getStockOf", at = @At("RETURN"), cancellable = true, remap = false)
+    private static void createevenmorerecipes$freeStock(UUID network, ItemStack stack, @Nullable IdentifiedInventory ignored,
+                                                        CallbackInfoReturnable<Integer> cir) {
+        if (Reservations.reserved(network, stack) > 0)
+            cir.setReturnValue(Math.min(cir.getReturnValueI(),
+                Reservations.free(network, stack, LogisticsManager.getSummaryOfNetwork(network, true).getCountOf(stack))));
     }
 }
