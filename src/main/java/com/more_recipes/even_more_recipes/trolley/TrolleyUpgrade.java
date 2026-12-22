@@ -28,11 +28,13 @@ public enum TrolleyUpgrade {
     /** The trolley only loads what a filter accepts ({@link Trolleys#FILTER}). */
     CARGO_FILTER(Family.FILTER, 1),
     /** The trolley drives itself at {@link Trolleys#MOTOR_SPEED} on a line with no (or a slower) Drive Wheel. */
-    SELF_DRIVE(Family.MOTOR, 1);
+    SELF_DRIVE(Family.MOTOR, 1),
+    /** The trolley wears at half the rate ({@link TrolleyCondition}). */
+    SEALED_BEARING(Family.SEAL, 1);
 
     /** What an upgrade changes: a trolley has one upgrade per family. */
     public enum Family {
-        BEARING, RACK, LOCK, PLATE, FILTER, MOTOR
+        BEARING, RACK, LOCK, PLATE, FILTER, MOTOR, SEAL
     }
 
     private final Family family;

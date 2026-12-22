@@ -54,18 +54,18 @@ public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
 
     @Override
     protected boolean isSignalSource(BlockState state) {
-        return kind == ControlKind.DETECTOR || kind == ControlKind.CARGO;
+        return kind == ControlKind.DETECTOR || kind == ControlKind.CARGO || kind == ControlKind.WEAR;
     }
 
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return (kind == ControlKind.DETECTOR || kind == ControlKind.CARGO) && state.getValue(LIT) ? 15 : 0;
+        return (kind == ControlKind.DETECTOR || kind == ControlKind.CARGO || kind == ControlKind.WEAR) && state.getValue(LIT) ? 15 : 0;
     }
 
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
         return kind == ControlKind.SIGNAL || kind == ControlKind.FILL || kind == ControlKind.MERGE || kind == ControlKind.MONITOR
-            || kind == ControlKind.FLUID;
+            || kind == ControlKind.FLUID || kind == ControlKind.WEAR;
     }
 
     /**
@@ -75,7 +75,7 @@ public class RailControlBlock extends RailPartBlock<RailControlBlockEntity> {
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return getBlockEntityOptional(level, pos).map(control -> switch (kind) {
-            case FILL, FLUID -> control.fillSignal();
+            case FILL, FLUID, WEAR -> control.fillSignal();
             case MONITOR -> control.monitorSignal();
             default -> control.holding() > 0 ? 15 : 0;
         }).orElse(0);
