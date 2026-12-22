@@ -1,0 +1,26 @@
+# Oil Expansion
+
+Plan: `guide/plans/oil-expansion-plan.md`. Builds on the Fluid Expansion wells (`fluid-expansion.md`) and Oil Works.
+
+## Chat 1: drilling (`fluids/drilling/`)
+
+A Pumpjack on a Wellhead works unchanged; drilling is the upgrade path.
+
+- **Deep reservoirs** (`DeepReservoirs`, chunk attachment `deep_reservoir`, own seeded roll so `OilDeposits` is unchanged): 1 chunk in 10
+  (oil-rich 1 in 4), 300-1500 buckets, 80-220 m, pressure = depth + 0-60 bar (only shown so far), sour 50%, richness 0.75-1.75.
+  The record also holds `drilled` (metres), kept even when there is no deep reservoir. Shallow deposits have a depth of 24-56 m
+  (`shallowDepth`, from the seed).
+- **Core Sampler** (64 uses): chat report of shallow oil, deep reservoir, depths, pressure, drilled depth. Uses the clicked block's chunk.
+- **Rotary Table** (32 SU/RPM, at least 32 RPM, `rpm/64` m/s) on a Wellhead with 3 Derrick Masts above. Target: deep depth, else
+  shallow depth. Per metre: 1 bit wear, 25 mB Drilling Mud to Spent Mud (own 4000 mB tanks; a running Mud Pump beside the
+  Wellhead is used first); 1 Drill Pipe per 5 m. Automation may only insert items.
+- **Bits**: Cast Iron (100 m, 128 m of wear), Hardened Steel (160 m, 256), Titanium (220 m, 512).
+- **Drilled well** (`drilled >= shallow depth`, in `PumpjackBlockEntity`): rate x1.25, oil x1.2 per mB taken. Mud x fracking x
+  drilled is capped at 3.5 (`COMBINED_CAP`). With `drilled >= deep depth` the Pumpjack drains the deep reservoir first.
+- **Shale Shaker / Compressed** (8 / 64 SU/RPM, `ChemRecipe.Kind.SHALE_SHAKING`): 500 mB Spent Mud to 400 mB Drilling Mud + 1.5
+  Drill Cuttings on average; cuttings wash into gravel and sand. No Supercompressed twin yet (listed in `check_supercompressed.py`).
+
+Assets, recipes, lang, advancements: `python3 tools/fluids/gen_drilling.py`; Spent Mud bucket: `gen_fluid_textures.py`;
+Ponder: `tools/ponder/fluids_a.py` (`drilling_rig`) + `gen_ponder_structures.py`, `gen_ponder_lang.py`.
+
+For later chats: `DeepReservoir.pressureBar` is stored for chat 2's pressure rules.

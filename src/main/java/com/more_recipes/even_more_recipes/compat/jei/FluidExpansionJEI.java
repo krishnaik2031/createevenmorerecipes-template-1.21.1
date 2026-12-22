@@ -55,6 +55,11 @@ final class FluidExpansionJEI {
         info(registration, CrudeWorks.SURVEYOR.stack(), "seismic_surveyor");
         info(registration, CrudeWorks.WELLHEAD_MACHINE.stack(), "wellhead");
         info(registration, CrudeWorks.MUD_PUMP.stack(), "mud_pump");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.CORE_SAMPLER.get()), "core_sampler");
+        info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.ROTARY_TABLE.stack(), "rotary_table");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.DERRICK_MAST.get()), "rotary_table");
+        info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.SHAKER.stack(), "shale_shaker");
+        info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.COMPRESSED_SHAKER.stack(), "shale_shaker");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
