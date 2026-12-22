@@ -31,12 +31,14 @@ Most work on this repo happens in Claude Code cloud sessions; local sessions fol
 |---|---|
 | first build, empty caches | 4 min 17 s |
 | `build_quiet.py compileJava`, warm Gradle caches, no `build/` | 12 s |
+| `build_quiet.py build`, warm | 20-30 s |
 | `check_all.py --fast` | about 26 s |
-| `check_generated.py` (part of the full `check_all.py`) | about 34 s |
-| `check_boot.py` | about 80 s |
+| full `check_all.py` (`check_generated.py` is most of it) | about 45 s |
+| `check_boot.py` | about 46 s, 80 s the first time |
+| `precommit.py --check --boot`: both at once | about 65 s (74 s with `--serial`) |
 | `check_client.py` | about 1-2 min |
 
-Build before the first full check of a session: `check_mixins` reads Minecraft's classes from `build/moddev`. Don't run `check_boot.py` and `check_client.py` at the same time (both use `run/`).
+Build before the first full check of a session: `check_mixins` reads Minecraft's classes from `build/moddev`. Don't run `check_boot.py` and `check_client.py` at the same time (both use `run/`). `precommit.py --check --boot` overlaps the full check and the game run by itself, but only after a first game run in this clone: that run writes TaCZ's files, which some generators read. `--serial` turns it off.
 
 `check_client.py` starts the client on a virtual screen with software OpenGL, waits for the title screen, saves `build/client.png` and greps the log. It finds missing models, bad blockstates, broken client mixins and shader errors. It does not enter a world: how a block, a renderer or a GUI looks is still "not seen in game" and belongs in the report.
 
