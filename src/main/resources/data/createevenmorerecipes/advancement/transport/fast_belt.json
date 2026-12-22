@@ -26,7 +26,8 @@
               "createevenmorerecipes:steel_belt_connector",
               "createevenmorerecipes:titanium_belt_connector",
               "createevenmorerecipes:blazesteel_belt_connector",
-              "createevenmorerecipes:cryosteel_belt_connector"
+              "createevenmorerecipes:cryosteel_belt_connector",
+              "createevenmorerecipes:stainless_steel_belt_connector"
             ]
           }
         ]

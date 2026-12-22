@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.steelvariants;
 
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import com.more_recipes.even_more_recipes.trades.TradeBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
 import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
@@ -81,6 +84,11 @@ public final class SteelVariants {
         set("white_iron", MapColor.QUARTZ, 6.5f, 7.0f),
         set("silal", MapColor.TERRACOTTA_BROWN, 6.0f, 8.0f));
 
+    public static final DeferredBlock<KitchenBlock> COUNTER = kitchen("stainless_steel_counter", KitchenBlock.Kind.COUNTER);
+    public static final DeferredBlock<KitchenBlock> SHELVING = kitchen("stainless_steel_shelving", KitchenBlock.Kind.SHELVING);
+    public static final DeferredBlock<KitchenBlock> FOOD_CONVEYOR_COVER = kitchen("food_conveyor_cover", KitchenBlock.Kind.COVER);
+    public static final List<DeferredBlock<KitchenBlock>> KITCHEN = List.of(COUNTER, SHELVING, FOOD_CONVEYOR_COVER);
+
     static {
         for (Machine<TradeBlock, ? extends TradeBlockEntity> machine : machines())
             WorkshopMachines.armPoint(machine.block().getId().getPath(), machine.block());
@@ -91,6 +99,13 @@ public final class SteelVariants {
     /** The Workshop-base machines of this update. */
     public static List<Machine<TradeBlock, ? extends TradeBlockEntity>> machines() {
         return List.of(ALLOY_ANNEALER, PASTEURISER, HYGIENIC_MIXER, CIP_WASHER, PICKLING_BATH);
+    }
+
+    private static DeferredBlock<KitchenBlock> kitchen(String id, KitchenBlock.Kind kind) {
+        DeferredBlock<KitchenBlock> block = CreateEvenMoreRecipes.BLOCKS.registerBlock(id, p -> new KitchenBlock(p, kind),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.METAL).strength(4.0f, 6.0f).noOcclusion());
+        CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(block);
+        return block;
     }
 
     private static DeferredItem<Item> part(String id) {
@@ -134,6 +149,7 @@ public final class SteelVariants {
         machines().forEach(machine -> items.add(machine.stack()));
         FLUIDS.items().forEach(i -> items.add(new ItemStack(i.get())));
         PARTS.forEach(p -> items.add(p.toStack()));
+        KITCHEN.forEach(b -> items.add(new ItemStack(b.get())));
         SETS.forEach(s -> items.addAll(s.tabItems()));
         return items;
     }

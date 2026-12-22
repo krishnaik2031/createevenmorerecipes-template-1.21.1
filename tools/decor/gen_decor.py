@@ -33,6 +33,14 @@ import workshop_common as wc  # noqa: E402
 from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, write_json  # noqa: E402
 
 BLOCKS = [
+    ("brushed_stainless_panel", "cube", "createevenmorerecipes:stainless_steel_plating", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel"),
+    ("brushed_stainless_panel_slab", "slab", "brushed_stainless_panel", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel Slab"),
+    ("brushed_stainless_panel_stairs", "stairs", "brushed_stainless_panel", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel Stairs"),
+    ("brushed_stainless_panel_wall", "wall", "brushed_stainless_panel", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel Wall"),
+    ("mirror_stainless_panel", "cube", "createevenmorerecipes:stainless_steel_plating", "createevenmorerecipes:block/steel_variants/mirror_stainless", "Mirror Stainless Panel"),
+    ("mirror_stainless_panel_slab", "slab", "mirror_stainless_panel", "createevenmorerecipes:block/steel_variants/mirror_stainless", "Mirror Stainless Panel Slab"),
+    ("mirror_stainless_panel_stairs", "stairs", "mirror_stainless_panel", "createevenmorerecipes:block/steel_variants/mirror_stainless", "Mirror Stainless Panel Stairs"),
+    ("mirror_stainless_panel_wall", "wall", "mirror_stainless_panel", "createevenmorerecipes:block/steel_variants/mirror_stainless", "Mirror Stainless Panel Wall"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
