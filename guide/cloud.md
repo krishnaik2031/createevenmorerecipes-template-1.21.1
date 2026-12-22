@@ -33,7 +33,7 @@ Most work on this repo happens in Claude Code cloud sessions; local sessions fol
 | `build_quiet.py compileJava`, warm Gradle caches, no `build/` | 12 s |
 | `build_quiet.py build`, warm | 20-30 s |
 | `check_all.py --fast` | about 26 s |
-| full `check_all.py` (`check_generated.py` is most of it) | about 45 s |
+| full `check_all.py` (`check_generated.py` is most of it; per check: `check_times.py`) | about 45 s |
 | `check_boot.py` | about 46 s, 80 s the first time |
 | `precommit.py --check --boot`: both at once | about 65 s (74 s with `--serial`) |
 | `check_client.py` | about 1-2 min |
