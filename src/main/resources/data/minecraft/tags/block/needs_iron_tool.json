@@ -407,6 +407,11 @@
     "createevenmorerecipes:waxed_weathered_weathering_steel_sheeting_stairs",
     "createevenmorerecipes:waxed_oxidized_weathering_steel_sheeting",
     "createevenmorerecipes:waxed_oxidized_weathering_steel_sheeting_slab",
-    "createevenmorerecipes:waxed_oxidized_weathering_steel_sheeting_stairs"
+    "createevenmorerecipes:waxed_oxidized_weathering_steel_sheeting_stairs",
+    "createevenmorerecipes:white_iron_ball_mill",
+    "createevenmorerecipes:compressed_white_iron_ball_mill",
+    "createevenmorerecipes:white_iron_jaw_crusher",
+    "createevenmorerecipes:shot_blaster",
+    "createevenmorerecipes:white_iron_bulk_chute"
   ]
 }
