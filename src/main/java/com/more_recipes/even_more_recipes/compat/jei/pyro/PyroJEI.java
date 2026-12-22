@@ -115,6 +115,21 @@ public final class PyroJEI {
         info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.EMBER_BED_ITEM.toStack(), "ember_bed");
         info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.PITCH_ARROW.toStack(), "pitch_arrow");
         info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.FIRE_ARROW.toStack(), "fire_arrow");
+        // chat 10: upgrades, twins and decor
+        for (var stack : com.more_recipes.even_more_recipes.pyro.upgrades.PyroUpgrades.tabItems()) {
+            String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+            boolean upgrade = id.equals("turbocharger") || id.equals("nitrous_injector") || id.equals("exhaust_recuperator")
+                || id.equals("catalytic_converter");
+            info(registration, stack, upgrade ? id : "pyro_decor");
+        }
+        for (var stack : com.more_recipes.even_more_recipes.pyro.upgrades.PyroTwins.tabItems())
+            info(registration, stack, "compressed_pyro");
+        for (var stack : PyroEngines.tabItems())
+            if (stack.getDescriptionId().contains("compressed_"))
+                info(registration, stack, "compressed_pyro");
+        for (var stack : com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.tabItems())
+            if (stack.getDescriptionId().contains("compressed_"))
+                info(registration, stack, "compressed_pyro");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

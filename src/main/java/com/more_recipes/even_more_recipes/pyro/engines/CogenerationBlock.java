@@ -14,7 +14,11 @@ import net.minecraft.world.level.block.state.StateDefinition.Builder;
 public class CogenerationBlock extends EngineBlock {
 
     public CogenerationBlock(Properties properties) {
-        super(properties, EngineKind.COGENERATION);
+        this(properties, false);
+    }
+
+    public CogenerationBlock(Properties properties, boolean compressed) {
+        super(properties, EngineKind.COGENERATION, compressed);
         registerDefaultState(defaultBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.NONE));
     }
 
