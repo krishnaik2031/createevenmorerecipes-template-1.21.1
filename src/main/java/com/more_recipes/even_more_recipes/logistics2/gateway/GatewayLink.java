@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.logistics2.gateway;
 
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import java.lang.ref.WeakReference;
 import java.util.UUID;
 
@@ -71,7 +72,7 @@ public class GatewayLink extends LogisticallyLinkedBehaviour {
             return InventorySummary.EMPTY;
         InventorySummary shared = new InventorySummary();
         for (BigItemStack entry : full.getStacks())
-            if (gateway.allows(intoHome, entry.stack))
+            if (!FluidStock.is(entry.stack) && gateway.allows(intoHome, entry.stack))
                 shared.add(entry.stack, Math.min(entry.count, budget));
         return shared.isEmpty() ? InventorySummary.EMPTY : shared;
     }
@@ -82,7 +83,7 @@ public class GatewayLink extends LogisticallyLinkedBehaviour {
                                                                      @Nullable PackageOrderWithCrafts context,
                                                                      @Nullable IdentifiedInventory ignoredHandler) {
         LogisticallyLinkedBehaviour link = source();
-        if (link == null || !gateway.allows(intoHome, stack))
+        if (link == null || FluidStock.is(stack) || !gateway.allows(intoHome, stack))
             return null;
         int capped = Math.min(amount, gateway.budget(intoHome));
         if (capped <= 0)

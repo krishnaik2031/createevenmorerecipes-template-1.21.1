@@ -765,6 +765,7 @@ public class CreateEvenMoreRecipes {
         NetworkTier.register(modEventBus);
         // Logistics II: Priority / Reserve Link, Stock Sensor, Sorting Manifold; loading the class registers them
         com.more_recipes.even_more_recipes.logistics2.Logistics2.register(modEventBus);
+        com.more_recipes.even_more_recipes.supply.SupplyChain.register(modEventBus);
         // Overhead Trolleys (trolley rails on the Pneumatic Tube engine): loading the class registers the blocks, items and block entities
         com.more_recipes.even_more_recipes.trolley.Trolleys.init(modEventBus);
         com.more_recipes.even_more_recipes.travel.Travel.init(modEventBus);
@@ -897,6 +898,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.ender.Ender.commonSetup(); // Q9 Ender
             NetworkTier.commonSetup();
             com.more_recipes.even_more_recipes.logistics2.Logistics2.commonSetup();
+            com.more_recipes.even_more_recipes.supply.SupplyChain.commonSetup();
             com.more_recipes.even_more_recipes.trolley.Trolleys.commonSetup();
             com.more_recipes.even_more_recipes.travel.Travel.commonSetup();
             com.more_recipes.even_more_recipes.fluidindustry.plumbing.BronzePlumbing.commonSetup();
@@ -1169,6 +1171,7 @@ public class CreateEvenMoreRecipes {
             AdvancedLogistics.tabItems().forEach(out);
             NetworkTier.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.logistics2.Logistics2.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.supply.SupplyChain.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.trolley.Trolleys.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.travel.Travel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.fluidindustry.plumbing.BronzePlumbing.tabItems().forEach(out);

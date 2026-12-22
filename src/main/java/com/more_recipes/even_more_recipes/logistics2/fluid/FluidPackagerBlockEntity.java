@@ -2,6 +2,9 @@ package com.more_recipes.even_more_recipes.logistics2.fluid;
 
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.supply.FluidPacking;
+import com.simibubi.create.content.logistics.packager.PackagingRequest;
+
 import com.simibubi.create.content.logistics.packager.PackagerItemHandler;
 
 import net.minecraft.ChatFormatting;
@@ -48,6 +51,15 @@ public class FluidPackagerBlockEntity extends CanisterPackagerBlockEntity {
         if (handler == null)
             handler = new BufferedHandler(this);
         return handler;
+    }
+
+    /** A fluid order (from a Fluid Stock Link) is packed by {@link FluidPacking}; canisters as Create packs them. */
+    @Override
+    public void attemptToSend(List<PackagingRequest> queuedRequests) {
+        if (FluidPacking.handles(queuedRequests))
+            FluidPacking.send(this, queuedRequests);
+        else
+            super.attemptToSend(queuedRequests);
     }
 
     @Override
