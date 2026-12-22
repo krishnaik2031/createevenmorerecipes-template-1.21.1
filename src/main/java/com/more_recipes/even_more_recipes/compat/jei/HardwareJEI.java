@@ -51,6 +51,8 @@ public final class HardwareJEI {
                 case GOVERNOR -> "governor";
                 case MOTOR -> "motor";
                 case LENS -> "lens";
+                case OILER -> "oiler";
+                case MENDER -> "mender";
             })));
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems().forEach(crystal ->
             registration.addItemStackInfo(crystal, Component.translatable("createevenmorerecipes.info.hardware.upgrade.crystal")));

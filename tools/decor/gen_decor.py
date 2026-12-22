@@ -50,6 +50,14 @@ BLOCKS = [
     ("riveted_weathering_facade_slab", "slab", "riveted_weathering_facade", "createevenmorerecipes:block/steel_variants/riveted_facade", "Riveted Weathering Facade Slab"),
     ("riveted_weathering_facade_stairs", "stairs", "riveted_weathering_facade", "createevenmorerecipes:block/steel_variants/riveted_facade", "Riveted Weathering Facade Stairs"),
     ("riveted_weathering_facade_wall", "wall", "riveted_weathering_facade", "createevenmorerecipes:block/steel_variants/riveted_facade", "Riveted Weathering Facade Wall"),
+    ("cobbled_white_iron", "cube", "createevenmorerecipes:white_iron_plating", "createevenmorerecipes:block/steel_variants/cobbled_white_iron", "Cobbled White Iron"),
+    ("cobbled_white_iron_slab", "slab", "cobbled_white_iron", "createevenmorerecipes:block/steel_variants/cobbled_white_iron", "Cobbled White Iron Slab"),
+    ("cobbled_white_iron_stairs", "stairs", "cobbled_white_iron", "createevenmorerecipes:block/steel_variants/cobbled_white_iron", "Cobbled White Iron Stairs"),
+    ("cobbled_white_iron_wall", "wall", "cobbled_white_iron", "createevenmorerecipes:block/steel_variants/cobbled_white_iron", "Cobbled White Iron Wall"),
+    ("ribbed_white_iron_panel", "cube", "createevenmorerecipes:white_iron_plating", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel"),
+    ("ribbed_white_iron_panel_slab", "slab", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Slab"),
+    ("ribbed_white_iron_panel_stairs", "stairs", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Stairs"),
+    ("ribbed_white_iron_panel_wall", "wall", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Wall"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

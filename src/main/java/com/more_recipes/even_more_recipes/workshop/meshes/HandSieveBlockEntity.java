@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.meshes;
 
+import net.minecraft.world.item.Item;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -124,7 +125,11 @@ public class HandSieveBlockEntity extends SmartBlockEntity {
         for (ItemStack result : results)
             Block.popResource(level, worldPosition.above(), result);
         material.shrink(1);
-        if (MeshCoatings.wear(mesh, server))
+        Item kind = mesh.getItem();
+        boolean broke = MeshCoatings.wear(mesh, server);
+        if (broke)
+            Block.popResource(level, worldPosition.above(), MeshFrameItem.of(kind));
+        if (broke)
             level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8f, 1);
         notifyUpdate();
     }

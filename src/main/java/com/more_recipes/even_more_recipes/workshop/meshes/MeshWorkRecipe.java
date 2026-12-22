@@ -12,11 +12,11 @@ import net.minecraft.world.item.crafting.Ingredient;
 /**
  * A Mesh Loom recipe ({@code createevenmorerecipes:mesh_weaving}), standard processing JSON. If the result is a mesh that
  * is also an ingredient, it is upkeep: the fitted mesh is kept (enchantments and all) and repaired, waxed (Honeycomb)
- * or gilded (Golden Sheet). Otherwise it weaves a new mesh.
+ *, gilded (Golden Sheet) or tempered (Blaze Powder, heat). Otherwise it weaves a new mesh.
  */
 public class MeshWorkRecipe extends WeavingRecipe {
 
-    public enum Upkeep { NONE, REPAIR, WAX, GILD }
+    public enum Upkeep { NONE, REPAIR, WAX, GILD, TEMPER }
 
     public MeshWorkRecipe(ProcessingRecipeParams params) {
         super(MeshUpkeep.MESH_WEAVING, params);
@@ -33,6 +33,8 @@ public class MeshWorkRecipe extends WeavingRecipe {
                 return Upkeep.WAX;
             if (ingredient.test(AllItems.GOLDEN_SHEET.asStack()))
                 return Upkeep.GILD;
+            if (ingredient.test(new ItemStack(Items.BLAZE_POWDER)))
+                return Upkeep.TEMPER;
         }
         return Upkeep.REPAIR;
     }

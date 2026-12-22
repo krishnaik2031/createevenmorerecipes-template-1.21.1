@@ -214,5 +214,107 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_weathering_facade_wall.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_weathering_facade_wall.json"
     ]
+  },
+  "cobbled_white_iron": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cobbled_white_iron.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cobbled_white_iron.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cobbled_white_iron.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cobbled_white_iron.json"
+    ]
+  },
+  "cobbled_white_iron_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cobbled_white_iron_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cobbled_white_iron_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cobbled_white_iron_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cobbled_white_iron_slab.json"
+    ]
+  },
+  "cobbled_white_iron_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cobbled_white_iron_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cobbled_white_iron_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cobbled_white_iron_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cobbled_white_iron_stairs.json"
+    ]
+  },
+  "cobbled_white_iron_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/cobbled_white_iron_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/cobbled_white_iron_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cobbled_white_iron_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/cobbled_white_iron_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/cobbled_white_iron_wall.json"
+    ]
+  },
+  "ribbed_white_iron_panel": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ribbed_white_iron_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ribbed_white_iron_panel.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ribbed_white_iron_panel.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ribbed_white_iron_panel.json"
+    ]
+  },
+  "ribbed_white_iron_panel_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ribbed_white_iron_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ribbed_white_iron_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ribbed_white_iron_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ribbed_white_iron_panel_slab.json"
+    ]
+  },
+  "ribbed_white_iron_panel_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ribbed_white_iron_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ribbed_white_iron_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ribbed_white_iron_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ribbed_white_iron_panel_stairs.json"
+    ]
+  },
+  "ribbed_white_iron_panel_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ribbed_white_iron_panel_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ribbed_white_iron_panel_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ribbed_white_iron_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ribbed_white_iron_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ribbed_white_iron_panel_wall.json"
+    ]
   }
 }
