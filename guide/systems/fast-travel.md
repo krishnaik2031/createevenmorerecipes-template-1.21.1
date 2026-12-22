@@ -8,6 +8,7 @@
 - **Personal flight** (`travel/flight/`, holder `Flight`, client `FlightClient`, generator `gen_travel_chat6.py`): gliders use NeoForge's elytra item hooks; jetpack movement is client-side, the server burns fuel.
 - **Numbers** live in `SeatTier` and `BoardingStationBlockEntity.CAPACITY`, copied by hand into the generator's lang text.
 - **Ziplines** (`travel/zip/`, holder `Ziplines`, generator `gen_travel_chat2.py`): ride entity `zipline_ride` on a `CableRoute` fixed at launch; curve and costs in `CableMath`, speeds in `CableRoute`.
+- **Water routes** (`travel/water/`, holder `Waterways`, generator `gen_travel_chat9.py`): boats move on the controlling side (client for a player's), so every water block ticks on both sides and `Boating.steer` writes only where `isControlledByLocalInstance()`.
 - **Ropeways** (`travel/rope/`, holder `Ropeways`, generator `gen_travel_chat3.py`): the Drive Station's cars are not entities (position = synced phase); only a ridden car is a `ropeway_car` entity. Numbers in `CarrierTier`, `Ropeways`, `RopewayDriveBlockEntity`.
 <!-- /tldr -->
 
@@ -126,3 +127,14 @@ Package `travel/walk/` (`Walks` registers), generator `tools/travel/gen_travel_c
 - **Flow state:** walkways, escalator and lift carry `flow` (still / forward / back) set by `FlowBlockEntity` for the animated belt textures.
 - Advancements `kinetic/walkways`, `kinetic/passenger_tube`.
 - **Tested** with a temporary game test (deleted): diagonal rotation up a 4-step flight, walkway carry and lift speed, tube routing and a full ride with a pig. Not tested: a player riding any of them, models and animation in game, slide pole and chute, Sable.
+
+## Water routes (chat 9)
+`travel/water/`, holder `Waterways`, no mixins, no new vehicles (vanilla boats and rafts). `Boating` finds boats near a segment (Sable frame conversions live there) and steers them: at `speed` along it, drawn onto the line, never slowing a faster boat.
+- **Current Jet / Express Jet** (`current_jet`, `express_jet`): shaft in the back, faces the push (placed the way you look, sneaking reverses). Range 24 / 48, cut where the line's level and the one above are both full blocks; 16 RPM minimum, rpm/256 up to 0.5 and rpm/128 up to 1.0; stress 4 / 8. Gates: andesite; express also gated Steel plates.
+- **Tow Winch** (`tow_winch`, beside a Cable Anchor): the server traces up to 16 spans (straightest way, never back) and syncs the line; boats within 2 blocks and up to 8 below are towed away from the winch, rpm/256 capped 0.6 rope / 1.0 steel; redstone stops it; stress 4.
+- **Lock Gate** (`lock_gate`): waterloggable full block; open = no collision. Click or redstone, touching gates (32) move together. Registered `forceSolidOn` so water cannot wash it away.
+- **Lock Pump** (`lock_pump`, shaft below): redstone fills the walled space above up to 1-8 layers (click cycles, default 3), else drains; a layer over 48 cells or holding another fluid is left out. One layer every max(10, 1280/RPM) ticks; stress 8. Gates count as walls. Boats in the chamber are lifted with the surface (under water they would sink and eject).
+- **Mooring Stage** (`mooring_stage`, waterloggable plate, faces the way out): holds boats above it; click, redstone or a 5/10/20 s timer (sneak-click) releases them at 0.6 for 40 ticks.
+- **Guide Buoy** (`guide_buoy`, placed on water): click one then the next (32 blocks, same Sable frame) to chain; sneak-click unchains. Boats within 2.5 of a link move at 0.35 towards the next buoy.
+- Recipes `recipe/crafting/travel/`; advancements `kinetic/water_routes`, `kinetic/boat_locks`.
+- **Tested** with a temporary game test (deleted) on unmanned boats: jet push, buoy chain, mooring hold and redstone release, tow, lock fill (no leak past the gate), boat rise and drain. Not tested: a player-steered boat (the client path), Express Jet, gate clicking, buoy linking by clicking, mooring timer, models and textures in a client, Sable.

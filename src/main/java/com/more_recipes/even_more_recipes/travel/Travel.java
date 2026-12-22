@@ -14,6 +14,7 @@ import com.more_recipes.even_more_recipes.logistics2.Logistics2;
 import com.more_recipes.even_more_recipes.travel.launch.Launchers;
 import com.more_recipes.even_more_recipes.travel.rope.Ropeways;
 import com.more_recipes.even_more_recipes.travel.walk.Walks;
+import com.more_recipes.even_more_recipes.travel.water.Waterways;
 import com.more_recipes.even_more_recipes.travel.zip.Ziplines;
 import com.more_recipes.even_more_recipes.trolley.RailPartBlockEntity;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -93,6 +94,7 @@ public final class Travel {
         Rails.init();
         Launchers.init();
         Walks.init();
+        Waterways.init();
         Flight.init(modEventBus);
     }
 
@@ -103,6 +105,7 @@ public final class Travel {
         Ropeways.commonSetup();
         Launchers.commonSetup();
         Walks.commonSetup();
+        Waterways.commonSetup();
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -115,6 +118,7 @@ public final class Travel {
         items.addAll(Launchers.tabItems());
         items.addAll(Flight.tabItems());
         items.addAll(Walks.tabItems());
+        items.addAll(Waterways.tabItems());
         return items;
     }
 }
