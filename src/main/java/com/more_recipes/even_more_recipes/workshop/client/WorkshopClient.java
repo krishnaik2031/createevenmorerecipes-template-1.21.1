@@ -4,6 +4,7 @@ import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
 import com.more_recipes.even_more_recipes.workshop.loom.client.LoomClient;
+import com.more_recipes.even_more_recipes.workshop.meshes.client.MeshUpkeepClient;
 import com.more_recipes.even_more_recipes.workshop.bellows.client.BellowsClient;
 import com.more_recipes.even_more_recipes.workshop.composter.client.ComposterClient;
 import com.more_recipes.even_more_recipes.workshop.fisher.client.FisherClient;
@@ -37,6 +38,7 @@ public final class WorkshopClient {
         OilPressClient.init();
         SifterClient.init();
         LoomClient.init();
+        MeshUpkeepClient.init();
         BellowsClient.init();
         HoneyClient.init();
         VacuumClient.init();
@@ -59,6 +61,7 @@ public final class WorkshopClient {
         OilPressClient.registerRenderers(event);
         SifterClient.registerRenderers(event);
         LoomClient.registerRenderers(event);
+        MeshUpkeepClient.registerRenderers(event);
         BellowsClient.registerRenderers(event);
         HoneyClient.registerRenderers(event);
         VacuumClient.registerRenderers(event);
@@ -74,6 +77,7 @@ public final class WorkshopClient {
         OilPressClient.registerVisuals();
         SifterClient.registerVisuals();
         LoomClient.registerVisuals();
+        MeshUpkeepClient.registerVisuals();
         BellowsClient.registerVisuals();
         HoneyClient.registerVisuals();
         VacuumClient.registerVisuals();

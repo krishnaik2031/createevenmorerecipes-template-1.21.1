@@ -6,6 +6,8 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.workshop.fisher.FisherDisplaySource;
 import com.more_recipes.even_more_recipes.workshop.loom.Looms;
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshCoatings;
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshUpkeep;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineDisplaySource;
 import com.more_recipes.even_more_recipes.workshop.vacuum.ItemVacuumDisplaySource;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -63,6 +65,7 @@ public final class Workshop {
         OilPresses.init();
         Sifters.init();
         Gravels.init();
+        MeshUpkeep.init();
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
@@ -80,6 +83,7 @@ public final class Workshop {
         WorkshopRecipeType.register(modEventBus);
         WorkshopMachines.register(modEventBus);
         Sifters.register(modEventBus);
+        MeshCoatings.register(modEventBus);
         Drying.register(modEventBus);
         HoneyExtractors.register(modEventBus);
         TripHammers.register(modEventBus);
@@ -94,6 +98,7 @@ public final class Workshop {
         BurnerFluidFuel.register(WorkshopFluids.PLANT_OIL.source(), 100, 400);
         OilPresses.commonSetup();
         Sifters.commonSetup();
+        MeshUpkeep.commonSetup();
         Looms.commonSetup();
         Bellows.commonSetup();
         HoneyExtractors.commonSetup();
@@ -104,7 +109,8 @@ public final class Workshop {
         CokeOvens.commonSetup();
 
         for (Machine<?, ?> machine : List.of(OilPresses.PRESS, OilPresses.COMPRESSED_PRESS, Looms.LOOM, ComposterDrums.DRUM,
-            ComposterDrums.COMPRESSED_DRUM, Sifters.SIFTER, Sifters.COMPRESSED_SIFTER, HoneyExtractors.EXTRACTOR))
+            ComposterDrums.COMPRESSED_DRUM, Sifters.SIFTER, Sifters.COMPRESSED_SIFTER, HoneyExtractors.EXTRACTOR,
+            MeshUpkeep.LOOM))
             DisplaySource.BY_BLOCK.add(machine.block().get(), MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(Fishers.FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(Fishers.COMPRESSED_FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
@@ -117,6 +123,7 @@ public final class Workshop {
         BurnerFluidFuel.registerCapabilities(event);
         OilPresses.registerCapabilities(event);
         Sifters.registerCapabilities(event);
+        MeshUpkeep.registerCapabilities(event);
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
         HoneyExtractors.registerCapabilities(event);
@@ -134,6 +141,7 @@ public final class Workshop {
         items.addAll(OilPresses.tabItems());
         items.addAll(Sifters.tabItems());
         items.addAll(Gravels.tabItems());
+        items.addAll(MeshUpkeep.tabItems());
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());
         items.addAll(HoneyExtractors.tabItems());

@@ -20,6 +20,7 @@ final class SifterInfo {
     private static final String KEY = "createevenmorerecipes.info.workshop.";
 
     static void register(IRecipeRegistration registration) {
+        MeshUpkeepInfo.register(registration);
         registration.addItemStackInfo(List.of(Sifters.SIFTER.stack(), Sifters.COMPRESSED_SIFTER.stack()),
             Component.translatable(KEY + "sifter"), Component.translatable(KEY + "sifter_loot"),
             Component.translatable(KEY + "sifter_metals"), Component.translatable(KEY + "sifter_organics"),
