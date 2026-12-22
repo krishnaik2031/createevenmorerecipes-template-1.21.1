@@ -767,6 +767,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.logistics2.Logistics2.register(modEventBus);
         // Overhead Trolleys (trolley rails on the Pneumatic Tube engine): loading the class registers the blocks, items and block entities
         com.more_recipes.even_more_recipes.trolley.Trolleys.init(modEventBus);
+        com.more_recipes.even_more_recipes.travel.Travel.init(modEventBus);
         com.more_recipes.even_more_recipes.smart_pump.SmartPumps.register(modEventBus); // Smart Mechanical Pump
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         com.more_recipes.even_more_recipes.indlog.IndLog.register(modEventBus); // Industrial Logistics
@@ -893,6 +894,7 @@ public class CreateEvenMoreRecipes {
             NetworkTier.commonSetup();
             com.more_recipes.even_more_recipes.logistics2.Logistics2.commonSetup();
             com.more_recipes.even_more_recipes.trolley.Trolleys.commonSetup();
+            com.more_recipes.even_more_recipes.travel.Travel.commonSetup();
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.commonSetup(); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
             com.more_recipes.even_more_recipes.indlog.IndLog.commonSetup(); // Industrial Logistics
@@ -1158,6 +1160,7 @@ public class CreateEvenMoreRecipes {
             NetworkTier.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.logistics2.Logistics2.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.trolley.Trolleys.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.travel.Travel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(out); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
             com.more_recipes.even_more_recipes.indlog.IndLog.tabItems().forEach(out); // Industrial Logistics
