@@ -109,6 +109,7 @@ public final class KineticPonderTags {
         com.more_recipes.even_more_recipes.fluids2.ponder.AgroPonderTags.register(helper);
         com.more_recipes.even_more_recipes.redstone.ponder.RedstonePonderTags.register(helper);
         com.more_recipes.even_more_recipes.millworks.ponder.MillworksPonderTags.register(helper);
+        com.more_recipes.even_more_recipes.fluidindustry.ponder.FluidIndustryPonderTags.register(helper);
         // The Quartz update's growth scenes (same plugin)
         com.more_recipes.even_more_recipes.quartz.ponder.QuartzPonderTags.register(helper);
         // The Quartz update's device scenes (same plugin)

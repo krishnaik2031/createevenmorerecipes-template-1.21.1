@@ -156,6 +156,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.redstone.infuser.client.InfuserTiersClient.init(modEventBus);
         // Millworks update: partials, renderers, visuals and screens of its blocks
         com.more_recipes.even_more_recipes.millworks.client.MillworksClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluidindustry.client.BronzePlumbingClient.init(modEventBus);
         com.more_recipes.even_more_recipes.transport.client.TransportClient.init(modEventBus);
         com.more_recipes.even_more_recipes.casing_expansion.client.CasingExpansionClient.init(modEventBus);
         // Hardware update: partials, renderers and visuals of its machines
