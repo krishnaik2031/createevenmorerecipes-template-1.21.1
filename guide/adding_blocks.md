@@ -285,6 +285,8 @@ For a tool **tier** (e.g. needs iron or better), also add the block to
 
 In `CreateEvenMoreRecipes.java`, next to the other blocks.
 
+**Plain decor (cube, pillar, stairs, slab, wall):** skip these steps. Add one line to `BLOCKS` in `tools/decor/gen_decor.py` and run it (format in its docstring).
+
 ## Full cube, no special behaviour
 
 ```java
