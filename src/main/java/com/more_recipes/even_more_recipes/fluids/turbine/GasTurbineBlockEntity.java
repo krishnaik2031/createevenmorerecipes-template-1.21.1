@@ -103,6 +103,9 @@ public class GasTurbineBlockEntity extends GeneratingKineticBlockEntity implemen
             return LPG_TICKS;
         if (f == ExpansionFluids.NATURAL_GAS.source().get() || f == ExpansionFluids.NATURAL_GAS.flowing().get())
             return NATURAL_GAS_TICKS;
+        int light = com.more_recipes.even_more_recipes.gasworks.GasFuels.turbineTicks(f);
+        if (light > 0)
+            return light;
         int agro = com.more_recipes.even_more_recipes.fluids2.agro.AgroFuels.turbineTicks(f); // X4: Biogas, Butanol, Bio Jet Fuel
         if (agro > 0)
             return agro;

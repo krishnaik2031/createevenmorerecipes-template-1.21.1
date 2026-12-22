@@ -19,6 +19,8 @@ public final class GasworksJEI {
 
     public static void addCategories(List<CreateRecipeCategory<?>> categories) {
         categories.add(ChemCategory.create(ChemRecipe.Kind.GAS_DRYING, Gasworks.DEHYDRATOR.get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.ISOMERISING, Gasworks.ISOMERISER.get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.GAS_PYROLYSIS, Gasworks.CARBON_FURNACE.get()));
     }
 
     public static void register(IRecipeRegistration registration) {
@@ -26,6 +28,11 @@ public final class GasworksJEI {
         info(registration, Gasworks.STEEL_BOOSTER_ITEM.toStack(), "pressure_booster");
         info(registration, Gasworks.TITANIUM_BOOSTER_ITEM.toStack(), "pressure_booster");
         info(registration, Gasworks.DEHYDRATOR_ITEM.toStack(), "gas_dehydrator");
+        info(registration, Gasworks.ISOMERISER_ITEM.toStack(), "isomerisation_unit");
+        info(registration, Gasworks.CARBON_FURNACE_ITEM.toStack(), "carbon_black_furnace");
+        info(registration, Gasworks.STOVE_ITEM.toStack(), "camp_stove");
+        info(registration, Gasworks.CANNER_ITEM.toStack(), "aerosol_canner");
+        info(registration, Gasworks.SPRAY_CAN.toStack(), "spray_can");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {

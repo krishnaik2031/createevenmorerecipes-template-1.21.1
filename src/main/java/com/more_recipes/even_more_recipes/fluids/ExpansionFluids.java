@@ -48,6 +48,7 @@ public final class ExpansionFluids {
     public static final ExpansionFluid GASOLINE = def("gasoline:OILY:F0D878:F");
     public static final ExpansionFluid PETROLEUM_GAS = def("petroleum_gas:GAS:D9D2C0:F");
     public static final ExpansionFluid LPG = def("lpg:OILY:E8E4F0:F");
+    public static final ExpansionFluid ISOBUTANE = def("isobutane:GAS:E4DCEC:F");
     public static final ExpansionFluid ETHYLENE = def("ethylene:GAS:E0F0E8:F");
     public static final ExpansionFluid PROPYLENE = def("propylene:GAS:F0E8D8:F");
     public static final ExpansionFluid BENZENE = def("benzene:WATERY:F4F0C8:F,T");
