@@ -62,6 +62,14 @@ BLOCKS = [
     ("lagged_tank_cladding", "cube", "createevenmorerecipes:slag_wool", "minecraft:block/white_wool@#b6ae9c", "Lagged Tank Cladding"),
     ("lagged_tank_cladding_slab", "slab", "lagged_tank_cladding", "createevenmorerecipes:block/decor/lagged_tank_cladding", "Lagged Tank Cladding Slab"),
     ("lagged_tank_cladding_stairs", "stairs", "lagged_tank_cladding", "createevenmorerecipes:block/decor/lagged_tank_cladding", "Lagged Tank Cladding Stairs"),
+    ("silal_stovework", "cube", "createevenmorerecipes:silal_plating", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework"),
+    ("silal_stovework_slab", "slab", "silal_stovework", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework Slab"),
+    ("silal_stovework_stairs", "stairs", "silal_stovework", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework Stairs"),
+    ("silal_stovework_wall", "wall", "silal_stovework", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework Wall"),
+    ("silal_grille_panel", "cube", "createevenmorerecipes:silal_plating", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel"),
+    ("silal_grille_panel_slab", "slab", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Slab"),
+    ("silal_grille_panel_stairs", "stairs", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Stairs"),
+    ("silal_grille_panel_wall", "wall", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Wall"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

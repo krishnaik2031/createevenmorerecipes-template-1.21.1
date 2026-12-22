@@ -412,6 +412,13 @@
     "createevenmorerecipes:compressed_white_iron_ball_mill",
     "createevenmorerecipes:white_iron_jaw_crusher",
     "createevenmorerecipes:shot_blaster",
-    "createevenmorerecipes:white_iron_bulk_chute"
+    "createevenmorerecipes:white_iron_bulk_chute",
+    "createevenmorerecipes:forge_hearth",
+    "createevenmorerecipes:compressed_forge_hearth",
+    "createevenmorerecipes:ember_oven",
+    "createevenmorerecipes:heat_recovery_grate",
+    "createevenmorerecipes:hot_item_conveyor",
+    "createevenmorerecipes:silal_pot_belly_stove",
+    "createevenmorerecipes:silal_range_stove"
   ]
 }
