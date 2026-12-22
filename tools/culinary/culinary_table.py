@@ -278,6 +278,13 @@ STATION_RECIPE_TYPES.update(FROZEN_RECIPE_TYPES)
 ALL_DISHES += FROZEN_DISHES
 ALL_STATIONS += FROZEN_STATIONS
 
+# ---- Dessert Expansion chat 5, the candy works: the table is culinary_candy_table.py ----
+from culinary_candy_table import CANDY_DISHES, CANDY_RECIPE_TYPES, CANDY_STATIONS  # noqa: E402
+
+STATION_RECIPE_TYPES.update(CANDY_RECIPE_TYPES)
+ALL_DISHES += CANDY_DISHES
+ALL_STATIONS += CANDY_STATIONS
+
 # ---- Culinary II: the table is tools/culinary2/culinary2_table.py (one hook; its crops, bushes and spices have their own lists there) ----
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "culinary2"))
 from culinary2_table import DISHES2_ALL, INGREDIENTS2_ALL, STATION_RECIPE_TYPES2, STATIONS2, edible_ids2, seed_ids2  # noqa: E402
