@@ -64,6 +64,12 @@ public class TrolleyEjectorBlockEntity extends LoadingStationBlockEntity {
         notifyChange();
     }
 
+    /** It waits with its trolley until something takes it out. */
+    @Override
+    protected boolean returnsWhenIdle() {
+        return false;
+    }
+
     @Override
     protected boolean cargoConditions() {
         return false;

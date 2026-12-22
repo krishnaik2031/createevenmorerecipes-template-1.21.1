@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.trolley;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 import com.more_recipes.even_more_recipes.millworks.pneumatic.TubeItem;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -183,7 +184,15 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
 
     /** Sends an empty trolley with a one-stop route to {@code stop} (a call); false when none is stored or the line cannot move it. */
     public boolean dispatchTo(RouteData.Stop stop) {
-        int index = firstEmpty();
+        return dispatchMatching(TrolleyItem::isEmpty, stop);
+    }
+
+    /**
+     * Sends the best stored trolley that {@code wanted} accepts (the highest priority tag first, then the oldest) to
+     * {@code stop} with a one-stop route. False when none matches or the line cannot move it; one route is planned at most.
+     */
+    public boolean dispatchMatching(Predicate<ItemStack> wanted, RouteData.Stop stop) {
+        int index = bestMatch(wanted);
         if (index < 0)
             return false;
         ItemStack trolley = trolleys.get(index).copy();
@@ -193,6 +202,29 @@ public class TrolleyDepotBlockEntity extends RailPartBlockEntity implements IHav
         trolleys.remove(index);
         notifyChange();
         return true;
+    }
+
+    /** Whether a stored trolley is accepted by {@code wanted} (a Dispatch Controller asks before it spends a route plan). */
+    public boolean hasMatch(Predicate<ItemStack> wanted) {
+        return bestMatch(wanted) >= 0;
+    }
+
+    private int bestMatch(Predicate<ItemStack> wanted) {
+        int best = -1;
+        for (int i = 0; i < trolleys.size(); i++)
+            if (wanted.test(trolleys.get(i))
+                && (best < 0 || TrolleyItem.priorityOf(trolleys.get(i)) > TrolleyItem.priorityOf(trolleys.get(best))))
+                best = i;
+        return best;
+    }
+
+    /** Stored trolleys without cargo. */
+    public int emptyCount() {
+        int empty = 0;
+        for (ItemStack trolley : trolleys)
+            if (TrolleyItem.isEmpty(trolley))
+                empty++;
+        return empty;
     }
 
     /** The first stored trolley (read by Display Links), or empty. */

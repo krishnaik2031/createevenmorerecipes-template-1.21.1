@@ -21,5 +21,7 @@ public enum ControlKind {
     /** Reads the line: comparator = trolleys in flight against the limit, goggles and Display Link also give the arrivals per minute. */
     MONITOR,
     /** Reads the fluid in a passing Tanker Trolley: comparator = how full the tank is for {@value Trolleys#FILL_HOLD} ticks, goggles and Display Link show the fluid and mB; plain trolleys are ignored; holds nothing. */
-    FLUID
+    FLUID,
+    /** Reads the line's Dispatch Controller: comparator = unmet requests, goggles and Display Link also give parked trolleys and dispatches per minute; holds nothing. */
+    DISPATCH
 }

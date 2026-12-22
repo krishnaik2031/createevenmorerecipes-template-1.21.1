@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.logistics2.fluid;
 
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,6 +62,8 @@ public final class CanisterStock {
             FluidStack inside = isCanister(entry.stack) ? CanisterItem.contents(entry.stack) : FluidStack.EMPTY;
             if (!inside.isEmpty() && FluidStack.isSameFluidSameComponents(inside, fluid))
                 total += (long) inside.getAmount() * entry.count;
+            else if (FluidStock.is(entry.stack) && FluidStack.isSameFluidSameComponents(FluidStock.fluid(entry.stack), fluid))
+                total += entry.count;
         }
         return total;
     }
@@ -70,10 +73,12 @@ public final class CanisterStock {
         List<FluidStack> totals = new ArrayList<>();
         List<long[]> amounts = new ArrayList<>();
         for (BigItemStack entry : summary.getStacks()) {
-            FluidStack inside = isCanister(entry.stack) ? CanisterItem.contents(entry.stack) : FluidStack.EMPTY;
+            boolean standIn = FluidStock.is(entry.stack);
+            FluidStack inside = standIn ? FluidStock.fluid(entry.stack)
+                : isCanister(entry.stack) ? CanisterItem.contents(entry.stack) : FluidStack.EMPTY;
             if (inside.isEmpty())
                 continue;
-            long add = (long) inside.getAmount() * entry.count;
+            long add = (long) (standIn ? 1 : inside.getAmount()) * entry.count;
             int found = -1;
             for (int i = 0; i < totals.size() && found < 0; i++)
                 if (FluidStack.isSameFluidSameComponents(totals.get(i), inside))
