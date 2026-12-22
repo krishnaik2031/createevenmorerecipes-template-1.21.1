@@ -25,6 +25,11 @@
     "#c:gears/calloy",
     "#c:gears/carbon_steel",
     "#c:gears/fortified_steel",
-    "#c:gears/cryosteel"
+    "#c:gears/cryosteel",
+    "#c:gears/electrical_steel",
+    "#c:gears/weathering_steel",
+    "#c:gears/armour_steel",
+    "#c:gears/white_iron",
+    "#c:gears/silal"
   ]
 }

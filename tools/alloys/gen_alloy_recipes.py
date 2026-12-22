@@ -35,6 +35,11 @@ METALS = [
     "carbon_steel",
     "fortified_steel",
     "cryosteel",
+    "electrical_steel",
+    "weathering_steel",
+    "armour_steel",
+    "white_iron",
+    "silal",
 ]
 
 
@@ -281,6 +286,22 @@ def generate_alloy_production():
             gated("ingots", "steel"), gated("ingots", "steel"),
             {"tag": "c:ingots/copper"}, {"tag": "c:ingots/zinc"},
         ], [], "superheated", 180, [result("stainless_steel_ingot", 4)]),
+        # Steel Variants: 3 + 1 -> 4 (never more ingots than go in; Nichrome stands in for Nickel, which the mod has no ingot of)
+        ("electrical_steel_ingot", [
+            gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "ferrosilicon"),
+        ], [], "superheated", 180, [result("electrical_steel_ingot", 4)]),
+        ("weathering_steel_ingot", [
+            gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "steel"), {"tag": "c:ingots/copper"},
+        ], [], "superheated", 180, [result("weathering_steel_ingot", 4)]),
+        ("armour_steel_ingot", [
+            gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "steel"), gated("ingots", "nichrome"),
+        ], [], "superheated", 180, [result("armour_steel_ingot", 4)]),
+        ("white_iron_ingot", [
+            gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "nichrome"),
+        ], [], "superheated", 180, [result("white_iron_ingot", 4)]),
+        ("silal_ingot", [
+            gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "cast_iron"), gated("ingots", "ferrosilicon"),
+        ], [], "superheated", 180, [result("silal_ingot", 4)]),
     ]
     for name, ings, fluids, heat, time, res in alloying:
         data = {
