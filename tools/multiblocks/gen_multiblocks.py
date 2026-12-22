@@ -57,6 +57,7 @@ WALLS = {
     "dairy_plant_casing": ((206, 226, 236), (112, 142, 160), "rivet"),
     "superconductor_casing": ((196, 188, 236), (92, 84, 150), "rivet"),
     "deep_freeze_casing": ((190, 232, 244), (84, 134, 160), "panel"),
+    "fountain_casing": ((176, 112, 54), (108, 68, 34), "rivet"),
 }
 
 HATCH_ROLES = [
@@ -177,6 +178,8 @@ MULTIBLOCKS = [
      "Helium-chilled Cryosteel foundry: winds Superconducting Coils and builds Superconducting Magnets from Cryosteel Sheet Blocks, coils, an Ice Mechanism and a Cryo Mechanism. Needs Absolute cold from a Cold Plate with Liquid Helium."),
     ("deep_freeze_hall", "Deep Freeze Hall", "titanium", 5, 4, 7, "deep_freeze_casing",
      "Shaft-driven freezer hall: the Flash Freezer's recipes and ratios in bulk, up to eight times a batch at Titanium tier. Needs Cryogenic cold from a Cold Plate with Liquid Nitrogen (or Helium)."),
+    ("fountain_works", "Fountain Works", "cast_iron", 5, 3, 5, "fountain_casing",
+     "Shaft-driven Bronze water works: strains Silt Water and spins Bronze rings and sleeves in bulk."),
 ]
 
 TIER_COLORS = {
@@ -422,6 +425,7 @@ def gen_crafting_recipes():
         "turbine_hall_casing": (["BC", "CB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "C": {"item": "create:copper_casing"}}, 4),
         "derrick_steel_frame": (["BS", "SB"], {"B": {"tag": f"{MOD}:gated/plates/blazesteel"}, "S": {"item": "create:metal_girder"}}, 4),
         "carbon_forge_casing": (["CB", "BC"], {"C": {"tag": f"{MOD}:gated/plates/carbon_steel"}, "B": {"item": "minecraft:blast_furnace"}}, 4),
+        "fountain_casing": (["BS", "SB"], {"B": {"tag": f"{MOD}:gated/plates/bronze"}, "S": {"item": "minecraft:stone_bricks"}}, 4),
         "lagging_panel": (["CW", "WC"], {"C": {"tag": f"{MOD}:gated/plates/cast_iron"}, "W": {"tag": "minecraft:wool"}}, 4),
         "salt_pan_wall": (["SB", "BS"], {"S": {"item": f"{MOD}:salt_block"}, "B": {"item": "minecraft:bricks"}}, 4),
         "tannery_wall": (["PL", "LP"], {"P": {"tag": "minecraft:planks"}, "L": {"item": "minecraft:leather"}}, 4),
@@ -670,6 +674,14 @@ def gen_processing_recipes():
     gm_recipe("boiler_house", "boil_water",
               fluid_in=[{"type": "fluid_stack", "fluid": "minecraft:water", "amount": 1000}],
               fluid_out=[{"id": f"{MOD}:steam", "amount": 800}], time=120, heat="heated")
+    # Fountain Works: eight Strainer runs at once (chances become the rounded-down expected count), and the Caster x4
+    gm_recipe("fountain_works", "strain_silt_water",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:silt_water", "amount": 4000}],
+              results=[{"id": "minecraft:sand", "count": 4}, {"id": "minecraft:clay_ball", "count": 3},
+                       {"id": f"{MOD}:river_silt", "count": 2}],
+              fluid_out=[{"id": "minecraft:water", "amount": 3600}], time=400)
+    for part in ("bronze_ring", "bronze_sleeve"):
+        scaled_copy("fountain_works", f"centrifugal_casting/{part}", f"spin_{part}", 4)
     # Foundry Casting Floor: the Sand Caster recipes of Cast Iron products, x4 sand and x4 metal, same ratio, nothing extra
     for name, metal, count in (("cast_iron_pillar", 360, 8), ("cast_iron_checker_plate", 360, 8),
                                ("cast_iron_flange", 760, 24), ("cast_iron_bollard", 720, 12)):

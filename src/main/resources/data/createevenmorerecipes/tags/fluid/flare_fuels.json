@@ -64,6 +64,8 @@
     "createevenmorerecipes:dry_natural_gas",
     "createevenmorerecipes:flowing_dry_natural_gas",
     "createevenmorerecipes:isobutane",
-    "createevenmorerecipes:flowing_isobutane"
+    "createevenmorerecipes:flowing_isobutane",
+    "createevenmorerecipes:acetylene",
+    "createevenmorerecipes:flowing_acetylene"
   ]
 }

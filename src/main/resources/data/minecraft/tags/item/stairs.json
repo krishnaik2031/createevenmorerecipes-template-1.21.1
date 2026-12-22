@@ -179,6 +179,13 @@
     "createevenmorerecipes:brushed_stainless_panel_stairs",
     "createevenmorerecipes:mirror_stainless_panel_stairs",
     "createevenmorerecipes:corrugated_weathering_facade_stairs",
-    "createevenmorerecipes:riveted_weathering_facade_stairs"
+    "createevenmorerecipes:riveted_weathering_facade_stairs",
+    "createevenmorerecipes:cobbled_white_iron_stairs",
+    "createevenmorerecipes:ribbed_white_iron_panel_stairs",
+    "createevenmorerecipes:silal_stovework_stairs",
+    "createevenmorerecipes:silal_grille_panel_stairs",
+    "createevenmorerecipes:tailings_bricks_stairs",
+    "createevenmorerecipes:tailings_concrete_stairs",
+    "createevenmorerecipes:lagged_tank_cladding_stairs"
   ]
 }

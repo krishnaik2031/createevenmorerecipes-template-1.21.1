@@ -1,6 +1,6 @@
 ---
 name: gas-expansion-plan
-description: "Gas Expansion plan, 2026-12-21: 60 features, 10 chats of 6 + polish/audit chat 11; pressure levels, light gases, acetylene, gas gear/hazards, heavy crude and tar; chats 1-2 DONE (v1.0.247); next chat 3 Sonnet medium"
+description: "Gas Expansion plan, 2026-12-21: 60 features, 10 chats of 6 + polish/audit chat 11; pressure levels, light gases, acetylene, gas gear/hazards, heavy crude and tar; chats 1-3 DONE (v1.0.257); next chat 4 Sonnet medium"
 metadata:
   node_type: memory
   type: project
@@ -19,7 +19,7 @@ Planned 2026-12-21 (`/plan-update Gas Expansion (distilling, more recipes, more 
 ## Features and chats (sequential, each merged via /finish before the next)
 1. **Pressure and light gases (Sonnet medium, new framework):** (1) pressure levels NONE / PRESSURISED / HIGH / EXTREME as an optional recipe field on our own machines (ChemRecipe, distilling), goggles + JEI; (2) Bronze Pressure Booster; (3) Steel and Titanium boosters; (4) Methane, Ethane, Propane, Butane; (5) natural gas and petroleum gas splitting in the Distillation Column; (6) Gas Dehydrator. **DONE 2026-12-22, merged as v1.0.239** (guide `gas-expansion.md`). Added a 5th fluid, Dry Natural Gas. The new gases are not yet engine/burner fuels (chat 2, feature 9). `tags/fluid/lamp_gases.json` is owned by `tools/millworks/gen_gas.py`: add gases there.
 2. **Light gas chemistry (Sonnet low):** (7) ethane and propane cracking; (8) Isomerisation Unit; (9) propane / butane as engine, burner, turbine fuel; (10) camp stove + cylinders; (11) Aerosol Canner + spray paint; (12) Carbon Black Furnace. DONE 2026-12-22, v1.0.247 (Carbon Black item is Oil Works'; no hydrogen outputs: fluid loop; spray can reuses the glass bottle texture).
-3. **Acetylene and welding (Sonnet medium, new tools):** (13) Carbide Furnace (Calcium Carbide); (14) Acetylene Generator; (15) Cutting Torch; (16) Welding Torch (repairs gear, corroded pipes); (17) Carbide Lamp + helmet lamp; (18) acetylene plastics recipes.
+3. **Acetylene and welding (Sonnet medium, new tools):** (13) Carbide Furnace (Calcium Carbide); (14) Acetylene Generator; (15) Cutting Torch; (16) Welding Torch (repairs gear, corroded pipes); (17) Carbide Lamp + helmet lamp; (18) acetylene plastics recipes. DONE 2026-12-22, v1.0.257
 4. **Gas gear (Sonnet medium, worn items):** (19) Gas Mask + filters; (20) Gas Suit; (21) wearable gas tanks; (22) Tank Filling Station; (23) gas-powered saw and chisel; (24) handheld Gas Analyser.
 5. **Hazards and safety (Sonnet low):** (25) gas grenades; (26) Gas Vent Trap; (27) Flame Jet Trap; (28) fuel-air charge; (29) Extractor Fan clearing vapour; (30) Gas Alarm Siren.
 6. **Heavy crude upgrading (Sonnet medium):** (31) Hydrocracker (High pressure + hydrogen); (32) Visbreaker; (33) Propane Deasphalter; (34) Asphaltene + uses; (35) Bitumen Oxidiser + blown bitumen; (36) bitumen upgrading to synthetic crude.

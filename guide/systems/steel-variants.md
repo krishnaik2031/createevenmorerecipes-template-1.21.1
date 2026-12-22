@@ -1,9 +1,9 @@
 # Steel Variants
 
 <!-- tldr -->
-**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-5 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor; Weathering Steel patina sheeting, facades, girder, truss, canopy, Rail Freight Buffer, garden pieces).
+**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-7 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor; Weathering Steel patina sheeting, facades, girder, truss, canopy, Rail Freight Buffer, garden pieces; White Iron ball mills, jaw crusher, shot blaster, bulk chute, cobbled and ribbed decor; Silal Forge Hearths, Ember Oven, Heat Recovery Grate, Hot Item Conveyor, stoves and panels).
 - **Code**: `steelvariants/` (`SteelVariants`, `AlloyAnnealerBlockEntity`, `AnnealingRecipe`, `AlloyEncased*Block`), client `steelvariants/client/SteelVariantsClient`, JEI `compat/jei/SteelVariantsJEI`.
-- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3), `gen_electrical.py` (chat 4), `gen_weathering.py` (chat 5, then `tools/decor/gen_decor.py`).
+- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3), `gen_electrical.py` (chat 4), `gen_weathering.py` (chat 5), `gen_white_iron.py` (chat 6, then `tools/decor/gen_decor.py`), `gen_silal.py` (chat 7, then `gen_decor.py`).
 - **Rules**: never more ingots out than in; inputs use `gated/` tags; all Thermal gated; no part turns back into metal.
 <!-- /tldr -->
 
@@ -81,5 +81,32 @@ Java `WeatheringSteel` (registration), `PlanterBlock`, `FreightBufferBlock(Entit
 - **Rail Freight Buffer**: 54 slots; every 8 ticks takes one stack from a chest / hopper minecart in the block it faces (through `SableCompat`); redstone pauses; comparator and item capability.
 - **Garden**: Monolith and Ring sculptures; Planter and Trough Planter (`canSustainPlant` on top).
 
+## White Iron (chat 6)
+Java `WhiteIron` (registration), generator `gen_white_iron.py` (textures are whitened copies of the Ball Mill and Steel Chute art).
+
+| Block | What it does |
+|---|---|
+| White Iron Ball Mill | `BallMillBlockEntity` subclass (8 SU/RPM). White Iron Grinding Balls: 2.5x, one ball lost per 64 items on average; Cast Iron / Steel balls work too |
+| Compressed White Iron Ball Mill | same, up to 16 items per cycle, 8x stress |
+| White Iron Jaw Crusher | Jaw Crusher recipes at 2x speed, 8 SU/RPM |
+| Shot Blaster | `TradeBlock` bench, 6 SU/RPM, type `shot_blasting` (60 ticks): rock to smooth / polished, aged Weathering Sheeting bright |
+| White Iron Bulk Chute | a Steel-tier `TierChuteBlock` (joins Steel Chutes) taking 64 items per extraction |
+
+Decor: Cobbled White Iron and Ribbed White Iron Panel + slab / stairs / wall (`gen_decor.py`, stonecut from White Iron plating). `BallMillBlockEntity` has `isMedia` / `mediaMultiplier` / `batch` / `wear` hooks for subclasses.
+
+## Silal (chat 7)
+Java `Silal` (registration), generator `gen_silal.py`. The mod already had an Industry IV `soaking_pit`, so the plan's Soaking Pit is the **Ember Oven**.
+
+| Block / item | What it does |
+|---|---|
+| Forge Hearth | Between a heat source and a Basin / `HeatDemander` / boiler. Passes heat up and stores 2400 ticks of heat + 1200 of superheat (1 per tick). Without a source it emits and drains only while the work above asks; idle stores nothing lost. A Hearth below is never a source |
+| Compressed Forge Hearth | 8x capacity and charge rate |
+| Ember Oven | No shaft. 600 ticks over a heat source: Heat Brick -> Glowing (White-Hot if Superheated the whole time). `HeatDemander` (asks Heated) |
+| Heat Recovery Grate | 100 ticks, needs a Hearth on any side: +400 ticks heat (White-Hot: superheat), returns the cold brick |
+| Hot Item Conveyor | 2 SU/RPM, shaft from below. `entityInside` drags `ItemEntity`s (rpm/640 blocks per tick, 0.025-0.2, turned through `SableCompat`); last segment inserts into the inventory ahead |
+| Pot-Belly Stove, Range Stove | decor, empty hand toggles `lit` |
+
+A brick costs 600 ticks of heat and returns 400, so Hearth -> Oven -> Grate -> Hearth always loses; keep it that way. Decor: Silal Stovework and Silal Grille Panel + slab / stairs / wall (`gen_decor.py`, stonecut from Silal plating). Tested by a temporary game test (deleted): oven, grate, no idle drain, charging, conveyor into a barrel.
+
 ## Not done
-No Ponder (chat 10), no Compressed machines (chat 9). Never seen in a client; Sable not run (no mixins).
+No Ponder (chat 10), no Compressed machines besides the Forge Hearth (chat 9). Never seen in a client; Sable not run (no mixins).

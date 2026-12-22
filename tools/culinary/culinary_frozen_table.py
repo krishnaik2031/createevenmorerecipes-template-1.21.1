@@ -25,7 +25,7 @@ FROZEN_RECIPE_TYPES = {"gelato_freezer": "gelato_freezing", "soft_serve_machine"
 
 # everything that puts fire out (Refreshed); the cones themselves are not frozen. The first seven are the larder's.
 FROZEN_TREATS = (["vanilla_ice_cream", "chocolate_ice_cream", "berry_ice_cream", "caramel_ice_cream", "honey_ice_cream", "popsicle",
-                  "sorbet"] + [d[0] for d in FROZEN_DISHES if not d[0].endswith("_cone")] + ["sundae", "banana_split"])
+                  "sorbet"] + [d[0] for d in FROZEN_DISHES if not d[0].endswith("_cone")] + ["sundae", "banana_split", "kulfi", "ice_cream_mochi"])
 FROZEN_DESSERTS = [d[0] for d in FROZEN_DISHES if d[0] != "waffle_cone"]
 # check_food food-loop ranks: above anything a treat is made from
 FROZEN_RANKS = dict({d[0]: 7 for d in FROZEN_DISHES}, waffle_cone=3, chocolate_cone=4)

@@ -10,6 +10,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.workshop.gravel.GravelSupply;
 import com.more_recipes.even_more_recipes.workshop.loom.Looms;
 import com.more_recipes.even_more_recipes.workshop.meshes.MeshUpkeep;
 import com.more_recipes.even_more_recipes.workshop.loom.WeavingRecipe;
@@ -61,6 +62,16 @@ public class WeavingCategory extends CreateRecipeCategory<WeavingRecipe> {
             .itemIcon(MeshUpkeep.LOOM.block().get())
             .emptyBackground(190, 76)
             .build(WorkshopJEI.id("mesh_weaving"), info -> new WeavingCategory(info, MeshUpkeep.LOOM.block()::get));
+    }
+
+    /** The Rock Breaker's page. */
+    public static CreateRecipeCategory<WeavingRecipe> createRockBreaking() {
+        return new CreateRecipeCategory.Builder<WeavingRecipe>(WeavingRecipe.class)
+            .addTypedRecipes(GravelSupply.ROCK_BREAKING)
+            .catalyst(GravelSupply.BREAKER.block()::get)
+            .itemIcon(GravelSupply.BREAKER.block().get())
+            .emptyBackground(190, 76)
+            .build(WorkshopJEI.id("rock_breaking"), info -> new WeavingCategory(info, GravelSupply.BREAKER.block()::get));
     }
 
     /** The recipe's ingredients with equal ones merged: one stack list per distinct ingredient, sized to its count. */

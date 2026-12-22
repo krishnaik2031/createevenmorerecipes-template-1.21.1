@@ -161,7 +161,11 @@ public enum MultiblockDef {
         "Helium-chilled Cryosteel foundry: winds Superconducting Coils and builds Superconducting Magnets from Cryosteel Sheet Blocks, coils, an Ice Mechanism and a Cryo Mechanism. Needs Absolute cold from a Cold Plate with Liquid Helium."),
     DEEP_FREEZE_HALL("deep_freeze_hall", "Deep Freeze Hall", GrandTier.TITANIUM,
         5, 4, 7, "deep_freeze_casing", 50, 200, 56, false, true, false, false, ColdLevel.CRYOGENIC,
-        "Shaft-driven freezer hall: the Flash Freezer's recipes and ratios in bulk, up to eight times a batch at Titanium tier. Needs Cryogenic cold from a Cold Plate with Liquid Nitrogen (or Helium).");
+        "Shaft-driven freezer hall: the Flash Freezer's recipes and ratios in bulk, up to eight times a batch at Titanium tier. Needs Cryogenic cold from a Cold Plate with Liquid Nitrogen (or Helium)."),
+    // Fluid and Industry chat 2: the Bronze water works (Cast Iron tier: there is no Bronze tier)
+    FOUNTAIN_WORKS("fountain_works", "Fountain Works", GrandTier.CAST_IRON,
+        5, 3, 5, "fountain_casing", 36, 160, 32, false, true, false, false,
+        "Shaft-driven Bronze water works: strains Silt Water and spins Bronze rings and sleeves in bulk.");
 
     public final String id;
     public final String displayName;

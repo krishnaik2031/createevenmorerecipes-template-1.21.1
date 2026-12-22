@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.client;
 
+import com.more_recipes.even_more_recipes.workshop.gravel.client.GravelSupplyClient;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
 import com.more_recipes.even_more_recipes.ore_processing.client.OreProcessingClient;
 import com.more_recipes.even_more_recipes.workshop.WorkshopFluids;
@@ -39,6 +40,7 @@ public final class WorkshopClient {
         SifterClient.init();
         LoomClient.init();
         MeshUpkeepClient.init();
+        GravelSupplyClient.init();
         BellowsClient.init();
         HoneyClient.init();
         VacuumClient.init();
@@ -62,6 +64,7 @@ public final class WorkshopClient {
         SifterClient.registerRenderers(event);
         LoomClient.registerRenderers(event);
         MeshUpkeepClient.registerRenderers(event);
+        GravelSupplyClient.registerRenderers(event);
         BellowsClient.registerRenderers(event);
         HoneyClient.registerRenderers(event);
         VacuumClient.registerRenderers(event);
@@ -78,6 +81,7 @@ public final class WorkshopClient {
         SifterClient.registerVisuals();
         LoomClient.registerVisuals();
         MeshUpkeepClient.registerVisuals();
+        GravelSupplyClient.registerVisuals();
         BellowsClient.registerVisuals();
         HoneyClient.registerVisuals();
         VacuumClient.registerVisuals();

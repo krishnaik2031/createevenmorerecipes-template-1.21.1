@@ -16,6 +16,10 @@ import com.more_recipes.even_more_recipes.culinary.frozen.Frozen;
 import com.more_recipes.even_more_recipes.culinary.candy.Candy;
 import com.more_recipes.even_more_recipes.culinary.custard.Custard;
 import com.more_recipes.even_more_recipes.culinary.custard.CustardCookingRecipe;
+import com.more_recipes.even_more_recipes.culinary.worldsweets.CrepeGriddlingRecipe;
+import com.more_recipes.even_more_recipes.culinary.worldsweets.MochiPoundingRecipe;
+import com.more_recipes.even_more_recipes.culinary.worldsweets.WaffleIroningRecipe;
+import com.more_recipes.even_more_recipes.culinary.worldsweets.WorldSweets;
 import com.more_recipes.even_more_recipes.culinary.candy.CottonSpinningRecipe;
 import com.more_recipes.even_more_recipes.culinary.candy.TaffyPullingRecipe;
 import com.more_recipes.even_more_recipes.culinary.candy.SugarCrystallizingRecipe;
@@ -147,6 +151,15 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(CustardCookingRecipe.class, Custard.COOKING, "custard_cooking",
             Custard.CUSTARD_POT.block(), Custard.CUSTARD_POT::stack, true,
             twin(Station.CUSTARD_POT), supertwin(Station.CUSTARD_POT)));
+        categories.add(KitchenCategory.station(WaffleIroningRecipe.class, WorldSweets.WAFFLE, "waffle_ironing",
+            WorldSweets.WAFFLE_IRON.block(), WorldSweets.WAFFLE_IRON::stack, true,
+            twin(Station.WAFFLE_IRON), supertwin(Station.WAFFLE_IRON)));
+        categories.add(KitchenCategory.station(CrepeGriddlingRecipe.class, WorldSweets.CREPE, "crepe_griddling",
+            WorldSweets.CREPE_GRIDDLE.block(), WorldSweets.CREPE_GRIDDLE::stack, true,
+            twin(Station.CREPE_GRIDDLE), supertwin(Station.CREPE_GRIDDLE)));
+        categories.add(KitchenCategory.station(MochiPoundingRecipe.class, WorldSweets.MOCHI, "mochi_pounding",
+            WorldSweets.MOCHI_MORTAR.block(), WorldSweets.MOCHI_MORTAR::stack, false,
+            twin(Station.MOCHI_MORTAR), supertwin(Station.MOCHI_MORTAR)));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
             Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
             twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
@@ -269,6 +282,9 @@ public final class CulinaryJEI {
             info(registration, stack, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());
         info(registration, com.more_recipes.even_more_recipes.culinary.FoodTable.BANANA.get().getDefaultInstance(), "banana");
         info(registration, Custard.CUSTARD_POT.stack(), "custard_pot");
+        info(registration, WorldSweets.WAFFLE_IRON.stack(), "waffle_iron");
+        info(registration, WorldSweets.CREPE_GRIDDLE.stack(), "crepe_griddle");
+        info(registration, WorldSweets.MOCHI_MORTAR.stack(), "mochi_mortar");
         info(registration, Custard.KITCHEN_TORCH.toStack(), "kitchen_torch");
         for (ItemStack stack : java.util.List.of(Custard.FLAN.toStack(), Custard.CHOCOLATE_PUDDING.toStack(), Custard.PANNA_COTTA.toStack()))
             info(registration, stack, "wobble_desserts");
