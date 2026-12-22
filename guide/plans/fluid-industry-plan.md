@@ -13,7 +13,7 @@ Planned 2026-12-21/22 (`/plan-update another fluid expansion and industry expans
 
 ## User decisions
 - One line per metal: each metal has its own theme (2 chats each), later metals use earlier outputs. The fluid tiers (tank, engine, pipe, pump, valve) already exist for all five.
-- Content: fluid handling gear, power from fluids, metalworking industry, chemicals and materials. Gases, heavy crude and tar belong to [[gas-expansion-plan]].
+- Content: fluid handling gear, power from fluids, metalworking industry, chemicals and materials. Gases belong to [[gas-expansion-plan]]; crude, heavy crude, tar, rubber and plastics to [[oil-expansion-plan]].
 - 60 features, 10 build chats + 1 polish/audit.
 
 ## Features and chats (sequential, each merged via /finish before the next)
