@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.Level;
 import net.minecraft.ChatFormatting;
 
 /**
@@ -73,27 +74,40 @@ public class TrolleyItem extends Item {
     public static int slotsOf(ItemStack trolley) {
         if (!(trolley.getItem() instanceof TrolleyItem item))
             return 0;
-        return item.slots + (hasUpgrade(trolley, TrolleyUpgrade.RACK) ? Trolleys.RACK_SLOTS : 0);
+        return item.slots + Trolleys.rackSlots(TrolleyUpgrade.on(trolley, TrolleyUpgrade.Family.RACK));
     }
 
     /** The speed factor of this trolley: its kind's plus the Trolley Bearing's. */
     public static float speedFactorOf(ItemStack trolley) {
         if (!(trolley.getItem() instanceof TrolleyItem item))
             return 1.0f;
-        return item.speedFactor + (hasUpgrade(trolley, TrolleyUpgrade.BEARING) ? Trolleys.BEARING_BONUS : 0f);
+        TrolleyUpgrade bearing = TrolleyUpgrade.on(trolley, TrolleyUpgrade.Family.BEARING);
+        return item.speedFactor + (bearing == null ? 0f : bearing.tier() * Trolleys.BEARING_BONUS);
     }
 
     public static boolean hasUpgrade(ItemStack trolley, TrolleyUpgrade upgrade) {
         return (trolley.getOrDefault(Trolleys.UPGRADES, 0) & upgrade.bit()) != 0;
     }
 
-    public static void addUpgrade(ItemStack trolley, TrolleyUpgrade upgrade) {
-        trolley.set(Trolleys.UPGRADES, trolley.getOrDefault(Trolleys.UPGRADES, 0) | upgrade.bit());
-    }
-
     /** A locked trolley (Trolley Lock) is unloaded only at an Addressed Station with a matching address filter. */
     public static boolean isLocked(ItemStack trolley) {
         return hasUpgrade(trolley, TrolleyUpgrade.LOCK);
+    }
+
+    /** Whether {@code stack} may be loaded into this trolley: its kind ({@link #accepts}) and its Cargo Filter upgrade. */
+    public static boolean mayCarry(Level level, ItemStack trolley, ItemStack stack) {
+        if (!(trolley.getItem() instanceof TrolleyItem item) || !item.accepts(stack))
+            return false;
+        CargoFilter filter = trolley.get(Trolleys.FILTER);
+        return filter == null || filter.test(level, stack);
+    }
+
+    /** The trolley's own address: its Address Plate, else its anvil name, else "". */
+    private static String ownAddress(ItemStack trolley) {
+        String plate = trolley.get(Trolleys.PLATE);
+        if (plate != null && !plate.isEmpty())
+            return plate;
+        return trolley.has(DataComponents.CUSTOM_NAME) ? trolley.getHoverName().getString().trim() : "";
     }
 
     /** The cargo, one entry per slot (empty stacks for free slots). */
@@ -119,11 +133,11 @@ public class TrolleyItem extends Item {
     }
 
     /**
-     * Where the trolley is going: its name when it was renamed (an anvil), else the address of the first package in its
+     * Where the trolley is going: its Address Plate, else its name when it was renamed (an anvil), else the address of the first package in its
      * cargo that has one; "" when it has none (it then goes to a plain Unload station).
      */
     public static String address(ItemStack trolley) {
-        String named = trolley.has(DataComponents.CUSTOM_NAME) ? trolley.getHoverName().getString().trim() : "";
+        String named = ownAddress(trolley);
         if (!named.isEmpty())
             return named;
         for (ItemStack stack : cargo(trolley))
@@ -139,7 +153,7 @@ public class TrolleyItem extends Item {
             if (!own.isBlank())
                 return own;
         }
-        return trolley.has(DataComponents.CUSTOM_NAME) ? trolley.getHoverName().getString().trim() : "";
+        return ownAddress(trolley);
     }
 
     /** Whether no slot has room for more (every slot holds a full stack). */
@@ -179,7 +193,7 @@ public class TrolleyItem extends Item {
         return Math.max(1, Math.min(15, (int) Math.floor(fill(trolley) * 15 + 0.5f)));
     }
 
-    /** Puts {@code stack} into the cargo (merging, then free slots); returns what did not fit. With {@code simulate} nothing changes. */
+    /** Puts {@code stack} into the cargo (merging, then free slots); returns what did not fit. With {@code simulate} nothing changes. Ask {@link #mayCarry} first: this does not test the Cargo Filter. */
     public static ItemStack insert(ItemStack trolley, ItemStack stack, boolean simulate) {
         if (stack.isEmpty() || !(trolley.getItem() instanceof TrolleyItem item) || !item.accepts(stack))
             return stack;
@@ -234,7 +248,8 @@ public class TrolleyItem extends Item {
                 Component.translatable("color.minecraft." + paint.getName())).withStyle(ChatFormatting.LIGHT_PURPLE));
         for (TrolleyUpgrade upgrade : TrolleyUpgrade.values())
             if (hasUpgrade(stack, upgrade))
-                tooltip.add(Component.translatable("createevenmorerecipes.trolley.upgrade." + upgrade.id()).withStyle(ChatFormatting.GREEN));
+                tooltip.add(TrolleyUpgrades.describe(upgrade, stack.getOrDefault(Trolleys.PLATE, ""), stack.get(Trolleys.FILTER))
+                    .copy().withStyle(ChatFormatting.GREEN));
         RouteData route = Routes.of(stack);
         if (route != null && !route.isEmpty())
             RouteCards.appendRoute(tooltip, route, true);
