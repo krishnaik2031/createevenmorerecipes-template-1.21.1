@@ -1,6 +1,6 @@
 # Gas Expansion
 
-**TL;DR** Pressure levels (a recipe condition beside heat and cold), three Pressure Boosters, the Gas Dehydrator and the light gases (Methane, Ethane, Propane, Butane). Plan: memory `gas-expansion-plan` (10 chats + polish); chats 1-3 built. Code `gasworks/` (holder `Gasworks`, hooked from `FluidExpansion`; client `gasworks/client/GasworksClient`; JEI `compat/jei/fluids/GasworksJEI`). Generator `tools/gasworks/gen_gas_pressure.py`. No mixins.
+**TL;DR** Pressure levels (a recipe condition beside heat and cold), three Pressure Boosters, the Gas Dehydrator and the light gases (Methane, Ethane, Propane, Butane). Plan: memory `gas-expansion-plan` (10 chats + polish; the oil chats 6-8 moved to `oil-expansion-plan`); chats 1-3 built. Code `gasworks/` (holder `Gasworks`, hooked from `FluidExpansion`; client `gasworks/client/GasworksClient`; JEI `compat/jei/fluids/GasworksJEI`). Generator `tools/gasworks/gen_gas_pressure.py`. No mixins.
 
 ## Pressure
 
