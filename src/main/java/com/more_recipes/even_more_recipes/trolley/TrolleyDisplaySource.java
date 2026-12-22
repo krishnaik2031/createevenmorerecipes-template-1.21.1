@@ -36,6 +36,16 @@ public class TrolleyDisplaySource extends DisplaySource {
                 return List.of(flight);
             return List.of(flight, Component.translatable("createevenmorerecipes.trolley.monitor.rate", control.rate()));
         }
+        if (context.getSourceBlockEntity() instanceof RailControlBlockEntity control && control.kind() == ControlKind.WEAR) {
+            MutableComponent wear = Component.translatable("createevenmorerecipes.trolley.wear", control.lastWear());
+            if (stats.maxRows() < 2)
+                return List.of(wear);
+            return List.of(wear, Component.translatable("createevenmorerecipes.trolley.odometer", control.lastOdometer()));
+        }
+        if (context.getSourceBlockEntity() instanceof LubricatorArmBlockEntity arm)
+            return List.of(Component.translatable("createevenmorerecipes.trolley.lubricator.oiled", arm.oiled()));
+        if (context.getSourceBlockEntity() instanceof ServiceBayBlockEntity bay)
+            return List.of(Component.translatable("createevenmorerecipes.trolley.service.done", bay.itemsMoved()));
         if (context.getSourceBlockEntity() instanceof TransshipmentDockBlockEntity dock)
             return List.of(Component.translatable("createevenmorerecipes.trolley.station.moved", dock.stacksMoved()));
         if (context.getSourceBlockEntity() instanceof RailControlBlockEntity control) {
