@@ -134,6 +134,7 @@ public final class SteelVariants {
     public static void init() {
         Electrical.init();
         WeatheringSteel.init();
+        WhiteIron.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress, Display Source and the encasing variants. */
@@ -145,6 +146,7 @@ public final class SteelVariants {
         }
         SETS.forEach(MetalDecorSet::commonSetup);
         Electrical.commonSetup();
+        WhiteIron.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -155,6 +157,7 @@ public final class SteelVariants {
         WorkshopMachineBlockEntity.registerCapabilities(event, PICKLING_BATH.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, MAGNETIC_SEPARATOR.type().get());
         WeatheringSteel.registerCapabilities(event);
+        WhiteIron.registerCapabilities(event);
     }
 
     public static List<ItemStack> tabItems() {
@@ -166,6 +169,7 @@ public final class SteelVariants {
         SETS.forEach(s -> items.addAll(s.tabItems()));
         items.addAll(Electrical.tabItems());
         items.addAll(WeatheringSteel.tabItems());
+        items.addAll(WhiteIron.tabItems());
         return items;
     }
 }

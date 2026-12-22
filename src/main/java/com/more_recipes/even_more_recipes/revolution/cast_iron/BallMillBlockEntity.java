@@ -41,7 +41,7 @@ public class BallMillBlockEntity extends KineticBlockEntity implements ManualMac
     private final ItemStackHandler media = new ItemStackHandler(1) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.is(RevolutionItems.CAST_IRON_BALLS.get()) || stack.is(RevolutionItems.STEEL_BALLS.get());
+            return isMedia(stack);
         }
 
         @Override
@@ -98,16 +98,32 @@ public class BallMillBlockEntity extends KineticBlockEntity implements ManualMac
             progress = 0;
             return;
         }
-        float mediaMult = balls.is(RevolutionItems.STEEL_BALLS.get()) ? 2.0f : 1.5f;
-        progress += (speed / 24f) * mediaMult;
+        progress += (speed / 24f) * mediaMultiplier(balls);
         AbstractCrushingRecipe recipe = recipeOpt.get();
         int targetTime = Math.max(10, recipe.getProcessingDuration());
         if (progress >= targetTime) {
+            for (int run = 0; run < batch() && !media.getStackInSlot(0).isEmpty(); run++) {
+                if (!grind()) {
+                    return;
+                }
+            }
+        }
+    }
+
+    /** One item of the input slot; false when there is nothing to grind or no room. */
+    private boolean grind() {
+            ItemStack balls = media.getStackInSlot(0);
+            Optional<AbstractCrushingRecipe> found = input.getStackInSlot(0).isEmpty()
+                ? Optional.empty() : findRecipe(input.getStackInSlot(0));
+            if (found.isEmpty()) {
+                return false;
+            }
+            AbstractCrushingRecipe recipe = found.get();
             List<ProcessingOutput> results = recipe.getRollableResults();
             for (ProcessingOutput po : results) {
                 ItemStack rolled = po.rollOutput(level.random);
                 if (!rolled.isEmpty() && !ItemHandlerHelper.insertItemStacked(output, rolled.copy(), true).isEmpty()) {
-                    return;
+                    return false;
                 }
             }
             progress = 0;
@@ -118,11 +134,28 @@ public class BallMillBlockEntity extends KineticBlockEntity implements ManualMac
                     ItemHandlerHelper.insertItemStacked(output, rolled.copy(), false);
                 }
             }
-            if (balls.isDamageableItem()) {
-                balls.setDamageValue(balls.getDamageValue() + 1);
-                if (balls.getDamageValue() >= balls.getMaxDamage()) {
-                    media.setStackInSlot(0, ItemStack.EMPTY);
-                }
+            wear(balls);
+            return true;
+    }
+
+    protected boolean isMedia(ItemStack stack) {
+        return stack.is(RevolutionItems.CAST_IRON_BALLS.get()) || stack.is(RevolutionItems.STEEL_BALLS.get());
+    }
+
+    protected float mediaMultiplier(ItemStack balls) {
+        return balls.is(RevolutionItems.STEEL_BALLS.get()) ? 2.0f : 1.5f;
+    }
+
+    /** Items ground per cycle. */
+    protected int batch() {
+        return 1;
+    }
+
+    protected void wear(ItemStack balls) {
+        if (balls.isDamageableItem()) {
+            balls.setDamageValue(balls.getDamageValue() + 1);
+            if (balls.getDamageValue() >= balls.getMaxDamage()) {
+                media.setStackInSlot(0, ItemStack.EMPTY);
             }
         }
     }
