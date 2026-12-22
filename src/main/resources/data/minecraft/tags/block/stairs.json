@@ -234,6 +234,8 @@
     "createevenmorerecipes:waxed_weathered_weathering_steel_sheeting_stairs",
     "createevenmorerecipes:waxed_oxidized_weathering_steel_sheeting_stairs",
     "createevenmorerecipes:corrugated_weathering_facade_stairs",
-    "createevenmorerecipes:riveted_weathering_facade_stairs"
+    "createevenmorerecipes:riveted_weathering_facade_stairs",
+    "createevenmorerecipes:cobbled_white_iron_stairs",
+    "createevenmorerecipes:ribbed_white_iron_panel_stairs"
   ]
 }

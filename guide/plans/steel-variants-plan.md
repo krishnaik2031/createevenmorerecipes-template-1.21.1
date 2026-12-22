@@ -1,6 +1,6 @@
 ---
 name: steel-variants-plan
-description: "Steel Variants plan, 2026-12-21: 60 features, 10 chats of 6; new cast iron / steel side-grade alloys with machines, decor, logistics; chats 1-5 DONE (v1.0.245), next chat 6 Sonnet low"
+description: "Steel Variants plan, 2026-12-21: 60 features, 10 chats of 6; new cast iron / steel side-grade alloys with machines, decor, logistics; chats 1-6 DONE (v1.0.253), next chat 7 Sonnet medium"
 metadata:
   node_type: memory
   type: project
@@ -29,7 +29,7 @@ Planned 2026-12-21 (`/plan-update expansion on cast-iron and steel variants, lik
 3. **DONE 2026-12-21, merged as v1.0.237** (VERIFY false: no food freshness in the mod, so the Food Conveyor Cover only stops hands / dropped items by its shape. Belt etc. = `TransportTier.STAINLESS`, keep last in the enum; tunnel + depot came free. Counter and shelving are decor, no inventory. Nothing seen in a client): (13)-(18).
 4. **DONE 2026-12-22, merged as v1.0.240** Electrical (Electrical Steel). No Motor Coil existed: built as a `Kind.MOTOR` Machine Upgrade; heater renamed Induction Billet Heater (Kinetic Induction Heater already exists); tools/armour salvage left to the Salvager. `gen_components.py` ALLOWED_CONSUMERS now lists `magnetic_separating` and `crafting/steel_variants`.
 5. **DONE 2026-12-22, merged as v1.0.245** (patina ageing/waxing via neoforge data maps, no mixins; aged stages listed in check_progression.py) Weathering (Sonnet low): (25) four patina stages + waxing; (26) facade blocks; (27) bridge girders + trusses; (28) outdoor belt canopy; (29) Rail Freight Buffer; (30) sculptures + planters.
-6. **White Iron (Sonnet low):** (31) Ball Mill; (32) Compressed Ball Mill; (33) Jaw Crusher; (34) Shot Blaster; (35) wear-proof bulk chute; (36) cobbled + ribbed decor.
+6. **DONE 2026-12-22, merged as v1.0.253** White Iron (mills and jaw crusher subclass the Cast Iron / Frontier machines; bulk chute is Steel tier; guide has the numbers): (31) Ball Mill; (32) Compressed Ball Mill; (33) Jaw Crusher; (34) Shot Blaster; (35) wear-proof bulk chute; (36) cobbled + ribbed decor.
 7. **Silal (Sonnet medium):** (37) Forge Hearth; (38) Soaking Pit; (39) Hot Item Conveyor; (40) Heat Recovery Grate; (41) stoves + grates decor; (42) Compressed Forge Hearth.
 8. **Armour (Sonnet low):** (43) Drop Press; (44) Armoured Vault; (45) Blast Door; (46) Impact Package Catcher; (47) plating decor; (48) armour set.
 9. **Cross-alloy (Opus high, Create hooks):** (49) alloy upgrade kits; (50) filtered funnels per alloy; (51) frogports + packagers; (52) Metallurgy Monitor display source; (53) Compressed twins; (54) Grand Alloy Works multiblock.
