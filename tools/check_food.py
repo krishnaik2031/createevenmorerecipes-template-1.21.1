@@ -60,6 +60,7 @@ from culinary_bakery_table import (BAKER_DECOR, BAKERY_RANKS, CAKES, CHOC_DISHES
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
 from culinary2_table import NOT_CRAFTED2, RANKS2  # noqa: E402
 from culinary_chocolate_table import CHOCOLATIER_RANKS  # noqa: E402
+from culinary_frozen_table import FROZEN_RANKS  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
 STATIONS2_IDS = {s[0] for s in STATIONS2}  # Culinary II stations keep their recipes in culinary2/
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
@@ -172,7 +173,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "mithai/MithaiFoods.java") + read(JAVA + "chocolate/ChocolateFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA + "bakery/BakeryChocolatierFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java") + read(JAVA2 + "dining/FeastFoods.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "mithai/MithaiFoods.java") + read(JAVA + "chocolate/ChocolateFoods.java") + read(JAVA + "frozen/FrozenFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA + "bakery/BakeryChocolatierFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java") + read(JAVA2 + "dining/FeastFoods.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -322,6 +323,7 @@ def culinary_ranks():
         ranks.setdefault(ident, 3)
     ranks.update(BAKERY_RANKS)  # Bakery chat 1: batter < sponge < cake < slice
     ranks.update(CHOCOLATIER_RANKS)  # Dessert Expansion chat 2
+    ranks.update(FROZEN_RANKS)  # Dessert Expansion chat 3
     ranks.update(RANKS2)  # Culinary II: seed / cutting 0 < produce 1 < spice / staple 2 < food 3
     return ranks
 

@@ -406,6 +406,16 @@
         ]
       }
     },
+    "supercompressed_cone_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cone_iron"
+          }
+        ]
+      }
+    },
     "supercompressed_confectionery_kettle": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -806,6 +816,16 @@
         ]
       }
     },
+    "supercompressed_gelato_freezer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_gelato_freezer"
+          }
+        ]
+      }
+    },
     "supercompressed_geothermal_well": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -952,6 +972,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_ice_cream_churn"
+          }
+        ]
+      }
+    },
+    "supercompressed_ice_shaver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ice_shaver"
           }
         ]
       }
@@ -1486,6 +1516,16 @@
         ]
       }
     },
+    "supercompressed_soft_serve_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_soft_serve_machine"
+          }
+        ]
+      }
+    },
     "supercompressed_solar_pan": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1828,6 +1868,7 @@
       "supercompressed_cold_press",
       "supercompressed_composter_drum",
       "supercompressed_concrete_mixer",
+      "supercompressed_cone_iron",
       "supercompressed_confectionery_kettle",
       "supercompressed_coolant_jacket",
       "supercompressed_cooling_rack",
@@ -1868,6 +1909,7 @@
       "supercompressed_furniture_press",
       "supercompressed_gas_compressor",
       "supercompressed_gas_cylinder",
+      "supercompressed_gelato_freezer",
       "supercompressed_geothermal_well",
       "supercompressed_glass_tank_furnace",
       "supercompressed_glassworks",
@@ -1883,6 +1925,7 @@
       "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",
       "supercompressed_ice_cream_churn",
+      "supercompressed_ice_shaver",
       "supercompressed_injection_molder",
       "supercompressed_irrigation_pump",
       "supercompressed_irrigation_sprinkler",
@@ -1936,6 +1979,7 @@
       "supercompressed_shot_peening_cabinet",
       "supercompressed_sluice_box",
       "supercompressed_smokehouse",
+      "supercompressed_soft_serve_machine",
       "supercompressed_solar_pan",
       "supercompressed_solvent_extractor",
       "supercompressed_soul_still",
