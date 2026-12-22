@@ -4,6 +4,7 @@ Every file listed here is written by a script: never hand-edit it. Edit the scri
 
 - `recipe/<type>/{ore,refinery,alloy,gem}/` and the ladder numbers in `en_us.json`: `python3 tools/gen_ore_recipes.py` (it also runs the yield checks in `tools/ore_yields.py`, which exit 1 on a violation).
 - Simple decor blocks (cube, pillar, stairs, slab, wall): `tools/decor/gen_decor.py` writes everything for each line of its `BLOCKS` list (blockstate, models, loot, stonecutting recipe, tags, lang, recoloured texture, `decor/GeneratedDecor.java`). Deleting a line removes its output (tracked in a manifest beside the script).
+- Plain foods and food ingredients: `python3 tools/culinary/gen_foods.py` (needs Pillow) writes, for each line of `FOODS` in `tools/culinary/foods_table.py`, the texture, item model, recipes (`recipe/*/culinary/`), lang and `culinary/FoodTable.java`, plus the `culinary_foods` / `culinary_ingredients` / food group tags; a manifest the script keeps beside the table tracks what to delete when a line goes.
 - `recipe/sanding/copper/`: `tools/gen_fan_recipes.py`.
 - `recipe/weaving/` carpet/banner/bed colour families: `tools/workshop/gen_loom_recipes.py`.
 - All of `recipe/sifting/` (dry, `_wet` and `_blazesteel_lava` recipes, with the nugget-only rule checks and the datapack scan; it also writes the 18 gravels' `block.*_gravel.tooltip.*` lang keys): `tools/workshop/gen_sifter_recipes.py`.
