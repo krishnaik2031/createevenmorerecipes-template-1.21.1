@@ -52,6 +52,13 @@ public final class GeneratedDecor {
         add("lagged_tank_cladding", Block::new, Blocks.ANDESITE);
         add("lagged_tank_cladding_slab", SlabBlock::new, Blocks.ANDESITE);
         add("lagged_tank_cladding_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("tailings_bricks", Block::new, Blocks.ANDESITE);
+        add("tailings_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("tailings_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("tailings_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("tailings_concrete", Block::new, Blocks.ANDESITE);
+        add("tailings_concrete_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("tailings_concrete_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
         add("silal_stovework", Block::new, Blocks.ANDESITE);
         add("silal_stovework_slab", SlabBlock::new, Blocks.ANDESITE);
         add("silal_stovework_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);

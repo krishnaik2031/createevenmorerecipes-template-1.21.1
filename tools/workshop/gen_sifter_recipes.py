@@ -56,6 +56,8 @@ EXTEND = [1.1, 1.2, 1.3, 1.4, 1.6]
 LAVA_MESHES = ("blazesteel", "cryosteel")  # only these two take the lava hot wash
 IRON_UP = 2  # the first mesh tier that finds metal
 MAX_NUGGETS = 4.0
+# Spent fines from every gravel (vanilla and the sifting gravels), on every mesh; only decor is made from them.
+TAILINGS, TAILINGS_CHANCE = "createevenmorerecipes:gravel_tailings", 0.2
 WATER = {"type": "neoforge:single", "fluid": "minecraft:water", "amount": 100}
 WET_HEAVY = 2.0   # wet multiplier for heavy metals
 WET_LIGHT = 1.25  # ... and for the rest
@@ -420,6 +422,8 @@ def build(group, mesh, mode):
                 if metal not in TAG_METALS:
                     fail("unknown metal " + metal)
                 tag_results.append(dict(tag="c:nuggets/" + metal, **entry(n, c)))
+    if group == "gravel" or group in SIFTING_GRAVELS:
+        results.append(dict(id=TAILINGS, chance=TAILINGS_CHANCE))
     if len(results) + len(tag_results) > MAX_RESULTS:
         fail("%s has more than %d results" % (group, MAX_RESULTS))
     recipe = {

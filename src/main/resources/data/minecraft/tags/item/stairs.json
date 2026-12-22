@@ -184,6 +184,8 @@
     "createevenmorerecipes:ribbed_white_iron_panel_stairs",
     "createevenmorerecipes:silal_stovework_stairs",
     "createevenmorerecipes:silal_grille_panel_stairs",
+    "createevenmorerecipes:tailings_bricks_stairs",
+    "createevenmorerecipes:tailings_concrete_stairs",
     "createevenmorerecipes:lagged_tank_cladding_stairs"
   ]
 }

@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.workshop.sifter;
 
+import com.more_recipes.even_more_recipes.fluids.settling.SettlingTankBlockEntity;
+import com.more_recipes.even_more_recipes.fluidindustry.plumbing.BronzePlumbing;
 import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
 import com.more_recipes.even_more_recipes.hardware.HardwareRepairs;
 import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeItem;
@@ -263,8 +265,24 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
         goldThisCycle = false;
         if (recipe.isWet())
             (usesLava(recipe) ? Sifters.HOT_WASH_TRIGGER : Sifters.WET_SIFTING_TRIGGER).get().triggerNear(level, worldPosition);
+        if (recipe.isWet() && !usesLava(recipe))
+            recoverWash(WASH_RETURN * runs);
         if (level != null)
             machineSound(SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 0.5f, 0.9f + level.random.nextFloat() * 0.3f);
+    }
+
+    /** Silt Water a water run sends to a touching Settling Tank, in mB (the run used 100). */
+    public static final int WASH_RETURN = 75;
+
+    private void recoverWash(int amount) {
+        if (level == null)
+            return;
+        for (Direction side : Direction.values()) {
+            if (amount <= 0 || !(level.getBlockEntity(worldPosition.relative(side)) instanceof SettlingTankBlockEntity tank))
+                continue;
+            amount -= tank.fluidHandler().fill(new FluidStack(BronzePlumbing.SILT_WATER.source().get(), amount),
+                IFluidHandler.FluidAction.EXECUTE);
+        }
     }
 
     /** True if this item repairs some mesh. */
