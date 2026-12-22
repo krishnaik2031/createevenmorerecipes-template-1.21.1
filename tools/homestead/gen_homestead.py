@@ -569,7 +569,7 @@ def generate_lang():
         f"{MOD}.info.homestead.whetstone_bench": "Spin at 8+ RPM and right-click with a tool or sword to apply Honed (+20%% speed, +1.5 damage for 128 uses).",
         f"{MOD}.info.homestead.wooden_cask": "Early 4,000 mB wooden fluid barrel. Pair with a Brass Spigot to tap fluids.",
         f"{MOD}.info.homestead.rope_bridge": "Right-click two level, aligned Rope Bridge Anchors within 24 blocks with Rope to span a walkable bridge.",
-        f"{MOD}.info.homestead.zipline_pulley": "Right-click any Rope or Rope Bridge to launch across on a hand zipline.",
+        f"{MOD}.info.homestead.zipline_pulley": "Right-click a Cable Anchor to ride its cable, or any Rope or Rope Bridge to launch across on a hand zipline.",
         f"{MOD}.info.homestead.wheelbarrow": "Rideable 18-slot early mobile chest that moves faster on Dirt Paths and Cobblestone.",
         f"{MOD}.info.homestead.flare_tube": "Carry Signal Flares and fire bright sky beacons to mark outposts or cave exits.",
         f"{MOD}.info.homestead.surveyors_transit": "Right-click two blocks to measure exact 3D distance and elevation difference.",

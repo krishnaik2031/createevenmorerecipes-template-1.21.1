@@ -4,10 +4,12 @@ import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.ITEMS;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.logistics2.Logistics2;
+import com.more_recipes.even_more_recipes.travel.zip.Ziplines;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 import net.minecraft.core.registries.Registries;
@@ -25,7 +27,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Fast travel (guide/systems/fast-travel.md). Chat 1: rider seats on the Overhead Rails, stations and call buttons. */
+/** Fast travel (guide/systems/fast-travel.md). Rider seats on the Overhead Rails; {@link Ziplines} holds the cables. */
 public final class Travel {
 
     public static final DeferredRegister<EntityType<?>> ENTITIES =
@@ -72,14 +74,19 @@ public final class Travel {
     public static void init(IEventBus modEventBus) {
         ENTITIES.register(modEventBus);
         modEventBus.addListener(RiderPackets::register);
+        Ziplines.init(modEventBus);
     }
 
     /** Called inside commonSetup's enqueueWork. */
     public static void commonSetup() {
         DisplaySource.BY_BLOCK.add(BOARDING_STATION.get(), DEPARTURE_BOARD.get());
+        Ziplines.commonSetup();
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(TROLLEY_SEAT, EXPRESS_SEAT, TITANIUM_SEAT, BOARDING_STATION_ITEM, CALL_BUTTON_ITEM);
+        List<DeferredItem<? extends Item>> items = new ArrayList<>(
+            List.of(TROLLEY_SEAT, EXPRESS_SEAT, TITANIUM_SEAT, BOARDING_STATION_ITEM, CALL_BUTTON_ITEM));
+        items.addAll(Ziplines.tabItems());
+        return items;
     }
 }
