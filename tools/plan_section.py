@@ -34,6 +34,11 @@ def chat_entries(lines):
     return found
 
 
+def done(lines, a, b):
+    """DONE on the numbered line, or on a `- DONE ...` sub-line of that entry."""
+    return "DONE" in lines[a] or any(line.lstrip().startswith("- DONE") for line in lines[a + 1:b])
+
+
 def built_sections(path, wanted):
     """The `## Chat N as built` sections of the as-built file; returns (all chat numbers, printed text)."""
     numbers, out, show = [], [], False
@@ -64,7 +69,7 @@ def main():
     entries = chat_entries(lines)
     if not entries:
         sys.exit(f"No numbered chat list found; Read {path}")
-    chat = args.chat or next((n for n, (a, _) in sorted(entries.items()) if "DONE" not in lines[a]), None)
+    chat = args.chat or next((n for n, _ in sorted(entries.items()) if not done(lines, *entries[n])), None)
     if args.chat and chat not in entries:
         sys.exit(f"{name} has chats {', '.join(map(str, sorted(entries)))}, not {chat}")
     skip, heads = set(), {}
