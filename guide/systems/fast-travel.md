@@ -105,3 +105,13 @@ into its lang text.
 - **Tested** with a temporary game test (deleted), with Sable: stand fill and transfer to a worn jetpack and a booster,
   jet grade cost, glider hook, one server thrust tick. Client resources load. Not tested: actual flight and its feel,
   drag numbers, hover, HUD, wing and jetpack rendering in game.
+
+## Deeper lines (chat 7)
+Generator `tools/travel/gen_travel_chat7.py`; no new mixins, `trolley/` untouched.
+- **Rider Switch** (`rider_switch`, a rail part with a plain `RailPartBlockEntity`): a free ride's route ends on it (`RiderRoutes.follow`) and `RiderSeatEntity.end` swaps in a new seat down the branch closest to the look, never back. Picker rides and trolleys pass through.
+- **Transfers** (`Journeys`): Boarding Stations within 10 blocks (same Sable frame) are an interchange; the picker lists their lines' stations too, up to 3 changes (fewest first). The entity keeps only the `goal` and replans at the end of each leg, teleporting the rider to the next station. A borrowed seat cut short goes back to `home`.
+- **Tandem Seat** (`SeatTier.TANDEM`, 1.5, 2 riders): at departure takes the nearest free player within 4 blocks, else an animal the rider has leashed (the lead drops).
+- **Cable Junction** (`cable_junction`, shares the anchor's block entity type; `maxLinks()` 8): rider routes end on it and `ZiplineRideEntity` rehooks down the cable looked at, excluding the one it came by. An Arrival Brake beside it ends the ride there. Parcels pass straight.
+- **Mid-Station** (`ropeway_mid_station`, a `SupportTowerBlock` subclass): a boarding rider's car ends at the next unpowered one (checked at boarding); `RopeLine.nodeAt` finds the set-down tower.
+- **Compressed Drive Station** (`compressed_ropeway_drive_station`, own block entity type, Thermal gated): 32 carriers, 64 spans, stress 16.
+- **Tested** with a temporary game test (deleted): switch stop and branch choice, two-leg planning, junction routes and parcels, block entities placing. Not tested (no rider in a test world): the actual swap at a switch, junction or transfer, Tandem passengers, the Mid-Station set-down, models and textures in a client, Sable.

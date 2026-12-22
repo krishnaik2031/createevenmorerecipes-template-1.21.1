@@ -36,12 +36,12 @@ public final class RopeLine {
      * Follows the cables from the end tower at {@code start}; null when that is not the end of a line. Where the line runs
      * into unloaded chunks, {@code previous} (the line as last seen) is trusted.
      */
-    public static RopeLine find(Level level, BlockPos start, RopeLine previous) {
+    public static RopeLine find(Level level, BlockPos start, RopeLine previous, int maxSpans) {
         if (!(level.getBlockEntity(start) instanceof SupportTowerBlockEntity first) || first.links().size() != 1)
             return null;
         List<BlockPos> nodes = new ArrayList<>(List.of(start));
-        boolean[] steel = new boolean[MAX_SPANS];
-        while (nodes.size() <= MAX_SPANS) {
+        boolean[] steel = new boolean[maxSpans];
+        while (nodes.size() <= maxSpans) {
             BlockPos here = nodes.getLast();
             if (!(level.getBlockEntity(here) instanceof SupportTowerBlockEntity tower))
                 break;
@@ -83,6 +83,17 @@ public final class RopeLine {
     /** Distance along the line of node {@code i}. */
     public double distance(int i) {
         return distances[i];
+    }
+
+    /** The tower nearest to loop distance {@code s}. */
+    public BlockPos nodeAt(double s) {
+        s = wrap(s, loop());
+        double d = s <= length() ? s : loop() - s;
+        int best = 0;
+        for (int i = 1; i < distances.length; i++)
+            if (Math.abs(distances[i] - d) < Math.abs(distances[best] - d))
+                best = i;
+        return nodes.get(best);
     }
 
     public boolean allSteel() {

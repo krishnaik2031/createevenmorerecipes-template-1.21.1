@@ -33,11 +33,12 @@ public final class RiderPackets {
         return ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, path);
     }
 
-    public record Destination(BlockPos pos, String name, int blocks) {
+    public record Destination(BlockPos pos, String name, int blocks, int changes) {
         static final StreamCodec<ByteBuf, Destination> CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, Destination::pos,
             ByteBufCodecs.STRING_UTF8, Destination::name,
             ByteBufCodecs.VAR_INT, Destination::blocks,
+            ByteBufCodecs.VAR_INT, Destination::changes,
             Destination::new);
     }
 
@@ -72,8 +73,8 @@ public final class RiderPackets {
         if (player.isPassenger())
             return;
         List<Destination> list = new ArrayList<>();
-        for (RiderRoutes.Stop stop : RiderRoutes.stations(player.level(), station.getBlockPos())) {
-            list.add(new Destination(stop.station().getBlockPos(), stop.station().stationName(), stop.route().length));
+        for (Journeys.Reach reach : Journeys.destinations(player.level(), station.getBlockPos())) {
+            list.add(new Destination(reach.station().getBlockPos(), reach.station().stationName(), reach.blocks(), reach.changes()));
             if (list.size() >= MAX_STOPS)
                 break;
         }

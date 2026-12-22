@@ -71,16 +71,18 @@ public final class Rides {
         return SableCompat.distanceSqr(player.level(), Vec3.atCenterOf(pos), player.position()) <= 64;
     }
 
+    /** Where the player looks, turned into the frame of the block at {@code pos} (a sub-level may be rotated). */
+    static Vec3 lookFrom(ServerPlayer player, BlockPos pos) {
+        return SableCompat.toFrameOf(player.level(), pos, player.getEyePosition().add(player.getLookAngle()))
+            .subtract(SableCompat.toFrameOf(player.level(), pos, player.getEyePosition()));
+    }
+
     /** Ride the rail at {@code pos} the way the player looks, with the seat in {@code hand}. */
     static void freeRide(ServerPlayer player, BlockPos pos, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (player.isPassenger() || !(held.getItem() instanceof RiderSeatItem seat))
             return;
-        Vec3 look = player.getLookAngle();
-        // Turn the look into the rail's own frame (a sub-level may be rotated).
-        Vec3 ahead = SableCompat.toFrameOf(player.level(), pos, player.getEyePosition().add(look))
-            .subtract(SableCompat.toFrameOf(player.level(), pos, player.getEyePosition()));
-        byte[] route = RiderRoutes.follow(player.level(), pos, ahead);
+        byte[] route = RiderRoutes.follow(player.level(), pos, lookFrom(player, pos));
         if (route.length == 0) {
             say(player, "no_route");
             return;
@@ -92,7 +94,7 @@ public final class Rides {
         }
         ItemStack taken = held.copyWithCount(1);
         held.shrink(1);
-        RiderSeatEntity.spawn(player.level(), pos, route, speed, taken, player, false);
+        RiderSeatEntity.spawn(player.level(), pos, route, speed, taken, player, false).takePartner(player);
     }
 
     /** Ride from the station to the station at {@code destination}. */
@@ -100,9 +102,13 @@ public final class Rides {
         if (player.isPassenger() || player.isSpectator() || !inReach(player, station.getBlockPos()))
             return;
         Level level = player.level();
-        byte[] route = RiderRoutes.path(level, station.getBlockPos(), destination);
-        if (route == null) {
+        Journeys.Leg leg = Journeys.plan(level, station.getBlockPos(), destination);
+        if (leg == null) {
             say(player, "no_route");
+            return;
+        }
+        if (leg.route().length == 0) {
+            say(player, "walk_there");
             return;
         }
         ItemStack seat = ItemStack.EMPTY;
@@ -119,7 +125,7 @@ public final class Rides {
             say(player, "no_seat");
             return;
         }
-        float speed = speed(level, station.getBlockPos(), route, item.tier());
+        float speed = speed(level, leg.board(), leg.route(), item.tier());
         if (speed <= 0) {
             say(player, "no_power");
             return;
@@ -130,7 +136,10 @@ public final class Rides {
         else
             seat.shrink(1);
         station.departed(destination);
-        RiderSeatEntity.spawn(level, station.getBlockPos(), route, speed, taken, player, borrowed);
+        RiderSeatEntity ride = RiderSeatEntity.spawn(level, leg.board(), leg.route(), speed, taken, player, borrowed);
+        ride.headFor(destination);
+        ride.returnTo(station.getBlockPos());
+        ride.takePartner(player);
     }
 
     /** Sends an empty seat from the nearest station that has one to {@code here}. */

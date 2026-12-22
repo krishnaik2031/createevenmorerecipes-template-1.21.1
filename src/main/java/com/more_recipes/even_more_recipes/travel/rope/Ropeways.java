@@ -40,6 +40,13 @@ public final class Ropeways {
     public static final DeferredBlock<SupportTowerBlock> TOWER =
         BLOCKS.registerBlock("support_tower", SupportTowerBlock::new, props());
 
+    public static final DeferredBlock<CompressedRopewayDriveBlock> COMPRESSED_DRIVE =
+        BLOCKS.registerBlock("compressed_ropeway_drive_station", CompressedRopewayDriveBlock::new, props());
+    public static final DeferredBlock<RopewayMidStationBlock> MID_STATION =
+        BLOCKS.registerBlock("ropeway_mid_station", RopewayMidStationBlock::new, props());
+
+    public static final DeferredItem<BlockItem> COMPRESSED_DRIVE_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_DRIVE);
+    public static final DeferredItem<BlockItem> MID_STATION_ITEM = ITEMS.registerSimpleBlockItem(MID_STATION);
     public static final DeferredItem<BlockItem> DRIVE_ITEM = ITEMS.registerSimpleBlockItem(DRIVE);
     public static final DeferredItem<BlockItem> TOWER_ITEM = ITEMS.registerSimpleBlockItem(TOWER);
 
@@ -51,9 +58,14 @@ public final class Ropeways {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RopewayDriveBlockEntity>> DRIVE_BE =
         BLOCK_ENTITY_TYPES.register("ropeway_drive_station", () -> BlockEntityType.Builder.of(
             (pos, state) -> new RopewayDriveBlockEntity(Ropeways.DRIVE_BE.get(), pos, state), DRIVE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RopewayDriveBlockEntity>> COMPRESSED_DRIVE_BE =
+        BLOCK_ENTITY_TYPES.register("compressed_ropeway_drive_station", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new RopewayDriveBlockEntity(Ropeways.COMPRESSED_DRIVE_BE.get(), pos, state),
+            COMPRESSED_DRIVE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SupportTowerBlockEntity>> TOWER_BE =
         BLOCK_ENTITY_TYPES.register("support_tower", () -> BlockEntityType.Builder.of(
-            (pos, state) -> new SupportTowerBlockEntity(Ropeways.TOWER_BE.get(), pos, state), TOWER.get()).build(null));
+            (pos, state) -> new SupportTowerBlockEntity(Ropeways.TOWER_BE.get(), pos, state), TOWER.get(), MID_STATION.get())
+            .build(null));
 
     public static final DeferredHolder<EntityType<?>, EntityType<RopewayCarEntity>> CAR =
         Travel.ENTITIES.register("ropeway_car", () -> EntityType.Builder.<RopewayCarEntity>of(RopewayCarEntity::new,
@@ -76,13 +88,15 @@ public final class Ropeways {
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DRIVE_BE.get(), (be, side) -> be.exposed());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COMPRESSED_DRIVE_BE.get(), (be, side) -> be.exposed());
     }
 
     public static void commonSetup() {
         BlockStressValues.IMPACTS.register(DRIVE.get(), () -> DRIVE_STRESS);
+        BlockStressValues.IMPACTS.register(COMPRESSED_DRIVE.get(), () -> DRIVE_STRESS * 2);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(DRIVE_ITEM, TOWER_ITEM, CHAIRLIFT, GONDOLA, CARGO_BUCKET, EXPRESS_GONDOLA);
+        return List.of(DRIVE_ITEM, COMPRESSED_DRIVE_ITEM, TOWER_ITEM, MID_STATION_ITEM, CHAIRLIFT, GONDOLA, CARGO_BUCKET, EXPRESS_GONDOLA);
     }
 }

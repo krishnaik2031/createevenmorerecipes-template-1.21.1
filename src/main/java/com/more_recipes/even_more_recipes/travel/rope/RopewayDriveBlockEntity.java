@@ -35,13 +35,14 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  */
 public class RopewayDriveBlockEntity extends KineticBlockEntity {
 
+    /** Carriers on a normal station; {@link CompressedRopewayDriveBlock} holds more. */
     public static final int MAX_CARS = 16;
     /** A line holds at most one car per this many blocks of loop. */
     public static final int CAR_SPACING = 4;
     private static final double REACH = 5;
 
     private ItemStack carriers = ItemStack.EMPTY;
-    private final ItemStack[] cargo = new ItemStack[MAX_CARS];
+    private final ItemStack[] cargo = new ItemStack[CompressedRopewayDriveBlock.MAX_CARS];
     private double phase;
     private RopeLine line;
     /** Bit k set: car k is out with a rider, so it is not drawn here. */
@@ -63,6 +64,14 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
         super(type, pos, state);
         java.util.Arrays.fill(cargo, ItemStack.EMPTY);
         setLazyTickRate(40);
+    }
+
+    private boolean compressed() {
+        return getBlockState().getBlock() instanceof CompressedRopewayDriveBlock;
+    }
+
+    private int maxCars() {
+        return compressed() ? CompressedRopewayDriveBlock.MAX_CARS : MAX_CARS;
     }
 
     public IItemHandler exposed() {
@@ -206,8 +215,17 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
                 >= player.getLookAngle().dot(BlockPos.ZERO.getCenter().vectorTo(previous.getCenter()).normalize());
         }
         double start = out ? line.distance(index) : line.loop() - line.distance(index);
+        double end = out ? line.length() : line.loop();
+        // Cars set riders down at the next Mid-Station that has no redstone signal.
+        for (int i = index + (out ? 1 : -1); i > 0 && i < line.nodes().size() - 1; i += out ? 1 : -1) {
+            BlockPos at = line.nodes().get(i);
+            if (level.getBlockState(at).getBlock() instanceof RopewayMidStationBlock && !level.hasNeighborSignal(at)) {
+                end = out ? line.distance(i) : line.loop() - line.distance(i);
+                break;
+            }
+        }
         waiting.put(player.getUUID(), node);
-        targets.put(player.getUUID(), new double[] { RopeLine.wrap(start, line.loop()), out ? line.length() : line.loop() });
+        targets.put(player.getUUID(), new double[] { RopeLine.wrap(start, line.loop()), end });
         message(player, "waiting");
     }
 
@@ -216,7 +234,7 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
             message(player, "one_type");
             return;
         }
-        int limit = line == null ? MAX_CARS : (int) Math.clamp(line.loop() / CAR_SPACING, 1, MAX_CARS);
+        int limit = line == null ? maxCars() : (int) Math.clamp(line.loop() / CAR_SPACING, 1, maxCars());
         if (cars() >= limit) {
             message(player, "full");
             return;
@@ -233,7 +251,7 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
         if (!carriers.isEmpty())
             player.getInventory().placeItemBackInInventory(carriers);
         carriers = ItemStack.EMPTY;
-        for (int i = 0; i < MAX_CARS; i++) {
+        for (int i = 0; i < cargo.length; i++) {
             if (!cargo[i].isEmpty())
                 player.getInventory().placeItemBackInInventory(cargo[i]);
             cargo[i] = ItemStack.EMPTY;
@@ -303,7 +321,8 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
         RopeLine previous = line;
         line = null;
         for (Direction side : Direction.values()) {
-            line = RopeLine.find(level, worldPosition.relative(side), previous);
+            line = RopeLine.find(level, worldPosition.relative(side), previous,
+                compressed() ? CompressedRopewayDriveBlock.MAX_SPANS : RopeLine.MAX_SPANS);
             if (line != null)
                 break;
         }
@@ -372,7 +391,7 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
         super.read(tag, registries, clientPacket);
         carriers = ItemStack.parseOptional(registries, tag.getCompound("Carriers"));
         ListTag loads = tag.getList("Cargo", Tag.TAG_COMPOUND);
-        for (int i = 0; i < MAX_CARS; i++)
+        for (int i = 0; i < cargo.length; i++)
             cargo[i] = ItemStack.parseOptional(registries, loads.getCompound(i));
         phase = tag.getDouble("Phase");
         line = tag.contains("Line") ? RopeLine.read(tag.getCompound("Line")) : null;
