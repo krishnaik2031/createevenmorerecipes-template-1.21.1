@@ -10,7 +10,8 @@ Blocks listed in NO_ITEM / NO_LOOT (technical blocks, encased and glass pipes) a
 Errors (`asset`): a blockstate model that doesn't exist, a model whose parent or texture (in our namespace) is
 missing, a block (one with a blockstate) with no loot table or no item model, a loot table naming an item that has
 no item model, a lang file that isn't valid JSON, a lang value with a bare % (only %s, %1$s and %% are allowed; a
-bare one renders as "Format Error").
+bare one renders as "Format Error"), a fluid tier without one of the partial models its pipes, pump and valve draw
+(TieredFluidPartials.java builds those paths from the tier prefix, so no JSON names them).
 Warnings (`asset`): an item model (an item or a block) with no `item.<mod>.<id>` / `block.<mod>.<id>` lang entry.
 """
 
@@ -18,7 +19,7 @@ import json
 import re
 import sys
 
-from _check_common import ASSETS, DATA, MOD, TOOLS, cli  # noqa: E402
+from _check_common import ASSETS, DATA, JAVA, MOD, TOOLS, cli, rel as repo_rel  # noqa: E402
 
 NAME = "check_assets"
 PREFIXES = ("asset",)  # finding ids this check emits (stale-allowlist detection)
@@ -135,8 +136,34 @@ def blockstate_models(state):
     return refs
 
 
+# Create's ComponentPartials (lower case): the folders of models/block/<tier>fluid_pipe/, one model per side in each.
+PIPE_ATTACHMENTS = ("connection", "rim_connector", "rim", "drain")
+SIDES = ("down", "up", "north", "south", "west", "east")
+
+
+def check_tier_partials(ctx):
+    """Every FluidTier has the partial models that TieredFluidPartials loads for it."""
+    base = JAVA / "com/more_recipes/even_more_recipes/tiered_fluids"
+    sources = ctx.java_files()
+    tier_file, partial_file = base / "FluidTier.java", base / "client/TieredFluidPartials.java"
+    tiers = re.findall(r'^\s+[A-Z_]+\("(\w+_)", Material\.\w+, (?:true|false)\)[,;]', sources.get(repo_rel(tier_file), ""), re.M)
+    # Whole literal paths only; the steam engine's are skipped, since not every tier has an engine.
+    fixed = [p for p in re.findall(r'partial\(tier, "([\w/]+)"\)', sources.get(repo_rel(partial_file), "")) if not p.startswith("steam_engine/")]
+    if not tiers or not fixed:
+        ctx.error("asset", "cannot read the tiers or partials from FluidTier.java / TieredFluidPartials.java: update check_tier_partials",
+                  file=tier_file)
+        return
+    wanted = fixed + ["fluid_pipe/%s/%s" % (kind, side) for kind in PIPE_ATTACHMENTS for side in SIDES]
+    for tier in tiers:
+        missing = [p for p in wanted if not ctx.has_file(ASSETS / "models/block" / (tier + p + ".json"))]
+        if missing:
+            ctx.error("asset", "fluid tier %s: %d partial model(s) of TieredFluidPartials missing, first models/block/%s%s.json"
+                      % (tier.rstrip("_"), len(missing), tier, missing[0]), key=tier.rstrip("_"))
+
+
 def run(ctx):
     lang = ctx.lang()
+    check_tier_partials(ctx)
 
     # Lang values are format strings (Component.translatable, Ponder's I18n.get): a bare % shows "Format Error".
     for key, value in lang.items():

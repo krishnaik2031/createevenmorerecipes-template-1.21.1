@@ -57,7 +57,8 @@ def frame(x, y, edge, base, n, amt=14):
 
 
 def make_textures():
-    for lvl, col in (("none", (150, 160, 170)), ("chilled", (130, 190, 225)), ("frozen", (110, 170, 235)), ("cryogenic", (90, 225, 250))):
+    for lvl, col in (("none", (150, 160, 170)), ("chilled", (130, 190, 225)), ("frozen", (110, 170, 235)), ("cryogenic", (90, 225, 250)),
+                     ("absolute", (178, 160, 250))):
         tex("cryogenic_trap_" + lvl, lambda x, y, n, c=col: (frame(x, y, (60, 70, 80), c, n, 18) if (x in (0, 15) or y in (0, 15)) else
             ((235, 250, 255) if (x + y) % 5 == 0 and lvl != "none" else shade(c, n, 18))), 11)
     tex("asphalt_paver_side", lambda x, y, n: frame(x, y, (50, 54, 60), (88, 94, 104), n), 12)
@@ -105,7 +106,7 @@ def make_models():
     mb, mi = A / "models/block", A / "models/item"
     # Cryogenic Trap
     states = {}
-    for lvl in ("none", "chilled", "frozen", "cryogenic"):
+    for lvl in ("none", "chilled", "frozen", "cryogenic", "absolute"):  # every ColdLevel: the block shares the Cold Plate's property
         wj(mb / f"world/cryogenic_trap_{lvl}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tx("cryogenic_trap_" + lvl)}})
         states[f"cold={lvl}"] = {"model": M + f"block/world/cryogenic_trap_{lvl}"}
     wj(A / "blockstates/cryogenic_trap.json", {"variants": states})

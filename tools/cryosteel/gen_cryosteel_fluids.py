@@ -92,8 +92,9 @@ def assets() -> None:
             copy_text(CEMR / f"loot_table/blocks/{src_id}.json", CEMR / f"loot_table/blocks/{dst_id}.json")
             folder = ASSETS / "models/block" / src_id
             if folder.is_dir():
-                for p in sorted(folder.glob("*.json")):
-                    copy_text(p, ASSETS / "models/block" / dst_id / p.name)
+                # rglob: the pipe's rims, drains and connectors are in subfolders (connection/, drain/, rim/, rim_connector/).
+                for p in sorted(folder.rglob("*.json")):
+                    copy_text(p, ASSETS / "models/block" / dst_id / p.relative_to(folder))
     copy_text(ASSETS / "models/item/blazesteel_canister.json", ASSETS / f"models/item/{CR}canister.json")
 
 
