@@ -1,9 +1,9 @@
 # Steel Variants
 
 <!-- tldr -->
-**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chat 1 built (alloys, Alloy Annealer, signature parts, six casing + decor sets, advancement tab, JEI).
+**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-2 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath).
 - **Code**: `steelvariants/` (`SteelVariants`, `AlloyAnnealerBlockEntity`, `AnnealingRecipe`, `AlloyEncased*Block`), client `steelvariants/client/SteelVariantsClient`, JEI `compat/jei/SteelVariantsJEI`.
-- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them).
+- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2).
 - **Rules**: never more ingots out than in; inputs use `gated/` tags; all Thermal gated; no part turns back into metal.
 <!-- /tldr -->
 
@@ -41,5 +41,18 @@ Later chats should consume these parts (laminations: Motor Coil; armour plate: c
 ## Advancements, JEI
 `advancement/steel_variants/` (root, one per new alloy, Annealer, casing). JEI: Annealing category, info pages for the Annealer and casings; per-alloy pages come from `UtilityAlloysJEI`. Numbers are copied in lang: change the generator constants and this guide together.
 
+## Stainless process (chat 2)
+- **Fluid set**: `FluidTier.STAINLESS` (`stainless_steel_`, `Material.STAINLESS`: grade 4, corrosion 2, Steel's numbers; no steam engine, no Compressed), `FluidSet` in `SteelVariants.FLUIDS`, plus the smart pump every tier gets. Crafted from the Steel block + stainless plate (tank / valve / pump also a Thermal Mechanism and 2 bolts; 8 pipes around 1 plate). Steel already resists the same acids (only PTFE holds superacids), so the perk is **food only**: `FluidViscosity` ignores viscosity for `#createevenmorerecipes:food_grade` when the network's start block is Stainless.
+- **Machines** (Annealer pattern: `TradeBlock`, shaft from below; classes in `steelvariants/`), crafted `PMP/SRS/PCP` (stainless plates, Thermal Mechanism, shafts, Stainless Casing, a centre part):
+
+| Machine | Type | SU/RPM | Does (16 RPM ticks) |
+|---|---|---|---|
+| Pasteuriser | `pasteurising` | 6 | 1000 mB milk -> 1000 mB Pasteurised Milk (200); no item (`TradeRecipe.needsItems`) |
+| Hygienic Mixer | `hygienic_mixing` | 8 | Pasteurised Milk dairy (120): 1000 mB + Salt -> 3 Cheese, + Paper -> 3 Churned Butter + Whey; 500 + Sugar -> 2 Khoa; 250 + bar / ice cream -> 400 mB chocolate milk / milkshake |
+| CIP Washer | `cip_washing` | 6 | 100 mB Lye: dyed wool / carpet -> white, terracotta plain, mossy cobble / bricks clean (60) |
+| Pickling Bath | `acid_pickling` | 4 | 50 mB Sulfuric Acid: patina off Copper Block / Cut Copper / slab / stairs (80) |
+
+Two recipes of one machine must differ in items (the first match wins: cheese and butter once both took Salt).
+
 ## Not done
-No Ponder (chat 10), no Compressed Annealer (chat 9). Never seen in a client; Sable not run (no mixins).
+No Ponder (chat 10), no Compressed machines (chat 9). Never seen in a client; Sable not run (no mixins).

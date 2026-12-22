@@ -346,6 +346,18 @@
     "createevenmorerecipes:silal_bars",
     "createevenmorerecipes:silal_door",
     "createevenmorerecipes:silal_lamp",
-    "createevenmorerecipes:alloy_annealer"
+    "createevenmorerecipes:alloy_annealer",
+    "createevenmorerecipes:stainless_steel_fluid_tank",
+    "createevenmorerecipes:stainless_steel_fluid_pipe",
+    "createevenmorerecipes:stainless_steel_encased_fluid_pipe",
+    "createevenmorerecipes:stainless_steel_glass_fluid_pipe",
+    "createevenmorerecipes:stainless_steel_mechanical_pump",
+    "createevenmorerecipes:stainless_steel_smart_fluid_pipe",
+    "createevenmorerecipes:stainless_steel_fluid_valve",
+    "createevenmorerecipes:stainless_steel_smart_mechanical_pump",
+    "createevenmorerecipes:pasteuriser",
+    "createevenmorerecipes:hygienic_mixer",
+    "createevenmorerecipes:cip_washer",
+    "createevenmorerecipes:pickling_bath"
   ]
 }

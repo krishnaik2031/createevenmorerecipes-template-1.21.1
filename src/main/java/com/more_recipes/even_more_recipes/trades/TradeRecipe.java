@@ -41,9 +41,14 @@ public abstract class TradeRecipe extends StandardProcessingRecipe<SingleRecipeI
     @Override
     public List<String> validate() {
         List<String> errors = super.validate();
-        if (ingredients.isEmpty())
+        if (ingredients.isEmpty() && needsItems())
             errors.add("A trade recipe needs at least one item ingredient.");
         return errors;
+    }
+
+    /** False for a machine that can run on its fluid alone (the Pasteuriser). */
+    protected boolean needsItems() {
+        return true;
     }
 
     @Override

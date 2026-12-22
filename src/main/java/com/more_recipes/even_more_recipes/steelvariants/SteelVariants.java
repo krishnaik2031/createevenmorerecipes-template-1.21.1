@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.steelvariants;
 
+import com.more_recipes.even_more_recipes.trades.TradeBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.ExpansionFluid;
+import com.more_recipes.even_more_recipes.fluids.ExpansionFluids;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidSet;
+import com.more_recipes.even_more_recipes.tiered_fluids.FluidTier;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,6 +40,33 @@ public final class SteelVariants {
         p -> new TradeBlock(p, () -> SteelVariants.ALLOY_ANNEALER.type().get()), AlloyAnnealerBlockEntity::new,
         WorkshopMachines.properties(MapColor.METAL));
 
+    public static final WorkshopRecipeType PASTEURISING = WorkshopRecipeType.create("pasteurising", PasteurisingRecipe::new);
+    public static final WorkshopRecipeType HYGIENIC_MIXING = WorkshopRecipeType.create("hygienic_mixing", HygienicMixingRecipe::new);
+    public static final WorkshopRecipeType CIP_WASHING = WorkshopRecipeType.create("cip_washing", CipWashingRecipe::new);
+    public static final WorkshopRecipeType ACID_PICKLING = WorkshopRecipeType.create("acid_pickling", AcidPicklingRecipe::new);
+
+    /** The Stainless tank, pipes, pumps and valve (FluidTier.STAINLESS). */
+    public static final FluidSet FLUIDS = new FluidSet(FluidTier.STAINLESS, CreateEvenMoreRecipes.BLOCKS,
+        CreateEvenMoreRecipes.ITEMS, CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES);
+    /** Milk after the Pasteuriser; only the Hygienic Mixer uses it. */
+    public static final ExpansionFluid PASTEURISED_MILK = ExpansionFluids.def("pasteurised_milk:WATERY:F8F6E8");
+
+    public static final Machine<TradeBlock, PasteuriserBlockEntity> PASTEURISER = WorkshopMachines.register("pasteuriser",
+        p -> new TradeBlock(p, () -> SteelVariants.PASTEURISER.type().get()), PasteuriserBlockEntity::new,
+        WorkshopMachines.properties(MapColor.METAL));
+    public static final Machine<TradeBlock, HygienicMixerBlockEntity> HYGIENIC_MIXER = WorkshopMachines.register("hygienic_mixer",
+        p -> new TradeBlock(p, () -> SteelVariants.HYGIENIC_MIXER.type().get()), HygienicMixerBlockEntity::new,
+        WorkshopMachines.properties(MapColor.METAL));
+    public static final Machine<TradeBlock, CipWasherBlockEntity> CIP_WASHER = WorkshopMachines.register("cip_washer",
+        p -> new TradeBlock(p, () -> SteelVariants.CIP_WASHER.type().get()), CipWasherBlockEntity::new,
+        WorkshopMachines.properties(MapColor.METAL));
+    public static final Machine<TradeBlock, PicklingBathBlockEntity> PICKLING_BATH = WorkshopMachines.register("pickling_bath",
+        p -> new TradeBlock(p, () -> SteelVariants.PICKLING_BATH.type().get()), PicklingBathBlockEntity::new,
+        WorkshopMachines.properties(MapColor.METAL));
+
+    /** Stress per RPM, in the order of {@link #machines()} (the Annealer first). */
+    private static final double[] MACHINE_STRESS = {ANNEALER_STRESS, 6, 8, 6, 4};
+
     /** The signature parts, in the order of the alloys (Stainless, Electrical, Weathering, Armour, White Iron, Silal). */
     public static final List<DeferredItem<Item>> PARTS = List.of(
         part("polished_stainless_sheet"), part("electrical_lamination"), part("weathering_cladding_sheet"),
@@ -50,10 +82,16 @@ public final class SteelVariants {
         set("silal", MapColor.TERRACOTTA_BROWN, 6.0f, 8.0f));
 
     static {
-        WorkshopMachines.armPoint("alloy_annealer", ALLOY_ANNEALER.block());
+        for (Machine<TradeBlock, ? extends TradeBlockEntity> machine : machines())
+            WorkshopMachines.armPoint(machine.block().getId().getPath(), machine.block());
     }
 
     private SteelVariants() {}
+
+    /** The Workshop-base machines of this update. */
+    public static List<Machine<TradeBlock, ? extends TradeBlockEntity>> machines() {
+        return List.of(ALLOY_ANNEALER, PASTEURISER, HYGIENIC_MIXER, CIP_WASHER, PICKLING_BATH);
+    }
 
     private static DeferredItem<Item> part(String id) {
         return CreateEvenMoreRecipes.ITEMS.registerSimpleItem(id);
@@ -75,18 +113,26 @@ public final class SteelVariants {
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress, Display Source and the encasing variants. */
     public static void commonSetup() {
-        WorkshopMachines.stress(ALLOY_ANNEALER.block(), ANNEALER_STRESS, false);
-        DisplaySource.BY_BLOCK.add(ALLOY_ANNEALER.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        for (int i = 0; i < machines().size(); i++) {
+            Machine<TradeBlock, ? extends TradeBlockEntity> machine = machines().get(i);
+            WorkshopMachines.stress(machine.block(), MACHINE_STRESS[i], false);
+            DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
+        }
         SETS.forEach(MetalDecorSet::commonSetup);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         WorkshopMachineBlockEntity.registerCapabilities(event, ALLOY_ANNEALER.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, PASTEURISER.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, HYGIENIC_MIXER.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, CIP_WASHER.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, PICKLING_BATH.type().get());
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> items = new ArrayList<>();
-        items.add(ALLOY_ANNEALER.stack());
+        machines().forEach(machine -> items.add(machine.stack()));
+        FLUIDS.items().forEach(i -> items.add(new ItemStack(i.get())));
         PARTS.forEach(p -> items.add(p.toStack()));
         SETS.forEach(s -> items.addAll(s.tabItems()));
         return items;

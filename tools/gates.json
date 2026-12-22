@@ -69,7 +69,7 @@
   "thermal": {
     "mechanism": "thermal_mechanism",
     "gated_item_patterns": [
-      "^alloy_annealer$", "^centrifuge$",
+      "^alloy_annealer$", "^(pasteuriser|hygienic_mixer|cip_washer|pickling_bath)$", "^stainless_steel_(fluid_tank|fluid_pipe|fluid_valve|mechanical_pump|smart_fluid_pipe|smart_mechanical_pump)$", "^centrifuge$",
       "^(fan|press|mixer|millstone|deployer|cutter|crusher|arm|pump|bellows|crafter|machine|compressed)_extension$",
       "^pressurized_nozzle$",
       "^compressed_(\\w+_)?steam_engine$",
