@@ -75,6 +75,8 @@ public class TransshipmentDockBlockEntity extends RailPartBlockEntity implements
 
     @Override
     protected int acceptedCount(ItemStack stack) {
+        if (Trains.count(stack) > 0)
+            return 0;
         if (!(stack.getItem() instanceof TrolleyItem) || TankerTrolleyItem.is(stack) || launching || isReserved())
             return 0;
         int route = routeCheck(stack);

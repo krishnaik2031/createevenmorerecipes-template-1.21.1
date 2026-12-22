@@ -21,7 +21,7 @@ Planned 2026-12-22. Extends Overhead Trolleys (`guide/systems/trolley.md`, plans
 5. **DONE 2026-12-22, v1.0.285.** **Stock orders (Sonnet medium; Opus high if a mixin is needed):** (25) Freight Requester (orders from Create's stock network); (26) stock-linked Loading Station; (27) Restock Station; (28) Order Ticket; (29) Freight Board; (30) sorting by stock address.
 6. **DONE 2026-12-22, v1.0.288.** **Supply chains (Sonnet medium, builds on chat 5):** (31) Factory Gauge trolley mode; (32) empty package returns; (33) Batch Station; (34) Cross-dock (splits cargo by address); (35) Overflow Warehouse stop; (36) Shortage Alarm.
 7. **DONE 2026-12-22, v1.0.295.** **Bulk freight (Sonnet medium, mostly Titanium):** (37) Vault Dock; (38) high-rate Fluid Dock; (39) Freight Trolley; (40) Hopper Trolley (drops cargo while passing); (41) Floor Grabber; (42) Compressed Vault Dock.
-8. **Trolley trains (Opus high, shared tube engine, highest risk so last):** (43) Coupler; (44) Tractor Trolley; (45) Train Station; (46) Train Signal; (47) Decoupling Yard; (48) train display.
+8. **DONE 2026-12-22, v1.0.301.** **Trolley trains (Opus high, shared tube engine, highest risk so last):** (43) Coupler; (44) Tractor Trolley; (45) Train Station; (46) Train Signal; (47) Decoupling Yard; (48) train display.
 9. **Polish + audit (Sonnet low):** Ponder, advancements, decor, balance, performance, Sable run. No new features.
 
 
@@ -37,6 +37,6 @@ Planned 2026-12-22. Extends Overhead Trolleys (`guide/systems/trolley.md`, plans
 - Chat 2: where distance travelled can be counted in the tube engine without per-tick cost.
 - Chat 3: Assembler recipe source (reuse the crafting recipes, so gates hold).
 - Chats 5 and 6: Create's stock request and Factory Gauge APIs (`create_src.py LogisticsManager`, `PackagerBlockEntity`, `FactoryPanelBehaviour`). ANSWERED for requests: static `LogisticsManager`, see the chat 5 guide section (`OrderBook`); Factory Gauges ANSWERED (chat 6): gauges mounted on a station are read directly (`FactoryPanelBlockEntity.panels`), no mixin.
-- Chat 8: how `PneumaticNetwork` could move coupled flights together; item and package tubes must stay unchanged.
+- Chat 8: how `PneumaticNetwork` could move coupled flights together; item and package tubes must stay unchanged. ANSWERED: it does not; a train is one flight carrying its wagons in a component.
 
 **Why:** the user wants deeper upgrades, complete automation and logistics; trolleys have no link yet to Create's Stock Links or Factory Gauges.

@@ -76,6 +76,8 @@ public class CrossDockBlockEntity extends RailPartBlockEntity implements IHaveGo
 
     @Override
     protected int acceptedCount(ItemStack stack) {
+        if (Trains.count(stack) > 0)
+            return 0;
         if (!(stack.getItem() instanceof TrolleyItem) || TankerTrolleyItem.is(stack) || launching || isReserved()
             || routeCheck(stack) < 0)
             return 0;

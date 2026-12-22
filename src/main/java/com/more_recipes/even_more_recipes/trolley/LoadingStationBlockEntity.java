@@ -225,7 +225,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         return switch (condition) {
             case StopConditions.WAIT -> level.getGameTime() >= waitUntil;
             case StopConditions.LOADED -> !cargoConditions() || mode() != StationMode.LOAD || TrolleyItem.isFull(held);
-            case StopConditions.EMPTY -> !cargoConditions() || mode() != StationMode.UNLOAD || TrolleyItem.isEmpty(held);
+            case StopConditions.EMPTY -> !cargoConditions() || mode() != StationMode.UNLOAD || TrolleyItem.count(held) == 0;
             default -> true;
         };
     }
