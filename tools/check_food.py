@@ -62,6 +62,7 @@ from culinary2_table import NOT_CRAFTED2, RANKS2  # noqa: E402
 from culinary_chocolate_table import CHOCOLATIER_RANKS  # noqa: E402
 from culinary_frozen_table import FROZEN_RANKS  # noqa: E402
 from culinary_candy_table import CANDY_RANKS  # noqa: E402
+from culinary_custard_table import CUSTARD_RANKS  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
 
 NOT_CRAFTED2 = set(NOT_CRAFTED2) | {"banana"}  # only jungle leaves give it (gen_culinary_parlour.py)
@@ -176,7 +177,7 @@ def check_assets(ctx):
 
 def check_kitchen_java(ctx):
     """Chat 2: Dishes.java and Station.java against the table."""
-    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "mithai/MithaiFoods.java") + read(JAVA + "chocolate/ChocolateFoods.java") + read(JAVA + "frozen/FrozenFoods.java") + read(JAVA + "candy/CandyFoods.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA + "bakery/BakeryChocolatierFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java") + read(JAVA2 + "dining/FeastFoods.java") + read(JAVA + "FoodTable.java")
+    dishes_java = read(JAVA + "kitchen/Dishes.java") + read(JAVA + "larder/LarderFoods.java") + read(JAVA + "mithai/MithaiFoods.java") + read(JAVA + "chocolate/ChocolateFoods.java") + read(JAVA + "frozen/FrozenFoods.java") + read(JAVA + "candy/CandyFoods.java") + read(JAVA + "custard/Custard.java") + read(JAVA + "drinks/Drinks.java") + read(JAVA + "bakery/BakeryFoods.java") + read(JAVA + "bakery/BakeryPastryFoods.java") + read(JAVA + "bakery/BakeryShowpieceFoods.java") + read(JAVA + "bakery/BakeryChocolatierFoods.java") + read(JAVA2 + "farm/FarmFoods.java") + read(JAVA2 + "orchard/OrchardFoods.java") + read(JAVA2 + "meat/MeatFoods.java") + read(JAVA2 + "world/WorldFoods.java") + read(JAVA2 + "dining/FeastFoods.java") + read(JAVA + "FoodTable.java")
     rows = {m.group(1): m.groups() for m in DISH_ROW.finditer(dishes_java)}
     for ident, nutrition, saturation, *_ in ALL_DISHES:
         row = rows.get(ident)
@@ -223,7 +224,7 @@ def check_kitchen_assets(ctx):
             ctx.error("food-kitchen", "%s has no texture textures/item/culinary/%s.png" % (ident, ident))
         if ident not in ctx.item_models():
             ctx.error("food-kitchen", "%s has no item model" % ident)
-        if "item.%s.%s" % (MOD, ident) not in lang:
+        if "item.%s.%s" % (MOD, ident) not in lang and "block.%s.%s" % (MOD, ident) not in lang:  # placeable desserts
             ctx.error("food-kitchen", "%s has no lang key item.%s.%s" % (ident, MOD, ident))
     recipe_dirs = {}
     for sid, _, _, _, slots_in, slots_out, *_ in ALL_STATIONS:
@@ -328,6 +329,7 @@ def culinary_ranks():
     ranks.update(CHOCOLATIER_RANKS)  # Dessert Expansion chat 2
     ranks.update(FROZEN_RANKS)  # Dessert Expansion chat 3
     ranks.update(CANDY_RANKS)  # Dessert Expansion chat 5
+    ranks.update(CUSTARD_RANKS)  # Dessert Expansion chat 6
     ranks.update(RANKS2)  # Culinary II: seed / cutting 0 < produce 1 < spice / staple 2 < food 3
     return ranks
 
