@@ -36,7 +36,7 @@ public final class SupercompressedMachines9 {
     static {
         for (Station station : CulinaryTwins.STATIONS) {
             String id = "supercompressed_" + station.id;
-            if (station == Station.ICE_CREAM_CHURN)
+            if (station.chilled())
                 TWINS.put(station, build(id, station, ChilledStationBlockEntity.class,
                     (type, pos, state) -> new ChilledStationBlockEntity(type, pos, state, station, true)));
             else if (station.heated)

@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.culinary;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.more_recipes.even_more_recipes.culinary.frozen.Frozen;
 import com.more_recipes.even_more_recipes.culinary.crops.CulinaryCrops;
 import com.more_recipes.even_more_recipes.culinary.decor.DiningDecor;
 import com.more_recipes.even_more_recipes.culinary.crops.Perennials;
@@ -40,6 +41,7 @@ public final class Culinary {
         Larder.init();
         Mithai.init();
         Chocolate.init();
+        Frozen.init();
         Drinks.init();
         Bakery.init();
         CulinaryTwins.init();
@@ -54,6 +56,7 @@ public final class Culinary {
         Larder.commonSetup();
         Mithai.commonSetup();
         Chocolate.commonSetup();
+        Frozen.commonSetup();
         Drinks.commonSetup();
         Bakery.commonSetup();
         CulinaryTwins.commonSetup();
@@ -65,6 +68,7 @@ public final class Culinary {
         WellFed.register(modEventBus);
         Bakery.register(modEventBus);
         com.more_recipes.even_more_recipes.culinary.chocolate.ChocolateBliss.register(modEventBus);
+        com.more_recipes.even_more_recipes.culinary.frozen.Refreshed.register(modEventBus);
         Spices.register(modEventBus);
         Pantry.register(modEventBus);
         Culinary2.register(modEventBus);
@@ -76,6 +80,7 @@ public final class Culinary {
         Larder.registerCapabilities(event);
         Mithai.registerCapabilities(event);
         Chocolate.registerCapabilities(event);
+        Frozen.registerCapabilities(event);
         Drinks.registerCapabilities(event);
         Bakery.registerCapabilities(event);
         CulinaryTwins.registerCapabilities(event);
@@ -91,6 +96,7 @@ public final class Culinary {
         items.addAll(Larder.tabItems());
         items.addAll(Mithai.tabItems());
         items.addAll(Chocolate.tabItems());
+        items.addAll(Frozen.tabItems());
         items.addAll(Drinks.tabItems());
         items.addAll(Bakery.tabItems());
         items.addAll(CulinaryTwins.tabItems());
