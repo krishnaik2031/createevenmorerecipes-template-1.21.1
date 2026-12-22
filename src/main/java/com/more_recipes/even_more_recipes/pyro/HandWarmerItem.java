@@ -74,6 +74,12 @@ public class HandWarmerItem extends Item {
         setWarmth(stack, warmth - INTERVAL);
     }
 
+    /** The charge changes every second: without this a held warmer would bob each time. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !newStack.is(oldStack.getItem());
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack) {
         return warmth(stack) > 0;

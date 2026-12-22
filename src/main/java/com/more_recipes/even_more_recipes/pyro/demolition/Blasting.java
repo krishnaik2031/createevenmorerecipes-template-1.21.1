@@ -15,6 +15,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -48,15 +50,33 @@ public final class Blasting {
         List<BlockPos> found = new ArrayList<>();
         if (max.getX() - min.getX() > MAX_SCAN || max.getY() - min.getY() > MAX_SCAN || max.getZ() - min.getZ() > MAX_SCAN)
             return found;
+        int x0 = min.getX() - BLANKET_RADIUS, x1 = max.getX() + BLANKET_RADIUS, z0 = min.getZ() - BLANKET_RADIUS,
+            z1 = max.getZ() + BLANKET_RADIUS;
+        int y0 = Math.max(min.getY() - BLANKET_RADIUS, level.getMinBuildHeight()),
+            y1 = Math.min(max.getY() + BLANKET_RADIUS, level.getMaxBuildHeight() - 1);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (int x = min.getX() - BLANKET_RADIUS; x <= max.getX() + BLANKET_RADIUS; x++)
-            for (int z = min.getZ() - BLANKET_RADIUS; z <= max.getZ() + BLANKET_RADIUS; z++)
-                for (int y = min.getY() - BLANKET_RADIUS; y <= max.getY() + BLANKET_RADIUS; y++) {
-                    cursor.set(x, y, z);
-                    if (level.isLoaded(cursor) && level.getBlockState(cursor).getBlock() instanceof BlastBlanketBlock)
-                        found.add(cursor.immutable());
+        // Every explosion in the world asks this, so whole 16x16x16 sections without a blanket are skipped by their palette.
+        for (int cx = x0 >> 4; cx <= x1 >> 4; cx++)
+            for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+                if (!level.isLoaded(cursor.set(cx << 4, y0, cz << 4)))
+                    continue;
+                LevelChunk chunk = level.getChunk(cx, cz);
+                for (int sy = y0 >> 4; sy <= y1 >> 4; sy++) {
+                    LevelChunkSection section = chunk.getSection(chunk.getSectionIndexFromSectionY(sy));
+                    if (section.hasOnlyAir() || !section.maybeHas(Blasting::isBlanket))
+                        continue;
+                    for (int x = Math.max(x0, cx << 4); x <= Math.min(x1, (cx << 4) + 15); x++)
+                        for (int z = Math.max(z0, cz << 4); z <= Math.min(z1, (cz << 4) + 15); z++)
+                            for (int y = Math.max(y0, sy << 4); y <= Math.min(y1, (sy << 4) + 15); y++)
+                                if (isBlanket(section.getBlockState(x & 15, y & 15, z & 15)))
+                                    found.add(new BlockPos(x, y, z));
                 }
+            }
         return found;
+    }
+
+    private static boolean isBlanket(BlockState state) {
+        return state.getBlock() instanceof BlastBlanketBlock;
     }
 
     /** True when one of {@code blankets} protects {@code pos}. */

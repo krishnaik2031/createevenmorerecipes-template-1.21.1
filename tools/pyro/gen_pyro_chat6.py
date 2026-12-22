@@ -221,7 +221,7 @@ def lang():
     L[G + "charge"] = "Charge: %s (%s%%)"
     L[G + "charging"] = "Charging: +%s per tick"
     L[G + "vent_source"] = "From %s, %s conduits"
-    L[G + "vent_no_source"] = "No heater under the conduit line"
+    L[G + "vent_no_source"] = "No heater serves this vent"
     L[G + "vent_cooled"] = "Seething cools to Kindled past %s conduits"
     for k, v in {"powered": "Put out by redstone", "no_fuel": "No fuel", "heated": "Heating (Heated)", "superheated": "Superheating",
                  "needs_oil": "Superheated needed: use an Oil Burner", "boiler": "Heating a boiler", "blocked": "Blocked: needs Ultra heat",
@@ -248,8 +248,8 @@ def lang():
                              "Seething cools to Kindled past %d conduits; Ultra never passes." % (MAX_CONDUITS, SEETHING_REACH))
     L[I + "heat_vent"] = ("Sits on the last Heat Conduit and shows the heat of the nearest heater on the line (checked every %d ticks). A Basin, "
                           "boiler, Stirling Engine or Storage Heater on it uses that heat, and a heater that burns on demand (Coke Firebox, Lava "
-                          "Heater, Pyro burners) burns only while the work on the vent needs it. One heater per vent: a second heater on the same "
-                          "line gets no demand." % VENT_CHECK)
+                          "Heater, Pyro burners) burns only while the work on the vent needs it. One heater per vent and one vent per heater: "
+                          "a heater serves only the vent nearest to it." % VENT_CHECK)
     L[I + "storage_heater"] = ("Set it on a heater: it stores Kindled heat, 1 tick per tick from a Kindled heater, %d from a Seething one, up to %d s "
                                "(40 min), and a heater that burns on demand burns while it charges. On top it gives Kindled heat (Heated) while it "
                                "holds charge, spending 1 tick per tick only while the Basin, boiler or machine there works. Never Seething, never "

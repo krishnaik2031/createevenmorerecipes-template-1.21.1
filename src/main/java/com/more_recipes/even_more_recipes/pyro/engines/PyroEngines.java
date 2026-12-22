@@ -78,7 +78,8 @@ public final class PyroEngines {
 
     public static final DeferredBlock<ThrottleValveBlock> THROTTLE_VALVE = CreateEvenMoreRecipes.BLOCKS.registerBlock("throttle_valve",
         ThrottleValveBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 5f).sound(SoundType.METAL)
-            .requiresCorrectToolForDrops().noOcclusion());
+            // Not a conductor: the signal that sets the valve must not reach the engine behind it and switch it off.
+            .requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((s, l, p) -> false));
     public static final DeferredItem<BlockItem> THROTTLE_VALVE_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(THROTTLE_VALVE);
 
     private PyroEngines() {}

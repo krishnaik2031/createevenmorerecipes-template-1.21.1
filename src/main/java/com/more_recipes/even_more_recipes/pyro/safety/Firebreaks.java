@@ -29,6 +29,8 @@ public final class Firebreaks {
     }
 
     public static void remove(Level level, BlockPos pos) {
+        if (level.isClientSide)
+            return; // the map belongs to the server thread
         LongOpenHashSet set = BREAKS.get(level);
         if (set != null)
             set.remove(pos.asLong());
