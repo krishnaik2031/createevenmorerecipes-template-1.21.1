@@ -49,6 +49,8 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     private long waitUntil;
     /** Game time the held trolley arrived (0 = unknown). */
     private long arrivedAt;
+    /** Set by a Return Stamp: a loaded trolley leaving here comes back once it is emptied. */
+    private boolean returns;
     /** Client: what the goggles show. */
     private boolean clientHolds;
     private int clientCount;
@@ -331,7 +333,8 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     protected void dispatch() {
         if (!mayDepart())
             return;
-        if (launchTrolley(held, destination -> true)) {
+        ItemStack leaving = stampOrReturn();
+        if (launchTrolley(leaving, destination -> true) || leaving != held && launchTrolley(held, destination -> true)) {
             held = ItemStack.EMPTY;
             condition = StopConditions.NONE;
             idle = 0;
@@ -339,6 +342,39 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         } else {
             cooldown = RETRY;
         }
+    }
+
+    // ---- Return Stamp -------------------------------------------------------------------------------------------
+
+    public boolean returnsTrolleys() {
+        return returns;
+    }
+
+    /** Toggles the Return Stamp; returns the new state. */
+    boolean toggleReturns() {
+        returns = !returns;
+        notifyChange();
+        return returns;
+    }
+
+    /**
+     * The trolley as it leaves: stamped with this station when a stamped Load station sends it loaded, and sent back to
+     * its stamp once it leaves a station empty (a trolley with its own Route Card is left alone).
+     */
+    private ItemStack stampOrReturn() {
+        boolean empty = TrolleyItem.isEmpty(held);
+        if (returns && mode() == StationMode.LOAD && !empty) {
+            ItemStack stamped = held.copy();
+            stamped.set(Trolleys.RETURN, worldPosition);
+            return stamped;
+        }
+        BlockPos home = held.get(Trolleys.RETURN);
+        if (home == null || !empty || Routes.routed(held) || home.equals(worldPosition))
+            return held;
+        ItemStack back = held.copy();
+        back.remove(Trolleys.RETURN);
+        Routes.set(back, RouteData.single(new RouteData.Stop(home, "block.createevenmorerecipes.loading_station", "")));
+        return back;
     }
 
     // ---- Saving and goggles -------------------------------------------------------------------------------------
@@ -364,6 +400,8 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         if (!clientPacket && arrivedAt > 0)
             tag.putLong("ArrivedAt", arrivedAt);
         tag.putLong("Moved", moved);
+        if (returns)
+            tag.putBoolean("Returns", true);
         if (!held.isEmpty())
             tag.put("Held", held.save(registries));
         if (condition != StopConditions.NONE) {
@@ -380,6 +418,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         super.read(tag, registries, clientPacket);
         arrivedAt = tag.getLong("ArrivedAt");
         moved = tag.getLong("Moved");
+        returns = tag.getBoolean("Returns");
         held = tag.contains("Held") ? ItemStack.parseOptional(registries, tag.getCompound("Held")) : ItemStack.EMPTY;
         condition = held.isEmpty() ? StopConditions.NONE : tag.getInt("Cond");
         conditionSeconds = tag.getInt("CondSeconds");
@@ -401,6 +440,9 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
                 StopConditions.describe(new RouteData.Stop(worldPosition, "", "", condition, conditionSeconds)))).withStyle(ChatFormatting.YELLOW));
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.station.moved",
             moved)).withStyle(ChatFormatting.GRAY));
+        if (returns)
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.return.stamped"))
+                .withStyle(ChatFormatting.GOLD));
         return true;
     }
 }

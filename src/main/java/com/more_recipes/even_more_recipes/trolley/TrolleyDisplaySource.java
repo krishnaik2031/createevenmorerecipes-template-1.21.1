@@ -49,6 +49,10 @@ public class TrolleyDisplaySource extends DisplaySource {
         }
         if (context.getSourceBlockEntity() instanceof FreightBoardBlockEntity board)
             return board.displayLines(Math.max(1, stats.maxRows()));
+        if (context.getSourceBlockEntity() instanceof CrossDockBlockEntity cross)
+            return List.of(Component.translatable("createevenmorerecipes.trolley.cross.split", cross.split()));
+        if (context.getSourceBlockEntity() instanceof ShortageAlarmBlockEntity alarm)
+            return List.of(Component.translatable("createevenmorerecipes.trolley.shortage.count", alarm.missing()));
         if (context.getSourceBlockEntity() instanceof FreightRequesterBlockEntity requester)
             return List.of(Component.translatable("createevenmorerecipes.trolley.requester.orders", requester.orders()));
         if (context.getSourceBlockEntity() instanceof DispatchControllerBlockEntity controller)

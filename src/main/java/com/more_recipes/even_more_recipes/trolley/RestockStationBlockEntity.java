@@ -37,6 +37,11 @@ public class RestockStationBlockEntity extends OrderStationBlockEntity {
         super(type, pos, state);
     }
 
+    /** Forgets the stock of the last check (the order lines changed). */
+    protected void resetStock() {
+        lastStock.clear();
+    }
+
     @Override
     public void setTicket(ItemStack stack) {
         lastStock.clear();
