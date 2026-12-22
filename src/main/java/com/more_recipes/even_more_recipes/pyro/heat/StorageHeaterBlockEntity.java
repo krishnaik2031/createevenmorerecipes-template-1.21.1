@@ -92,6 +92,7 @@ public class StorageHeaterBlockEntity extends SmartBlockEntity implements IHaveG
         }
 
         int before = charge;
+        int signal = analog();
         if (charge < CAPACITY && chargeRate > 0)
             charge = Math.min(CAPACITY, charge + chargeRate);
         boolean out = !powered && charge > 0;
@@ -100,7 +101,10 @@ public class StorageHeaterBlockEntity extends SmartBlockEntity implements IHaveG
         setHeat(!powered && charge > 0 ? HeatLevel.KINDLED : HeatLevel.NONE);
 
         if (charge != before) {
-            setChanged();
+            if (analog() != signal)
+                setChanged();
+            else
+                level.blockEntityChanged(worldPosition); // save only, no comparator update every tick
             if (syncCooldown-- <= 0) {
                 syncCooldown = SYNC_INTERVAL - 1;
                 changed = true;

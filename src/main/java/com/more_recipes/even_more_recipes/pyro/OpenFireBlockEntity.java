@@ -57,6 +57,8 @@ public class OpenFireBlockEntity extends BlockEntity implements AshSource, IHave
     private final FlueDraft.Burner flue = new FlueDraft.Burner();
     private int burnTime;
     private int burned;
+    /** The fuel burning now: its ash and soot rates count, not those of what waits in the slot. */
+    private ItemStack burning = ItemStack.EMPTY;
 
     public OpenFireBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -122,6 +124,7 @@ public class OpenFireBlockEntity extends BlockEntity implements AshSource, IHave
                 return;
             }
             burnTime = burn;
+            burning = stack.copyWithCount(1);
             fuel.setStackInSlot(0, stack.copyWithCount(stack.getCount() - 1));
             setChanged();
         }
@@ -155,14 +158,12 @@ public class OpenFireBlockEntity extends BlockEntity implements AshSource, IHave
 
     @Override
     public float ashRate() {
-        ItemStack stack = fuel.getStackInSlot(0);
-        return stack.isEmpty() ? PyroFuels.DEFAULT_ASH : PyroFuels.ashRate(stack);
+        return burning.isEmpty() ? PyroFuels.DEFAULT_ASH : PyroFuels.ashRate(burning);
     }
 
     @Override
     public float sootRate() {
-        ItemStack stack = fuel.getStackInSlot(0);
-        return stack.isEmpty() ? PyroFuels.DEFAULT_SOOT : PyroFuels.sootRate(stack);
+        return burning.isEmpty() ? PyroFuels.DEFAULT_SOOT : PyroFuels.sootRate(burning);
     }
 
     public void sync() {
@@ -177,6 +178,8 @@ public class OpenFireBlockEntity extends BlockEntity implements AshSource, IHave
         tag.put("Fuel", fuel.serializeNBT(registries));
         tag.putInt("BurnTime", burnTime);
         tag.putInt("Burned", burned);
+        if (!burning.isEmpty())
+            tag.put("Burning", burning.save(registries));
     }
 
     @Override
@@ -185,6 +188,7 @@ public class OpenFireBlockEntity extends BlockEntity implements AshSource, IHave
         fuel.deserializeNBT(registries, tag.getCompound("Fuel"));
         burnTime = tag.getInt("BurnTime");
         burned = tag.getInt("Burned");
+        burning = tag.contains("Burning") ? ItemStack.parseOptional(registries, tag.getCompound("Burning")) : ItemStack.EMPTY;
     }
 
     @Override
