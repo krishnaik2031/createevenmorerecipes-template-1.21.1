@@ -43,6 +43,8 @@ public final class FluidOilScenes {
         helper.forComponents(id("seismic_surveyor"), id("seismic_charge"), id("wellhead"), id("pumpjack"),
                 id("steel_pumpjack"), id("mud_pump"))
             .addStoryBoard("fluids/oil_deposits", FluidOilScenes::oilDeposits, FLUIDS);
+        helper.forComponents(id("rotary_table"), id("derrick_mast"), id("shale_shaker"), id("wellhead"))
+            .addStoryBoard("fluids/drilling_rig", FluidOilScenes::drillingRig, FLUIDS);
     }
 
     public static void oilDeposits(SceneBuilder builder, SceneBuildingUtil util) {
@@ -155,6 +157,63 @@ public final class FluidOilScenes {
             .pointAt(util.vector().topOf(wellPos))
             .text("A deposit is finite, 50 to 500 buckets. When it runs dry a well only trickles, a tenth of the rate, but never stops. Only one Wellhead works each chunk: a second one reports that another well drains it.");
         scene.idle(160);
+        scene.markAsFinished();
+    }
+
+    public static void drillingRig(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluids/drilling_rig", "Drilling a Deeper Well");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos wellPos = util.grid().at(3, 1, 3);
+        BlockPos tablePos = util.grid().at(3, 2, 3);
+        BlockPos shakerPos = util.grid().at(6, 1, 3);
+        Selection base = util.select().position(wellPos).add(util.select().fromTo(1, 1, 3, 2, 1, 3));
+        Selection tableRig = util.select().fromTo(1, 2, 3, 3, 2, 3);
+        Selection masts = util.select().fromTo(3, 3, 3, 3, 5, 3);
+        Selection shaker = util.select().fromTo(6, 1, 3, 6, 2, 3);
+
+        scene.idle(5);
+        scene.world().showSection(base, Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(tableRig, Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(tablePos))
+            .text("A Rotary Table sits on a Wellhead, where the Pumpjack would go. It drills down towards the oil under this chunk.");
+        scene.idle(130);
+        scene.world().showSection(masts, Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(util.grid().at(3, 4, 3)))
+            .text("It needs three Derrick Masts stacked above it, at least 32 RPM, a Drill Bit, Drill Pipe and Drilling Mud.");
+        scene.idle(130);
+        scene.world().setKineticSpeed(tableRig, 64);
+        scene.effects().rotationSpeedIndicator(util.grid().at(2, 2, 3));
+        scene.idle(10);
+        scene.overlay().showText(150)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().topOf(tablePos))
+            .text("At 64 RPM it drills a metre a second. Each metre wears the bit and turns 25 mB of mud into Spent Mud; each pipe lasts 5 metres. When the well is finished, put a Pumpjack back: it pumps faster, gets more oil, and can reach a deep reservoir.");
+        scene.idle(160);
+        scene.world().showSection(shaker, Direction.WEST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(shaker, 32);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().topOf(shakerPos))
+            .text("A Shale Shaker screens Spent Mud back into Drilling Mud and leaves Drill Cuttings, which wash into gravel and sand.");
+        scene.idle(140);
         scene.markAsFinished();
     }
 }
