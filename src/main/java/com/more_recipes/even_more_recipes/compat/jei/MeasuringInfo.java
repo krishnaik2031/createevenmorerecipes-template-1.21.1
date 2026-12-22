@@ -1,0 +1,21 @@
+package com.more_recipes.even_more_recipes.compat.jei;
+
+import com.more_recipes.even_more_recipes.measuring.Measuring;
+
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+/** JEI information pages of the kinetic instruments ({@code tools/measuring/gen_measuring.py} writes the text). */
+final class MeasuringInfo {
+
+    private static final String KEY = "createevenmorerecipes.jei.info.measuring.";
+
+    static void register(IRecipeRegistration registration) {
+        for (var instrument : Measuring.all())
+            registration.addItemStackInfo(new ItemStack(instrument.item().get()),
+                Component.translatable(KEY + instrument.item().getId().getPath()));
+    }
+
+    private MeasuringInfo() {}
+}

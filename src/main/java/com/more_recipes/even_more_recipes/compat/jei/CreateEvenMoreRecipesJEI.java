@@ -282,6 +282,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         QuartzJEI.registerRecipes(registration);
         GemworksJEI.registerRecipes(registration);
         KineticInfo.register(registration);
+        MeasuringInfo.register(registration);
         // Steel Drill: how to give it Fortune or Silk Touch (a special crafting recipe JEI can't show)
         registration.addIngredientInfo(new ItemStack(SteelActors.STEEL_DRILL_ITEM.get()), VanillaTypes.ITEM_STACK,
             Component.translatable("info.createevenmorerecipes.steel_drill"));
