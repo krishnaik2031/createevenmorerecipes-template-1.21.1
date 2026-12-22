@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.travel;
 
+import com.more_recipes.even_more_recipes.travel.rail.Rails;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.ITEMS;
@@ -77,6 +78,7 @@ public final class Travel {
         modEventBus.addListener(RiderPackets::register);
         Ziplines.init(modEventBus);
         Ropeways.init(modEventBus);
+        Rails.init();
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -91,6 +93,7 @@ public final class Travel {
             List.of(TROLLEY_SEAT, EXPRESS_SEAT, TITANIUM_SEAT, BOARDING_STATION_ITEM, CALL_BUTTON_ITEM));
         items.addAll(Ziplines.tabItems());
         items.addAll(Ropeways.tabItems());
+        items.addAll(Rails.tabItems());
         return items;
     }
 }

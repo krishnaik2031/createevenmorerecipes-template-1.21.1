@@ -40,3 +40,20 @@
 - The loop hangs 0.75 blocks either side of the cable; cars pass through terrain (no collision check, unlike ziplines).
 - Recipes `recipe/crafting/travel/`; advancements `kinetic/ropeways`, `kinetic/express_ropeway`.
 - **Tested** with a temporary game test (deleted): cargo to a chest at the far end, then a car ride with a pig to the far tower. The test had to force-load the line's chunks (a pig loads none). Not tested: queued boarding by a player, several riders, the return leg, models, textures and renderers (never seen in a client), Sable.
+
+## Minecart lines (chat 4)
+
+`travel/rail/`, registered by `Rails` (items in the Fast Travel tab and JEI via `Travel.tabItems`). Assets, recipes,
+advancements and lang: `tools/travel/gen_travel_chat4.py`.
+
+- **Speed rails** (`SpeedRailBlock` extends vanilla `PoweredRailBlock`): the cap is `getRailMaxSpeed` (NeoForge takes
+  `min(rail, cart cap 1.2)`; no mixin). Steel 0.8 blocks/tick + 0.04 extra boost, Titanium 1.2 + 0.1; halved in water.
+  Recipes use the gated ingot tags; Titanium also a Thermal Mechanism.
+- **`StraightRailBlock`** (base of the other four): straight shapes only, reads redstone itself, never boosts, brakes or ejects
+  (a `PoweredRailBlock` with `isPoweredRail=false` is an Activator Rail and would eject riders when powered).
+- **Timed Station Rail:** holds carts with a passenger 2/5/10/20 s (R-Click cycles), then sends them on at 0.4; powered or
+  empty carts pass. Visit state is in the cart's persistent data `cemr_station`.
+- **Brake Rail:** caps speed at 0.15; powered = off.
+- **Cart Dispenser Rail:** rising redstone edge spawns one vanilla cart taken from an inventory below or beside it.
+- **Cart Catcher Rail:** stores the cart item in an adjacent inventory and ejects the rider; loaded carts or no room = held;
+  powered = pass.

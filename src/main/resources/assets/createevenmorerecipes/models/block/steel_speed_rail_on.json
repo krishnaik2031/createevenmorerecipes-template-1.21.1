@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/rail_flat",
+  "textures": {
+    "rail": "createevenmorerecipes:block/steel_speed_rail_on"
+  }
+}
