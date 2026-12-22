@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemBlock;
+import com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene;
 import com.more_recipes.even_more_recipes.gasworks.isomeriser.IsomerisationUnitBlockEntity;
 import com.more_recipes.even_more_recipes.gasworks.carbonblack.CarbonBlackFurnaceBlockEntity;
 import com.more_recipes.even_more_recipes.gasworks.dehydrator.GasDehydratorBlockEntity;
@@ -104,7 +105,9 @@ public final class Gasworks {
     }
 
     /** Mod constructor: loading the class registers everything. */
-    public static void init() {}
+    public static void init() {
+        Acetylene.init();
+    }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: the boosters' stress (8, 16 and 32 SU per RPM). */
     public static void commonSetup() {
@@ -112,9 +115,11 @@ public final class Gasworks {
         BlockStressValues.IMPACTS.register(STEEL_BOOSTER.get(), () -> 16d);
         BlockStressValues.IMPACTS.register(TITANIUM_BOOSTER.get(), () -> 32d);
         GasFuels.register();
+        Acetylene.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        Acetylene.registerCapabilities(event);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, DEHYDRATOR_BE.get(), (be, side) -> be.core().fluidHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, DEHYDRATOR_BE.get(), (be, side) -> be.core().itemHandler);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ISOMERISER_BE.get(), (be, side) -> be.core().fluidHandler);
@@ -126,9 +131,11 @@ public final class Gasworks {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(BRONZE_BOOSTER_ITEM.toStack(), STEEL_BOOSTER_ITEM.toStack(), TITANIUM_BOOSTER_ITEM.toStack(),
+        java.util.List<ItemStack> out = new java.util.ArrayList<>(List.of(BRONZE_BOOSTER_ITEM.toStack(), STEEL_BOOSTER_ITEM.toStack(), TITANIUM_BOOSTER_ITEM.toStack(),
             DEHYDRATOR_ITEM.toStack(),
             ISOMERISER_ITEM.toStack(), CARBON_FURNACE_ITEM.toStack(),
-            STOVE_ITEM.toStack(), CANNER_ITEM.toStack(), SPRAY_CAN.toStack());
+            STOVE_ITEM.toStack(), CANNER_ITEM.toStack(), SPRAY_CAN.toStack()));
+        out.addAll(Acetylene.tabItems());
+        return out;
     }
 }
