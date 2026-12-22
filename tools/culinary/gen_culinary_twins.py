@@ -42,6 +42,8 @@ TWINS = {
     "decorating_station": "bronze", "pastry_sheeter": "bronze", "glazing_rack": "bronze", "sourdough_crock": "bronze",
     "cooling_rack": "bronze", "chocolate_fountain": "bronze",
     "syrup_vat": "steel",
+    # Dessert Expansion chat 1: bean to bar
+    "cocoa_conche": "bronze", "tempering_table": "steel", "chocolate_moulder": "bronze",
 }
 COLD = {"ice_cream_churn"}
 FACES = ("front", "side", "top")

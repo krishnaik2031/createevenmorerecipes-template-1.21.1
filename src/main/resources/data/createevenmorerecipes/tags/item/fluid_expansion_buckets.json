@@ -299,6 +299,10 @@
     "createevenmorerecipes:olive_oil_bucket",
     "createevenmorerecipes:sesame_oil_bucket",
     "createevenmorerecipes:bone_stock_bucket",
-    "createevenmorerecipes:gulab_syrup_bucket"
+    "createevenmorerecipes:gulab_syrup_bucket",
+    "createevenmorerecipes:tempered_dark_chocolate_bucket",
+    "createevenmorerecipes:tempered_milk_chocolate_bucket",
+    "createevenmorerecipes:tempered_white_chocolate_bucket",
+    "createevenmorerecipes:tempered_ruby_chocolate_bucket"
   ]
 }
