@@ -39,6 +39,11 @@ public class FluidStationBlockEntity extends LoadingStationBlockEntity {
 
     private FilteringBehaviour filtering;
 
+    /** Millibuckets this station moves per working round (the Fluid Dock moves more). */
+    protected int perRound() {
+        return PER_ROUND;
+    }
+
     public FluidStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
@@ -116,7 +121,7 @@ public class FluidStationBlockEntity extends LoadingStationBlockEntity {
         if (mode() == StationMode.LOAD) {
             if (!TrolleyItem.isEmpty(stack))
                 return 0;
-            FluidStack probe = tank.drain(PER_ROUND, FluidAction.SIMULATE);
+            FluidStack probe = tank.drain(perRound(), FluidAction.SIMULATE);
             return !probe.isEmpty() && TankerTrolleyItem.canTake(stack, probe) ? 1 : 0;
         }
         FluidStack fluid = TankerTrolleyItem.fluid(stack);
@@ -140,7 +145,7 @@ public class FluidStationBlockEntity extends LoadingStationBlockEntity {
 
     private void workLoad(IFluidHandler tank) {
         int moved = 0;
-        FluidStack probe = tank.drain(PER_ROUND, FluidAction.SIMULATE);
+        FluidStack probe = tank.drain(perRound(), FluidAction.SIMULATE);
         if (!probe.isEmpty() && TankerTrolleyItem.canTake(held, probe)) {
             int fits = TankerTrolleyItem.fill(held, probe, true);
             if (fits > 0) {
@@ -166,7 +171,7 @@ public class FluidStationBlockEntity extends LoadingStationBlockEntity {
 
     private void workUnload(IFluidHandler tank) {
         int moved = 0;
-        FluidStack fluid = TankerTrolleyItem.drain(held, PER_ROUND, true);
+        FluidStack fluid = TankerTrolleyItem.drain(held, perRound(), true);
         if (!fluid.isEmpty() && unloadAllowed(held, ItemStack.EMPTY)) {
             int taken = tank.fill(fluid, FluidAction.EXECUTE);
             if (taken > 0) {

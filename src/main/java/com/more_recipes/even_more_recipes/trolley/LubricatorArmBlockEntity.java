@@ -58,6 +58,7 @@ public class LubricatorArmBlockEntity extends RailPartBlockEntity implements IHa
 
     @Override
     protected void onEnter(TubeItem item) {
+        super.onEnter(item);
         if (getBlockState().getValue(RailPartBlock.POWERED) || !(item.stack.getItem() instanceof TrolleyItem))
             return;
         FluidStack held = fluid();

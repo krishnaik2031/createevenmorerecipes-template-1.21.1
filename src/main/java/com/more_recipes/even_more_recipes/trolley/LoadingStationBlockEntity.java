@@ -262,9 +262,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     private void workLoad(IItemHandler inventory) {
-        int stacks = 0;
-        while (stacks < stacksPerRound() && loadOneStack(inventory))
-            stacks++;
+        int stacks = loadStacks(inventory);
         if (stacks > 0) {
             idle = 0;
             moved += stacks;
@@ -278,9 +276,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     private void workUnload(IItemHandler inventory) {
-        int stacks = 0;
-        while (stacks < stacksPerRound() && unloadOneStack(inventory))
-            stacks++;
+        int stacks = unloadStacks(inventory);
         if (stacks > 0) {
             idle = 0;
             moved += stacks;
@@ -289,6 +285,22 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
         }
         if (!anyUnloadable(held))
             dispatch();
+    }
+
+    /** One round of loading: up to {@link #stacksPerRound} stacks; returns how many moved (a Vault Dock does it in one pass). */
+    protected int loadStacks(IItemHandler inventory) {
+        int stacks = 0;
+        while (stacks < stacksPerRound() && loadOneStack(inventory))
+            stacks++;
+        return stacks;
+    }
+
+    /** One round of unloading, like {@link #loadStacks}. */
+    protected int unloadStacks(IItemHandler inventory) {
+        int stacks = 0;
+        while (stacks < stacksPerRound() && unloadOneStack(inventory))
+            stacks++;
+        return stacks;
     }
 
     /** Moves one stack from the inventory into the held trolley; true if anything moved. */
