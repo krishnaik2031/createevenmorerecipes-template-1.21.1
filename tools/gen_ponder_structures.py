@@ -558,7 +558,19 @@ def pressure_forge():
     return s
 
 
-STRUCTURES = [engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
+def measuring_instrument():
+    """The shared stage of the kinetic instrument scenes (measuring/ponder): a shaft line and a lamp beside it."""
+    s = Structure("measuring/instrument", 5, 2, 5)
+    motor(s, 4, 1, 2, "west")
+    shaft(s, 3, 1, 2)
+    s.put(2, 1, 2, ours("tachometer"), axis="x", lit=False)
+    shaft(s, 1, 1, 2)
+    shaft(s, 0, 1, 2)
+    s.put(2, 1, 1, "minecraft:redstone_lamp", lit=False)
+    return s
+
+
+STRUCTURES = [measuring_instrument, engine, treadwheel, sails, gearbox, governor, breaker, accumulator, spring, lubricator, monitor, heater,
               bearings, drills, harvester, plough, casing, wireless, steel_piston, steel_pulley, steel_gantry,
               goggles, saws, steel_crucible, distillation_column, hardened_steel, salvager, pressure_forge]
 

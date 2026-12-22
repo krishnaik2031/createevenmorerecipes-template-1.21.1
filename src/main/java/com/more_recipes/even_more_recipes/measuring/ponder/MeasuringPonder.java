@@ -1,0 +1,40 @@
+package com.more_recipes.even_more_recipes.measuring.ponder;
+
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.measuring.ponder.scenes.MeasuringScenes;
+import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
+
+import net.createmod.ponder.api.registration.PonderPlugin;
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
+import net.createmod.ponder.foundation.PonderIndex;
+import net.minecraft.resources.ResourceLocation;
+
+/** Ponder of the kinetic instruments: all scenes share one structure, a shaft line with a lamp beside it. Client only. */
+public final class MeasuringPonder implements PonderPlugin {
+
+    private static final String STRUCTURE = "measuring/instrument";
+
+    public static void register() {
+        PonderIndex.addPlugin(new MeasuringPonder());
+    }
+
+    @Override
+    public String getModId() {
+        return CreateEvenMoreRecipes.MODID;
+    }
+
+    @Override
+    public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        helper.addStoryBoard(id("tachometer"), STRUCTURE, MeasuringScenes::tachometer, AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.addStoryBoard(id("speed_switch"), STRUCTURE, MeasuringScenes::speedSwitch, AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.addStoryBoard(id("stress_switch"), STRUCTURE, MeasuringScenes::stressSwitch, AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.addStoryBoard(id("load_meter"), STRUCTURE, MeasuringScenes::loadMeter, AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.addStoryBoard(id("power_meter"), STRUCTURE, MeasuringScenes::powerMeter, AllCreatePonderTags.KINETIC_APPLIANCES);
+        helper.addStoryBoard(id("overstress_alarm"), STRUCTURE, MeasuringScenes::overstressAlarm,
+            AllCreatePonderTags.KINETIC_APPLIANCES);
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, path);
+    }
+}

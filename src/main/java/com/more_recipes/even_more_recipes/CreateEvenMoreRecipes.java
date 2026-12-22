@@ -779,6 +779,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.postal.Postal.register(modEventBus); // Vanilla+ Logistics (Postal)
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
+        com.more_recipes.even_more_recipes.measuring.Measuring.register(modEventBus);
         // Extension / Pressurized Nozzle: loading the class adds the blocks; its particle and Display Source registers
         Nozzles.register(modEventBus);
 
@@ -908,6 +909,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
             com.more_recipes.even_more_recipes.indlog.IndLog.commonSetup(); // Industrial Logistics
             KineticTier.commonSetup();
+            com.more_recipes.even_more_recipes.measuring.Measuring.commonSetup();
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.commonSetup();
             Nozzles.commonSetup();
             // Centrifuge and Compressed Centrifuge stress.
@@ -1183,6 +1185,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.indlog.IndLog.tabItems().forEach(out); // Industrial Logistics
             com.more_recipes.even_more_recipes.postal.Postal.tabItems().forEach(out); // Postal
             KineticTier.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.measuring.Measuring.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(out);
             out.accept(MECHANICAL_GUNSMITH_ITEM);
             out.accept(COMPRESSED_MECHANICAL_GUNSMITH_ITEM);
