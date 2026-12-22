@@ -6,6 +6,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.fluids.steelb.ChemRecipe;
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -96,6 +97,9 @@ public class ChemCategory extends CreateRecipeCategory<ChemRecipe> {
             4, 70, 0xFF808080, false);
         if (kind == ChemRecipe.Kind.PRILLING)
             graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.prilling.height"), 40, 70, 0xFF808080, false);
+        if (recipe.pressure() != PressureLevel.NONE)
+            graphics.drawString(font, Component.translatable("createevenmorerecipes.recipe.pressure",
+                Component.translatable("createevenmorerecipes.pressure." + recipe.pressure().key())), 26, 60, 0xFF2A7FB0, false);
         if (!kind.heat)
             return;
         HeatCondition heat = recipe.heat();

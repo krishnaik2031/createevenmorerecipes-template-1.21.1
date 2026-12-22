@@ -87,6 +87,16 @@
     "createevenmorerecipes:phosphine",
     "createevenmorerecipes:flowing_phosphine",
     "createevenmorerecipes:diborane",
-    "createevenmorerecipes:flowing_diborane"
+    "createevenmorerecipes:flowing_diborane",
+    "createevenmorerecipes:methane",
+    "createevenmorerecipes:flowing_methane",
+    "createevenmorerecipes:ethane",
+    "createevenmorerecipes:flowing_ethane",
+    "createevenmorerecipes:propane",
+    "createevenmorerecipes:flowing_propane",
+    "createevenmorerecipes:butane",
+    "createevenmorerecipes:flowing_butane",
+    "createevenmorerecipes:dry_natural_gas",
+    "createevenmorerecipes:flowing_dry_natural_gas"
   ]
 }

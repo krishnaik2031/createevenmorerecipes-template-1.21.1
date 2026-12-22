@@ -32,6 +32,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeCJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.addCategories(categories);
         SteelBJEI.addCategories(categories);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.GasworksJEI.addCategories(categories);
         BronzeBJEI.addCategories(categories); // F3b
         com.more_recipes.even_more_recipes.compat.jei.fluids.GasJEI.addCategories(categories);
         com.more_recipes.even_more_recipes.compat.jei.fluids.FluidUsesJEI.addCategories(categories);
@@ -63,6 +64,7 @@ final class FluidExpansionJEI {
         com.more_recipes.even_more_recipes.compat.jei.fluids.BronzeAJEI.registerRecipes(registration);
         BronzeBJEI.registerRecipes(registration);
         SteelBJEI.register(registration);
+        com.more_recipes.even_more_recipes.compat.jei.fluids.GasworksJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.OxyBurnerJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.StorageGasJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.GasJEI.register(registration);
