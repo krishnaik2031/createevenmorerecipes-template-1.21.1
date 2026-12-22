@@ -1,6 +1,7 @@
 package com.more_recipes.even_more_recipes.culinary;
 
 import com.more_recipes.even_more_recipes.culinary.custard.Custard;
+import com.more_recipes.even_more_recipes.culinary.worldsweets.WorldSweets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,6 +49,7 @@ public final class Culinary {
         Parlour.init();
         Candy.init();
         Custard.init();
+        WorldSweets.init();
         Drinks.init();
         Bakery.init();
         CulinaryTwins.init();
@@ -66,6 +68,7 @@ public final class Culinary {
         Parlour.commonSetup();
         Candy.commonSetup();
         Custard.commonSetup();
+        WorldSweets.commonSetup();
         Drinks.commonSetup();
         Bakery.commonSetup();
         CulinaryTwins.commonSetup();
@@ -93,6 +96,7 @@ public final class Culinary {
         Parlour.registerCapabilities(event);
         Candy.registerCapabilities(event);
         Custard.registerCapabilities(event);
+        WorldSweets.registerCapabilities(event);
         Drinks.registerCapabilities(event);
         Bakery.registerCapabilities(event);
         CulinaryTwins.registerCapabilities(event);
@@ -112,6 +116,7 @@ public final class Culinary {
         items.addAll(Parlour.tabItems());
         items.addAll(Candy.tabItems());
         items.addAll(Custard.tabItems());
+        items.addAll(WorldSweets.tabItems());
         items.addAll(Drinks.tabItems());
         items.addAll(Bakery.tabItems());
         items.addAll(CulinaryTwins.tabItems());
