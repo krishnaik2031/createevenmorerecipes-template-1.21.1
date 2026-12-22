@@ -255,7 +255,7 @@ public final class FluidOilScenes {
             .placeNearTarget()
             .colored(PonderPalette.OUTPUT)
             .pointAt(util.vector().topOf(injectionPos))
-            .text("Once a deposit is drained, an Injection Well puts up to 30% of it back, once, with Injection Water, Carbon Dioxide or Steam on heavy oil.");
+            .text("Once a deposit is drained, an Injection Well puts up to 30%% of it back, once, with Injection Water, Carbon Dioxide or Steam on heavy oil.");
         scene.idle(170);
         scene.world().showSection(util.select().position(valvePos), Direction.EAST);
         scene.idle(10);

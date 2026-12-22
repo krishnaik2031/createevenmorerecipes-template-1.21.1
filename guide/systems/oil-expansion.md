@@ -53,7 +53,7 @@ Assets, recipes, lang, advancements: `python3 tools/fluids/gen_well_control.py`;
 - **Produced Water Treater / Compressed** (`Kind.WATER_TREATING`): 500 Produced Water + 500 water to 1000 Injection Water + 25
   crude; heated Produced Water alone 1000 to 400 Brine + 50 crude.
 - **Injection Well** (8 SU/RPM, at least 32 RPM, 200 mB/s at 64 RPM, any drilled chunk): puts oil back into a drained deposit
-  (or a drained perforated deep reservoir) up to `OilRecovery.SHARE` = 30% of capacity, once per chunk (attachment
+  (or a drained perforated deep reservoir) up to `OilRecovery.SHARE` = 0.3 of capacity, once per chunk (attachment
   `oil_recovery`, one counter for shallow and one for deep). Oil per mB: water 0.5 (heavy 0.25), CO2 and steam 1. Steam is for
   heavy deposits only; while oil is left it warms the chunk for 40 ticks, and the Pumpjack's heavy factor is then 1.2, not 0.7.
 - **Gas Lift Valve** (beside the Wellhead, 4000 mB Petroleum Gas): pumping x1.35 (inside `COMBINED_CAP` 3.5 for the Pumpjack),

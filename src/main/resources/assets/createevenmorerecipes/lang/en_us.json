@@ -26244,7 +26244,7 @@
   "createevenmorerecipes.ponder.fluids/well_recovery.header": "Separating the Stream and Reviving a Well",
   "createevenmorerecipes.ponder.fluids/well_recovery.text_1": "A drilled well brings up Live Crude. A Three-Phase Separator splits it into Crude Oil, Petroleum Gas and Produced Water.",
   "createevenmorerecipes.ponder.fluids/well_recovery.text_2": "The Produced Water Treater makes Injection Water with fresh water, or Brine over heat.",
-  "createevenmorerecipes.ponder.fluids/well_recovery.text_3": "Once a deposit is drained, an Injection Well puts up to 30% of it back, once, with Injection Water, Carbon Dioxide or Steam on heavy oil.",
+  "createevenmorerecipes.ponder.fluids/well_recovery.text_3": "Once a deposit is drained, an Injection Well puts up to 30%% of it back, once, with Injection Water, Carbon Dioxide or Steam on heavy oil.",
   "createevenmorerecipes.ponder.fluids/well_recovery.text_4": "A Gas Lift Valve beside the Wellhead burns Petroleum Gas to pump 1.35 times faster.",
   "createevenmorerecipes.ponder.fluids/drilling_rig.header": "Drilling a Deeper Well",
   "createevenmorerecipes.ponder.fluids/drilling_rig.text_1": "A Rotary Table sits on a Wellhead, where the Pumpjack would go. It drills down towards the oil under this chunk.",
