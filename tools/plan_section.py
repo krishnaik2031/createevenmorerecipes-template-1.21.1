@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print only what one chat needs from a saved update plan (memory/<plan>-plan.md), not the whole file and its as-built notes.
+"""Print only what one chat needs from a saved update plan (guide/plans/<plan>-plan.md), not the whole file and its as-built notes.
 
     python3 tools/plan_section.py                        list the plans
     python3 tools/plan_section.py <plan> [N]             the plan with other chats cut to a title; N defaults to the first not DONE
@@ -9,21 +9,12 @@ Line numbers are the file's own, so a later Read/Edit can target one chat's entr
 """
 import argparse
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE_CHARS = 70
 ENTRY = re.compile(r"^(\d+)\.\s")
-
-
-def memory_dir():
-    """Claude Code's auto-memory folder of the main checkout (worktrees share it): the path with non-alphanumerics as `-`."""
-    common = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-                            capture_output=True, text=True, check=True).stdout.strip()
-    slug = re.sub(r"[^A-Za-z0-9]", "-", str(Path(common).parent))
-    return Path.home() / ".claude" / "projects" / slug / "memory"
 
 
 def chat_entries(lines):
@@ -63,11 +54,11 @@ def main():
     ap.add_argument("chat", nargs="?", type=int)
     ap.add_argument("--built", nargs="+", default=[])
     args = ap.parse_args()
-    mem = memory_dir()
+    mem = ROOT / "guide" / "plans"
     plans = sorted(p.name[:-len("-plan.md")] for p in mem.glob("*-plan.md"))
     name = (args.plan or "").removesuffix(".md").removesuffix("-plan")
     if name not in plans:
-        sys.exit(f"Plans in {mem}: {', '.join(plans) or 'none'}")
+        sys.exit(f"Plans in guide/plans: {', '.join(plans) or 'none'}")
     path = mem / f"{name}-plan.md"
     lines = path.read_text(encoding="utf-8").splitlines()
     entries = chat_entries(lines)
@@ -81,7 +72,7 @@ def main():
         if n != chat:
             skip.update(range(a, b))
             heads[a] = lines[a] if len(lines[a]) <= TITLE_CHARS else lines[a][:TITLE_CHARS] + " ..."
-    print(f"{path}\nchat {chat or '-: every chat is DONE'}" + (f" (line {entries[chat][0] + 1})" if chat else ""))
+    print(f"{path.relative_to(ROOT)}\nchat {chat or '-: every chat is DONE'}" + (f" (line {entries[chat][0] + 1})" if chat else ""))
     for i, line in enumerate(lines):
         if i in heads:
             print(heads[i])
@@ -90,7 +81,7 @@ def main():
     built = mem / f"{name}-as-built.md"
     if built.exists():
         numbers, text = built_sections(built, args.built)
-        print(f"\nAs-built notes ({built}): chats {', '.join(numbers)}; add `--built N ...` for the ones this chat builds on.")
+        print(f"\nAs-built notes ({built.relative_to(ROOT)}): chats {', '.join(numbers)}; add `--built N ...` for the ones this chat builds on.")
         if text:
             print(text)
 

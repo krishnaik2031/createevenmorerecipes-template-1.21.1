@@ -9,6 +9,8 @@ All work is done in a worktree (CLAUDE.md), so the normal path is: commit on the
 
 **The main checkout is shared by every concurrent chat: never leave it half-merged.** Conflicts, version bumps, `en_us.json` regeneration and every re-check happen in the branch's worktree; `main` only ever receives a conflict-free `--no-ff` merge made by `tools/finish_merge.sh` (step 5), which takes a lock, checks that the branch already contains `main` and aborts instead of resolving. Never run `git merge <branch>` in the main checkout by hand, never resolve conflicts or run checks, `check_boot` or `gradlew` there, and never use `git worktree remove --force` or `branch -D` to get past a failed merge. Optional argument: `--no-merge` (commit and push the branch only, leave `main` alone) or a version number to force. `--no-push` skips the push.
 
+**Cloud session** (`CLAUDE_CODE_REMOTE=true`, see `guide/cloud.md`): there is no worktree and no local `main` checkout. Do steps 2-4 on the session branch (merge `origin/main` instead of `main`), commit, `git push -u origin HEAD`, and open a pull request to `main` of this same repository. Do not run `tools/finish_merge.sh` or push `main` unless the user asks.
+
 ## 1. Orient (one Bash call)
 
 ```bash
@@ -39,7 +41,7 @@ python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; l
 
 - **Guide:** the system's guide in `guide/systems/` (new classes, numbers, recipes, what is NOT done, e.g. "no Ponder"); `guide/generated-files.md` for any new generator output; then `python3 tools/gen_guide_toc.py`. Lang/JEI text that quotes a number must match the code (rule "Hand-copied numbers").
 - **Hand-listed tags:** a new metal, alloy or gem needs the advancement item tags updated (`ore_dusts`, `crystals`, ...); a new gated form/metal pair needs its `gated/` tag file.
-- **Memory** (`~/.claude/projects/<slug>/memory/`, shared by concurrent sessions: re-read right before each edit, replace small spans, re-check `MEMORY.md` afterwards): in the plan file (find the chat's line with `python3 tools/plan_section.py <plan> <N>` and Read only that range, never the whole file) mark the chat `DONE <date>, merged as vX` plus the facts the guide does not hold (verified hooks, deviations, free parts); in the `MEMORY.md` line update the status and the "next" chat. When the last chat of a plan merges: add the update to `finished-updates.md` and move the plan file to `memory/archive/`. Keep index lines under about 200 chars.
+- **Plan** (`guide/plans/`, committed with the work, never in Claude's memory folder, which cloud sessions cannot see): find the chat's line with `python3 tools/plan_section.py <plan> <N>`, Read only that range and mark it `DONE <date>, vX` **on the numbered line itself** (that is what `plan_section.py` reads), plus the facts the guide does not hold (verified hooks, deviations, free parts). When the last chat of a plan is done: add the update to `guide/plans/finished-updates.md` and `git mv` the plan to `guide/plans/archive/`. The repo is public: no personal details or local paths.
 
 ## 5. Commit and merge
 
@@ -61,4 +63,4 @@ python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; l
 
 ## 6. Report (under 12 lines)
 
-Version, jar file name, commit and merge hashes, push result, checks and build run and results, what was NOT verified (visuals, Sable run, Ponder), memory and guide files touched, and the next chat of the plan if there is one (`/chat`) with the model + effort the plan memory suggests for it.
+Version, jar file name, commit and merge hashes, push result, checks and build run and results, what was NOT verified (visuals, Sable run, Ponder), plan and guide files touched, and the next chat of the plan if there is one (`/chat`) with the model + effort the plan file suggests for it.
