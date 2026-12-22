@@ -236,6 +236,10 @@ AUTO = [
     ("compressed_enrober", True),
     ("compressed_gelato_freezer", True), ("compressed_soft_serve_machine", True), ("compressed_cone_iron", False),
     ("compressed_ice_shaver", False),
+    ("compressed_cotton_candy_spinner", False),
+    ("compressed_taffy_puller", False),
+    ("compressed_rock_candy_crystallizer", True),
+    ("compressed_jawbreaker_drum", False),
     # Fluid Expansion IV chat 5 (SupercompressedMachines4b): the Compressed gas beds. 24x the plain flow (3x the Compressed one), 4x the Compressed tanks; no stress
     ("compressed_air_prepurifier", "does up to _24_ batches a second (3x the Compressed bed): _2400 mB_ of Compressed Air into _2040 mB_ "
      "of Dry Air and _120 mB_ of Carbon Dioxide, and holds _4x_ the fluid (128,000 mB tanks)", False),
