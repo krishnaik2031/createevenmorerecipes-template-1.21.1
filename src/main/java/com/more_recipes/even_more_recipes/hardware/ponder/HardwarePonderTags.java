@@ -26,7 +26,7 @@ public final class HardwarePonderTags {
         "nail_gun", "rivet_gun", "bolt_driver",
         "plate_die", "frame_die", "shell_die", "rail_die",
         "iron_hob", "bronze_hob", "steel_hob", "blazesteel_hob",
-        "string_mesh", "netting_mesh", "iron_mesh", "bronze_mesh", "steel_mesh", "blazesteel_mesh",
+        "string_mesh", "netting_mesh", "iron_mesh", "bronze_mesh", "steel_mesh", "blazesteel_mesh", "titanium_mesh", "cryosteel_mesh", "coarse_mesh", "fine_mesh", "magnetic_mesh", "silk_mesh",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
