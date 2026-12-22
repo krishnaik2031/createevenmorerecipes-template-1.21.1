@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryChocolatier;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
+import com.more_recipes.even_more_recipes.culinary.frozen.Frozen;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.mithai.Mithai;
 import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
@@ -64,6 +65,11 @@ public enum Station {
     CHOCOLATE_FOUNTAIN("chocolate_fountain", false, 2, MachineLayout.items(4, 3).withInputTank(2000), () -> BakeryChocolatier.DIPPING, MapColor.COLOR_BROWN),
     // Dessert Expansion chat 2: the Enrober coats one item in tempered chocolate
     ENROBER("enrober", false, 2, MachineLayout.items(2, 3).withInputTank(2000), () -> Chocolate.ENROBING, MapColor.COLOR_BROWN),
+    // Dessert Expansion chat 3, the frozen parlour: all but the heated Cone Iron need a Cold Plate
+    GELATO_FREEZER("gelato_freezer", false, 4, MachineLayout.items(3, 3).withInputTank(2000), () -> Frozen.GELATO, MapColor.SNOW),
+    SOFT_SERVE_MACHINE("soft_serve_machine", false, 3, MachineLayout.items(3, 3).withInputTank(2000), () -> Frozen.SOFT_SERVE, MapColor.COLOR_PINK),
+    CONE_IRON("cone_iron", true, 2, MachineLayout.items(2, 3), () -> Frozen.CONE_BAKING, MapColor.COLOR_BROWN),
+    ICE_SHAVER("ice_shaver", false, 2, MachineLayout.items(2, 3), () -> Frozen.SHAVING, MapColor.COLOR_LIGHT_BLUE),
     // Culinary II chat 2: the Cold Press pours a pressed oil or juice into a 2000 mB output tank, the Culturing Crock takes an optional fluid
     COLD_PRESS("cold_press", false, 3, MachineLayout.items(3, 1).withInputTank(2000).withOutputTanks(1, 2000), () -> Pressing.COLD_PRESSING, MapColor.COLOR_LIGHT_GREEN),
     CULTURING_CROCK("culturing_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Pressing.CULTURING, MapColor.TERRACOTTA_YELLOW),
@@ -98,6 +104,11 @@ public enum Station {
         this.layout = layout;
         this.recipeType = recipeType;
         this.colour = colour;
+    }
+
+    /** Works only beside a Cold Plate ({@code ChilledStationBlockEntity}) and has twins that do too. */
+    public boolean chilled() {
+        return this == ICE_CREAM_CHURN || this == GELATO_FREEZER || this == SOFT_SERVE_MACHINE || this == ICE_SHAVER;
     }
 
     public WorkshopRecipeType recipeType() {

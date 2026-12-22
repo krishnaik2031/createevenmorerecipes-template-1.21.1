@@ -142,7 +142,7 @@ def tags():
     both = [x for gas in GASES for x in (gas, "flowing_" + gas)]
     for name in ("gases", "flare_fuels"):
         g.tag("fluid/" + name, both)
-    g.tag("fluid/lamp_gases", list(GASES))
+    # fluid/lamp_gases lists these in tools/millworks/gen_gas.py, which owns the whole file
 
 
 def advancement(name, parent, block, title, description, frame="task"):
