@@ -11,17 +11,6 @@
           }
         ]
       }
-    ],
-    "PostToolBatch": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/hooks/batch_nudge.py\"",
-            "timeout": 10
-          }
-        ]
-      }
     ]
   }
 }

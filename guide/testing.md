@@ -147,3 +147,9 @@ read or edit of `en_us.json`, `fabrication/yields.json` or `mineable/pickaxe.jso
 `tag_find/tag_add`). Put `#single` anywhere in a Bash command to skip the git, grep/sed and gradle rules once. To add a rule, edit the
 regexes at the top of the script and pipe-test it (`echo '{"tool_name":"Bash","tool_input":{"command":"..."}}' | python3 tools/hooks/batch_guard.py`:
 a deny prints JSON, an allow prints nothing). A new hook only loads after `/hooks` is opened once or the session restarts.
+
+**Subagent briefs:** the same script (matcher `Agent`) denies an Agent call whose brief lacks the batching block of `guide/workflow.md`
+("Batching block for subagent briefs") or still holds its `<NAME THE ...>` placeholder. It reads the block from the guide (80% of its
+lines must be in the brief, so small edits are fine) and also looks inside a `.md`/`.txt` brief the prompt names by absolute path. Exempt:
+read-only types (`Explore`, `Plan`, `claude-code-guide`, `web-fetch`, `statusline-setup`) and forks. For a small lookup put
+`#no-batch-block` in the prompt. If the guide section is renamed, the check switches itself off: update `BLOCK` in the script.
