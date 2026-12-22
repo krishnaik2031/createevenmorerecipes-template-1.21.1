@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Reruns every generator (tools/**/gen_*.py) in a throwaway copy of the repo and fails on any difference.
 
-Usage (repo root; standard library, plus Pillow to compare PNGs):  python3 tools/check_generated.py [--script <substr>] [--jobs N] [--keep] [--only s] [--no-warn]
-
-A .png counts as unchanged when its decoded size and pixels are (encoders differ between machines); every other file must
-match byte for byte.
+Usage (repo root, standard library only):  python3 tools/check_generated.py [--script <substr>] [--jobs N] [--keep] [--only s] [--no-warn]
 
 guide/generated-files.md promises that a generator run leaves `git status` clean. This checks it for each generator on its
 own, without touching your working tree: it copies tools/, guide/, gradle.properties and src/main/{resources,java} (one APFS
@@ -41,7 +38,9 @@ import time
 from pathlib import Path
 
 from _check_common import ROOT, TOOLS, cli
-from _gen_sandbox.pngsame import same_png
+
+sys.path.append(str(TOOLS / "_gen_sandbox"))
+from png_same import same_picture
 
 NAME = "check_generated"
 PREFIXES = ("gen-",)  # finding ids this check emits (stale-allowlist detection)
@@ -128,7 +127,7 @@ def differences(work, original, before):
             created.append(k)
         else:
             new, old = (work / k).read_bytes(), (original / k).read_bytes()
-            if new != old and not same_png(k, old, new):
+            if new != old and not (k.endswith(".png") and same_picture(old, new)):
                 changed.append(k)
     return sorted(changed), sorted(created), sorted(k for k in before if k not in after), after
 
@@ -220,13 +219,10 @@ def rerun_one(script, work, original, before):
         findings.append(("gen-drift", "%s changes %d more files" % (script, len(rows) - 6), script, script))
     for k in created:
         (work / k).unlink()
-    reencoded = [k for k, st in after.items()
-                 if k.endswith(".png") and before.get(k) != st and k not in changed + created
-                 and (work / k).read_bytes() != (original / k).read_bytes()]
-    for k in changed + deleted + reencoded:
+    for k in changed + deleted:
         (work / k).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(original / k, work / k)
-    return findings, changed + created + deleted, (snapshot(work) if changed or created or deleted or reencoded else after)
+    return findings, changed + created + deleted, (snapshot(work) if changed or created or deleted else after)
 
 
 # ---- the check ------------------------------------------------------------------------------------------------------
