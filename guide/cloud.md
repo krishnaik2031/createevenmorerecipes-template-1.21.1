@@ -1,16 +1,58 @@
 # Cloud sessions
 
-Claude Code can work on this repo on a cloud VM as well as on your own machine. A cloud VM gets a fresh clone from GitHub: it sees what is committed and pushed, and nothing under `~/.claude/`.
+Most work on this repo happens in Claude Code cloud sessions; local sessions follow the same rules with the differences in the table below. A cloud VM gets a fresh clone from GitHub: it sees what is committed and pushed, and nothing under `~/.claude/`. The VM is thrown away when idle for long: anything not pushed is lost, so commit and push at natural stops, not only at the end.
 
-## Start one
+## What differs
 
-1. Connect GitHub once at https://claude.ai/code (claude.ai account, not an API key).
-2. Push your work.
-3. In a terminal (VS Code's works) run `claude --cloud "/chat <plan>"`, or use claude.ai/code. The VS Code extension panel runs locally; its history's **Cloud** tab resumes cloud sessions.
+| | Cloud (`CLAUDE_CODE_REMOTE=true`) | Local |
+|---|---|---|
+| Branch | the session branch, no worktree | a worktree per task |
+| GitHub remote | `origin` | `fork` |
+| Get the latest `main` | `tools/cloud_finish.sh --sync` | `git pull --no-rebase fork main` on `main` |
+| `/finish` | `tools/cloud_finish.sh`: pushes the branch, opens a PR | `tools/finish_merge.sh`: merges into `main`, pushes |
+| Merge into `main` | the user, on GitHub | `/finish` |
+| Rename the chat | `mcp__claude-code-remote__set_session_title` (`get_session` gives the id) | `mcp__claude-vscode__renameSession` |
+| Client check | `python3 tools/check_client.py`: loads the real client, no world | `./gradlew runClient`, by eye |
+| GitHub commands | `gh api` only (`gh pr` is refused) | any |
+| Claude's memory | none: keep plans and facts in `guide/` | yes |
 
-## Environment settings (on claude.ai/code)
+## A session, start to finish
 
-Java 21 and Gradle are preinstalled. Network access must reach these hosts (Full access, or add them under Allowed domains; this list comes from `build.gradle` and has not been proven by a cloud build yet):
+1. Start it from claude.ai/code, or `claude --cloud "/chat <plan>"` in a terminal. The `SessionStart` hook runs `tools/cloud_setup.sh` (Pillow, the Maven mirror, Create's sources, TaCZ's default pack).
+2. `/chat <plan>` or a plain request. Build and check with the usual tools.
+3. `/finish`: sync, version, full checks, commit, `tools/cloud_finish.sh "<title>" <body file>`.
+4. The user merges the PR. **Merge it before the next chat of the plan starts**, or that chat works without it. The local checkout then needs `git pull --no-rebase fork main`.
+
+**Several sessions at once** each have their own VM, so they never disturb each other's files; they meet in the PRs. The second PR to be merged finds `main` moved: in that session run `tools/cloud_finish.sh --sync`, take a new version number, rerun the full check, then `tools/cloud_finish.sh` again (it updates the same PR). Regenerate `en_us.json` and other generated files instead of merging them by hand.
+
+## Checks and their cost (4 cores, 16 GB; measured 2026-12-22)
+
+| Command | Time |
+|---|---|
+| first build, empty caches | 4 min 17 s |
+| `build_quiet.py compileJava`, warm Gradle caches, no `build/` | 12 s |
+| `check_all.py --fast` | about 26 s |
+| `check_generated.py` (part of the full `check_all.py`) | about 34 s |
+| `check_boot.py` | about 80 s |
+| `check_client.py` | about 1-2 min |
+
+Build before the first full check of a session: `check_mixins` reads Minecraft's classes from `build/moddev`. Don't run `check_boot.py` and `check_client.py` at the same time (both use `run/`).
+
+`check_client.py` starts the client on a virtual screen with software OpenGL, waits for the title screen, saves `build/client.png` and greps the log. It finds missing models, bad blockstates, broken client mixins and shader errors. It does not enter a world: how a block, a renderer or a GUI looks is still "not seen in game" and belongs in the report.
+
+## The environment (claude.ai/code, environment settings)
+
+Java 21 and Gradle are preinstalled. **Setup script** (runs before Claude starts, from the folder above the clone):
+
+```bash
+if [ -f createevenmorerecipes-template-1.21.1/tools/cloud_setup.sh ]; then
+  bash createevenmorerecipes-template-1.21.1/tools/cloud_setup.sh --warm || true
+fi
+```
+
+It downloads all dependencies and compiles once. Without it everything still works, but the first build of each session takes over 4 minutes.
+
+**Network:** Full access, or keep the default package-manager access on and add these under Allowed domains (enough for the build, the game tests and the client):
 
 ```
 maven.neoforged.net
@@ -27,22 +69,13 @@ www.cursemaven.com
 mediafilez.forgecdn.net
 edge.forgecdn.net
 maven.ryanhcode.dev
-services.gradle.org
-plugins.gradle.org
 ```
 
-Keep the default package-manager access on (pip, Maven Central). `tools/cloud_setup.sh` runs at session start (a hook in `.claude/settings.json`) and installs Pillow and Create's sources jar.
+## Slow or failing downloads
 
-## What differs from local
-
-| | Local | Cloud |
-|---|---|---|
-| Branch | worktree per task | the session branch |
-| `/finish` | merges into `main`, pushes | pushes the branch, opens a PR |
-| In-game check (`runClient`) | yes | no display: report visuals as unseen |
-| Claude's memory | yes | no: keep plans and facts in `guide/` |
-
-Merge the PR on GitHub before starting the next chat of a plan. The local checkout then needs `git pull fork main` (`/chat` does it). In a cloud clone the GitHub remote is `origin`; locally it is `fork`.
+- `429 Too Many Requests` from `repo.maven.apache.org` (also behind `plugins.gradle.org`): Maven Central limits the shared cloud addresses. `tools/cloud/mirror.init.gradle`, which the hook copies to `~/.gradle/init.d/`, asks Google's mirror first. If it still happens, check that the file is there, then rerun the build.
+- "refusing to merge unrelated histories", or a `git log` that ends too early: the clone is shallow. `tools/cloud_finish.sh --sync` fetches the rest (about 11 s), or `git fetch --unshallow origin`.
+- "Host not in allowlist": the network settings above.
 
 ## Move a session
 
