@@ -24,6 +24,11 @@
     "#c:ingots/calloy",
     "#c:ingots/carbon_steel",
     "#c:ingots/fortified_steel",
-    "#c:ingots/cryosteel"
+    "#c:ingots/cryosteel",
+    "#c:ingots/electrical_steel",
+    "#c:ingots/weathering_steel",
+    "#c:ingots/armour_steel",
+    "#c:ingots/white_iron",
+    "#c:ingots/silal"
   ]
 }
