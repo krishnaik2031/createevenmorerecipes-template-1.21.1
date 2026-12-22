@@ -6,7 +6,7 @@ Fluids, tracking, factories and contracts on top of Create's logistics (plan `gu
 
 ### The stand-in
 - A fluid in a network summary is a `fluid_stock` item (`FluidStockItem`, component `stock_fluid`, stack size 1, never obtainable, in `HIDDEN_FROM_TABS`) whose count is **mB**. `InventorySummary` keys by item and components, so it sits beside items. `FluidStock.of / is / fluid / totals / format`.
-- Anything that walks a summary as items must skip or special-case stand-ins (`getTotalCount` includes their mB; a filter lookup goes through `FluidStock.itemsMatching`, as the Stock Sensor and Smart Pump do): Network Monitor totals, Stock Catalog and Network Gateways skip them; `CanisterStock.amountOf / fluids` count them with the canisters.
+- Anything that walks a summary as items must skip or special-case stand-ins (`getTotalCount` includes their mB; a filter lookup goes through `FluidStock.itemsMatching`, as the Stock Sensor and Smart Pump do): Network Monitor totals, Stock Catalog, Network Gateways and the trolley Gauge Station (a gauge in fluid mode) skip them; `CanisterStock.amountOf / fluids` count them with the canisters.
 - Rendered by `FluidStockRenderer` (model `builtin/entity`): the fluid's still sprite, tinted.
 
 ### Blocks
