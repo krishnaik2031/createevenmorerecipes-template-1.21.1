@@ -10,7 +10,7 @@ Always prints, each under its own `== heading ==`:
   version   mod_version from gradle.properties
   main      the main checkout's `git status --short` (uncommitted changes there that are not yours: do not merge into it)
 
-    --check   also run `check_all.py --no-warn` (last 40 lines); with --fast: `--fast --changed --no-warn` (about 7 s)
+    --check   also run `check_all.py --no-warn` (last 40 lines); with --fast: `--fast --changed --no-warn` (about 10 s)
     --boot    also run `check_boot.py` (last 15 lines; ~30 s); --sable adds the Sable run
 Replaces the separate `git status`, `git diff --stat`, `git branch`, `grep mod_version` and check calls before a commit
 (CLAUDE.md "Batch calls"). Exit 1 if a requested check failed.

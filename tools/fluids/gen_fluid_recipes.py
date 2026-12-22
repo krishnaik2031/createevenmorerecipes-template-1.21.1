@@ -499,6 +499,8 @@ def build():
 def owned(path):
     """True if the generator owns this file (so a stale one may be deleted)."""
     rel = path.relative_to(RECIPES).parts
+    if rel in (("fermenting", "cheese.json"), ("fermenting", "wood_mash.json")):  # tools/nature/gen_nature_{foundation,timber}.py
+        return False
     if rel[0] in SUBDIR_TYPES:
         return len(rel) >= 2 and rel[1] == "fluids"
     return rel[0] in TOP_TYPES and len(rel) == 2
