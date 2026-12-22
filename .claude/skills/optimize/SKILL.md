@@ -26,7 +26,7 @@ echo '== EFFICIENCY'; python3 tools/dup_find.py -n 8 --min-files 2 2>&1 | sed 's
 echo '== SPEED'; python3 tools/check_times.py -n 5 || python3 tools/check_times.py -n 5 --run   # reads the last full run; about 45 s when there is none
 ```
 
-**Speed numbers**: `check_times.py` names what to run first when the build is missing (a fresh cloud VM); do that, never time a run without it (a run with failing generators takes minutes). On `verdict: not comparable` run it once more with `--run`. Nothing else may run beside a measurement.
+**Speed numbers**: `check_times.py` names what to run first when the build is missing (a fresh cloud VM); do that, never time a run without it (a run with failing generators takes minutes). On `verdict: not comparable`, or `slower` from a stored run (something may have run beside it), run it once more with `--run` and use that. Nothing else may run beside a measurement.
 
 The baselines are commit-message searches, not "last commit touching `tools/check_*.py`": feature chats edit check files all the time, and a path baseline resets on every one of them. `token_audit.py` section names and flags may drift: if a grep above prints nothing, run that part unfiltered once before concluding "no signal". Confirm flags with `<tool> -h`, never guess.
 

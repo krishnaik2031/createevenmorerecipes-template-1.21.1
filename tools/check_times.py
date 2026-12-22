@@ -16,8 +16,9 @@ Prints the wall time, the checks that use most CPU time, the slowest generators 
 Exit code 0 except when there is nothing to report, --run lacks the build it needs, or --save is refused. This is a report, not a check: check_all.py never runs it.
 
 Checks are compared by CPU seconds: they run side by side, so a check's own wall time also counts waiting for the others.
-A run is not comparable when a check failed (a failed generator is rerun, which costs time) or when it started without the
-caches in build/ (javap output, generator order), as in a fresh clone: run it again. Baselines are kept per system and core count.
+A run is not comparable when a check failed (a failed generator is rerun, which costs time) or when it had to fill the
+caches in build/ (javap output, generator order), as in a fresh clone or after a jar changed: run it again. A build or game
+running at the same time slows a run down too, which nothing here can see: confirm a `slower` with --run on an idle machine. Baselines are kept per system and core count.
 Not seen: check_boot.py, check_client.py and Gradle (they print their own seconds; guide/cloud.md has the table).
 """
 import argparse
@@ -36,15 +37,20 @@ GENERATORS = ROOT / "build" / "check_generated_seconds.json"
 # Without these dozens of generators fail and are rerun one by one: the run takes minutes and measures nothing.
 NEEDED = {"build/moddev": "python3 tools/build_quiet.py compileJava",
           "run/tacz/tacz_default_gun": "bash tools/cloud_setup.sh (after a compile; locally a game run also makes it)"}
-CACHES = [ROOT / "build" / "check_mixins_javap.json", GENERATORS]
+JAVAP_CACHE = ROOT / "build" / "check_mixins_javap.json"  # check_mixins rewrites it only when it had to run javap
 # Slower means BOTH the factor and the added seconds: runs differ by a few tenths of a second, which is a lot for a tiny check.
 CHECK_FACTOR, CHECK_SECONDS = 1.5, 1.0
 WALL_FACTOR, WALL_SECONDS = 1.25, 5.0
 
 
-def cold_caches():
-    """True when a cache that a full run fills is missing, so this run pays for filling it."""
-    return not all(p.exists() for p in CACHES)
+def cache_state():
+    """Taken before a run and passed to was_cold() after it."""
+    return GENERATORS.exists(), JAVAP_CACHE.stat().st_mtime_ns if JAVAP_CACHE.exists() else None
+
+
+def was_cold(before):
+    """True when the run since `before` paid for filling a cache: no generator order to start from, or javap had to run."""
+    return not before[0] or cache_state()[1] != before[1]
 
 
 def machine():
@@ -113,7 +119,7 @@ def main():
             if line.startswith("timing: ") or line.endswith("rerun alone"):
                 print(line[:200])
 
-    problem = ("failed: " + ", ".join(now["failed"])) if now["failed"] else "caches in build/ were empty, run it again" if now["cold"] else None
+    problem = ("failed: " + ", ".join(now["failed"])) if now["failed"] else "it had to fill the caches in build/, run it again" if now["cold"] else None
     if problem:
         print("verdict: not comparable (%s)" % problem)
         return 1 if args.save else 0

@@ -142,7 +142,7 @@ def main(argv):
         todo.append(name)
     if len(todo) > 1 and "--serial" not in argv and hasattr(os, "fork"):
         import check_times
-        cold = check_times.cold_caches()
+        caches = check_times.cache_state()
         rows, ran_prefixes, cpu = _run_parallel(todo, ctx, show_warnings, "--allow-report" in argv)
         todo = []
     for name in todo:
@@ -173,7 +173,7 @@ def main(argv):
     full = not any(a in argv for a in ("--fast", "--changed", "--checks", "--only"))
     if full:
         if cpu is not None:
-            _save_times(rows, cpu, time.time() - run_started, cold)
+            _save_times(rows, cpu, time.time() - run_started, check_times.was_cold(caches))
         import tree_stamp
         tree_stamp.clear() if failed else tree_stamp.write()
     # The very last line, so a `| tail` can never hide the verdict.
