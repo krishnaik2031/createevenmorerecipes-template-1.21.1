@@ -45,6 +45,9 @@ public final class FluidOilScenes {
             .addStoryBoard("fluids/oil_deposits", FluidOilScenes::oilDeposits, FLUIDS);
         helper.forComponents(id("rotary_table"), id("derrick_mast"), id("shale_shaker"), id("wellhead"))
             .addStoryBoard("fluids/drilling_rig", FluidOilScenes::drillingRig, FLUIDS);
+        helper.forComponents(id("blowout_preventer"), id("production_choke"), id("well_logger"), id("well_casing"),
+                id("perforating_gun"), id("capping_stack"), id("rotary_table"))
+            .addStoryBoard("fluids/well_control", FluidOilScenes::wellControl, FLUIDS);
     }
 
     public static void oilDeposits(SceneBuilder builder, SceneBuildingUtil util) {
@@ -156,6 +159,57 @@ public final class FluidOilScenes {
             .colored(PonderPalette.RED)
             .pointAt(util.vector().topOf(wellPos))
             .text("A deposit is finite, 50 to 500 buckets. When it runs dry a well only trickles, a tenth of the rate, but never stops. Only one Wellhead works each chunk: a second one reports that another well drains it.");
+        scene.idle(160);
+        scene.markAsFinished();
+    }
+
+    public static void wellControl(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluids/well_control", "Controlling a Deep Well");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos tablePos = util.grid().at(3, 2, 3);
+        BlockPos preventerPos = util.grid().at(2, 1, 3);
+        BlockPos loggerPos = util.grid().at(3, 1, 2);
+        BlockPos chokePos = util.grid().at(6, 2, 3);
+        Selection rig = util.select().fromTo(3, 1, 3, 3, 5, 3);
+
+        scene.idle(5);
+        scene.world().showSection(rig, Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(preventerPos), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(preventerPos))
+            .text("Set a Blowout Preventer beside the Wellhead before the bit reaches deep oil. Without one the well gushes until you use a Capping Stack on it.");
+        scene.idle(140);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(tablePos))
+            .text("Then give the Rotary Table Well Casing and Cement Slurry to line the hole, and use a Perforating Gun on the Wellhead to open the reservoir.");
+        scene.idle(140);
+        scene.world().showSection(util.select().position(loggerPos), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(loggerPos))
+            .text("A Well Logger beside the Wellhead shows depth, casing, pressure and what is left.");
+        scene.idle(120);
+        scene.world().showSection(util.select().fromTo(6, 1, 3, 8, 3, 3), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(150)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().topOf(chokePos))
+            .text("A Production Choke instead of a Pumpjack lets the deep oil flow up without power while the pressure lasts. After that, fit a Pumpjack for the rest.");
         scene.idle(160);
         scene.markAsFinished();
     }

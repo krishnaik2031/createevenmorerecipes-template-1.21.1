@@ -58,6 +58,12 @@ final class FluidExpansionJEI {
         info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.CORE_SAMPLER.get()), "core_sampler");
         info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.ROTARY_TABLE.stack(), "rotary_table");
         info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.DERRICK_MAST.get()), "rotary_table");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.WELL_CASING.get()), "well_casing");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.BLOWOUT_PREVENTER.get()), "blowout_preventer");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.CAPPING_STACK.get()), "capping_stack");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.PERFORATING_GUN.get()), "perforating_gun");
+        info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.CHOKE.stack(), "production_choke");
+        info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.LOGGER.stack(), "well_logger");
         info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.SHAKER.stack(), "shale_shaker");
         info(registration, com.more_recipes.even_more_recipes.fluids.drilling.DrillingWorks.COMPRESSED_SHAKER.stack(), "shale_shaker");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");

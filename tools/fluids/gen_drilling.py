@@ -338,7 +338,7 @@ def lang(extra):
     }
     for status, text in (("idle", "Idle"), ("drilling", "Drilling"), ("slow", "Needs at least 32 RPM"),
                          ("no_derrick", "Needs 3 Derrick Masts stacked above"), ("no_oil", "No oil below this chunk"),
-                         ("done", "Well finished: swap in a Pumpjack"), ("no_bit", "Needs a Drill Bit"),
+                         ("done", "Hole finished: case it, or swap in a Pumpjack"), ("no_bit", "Needs a Drill Bit"),
                          ("too_short", "Bit cannot reach deeper"), ("no_pipe", "Out of Drill Pipe"),
                          ("no_mud", "Out of Drilling Mud"), ("spent_full", "Spent Mud tank is full")):
         names[K + "rotary_table.status." + status] = text
@@ -353,7 +353,7 @@ def lang(extra):
         "by 1 and turns 25 mB of mud into Spent Mud, each pipe lasts 5 m. Bits reach 100, 160 or 220 m. A finished well "
         "keeps its depth: replace the table with a Pumpjack. A drilled well pumps 1.25x faster and gets 1.2x the oil "
         "from each bucket taken (boosts from mud, fracking and drilling are capped at 3.5x together). A well drilled into "
-        "a deep reservoir pumps that first.")
+        "a deep reservoir pumps that first, once it is cased and perforated.")
     names[info + "shale_shaker"] = (
         "Screens 500 mB of Spent Mud back into 400 mB of Drilling Mud plus Drill Cuttings. Wash the cuttings with a fan "
         "for gravel and sand.")
