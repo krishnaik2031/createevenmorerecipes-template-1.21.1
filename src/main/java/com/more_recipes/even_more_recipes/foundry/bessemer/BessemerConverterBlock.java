@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.foundry.bessemer;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
+import com.more_recipes.even_more_recipes.util.HorizontalFacingBlock;
 import com.more_recipes.even_more_recipes.util.ItemStackLists;
 
 import net.minecraft.core.BlockPos;
@@ -11,17 +12,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -31,34 +25,12 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * (the trunnions run along the perpendicular horizontal axis). Right-click with a Refractory Lining to reline it, with
  * a flux to fill the flux slot, empty-handed to take the outputs.
  */
-public class BessemerConverterBlock extends Block implements IBE<BessemerConverterBlockEntity>, IWrenchable {
+public class BessemerConverterBlock extends HorizontalFacingBlock implements IBE<BessemerConverterBlockEntity>, IWrenchable {
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public BessemerConverterBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
-    }
-
-    /** Pours towards the player. */
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
