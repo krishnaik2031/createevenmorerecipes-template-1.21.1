@@ -153,3 +153,7 @@ a deny prints JSON, an allow prints nothing). A new hook only loads after `/hook
 lines must be in the brief, so small edits are fine) and also looks inside a `.md`/`.txt` brief the prompt names by absolute path. Exempt:
 read-only types (`Explore`, `Plan`, `claude-code-guide`, `web-fetch`, `statusline-setup`) and forks. For a small lookup put
 `#no-batch-block` in the prompt. If the guide section is renamed, the check switches itself off: update `BLOCK` in the script.
+
+**Tried and left out (2026-12-21):** a `PostToolBatch` reminder in long chats (from request 20, after 4 lone calls in a row). Two runs each
+on the Millwright brief (Sonnet 5.6 low): 23 and 22 requests with it, 19 and 23 without. The task was too short to judge it (it fired
+once per run, near the end); a fair test needs a task of about 50 or more requests.
