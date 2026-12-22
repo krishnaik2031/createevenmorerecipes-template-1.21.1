@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.supply;
 
+import java.util.function.Predicate;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +44,11 @@ public final class FluidStock {
         }
         out.sort((a, b) -> Integer.compare(b.getAmount(), a.getAmount()));
         return out;
+    }
+
+    /** Create's {@code getTotalOfMatching} for item filters: an empty or deny filter would also match every fluid's mB. */
+    public static int itemsMatching(InventorySummary summary, Predicate<ItemStack> filter) {
+        return summary.getTotalOfMatching(stack -> !is(stack) && filter.test(stack));
     }
 
     /** "950 mB", "12 B", "12.5 B". */

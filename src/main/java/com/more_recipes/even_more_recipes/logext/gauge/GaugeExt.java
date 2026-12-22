@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.logext.gauge;
 
+import com.more_recipes.even_more_recipes.supply.FluidGauge;
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -121,7 +123,8 @@ public final class GaugeExt {
         GaugeExt ext = peek(panel);
         if (ext == null || promised == null || promised.stack.isEmpty())
             return;
+        int count = FluidStock.is(promised.stack) ? FluidGauge.buckets(promised.count) : promised.count;
         for (GaugeExtPart e : ext.extensions)
-            e.promised(promised.stack, promised.count);
+            e.promised(promised.stack, count);
     }
 }

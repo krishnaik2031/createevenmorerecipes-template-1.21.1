@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.mixin;
 
+import com.more_recipes.even_more_recipes.supply.FluidStockLinkBlockEntity;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -25,8 +27,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.UUID;
 
-/** Factory Gauge fluid mode ({@link FluidGauge}): a gauge filtering a fluid stand-in counts in buckets. */
-@Mixin(FactoryPanelBehaviour.class)
+/**
+ * Factory Gauge fluid mode ({@link FluidGauge}): a gauge filtering a fluid stand-in counts in buckets. The priority puts these
+ * wraps outside those of {@code FactoryPanelBehaviourLogExtMixin} on the same calls, so that one always sees mB.
+ */
+@Mixin(value = FactoryPanelBehaviour.class, priority = 1100)
 public abstract class FactoryPanelBehaviourFluidMixin {
 
     @org.spongepowered.asm.mixin.Unique
@@ -64,13 +69,18 @@ public abstract class FactoryPanelBehaviourFluidMixin {
         ci.cancel();
     }
 
-    /** Recipe inputs compare in buckets. */
+    /**
+     * Recipe inputs compare in buckets, and only with what can be sent: fluid without empty canisters would go missing from
+     * the order while the gauge still promised its output.
+     */
     @WrapOperation(method = "tickRequests", at = @At(value = "INVOKE",
         target = "Lcom/simibubi/create/content/logistics/packager/InventorySummary;getCountOf(Lnet/minecraft/world/item/ItemStack;)I"),
         remap = false)
-    private int createevenmorerecipes$inputBuckets(InventorySummary summary, ItemStack stack, Operation<Integer> original) {
+    private int createevenmorerecipes$inputBuckets(InventorySummary summary, ItemStack stack, Operation<Integer> original,
+                                                    @Local UUID network) {
         int count = original.call(summary, stack);
-        return FluidStock.is(stack) ? count / FluidGauge.BUCKET : count;
+        return FluidStock.is(stack)
+            ? (int) (Math.min(count, FluidStockLinkBlockEntity.shippable(network, stack, null)) / FluidGauge.BUCKET) : count;
     }
 
     @WrapOperation(method = "tickRequests", at = @At(value = "INVOKE",

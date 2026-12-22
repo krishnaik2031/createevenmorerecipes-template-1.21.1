@@ -142,7 +142,9 @@
     "ContraptionBuffMixin",
     "FactoryPanelBehaviourFluidMixin",
     "PackagerBlockEntityTrackingMixin",
-    "PackagerUnwrapTrackingMixin"
+    "PackagerUnwrapTrackingMixin",
+    "PackageItemTrackingMixin",
+    "RepackagerTrackingMixin"
   ],
   "client": [
     "client.ArmInteractionPointHandlerMixin",

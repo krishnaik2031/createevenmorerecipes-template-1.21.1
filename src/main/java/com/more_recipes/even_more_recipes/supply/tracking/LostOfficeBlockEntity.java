@@ -119,7 +119,7 @@ public class LostOfficeBlockEntity extends SmartBlockEntity implements IHaveGogg
         Vec3 centre = SableCompat.toGlobal(server, worldPosition, Vec3.atCenterOf(worldPosition));
         AABB area = AABB.ofSize(centre, RANGE * 2, RANGE * 2, RANGE * 2);
         for (PackageEntity loose : server.getEntitiesOfClass(PackageEntity.class, area,
-            e -> e.isAlive() && e.tickCount >= LYING && PackageItem.isPackage(e.getBox()))) {
+            e -> e.isAlive() && !e.isPassenger() && e.tickCount >= LYING && PackageItem.isPackage(e.getBox()))) {
             ItemStack box = loose.getBox().copy();
             if (!ItemHandlerHelper.insertItem(held, box, false).isEmpty())
                 return;

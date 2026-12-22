@@ -24863,7 +24863,7 @@
   "createevenmorerecipes.lost_office.overdue": "%s shipments overdue",
   "advancements.createevenmorerecipes.kinetic.package_tracking.title": "Where Is It Now?",
   "advancements.createevenmorerecipes.kinetic.package_tracking.description": "Follow your packages",
-  "createevenmorerecipes.info.supply.tracking_tablet": "Every package a Packager makes gets a tracking number. Right-click to see shipments and their history (hold a package in the other hand to jump to it) and to set priority rules by address. Sneak-right-click a Packager to reorder, prioritise or take out what waits in its queue.",
+  "createevenmorerecipes.info.supply.tracking_tablet": "Every package a Packager makes for an order or an address gets a tracking number. Right-click to see shipments and their history (hold a package in the other hand to jump to it) and to set priority rules by address. Sneak-right-click a Packager to reorder, prioritise or take out what waits in its queue.",
   "createevenmorerecipes.info.supply.scan_post": "Put it in a belt, chute or funnel line: every tracked package passing is logged under its name (set with a Name Tag). Right-click with a package to scan and number it by hand.",
   "createevenmorerecipes.info.supply.lost_package_office": "Picks up packages left lying within 12 blocks for 30 seconds and keeps up to 18. Take them with a hopper or an empty hand. Goggles and Display Links list shipments with no news for 10 minutes.",
   "item.createevenmorerecipes.tracking_tablet.tooltip.summary": "Follows your _packages_ and sets their _priority_.",

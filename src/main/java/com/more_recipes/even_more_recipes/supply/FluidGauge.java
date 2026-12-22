@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.supply;
 
+import com.more_recipes.even_more_recipes.logext.gauge.GaugePriorities;
+import com.more_recipes.even_more_recipes.logext.gauge.GaugeExt;
+import com.simibubi.create.content.logistics.packager.IdentifiedInventory;
+import com.simibubi.create.content.logistics.packager.PackagingRequest;
+import com.google.common.collect.Multimap;
 import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterPackagerBlockEntity;
 import com.more_recipes.even_more_recipes.logistics2.fluid.TankReadout;
 import com.simibubi.create.content.logistics.BigItemStack;
@@ -71,20 +76,27 @@ public final class FluidGauge {
         if (!(packager instanceof CanisterPackagerBlockEntity) || !packager.targetInventory.hasInventory())
             return;
         ItemStack filter = panel.getFilter();
-        int available = LogisticsManager.getStockOf(panel.network, filter,
-            packager.targetInventory.getIdentifiedInventory());
+        IdentifiedInventory own = packager.targetInventory.getIdentifiedInventory();
+        // Gauge Priority holds fluid back in buckets, like every gauge amount.
+        long available = FluidStockLinkBlockEntity.shippable(panel.network, filter, own)
+            - (long) GaugePriorities.heldBack(panel.network, filter, GaugeExt.priorityOf(panel)) * BUCKET;
         if (available <= 0)
             return;
         int short_ = panel.getAmount() - level(panel) - panel.getPromised();
-        int order = Math.min(Math.min(short_, RESTOCK_CAP) * BUCKET, available);
+        int order = (int) Math.min(Math.min(short_, RESTOCK_CAP) * (long) BUCKET, available);
         if (order <= 0)
             return;
-        BigItemStack ordered = new BigItemStack(filter, order);
-        if (!LogisticsManager.broadcastPackageRequest(panel.network, RequestType.RESTOCK,
-            PackageOrderWithCrafts.simple(List.of(ordered)), packager.targetInventory.getIdentifiedInventory(),
-            panel.recipeAddress))
+        // Not broadcastPackageRequest: it also says yes when no packager answered, and a promise for a package that never
+        // left would stop the gauge for good. Only what is really packed is promised.
+        Multimap<PackagerBlockEntity, PackagingRequest> requests = LogisticsManager.findPackagersForRequest(panel.network,
+            PackageOrderWithCrafts.simple(List.of(new BigItemStack(filter, order))), own, panel.recipeAddress);
+        int planned = requests.values().stream().mapToInt(PackagingRequest::getCount).sum();
+        if (planned <= 0 || requests.keySet().stream().anyMatch(p -> p.isTooBusyFor(RequestType.RESTOCK)))
             return;
-        panel.restockerPromises.add(new RequestPromise(ordered));
+        LogisticsManager.performPackageRequests(requests);
+        BigItemStack promised = new BigItemStack(filter, planned);
+        panel.restockerPromises.add(new RequestPromise(promised));
+        GaugeExt.promised(panel, promised);
     }
 
     /** Fluid unpacked into a tank fulfils the promises of the restocker gauges on that block. */

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
 
 import java.util.List;
 
@@ -65,7 +65,7 @@ public class DispensingTapBlockEntity extends NetworkBlockEntity {
         }
         IFluidHandler source = new Source(NetworkTanks.handlers(level, network), wanted);
         FluidActionResult result = FluidUtil.tryFillContainerAndStow(stack, source,
-            new InvWrapper(player.getInventory()), Integer.MAX_VALUE, player, true);
+            new PlayerMainInvWrapper(player.getInventory()), Integer.MAX_VALUE, player, true);
         if (!result.isSuccess()) {
             say(player, "none");
             return;

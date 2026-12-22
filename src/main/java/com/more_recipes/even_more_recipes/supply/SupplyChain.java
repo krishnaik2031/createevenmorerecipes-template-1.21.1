@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import com.mojang.serialization.Codec;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -153,7 +152,6 @@ public final class SupplyChain {
         COMPONENTS.register(modEventBus);
         DISPLAY_SOURCES.register(modEventBus);
         modEventBus.addListener(TrackingPackets::register);
-        NeoForge.EVENT_BUS.addListener(Tracking::onOpen);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {

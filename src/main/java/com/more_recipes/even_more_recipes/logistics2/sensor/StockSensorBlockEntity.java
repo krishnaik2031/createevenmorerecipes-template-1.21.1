@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.logistics2.sensor;
 
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import java.util.List;
 import java.util.UUID;
 
@@ -119,7 +120,7 @@ public class StockSensorBlockEntity extends SmartBlockEntity implements IHaveGog
         // A filled Canister as the filter counts buckets of its fluid over every canister, whatever the size.
         int count = CanisterStock.isFilledCanister(item)
             ? CanisterStock.buckets(CanisterStock.amountOf(summary, CanisterItem.contents(item)))
-            : summary.getTotalOfMatching(filter::test);
+            : FluidStock.itemsMatching(summary, filter::test);
         int newSignal = mode().signal(count, thresholdValue());
         boolean changed = count != stock || newSignal != signal;
         stock = count;

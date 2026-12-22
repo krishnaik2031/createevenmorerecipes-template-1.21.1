@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.supply;
 
+import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 import com.more_recipes.even_more_recipes.logistics2.fluid.FluidPackagerBlockEntity;
 import com.more_recipes.even_more_recipes.logistics2.fluid.TankReadout;
 import com.simibubi.create.content.logistics.packagerLink.LogisticallyLinkedBehaviour;
@@ -21,6 +22,12 @@ public final class NetworkTanks {
 
     public record Entry(FluidStack fluid, long amount, long capacity) {}
 
+    /** One position per tank: the controller of a multiblock, else the block itself. */
+    public static BlockPos key(Level level, BlockPos pos) {
+        BlockPos controller = level.getBlockEntity(pos) instanceof IMultiBlockEntityContainer part ? part.getController() : null;
+        return controller == null ? pos : controller;
+    }
+
     public static List<IFluidHandler> handlers(Level level, UUID network) {
         List<IFluidHandler> out = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();
@@ -29,8 +36,7 @@ public final class NetworkTanks {
                 continue;
             FluidPackagerBlockEntity packager = be.fluidPackager();
             IFluidHandler tank = packager == null ? null : packager.tank();
-            if (tank != null && seen.add(packager.getBlockPos().relative(packager.getBlockState()
-                .getValue(com.simibubi.create.content.logistics.packager.PackagerBlock.FACING).getOpposite())))
+            if (tank != null && seen.add(packager.tankKey()))
                 out.add(tank);
         }
         return out;

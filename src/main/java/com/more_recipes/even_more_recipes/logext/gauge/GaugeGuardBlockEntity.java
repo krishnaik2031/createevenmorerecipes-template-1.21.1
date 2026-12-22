@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.logext.gauge;
 
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterPackagerBlockEntity;
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.logext.vault.VaultFilterBlockEntity;
@@ -74,6 +77,12 @@ public class GaugeGuardBlockEntity extends GaugeExtBlockEntity {
         FactoryPanelBlockEntity gauge = gauge();
         if (gauge != null && gauge.restocker) {
             PackagerBlockEntity packager = gauge.getRestockedPackager();
+            if (FluidStock.is(item)) {
+                IFluidHandler tank = packager instanceof CanisterPackagerBlockEntity canisters ? canisters.tank() : null;
+                if (tank != null && tank.fill(FluidStock.fluid(item), IFluidHandler.FluidAction.SIMULATE) <= 0)
+                    reason |= FULL;
+                return reason;
+            }
             IItemHandler inventory = packager == null || !packager.targetInventory.hasInventory() ? null
                 : packager.targetInventory.getInventory();
             if (inventory != null && !ItemHandlerHelper.insertItem(inventory, item.copyWithCount(1), true).isEmpty())
