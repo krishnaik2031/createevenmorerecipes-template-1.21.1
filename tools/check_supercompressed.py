@@ -39,6 +39,8 @@ NO_CHANGE = {
 # Not built yet: Compressed machines that appeared after the Supercompressed chats and still wait for a sibling. Empty since chat 4b; every Industry IV
 # chat that adds a Compressed twin lists it here until its Supercompressed sibling lands (the Steel twins landed in Industry IV chat 8). Delete a name here when its sibling lands.
 PENDING = {"compressed_" + base for base in (
+    # Fluid and Industry chat 2: the Bronze foundry machines and the Bucket Dredge.
+    "lost_wax_bench", "bell_casting_pit", "centrifugal_caster", "bucket_dredge",
     # Bits & Bobs chat 4: the seven Compressed form machines; Supercompressed twins are a possible follow-up.
     "washer_punch", "cold_header", "thread_roller", "wire_former", "gear_shaper", "ring_roller", "bearing_assembler",
     # Deep Freeze chat 3: the Steel-graded Cryo Works II twins; Supercompressed twins were dropped in chat 6 (accepted)

@@ -240,6 +240,22 @@ MACHINES = {
         "When powered from the top, with an Absolute Cold Plate and a running Vacuum Pump beside it",
         "Without the cold or the pump nothing runs and nothing is used. Set the filter to pick the product."),
 }
+MACHINES.update({
+    "lost_wax_bench": (
+        "Lost-Wax Bench", ramp((60, 30, 12), (176, 112, 54), (232, 176, 110)), (240, 190, 70), {"item": "minecraft:crafting_table"},
+        "Presses _honeycomb_ and clay into _Wax Moulds_, then pours _Molten Bronze_ into them for _Cast Bronze Fittings_.",
+        "When powered from below", "Set the _filter_ to pick the product. Takes _Molten Bronze_ from pipes."),
+    "bell_casting_pit": (
+        "Bell Casting Pit", ramp((60, 30, 12), (176, 112, 54), (232, 176, 110)), (200, 150, 90), {"item": "minecraft:cauldron"},
+        "Casts _Tuned Alarm Bells_ from Molten Bronze in a clay mould.",
+        "When powered from below", "Takes _Molten Bronze_ from pipes."),
+    "centrifugal_caster": (
+        "Centrifugal Caster", ramp((60, 30, 12), (176, 112, 54), (232, 176, 110)), (255, 140, 60), {"item": "create:mechanical_bearing"},
+        "Spins _Molten Bronze_ into _Bronze Rings_ and _Sleeves_.",
+        "When powered from below", "Set the _filter_ to pick a ring or a sleeve."),
+})
+BRONZE = ("lost_wax_bench", "bell_casting_pit", "centrifugal_caster")
+BRONZE_PARTS = ("wax_mould", "cast_bronze_fitting", "bronze_ring", "bronze_sleeve", "tuned_alarm_bell")
 KINDS = list(MACHINES)
 CHAT1 = ("vacuum_arc_remelter", "cementation_furnace", "quench_temper_line", "rail_mill")
 CHAT3 = ("core_oven", "sand_reclaimer", "pattern_shop_bench", "casting_conveyor", "belt_grinder", "drill_press")
@@ -262,9 +278,12 @@ HEATED = ("cementation_furnace", "quench_temper_line", "case_hardening_bath", "c
 TANKED = ("vacuum_arc_remelter", "quench_temper_line", "edge_grinder", "wire_rope_walk", "case_hardening_bath", "gun_barrel_drill",
           "core_oven", "sand_reclaimer", "casting_conveyor", "drill_press", "wire_drawing_bench", "tube_mill",
           "ultrasonic_flaw_detector", "isothermal_forge", "anodizing_bath", "plate_heat_exchanger", "electrical_discharge_machine",
-          "plasma_arc_furnace", "casting_pit", "cryogenic_treater", "superconductor_winder", "cryo_crystallizer")
+          "plasma_arc_furnace", "casting_pit", "lost_wax_bench", "bell_casting_pit", "centrifugal_caster", "cryogenic_treater", "superconductor_winder", "cryo_crystallizer")
 # kind -> (recipe dir, JEI title)
-RECIPE_NAMES = {"vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Remelting"),
+RECIPE_NAMES = {"lost_wax_bench": ("lost_wax_casting", "Lost-Wax Casting"),
+                "bell_casting_pit": ("bell_casting", "Bell Casting"),
+                "centrifugal_caster": ("centrifugal_casting", "Centrifugal Casting"),
+                "vacuum_arc_remelter": ("vacuum_arc_remelting", "Vacuum Arc Remelting"),
                 "cementation_furnace": ("cementation", "Cementation"),
                 "quench_temper_line": ("quench_tempering", "Quench & Tempering"),
                 "rail_mill": ("rail_rolling", "Rail Rolling"),
@@ -399,6 +418,16 @@ def machine_models(kind_id: str):
               box([0, 13, 0], [16, 16, 3], "#casing", name="ring_n"), box([0, 13, 13], [16, 16, 16], "#casing", name="ring_s"),
               box([0, 13, 3], [3, 16, 13], "#casing", name="ring_w"), box([13, 13, 3], [16, 16, 13], "#casing", name="ring_e")]
         e += {
+            # a bench top with a mould box and a pouring ladle
+            "lost_wax_bench": [box([2, 5, 2], [14, 7, 14], "#panel", name="bench"), box([4, 7, 4], [9, 10, 12], "#casing", name="mould"),
+                               box([10, 7, 6], [13, 11, 10], "#panel", name="ladle")],
+            # a sunken bell mould
+            "bell_casting_pit": [box([4, 5, 4], [12, 8, 12], "#panel", name="mould_base"),
+                                 box([5, 8, 5], [11, 12, 11], "#casing", name="mould_top")],
+            # a spinning drum lying between two bearings
+            "centrifugal_caster": [box([4, 5, 4], [12, 12, 12], "#panel", name="drum"),
+                                   box([1, 7, 7], [4, 10, 9], "#casing", name="bearing_w"),
+                                   box([12, 7, 7], [15, 10, 9], "#casing", name="bearing_e")],
             # a sealed crucible with the electrode down its middle and a vacuum port out of the east side
             "vacuum_arc_remelter": [box([5, 5, 5], [11, 11, 11], "#panel", name="crucible"),
                                     box([7, 11, 7], [9, 13, 9], "#casing", name="electrode"),
@@ -652,7 +681,7 @@ def machines():
         name, casing_ramp, accent, centre, summary, cond, behaviour = MACHINES[kind_id]
         machine_textures(kind_id, casing_ramp, accent)
         machine_models(kind_id)
-        metal = ("cryosteel" if kind_id in CRYO else "steel" if kind_id in DEEP else "titanium" if kind_id in ("vacuum_arc_remelter", "isothermal_forge") + CHAT5_TITANIUM
+        metal = "bronze" if kind_id in BRONZE else ("cryosteel" if kind_id in CRYO else "steel" if kind_id in DEEP else "titanium" if kind_id in ("vacuum_arc_remelter", "isothermal_forge") + CHAT5_TITANIUM
                  else "blazesteel" if kind_id in CHAT5_BLAZESTEEL + CHAT6 else "cast_iron" if kind_id in CHAT3
                  else "steel" if kind_id in CHAT4_STEEL else "carbon_steel")
         gear_metal = "carbon_steel" if metal == "blazesteel" else metal  # no Blazesteel gear exists
@@ -666,7 +695,7 @@ def machines():
                 "random_sequence": f"{MOD}:blocks/{mid}"})
             if compressed:
                 # chat 1 twins take 2 bolts; each chat 2 twin takes 2 of the part its kind (or a sibling) makes
-                corner = {"item": m(SIGNATURE[kind_id])} if kind_id in SIGNATURE else {"tag": f"{MOD}:gated/bolts/{metal}"}
+                corner = {"item": m(SIGNATURE[kind_id])} if kind_id in SIGNATURE else {"item": m("bronze_rivets")} if kind_id in BRONZE else {"tag": f"{MOD}:gated/bolts/{metal}"}
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["GMG", "SXS", "BSB"],
                           "key": {"S": {"item": m(f"{metal}_sheet_block")}, "X": {"item": m(kind_id)},
@@ -676,10 +705,10 @@ def machines():
             else:
                 # The Cementation Furnace and the Quench & Temper Line come before the first Carbon Steel Ingot, so they
                 # are Titanium machines like the Remelter; the Rail Mill and every later kind need Carbon Steel.
-                metal_base = ("cryosteel" if kind_id in CRYO else "steel" if kind_id in DEEP else "cast_iron" if kind_id in CHAT3 else "steel" if kind_id in CHAT4_STEEL
+                metal_base = "bronze" if kind_id in BRONZE else ("cryosteel" if kind_id in CRYO else "steel" if kind_id in DEEP else "cast_iron" if kind_id in CHAT3 else "steel" if kind_id in CHAT4_STEEL
                               else "titanium" if kind_id in CHAT1 and kind_id != "rail_mill" or kind_id == "isothermal_forge"
                               or kind_id in CHAT5_TITANIUM else "blazesteel" if kind_id in CHAT5_BLAZESTEEL + CHAT6 else "carbon_steel")
-                casing = (m("cryo_forge_casing") if kind_id in CRYO else m("steel_casing") if kind_id in DEEP else "create:brass_casing" if kind_id in CHAT3 else m("steel_casing") if kind_id in CHAT4_STEEL
+                casing = "create:copper_casing" if kind_id in BRONZE else (m("cryo_forge_casing") if kind_id in CRYO else m("steel_casing") if kind_id in DEEP else "create:brass_casing" if kind_id in CHAT3 else m("steel_casing") if kind_id in CHAT4_STEEL
                           else m("titanium_casing"))
                 recipe = {"type": "minecraft:crafting_shaped", "category": "misc",
                           "pattern": ["BRB", "GMG", "BCB"],
@@ -1118,7 +1147,7 @@ def out(i, n=1):
 #: recipe dir -> {file name: (ingredients, results, time, heat)}
 def machine_recipes():
     steel, billet, bar = f"{MOD}:gated/ingots/steel", m("degassed_steel_billet"), m("blister_steel_bar")
-    return {
+    return {**bronze_recipes(), **{
         "vacuum_arc_remelting": {
             "degassed_steel_billet": (tag(steel) + fluid(m("argon"), 25), [out(billet)], 100, None),
             "titanium_ingot": (item(m("titanium_sponge")) + fluid(m("argon"), 100), [out(m("titanium_ingot"))], 100, None),
@@ -1150,7 +1179,7 @@ def machine_recipes():
             "metal_girder": (tag("c:plates/iron") + item("create:andesite_alloy"), [out("create:metal_girder", 4)], 60, None),
             "steel_girder": (tag(f"{MOD}:gated/plates/steel", 2) + tag(steel, 2), [out(m("steel_girder"))], 100, None),
         },
-    } | chat2_recipes() | chat3_recipes() | chat4_recipes() | chat5_recipes() | chat6_recipes() | chat8_recipes() | chat9_recipes()
+    } | chat2_recipes() | chat3_recipes() | chat4_recipes() | chat5_recipes() | chat6_recipes() | chat8_recipes() | chat9_recipes()}
 
 
 def cooled(entries, name, ings, res, time, fluids, heat=None):
@@ -1363,7 +1392,7 @@ def check_inputs():
                         missing.append(ing["tag"])
             for r in res:
                 ns, path = r["id"].split(":")
-                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and path not in HEAVY_PARTS and path not in FORGE_PARTS and path not in CRYO_PARTS and path not in DEEP_ITEMS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
+                if ns == MOD and path not in PARTS and path not in CAST_PARTS and path not in STEEL_PARTS and path not in HEAVY_PARTS and path not in FORGE_PARTS and path not in CRYO_PARTS and path not in DEEP_ITEMS and path not in BRONZE_PARTS and not (ASSETS / "models" / "item" / f"{path}.json").exists():
                     missing.append(r["id"])
     if missing:
         sys.exit("gen_industry4: missing tags/items: " + ", ".join(sorted(set(missing))))
@@ -1721,6 +1750,31 @@ def info8():
         "Glass with a Rime Crystal into 2 Insulated Glass (20 s), times at 16 RPM. Set the filter to pick the product.")
 
 
+def info_bronze():
+    LANG[f"{MOD}.info.industry4.lost_wax_bench"] = (
+        "The Lost-Wax Bench presses 1 Honeycomb and 2 Clay Balls into a Wax Mould (5 s at 16 RPM), then pours 180 mB of Molten "
+        "Bronze into the mould for a Cast Bronze Fitting (10 s), up to 2 per cycle. Set the filter to pick the product.")
+    LANG[f"{MOD}.info.industry4.bell_casting_pit"] = (
+        "The Bell Casting Pit casts a Wax Mould, 2 Clay Balls, a Cast Bronze Fitting and 540 mB of Molten Bronze into a "
+        "Tuned Alarm Bell in 30 s at 16 RPM.")
+    LANG[f"{MOD}.info.industry4.centrifugal_caster"] = (
+        "The Centrifugal Caster spins 90 mB of Molten Bronze into a Bronze Ring (3 s) or 180 mB into a Bronze Sleeve (5 s) "
+        "at 16 RPM, up to 4 per cycle. Each casting also uses up 1 Sand as mould wash. "
+        "Set the filter to pick the product.")
+
+
+def bronze_recipes():
+    """Bronze foundry: metal goes into new parts that nothing melts or salvages back."""
+    bronze = m("molten_bronze")
+    wax = {"wax_mould": (item("minecraft:honeycomb") + item("minecraft:clay_ball", 2), [out(m("wax_mould"))], 100, None),
+           "cast_bronze_fitting": (item(m("wax_mould")) + fluid(bronze, 180), [out(m("cast_bronze_fitting"))], 200, None)}
+    bell = {"tuned_alarm_bell": (item(m("wax_mould")) + item("minecraft:clay_ball", 2) + item(m("cast_bronze_fitting"))
+                                 + fluid(bronze, 540), [out(m("tuned_alarm_bell"))], 600, None)}
+    spin = {"bronze_ring": (item("minecraft:sand") + fluid(bronze, 90), [out(m("bronze_ring"))], 60, None),
+            "bronze_sleeve": (item("minecraft:sand") + fluid(bronze, 180), [out(m("bronze_sleeve"))], 100, None)}
+    return {"lost_wax_casting": wax, "bell_casting": bell, "centrifugal_casting": spin}
+
+
 def write_lang():
     subprocess.run([sys.executable, str(ROOT / "tools" / "lang_add.py"), "-f", "-"],
                    input=json.dumps(LANG), text=True, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
@@ -1739,6 +1793,7 @@ def main():
     info6()
     info7()
     info8()
+    info_bronze()
     write_lang()
     print(f"Generated Industry IV: {len(KINDS) * 2} machines, {sum(len(v) for v in machine_recipes().values())} machine recipes, "
           f"{len(LANG)} lang keys.")
