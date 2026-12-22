@@ -82,3 +82,19 @@ Bitumen and Asphalt Binder are now a line: deasphalt -> hydrocrack or hydrotreat
   (`check_supercompressed.py`). Renderers: `oilworks/client/OilUnitsClient` (also the chat 3 Separator and Treater shafts).
 
 Assets, recipes, lang, advancements: `python3 tools/fluids/gen_heavy.py`; fluid textures: `gen_fluid_textures.py`. No Ponder.
+
+## Chat 5: tar (`fluids/tar/`)
+
+Tar (Pitch Kiln, skimming, distilling) is now split: **Tar Still / Compressed / Parallel / Routed** (Cast Iron, 8 SU/RPM,
+Superheated, `tar_stilling`): 1000 mB Tar to 450 Creosote + 150 Naphtha + 2 Naphthalene + 3 Coal Tar Pitch (200 ticks).
+
+- **Naphthalene:** compacts to Mothballs (use: resets time since rest, so no Phantoms); Reactor with Plant Oil and Oxygen
+  to 750 mB Plasticizer (PVC, foam).
+- **Coal Tar Pitch:** fuel 1200, asphalt x5, Oakum (+ 2 String = 2), Tar Coating (+ 100 mB Naphtha = 2).
+- **Oakum / Tar Coating** (`PipeCareItem`, `CorrosionData.seal/coat`): caulk a corroded pipe or tank / block C1
+  corrosion until broken (C2 and superacids ignore the coating).
+- **Tar Pit:** 2000 mB Tar trap (`TrapOwnerBlockEntity` filter; survival players are always held), 20 mB per second held.
+- **Pressure Treating Cylinder / Compressed** (no power): every 100 ticks up to 16 (64) planks at 30 mB or logs at 100 mB
+  Creosote (5 Treated Planks a log). Hand-coded, no recipe type.
+- No Supercompressed twins (`check_supercompressed.py`). Assets, recipes, lang, advancements: `tools/fluids/gen_tar.py`.
+  No Ponder.

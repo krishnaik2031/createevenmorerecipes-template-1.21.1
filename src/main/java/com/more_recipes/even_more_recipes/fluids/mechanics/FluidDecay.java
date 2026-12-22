@@ -104,7 +104,8 @@ public final class FluidDecay {
 
         int corrosion = FluidHazards.corrosionLevel(fluid);
         if (corrosion > material.resistance && (corrosion >= 2 || random.nextFloat() < MILD_CORROSION_CHANCE)
-            && !CorrosionData.get(level).isPlated(pos)) {
+            && !CorrosionData.get(level).isPlated(pos)
+            && !(corrosion < 2 && CorrosionData.get(level).isCoated(pos))) {
             int stage = CorrosionData.get(level).advance(pos);
             // Fluid Expansion III: a superacid in copper, iron or bronze eats two stages per tick.
             if (corrosion >= FluidHazards.SUPERACID && material.resistance == 0 && stage < CorrosionData.BURST)
