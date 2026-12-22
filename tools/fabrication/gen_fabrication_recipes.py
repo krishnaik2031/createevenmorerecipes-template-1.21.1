@@ -535,8 +535,9 @@ def write_all():
 
 
 def _extra_owned(path):
+    """True for a file another generator writes inside one of our machine directories (never delete those)."""
     parts = path.relative_to(RECIPES).parts
-    return len(parts) >= 2 and parts[:2] == ("sand_casting", "fluids")
+    return parts[:2] in (("sand_casting", "fluids"), ("stamping", "fluids3"), ("stamping", "fluids4"))
 
 
 # --- checks ----------------------------------------------------------------------------------------------------------

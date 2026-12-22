@@ -3,31 +3,25 @@
 
 Usage (from the repo root; standard library only):
 
-    python3 tools/check_assets.py [--only <substring>]
+    python3 tools/check_assets.py [--only s] [--changed] [--no-warn]
 
 Blocks listed in NO_ITEM / NO_LOOT (technical blocks, encased and glass pipes) are skipped.
 
-Errors (exit code 1): a blockstate model that doesn't exist, a model whose parent or texture (in our namespace) is
+Errors (`asset`): a blockstate model that doesn't exist, a model whose parent or texture (in our namespace) is
 missing, a block (one with a blockstate) with no loot table or no item model, a loot table naming an item that has
 no item model, a lang file that isn't valid JSON, a lang value with a bare % (only %s, %1$s and %% are allowed; a
 bare one renders as "Format Error").
-Warnings: an item model (an item or a block) with no `item.<mod>.<id>` / `block.<mod>.<id>` lang entry.
-
---only filters the report to ids/paths containing the substring (the checks still run over everything).
+Warnings (`asset`): an item model (an item or a block) with no `item.<mod>.<id>` / `block.<mod>.<id>` lang entry.
 """
 
 import json
 import re
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-MOD = "createevenmorerecipes"
-ASSETS = ROOT / "src/main/resources/assets" / MOD
-DATA = ROOT / "src/main/resources/data" / MOD
+from _check_common import ASSETS, DATA, MOD, TOOLS, cli  # noqa: E402
 
-errors = []
-warnings = []
+NAME = "check_assets"
+PREFIXES = ("asset",)  # finding ids this check emits (stale-allowlist detection)
 
 # Blocks that are deliberately not items (and so need no item model), or deliberately have no loot table of their
 # own. Suffixes match the encased and glass pipe variants of every fluid tier.
@@ -91,23 +85,14 @@ FLUID_BLOCKS = (
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
 # Culinary: the planted block of every crop has no item (its seed or cuttings place it).
-sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
+sys.path.insert(0, str(TOOLS / "culinary"))
 from culinary_table import CROPS as CULINARY_CROPS, PERENNIALS as CULINARY_PERENNIALS  # noqa: E402
 from culinary2_table import CROPS2 as CULINARY2_CROPS, PERENNIALS2 as CULINARY2_PERENNIALS  # noqa: E402
-sys.path.insert(0, str(Path(__file__).resolve().parent / "frontier2"))
+sys.path.insert(0, str(TOOLS / "frontier2"))
 from f2_table import FIBRE_CROPS  # noqa: E402
 CULINARY_PLANTS = {c[0] + "_plant" for c in CULINARY_CROPS + CULINARY2_CROPS} | {p[0] for p in CULINARY_PERENNIALS + CULINARY2_PERENNIALS} | {c[0] + "_plant" for c in FIBRE_CROPS}  # + Frontier + Workshop fibre crops
 NO_ITEM = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", "coffee_bush", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS, *CULINARY_PLANTS}
 NO_LOOT = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
-
-
-def load(path):
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError) as e:
-        errors.append("%s: cannot read (%s)" % (path.relative_to(ROOT), e))
-        return None
 
 
 def own(ref):
@@ -124,12 +109,12 @@ def own_strict(ref):
     return own(ref)
 
 
-def check_model_ref(owner, ref, kind):
+def check_model_ref(ctx, owner, ref, kind):
     path = own_strict(ref)
     if path is None:
         return
-    if not (ASSETS / "models" / (path + ".json")).exists():
-        errors.append("%s: %s model %s does not exist" % (owner, kind, ref))
+    if not ctx.has_file(ASSETS / "models" / (path + ".json")):
+        ctx.error("asset", "%s: %s model %s does not exist" % (owner, kind, ref))
 
 
 def blockstate_models(state):
@@ -150,89 +135,76 @@ def blockstate_models(state):
     return refs
 
 
-def main():
-    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
-
-    lang = load(ASSETS / "lang/en_us.json") or {}
+def run(ctx):
+    lang = ctx.lang()
 
     # Lang values are format strings (Component.translatable, Ponder's I18n.get): a bare % shows "Format Error".
     for key, value in lang.items():
         if isinstance(value, str) and "%" in re.sub(r"%(?:%|\d+\$s|s)", "", value):
-            errors.append("lang %s: bare %% (write %%%% for a literal percent sign)" % key)
+            ctx.error("asset", "lang %s: bare %% (write %%%% for a literal percent sign)" % key)
 
     # Blockstates: models exist; loot table and item model exist.
     blocks = []
-    for bs in sorted((ASSETS / "blockstates").glob("*.json")):
+    for bs in ctx.files(ASSETS / "blockstates", ".json", deep=False):
         name = bs.stem
         blocks.append(name)
-        state = load(bs)
+        state = ctx.load(bs)
         if state is None:
             continue
         for ref in blockstate_models(state):
-            check_model_ref("blockstates/%s.json" % name, ref, "blockstate")
-        if name not in NO_LOOT and not (DATA / "loot_table/blocks" / (name + ".json")).exists():
-            errors.append("block %s has no loot table (loot_table/blocks/%s.json)" % (name, name))
+            check_model_ref(ctx, "blockstates/%s.json" % name, ref, "blockstate")
+        if name not in NO_LOOT and not ctx.has_file(DATA / "loot_table/blocks" / (name + ".json")):
+            ctx.error("asset", "block %s has no loot table (loot_table/blocks/%s.json)" % (name, name))
         if (name not in NO_ITEM and not name.endswith(NO_ITEM_SUFFIXES)
-                and not (ASSETS / "models/item" / (name + ".json")).exists()):
-            errors.append("block %s has no item model (models/item/%s.json)" % (name, name))
+                and not ctx.has_file(ASSETS / "models/item" / (name + ".json"))):
+            ctx.error("asset", "block %s has no item model (models/item/%s.json)" % (name, name))
 
     # Models: parent and textures.
-    for model in sorted((ASSETS / "models").rglob("*.json")):
+    for model in ctx.files(ASSETS / "models", ".json"):
         rel = model.relative_to(ASSETS).as_posix()
-        data = load(model)
+        data = ctx.load(model)
         if not isinstance(data, dict):
             continue
         parent = data.get("parent")
         if parent:
-            check_model_ref(rel, parent, "parent")
+            check_model_ref(ctx, rel, parent, "parent")
         for key, tex in (data.get("textures") or {}).items():
             if not isinstance(tex, str) or tex.startswith("#"):
                 continue
             path = own_strict(tex)
-            if path is not None and not (ASSETS / "textures" / (path + ".png")).exists():
-                errors.append("%s: texture %s (%s) does not exist" % (rel, key, tex))
+            if path is not None and not ctx.has_file(ASSETS / "textures" / (path + ".png")):
+                ctx.error("asset", "%s: texture %s (%s) does not exist" % (rel, key, tex))
         # Vanilla's model loader rejects these and drops the whole model (only visible in the client log).
         for i, element in enumerate(data.get("elements") or []):
             angle = (element.get("rotation") or {}).get("angle")
             if angle is not None and angle not in (-45, -22.5, 0, 22.5, 45):
-                errors.append("%s: element %d rotation angle %s (only -45/-22.5/0/22.5/45 allowed)" % (rel, i, angle))
+                ctx.error("asset", "%s: element %d rotation angle %s (only -45/-22.5/0/22.5/45 allowed)" % (rel, i, angle))
         for context, transform in (data.get("display") or {}).items():
             for key in ("rotation", "translation", "scale"):
                 if key in (transform or {}) and not (isinstance(transform[key], list) and len(transform[key]) == 3):
-                    errors.append("%s: display.%s.%s must be a [x, y, z] array" % (rel, context, key))
+                    ctx.error("asset", "%s: display.%s.%s must be a [x, y, z] array" % (rel, context, key))
 
     # Loot tables: the items they drop have an item model.
-    for loot in sorted((DATA / "loot_table/blocks").glob("*.json")):
-        data = load(loot)
+    for loot in ctx.files(DATA / "loot_table/blocks", ".json", deep=False):
+        data = ctx.load(loot)
         text = json.dumps(data)
         for part in text.split('"name": "')[1:]:
             ref = part.split('"')[0]
             path = own_strict(ref)
-            if path and not (ASSETS / "models/item" / (path + ".json")).exists():
-                errors.append("loot_table/blocks/%s: drops %s, which has no item model" % (loot.name, ref))
+            if path and not ctx.has_file(ASSETS / "models/item" / (path + ".json")):
+                ctx.error("asset", "loot_table/blocks/%s: drops %s, which has no item model" % (loot.name, ref))
 
     # Lang: every item model should have a name.
     block_names = set(blocks)
-    for model in sorted((ASSETS / "models/item").glob("*.json")):
+    for model in ctx.files(ASSETS / "models/item", ".json", deep=False):
         name = model.stem
         kind = "block" if name in block_names else "item"
         key = "%s.%s.%s" % (kind, MOD, name)
         if key not in lang:
             alt = "%s.%s.%s" % ("item" if kind == "block" else "block", MOD, name)
             if alt not in lang:
-                warnings.append("no lang entry %s for models/item/%s.json" % (key, name))
-
-    def shown(lines):
-        return [l for l in lines if only is None or only in l]
-
-    for l in shown(errors):
-        print("ERROR  ", l)
-    for l in shown(warnings):
-        print("WARNING", l)
-    print("%d error(s), %d warning(s)%s" % (len(shown(errors)), len(shown(warnings)),
-                                            "" if only is None else " (filtered by %r)" % only))
-    sys.exit(1 if shown(errors) else 0)
+                ctx.warn("asset", "no lang entry %s for models/item/%s.json" % (key, name))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(cli(NAME, run))
