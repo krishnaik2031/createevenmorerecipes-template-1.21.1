@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.culinary.chocolate.Chocolate;
 import com.more_recipes.even_more_recipes.culinary.bakery.Bakery;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryChocolatier;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
@@ -41,6 +42,10 @@ public enum Station {
     CANNING_LINE("canning_line", true, 6, MachineLayout.items(3, 3), () -> Larder.CANNING, MapColor.METAL),
     // Gulab jamun: the Syrup Vat soaks in syrup from its tank, heated like the Brick Oven
     SYRUP_VAT("syrup_vat", true, 4, MachineLayout.items(3, 3).withInputTank(2000), () -> Mithai.SYRUP_SOAKING, MapColor.COLOR_ORANGE),
+    // Dessert Expansion chat 1, bean to bar: the Tempering Table pours tempered chocolate, the Moulder takes it from its tank
+    COCOA_CONCHE("cocoa_conche", false, 3, MachineLayout.items(2, 3), () -> Chocolate.CONCHING, MapColor.COLOR_BROWN),
+    TEMPERING_TABLE("tempering_table", true, 2, MachineLayout.items(3, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Chocolate.TEMPERING, MapColor.QUARTZ),
+    CHOCOLATE_MOULDER("chocolate_moulder", false, 2, MachineLayout.items(2, 3).withInputTank(2000), () -> Chocolate.MOULDING, MapColor.TERRACOTTA_BROWN),
     // chat 4, the drinks; four of them pour a drink into a 2000 mB output tank, the Soda Fountain needs a Cold Plate instead of heat
     TEA_PRESS("tea_press", true, 2, MachineLayout.items(3, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.TEA_PRESSING, MapColor.COLOR_GREEN),
     WITHERING_RACK("withering_rack", false, 1, MachineLayout.items(3, 3), () -> Drinks.WITHERING, MapColor.WOOD),

@@ -27,6 +27,9 @@ public final class CulinaryPonderTags {
         // larder
         "confectionery_kettle", "ice_cream_churn", "cheese_cave", "pickling_crock", "canning_line", "empty_can",
         "syrup_vat", "gulab_jamun_bowl", "compressed_syrup_vat", "supercompressed_syrup_vat",
+        "cocoa_conche", "tempering_table", "chocolate_moulder", "compressed_cocoa_conche", "compressed_tempering_table",
+        "compressed_chocolate_moulder", "supercompressed_cocoa_conche", "supercompressed_tempering_table",
+        "supercompressed_chocolate_moulder",
         // drinks
         "withering_rack", "tea_press", "coffee_roaster", "espresso_machine", "cocktail_shaker", "soda_fountain",
         // bakery (scenes in CulinaryBakeryScenes)
