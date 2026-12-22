@@ -27,7 +27,8 @@
               "createevenmorerecipes:boiler_house_controller",
               "createevenmorerecipes:foundry_casting_floor_controller",
               "createevenmorerecipes:hyperbolic_cooling_tower_controller",
-              "createevenmorerecipes:bulk_silo_complex_controller"
+              "createevenmorerecipes:bulk_silo_complex_controller",
+              "createevenmorerecipes:fountain_works_controller"
             ]
           }
         ]
