@@ -64,6 +64,11 @@ public final class TrolleyInfo {
         add(reg, Trolleys.BULK_LOADER_ITEM.get(), "bulk_loader");
         add(reg, Trolleys.INSERTER_ITEM.get(), "trolley_inserter");
         add(reg, Trolleys.EJECTOR_ITEM.get(), "trolley_ejector");
+        add(reg, Trolleys.DISPATCH_ITEM.get(), "dispatch_controller");
+        add(reg, Trolleys.DEMAND_ITEM.get(), "demand_station");
+        add(reg, Trolleys.PARKING_ITEM.get(), "parking_yard");
+        add(reg, Trolleys.DISPATCH_MONITOR_ITEM.get(), "dispatch_monitor");
+        add(reg, Trolleys.PRIORITY_TAG.get(), "priority_tag");
         add(reg, Trolleys.ROUTE_CARD.get(), "route_card");
         add(reg, Trolleys.WAYPOINT_ITEM.get(), "waypoint_post");
         add(reg, Trolleys.TIMETABLE_ITEM.get(), "timetable_depot");

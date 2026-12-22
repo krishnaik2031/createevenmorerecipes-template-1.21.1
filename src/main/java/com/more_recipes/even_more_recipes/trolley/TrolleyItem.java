@@ -90,6 +90,11 @@ public class TrolleyItem extends Item {
     }
 
     /** A locked trolley (Trolley Lock) is unloaded only at an Addressed Station with a matching address filter. */
+    /** The level of the trolley's Priority Tag (0 = none, 1 to {@value PriorityTagItem#MAX}). */
+    public static int priorityOf(ItemStack trolley) {
+        return trolley.getOrDefault(Trolleys.PRIORITY.get(), 0);
+    }
+
     public static boolean isLocked(ItemStack trolley) {
         return hasUpgrade(trolley, TrolleyUpgrade.LOCK);
     }
@@ -252,6 +257,8 @@ public class TrolleyItem extends Item {
                     .copy().withStyle(ChatFormatting.GREEN));
         TrolleyCondition.appendTooltip(stack, tooltip);
         RouteData route = Routes.of(stack);
+        if (priorityOf(stack) > 0)
+            tooltip.add(PriorityTagItem.describe(priorityOf(stack)));
         if (route != null && !route.isEmpty())
             RouteCards.appendRoute(tooltip, route, true);
         if (kind == Kind.PACKAGES)
