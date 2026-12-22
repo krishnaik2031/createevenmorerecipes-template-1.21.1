@@ -1,4 +1,16 @@
 {
+  "tatami_mat_block": {
+    "shape": "cube",
+    "tool": "hoe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tatami_mat_block.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_block.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tatami_mat_block.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tatami_mat_block.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tatami_mat_block.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tatami_mat_block.json"
+    ]
+  },
   "brushed_stainless_panel": {
     "shape": "cube",
     "tool": "pickaxe",

@@ -150,5 +150,236 @@
     "lang": [
       "item.createevenmorerecipes.trifle"
     ]
+  },
+  "waffle": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/waffle.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/waffle.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/waffle_ironing/culinary/waffle.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.waffle"
+    ]
+  },
+  "chocolate_waffle": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chocolate_waffle.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chocolate_waffle.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/waffle_ironing/culinary/chocolate_waffle.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chocolate_waffle"
+    ]
+  },
+  "cinnamon_waffle": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/cinnamon_waffle.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cinnamon_waffle.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/waffle_ironing/culinary/cinnamon_waffle.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.cinnamon_waffle"
+    ]
+  },
+  "berry_waffle": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/berry_waffle.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/berry_waffle.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/berry_waffle.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.berry_waffle"
+    ]
+  },
+  "crepe": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/crepe.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/crepe.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crepe_griddling/culinary/crepe.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.crepe"
+    ]
+  },
+  "chocolate_crepe": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chocolate_crepe.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chocolate_crepe.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crepe_griddling/culinary/chocolate_crepe.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chocolate_crepe"
+    ]
+  },
+  "berry_crepe": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/berry_crepe.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/berry_crepe.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/berry_crepe.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.berry_crepe"
+    ]
+  },
+  "banana_crepe": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/banana_crepe.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/banana_crepe.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/banana_crepe.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.banana_crepe"
+    ]
+  },
+  "dorayaki": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/dorayaki.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dorayaki.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crepe_griddling/culinary/dorayaki.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.dorayaki"
+    ]
+  },
+  "sweet_bean_paste": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/sweet_bean_paste.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sweet_bean_paste.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/mochi_pounding/culinary/sweet_bean_paste.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.sweet_bean_paste",
+      "item.createevenmorerecipes.sweet_bean_paste.tooltip.summary"
+    ]
+  },
+  "mochi": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/mochi.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mochi.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/mochi_pounding/culinary/mochi.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.mochi"
+    ]
+  },
+  "dango": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/dango.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dango.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/mochi_pounding/culinary/dango.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.dango"
+    ]
+  },
+  "mitarashi_dango": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/mitarashi_dango.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mitarashi_dango.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/mitarashi_dango.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.mitarashi_dango"
+    ]
+  },
+  "hanami_dango": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/hanami_dango.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hanami_dango.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/hanami_dango.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.hanami_dango"
+    ]
+  },
+  "matcha_mochi": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/matcha_mochi.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/matcha_mochi.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/matcha_mochi.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.matcha_mochi"
+    ]
+  },
+  "daifuku": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/daifuku.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/daifuku.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/daifuku.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.daifuku"
+    ]
+  },
+  "berry_daifuku": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/berry_daifuku.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/berry_daifuku.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/berry_daifuku.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.berry_daifuku"
+    ]
+  },
+  "ice_cream_mochi": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/ice_cream_mochi.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ice_cream_mochi.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/ice_cream_mochi.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.ice_cream_mochi"
+    ]
+  },
+  "banana_fritter": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/banana_fritter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/banana_fritter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/frying/culinary/banana_fritter.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.banana_fritter"
+    ]
+  },
+  "funnel_cake": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/funnel_cake.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/funnel_cake.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/frying/culinary/funnel_cake.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.funnel_cake"
+    ]
+  },
+  "fried_ice_cream": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/fried_ice_cream.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/fried_ice_cream.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/frying/culinary/fried_ice_cream.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.fried_ice_cream"
+    ]
+  },
+  "chocolate_churro": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chocolate_churro.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chocolate_churro.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/chocolate_churro.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chocolate_churro"
+    ]
+  },
+  "caramel_churro": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/caramel_churro.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/caramel_churro.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/plating/culinary/caramel_churro.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.caramel_churro"
+    ]
   }
 }

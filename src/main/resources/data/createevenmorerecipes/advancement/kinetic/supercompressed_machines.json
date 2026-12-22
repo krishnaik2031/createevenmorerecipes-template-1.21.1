@@ -486,6 +486,16 @@
         ]
       }
     },
+    "supercompressed_crepe_griddle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_crepe_griddle"
+          }
+        ]
+      }
+    },
     "supercompressed_crop_harvester": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1176,6 +1186,16 @@
         ]
       }
     },
+    "supercompressed_mochi_mortar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_mochi_mortar"
+          }
+        ]
+      }
+    },
     "supercompressed_mushroom_cellar": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1806,6 +1826,16 @@
         ]
       }
     },
+    "supercompressed_waffle_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_waffle_iron"
+          }
+        ]
+      }
+    },
     "supercompressed_water_tower": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1926,6 +1956,7 @@
       "supercompressed_copper_kettle",
       "supercompressed_core_oven",
       "supercompressed_cotton_candy_spinner",
+      "supercompressed_crepe_griddle",
       "supercompressed_crop_harvester",
       "supercompressed_crop_planter",
       "supercompressed_cross_breeder",
@@ -1995,6 +2026,7 @@
       "supercompressed_mercury_still",
       "supercompressed_milker",
       "supercompressed_millstone",
+      "supercompressed_mochi_mortar",
       "supercompressed_mushroom_cellar",
       "supercompressed_net_maker",
       "supercompressed_noble_gas_adsorber",
@@ -2058,6 +2090,7 @@
       "supercompressed_tube_mill",
       "supercompressed_ultrasonic_flaw_detector",
       "supercompressed_verneuil_furnace",
+      "supercompressed_waffle_iron",
       "supercompressed_water_tower",
       "supercompressed_wax_press",
       "supercompressed_wheelwrights_bench",

@@ -46,7 +46,7 @@ public class HeatedStationBlockEntity extends HeatedKitchenBlockEntity<StandardP
     protected void clientTick() {
         if (station == Station.BRICK_OVEN || station == Station.BBQ_SMOKER || station == Station.TANDOOR_OVEN)
             puff(ParticleTypes.CAMPFIRE_COSY_SMOKE, 12, 0.9);
-        else if (station == Station.GRIDDLE)
+        else if (station == Station.GRIDDLE || station == Station.WAFFLE_IRON || station == Station.CREPE_GRIDDLE)
             puff(ParticleTypes.SMOKE, 16, 0.75);
         else if (station == Station.STEAMER)
             puff(ParticleTypes.CLOUD, 6, 0.9);

@@ -39,6 +39,7 @@ YIELD_CAP = 10.0
 
 # Vanilla / Create / TaCZ / worldgen / in-world-created items/fluids that are available without a recipe.
 OWN_NATURAL_SOURCES = {
+    MOD + ":banana",  # drops from jungle leaves (global loot modifier)
     # Steel Variants: Weathering Steel Sheeting rusts into these in the world (oxidizables data map)
     *[MOD + ":" + stage + "_weathering_steel_sheeting" + shape
       for stage in ("exposed", "weathered", "oxidized") for shape in ("", "_slab", "_stairs")],
