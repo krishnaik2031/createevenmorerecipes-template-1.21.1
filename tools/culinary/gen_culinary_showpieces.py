@@ -282,6 +282,7 @@ def desserts():
     ids += [i for i in OLD_DESSERTS if i not in ids]
     ids += CHOCOLATIER_DESSERTS  # Dessert Expansion chat 2
     ids += FROZEN_DESSERTS  # Dessert Expansion chat 3
+    ids += ["sundae", "banana_split"] + [f + "_float_bottle" for f in ("cola", "cream_soda", "berry", "apple")]  # chat 4
     return ids
 
 

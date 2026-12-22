@@ -38,6 +38,10 @@
     "createevenmorerecipes:cola_bucket",
     "createevenmorerecipes:cream_soda_bucket",
     "createevenmorerecipes:berry_soda_bucket",
-    "createevenmorerecipes:apple_soda_bucket"
+    "createevenmorerecipes:apple_soda_bucket",
+    "createevenmorerecipes:cola_float_bucket",
+    "createevenmorerecipes:cream_soda_float_bucket",
+    "createevenmorerecipes:berry_float_bucket",
+    "createevenmorerecipes:apple_float_bucket"
   ]
 }

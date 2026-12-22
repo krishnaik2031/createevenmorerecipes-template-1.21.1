@@ -62,6 +62,8 @@ from culinary2_table import NOT_CRAFTED2, RANKS2  # noqa: E402
 from culinary_chocolate_table import CHOCOLATIER_RANKS  # noqa: E402
 from culinary_frozen_table import FROZEN_RANKS  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
+
+NOT_CRAFTED2 = set(NOT_CRAFTED2) | {"banana"}  # only jungle leaves give it (gen_culinary_parlour.py)
 STATIONS2_IDS = {s[0] for s in STATIONS2}  # Culinary II stations keep their recipes in culinary2/
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
                             edible_ids, seed_ids)
@@ -445,6 +447,8 @@ def check_drinks(ctx):
             if len(fluids_in) != 1 or len(fluids_out) != 1 or len(data.get("results", [])) != 1:
                 ctx.error("food-drinks", "%s: a %s recipe takes exactly one fluid and pours exactly one fluid" % (path, kind), file=path)
                 continue
+            if kind == "soda_dispensing" and fluids_out[0].get("id", "").endswith("_float"):
+                allowed = {MOD + ":" + d for d in ("cola", "cream_soda", "berry_soda", "apple_soda")}  # a float starts from a soda
             if allowed is not None and fluids_in[0]["fluid"] not in allowed:
                 ctx.error("food-drinks", "%s: a %s recipe takes %s, not %s" % (path, kind, sorted(allowed), fluids_in[0]["fluid"]), file=path)
             if fluids_out[0]["amount"] != 250 or fluids_in[0]["amount"] != 250:

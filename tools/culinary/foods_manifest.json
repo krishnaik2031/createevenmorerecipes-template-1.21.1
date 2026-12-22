@@ -1,0 +1,33 @@
+{
+  "banana": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/banana.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/banana.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.banana"
+    ]
+  },
+  "cream_dollop": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/cream_dollop.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/cream_dollop.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/compacting/culinary/cream_dollop.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.cream_dollop",
+      "item.createevenmorerecipes.cream_dollop.tooltip.summary"
+    ]
+  },
+  "candied_cherry": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/candied_cherry.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/candied_cherry.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/candied_cherry.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.candied_cherry",
+      "item.createevenmorerecipes.candied_cherry.tooltip.summary"
+    ]
+  }
+}
