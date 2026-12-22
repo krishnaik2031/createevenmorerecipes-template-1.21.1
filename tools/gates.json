@@ -69,7 +69,7 @@
   "thermal": {
     "mechanism": "thermal_mechanism",
     "gated_item_patterns": ["^(compressed_)?(river_intake|strainer)$", "^(flow_regulator|hand_transfer_pump|safety_shower|drip_feeder)$", 
-      "^alloy_annealer$", "^(magnetic_separator|magnetic_belt_puller|electromagnet_crane|induction_billet_heater|electrical_steel_motor_coil)$", "^(pasteuriser|hygienic_mixer|cip_washer|pickling_bath)$", "^stainless_steel_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|smart_mechanical_pump)$", "^centrifuge$",
+      "^alloy_annealer$", "^(magnetic_separator|magnetic_belt_puller|electromagnet_crane|induction_billet_heater|electrical_steel_motor_coil)$", "^(pasteuriser|hygienic_mixer|cip_washer|pickling_bath)$", "^stainless_steel_(fluid_tank|fluid_valve|mechanical_pump|smart_fluid_pipe|smart_mechanical_pump)$", "^centrifuge$", "^(carbide_furnace|acetylene_generator)$",
       "^(fan|press|mixer|millstone|deployer|cutter|crusher|arm|pump|bellows|crafter|machine|compressed)_extension$",
       "^pressurized_nozzle$",
       "^compressed_(\\w+_)?steam_engine$",
@@ -172,7 +172,7 @@
       "^(iron|bronze|steel|blazesteel)_flame_jet_trap$",
       "^smoke_screen_generator$",
       "^incendiary_mine$",
-      "^ember_bed$"
+      "^ember_bed$", "^(cutting|welding)_torch$", "^carbide_(helmet_)?lamp$"
     ]
   },
   "combustion": {

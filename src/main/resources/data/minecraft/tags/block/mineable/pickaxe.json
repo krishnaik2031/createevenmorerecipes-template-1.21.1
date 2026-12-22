@@ -1,5 +1,6 @@
 {
   "values": [
+    "createevenmorerecipes:acetylene_generator",
     "createevenmorerecipes:acid_etcher",
     "createevenmorerecipes:address_relabeler",
     "createevenmorerecipes:addressed_fluid_station",
@@ -392,6 +393,8 @@
     "createevenmorerecipes:canister_rack",
     "createevenmorerecipes:canning_line",
     "createevenmorerecipes:capacitor_bank",
+    "createevenmorerecipes:carbide_furnace",
+    "createevenmorerecipes:carbide_lamp",
     "createevenmorerecipes:carbon_black_furnace",
     "createevenmorerecipes:carbon_forge_casing",
     "createevenmorerecipes:carbon_steel_bars",
