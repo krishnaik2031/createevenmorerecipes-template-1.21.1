@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.workshop.sifter.SiftingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +35,22 @@ public final class MeshCoatings {
         COMPONENTS.registerComponentType("mesh_coating",
             b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
+    /** Tempered in the Mesh Loom beside a Blaze Burner: {@value #TEMPER_FACTOR}x durability, once. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> TEMPERED =
+        COMPONENTS.registerComponentType("mesh_tempered",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    public static final float TEMPER_FACTOR = 1.5f;
+
     private MeshCoatings() {}
+
+    public static boolean isTempered(ItemStack mesh) {
+        return Boolean.TRUE.equals(mesh.get(TEMPERED.get()));
+    }
+
+    public static void temper(ItemStack mesh) {
+        mesh.set(TEMPERED.get(), true);
+        mesh.set(DataComponents.MAX_DAMAGE, (int) (mesh.getMaxDamage() * TEMPER_FACTOR));
+    }
 
     public static void init() {}
 
