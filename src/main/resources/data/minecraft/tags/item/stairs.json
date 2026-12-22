@@ -177,6 +177,8 @@
     "createevenmorerecipes:riveted_plate_stairs",
     "createevenmorerecipes:boiler_plate_stairs",
     "createevenmorerecipes:brushed_stainless_panel_stairs",
-    "createevenmorerecipes:mirror_stainless_panel_stairs"
+    "createevenmorerecipes:mirror_stainless_panel_stairs",
+    "createevenmorerecipes:corrugated_weathering_facade_stairs",
+    "createevenmorerecipes:riveted_weathering_facade_stairs"
   ]
 }
