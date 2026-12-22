@@ -19,6 +19,9 @@ public final class CulinaryFluids {
     public static final ExpansionFluid MOCHA = ExpansionFluids.def("mocha:OILY:6E4430:V2");
     public static final ExpansionFluid ICED_COFFEE = ExpansionFluids.def("iced_coffee:WATERY:5A3A22");
     public static final ExpansionFluid HOT_CHOCOLATE = ExpansionFluids.def("hot_chocolate:OILY:5C3420:V2");
+    public static final ExpansionFluid WHITE_HOT_CHOCOLATE = ExpansionFluids.def("white_hot_chocolate:OILY:EAD8B0:V2");
+    public static final ExpansionFluid SPICED_HOT_CHOCOLATE = ExpansionFluids.def("spiced_hot_chocolate:OILY:6A2A18:V2");
+    public static final ExpansionFluid RUBY_HOT_CHOCOLATE = ExpansionFluids.def("ruby_hot_chocolate:OILY:B8566A:V2");
     public static final ExpansionFluid CHOCOLATE_MILK = ExpansionFluids.def("chocolate_milk:OILY:8A5A3C:V2");
     public static final ExpansionFluid VANILLA_MILKSHAKE = ExpansionFluids.def("vanilla_milkshake:OILY:F4E8C0:V2");
     public static final ExpansionFluid BERRY_MILKSHAKE = ExpansionFluids.def("berry_milkshake:OILY:E88CAC:V2");

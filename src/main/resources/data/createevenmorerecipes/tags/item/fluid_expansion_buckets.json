@@ -303,6 +303,9 @@
     "createevenmorerecipes:tempered_dark_chocolate_bucket",
     "createevenmorerecipes:tempered_milk_chocolate_bucket",
     "createevenmorerecipes:tempered_white_chocolate_bucket",
-    "createevenmorerecipes:tempered_ruby_chocolate_bucket"
+    "createevenmorerecipes:tempered_ruby_chocolate_bucket",
+    "createevenmorerecipes:white_hot_chocolate_bucket",
+    "createevenmorerecipes:spiced_hot_chocolate_bucket",
+    "createevenmorerecipes:ruby_hot_chocolate_bucket"
   ]
 }

@@ -2,6 +2,8 @@ package com.more_recipes.even_more_recipes.culinary.bakery;
 
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.culinary.chocolate.ChocolateBliss;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -57,6 +59,11 @@ public class FlavorCakeBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(BITES, 0));
     }
 
+    /** What the next bite or cut gives. */
+    protected Item slice(BlockState state) {
+        return slice.get();
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BITES);
@@ -75,7 +82,7 @@ public class FlavorCakeBlock extends Block {
         if (!(stack.getItem() instanceof CakeKnifeItem))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
-            ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(slice.get()));
+            ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(slice(state)));
             stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
             level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.8f, 1.2f);
             takeBite(level, pos, state);
@@ -90,11 +97,13 @@ public class FlavorCakeBlock extends Block {
         if (!player.canEat(false))
             return InteractionResult.PASS;
         if (!level.isClientSide) {
-            FoodProperties food = slice.get().components().get(DataComponents.FOOD);
+            FoodProperties food = slice(state).components().get(DataComponents.FOOD);
             if (food != null)
                 player.getFoodData().eat(food);
-            if (player instanceof ServerPlayer serverPlayer)
-                SugarRush.onEaten(serverPlayer, new ItemStack(slice.get()));
+            if (player instanceof ServerPlayer serverPlayer) {
+                SugarRush.onEaten(serverPlayer, new ItemStack(slice(state)));
+                ChocolateBliss.onEaten(serverPlayer, new ItemStack(slice(state)));
+            }
             level.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.5f, level.random.nextFloat() * 0.1f + 0.9f);
             takeBite(level, pos, state);
         }

@@ -183,6 +183,12 @@
     "createevenmorerecipes:tempered_white_chocolate",
     "createevenmorerecipes:flowing_tempered_white_chocolate",
     "createevenmorerecipes:tempered_ruby_chocolate",
-    "createevenmorerecipes:flowing_tempered_ruby_chocolate"
+    "createevenmorerecipes:flowing_tempered_ruby_chocolate",
+    "createevenmorerecipes:white_hot_chocolate",
+    "createevenmorerecipes:flowing_white_hot_chocolate",
+    "createevenmorerecipes:spiced_hot_chocolate",
+    "createevenmorerecipes:flowing_spiced_hot_chocolate",
+    "createevenmorerecipes:ruby_hot_chocolate",
+    "createevenmorerecipes:flowing_ruby_hot_chocolate"
   ]
 }

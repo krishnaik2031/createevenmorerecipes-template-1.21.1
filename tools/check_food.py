@@ -59,6 +59,7 @@ from culinary_bakery_table import (BAKER_DECOR, BAKERY_RANKS, CAKES, CHOC_DISHES
                                    SHOWPIECE_DISHES, SHOWPIECE_INGREDIENTS)
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary2"))
 from culinary2_table import NOT_CRAFTED2, RANKS2  # noqa: E402
+from culinary_chocolate_table import CHOCOLATIER_RANKS  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
 STATIONS2_IDS = {s[0] for s in STATIONS2}  # Culinary II stations keep their recipes in culinary2/
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
@@ -320,6 +321,7 @@ def culinary_ranks():
         ident = have.split(":", 1)[1]
         ranks.setdefault(ident, 3)
     ranks.update(BAKERY_RANKS)  # Bakery chat 1: batter < sponge < cake < slice
+    ranks.update(CHOCOLATIER_RANKS)  # Dessert Expansion chat 2
     ranks.update(RANKS2)  # Culinary II: seed / cutting 0 < produce 1 < spice / staple 2 < food 3
     return ranks
 
