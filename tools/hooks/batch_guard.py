@@ -9,12 +9,16 @@ Rules (Bash command, or Read/Edit/Write file_path):
   2. A lone `grep -n ...` / `sed -n 'A,Bp' ...` on a file                      -> tools/grep_ctx.py REGEX PATH [-C N]
   3. Raw `./gradlew build|compileJava|classes|jar`                             -> tools/build_quiet.py [task]
   4. Reading/editing en_us.json, fabrication/yields.json, mineable/pickaxe.json -> lang_find/lang_add, the generator, tag_find/tag_add
+  5. An Agent brief without the batching block of guide/workflow.md            -> paste the block (measured: about half the requests)
+     Read-only agent types and forks are exempt, `#no-batch-block` in the prompt skips it for a small lookup, and a brief kept in a
+     .md/.txt file that the prompt names by absolute path is read too. The block is taken from the guide, so there is no second copy.
 Escape hatch: put `#single` anywhere in a Bash command to skip rules 1-3 when one lone call is really what is needed.
 Wired up in .claude/settings.json; documented in guide/testing.md ("Batching hooks").
 """
 import json
 import re
 import sys
+from pathlib import Path
 
 BIG_FILES = [
     (re.compile(r"createevenmorerecipes/lang/en_us\.json$"),
@@ -31,6 +35,13 @@ GREP_N = re.compile(r"^\s*grep\s+(?:-\S*\s+)*-\S*n\S*\s")
 SED_N = re.compile(r"^\s*sed\s+-n\s+['\"]?\d+(,\d+)?p")
 GRADLE_RAW = re.compile(r"(^|[\s;&|])(\./)?gradlew\s+(?:-\S+\s+)*(build|compileJava|classes|jar)\b")
 CHAINED = re.compile(r"&&|;|\|\||\||\n")
+
+WORKFLOW = Path(__file__).resolve().parents[2] / "guide" / "workflow.md"
+BLOCK = re.compile(r"^## Batching block for subagent briefs$.*?^```markdown\n(.*?)^```", re.S | re.M)
+PLACEHOLDER = "<NAME THE"
+BLOCK_SHARE = 0.8  # share of the block's lines a brief must hold: allows small edits, not a summary
+EXEMPT_AGENTS = {"Explore", "Plan", "claude-code-guide", "web-fetch", "statusline-setup", "fork"}
+BRIEF_FILE = re.compile(r"/[^\s`'\"()<>]+\.(?:md|txt)\b")
 
 
 def deny(reason):
@@ -63,6 +74,37 @@ def check_bash(cmd):
                  "`grep -n` then `sed -n`. For one deliberate lookup add `#single`.")
 
 
+def squash(text):
+    return " ".join(text.split())
+
+
+def check_agent(inp):
+    if (inp.get("subagent_type") or "") in EXEMPT_AGENTS:
+        return
+    brief = inp.get("prompt") or ""
+    if "#no-batch-block" in brief:
+        return
+    try:
+        block = BLOCK.search(WORKFLOW.read_text(encoding="utf-8")).group(1)
+    except (OSError, AttributeError):
+        return  # guide moved or renamed: never block on our own breakage
+    for name in set(BRIEF_FILE.findall(brief)):
+        try:
+            if Path(name).stat().st_size < 200_000:
+                brief += "\n" + Path(name).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            pass
+    text = squash(brief)
+    lines = [squash(l) for l in block.splitlines() if l.strip() and PLACEHOLDER not in l]
+    how = ("Print it with `python3 tools/guide_section.py workflow \"Batching block for subagent briefs\"` and paste the fenced part at the end "
+           "of the brief, with the `<NAME THE ...>` placeholder replaced by this task's class and block names.")
+    if sum(l in text for l in lines) < BLOCK_SHARE * len(lines):
+        deny("Blocked by batch_guard: this brief lacks the batching block (guide/workflow.md), which roughly halves a subagent's requests. "
+             + how + " Only for a small lookup (a few calls, nothing built) add `#no-batch-block` to the prompt instead.")
+    if PLACEHOLDER in brief and str(WORKFLOW) not in brief:
+        deny("Blocked by batch_guard: the batching block still holds its placeholder. " + how)
+
+
 def main():
     try:
         data = json.load(sys.stdin)
@@ -72,6 +114,8 @@ def main():
     inp = data.get("tool_input") or {}
     if tool == "Bash":
         check_bash(inp.get("command", "") or "")
+    elif tool == "Agent":
+        check_agent(inp)
     elif tool in ("Read", "Edit", "Write", "NotebookEdit"):
         path = inp.get("file_path", "") or ""
         for rx, msg in BIG_FILES:
