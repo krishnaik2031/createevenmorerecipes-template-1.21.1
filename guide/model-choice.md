@@ -38,6 +38,8 @@ Which model and effort to use for planning an update. Building follows the rules
 
 ## Effort trial (2026-12-21)
 
+**Run on Sonnet 5.5 and Opus 5.5; not yet repeated on 5.6.** Both 5.6 models default to `medium` effort, and a level may not behave as it did on 5.5. The rules above stand until the trial is rerun.
+
 One brief ("Millwright": 3 blocks incl. a kinetic transmission and a recipe machine, 2 mixins into Create's `WaterWheelBlockEntity` and `WindmillBearingBlockEntity`), built five times in separate worktrees; the results were not merged.
 
 | Model + effort | Requests | Cache reads | Bugs that pass every check |
