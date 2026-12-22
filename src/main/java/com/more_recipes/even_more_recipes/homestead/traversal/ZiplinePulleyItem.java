@@ -47,7 +47,7 @@ public class ZiplinePulleyItem extends Item {
         BlockPos pos = context.getClickedPos();
         Block ropeBlock = BuiltInRegistries.BLOCK.get(ROPE_BLOCK_ID);
         var state = level.getBlockState(pos);
-        if (state.is(Ziplines.ANCHOR.get())) {
+        if (state.getBlock() instanceof com.more_recipes.even_more_recipes.travel.zip.CableAnchorBlock) {
             if (!level.isClientSide && Ziplines.ride(level, pos, player, context.getItemInHand(), powered())) {
                 level.playSound(null, pos, SoundEvents.FISHING_BOBBER_THROW, SoundSource.PLAYERS, 0.9f, 1.3f);
                 if (!player.isCreative())

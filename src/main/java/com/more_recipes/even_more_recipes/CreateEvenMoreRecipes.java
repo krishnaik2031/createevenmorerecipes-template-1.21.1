@@ -770,6 +770,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.travel.Travel.init(modEventBus);
         // Fluid and Industry chat 1: Bronze plumbing
         com.more_recipes.even_more_recipes.fluidindustry.plumbing.BronzePlumbing.init();
+        com.more_recipes.even_more_recipes.fluidindustry.foundry.BronzeFoundry.init();
+        com.more_recipes.even_more_recipes.fluidindustry.heat.HeatLoops.init();
         com.more_recipes.even_more_recipes.smart_pump.SmartPumps.register(modEventBus); // Smart Mechanical Pump
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         com.more_recipes.even_more_recipes.indlog.IndLog.register(modEventBus); // Industrial Logistics
@@ -898,6 +900,8 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.trolley.Trolleys.commonSetup();
             com.more_recipes.even_more_recipes.travel.Travel.commonSetup();
             com.more_recipes.even_more_recipes.fluidindustry.plumbing.BronzePlumbing.commonSetup();
+            com.more_recipes.even_more_recipes.fluidindustry.foundry.BronzeFoundry.commonSetup();
+            com.more_recipes.even_more_recipes.fluidindustry.heat.HeatLoops.commonSetup();
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.commonSetup(); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.commonSetup(); // Q14 Dispatch Core
             com.more_recipes.even_more_recipes.indlog.IndLog.commonSetup(); // Industrial Logistics
@@ -990,6 +994,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.redstone.retort.RetortTiers.registerCapabilities(event);
         com.more_recipes.even_more_recipes.millworks.Millworks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluidindustry.plumbing.BronzePlumbing.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluidindustry.foundry.BronzeFoundry.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluidindustry.heat.HeatLoops.registerCapabilities(event);
         com.more_recipes.even_more_recipes.transport.Transport.registerCapabilities(event);
         com.more_recipes.even_more_recipes.casing_expansion.CasingExpansion.registerCapabilities(event);
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.registerCapabilities(event); // Q6 Frost
@@ -1166,6 +1172,8 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.trolley.Trolleys.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.travel.Travel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.fluidindustry.plumbing.BronzePlumbing.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.fluidindustry.foundry.BronzeFoundry.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.fluidindustry.heat.HeatLoops.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.smart_pump.SmartPumps.tabItems().forEach(out); // Smart Mechanical Pump
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
             com.more_recipes.even_more_recipes.indlog.IndLog.tabItems().forEach(out); // Industrial Logistics

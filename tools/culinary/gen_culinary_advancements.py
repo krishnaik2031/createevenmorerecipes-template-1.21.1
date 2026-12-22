@@ -97,6 +97,13 @@ TREE = [
                                               "meringue", "vanilla_macaron", "berry_macaron", "chocolate_macaron", "chocolate_souffle",
                                               "trifle"], "challenge",
      "Dessert Trolley", "Make every custard and meringue dessert"),
+    # Dessert Expansion chat 7, world desserts
+    ("waffle_iron", "candy_jar", "place", "waffle_iron", "task", "Crisp Squares", "Place a Waffle Iron"),
+    ("crepe_griddle", "waffle_iron", "place", "crepe_griddle", "task", "Paper Thin", "Place a Crepe Griddle"),
+    ("mochi_mortar", "waffle_iron", "place", "mochi_mortar", "task", "Pound for Pound", "Place a Mochi Mortar"),
+    ("world_tour", "mochi_mortar", "all", ["waffle", "crepe", "mochi", "dango", "dorayaki", "daifuku", "kulfi", "funnel_cake",
+                                          "banana_fritter", "fried_ice_cream", "chocolate_churro"], "challenge",
+     "Dessert World Tour", "Taste your way around the world's desserts"),
     ("cheese_cave", "proofing_cabinet", "place", "cheese_cave", "task", "Aged to Perfection", "Place a Cheese Cave"),
     ("aged_cheese", "cheese_cave", "own", ["aged_cheddar", "gouda", "blue_cheese", "garlic_herb_cheese", "pepper_jack"], "goal",
      "Say Cheese", "Age a cheese in the Cheese Cave"),

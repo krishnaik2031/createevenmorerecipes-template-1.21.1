@@ -50,13 +50,13 @@ lng:CRYO:C8E0F0 helium:GAS:F8E0F0 reformate:OILY:F4E0A0 toluene:WATERY:F2ECC0 al
 premium_gasoline:OILY:FFE488 jet_fuel:OILY:E8D8A8 biodiesel:OILY:C8D860 lube_cut:OILY:B8902C
 asphalt_binder:OILY:14100C rich_amine:WATERY:7AA8C0 lean_amine:WATERY:A8D0E0 fire_foam:WATERY:F4F4F4
 octane_booster:WATERY:D8C8F0 cetane_improver:WATERY:E8F0D0 road_paint:WATERY:F8F8F0 oil_slick:OILY:0C0A08:P
-methane:GAS:DCEFF2 ethane:GAS:E4E0F4 propane:GAS:F4DCD0 butane:GAS:F0E4B8 dry_natural_gas:GAS:F2F4E0
+methane:GAS:DCEFF2 ethane:GAS:E4E0F4 propane:GAS:F4DCD0 butane:GAS:F0E4B8 dry_natural_gas:GAS:F2F4E0 acetylene:GAS:FFF2B0
 """
 FLUIDS = []
 for tok in TABLE.split():
     p = tok.split(":")
     FLUIDS.append((p[0], p[1], tuple(int(p[2][i:i + 2], 16) for i in (0, 2, 4)), len(p) > 3))
-assert len(FLUIDS) == 88
+assert len(FLUIDS) == 89
 
 # Fluid Expansion II fluids (tools/fluids2/fe2_fluids.py is their single table)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fluids2"))

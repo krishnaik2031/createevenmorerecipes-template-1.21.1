@@ -40,6 +40,11 @@ public abstract class GemRecipe extends ProcessingRecipe<SingleRecipeInput, Crys
     /** True if the recipe takes a fluid from the input tank (the CVD Reactor's feed gas). */
     protected abstract boolean needsFluid();
 
+    /** False for a recipe that may give only fluids (the Acetylene Generator). */
+    protected boolean needsItemResult() {
+        return true;
+    }
+
     /** True if the recipe needs Ultra heat. */
     public boolean ultra() {
         return params.ultra;
@@ -97,7 +102,7 @@ public abstract class GemRecipe extends ProcessingRecipe<SingleRecipeInput, Crys
                 + fluidIngredients.size() + ".");
         if (ingredients.isEmpty())
             errors.add("Needs at least one item ingredient.");
-        if (results.isEmpty())
+        if (results.isEmpty() && needsItemResult())
             errors.add("Needs at least one item result.");
         return errors;
     }

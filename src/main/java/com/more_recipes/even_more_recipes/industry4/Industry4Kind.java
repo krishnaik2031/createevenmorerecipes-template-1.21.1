@@ -91,7 +91,14 @@ public enum Industry4Kind {
     /** Deep Freeze: grows Rime Crystals out of Rime Dust in cold brine; a Frozen Cold Plate beside it; a filter picks the product. */
     CRYO_CRYSTALLIZER("cryo_crystallizer", "crystallizing", 2, 2, 2000, 2, 10, false, false, true, MapColor.COLOR_LIGHT_BLUE, ColdLevel.FROZEN),
     /** Deep Freeze: coats glass with metal vapour or seals a vacuum gap in it; an Absolute Cold Plate and a running Vacuum Pump; a filter picks the product. */
-    VACUUM_DEPOSITION_CHAMBER("vacuum_deposition_chamber", "vacuum_deposition", 2, 2, 0, 1, 22, false, true, true, MapColor.COLOR_CYAN, ColdLevel.ABSOLUTE);
+    VACUUM_DEPOSITION_CHAMBER("vacuum_deposition_chamber", "vacuum_deposition", 2, 2, 0, 1, 22, false, true, true, MapColor.COLOR_CYAN, ColdLevel.ABSOLUTE),
+    // ---- Fluid and Industry chat 2: the Bronze foundry ----
+    /** Bronze: makes lost-wax moulds from honeycomb and clay, then pours Molten Bronze into them; a filter picks the product. */
+    LOST_WAX_BENCH("lost_wax_bench", "lost_wax_casting", 2, 2, 4000, 2, 6, false, false, true, MapColor.COLOR_ORANGE),
+    /** Bronze: casts a Tuned Alarm Bell in a sunken mould. */
+    BELL_CASTING_PIT("bell_casting_pit", "bell_casting", 3, 2, 4000, 1, 8, false, false, false, MapColor.COLOR_ORANGE),
+    /** Bronze: spins Molten Bronze into rings and sleeves; a filter picks the product. */
+    CENTRIFUGAL_CASTER("centrifugal_caster", "centrifugal_casting", 1, 2, 4000, 4, 10, false, false, true, MapColor.COLOR_ORANGE);
 
     public final String id;
     public final String recipeName;

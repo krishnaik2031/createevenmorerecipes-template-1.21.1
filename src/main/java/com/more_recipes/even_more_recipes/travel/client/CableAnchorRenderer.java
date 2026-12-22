@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Each anchor draws its half of every cable, up to the middle of the span. */
-public class CableAnchorRenderer implements BlockEntityRenderer<CableAnchorBlockEntity> {
+public class CableAnchorRenderer<T extends CableAnchorBlockEntity> implements BlockEntityRenderer<T> {
 
     private static final ResourceLocation ROPE = texture("rope_cable");
     private static final ResourceLocation STEEL = texture("steel_cable");
@@ -29,7 +29,7 @@ public class CableAnchorRenderer implements BlockEntityRenderer<CableAnchorBlock
     public CableAnchorRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
-    public void render(CableAnchorBlockEntity anchor, float partialTick, PoseStack pose, MultiBufferSource buffers,
+    public void render(T anchor, float partialTick, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
         BlockPos from = anchor.getBlockPos();
         Vec3 corner = Vec3.atLowerCornerOf(from);
@@ -71,7 +71,7 @@ public class CableAnchorRenderer implements BlockEntityRenderer<CableAnchorBlock
     }
 
     @Override
-    public boolean shouldRenderOffScreen(CableAnchorBlockEntity anchor) {
+    public boolean shouldRenderOffScreen(T anchor) {
         return true;
     }
 
@@ -81,7 +81,7 @@ public class CableAnchorRenderer implements BlockEntityRenderer<CableAnchorBlock
     }
 
     @Override
-    public AABB getRenderBoundingBox(CableAnchorBlockEntity anchor) {
+    public AABB getRenderBoundingBox(T anchor) {
         AABB box = new AABB(anchor.getBlockPos());
         for (CableAnchorBlockEntity.Link link : anchor.links()) {
             BlockPos offset = link.offset();
