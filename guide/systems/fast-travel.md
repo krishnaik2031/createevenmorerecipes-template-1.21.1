@@ -1,10 +1,11 @@
 # Fast Travel
 
 <!-- tldr -->
-**TL;DR** Faster ways to move players (plan memory `fast-travel-plan`, 36 features, 6 build chats + polish/audit). Chat 1 built **rider seats** on the trolleys' Overhead Rails, chat 2 **ziplines** (cables between anchors), chat 3 **ropeways** (carriers looping on those cables); chat 4 the **minecart lines**, chat 5 the **launchers**; personal flight and more are later chats.
+**TL;DR** Faster ways to move players (plan memory `fast-travel-plan`, 36 features, 6 build chats + polish/audit). Chat 1 built **rider seats** on the trolleys' Overhead Rails, chat 2 **ziplines** (cables between anchors), chat 3 **ropeways** (carriers looping on those cables); chat 4 the **minecart lines**, chat 5 the **launchers**, chat 6 **personal flight** (gliders, jetpacks); more are later chats.
 - **Code**: `travel/` (holder `Travel`), generator `tools/travel/gen_travel_chat1.py` (assets, recipes, tags, advancements, lang), JEI `compat/jei/TravelInfo`.
 - **A rider is not a trolley**: it is the entity `rider_seat` (`RiderSeatEntity`) on a route fixed at launch. Server and client both advance it, `lerpTo` is ignored, so there are no movement packets. Routes come from `RiderRoutes` (own BFS over connected rail parts: switch filters, signals and terminals are ignored; no line in-flight limit).
 - **Sable**: a route never leaves its sub-level (adjacency only); positions and dismount spots go through `SableCompat`. Not tested on a live sub-level.
+- **Personal flight** (`travel/flight/`, holder `Flight`, client `FlightClient`, generator `gen_travel_chat6.py`): gliders use NeoForge's elytra item hooks; jetpack movement is client-side, the server burns fuel.
 - **Numbers** live in `SeatTier` and `BoardingStationBlockEntity.CAPACITY`, copied by hand into the generator's lang text.
 - **Ziplines** (`travel/zip/`, holder `Ziplines`, generator `gen_travel_chat2.py`): ride entity `zipline_ride` on a `CableRoute` fixed at launch; curve and costs in `CableMath`, speeds in `CableRoute`.
 - **Ropeways** (`travel/rope/`, holder `Ropeways`, generator `gen_travel_chat3.py`): the Drive Station's cars are not entities (position = synced phase); only a ridden car is a `ropeway_car` entity. Numbers in `CarrierTier`, `Ropeways`, `RopewayDriveBlockEntity`.
@@ -81,3 +82,26 @@ advancements and lang: `tools/travel/gen_travel_chat4.py`.
 - **Tested** with a temporary game test (deleted): a powered cannon landed a pig on a marker 40 blocks away unharmed; a
   vent lifted a pig. Not tested: a player's flight and aiming, redstone launch, the pad, the net, models and textures
   (never seen in a client), Sable.
+
+## Personal flight (chat 6)
+
+`travel/flight/`, holder `Flight` (items in the Fast Travel tab and JEI via `Travel.tabItems`), client
+`travel/client/FlightClient` + `GliderLayer`, generator `tools/travel/gen_travel_chat6.py`. Numbers are copied by hand
+into its lang text.
+
+- **Gliders** (`GliderItem`, chest slot, `canElytraFly` / `elytraFlightTick`, no mixin): Canvas 240 s of flight,
+  horizontal drag 0.985, cap 0.9, repairs with Leather; Steel 900 s, no drag, cap 1.8, repairs with gated Steel plates.
+  Drag and caps are applied on the flying client. Wings are a vanilla `ElytraLayer` subclass on players and armor stands.
+- **Fuel** (`FlightTank`): jerrycan fuels in `Canisters.FLUID_CONTENT`, item fluid handler (Spouts fill it). Tag
+  `fluid/jet_grade_fuels` (jet, bio jet, rocket kerosene) burns half as fast.
+- **Jetpacks** (`JetpackItem`, chestplate): 2000 / 6000 mB, 2 mB a tick of thrust. Thrust starts after jump is held 6
+  ticks in the air; Titanium also hovers on sneak. The client moves and sends `JetpackThrust.Input` on change; the
+  server burns, resets fall distance and zeroes `aboveGroundTickCount` (`ServerGamePacketListenerAccessor`, else vanilla
+  kicks for floating). HUD line bottom right. Combustion gated (Titanium also a Thermal Mechanism).
+- **Glider Booster** (1000 mB, 100 a burst, 30-tick cooldown, only while gliding; Fire gated).
+- **Fuelling Stand** (`fuelling_stand`, 8000 mB, pipes fill only, comparator, goggles): R-Click with a jetpack or booster
+  fills it (sneak gives back), empty hand tops up the worn jetpack.
+- Advancements `kinetic/gliders`, `kinetic/jetpacks`.
+- **Tested** with a temporary game test (deleted), with Sable: stand fill and transfer to a worn jetpack and a booster,
+  jet grade cost, glider hook, one server thrust tick. Client resources load. Not tested: actual flight and its feel,
+  drag numbers, hover, HUD, wing and jetpack rendering in game.

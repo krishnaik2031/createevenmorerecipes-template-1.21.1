@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.travel;
 
+import com.more_recipes.even_more_recipes.travel.flight.Flight;
 import com.more_recipes.even_more_recipes.travel.rail.Rails;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
@@ -81,6 +82,7 @@ public final class Travel {
         Ropeways.init(modEventBus);
         Rails.init();
         Launchers.init();
+        Flight.init(modEventBus);
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -98,6 +100,7 @@ public final class Travel {
         items.addAll(Ropeways.tabItems());
         items.addAll(Rails.tabItems());
         items.addAll(Launchers.tabItems());
+        items.addAll(Flight.tabItems());
         return items;
     }
 }
