@@ -49,6 +49,7 @@ public final class HardwareJEI {
                 case CRYSTAL -> "crystal";
                 case SERVO -> "servo";
                 case GOVERNOR -> "governor";
+                case MOTOR -> "motor";
                 case LENS -> "lens";
             })));
         com.more_recipes.even_more_recipes.quartz.tuning.TuningCrystals.tabItems().forEach(crystal ->

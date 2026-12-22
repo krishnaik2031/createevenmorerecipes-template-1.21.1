@@ -392,6 +392,8 @@ public final class MachineUpgradeState {
                 case CRYSTAL -> Component.translatable("createevenmorerecipes.upgrade.goggles.crystal", item.getDescription());
                 case SERVO -> Component.translatable("createevenmorerecipes.upgrade.goggles.servo",
                     Math.round(item.minRpmFactor() * 100), percent(item.stressFactor()));
+                case MOTOR -> Component.translatable("createevenmorerecipes.upgrade.goggles.motor",
+                    percent(item.speedFactor()), percent(item.stressFactor()), Math.round(item.minRpmFactor() * 100));
                 case GOVERNOR -> Component.translatable("createevenmorerecipes.upgrade.goggles.governor",
                     Math.round(item.speedCap()), percent(item.stressFactor()));
             };
