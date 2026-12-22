@@ -19,6 +19,7 @@ public final class TravelClient {
     private TravelClient() {}
 
     public static void init(IEventBus modEventBus) {
+        FlightClient.init(modEventBus);
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
             event.registerEntityRenderer(Travel.SEAT_ENTITY.get(), RiderSeatRenderer::new));
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
