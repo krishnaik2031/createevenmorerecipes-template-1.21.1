@@ -7,6 +7,9 @@ import java.util.function.Supplier;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene;
+import com.more_recipes.even_more_recipes.gasworks.acetylene.AcetyleneRecipe;
+import com.more_recipes.even_more_recipes.gasworks.acetylene.CarbideSmeltingRecipe;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.compat.jei.FlotationCategory;
 import com.more_recipes.even_more_recipes.gemworks.GemRecipe;
@@ -105,6 +108,28 @@ public class GemworksCategory<R extends GemRecipe> extends CreateRecipeCategory<
                 info -> new GemworksCategory<>(info, machine));
     }
 
+    public static CreateRecipeCategory<CarbideSmeltingRecipe> carbide() {
+        Supplier<Block> machine = () -> Acetylene.CARBIDE_FURNACE.block().get();
+        return new CreateRecipeCategory.Builder<CarbideSmeltingRecipe>(CarbideSmeltingRecipe.class)
+            .addTypedRecipes(Acetylene.CARBIDE_SMELTING)
+            .catalyst(machine::get)
+            .itemIcon(machine.get())
+            .emptyBackground(178, 100)
+            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "carbide_smelting"),
+                info -> new GemworksCategory<>(info, machine));
+    }
+
+    public static CreateRecipeCategory<AcetyleneRecipe> acetylene() {
+        Supplier<Block> machine = () -> Acetylene.GENERATOR.block().get();
+        return new CreateRecipeCategory.Builder<AcetyleneRecipe>(AcetyleneRecipe.class)
+            .addTypedRecipes(Acetylene.ACETYLENE_GENERATION)
+            .catalyst(machine::get)
+            .itemIcon(machine.get())
+            .emptyBackground(178, 100)
+            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "acetylene_generation"),
+                info -> new GemworksCategory<>(info, machine));
+    }
+
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, R recipe, IFocusGroup focuses) {
         int i = 0;
@@ -128,6 +153,10 @@ public class GemworksCategory<R extends GemRecipe> extends CreateRecipeCategory<
                 .addItemStack(output.getStack())
                 .addRichTooltipCallback(addStochasticTooltip(output));
         }
+
+        List<net.neoforged.neoforge.fluids.FluidStack> fluids = recipe.getFluidResults();
+        for (int o = 0; o < fluids.size(); o++)
+            addFluidSlot(builder, 121 + (items.size() + o) * 19, 31, fluids.get(o));
 
         HeatCondition heat = recipe.heat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))

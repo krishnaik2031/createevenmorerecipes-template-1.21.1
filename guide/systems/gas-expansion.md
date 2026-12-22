@@ -1,6 +1,6 @@
 # Gas Expansion
 
-**TL;DR** Pressure levels (a recipe condition beside heat and cold), three Pressure Boosters, the Gas Dehydrator and the light gases (Methane, Ethane, Propane, Butane). Plan: memory `gas-expansion-plan` (10 chats + polish); chat 1 built. Code `gasworks/` (holder `Gasworks`, hooked from `FluidExpansion`; client `gasworks/client/GasworksClient`; JEI `compat/jei/fluids/GasworksJEI`). Generator `tools/gasworks/gen_gas_pressure.py`. No mixins.
+**TL;DR** Pressure levels (a recipe condition beside heat and cold), three Pressure Boosters, the Gas Dehydrator and the light gases (Methane, Ethane, Propane, Butane). Plan: memory `gas-expansion-plan` (10 chats + polish); chats 1-3 built. Code `gasworks/` (holder `Gasworks`, hooked from `FluidExpansion`; client `gasworks/client/GasworksClient`; JEI `compat/jei/fluids/GasworksJEI`). Generator `tools/gasworks/gen_gas_pressure.py`. No mixins.
 
 ## Pressure
 
@@ -31,3 +31,18 @@ Temporary game test: a Creative Motor facing down on top of a booster sets the s
 - Generator `tools/gasworks/gen_gas_chemistry.py`; lang added by hand with `lang_add.py`. Not yet seen in a client.
 - **Camp Stove** (`gasworks/stove/`): Propane / Butane / LPG (1000 mB, filled from a Gas Cylinder or pipe, 1 mB/t while cooking); campfire recipes at 3x speed.
 - **Aerosol Canner** and **Spray Can** (`gasworks/spray/`): canner tanks of paint and Propane / Butane; right-click with an empty can (250 mB paint + 100 mB gas = 32 blocks, the Spray Painter's `PaintTargets`).
+
+## Chat 3 (built): acetylene and welding
+
+Code `gasworks/acetylene/` (holder `Acetylene`, a sub-holder of `Gasworks`); generator `tools/gasworks/gen_acetylene.py`.
+
+- **Carbide Furnace** (`carbide_smelting`, Superheated, 32 RPM, 8 SU/RPM): 2 Limestone + 1 Coke -> 2 Calcium Carbide.
+- **Acetylene Generator** (`acetylene_generation`, 8 RPM, 4 SU/RPM): 1 Carbide + 250 mB water -> 500 mB `acetylene` + 125 mB Quicklime Slurry. Both machines are Gemworks' heated item machines (`GemMachineBlock`; `GemRecipe.needsItemResult` allows fluid-only results), shaft on top, stub partials in `GasworksClient`.
+- **Torches and helmet lamp** (`AcetyleneToolItem`, 1000 mB; Spout or right-click a tank):
+  - Cutting Torch: breaks metal / copper / anvil / chain sounding blocks up to hardness 10 at once (25 mB), normal loot only, fires the NeoForge break event; sets mobs alight (10 mB).
+  - Welding Torch: clears pipe / tank corrosion (50 mB); repairs 50 durability (50 mB) of an off-hand item in tag `createevenmorerecipes:weldable`.
+  - Carbide Helmet Lamp: head slot, Night Vision below light 8 at the eyes, 1 mB per second; no armour, no moving light.
+- **Carbide Lamp**: block state `fuel` 0-4, one carbide = 6000 ticks (scheduled ticks, no block entity), light 14.
+- **Plastics**: Polymerizer Acetylene 500 + Hydrochloric Acid 500 -> 2 PVC Resin; Acetylene 500 + Chlorine 250 (heated) -> 2 Synthetic Rubber Blend; Hydrotreater Acetylene 500 + Dry Hydrogen 250 -> Ethylene 500.
+- Gates: the two machines hold a Thermal Mechanism; torches and lamps a Fire Mechanism.
+- Numbers are hand-copied into lang (tooltips, `info.gasworks.*`). Not yet seen in a client.
