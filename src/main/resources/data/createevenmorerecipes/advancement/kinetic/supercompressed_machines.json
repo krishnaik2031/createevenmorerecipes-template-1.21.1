@@ -576,6 +576,16 @@
         ]
       }
     },
+    "supercompressed_custard_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_custard_pot"
+          }
+        ]
+      }
+    },
     "supercompressed_cutting_fluid_nozzle": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1925,6 +1935,7 @@
       "supercompressed_cryo_quench_chamber",
       "supercompressed_crystal_growth_chamber",
       "supercompressed_culturing_crock",
+      "supercompressed_custard_pot",
       "supercompressed_cutting_fluid_nozzle",
       "supercompressed_cvd_reactor",
       "supercompressed_dairy_churn",

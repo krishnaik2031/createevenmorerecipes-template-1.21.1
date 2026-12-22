@@ -222,6 +222,10 @@
     "createevenmorerecipes:gummy_worms",
     "createevenmorerecipes:apple_jelly",
     "createevenmorerecipes:grape_gumdrop",
+    "createevenmorerecipes:flan",
+    "createevenmorerecipes:chocolate_pudding",
+    "createevenmorerecipes:panna_cotta",
+    "createevenmorerecipes:creme_brulee",
     "createevenmorerecipes:candied_citrus",
     "createevenmorerecipes:lemon_curd",
     "createevenmorerecipes:lemon_sorbet",
@@ -345,6 +349,17 @@
     "createevenmorerecipes:hot_pot_bowl",
     "createevenmorerecipes:fondue_skewer",
     "createevenmorerecipes:sushi_sampler",
-    "createevenmorerecipes:banana"
+    "createevenmorerecipes:banana",
+    "createevenmorerecipes:custard",
+    "createevenmorerecipes:untorched_creme_brulee",
+    "createevenmorerecipes:chocolate_mousse",
+    "createevenmorerecipes:ladyfinger",
+    "createevenmorerecipes:meringue",
+    "createevenmorerecipes:vanilla_macaron",
+    "createevenmorerecipes:berry_macaron",
+    "createevenmorerecipes:chocolate_macaron",
+    "createevenmorerecipes:chocolate_souffle",
+    "createevenmorerecipes:tiramisu",
+    "createevenmorerecipes:trifle"
   ]
 }
