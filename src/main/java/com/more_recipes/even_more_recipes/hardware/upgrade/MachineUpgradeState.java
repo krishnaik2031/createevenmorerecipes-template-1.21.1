@@ -105,9 +105,11 @@ public final class MachineUpgradeState {
      */
     public @Nullable Refusal check(MachineUpgradeItem item) {
         boolean crystal = item.kind() == MachineUpgradeItem.Kind.CRYSTAL;
+        if (isAttachment(item.kind()))
+            return has(item.kind()) ? Refusal.DUPLICATE : null;
         int used = 0;
         for (Entry entry : entries) {
-            if ((entry.item.kind() == MachineUpgradeItem.Kind.CRYSTAL) != crystal)
+            if ((entry.item.kind() == MachineUpgradeItem.Kind.CRYSTAL) != crystal || isAttachment(entry.item.kind()))
                 continue;
             used++;
             if (crystal ? entry.item == item : entry.item.kind() == item.kind())
@@ -116,6 +118,18 @@ public final class MachineUpgradeState {
         if (used >= (crystal ? crystalCapacity() : capacity()))
             return Refusal.FULL;
         return null;
+    }
+
+    /** Sifter attachments sit beside the other upgrades: one of each, on top of the capacity. */
+    private static boolean isAttachment(MachineUpgradeItem.Kind kind) {
+        return kind == MachineUpgradeItem.Kind.OILER || kind == MachineUpgradeItem.Kind.MENDER;
+    }
+
+    public boolean has(MachineUpgradeItem.Kind kind) {
+        for (Entry entry : entries)
+            if (entry.item.kind() == kind)
+                return true;
+        return false;
     }
 
     /**
@@ -394,6 +408,8 @@ public final class MachineUpgradeState {
                     Math.round(item.minRpmFactor() * 100), percent(item.stressFactor()));
                 case MOTOR -> Component.translatable("createevenmorerecipes.upgrade.goggles.motor",
                     percent(item.speedFactor()), percent(item.stressFactor()), Math.round(item.minRpmFactor() * 100));
+                case OILER -> Component.translatable("createevenmorerecipes.upgrade.goggles.oiler");
+                case MENDER -> Component.translatable("createevenmorerecipes.upgrade.goggles.mender");
                 case GOVERNOR -> Component.translatable("createevenmorerecipes.upgrade.goggles.governor",
                     Math.round(item.speedCap()), percent(item.stressFactor()));
             };

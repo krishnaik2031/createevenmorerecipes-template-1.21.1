@@ -1,5 +1,16 @@
 package com.more_recipes.even_more_recipes.workshop.sifter;
 
+import com.more_recipes.even_more_recipes.hardware.upgrade.CrystalEffect;
+import com.more_recipes.even_more_recipes.hardware.HardwareRepairs;
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeItem;
+import com.more_recipes.even_more_recipes.lubrication.Lubricant;
+import com.more_recipes.even_more_recipes.lubrication.Lubrications;
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshFrameItem;
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshPatchKitItem;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import com.more_recipes.even_more_recipes.maintenance.MachineBuffs;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,9 +66,13 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
     public static final double STRESS_IMPACT = 4;
     public static final int MATERIAL_SLOT = 0;
     public static final int MESH_SLOT = 1;
+    /** The Auto-Mender's repair parts (only takes them while one is fitted). */
+    public static final int WIRE_SLOT = 2;
+    /** Share of the maximum durability one part restores with an Auto-Mender, as at the Trip Anvil. */
+    public static final float MEND_SHARE = 0.25f;
     /** Wet sifting tank, in mB. */
     public static final int TANK_CAPACITY = 4000;
-    public static final MachineLayout LAYOUT = MachineLayout.items(2, 12).withInputTank(TANK_CAPACITY);
+    public static final MachineLayout LAYOUT = MachineLayout.items(3, 12).withInputTank(TANK_CAPACITY);
     /** 24 output slots, a 32000 mB tank, up to 16 runs per cycle (and, from the flag, 2x speed). */
     public static final MachineLayout COMPRESSED_LAYOUT = LAYOUT.compressed();
 
@@ -152,13 +167,74 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
             return;
         if (MachineBuffs.wearDamage(this, 1, level.random) <= 0)
             return; // Maintenance Cutting Fluid
+        if (level.random.nextFloat() < oilSkip())
+            return;
         Item kind = worn.getItem();
         boolean broke = MeshCoatings.wear(worn, server);
+        if (broke)
+            dropFrame(kind);
         if (broke)
             worn = MeshRackBlockEntity.takeSpare(level, worldPosition, kind); // an adjacent Mesh Rack refits it
         inputInv.setStackInSlot(MESH_SLOT, worn);
         if (broke)
             machineSound(SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8f, 1f);
+    }
+
+    private void dropFrame(Item mesh) {
+        ItemStack rest = ItemHandlerHelper.insertItemStacked(outputInv, MeshFrameItem.of(mesh), false);
+        if (!rest.isEmpty())
+            Block.popResource(level, worldPosition.above(), rest);
+    }
+
+    /** Share of wear a fitted Mesh Oiler skips while the sifter is lubricated; better oils skip more. */
+    private float oilSkip() {
+        if (!upgrades.has(MachineUpgradeItem.Kind.OILER))
+            return 0;
+        Lubricant lubricant = Lubrications.active(this);
+        return lubricant == null ? 0 : Math.min(0.75f, lubricant.speed() - 0.85f);
+    }
+
+    /** Auto-Mender: spends one repair part once a whole part's worth of wear has built up. */
+    private void mend() {
+        ItemStack mesh = inputInv.getStackInSlot(MESH_SLOT);
+        ItemStack part = inputInv.getStackInSlot(WIRE_SLOT);
+        if (mesh.isEmpty() || part.isEmpty() || !HardwareRepairs.isRepairMaterial(mesh, part))
+            return;
+        int share = (int) Math.ceil(mesh.getMaxDamage() * MEND_SHARE);
+        if (mesh.getDamageValue() < share)
+            return;
+        ItemStack mended = mesh.copy();
+        mended.setDamageValue(mesh.getDamageValue() - share);
+        inputInv.extractItem(WIRE_SLOT, 1, false);
+        inputInv.setStackInSlot(MESH_SLOT, mended);
+        machineSound(SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.BLOCKS, 0.6f, 1.4f);
+    }
+
+    // ---- Wear alarm ---------------------------------------------------------------------------------------------
+
+    private int lastAlarm = -1;
+
+    /** Comparator: how worn the mesh is (0 new to 14 about to break, 15 no mesh). A Signal Tuning Crystal wins. */
+    @Override
+    public int comparatorSignal() {
+        if (upgrades.hasEffect(CrystalEffect.SIGNAL))
+            return super.comparatorSignal();
+        ItemStack mesh = inputInv.getStackInSlot(MESH_SLOT);
+        return mesh.isEmpty() ? 15 : Math.min(14, mesh.getDamageValue() * 15 / Math.max(1, mesh.getMaxDamage()));
+    }
+
+    @Override
+    public void lazyTick() {
+        super.lazyTick();
+        if (level == null || level.isClientSide)
+            return;
+        if (upgrades.has(MachineUpgradeItem.Kind.MENDER))
+            mend();
+        int alarm = comparatorSignal();
+        if (alarm != lastAlarm) {
+            lastAlarm = alarm;
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        }
     }
 
     @Override
@@ -170,6 +246,8 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
     protected boolean canInsert(int slot, ItemStack stack) {
         if (stack.isEmpty() || level == null)
             return false;
+        if (slot == WIRE_SLOT)
+            return upgrades.has(MachineUpgradeItem.Kind.MENDER) && isRepairPart(stack);
         for (RecipeHolder<SiftingRecipe> holder : recipes()) {
             SiftingRecipe recipe = holder.value();
             if (slot == MESH_SLOT ? recipe.mesh().test(stack) : recipe.usesMaterial(stack))
@@ -189,11 +267,28 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
             machineSound(SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 0.5f, 0.9f + level.random.nextFloat() * 0.3f);
     }
 
+    /** True if this item repairs some mesh. */
+    private static boolean isRepairPart(ItemStack stack) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return HardwareRepairs.all().entrySet().stream()
+            .anyMatch(entry -> entry.getKey().getPath().endsWith("_mesh") && entry.getValue().equals(id));
+    }
+
+    /** Server: a click with a Mesh Patch Kit repairs the fitted mesh. */
+    public boolean patch(Player player, ItemStack kit, MeshPatchKitItem item) {
+        ItemStack mesh = inputInv.getStackInSlot(MESH_SLOT).copy();
+        if (!item.patch(player, kit, mesh))
+            return false;
+        inputInv.setStackInSlot(MESH_SLOT, mesh);
+        notifyUpdate();
+        return true;
+    }
+
     // ---- Hand interaction ---------------------------------------------------------------------------------------
 
     /** True if the sifter takes this item in its material or mesh slot. */
     public boolean accepts(ItemStack stack) {
-        return canInsert(MATERIAL_SLOT, stack) || canInsert(MESH_SLOT, stack);
+        return canInsert(MATERIAL_SLOT, stack) || canInsert(MESH_SLOT, stack) || canInsert(WIRE_SLOT, stack);
     }
 
     public boolean hasMesh() {
@@ -223,6 +318,10 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
                 player.getInventory().placeItemBackInInventory(old);
         } else if (canInsert(MATERIAL_SLOT, held)) {
             ItemStack rest = inputInv.insertItem(MATERIAL_SLOT, held.copy(), false);
+            if (!player.isCreative())
+                player.setItemInHand(hand, rest);
+        } else if (canInsert(WIRE_SLOT, held)) {
+            ItemStack rest = inputInv.insertItem(WIRE_SLOT, held.copy(), false);
             if (!player.isCreative())
                 player.setItemInHand(hand, rest);
         }
@@ -311,6 +410,10 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
             ? Component.translatable("createevenmorerecipes.sifter.no_mesh").withStyle(ChatFormatting.GOLD)
             : Component.translatable("createevenmorerecipes.sifter.mesh", mesh.getHoverName(),
                 mesh.getMaxDamage() - mesh.getDamageValue(), mesh.getMaxDamage()).withStyle(ChatFormatting.AQUA)));
+        ItemStack part = inputInv.getStackInSlot(WIRE_SLOT);
+        if (!part.isEmpty())
+            tooltip.add(Component.literal("    ").append(part.getHoverName()).append(" x" + part.getCount())
+                .withStyle(ChatFormatting.GRAY));
         return true;
     }
 }

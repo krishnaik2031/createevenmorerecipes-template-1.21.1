@@ -2,13 +2,18 @@ package com.more_recipes.even_more_recipes.workshop.meshes;
 
 import java.util.List;
 
+import com.mojang.serialization.Codec;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeItem;
+import com.more_recipes.even_more_recipes.hardware.upgrade.MachineUpgradeItem.Kind;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
@@ -55,6 +60,30 @@ public final class MeshUpkeep {
     public static final TagKey<Item> HAND_SIEVE_MESHES = TagKey.create(Registries.ITEM,
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "hand_sieve_meshes"));
 
+    /** Uses a Mesh Patch Kit gives back, and the Reinforced one. */
+    public static final int PATCH_USES = 256, REINFORCED_PATCH_USES = 1536;
+
+    public static final DeferredItem<MeshPatchKitItem> PATCH_KIT = CreateEvenMoreRecipes.ITEMS.registerItem("mesh_patch_kit",
+        props -> new MeshPatchKitItem(props, PATCH_USES));
+    public static final DeferredItem<MeshPatchKitItem> REINFORCED_PATCH_KIT = CreateEvenMoreRecipes.ITEMS.registerItem(
+        "reinforced_mesh_patch_kit", props -> new MeshPatchKitItem(props, REINFORCED_PATCH_USES));
+
+    /** Which mesh a Mesh Frame came from ("steel"). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FRAME_OF =
+        MeshCoatings.COMPONENTS.registerComponentType("frame_of",
+            b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+    public static final DeferredItem<MeshFrameItem> FRAME = CreateEvenMoreRecipes.ITEMS.registerItem("mesh_frame",
+        props -> new MeshFrameItem(props.stacksTo(16)));
+
+    /** Sifter attachments (their own upgrade slots): slower wear while lubricated; repairs the mesh from the wire slot. */
+    public static final DeferredItem<MachineUpgradeItem> OILER = attachment("mesh_oiler", Kind.OILER, 1.05f);
+    public static final DeferredItem<MachineUpgradeItem> MENDER = attachment("auto_mender", Kind.MENDER, 1.15f);
+
+    private static DeferredItem<MachineUpgradeItem> attachment(String id, Kind kind, float stress) {
+        return CreateEvenMoreRecipes.ITEMS.registerItem(id,
+            props -> new MachineUpgradeItem(props.stacksTo(16), kind, 1, stress, 0, false));
+    }
+
     static {
         WorkshopMachines.armPoint("mesh_loom", LOOM.block());
     }
@@ -80,6 +109,7 @@ public final class MeshUpkeep {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(LOOM.stack(), RACK_ITEM.toStack(), SIEVE_ITEM.toStack());
+        return List.of(LOOM.stack(), RACK_ITEM.toStack(), SIEVE_ITEM.toStack(), PATCH_KIT.toStack(),
+            REINFORCED_PATCH_KIT.toStack(), OILER.toStack(), MENDER.toStack());
     }
 }
