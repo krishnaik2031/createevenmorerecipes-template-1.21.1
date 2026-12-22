@@ -9,12 +9,17 @@ Rules (Bash command, or Read/Edit/Write file_path):
   2. A lone `grep -n ...` / `sed -n 'A,Bp' ...` on a file                      -> tools/grep_ctx.py REGEX PATH [-C N]
   3. Raw `./gradlew build|compileJava|classes|jar`                             -> tools/build_quiet.py [task]
   4. Reading/editing en_us.json, fabrication/yields.json, mineable/pickaxe.json -> lang_find/lang_add, the generator, tag_find/tag_add
-Escape hatch: put `#single` anywhere in a Bash command to skip rules 1-3 when one lone call is really what is needed.
+  5. `cat` of more than 8 KB of .java / .md / .py files (guides, memory)        -> outline + Read a range, guide_section.py, plan_section.py
+Escape hatch: put `#single` anywhere in a Bash command to skip rules 1-3 and 5 when one lone call is really what is needed.
 Wired up in .claude/settings.json; documented in guide/testing.md ("Batching hooks").
 """
+import glob
 import json
+import os
 import re
+import shlex
 import sys
+from pathlib import Path
 
 BIG_FILES = [
     (re.compile(r"createevenmorerecipes/lang/en_us\.json$"),
@@ -25,6 +30,10 @@ BIG_FILES = [
      "pickaxe.json is huge: use `python3 tools/tag_find.py <id>` / `python3 tools/tag_add.py <tag> <id> ...`."),
 ]
 BIG_CMD = re.compile(r"\b(cat|head|tail|less|more|sed|awk|nl|bat)\b[^|;&]*(en_us\.json|fabrication/yields\.json|mineable/pickaxe\.json)")
+
+CAT_LIMIT = 8000  # bytes, about 2k tokens: what one `cat` may leave in the context for the rest of a session
+CAT_TYPES = (".java", ".md", ".py")
+CAT_SPLIT = re.compile(r"&&|\|\||;|\n")
 
 GIT_LONE = re.compile(r"^\s*git\s+(add|commit|push)\b")
 GREP_N = re.compile(r"^\s*grep\s+(?:-\S*\s+)*-\S*n\S*\s")
@@ -41,7 +50,38 @@ def deny(reason):
     sys.exit(0)
 
 
-def check_bash(cmd):
+def cat_bytes(cmd, cwd):
+    """Bytes of source and notes that the command's plain `cat`s print (piped or redirected ones don't count).
+    Follows `cd` and `VAR=path` steps and globs; a path it cannot resolve counts as nothing."""
+    env = {"HOME": str(Path.home())}
+    here = Path(cwd or ".")
+
+    def expand(text):
+        return os.path.expanduser(re.sub(r"\$\{?(\w+)\}?", lambda m: env.get(m.group(1), m.group(0)), text))
+
+    total = 0
+    for seg in CAT_SPLIT.split(cmd):
+        seg = re.sub(r"2>\s*(/dev/null|&1)", "", seg)
+        try:
+            words = shlex.split(seg)
+        except ValueError:
+            continue
+        if not words:
+            continue
+        if words[0] == "cd" and len(words) > 1:
+            here = here / expand(words[1])
+        elif len(words) == 1 and re.match(r"\w+=", words[0]):
+            name, value = words[0].split("=", 1)
+            env[name] = expand(value)
+        elif words[0] == "cat" and not any(c in seg for c in "|<>"):
+            for word in words[1:]:
+                for path in glob.glob(str(here / expand(word))):
+                    if path.endswith(CAT_TYPES) and os.path.isfile(path):
+                        total += os.path.getsize(path)
+    return total
+
+
+def check_bash(cmd, cwd=None):
     m = BIG_CMD.search(cmd)
     if m:
         name = m.group(2)
@@ -51,6 +91,11 @@ def check_bash(cmd):
                 deny("Blocked by batch_guard: " + msg)
     if "#single" in cmd:
         return
+    size = cat_bytes(cmd, cwd)
+    if size > CAT_LIMIT:
+        deny(f"Blocked by batch_guard: this `cat` would keep {size // 1000} KB of whole files in the context for the rest of the "
+             "session. Use `java_outline.py` / `py_outline.py` then Read a line range, `guide_section.py` for guides, "
+             "`plan_section.py <plan> [N]` for plan memory, or `grep_ctx.py`. If all of it is really needed, add `#single`.")
     if GRADLE_RAW.search(cmd) and "build_quiet" not in cmd:
         deny("Blocked by batch_guard: use `python3 tools/build_quiet.py [task]` (prints OK or only the javac errors; full log in "
              "build/quiet-build.log). If you really need the raw Gradle output, add `#single` to the command.")
@@ -71,7 +116,7 @@ def main():
     tool = data.get("tool_name", "")
     inp = data.get("tool_input") or {}
     if tool == "Bash":
-        check_bash(inp.get("command", "") or "")
+        check_bash(inp.get("command", "") or "", data.get("cwd"))
     elif tool in ("Read", "Edit", "Write", "NotebookEdit"):
         path = inp.get("file_path", "") or ""
         for rx, msg in BIG_FILES:
