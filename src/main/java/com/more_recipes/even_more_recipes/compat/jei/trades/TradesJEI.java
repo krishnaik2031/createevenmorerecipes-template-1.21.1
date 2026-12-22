@@ -96,6 +96,9 @@ public final class TradesJEI {
         categories.add(GridCategory.create(Latecraft.JacquardWeaving.class, Latecraft.JACQUARD_WEAVING, Latecraft.JACQUARD_LOOM.block()::get, "jacquard_weaving"));
         categories.add(GridCategory.create(Latecraft.MortarMixing.class, Latecraft.MORTAR_MIXING, Latecraft.MORTAR_MIXER.block()::get, "mortar_mixing"));
         categories.add(GridCategory.create(Latecraft.IcePacking.class, Latecraft.ICE_PACKING, Latecraft.ICEHOUSE.block()::get, "ice_packing"));
+        // Oil Expansion chat 6
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.lube.AsphaltBatching.class, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.ASPHALT_BATCHING,
+            com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.BATCH_PLANT.block()::get, "asphalt_batching"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -269,6 +272,10 @@ public final class TradesJEI {
 
     /** Chat 11: every tier twin is a catalyst of the plain bench's category ({@code createevenmorerecipes:<category>}). */
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "asphalt_batching"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.COMPRESSED_BATCH_PLANT.block().get()));
         for (TradeTiers.Twin twin : TradeTiers.TWINS)
             registration.getJeiHelpers()
                 .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", twin.category()))

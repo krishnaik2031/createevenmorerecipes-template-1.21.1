@@ -91,6 +91,17 @@ final class FluidExpansionJEI {
         info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.MOTHBALLS.toStack(), "mothballs");
         info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.OAKUM.toStack(), "oakum");
         info(registration, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.TAR_COATING.toStack(), "tar_coating");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.DEWAXER.stack(), "dewaxing_unit");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.COMPRESSED_DEWAXER.stack(), "dewaxing_unit");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.BATCH_PLANT.stack(), "asphalt_batch_plant");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.COMPRESSED_BATCH_PLANT.stack(), "asphalt_batch_plant");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.SLACK_WAX.toStack(), "slack_wax");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.PETROLEUM_JELLY.toStack(), "petroleum_jelly");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.WAXED_PAPER.toStack(), "waxed_paper");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.GRADED_AGGREGATE.toStack(), "graded_aggregate");
+        info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.DETERGENT.toStack(), "detergent");
+        for (var crayon : com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.CRAYONS)
+            info(registration, crayon.toStack(), "crayon");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
         com.more_recipes.even_more_recipes.compat.jei.fluids.SteelCJEI.register(registration);
         com.more_recipes.even_more_recipes.compat.jei.fluids.CastIronAJEI.register(registration);
