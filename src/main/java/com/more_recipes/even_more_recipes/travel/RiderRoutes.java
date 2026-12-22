@@ -92,11 +92,18 @@ public final class RiderRoutes {
 
     /**
      * A ride from the rail at {@code start} the way {@code look} points: straight on where possible, else the branch
-     * closest to the look, until a dead end, a Boarding Station or a loop. Empty when nothing is connected.
+     * closest to the look, until a dead end, a Boarding Station, a Rider Switch or a loop. Empty when nothing is connected.
      */
     public static byte[] follow(Level level, BlockPos start, Vec3 look) {
+        return follow(level, start, look, null);
+    }
+
+    /** As above, never going back through the part at {@code from}. */
+    public static byte[] follow(Level level, BlockPos start, Vec3 look, BlockPos from) {
         LongOpenHashSet seen = new LongOpenHashSet();
         seen.add(start.asLong());
+        if (from != null)
+            seen.add(from.asLong());
         List<Direction> steps = new ArrayList<>();
         BlockPos pos = start;
         Direction heading = null;
@@ -120,7 +127,8 @@ public final class RiderRoutes {
             heading = next;
             pos = pos.relative(next);
             seen.add(pos.asLong());
-            if (level.getBlockEntity(pos) instanceof BoardingStationBlockEntity)
+            if (level.getBlockEntity(pos) instanceof BoardingStationBlockEntity
+                    || level.getBlockState(pos).getBlock() instanceof RiderSwitchBlock)
                 break;
         }
         byte[] route = new byte[steps.size()];

@@ -170,7 +170,8 @@ def lang_entries():
     entries[info + "boarding_station"] = (
         "A rail part you board at. Put a Package Filter on top to name it. Click it with an empty hand or a seat to pick a "
         "destination on the same line. It keeps 8 spare seats to lend (sneak-click with a seat to store one, empty hand to take "
-        "one). A Display Link reads it as a departure board. Trolleys pass through it.")
+        "one). A Display Link reads it as a departure board. Trolleys pass through it. Stations within 10 blocks of each "
+        "other are an interchange: the picker offers destinations on their lines too (up to 3 changes).")
     entries[info + "rider_call_button"] = (
         "Place it next to a Boarding Station. Pressing it sends an empty seat over from the nearest station that has a spare one.")
     for seat, summary in (("trolley_seat", "Ride the Overhead Rail."), ("express_seat", "A faster rider seat."),
@@ -190,7 +191,7 @@ def main():
     station_and_button()
     recipes()
     tag("minecraft:block/mineable/pickaxe", ["boarding_station", "rider_call_button"])
-    own_tag("item/rider_seats", list(SEATS))
+    own_tag("item/rider_seats", list(SEATS) + ["tandem_seat"])  # the Tandem Seat comes from gen_travel_chat7.py
     advancement("rider_trolleys", "overhead_line", "trolley_seat", ["trolley_seat"])
     advancement("express_riders", "rider_trolleys", "express_seat", ["express_seat", "titanium_seat"])
     lang(lang_entries())

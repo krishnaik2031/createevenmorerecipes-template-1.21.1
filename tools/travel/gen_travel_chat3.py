@@ -128,7 +128,8 @@ def lang_entries():
                                         "or more, stress 8). Hang carriers on it with R-Click (16, one per 4 blocks of "
                                         "loop): they circle the line at RPM / 64 blocks per tick. R-Click with an empty "
                                         "hand to board the next car; sneak-click takes everything back.",
-        info + "support_tower": "A Cable Anchor that can carry a ropeway: every point of the line must be one (up to 33). "
+        info + "support_tower": "A Cable Anchor that can carry a ropeway: every point of the line must be one (up to 33, 65 on a "
+                                "Compressed Drive Station). "
                                 "String them with rope or steel cable. R-Click a tower with an empty hand to board; in the "
                                 "middle of a line you go the way you look. Sneak off to leave a car early.",
         info + "chairlift": "A seat for one rider, up to half a block per tick.",

@@ -1,6 +1,6 @@
 ---
 name: fast-travel-plan
-description: "Fast Travel plan, 2026-12-21, expanded 2026-12-22: 66 features; chats 1-6 DONE, next chat 7 Sonnet medium; 4-11 build, 12 polish, 13 audit (Opus high)"
+description: "Fast Travel plan, 2026-12-21, expanded 2026-12-22: 66 features; chats 1-7 DONE, next chat 8 Sonnet medium; 4-11 build, 12 polish, 13 audit (Opus high)"
 metadata:
   node_type: memory
   type: project
@@ -35,7 +35,8 @@ Planned 2026-12-21 (`/plan-update Transportation, like faster ways to get to pla
 5. **Launchers (Sonnet medium, aimed flight paths):** (25) Launch Cannon (aimed, safe landing); (26) Launch Marker; (27) Compressed Launch Cannon; (28) Landing Net; (29) Angled Launch Pad; (30) Updraft Vent. Cannons Fire gated. DONE 2026-12-22 (v1.0.283, `travel/launch/`, `gen_travel_chat5.py`; feature 28 is `rescue_net` "Rescue Net", as `landing_net` is a Package Cannon block).
 6. **Personal flight (Sonnet medium, flight controls):** (31) Canvas Glider; (32) Steel Glider; (33) Jetpack (burns our fuels); (34) Titanium Jetpack; (35) Glider Booster; (36) Fuelling Stand. Jetpacks Combustion gated. VERIFY first: a glider item can use elytra flight without a mixin; if not, the chat may need Opus.
    - DONE 2026-12-22 (`travel/flight/`, `gen_travel_chat6.py`; guide section "Personal flight (chat 6)"). Elytra hooks needed no glider mixin; one vanilla accessor mixin stops the floating kick.
-7. **Deeper lines (Sonnet medium):** (37) Rider Switch (per-rider branch choice); (38) multi-leg rider routes with transfers; (39) Tandem Seat; (40) zipline Cable Junction; (41) Ropeway Mid-Station; (42) Compressed Drive Station (more carriers, longer lines). Don't edit the `trolley/` engine (`trolley-automation-plan.md` changes it).
+7. **Deeper lines (Sonnet medium):** DONE 2026-12-22, v1.0.296. (37) Rider Switch (per-rider branch choice); (38) multi-leg rider routes with transfers; (39) Tandem Seat; (40) zipline Cable Junction; (41) Ropeway Mid-Station; (42) Compressed Drive Station (more carriers, longer lines). Don't edit the `trolley/` engine (`trolley-automation-plan.md` changes it).
+   - DONE 2026-12-22, v1.0.296 (`Journeys`, `RiderSwitchBlock`, `gen_travel_chat7.py`; guide section "Deeper lines (chat 7)"). No mixins. The rider swap at switches, junctions and transfers is untested (no rider in a test world).
 8. **Walkways and lifts (Sonnet medium, moves players):** (43) Moving Walkway (pre-Bronze); (44) Express Walkway (Steel); (45) Escalator; (46) Paternoster Lift; (47) Passenger Tube with stations (Brass, riders on a fixed path, id distinct from the item `pneumatic_tube`); (48) Slide Pole + Spiral Chute (down only).
 9. **Water routes (Sonnet medium, acts on boats):** (49) Current Jet; (50) Express Jet (Steel); (51) Boat Tow Line (on chat 2 cables); (52) Boat Lock (gate + chamber); (53) Mooring Stage (holds, relaunches); (54) Guide Buoys (boats follow the chain). No new vehicles. VERIFY first: a player-steered boat is moved on the client, so pushes must apply there.
 10. **Wearables (Sonnet medium):** (55) Roller Skates (faster on asphalt and walkways); (56) Steel Skates; (57) Rail Grinders (grind rails and cables); (58) Magnet Boots (VERIFY: may need a mixin; droppable); (59) Steel Grapple; (60) Titanium Grapple (tiers of the existing `grappling_hook`).

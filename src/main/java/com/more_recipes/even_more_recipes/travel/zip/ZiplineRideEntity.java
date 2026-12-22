@@ -9,6 +9,7 @@ import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
@@ -41,6 +42,9 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
     private ItemStack carried = ItemStack.EMPTY;
     private UUID rider;
     private boolean braked;
+    /** The route ends at a Cable Junction, where the rider goes on down the cable they look at. */
+    private boolean junction;
+    private boolean warned;
     private float travelled;
     private int checked = -1;
 
@@ -51,6 +55,11 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
 
     /** Starts a ride of {@code player} (null for a parcel) along {@code route}. */
     static void spawn(Level level, CableRoute route, ItemStack carried, Player player) {
+        spawn(level, route, carried, player, false);
+    }
+
+    /** {@code continued}: the ride goes on from a junction, so it starts right at the first anchor. */
+    private static void spawn(Level level, CableRoute route, ItemStack carried, Player player, boolean continued) {
         ZiplineRideEntity entity = Ziplines.RIDE.get().create(level);
         entity.origin = route.nodes().getFirst();
         entity.nodes = route.nodes();
@@ -59,7 +68,9 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
         entity.carried = carried;
         entity.rider = player == null ? null : player.getUUID();
         entity.braked = ArrivalBrakeBlock.beside(level, route.nodes().getLast()) != null;
-        entity.travelled = (float) Math.min(END_GAP, entity.total() / 4);
+        entity.junction = player != null && !entity.braked
+            && level.getBlockState(route.nodes().getLast()).getBlock() instanceof CableJunctionBlock;
+        entity.travelled = continued ? 0 : (float) Math.min(END_GAP, entity.total() / 4);
         entity.follow();
         level.addFreshEntity(entity);
         if (player != null)
@@ -132,7 +143,7 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
                 discard();
             return;
         }
-        double end = total() - END_GAP;
+        double end = total() - (junction ? 0 : END_GAP);
         travelled = (float) Math.min(end, travelled + speed());
         follow();
         if (level().isClientSide)
@@ -157,8 +168,28 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
             end(false);
             return;
         }
+        if (junction && !warned && end - travelled < 8) {
+            warned = true;
+            Player player = level().getPlayerByUUID(rider);
+            if (player != null)
+                player.displayClientMessage(Component.translatable(Ziplines.TEXT + "junction_ahead"), true);
+        }
         if (travelled >= end)
             end(true);
+    }
+
+    /** Past a junction: hooks the rider onto the cable they look at, never the one they came by. */
+    private boolean carryOn(Player player, BlockPos stop) {
+        Vec3 look = SableCompat.toFrameOf(level(), stop, player.getEyePosition().add(player.getLookAngle()))
+            .subtract(SableCompat.toFrameOf(level(), stop, player.getEyePosition()));
+        CableRoute route = CableRoute.find(level(), stop, look, carried.getItem() instanceof PoweredPulleyItem, false,
+            nodes.get(nodes.size() - 2));
+        if (route == null)
+            return false;
+        player.stopRiding();
+        spawn(level(), route, carried, player, true);
+        discard();
+        return true;
     }
 
     /** A solid block where the rider's body is, away from the anchors and their posts. */
@@ -177,6 +208,8 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
             deliver(arrived ? stop : null);
         } else {
             Player player = level().getPlayerByUUID(rider);
+            if (arrived && junction && player != null && player.getVehicle() == this && carryOn(player, stop))
+                return;
             if (player != null && player.getVehicle() == this) {
                 float speed = speed();
                 Vec3 heading = heading();
@@ -282,6 +315,7 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
         tag.putByteArray("Steel", steelBits);
         tag.putFloat("Travelled", travelled);
         tag.putBoolean("Braked", braked);
+        tag.putBoolean("Junction", junction);
         if (rider != null)
             tag.putUUID("Rider", rider);
     }
@@ -307,6 +341,7 @@ public class ZiplineRideEntity extends Entity implements IEntityWithComplexSpawn
         carried = ItemStack.parseOptional(registryAccess(), tag.getCompound("Carried"));
         travelled = tag.getFloat("Travelled");
         braked = tag.getBoolean("Braked");
+        junction = tag.getBoolean("Junction");
         rider = tag.hasUUID("Rider") ? tag.getUUID("Rider") : null;
     }
 }

@@ -32,6 +32,10 @@ public class CableAnchorBlockEntity extends SmartBlockEntity {
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
+    public int maxLinks() {
+        return getBlockState().getBlock() instanceof CableJunctionBlock ? CableJunctionBlock.MAX_LINKS : MAX_LINKS;
+    }
+
     public List<Link> links() {
         return links;
     }
