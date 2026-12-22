@@ -237,6 +237,7 @@ AUTO = [
     ("compressed_gelato_freezer", True), ("compressed_soft_serve_machine", True), ("compressed_cone_iron", False),
     ("compressed_ice_shaver", False),
     ("compressed_custard_pot", True),
+    ("compressed_waffle_iron", False), ("compressed_crepe_griddle", True), ("compressed_mochi_mortar", True),
     ("compressed_cotton_candy_spinner", False),
     ("compressed_taffy_puller", False),
     ("compressed_rock_candy_crystallizer", True),

@@ -28,6 +28,29 @@ public final class FoodTable {
     public static final DeferredItem<Item> CHOCOLATE_SOUFFLE = FOODS.dish("chocolate_souffle", 7, 0.6f);
     public static final DeferredItem<Item> TIRAMISU = FOODS.dish("tiramisu", 8, 0.7f);
     public static final DeferredItem<Item> TRIFLE = FOODS.dish("trifle", 8, 0.6f);
+    public static final DeferredItem<Item> WAFFLE = FOODS.dish("waffle", 5, 0.5f);
+    public static final DeferredItem<Item> CHOCOLATE_WAFFLE = FOODS.dish("chocolate_waffle", 6, 0.5f);
+    public static final DeferredItem<Item> CINNAMON_WAFFLE = FOODS.dish("cinnamon_waffle", 6, 0.5f);
+    public static final DeferredItem<Item> BERRY_WAFFLE = FOODS.dish("berry_waffle", 8, 0.6f);
+    public static final DeferredItem<Item> CREPE = FOODS.dish("crepe", 4, 0.4f);
+    public static final DeferredItem<Item> CHOCOLATE_CREPE = FOODS.dish("chocolate_crepe", 7, 0.6f);
+    public static final DeferredItem<Item> BERRY_CREPE = FOODS.dish("berry_crepe", 7, 0.6f);
+    public static final DeferredItem<Item> BANANA_CREPE = FOODS.dish("banana_crepe", 7, 0.6f);
+    public static final DeferredItem<Item> DORAYAKI = FOODS.dish("dorayaki", 6, 0.6f);
+    public static final DeferredItem<Item> SWEET_BEAN_PASTE = FOODS.ingredient("sweet_bean_paste");
+    public static final DeferredItem<Item> MOCHI = FOODS.dish("mochi", 4, 0.5f);
+    public static final DeferredItem<Item> DANGO = FOODS.dish("dango", 4, 0.5f);
+    public static final DeferredItem<Item> MITARASHI_DANGO = FOODS.dish("mitarashi_dango", 6, 0.6f);
+    public static final DeferredItem<Item> HANAMI_DANGO = FOODS.dish("hanami_dango", 6, 0.6f);
+    public static final DeferredItem<Item> MATCHA_MOCHI = FOODS.dish("matcha_mochi", 6, 0.6f);
+    public static final DeferredItem<Item> DAIFUKU = FOODS.dish("daifuku", 6, 0.6f);
+    public static final DeferredItem<Item> BERRY_DAIFUKU = FOODS.dish("berry_daifuku", 7, 0.6f);
+    public static final DeferredItem<Item> ICE_CREAM_MOCHI = FOODS.dish("ice_cream_mochi", 7, 0.6f);
+    public static final DeferredItem<Item> BANANA_FRITTER = FOODS.dish("banana_fritter", 6, 0.5f);
+    public static final DeferredItem<Item> FUNNEL_CAKE = FOODS.dish("funnel_cake", 6, 0.5f);
+    public static final DeferredItem<Item> FRIED_ICE_CREAM = FOODS.dish("fried_ice_cream", 8, 0.6f);
+    public static final DeferredItem<Item> CHOCOLATE_CHURRO = FOODS.dish("chocolate_churro", 7, 0.6f);
+    public static final DeferredItem<Item> CARAMEL_CHURRO = FOODS.dish("caramel_churro", 7, 0.6f);
 
     private FoodTable() {}
 

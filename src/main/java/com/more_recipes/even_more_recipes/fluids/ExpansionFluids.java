@@ -131,6 +131,8 @@ public final class ExpansionFluids {
     public static final ExpansionFluid BUTANE = def("butane:GAS:F0E4B8:F");
     public static final ExpansionFluid DRY_NATURAL_GAS = def("dry_natural_gas:GAS:F2F4E0:F");
 
+    public static final ExpansionFluid ACETYLENE = def("acetylene:GAS:FFF2B0:F");
+
     private ExpansionFluids() {}
 
     public static List<ExpansionFluid> all() {

@@ -18,6 +18,8 @@ public final class GasworksJEI {
     private GasworksJEI() {}
 
     public static void addCategories(List<CreateRecipeCategory<?>> categories) {
+        categories.add(com.more_recipes.even_more_recipes.compat.jei.gemworks.GemworksCategory.carbide());
+        categories.add(com.more_recipes.even_more_recipes.compat.jei.gemworks.GemworksCategory.acetylene());
         categories.add(ChemCategory.create(ChemRecipe.Kind.GAS_DRYING, Gasworks.DEHYDRATOR.get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.ISOMERISING, Gasworks.ISOMERISER.get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.GAS_PYROLYSIS, Gasworks.CARBON_FURNACE.get()));
@@ -33,6 +35,13 @@ public final class GasworksJEI {
         info(registration, Gasworks.STOVE_ITEM.toStack(), "camp_stove");
         info(registration, Gasworks.CANNER_ITEM.toStack(), "aerosol_canner");
         info(registration, Gasworks.SPRAY_CAN.toStack(), "spray_can");
+        info(registration, com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene.CARBIDE_FURNACE.stack(), "carbide_furnace");
+        info(registration, com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene.GENERATOR.stack(), "acetylene_generator");
+        info(registration, com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene.CALCIUM_CARBIDE.toStack(), "calcium_carbide");
+        info(registration, com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene.CUTTING_TORCH.toStack(), "cutting_torch");
+        info(registration, com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene.WELDING_TORCH.toStack(), "welding_torch");
+        info(registration, com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene.CARBIDE_LAMP_ITEM.toStack(), "carbide_lamp");
+        info(registration, com.more_recipes.even_more_recipes.gasworks.acetylene.Acetylene.HELMET_LAMP.toStack(), "carbide_helmet_lamp");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String id) {
