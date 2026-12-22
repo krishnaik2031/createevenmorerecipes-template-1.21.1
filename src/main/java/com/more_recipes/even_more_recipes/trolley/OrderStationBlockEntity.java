@@ -43,6 +43,11 @@ public abstract class OrderStationBlockEntity extends LoadingStationBlockEntity 
         return OrderTicketItem.address(ticket);
     }
 
+    /** The goggle lines below the station's own. */
+    protected List<Component> ticketLines() {
+        return OrderSource.describeTicket(ticket);
+    }
+
     @Override
     protected boolean passThrough() {
         return true;
@@ -75,7 +80,7 @@ public abstract class OrderStationBlockEntity extends LoadingStationBlockEntity 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        for (Component line : OrderSource.describeTicket(ticket))
+        for (Component line : ticketLines())
             tooltip.add(Component.literal("    ").append(line));
         return true;
     }

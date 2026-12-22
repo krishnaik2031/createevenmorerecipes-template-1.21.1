@@ -106,6 +106,7 @@
     "SteamEngineBlockEntityMixin",
     "SuperGlueHandlerMixin",
     "TadpoleAccessor",
+    "ServerGamePacketListenerAccessor",
     "TrainStationFrogportTargetMixin",
     "AbstractFurnaceAccessor",
     "CampfireAccessor",

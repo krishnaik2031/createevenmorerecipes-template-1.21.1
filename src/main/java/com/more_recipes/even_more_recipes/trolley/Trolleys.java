@@ -229,6 +229,17 @@ public final class Trolleys {
     public static final DeferredBlock<AddressSwitchBlock> ADDRESS_SWITCH = BLOCKS.registerBlock("address_switch",
         AddressSwitchBlock::new, props(MapColor.COLOR_YELLOW, SoundType.COPPER));
 
+    public static final DeferredBlock<WorkshopBlock> GAUGE_STATION = BLOCKS.registerBlock("gauge_station",
+        props -> new WorkshopBlock(props, StationMode.UNLOAD, false, () -> Trolleys.GAUGE_BE.get()), props(MapColor.COLOR_CYAN, SoundType.COPPER));
+    public static final DeferredBlock<BatchStationBlock> BATCH_STATION = BLOCKS.registerBlock("batch_station",
+        BatchStationBlock::new, props(MapColor.COLOR_LIGHT_BLUE, SoundType.COPPER));
+    public static final DeferredBlock<CrossDockBlock> CROSS_DOCK = BLOCKS.registerBlock("cross_dock",
+        CrossDockBlock::new, props(MapColor.COLOR_MAGENTA, SoundType.COPPER));
+    public static final DeferredBlock<WorkshopBlock> WAREHOUSE = BLOCKS.registerBlock("overflow_warehouse",
+        props -> new WorkshopBlock(props, StationMode.UNLOAD, false, () -> Trolleys.WAREHOUSE_BE.get()), props(MapColor.COLOR_GRAY, SoundType.COPPER));
+    public static final DeferredBlock<ShortageAlarmBlock> SHORTAGE_ALARM = BLOCKS.registerBlock("shortage_alarm",
+        ShortageAlarmBlock::new, props(MapColor.COLOR_RED, SoundType.COPPER));
+
     public static final DeferredBlock<WaypointPostBlock> WAYPOINT =
         BLOCKS.registerBlock("waypoint_post", WaypointPostBlock::new, props(MapColor.COLOR_RED, SoundType.COPPER));
     public static final DeferredBlock<TimetableDepotBlock> TIMETABLE =
@@ -302,6 +313,13 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> RESTOCK_STATION_ITEM = ITEMS.registerSimpleBlockItem(RESTOCK_STATION);
     public static final DeferredItem<BlockItem> FREIGHT_BOARD_ITEM = ITEMS.registerSimpleBlockItem(FREIGHT_BOARD);
     public static final DeferredItem<BlockItem> ADDRESS_SWITCH_ITEM = ITEMS.registerSimpleBlockItem(ADDRESS_SWITCH);
+    public static final DeferredItem<BlockItem> GAUGE_STATION_ITEM = ITEMS.registerSimpleBlockItem(GAUGE_STATION);
+    public static final DeferredItem<BlockItem> BATCH_STATION_ITEM = ITEMS.registerSimpleBlockItem(BATCH_STATION);
+    public static final DeferredItem<BlockItem> CROSS_DOCK_ITEM = ITEMS.registerSimpleBlockItem(CROSS_DOCK);
+    public static final DeferredItem<BlockItem> WAREHOUSE_ITEM = ITEMS.registerSimpleBlockItem(WAREHOUSE);
+    public static final DeferredItem<BlockItem> SHORTAGE_ALARM_ITEM = ITEMS.registerSimpleBlockItem(SHORTAGE_ALARM);
+    public static final DeferredItem<ReturnStampItem> RETURN_STAMP = ITEMS.registerItem("return_stamp",
+        props -> new ReturnStampItem(props.stacksTo(1)));
     public static final DeferredItem<OrderTicketItem> ORDER_TICKET = ITEMS.registerItem("order_ticket",
         props -> new OrderTicketItem(props.stacksTo(1)));
     public static final DeferredItem<PriorityTagItem> PRIORITY_TAG = ITEMS.registerItem("priority_tag", PriorityTagItem::new);
@@ -392,6 +410,11 @@ public final class Trolleys {
     /** The level of a Priority Tag, or of the tag put on a trolley (1 to 3). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> PRIORITY =
         COMPONENTS.registerComponentType("trolley_priority", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** The station a stamped trolley returns to once emptied (Return Stamp). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.core.BlockPos>> RETURN =
+        COMPONENTS.registerComponentType("trolley_return",
+            b -> b.persistent(net.minecraft.core.BlockPos.CODEC).networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RouteData>> ROUTE =
         COMPONENTS.registerComponentType("trolley_route", b -> b.persistent(RouteData.CODEC).networkSynchronized(RouteData.STREAM_CODEC));
@@ -527,6 +550,22 @@ public final class Trolleys {
         BLOCK_ENTITY_TYPES.register("address_switch", () -> BlockEntityType.Builder.<AddressSwitchBlockEntity>of(
             (pos, state) -> new AddressSwitchBlockEntity(Trolleys.ADDRESS_SWITCH_BE.get(), pos, state), ADDRESS_SWITCH.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> GAUGE_BE =
+        BLOCK_ENTITY_TYPES.register("gauge_station", () -> BlockEntityType.Builder.<LoadingStationBlockEntity>of(
+            (pos, state) -> new GaugeStationBlockEntity(Trolleys.GAUGE_BE.get(), pos, state), GAUGE_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> BATCH_BE =
+        BLOCK_ENTITY_TYPES.register("batch_station", () -> BlockEntityType.Builder.<LoadingStationBlockEntity>of(
+            (pos, state) -> new BatchStationBlockEntity(Trolleys.BATCH_BE.get(), pos, state), BATCH_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrossDockBlockEntity>> CROSS_DOCK_BE =
+        BLOCK_ENTITY_TYPES.register("cross_dock", () -> BlockEntityType.Builder.<CrossDockBlockEntity>of(
+            (pos, state) -> new CrossDockBlockEntity(Trolleys.CROSS_DOCK_BE.get(), pos, state), CROSS_DOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> WAREHOUSE_BE =
+        BLOCK_ENTITY_TYPES.register("overflow_warehouse", () -> BlockEntityType.Builder.<LoadingStationBlockEntity>of(
+            (pos, state) -> new OverflowWarehouseBlockEntity(Trolleys.WAREHOUSE_BE.get(), pos, state), WAREHOUSE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShortageAlarmBlockEntity>> ALARM_BE =
+        BLOCK_ENTITY_TYPES.register("shortage_alarm", () -> BlockEntityType.Builder.<ShortageAlarmBlockEntity>of(
+            (pos, state) -> new ShortageAlarmBlockEntity(Trolleys.ALARM_BE.get(), pos, state), SHORTAGE_ALARM.get()).build(null));
+
     public static final DeferredHolder<DisplaySource, RouteDisplaySource> ROUTE_SOURCE =
         Logistics2.DISPLAY_SOURCES.register("route", RouteDisplaySource::new);
     public static final DeferredHolder<DisplaySource, TrolleyDisplaySource> DISPLAY_SOURCE =
@@ -552,11 +591,13 @@ public final class Trolleys {
         for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, FLUID_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK, UPGRADE_BENCH,
             FLUID_STATION, ADDRESSED_FLUID_STATION, SERVICE_BAY, LUBRICATOR, WEAR_DETECTOR,
             ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR, DISPATCH, DEMAND, DISPATCH_MONITOR,
-            REQUESTER, STOCK_STATION, RESTOCK_STATION, FREIGHT_BOARD))
+            REQUESTER, STOCK_STATION, RESTOCK_STATION, FREIGHT_BOARD,
+            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE, SHORTAGE_ALARM))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
             FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK, UPGRADE_BENCH, FLUID_STATION, ADDRESSED_FLUID_STATION,
-            SERVICE_BAY, ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR, DEMAND, PARKING, STOCK_STATION, RESTOCK_STATION))
+            SERVICE_BAY, ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR, DEMAND, PARKING, STOCK_STATION, RESTOCK_STATION,
+            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE))
             DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onTaken);
@@ -577,7 +618,8 @@ public final class Trolleys {
             SERVICE_BAY_ITEM, LUBRICATOR_ITEM, WEAR_DETECTOR_ITEM, MAINTENANCE_KIT, SEALED_BEARING_UPGRADE,
             ASSEMBLER_ITEM, AUTO_PAINTER_ITEM, PROGRAMMER_ITEM, DUMPER_ITEM, BULK_LOADER_ITEM, INSERTER_ITEM, EJECTOR_ITEM,
             DISPATCH_ITEM, DEMAND_ITEM, PARKING_ITEM, DISPATCH_MONITOR_ITEM, PRIORITY_TAG,
-            ORDER_TICKET, REQUESTER_ITEM, STOCK_STATION_ITEM, RESTOCK_STATION_ITEM, FREIGHT_BOARD_ITEM, ADDRESS_SWITCH_ITEM);
+            ORDER_TICKET, REQUESTER_ITEM, STOCK_STATION_ITEM, RESTOCK_STATION_ITEM, FREIGHT_BOARD_ITEM, ADDRESS_SWITCH_ITEM,
+            GAUGE_STATION_ITEM, BATCH_STATION_ITEM, CROSS_DOCK_ITEM, WAREHOUSE_ITEM, SHORTAGE_ALARM_ITEM, RETURN_STAMP);
     }
 
     /** The item of an upgrade. */

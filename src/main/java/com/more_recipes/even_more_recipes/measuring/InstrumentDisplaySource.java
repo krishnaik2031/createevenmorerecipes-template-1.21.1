@@ -9,12 +9,12 @@ import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStat
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
-/** What a Display Link on any kinetic instrument shows: the same lines as its goggle tooltip. */
+/** What a Display Link on any instrument or panel shows: the same lines as its goggle tooltip. */
 public class InstrumentDisplaySource extends DisplaySource {
 
     @Override
     public List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats) {
-        if (!(context.getSourceBlockEntity() instanceof InstrumentBlockEntity instrument))
+        if (!(context.getSourceBlockEntity() instanceof InstrumentSource instrument))
             return EMPTY;
         return instrument.reading().lines().stream().map(Component::copy).toList();
     }
