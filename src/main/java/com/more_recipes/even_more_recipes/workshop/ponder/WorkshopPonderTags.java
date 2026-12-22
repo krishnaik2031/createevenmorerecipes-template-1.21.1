@@ -33,7 +33,7 @@ public final class WorkshopPonderTags {
         "compressed_parallel_trip_hammer", "grinding_wheel",
         // D. Collection
         "kinetic_sifter", "compressed_kinetic_sifter", "string_mesh", "netting_mesh", "iron_mesh", "bronze_mesh",
-        "steel_mesh", "blazesteel_mesh", "tuff_gravel", "deepslate_gravel", "blackstone_gravel", "calcite_gravel",
+        "steel_mesh", "blazesteel_mesh", "titanium_mesh", "cryosteel_mesh", "coarse_mesh", "fine_mesh", "magnetic_mesh", "silk_mesh", "tuff_gravel", "deepslate_gravel", "blackstone_gravel", "calcite_gravel",
         "ochrum_gravel", "veridium_gravel", "asurine_gravel", "crimsite_gravel",
         "granite_gravel", "diorite_gravel", "andesite_gravel", "dripstone_gravel", "limestone_gravel", "scoria_gravel",
         "scorchia_gravel", "netherrack_gravel", "basalt_gravel", "end_stone_gravel",

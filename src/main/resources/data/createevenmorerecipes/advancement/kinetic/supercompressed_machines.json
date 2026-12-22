@@ -476,6 +476,16 @@
         ]
       }
     },
+    "supercompressed_cotton_candy_spinner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cotton_candy_spinner"
+          }
+        ]
+      }
+    },
     "supercompressed_crop_harvester": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1046,6 +1056,16 @@
         ]
       }
     },
+    "supercompressed_jawbreaker_drum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_jawbreaker_drum"
+          }
+        ]
+      }
+    },
     "supercompressed_juice_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1376,6 +1396,16 @@
         ]
       }
     },
+    "supercompressed_rock_candy_crystallizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_rock_candy_crystallizer"
+          }
+        ]
+      }
+    },
     "supercompressed_rope_walk": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1656,6 +1686,16 @@
         ]
       }
     },
+    "supercompressed_taffy_puller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_taffy_puller"
+          }
+        ]
+      }
+    },
     "supercompressed_tandoor_oven": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1875,6 +1915,7 @@
       "supercompressed_coopers_bench",
       "supercompressed_copper_kettle",
       "supercompressed_core_oven",
+      "supercompressed_cotton_candy_spinner",
       "supercompressed_crop_harvester",
       "supercompressed_crop_planter",
       "supercompressed_cross_breeder",
@@ -1932,6 +1973,7 @@
       "supercompressed_item_drain",
       "supercompressed_item_vacuum",
       "supercompressed_jaw_crusher",
+      "supercompressed_jawbreaker_drum",
       "supercompressed_juice_press",
       "supercompressed_kelp_tank",
       "supercompressed_kinetic_sifter",
@@ -1965,6 +2007,7 @@
       "supercompressed_retting_tank",
       "supercompressed_reverse_osmosis_unit",
       "supercompressed_rifling_bench",
+      "supercompressed_rock_candy_crystallizer",
       "supercompressed_rope_walk",
       "supercompressed_sand_reclaimer",
       "supercompressed_sandwich_station",
@@ -1993,6 +2036,7 @@
       "supercompressed_stone_dresser",
       "supercompressed_sushi_counter",
       "supercompressed_syrup_vat",
+      "supercompressed_taffy_puller",
       "supercompressed_tandoor_oven",
       "supercompressed_tanning_vat",
       "supercompressed_tea_press",

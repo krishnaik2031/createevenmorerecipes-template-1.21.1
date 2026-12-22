@@ -40,7 +40,7 @@ public final class RepairScenes {
         helper.forComponents(id("plate_die"), id("frame_die"), id("shell_die"), id("rail_die"),
                 id("iron_hob"), id("bronze_hob"), id("steel_hob"), id("blazesteel_hob"),
                 id("string_mesh"), id("netting_mesh"), id("iron_mesh"), id("bronze_mesh"), id("steel_mesh"),
-                id("blazesteel_mesh"))
+                id("blazesteel_mesh"), id("titanium_mesh"), id("cryosteel_mesh"), id("coarse_mesh"), id("fine_mesh"), id("magnetic_mesh"), id("silk_mesh"))
             .addStoryBoard("hardware/repairs", RepairScenes::repairs, HardwarePonderTags.HARDWARE);
     }
 
