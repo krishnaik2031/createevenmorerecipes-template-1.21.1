@@ -81,6 +81,24 @@ public final class Trolleys {
     /** Self-Drive Motor: blocks per tick a trolley drives itself at (a Drive Wheel at 32 RPM); a faster Drive Wheel still wins. */
     public static final float MOTOR_SPEED = 0.5f;
 
+    /** Freight Trolley: slots and speed factor (Titanium rail). */
+    public static final int FREIGHT_SLOTS = 45;
+    public static final float FREIGHT_FACTOR = 0.75f;
+    /** Hopper Trolley: slots (Steel rail) and the stacks it drops under each rail part it passes. */
+    public static final int HOPPER_SLOTS = 18;
+    public static final int HOPPER_STACKS = 2;
+    /** Vault Dock: ticks between rounds and stacks per round; the Compressed one. */
+    public static final int DOCK_INTERVAL = 8;
+    public static final int DOCK_STACKS = 32;
+    public static final int COMPRESSED_DOCK_INTERVAL = 4;
+    public static final int COMPRESSED_DOCK_STACKS = 128;
+    /** Fluid Dock: mB per round and ticks between rounds. */
+    public static final int FLUID_DOCK_PER_ROUND = 16000;
+    public static final int FLUID_DOCK_INTERVAL = 5;
+    /** Floor Grabber: blocks it reaches down and stacks per round. */
+    public static final int GRABBER_DEPTH = 4;
+    public static final int GRABBER_STACKS = 4;
+
     /** Tanker Trolleys: tank size in mB (Bronze rail; Titanium rail; Steel rail, hot and cold fluids). */
     public static final int TANKER_CAPACITY = 4000;
     public static final int COMPRESSED_TANKER_CAPACITY = 16000;
@@ -527,6 +545,37 @@ public final class Trolleys {
         BLOCK_ENTITY_TYPES.register("transshipment_dock", () -> BlockEntityType.Builder.of(
             (pos, state) -> new TransshipmentDockBlockEntity(Trolleys.DOCK_BE.get(), pos, state), DOCK.get()).build(null));
 
+    // ---- Bulk freight (Trolley Automation chat 7) ---------------------------------------------------------------
+
+    public static final DeferredItem<TrolleyItem> FREIGHT_TROLLEY = ITEMS.registerItem("freight_trolley",
+        props -> new TrolleyItem(props, FREIGHT_SLOTS, RailTier.TITANIUM, FREIGHT_FACTOR, TrolleyItem.Kind.GENERAL));
+    public static final DeferredItem<HopperTrolleyItem> HOPPER_TROLLEY = ITEMS.registerItem("hopper_trolley", HopperTrolleyItem::new);
+
+    public static final DeferredBlock<VaultDockBlock> VAULT_DOCK = BLOCKS.registerBlock("vault_dock",
+        props -> new VaultDockBlock(props, false), props(MapColor.COLOR_LIGHT_BLUE, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<VaultDockBlock> COMPRESSED_VAULT_DOCK = BLOCKS.registerBlock("compressed_vault_dock",
+        props -> new VaultDockBlock(props, true), props(MapColor.COLOR_BLUE, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<FluidDockBlock> FLUID_DOCK = BLOCKS.registerBlock("fluid_dock", FluidDockBlock::new,
+        props(MapColor.COLOR_CYAN, SoundType.NETHERITE_BLOCK));
+    public static final DeferredBlock<WorkshopBlock> FLOOR_GRABBER = BLOCKS.registerBlock("floor_grabber",
+        props -> new WorkshopBlock(props, StationMode.LOAD, false, () -> Trolleys.GRABBER_BE.get()), props(MapColor.COLOR_BROWN, SoundType.COPPER));
+
+    public static final DeferredItem<BlockItem> VAULT_DOCK_ITEM = ITEMS.registerSimpleBlockItem(VAULT_DOCK);
+    public static final DeferredItem<BlockItem> COMPRESSED_VAULT_DOCK_ITEM = ITEMS.registerSimpleBlockItem(COMPRESSED_VAULT_DOCK);
+    public static final DeferredItem<BlockItem> FLUID_DOCK_ITEM = ITEMS.registerSimpleBlockItem(FLUID_DOCK);
+    public static final DeferredItem<BlockItem> FLOOR_GRABBER_ITEM = ITEMS.registerSimpleBlockItem(FLOOR_GRABBER);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaultDockBlockEntity>> VAULT_DOCK_BE =
+        BLOCK_ENTITY_TYPES.register("vault_dock", () -> BlockEntityType.Builder.<VaultDockBlockEntity>of(
+            (pos, state) -> new VaultDockBlockEntity(Trolleys.VAULT_DOCK_BE.get(), pos, state), VAULT_DOCK.get(),
+            COMPRESSED_VAULT_DOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidDockBlockEntity>> FLUID_DOCK_BE =
+        BLOCK_ENTITY_TYPES.register("fluid_dock", () -> BlockEntityType.Builder.<FluidDockBlockEntity>of(
+            (pos, state) -> new FluidDockBlockEntity(Trolleys.FLUID_DOCK_BE.get(), pos, state), FLUID_DOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LoadingStationBlockEntity>> GRABBER_BE =
+        BLOCK_ENTITY_TYPES.register("floor_grabber", () -> BlockEntityType.Builder.<LoadingStationBlockEntity>of(
+            (pos, state) -> new FloorGrabberBlockEntity(Trolleys.GRABBER_BE.get(), pos, state), FLOOR_GRABBER.get()).build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OverflowSwitchBlockEntity>> OVERFLOW_BE =
         BLOCK_ENTITY_TYPES.register("overflow_switch", () -> BlockEntityType.Builder.of(
             (pos, state) -> new OverflowSwitchBlockEntity(Trolleys.OVERFLOW_BE.get(), pos, state), OVERFLOW_SWITCH.get()).build(null));
@@ -592,12 +641,13 @@ public final class Trolleys {
             FLUID_STATION, ADDRESSED_FLUID_STATION, SERVICE_BAY, LUBRICATOR, WEAR_DETECTOR,
             ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR, DISPATCH, DEMAND, DISPATCH_MONITOR,
             REQUESTER, STOCK_STATION, RESTOCK_STATION, FREIGHT_BOARD,
-            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE, SHORTAGE_ALARM))
+            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE, SHORTAGE_ALARM,
+            VAULT_DOCK, COMPRESSED_VAULT_DOCK, FLUID_DOCK, FLOOR_GRABBER))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
             FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK, UPGRADE_BENCH, FLUID_STATION, ADDRESSED_FLUID_STATION,
             SERVICE_BAY, ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR, DEMAND, PARKING, STOCK_STATION, RESTOCK_STATION,
-            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE))
+            GAUGE_STATION, BATCH_STATION, CROSS_DOCK, WAREHOUSE, VAULT_DOCK, COMPRESSED_VAULT_DOCK, FLUID_DOCK, FLOOR_GRABBER))
             DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onTaken);
@@ -619,7 +669,8 @@ public final class Trolleys {
             ASSEMBLER_ITEM, AUTO_PAINTER_ITEM, PROGRAMMER_ITEM, DUMPER_ITEM, BULK_LOADER_ITEM, INSERTER_ITEM, EJECTOR_ITEM,
             DISPATCH_ITEM, DEMAND_ITEM, PARKING_ITEM, DISPATCH_MONITOR_ITEM, PRIORITY_TAG,
             ORDER_TICKET, REQUESTER_ITEM, STOCK_STATION_ITEM, RESTOCK_STATION_ITEM, FREIGHT_BOARD_ITEM, ADDRESS_SWITCH_ITEM,
-            GAUGE_STATION_ITEM, BATCH_STATION_ITEM, CROSS_DOCK_ITEM, WAREHOUSE_ITEM, SHORTAGE_ALARM_ITEM, RETURN_STAMP);
+            GAUGE_STATION_ITEM, BATCH_STATION_ITEM, CROSS_DOCK_ITEM, WAREHOUSE_ITEM, SHORTAGE_ALARM_ITEM, RETURN_STAMP,
+            VAULT_DOCK_ITEM, COMPRESSED_VAULT_DOCK_ITEM, FLUID_DOCK_ITEM, FLOOR_GRABBER_ITEM, FREIGHT_TROLLEY, HOPPER_TROLLEY);
     }
 
     /** The item of an upgrade. */
@@ -647,7 +698,7 @@ public final class Trolleys {
     /** Every trolley kind (the client tints them with the trolley's paint). */
     public static List<DeferredItem<? extends TrolleyItem>> trolleyItems() {
         return List.of(TROLLEY, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
-            TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY);
+            TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FREIGHT_TROLLEY, HOPPER_TROLLEY);
     }
 
     /** The Tanker Trolleys are fluid-handler items (Create's spouts, drains and pipes can fill and empty them). */

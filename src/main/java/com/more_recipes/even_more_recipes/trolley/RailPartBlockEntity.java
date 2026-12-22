@@ -52,6 +52,13 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
         return getBlockState().getBlock() instanceof RailPartBlock<?> block ? block.railTier() : null;
     }
 
+    /** A Hopper Trolley drops cargo into the inventory under a part it passes (never under a stop). */
+    @Override
+    protected void onEnter(TubeItem item) {
+        if (level != null && !isTerminal() && item.stack.getItem() instanceof HopperTrolleyItem)
+            HopperTrolleyItem.drop(level, worldPosition.below(), item.stack);
+    }
+
     /** Trolleys only; a rail also refuses a trolley that needs a higher tier than itself. */
     @Override
     protected boolean carries(ItemStack stack) {

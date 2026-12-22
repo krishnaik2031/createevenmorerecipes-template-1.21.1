@@ -203,6 +203,14 @@ public class TrolleyItem extends Item {
         if (stack.isEmpty() || !(trolley.getItem() instanceof TrolleyItem item) || !item.accepts(stack))
             return stack;
         NonNullList<ItemStack> cargo = cargo(trolley);
+        ItemStack rest = merge(cargo, stack);
+        if (!simulate)
+            setCargo(trolley, cargo);
+        return rest;
+    }
+
+    /** Puts {@code stack} into a cargo list (merging, then free slots); returns what did not fit. */
+    static ItemStack merge(NonNullList<ItemStack> cargo, ItemStack stack) {
         ItemStack rest = stack.copy();
         for (int i = 0; i < cargo.size() && !rest.isEmpty(); i++) {
             ItemStack slot = cargo.get(i);
@@ -221,8 +229,6 @@ public class TrolleyItem extends Item {
             cargo.set(i, rest.copyWithCount(move));
             rest.shrink(move);
         }
-        if (!simulate)
-            setCargo(trolley, cargo);
         return rest;
     }
 

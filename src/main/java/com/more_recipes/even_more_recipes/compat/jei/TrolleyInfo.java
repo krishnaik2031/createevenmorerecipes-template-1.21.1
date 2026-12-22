@@ -81,6 +81,12 @@ public final class TrolleyInfo {
         add(reg, Trolleys.WAREHOUSE_ITEM.get(), "overflow_warehouse");
         add(reg, Trolleys.SHORTAGE_ALARM_ITEM.get(), "shortage_alarm");
         add(reg, Trolleys.RETURN_STAMP.get(), "return_stamp");
+        add(reg, Trolleys.VAULT_DOCK_ITEM.get(), "vault_dock");
+        add(reg, Trolleys.COMPRESSED_VAULT_DOCK_ITEM.get(), "compressed_vault_dock");
+        add(reg, Trolleys.FLUID_DOCK_ITEM.get(), "fluid_dock");
+        add(reg, Trolleys.FLOOR_GRABBER_ITEM.get(), "floor_grabber");
+        add(reg, Trolleys.FREIGHT_TROLLEY.get(), "freight_trolley");
+        add(reg, Trolleys.HOPPER_TROLLEY.get(), "hopper_trolley");
         add(reg, Trolleys.ROUTE_CARD.get(), "route_card");
         add(reg, Trolleys.WAYPOINT_ITEM.get(), "waypoint_post");
         add(reg, Trolleys.TIMETABLE_ITEM.get(), "timetable_depot");
