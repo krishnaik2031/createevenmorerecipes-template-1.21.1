@@ -291,7 +291,8 @@ public final class Logistics2 {
 
     /** Whether the item places a Priority Link or Reserve Link. */
     public static boolean isRankedLinkItem(ItemStack stack) {
-        return stack.is(PRIORITY_LINK_ITEM.get()) || stack.is(RESERVE_LINK_ITEM.get());
+        return stack.is(PRIORITY_LINK_ITEM.get()) || stack.is(RESERVE_LINK_ITEM.get())
+            || stack.is(com.more_recipes.even_more_recipes.supply.SupplyChain.FLUID_STOCK_LINK_ITEM.get());
     }
 
     /** Called from the mod constructor; loading this class adds the entries above to the shared registers in time. */

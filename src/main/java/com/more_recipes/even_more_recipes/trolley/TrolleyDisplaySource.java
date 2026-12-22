@@ -42,6 +42,13 @@ public class TrolleyDisplaySource extends DisplaySource {
                 return List.of(wear);
             return List.of(wear, Component.translatable("createevenmorerecipes.trolley.odometer", control.lastOdometer()));
         }
+        if (context.getSourceBlockEntity() instanceof RailControlBlockEntity control && control.kind() == ControlKind.DISPATCH) {
+            if (control.flight() < 0)
+                return List.of(Component.translatable("createevenmorerecipes.trolley.dispatch.none"));
+            return dispatchLines(stats, control.flight(), control.maxFlight(), control.rate());
+        }
+        if (context.getSourceBlockEntity() instanceof DispatchControllerBlockEntity controller)
+            return dispatchLines(stats, controller.pending(), controller.parked(), controller.sentPerMinute());
         if (context.getSourceBlockEntity() instanceof LubricatorArmBlockEntity arm)
             return List.of(Component.translatable("createevenmorerecipes.trolley.lubricator.oiled", arm.oiled()));
         if (context.getSourceBlockEntity() instanceof ServiceBayBlockEntity bay)
@@ -68,6 +75,13 @@ public class TrolleyDisplaySource extends DisplaySource {
             return List.of(moved, Component.translatable("createevenmorerecipes.logistics2.tube.last", addressed.lastAddress()));
         }
         return EMPTY;
+    }
+
+    private static List<MutableComponent> dispatchLines(DisplayTargetStats stats, int pending, int parked, int rate) {
+        List<MutableComponent> lines = List.of(Component.translatable("createevenmorerecipes.trolley.dispatch.pending", pending),
+            Component.translatable("createevenmorerecipes.trolley.dispatch.parked", parked),
+            Component.translatable("createevenmorerecipes.trolley.dispatch.rate", rate));
+        return lines.subList(0, Math.max(1, Math.min(lines.size(), stats.maxRows())));
     }
 
     private static Component shown(String address) {

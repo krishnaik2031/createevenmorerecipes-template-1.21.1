@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 import com.more_recipes.even_more_recipes.logistics2.fluid.CanisterStock;
 import com.more_recipes.even_more_recipes.network.port.ProductionPortBlockEntity;
 import com.more_recipes.even_more_recipes.network.port.ProductionPorts;
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
@@ -113,8 +114,10 @@ public class NetworkMonitorDisplaySource extends ValueListDisplaySource {
         for (FluidStack each : CanisterStock.fluids(stock))
             fluid += each.getAmount();
         return List.of(
-            IntAttached.with(stock.getTotalCount(), Component.translatable(KEY + "stock")),
-            IntAttached.with(stock.getStacks().size(), Component.translatable(KEY + "item_types")),
+            IntAttached.with(stock.getTotalCount() - FluidStock.totals(stock).stream().mapToInt(FluidStack::getAmount).sum(),
+                Component.translatable(KEY + "stock")),
+            IntAttached.with(stock.getStacks().size() - FluidStock.totals(stock).size(),
+                Component.translatable(KEY + "item_types")),
             IntAttached.with(stock.contributingLinks, Component.translatable(KEY + "links")),
             IntAttached.with(ports.size(), Component.translatable(KEY + "ports")),
             IntAttached.with(waiting, Component.translatable(KEY + "waiting")),
