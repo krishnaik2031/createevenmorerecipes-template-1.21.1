@@ -236,6 +236,12 @@
     },
     "createevenmorerecipes:pigeon_droppings": {
       "chance": 0.5
+    },
+    "createevenmorerecipes:cardamom_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cardamom": {
+      "chance": 0.5
     }
   }
 }

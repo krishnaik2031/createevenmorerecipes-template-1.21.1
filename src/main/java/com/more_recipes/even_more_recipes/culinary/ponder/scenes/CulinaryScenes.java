@@ -488,4 +488,56 @@ public final class CulinaryScenes {
         scene.idle(100);
         scene.markAsFinished();
     }
+
+    public static void syrup(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("culinary/syrup", "Soaking Gulab Jamun");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.showBasePlate();
+
+        BlockPos vatPos = util.grid().at(2, 1, 3);
+        BlockPos syrupPos = util.grid().at(4, 1, 3);
+        BlockPos burnerPos = util.grid().at(2, 1, 2);
+        BlockPos bowlPos = util.grid().at(6, 1, 3);
+        Selection kinetics = util.select().fromTo(2, 0, 3, 2, 1, 3);
+        Selection syrupRig = util.select().fromTo(3, 1, 3, 4, 1, 3);
+
+        burnerHeat(scene, burnerPos, HeatLevel.KINDLED);
+        scene.idle(5);
+        scene.world().showSection(kinetics, Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(syrupRig, Direction.WEST);
+        scene.world().showSection(util.select().position(burnerPos), Direction.SOUTH);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 16);
+        scene.effects().rotationSpeedIndicator(vatPos);
+        tank(scene, syrupPos, fluid("createevenmorerecipes:gulab_syrup", 2000));
+        inputFluid(scene, vatPos, fluid("createevenmorerecipes:gulab_syrup", 1000));
+        input(scene, vatPos, 0, item("createevenmorerecipes:fried_jamun", 4));
+        running(scene, vatPos, 200, 120);
+        scene.overlay().showText(160)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(vatPos))
+            .text("The Syrup Vat, 4 su per RPM, soaks a Fried Jamun in 100 mB of Gulab Syrup in 200 ticks. It needs a Kindled Blaze Burner or hotter behind or above it.");
+        scene.idle(120);
+        clearItems(scene, vatPos);
+        output(scene, vatPos, 0, item("createevenmorerecipes:gulab_jamun", 1));
+        machineState(scene, vatPos, State.IDLE);
+        scene.effects().indicateSuccess(vatPos);
+        scene.idle(60);
+
+        scene.world().showSection(util.select().position(bowlPos), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(bowlPos), Pointing.DOWN, 50).rightClick()
+            .withItem(item("createevenmorerecipes:gulab_jamun", 1));
+        scene.overlay().showText(150)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(bowlPos))
+            .text("A Gulab Jamun Bowl holds four jamuns. Eat one with an empty hand for Sugar Rush, or sneak to take one out.");
+        scene.idle(160);
+        scene.markAsFinished();
+    }
 }

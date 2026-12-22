@@ -35,6 +35,12 @@ public final class Perennials {
     public static final DeferredItem<Item> GRAPE_CUTTINGS = CreateEvenMoreRecipes.ITEMS.registerItem("grape_cuttings",
         p -> new ItemNameBlockItem(GRAPE_TRELLIS.get(), p));
 
+    public static final DeferredItem<Item> CARDAMOM = CreateEvenMoreRecipes.ITEMS.registerSimpleItem("cardamom");
+    public static final DeferredBlock<PerennialBlock> CARDAMOM_BUSH = CreateEvenMoreRecipes.BLOCKS.registerBlock("cardamom_bush",
+        p -> new PerennialBlock(p, CARDAMOM, Perennials::cardamomCuttings), PROPERTIES);
+    public static final DeferredItem<Item> CARDAMOM_CUTTINGS = CreateEvenMoreRecipes.ITEMS.registerItem("cardamom_cuttings",
+        p -> new ItemNameBlockItem(CARDAMOM_BUSH.get(), p));
+
     private Perennials() {}
 
     private static Item teaCuttings() {
@@ -45,10 +51,15 @@ public final class Perennials {
         return GRAPE_CUTTINGS.get();
     }
 
+    private static Item cardamomCuttings() {
+        return CARDAMOM_CUTTINGS.get();
+    }
+
     /** Loading the class registers the blocks and items. */
     public static void init() {}
 
     public static List<ItemStack> tabItems() {
-        return List.of(TEA_CUTTINGS.toStack(), GRAPE_CUTTINGS.toStack(), TEA_LEAVES.toStack(), GRAPES.toStack());
+        return List.of(TEA_CUTTINGS.toStack(), GRAPE_CUTTINGS.toStack(), CARDAMOM_CUTTINGS.toStack(), TEA_LEAVES.toStack(), GRAPES.toStack(),
+            CARDAMOM.toStack());
     }
 }

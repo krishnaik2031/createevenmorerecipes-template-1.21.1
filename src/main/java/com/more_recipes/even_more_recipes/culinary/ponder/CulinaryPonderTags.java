@@ -21,11 +21,12 @@ public final class CulinaryPonderTags {
     public static final String[] CULINARY_ITEMS = {
         // crops, tea and grapes, spices
         "tomato_seeds", "rice", "corn_kernels", "onion", "chili_seeds", "lettuce_seeds", "garlic", "cucumber_seeds",
-        "vanilla_cuttings", "peppercorns", "tea_cuttings", "grape_cuttings", "spice_rack",
+        "vanilla_cuttings", "peppercorns", "tea_cuttings", "grape_cuttings", "cardamom_cuttings", "spice_rack",
         // kitchen
         "proofing_cabinet", "brick_oven", "noodle_press", "deep_fryer", "plating_station", "dinner_plate",
         // larder
         "confectionery_kettle", "ice_cream_churn", "cheese_cave", "pickling_crock", "canning_line", "empty_can",
+        "syrup_vat", "gulab_jamun_bowl", "compressed_syrup_vat", "supercompressed_syrup_vat",
         // drinks
         "withering_rack", "tea_press", "coffee_roaster", "espresso_machine", "cocktail_shaker", "soda_fountain",
         // bakery (scenes in CulinaryBakeryScenes)

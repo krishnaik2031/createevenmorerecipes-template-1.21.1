@@ -36,6 +36,9 @@ import com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachine
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderFoods;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderRecipes;
+import com.more_recipes.even_more_recipes.culinary.mithai.Mithai;
+import com.more_recipes.even_more_recipes.culinary.mithai.MithaiFoods;
+import com.more_recipes.even_more_recipes.culinary.mithai.SyrupSoakingRecipe;
 import com.more_recipes.even_more_recipes.culinary.spices.Spices;
 import com.more_recipes.even_more_recipes.fluids2.drinks.Fluids2Drinks;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -84,6 +87,9 @@ public final class CulinaryJEI {
             Larder.PICKLING_CROCK.block(), Larder.PICKLING_CROCK::stack, false));
         categories.add(KitchenCategory.station(LarderRecipes.Canning.class, Larder.CANNING, "canning",
             Larder.CANNING_LINE.block(), Larder.CANNING_LINE::stack, true));
+        categories.add(KitchenCategory.station(SyrupSoakingRecipe.class, Mithai.SYRUP_SOAKING, "syrup_soaking",
+            Mithai.SYRUP_VAT.block(), Mithai.SYRUP_VAT::stack, true,
+            twin(Station.SYRUP_VAT), supertwin(Station.SYRUP_VAT)));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
             Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
             twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
@@ -200,6 +206,11 @@ public final class CulinaryJEI {
         info(registration, Larder.CANNING_LINE.stack(), "canning_line");
         for (ItemStack stack : LarderFoods.tabItems())
             info(registration, stack, stack.has(net.minecraft.core.component.DataComponents.FOOD) ? "dishes" : "larder");
+        info(registration, Perennials.CARDAMOM_CUTTINGS.toStack(), "cardamom_bush");
+        info(registration, Mithai.SYRUP_VAT.stack(), "syrup_vat");
+        info(registration, Mithai.BOWL_ITEM.toStack(), "gulab_jamun_bowl");
+        for (ItemStack stack : MithaiFoods.tabItems())
+            info(registration, stack, "mithai");
         info(registration, Drinks.TEA_PRESS.stack(), "tea_press");
         info(registration, Drinks.WITHERING_RACK.stack(), "withering_rack");
         info(registration, Drinks.COFFEE_ROASTER.stack(), "coffee_roaster");

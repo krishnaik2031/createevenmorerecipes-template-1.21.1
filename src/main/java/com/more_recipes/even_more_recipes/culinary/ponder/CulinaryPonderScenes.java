@@ -78,6 +78,11 @@ public final class CulinaryPonderScenes {
         helper.forComponents(plain("pickling_crock", "canning_line", "empty_can"))
             .addStoryBoard("culinary/preserves", CulinaryScenes::preserves, tag);
 
+        List<ResourceLocation> syrup = withTwins("syrup_vat");
+        syrup.add(id("gulab_jamun_bowl"));
+        helper.forComponents(syrup)
+            .addStoryBoard("culinary/syrup", CulinaryScenes::syrup, tag);
+
         List<ResourceLocation> tea = withTwins("tea_press", "coffee_roaster");
         tea.add(id("withering_rack"));
         tea.add(id("espresso_machine"));
