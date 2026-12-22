@@ -175,6 +175,7 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
 
     @Override
     protected void onEnter(TubeItem item) {
+        super.onEnter(item);
         long now = level.getGameTime();
         switch (kind()) {
             case SIGNAL -> {
