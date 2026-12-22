@@ -46,15 +46,22 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
         this.machine = machine;
     }
 
-    /** One category: {@code name} is the recipe type's path (title key {@code createevenmorerecipes.recipe.<name>}). */
+    /**
+     * One category: {@code name} is the recipe type's path (title key {@code createevenmorerecipes.recipe.<name>});
+     * {@code twins} are further catalysts (the Compressed machine).
+     */
+    @SafeVarargs
     public static <R extends StandardProcessingRecipe<SingleRecipeInput>> CreateRecipeCategory<R> create(
-        Class<R> recipeClass, IRecipeTypeInfo type, Supplier<? extends Block> machine, String name) {
-        return new CreateRecipeCategory.Builder<R>(recipeClass)
+        Class<R> recipeClass, IRecipeTypeInfo type, Supplier<? extends Block> machine, String name, Supplier<? extends Block>... twins) {
+        CreateRecipeCategory.Builder<R> builder = new CreateRecipeCategory.Builder<R>(recipeClass)
             .addTypedRecipes(type)
             .catalyst(machine::get)
             .itemIcon(machine.get())
-            .emptyBackground(190, 76)
-            .build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name), info -> new GridCategory<>(info, machine));
+            .emptyBackground(190, 76);
+        for (Supplier<? extends Block> twin : twins)
+            builder.catalyst(twin::get);
+        return builder.build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name),
+            info -> new GridCategory<>(info, machine));
     }
 
     /** The recipe's ingredients with equal ones merged: one stack list per distinct ingredient, sized to its count. */

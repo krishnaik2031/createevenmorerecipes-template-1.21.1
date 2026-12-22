@@ -103,6 +103,15 @@ def preserves():
     return s
 
 
+def syrup():
+    s = Structure("culinary/syrup", 9, 4, 7)
+    machine(s, 2, 3, "syrup_vat", burner_behind=True)
+    pipe(s, 3, 1, 3, "west", "east")
+    tank(s, 4, 1, 3)
+    s.put(6, 1, 3, ours("gulab_jamun_bowl"), fill="0")
+    return s
+
+
 def tea_coffee():
     s = Structure("culinary/tea_coffee", 11, 4, 9)
     machine(s, 2, 2, "withering_rack")
@@ -153,4 +162,4 @@ def twins_pantry():
     return s
 
 
-STRUCTURES = [crops, bakery, fryer_plating, sweets_dairy, preserves, tea_coffee, bar, food_factory, twins_pantry]
+STRUCTURES = [crops, bakery, fryer_plating, sweets_dairy, preserves, syrup, tea_coffee, bar, food_factory, twins_pantry]

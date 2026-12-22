@@ -39,6 +39,7 @@ public final class CulinaryTrades {
         trades.get(3).add(sell(2, CulinaryCrops.CHILI.seed().get(), 4, 12, 10));
         trades.get(4).add(sell(2, Perennials.TEA_CUTTINGS.get(), 2, 8, 15));
         trades.get(4).add(sell(2, Perennials.GRAPE_CUTTINGS.get(), 2, 8, 15));
+        trades.get(4).add(sell(2, Perennials.CARDAMOM_CUTTINGS.get(), 2, 8, 15));
         trades.get(5).add(sell(3, CulinaryCrops.PEPPER.seed().get(), 4, 8, 30));
         trades.get(5).add(sell(4, CulinaryCrops.VANILLA.seed().get(), 2, 8, 30));
     }
@@ -48,6 +49,7 @@ public final class CulinaryTrades {
         List<VillagerTrades.ItemListing> generic = event.getGenericTrades();
         generic.add(sell(2, CulinaryCrops.RICE.seed().get(), 6, 6, 1));
         generic.add(sell(3, Perennials.TEA_CUTTINGS.get(), 2, 6, 1));
+        generic.add(sell(3, Perennials.CARDAMOM_CUTTINGS.get(), 2, 6, 1));
         generic.add(sell(4, CulinaryCrops.VANILLA.seed().get(), 2, 6, 1));
     }
 }

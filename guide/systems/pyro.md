@@ -1,7 +1,7 @@
 # Pyro (combustion update)
 
 <!-- tldr -->
-**TL;DR** 60 combustion / burning features in 12 chats (plan memory `pyro-plan`; chats 1 foundation, 2 open fires, 3 fireworks, 4 demolition, 5 engines, 6 burners and 7 charring built): the two new progression gates (**Fire Mechanism**, **Combustion Mechanism**), ignition tools, the Fuel Briquette Press and its fuels, the Ash Pan and Soot; chat 2 added the Fire Pit, Bonfire, Fireplace, Flue Pipe, torches, Hand Warmer and Warmth; chat 3 added the Star / Rocket Roller, Colourant Salt, Aerial Shells, Mortar Tube / Rack and Firing Board; chat 4 added the Plunger and Remote Detonator, Trench and Terrace Charge, Blast Blanket and the Dynamite Roller with Dynamite Sticks; chat 5 added the Stirling, Two-Stroke, Gas and Rotary Engines, the Cogeneration Unit and the Throttle Valve; chat 6 added the Pellet, Gas and Oil Burners, the Heat Conduit + Heat Vent, the Storage Heater and the Burner Gauge; chat 7 added Bulk Charring / Bulk Roasting, the Charred Wood set, the Taper, the Blowtorch, the Soul Brazier and Roasted Seeds; chat 8 added the Fire Extinguisher, Heat Detector, Firebreak, Fire Suit, Fire Control Panel and Flare Gun; chat 9 added the Flame Jet Traps, Pitch and Fire Arrows, Incendiary Mine, Smoke Screen Generator, Ember Bed and Napalm Pit; later chats add upgrades and twins.
+**TL;DR** (chats 1-11 built; next chat 12, audit + testing) 60 combustion / burning features in 12 chats (plan memory `pyro-plan`; chats 1 foundation, 2 open fires, 3 fireworks, 4 demolition, 5 engines, 6 burners and 7 charring built): the two new progression gates (**Fire Mechanism**, **Combustion Mechanism**), ignition tools, the Fuel Briquette Press and its fuels, the Ash Pan and Soot; chat 2 added the Fire Pit, Bonfire, Fireplace, Flue Pipe, torches, Hand Warmer and Warmth; chat 3 added the Star / Rocket Roller, Colourant Salt, Aerial Shells, Mortar Tube / Rack and Firing Board; chat 4 added the Plunger and Remote Detonator, Trench and Terrace Charge, Blast Blanket and the Dynamite Roller with Dynamite Sticks; chat 5 added the Stirling, Two-Stroke, Gas and Rotary Engines, the Cogeneration Unit and the Throttle Valve; chat 6 added the Pellet, Gas and Oil Burners, the Heat Conduit + Heat Vent, the Storage Heater and the Burner Gauge; chat 7 added Bulk Charring / Bulk Roasting, the Charred Wood set, the Taper, the Blowtorch, the Soul Brazier and Roasted Seeds; chat 8 added the Fire Extinguisher, Heat Detector, Firebreak, Fire Suit, Fire Control Panel and Flare Gun; chat 9 added the Flame Jet Traps, Pitch and Fire Arrows, Incendiary Mine, Smoke Screen Generator, Ember Bed and Napalm Pit; chat 10 added the Turbocharger, Nitrous Injector, Exhaust Recuperator, Catalytic Converter, the decor set and twelve Compressed twins.
 - **Code**: `pyro/` (hub `Pyro`, fuel table `PyroFuels`, `Ignition` + `Ignitable`, `IgnitionToolItem`, `OilLighterItem`, `AshSource` + `AshPanBlock` / `AshPanBlockEntity`, `PyroGoggles`; chat 2: `OpenFireBlock` (+ `Kind`) / `OpenFireBlockEntity`, `FlueDraft`, `FluePipeBlock`, `OilSconceBlock`, `MantelBlock`, `Warmth`, `HandWarmerItem`; chat 4 `pyro/demolition/`: `PyroDemolition`, `Blasting`, `TrenchChargeBlock`, `TerraceChargeBlock`, `DynamiteBlock`, `BlastBlanketBlock`, `PlungerDetonatorBlock`, `RemoteDetonatorItem`; `PyroConfig`; chat 5 `pyro/engines/`: `PyroEngines`, `EngineKind`, `EngineBlock`, `CogenerationBlock`, `EngineBlockEntity`, `ThrottleValveBlock`; chat 6 `pyro/heat/`: `PyroHeat`, `BurnerKind`, `BurnerBlock` / `BurnerBlockEntity`, `HeatWork`, `HeatConduits`, `HeatConduitBlock`, `HeatVentBlock` / `HeatVentBlockEntity`, `StorageHeaterBlock` / `StorageHeaterBlockEntity`, `BurnerGaugeBlock` + `BurnerGaugeDisplaySource`, `HeatReadout`; chat 8 `pyro/safety/`: `PyroSafety`, `FireExtinguisherItem`, `HeatDetectorBlock`, `FirebreakBlock` / `FirebreakBlockEntity` / `Firebreaks` + mixin `FireBlockFirebreakMixin`, `FireSuit`, `FireControl`, `FireControlPanelBlock` / `FireControlPanelBlockEntity` / `FireControlPanelItem`, `FlareGunItem`; chat 9 `pyro/weapons/`: `PyroWeapons`, `FlameJetTrapBlock` / `FlameJetBlockEntity`, `FireArrowItem`, `IncendiaryMineBlock`, `SmokeScreenBlock` / `SmokeScreenBlockEntity`, `EmberBedBlock` / `EmberBedBlockEntity`, `NapalmPitBlock` / `NapalmPitBlockEntity`), client `pyro/client/PyroClient`, JEI `compat/jei/pyro/PyroJEI`. Hooked from `Frontier` / `FrontierClient` / `FrontierJEI` with one line per method (like `Trades`).
 - **Generated (never hand-edit)**: everything of a chat comes from `tools/pyro/gen_pyro_chat<N>.py` (chat 2 runs after chat 1) (textures, models, blockstates, loot, recipes, tags, lang, advancements `pyro/`, the burn times it merges into `neoforge/data_maps/item/furnace_fuels.json`); `tools/pyro/pyro_common.py` has the advancement builder.
 - **Gates**: Fire (Frontier-safe, Brass tier) and Combustion (Steel era, holds a Thermal Mechanism) in `tools/gates.json`, checked as warnings `gate-fire` / `gate-combustion`; rules in `guide/rules.md`.
@@ -10,18 +10,20 @@
 
 <!-- contents: generated by tools/gen_guide_toc.py, do not edit -->
 **Contents** (lines `start-end`, size; Read only the range you need):
-  - Code: `21-21`, 1.7 KB
-- Gates: `27-27`, 0.0 KB
-- Chat 1 as built (Foundation): `33-33`, 0.0 KB
-- Chat 2 as built (Open Fires, ungated): `41-41`, 0.0 KB
-- Chat 3 as built (Fireworks, Fire gated): `52-52`, 0.0 KB
-- Chat 4 as built (Demolition, Fire gated detonators and roller): `64-64`, 0.1 KB
-- Chat 5 as built (Engines; Stirling and Two-Stroke Fire gated, the rest Combustion gated): `74-74`, 0.1 KB
-- Chat 6 as built (Burners & Heat; Pellet Burner and Conduit / Vent Fire gated, Gas / Oil Burner and Storage Heater Combustion gated, Gauge ungated): `88-88`, 0.1 KB
-  - Burners: `90-93`, 1.6 KB
-- Chat 7 as built (Charring & Candles; Blowtorch and Soul Brazier Fire gated, the rest ungated): `101-101`, 0.1 KB
-- Chat 8 as built (Fire Safety; Extinguisher, Heat Detector, Firebreak, Flare Gun Fire gated, Fire Control Panel Combustion gated, Fire Suit ungated): `111-111`, 0.2 KB
-- Chat 9 as built (Fire Weapons & Traps; arrows ungated, Napalm Pit Combustion gated, the rest Fire gated): `123-123`, 0.1 KB
+  - Code: `23-23`, 1.7 KB
+- Gates: `29-29`, 0.0 KB
+- Chat 1 as built (Foundation): `35-35`, 0.0 KB
+- Chat 2 as built (Open Fires, ungated): `43-43`, 0.0 KB
+- Chat 3 as built (Fireworks, Fire gated): `54-54`, 0.0 KB
+- Chat 4 as built (Demolition, Fire gated detonators and roller): `66-66`, 0.1 KB
+- Chat 5 as built (Engines; Stirling and Two-Stroke Fire gated, the rest Combustion gated): `76-76`, 0.1 KB
+- Chat 6 as built (Burners & Heat; Pellet Burner and Conduit / Vent Fire gated, Gas / Oil Burner and Storage Heater Combustion gated, Gauge ungated): `90-90`, 0.1 KB
+  - Burners: `92-95`, 1.6 KB
+- Chat 7 as built (Charring & Candles; Blowtorch and Soul Brazier Fire gated, the rest ungated): `103-103`, 0.1 KB
+- Chat 8 as built (Fire Safety; Extinguisher, Heat Detector, Firebreak, Flare Gun Fire gated, Fire Control Panel Combustion gated, Fire Suit ungated): `113-113`, 0.2 KB
+- Chat 9 as built (Fire Weapons & Traps; arrows ungated, Napalm Pit Combustion gated, the rest Fire gated): `125-125`, 0.1 KB
+- Chat 10 as built (Upgrades, Twins & Decor; Combustion gated, decor ungated): `137-139`, 0.3 KB
+- Chat 11 as built (Polish): `145-145`, 0.0 KB
 <!-- /contents -->
 
 ## Gates
@@ -131,3 +133,17 @@
 - **Extras**: JEI info pages (7; the jet tiers share one), 6 advancements, lang, `gates.json` `fire` pattern is now `(iron|bronze|steel|blazesteel)_flame_jet_trap`.
 - **Tested** (temporary game tests, deleted; all passed): tank filter, a powered Steel jet burning a Husk and using fuel, the mine firing, the pit taking Napalm, spending 250 mB and burning, the bed refusing to light unfuelled and then burning, smoke blinding and eating Soot, a Fire Arrow spawning alight.
 - **Not seen in a client**: all models and art, flame and smoke particles, an arrow actually shot from a bow or dispenser and lighting a block, Sable sub-levels. No Ponder (chat 11).
+
+## Chat 10 as built (Upgrades, Twins & Decor; Combustion gated, decor ungated)
+Code `pyro/upgrades/` (`PyroUpgrades`, `PyroTwins`, `NitrousInjectorBlock(Entity)`, `ExhaustRecuperatorBlock`, `DecorBlock`); generator `tools/pyro/gen_pyro_chat10.py` (run after chats 1-9: twins copy their models).
+
+- **Upgrades** work from any face of a fuel engine (never the Stirling), one of each kind counts. Turbocharger: capacity x1.5, fuel x2 (`EngineBlockEntity.readUpgrades`, every 10 ticks). Nitrous Injector: oxygen / liquid oxygen (4000 mB), redstone powered, RPM x1.5 clamped to Create's maximum, 5 mB per 10 ticks (liquid: every other one); not a redstone conductor, so its power does not switch the engine off. Exhaust Recuperator: on top of a running fuel engine, Kindled (`HEAT_LEVEL`, updated by neighbour changes, no block entity). Catalytic Converter: an Ash Pan collects no soot from a source it touches (`PyroUpgrades.scrubbed`).
+- **Compressed twins** (`compressed_<id>`; recipe plain machine + Combustion + Thermal Mechanism + 2 Bronze Gears + 4 Bronze Sheet Blocks). Press and the three rollers: `WorkshopMachines.registerTwin` (2x speed, 16 runs, 8x stress). Engines: capacity, tank and fuel use x4 (Stirling: capacity x2). Burners: tank x4, each fuel unit x1.5 long, same heat. No Supercompressed siblings (listed in `check_supercompressed.py` `PENDING`). Flame Jet (already tiered), Smoke Screen and Napalm Pit have no twins.
+- **Decor** (ungated): Fire Grate, Andirons, Stove Pipe, Cinder Block, Firebrick Hearth.
+- Temporary game test passed (compressed Two-Stroke + turbo + nitrous + recuperator), then deleted. Not seen in a client: models, gold bands, twin spinning parts, Sable (no mixins).
+
+## Chat 11 as built (Polish)
+- **Ponder**: 11 scenes under a "Pyro" tag (`pyro/ponder/`, structures `tools/ponder/pyro.py`, lang `gen_ponder_lang.py`): press + Ash Pan, open fires + Flue Pipe, fireworks, demolition, Stirling / Two-Stroke / Throttle, Gas / Rotary / Cogeneration, burners + Conduit + Vent, Storage Heater + Gauge, fire safety, traps, upgrades. Hooked with one line each in `KineticPonderScenes` / `KineticPonderTags`.
+- JEI: the Briquetting and the three rolling categories also list the Compressed twin as a catalyst (`GridCategory.create` varargs `twins`). Fixed two info pages (Napalm Pit radius, Colourant Salt dye count).
+- Not seen in a client: the Ponder scenes and the twin catalysts.
+

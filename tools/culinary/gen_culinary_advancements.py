@@ -24,7 +24,7 @@ NUMBER_CANDLES = ["number_candle_%d" % d for d in range(10)]
 OUT = MODID_DATA / "advancement/culinary"
 PRODUCE = [c[2] for c in CROPS if c[3] > 0 or c[1] == c[2] and c[0] in ("rice", "onion", "garlic")]
 
-ICON_OF_BLOCK = {"tea_bush": "tea_cuttings", "grape_trellis": "grape_cuttings"}
+ICON_OF_BLOCK = {"cardamom_bush": "cardamom_cuttings", "tea_bush": "tea_cuttings", "grape_trellis": "grape_cuttings"}
 
 # id, parent (or None), kind, items (str or list), frame, title, description
 TREE = [
@@ -65,6 +65,10 @@ TREE = [
      "Say Cheese", "Age a cheese in the Cheese Cave"),
     ("pickling_crock", "first_harvest", "place", "pickling_crock", "task", "In a Pickle", "Place a Pickling Crock and fill it with Water"),
     ("canning_line", "pickling_crock", "place", "canning_line", "task", "Tin Can Alley", "Place a Canning Line"),
+    ("syrup_vat", "deep_fryer", "place", "syrup_vat", "task", "Soaked Through", "Place a Syrup Vat"),
+    ("gulab_jamun", "syrup_vat", "own", ["gulab_jamun", "kala_jamun", "stuffed_gulab_jamun"], "goal", "Sweet Celebration",
+     "Soak a fried jamun in Gulab Syrup"),
+    ("jamun_bowl", "gulab_jamun", "place", "gulab_jamun_bowl", "task", "Help Yourself", "Set out a Gulab Jamun Bowl"),
     ("canned_goods", "canning_line", "own",
      ["canned_tomatoes", "canned_corn", "canned_fish", "canned_tomato_soup", "canned_chili", "canned_fruit"], "goal",
      "Pantry Stocked", "Seal food in an Empty Can"),

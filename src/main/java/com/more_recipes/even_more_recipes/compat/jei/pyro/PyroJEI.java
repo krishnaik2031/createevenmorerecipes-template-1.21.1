@@ -1,17 +1,20 @@
 package com.more_recipes.even_more_recipes.compat.jei.pyro;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.compat.jei.frontier2.GridCategory;
 import com.more_recipes.even_more_recipes.pyro.Pyro;
 import com.more_recipes.even_more_recipes.pyro.demolition.PyroDemolition;
 import com.more_recipes.even_more_recipes.pyro.engines.PyroEngines;
 import com.more_recipes.even_more_recipes.pyro.fireworks.PyroFireworks;
+import com.more_recipes.even_more_recipes.pyro.upgrades.PyroTwins;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
 /**
  * JEI of Pyro: the Briquetting category (generic {@link GridCategory}) and the info pages ({@code createevenmorerecipes.info.pyro.<id>};
@@ -26,14 +29,19 @@ public final class PyroJEI {
 
     public static void addCategories(List<CreateRecipeCategory<?>> categories) {
         // chat 1: foundation
-        categories.add(GridCategory.create(Pyro.Briquetting.class, Pyro.BRIQUETTING, Pyro.BRIQUETTE_PRESS.block()::get, "briquetting"));
+        categories.add(GridCategory.create(Pyro.Briquetting.class, Pyro.BRIQUETTING, Pyro.BRIQUETTE_PRESS.block()::get, "briquetting", twin("fuel_briquette_press")));
         // chat 3: fireworks
-        categories.add(GridCategory.create(PyroFireworks.StarRolling.class, PyroFireworks.STAR_ROLLING, PyroFireworks.STAR_ROLLER.block()::get, "star_rolling"));
+        categories.add(GridCategory.create(PyroFireworks.StarRolling.class, PyroFireworks.STAR_ROLLING, PyroFireworks.STAR_ROLLER.block()::get, "star_rolling", twin("star_roller")));
         categories.add(GridCategory.create(PyroFireworks.RocketRolling.class, PyroFireworks.ROCKET_ROLLING, PyroFireworks.ROCKET_ROLLER.block()::get,
-            "rocket_rolling"));
+            "rocket_rolling", twin("rocket_roller")));
         // chat 4: demolition
         categories.add(GridCategory.create(PyroDemolition.DynamiteRolling.class, PyroDemolition.DYNAMITE_ROLLING, PyroDemolition.DYNAMITE_ROLLER.block()::get,
-            "dynamite_rolling"));
+            "dynamite_rolling", twin("dynamite_roller")));
+    }
+
+    private static Supplier<? extends Block> twin(String base) {
+        return PyroTwins.TWINS.stream().filter(t -> t.id().equals("compressed_" + base)).findFirst().orElseThrow()
+            .machine().block()::get;
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -115,6 +123,21 @@ public final class PyroJEI {
         info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.EMBER_BED_ITEM.toStack(), "ember_bed");
         info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.PITCH_ARROW.toStack(), "pitch_arrow");
         info(registration, com.more_recipes.even_more_recipes.pyro.weapons.PyroWeapons.FIRE_ARROW.toStack(), "fire_arrow");
+        // chat 10: upgrades, twins and decor
+        for (var stack : com.more_recipes.even_more_recipes.pyro.upgrades.PyroUpgrades.tabItems()) {
+            String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+            boolean upgrade = id.equals("turbocharger") || id.equals("nitrous_injector") || id.equals("exhaust_recuperator")
+                || id.equals("catalytic_converter");
+            info(registration, stack, upgrade ? id : "pyro_decor");
+        }
+        for (var stack : com.more_recipes.even_more_recipes.pyro.upgrades.PyroTwins.tabItems())
+            info(registration, stack, "compressed_pyro");
+        for (var stack : PyroEngines.tabItems())
+            if (stack.getDescriptionId().contains("compressed_"))
+                info(registration, stack, "compressed_pyro");
+        for (var stack : com.more_recipes.even_more_recipes.pyro.heat.PyroHeat.tabItems())
+            if (stack.getDescriptionId().contains("compressed_"))
+                info(registration, stack, "compressed_pyro");
     }
 
     private static void info(IRecipeRegistration registration, ItemStack stack, String page) {

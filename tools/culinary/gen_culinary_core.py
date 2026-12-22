@@ -256,6 +256,18 @@ def bush_texture(bid, stage):
         elif stage == 2:
             for x in range(4, 13, 3):
                 put(img, x, 16 - h, (112, 168, 76))
+    elif bid == "cardamom_bush":
+        greens = [(58, 116, 52), (84, 146, 66), (116, 176, 84)]
+        for x in range(2, 14, 2):
+            tall = h - rnd.randrange(3)
+            for y in range(16 - tall, 16):
+                put(img, x + (1 if y < 16 - tall // 2 and x > 7 else 0), y, greens[rnd.randrange(3)])
+                if y % 3 == 0:
+                    put(img, x + 1, y, greens[rnd.randrange(3)])
+        if stage >= 2:
+            pod = (186, 204, 108) if stage == 3 else (132, 168, 80)
+            for cx in (4, 8, 11):
+                circle(img, cx, 13, 1.3, pod, shade(pod, 0.6))
     else:
         wood = (110, 78, 46)
         for x in (1, 14):
@@ -341,6 +353,8 @@ def textures():
         save_texture("%s/%s" % (ITEX, cuttings), paint(CUTTING, item_palette(leaf, S=(118, 82, 50))))
         if produce == "tea_leaves":
             save_texture("%s/%s" % (ITEX, produce), paint(LEAF, item_palette((74, 128, 56))))
+        elif produce == "cardamom":
+            save_texture("%s/%s" % (ITEX, produce), paint(PILE, item_palette((160, 188, 96))))
         else:
             save_texture("%s/%s" % (ITEX, produce), grapes_texture((96, 40, 120)))
     for sid, colour, _ in SPICES:
@@ -590,6 +604,9 @@ def lang():
                         "over earns nothing.")
     L[info + "tea_bush"] = ("The Tea Bush grows like a sweet berry bush and bears Tea Leaves again and again: right click a ripe "
                             "bush, or let a Crop Harvester cut it back to stage 1. Plant Tea Cuttings on farmland or dirt.")
+    L[info + "cardamom_bush"] = ("The Cardamom Bush bears Cardamom again and again: right click a ripe plant, or let a Crop "
+                                 "Harvester pick it. Cuttings drop from grass and are sold by Farmers and the Wandering Trader. "
+                                 "Cardamom flavours Gulab Syrup and stuffed jamun.")
     L[info + "grape_trellis"] = ("The Grape Trellis bears Grapes again and again: right click a ripe vine, or let a Crop Harvester "
                                  "cut it back to stage 1. Plant Grape Cuttings on farmland or dirt.")
     L[info + "spices"] = ("Spices are made from the new crops: Black Pepper, Chili Powder and Garlic Powder in a Millstone, "

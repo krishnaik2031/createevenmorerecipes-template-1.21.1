@@ -1576,6 +1576,16 @@
         ]
       }
     },
+    "supercompressed_syrup_vat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_syrup_vat"
+          }
+        ]
+      }
+    },
     "supercompressed_tandoor_oven": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1895,6 +1905,7 @@
       "supercompressed_stone_carver",
       "supercompressed_stone_dresser",
       "supercompressed_sushi_counter",
+      "supercompressed_syrup_vat",
       "supercompressed_tandoor_oven",
       "supercompressed_tanning_vat",
       "supercompressed_tea_press",

@@ -239,7 +239,7 @@ def lang():
                                "Wrench to change who it targets; the comparator reads the fuel." %
                                ((JET_COST, JET_INTERVAL) + tuple(v for t in TIERS for v in t[2:]) + (JET_BURN,)))
     L[K + "napalm_pit"] = ("Holds 2000 mB of Napalm. When a target steps in, or on a redstone signal, %d mB burn for %d s: targets within "
-                           "2 blocks take %d damage twice a second and burn for %d s. It places no fire. Wrench to change who it targets." %
+                           "2.5 blocks of its centre take %d damage twice a second and burn for %d s. It places no fire. Wrench to change who it targets." %
                            (PIT_COST, PIT_SECONDS, PIT_DAMAGE, PIT_BURN))
     L[K + "incendiary_mine"] = ("Goes off under a target: everything within %d blocks takes %d damage and burns for %d s, and up to %d fires "
                                 "are scattered (none when explosiveBlockDamage is off). Disarm with Wire Cutters, re-arm with Gunpowder." %

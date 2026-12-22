@@ -10,6 +10,7 @@ import com.more_recipes.even_more_recipes.culinary.bakery.BakeryChocolatier;
 import com.more_recipes.even_more_recipes.culinary.bakery.BakeryPastry;
 import com.more_recipes.even_more_recipes.culinary.drinks.Drinks;
 import com.more_recipes.even_more_recipes.culinary.larder.Larder;
+import com.more_recipes.even_more_recipes.culinary.mithai.Mithai;
 import com.more_recipes.even_more_recipes.culinary2.industrial.Industrial;
 import com.more_recipes.even_more_recipes.culinary2.meat.Meat;
 import com.more_recipes.even_more_recipes.culinary2.pressing.Pressing;
@@ -38,6 +39,8 @@ public enum Station {
     CHEESE_CAVE("cheese_cave", false, 1, MachineLayout.items(3, 3), () -> Larder.CHEESE_AGING, MapColor.DEEPSLATE),
     PICKLING_CROCK("pickling_crock", false, 2, MachineLayout.items(3, 3).withInputTank(2000), () -> Larder.PICKLING, MapColor.TERRACOTTA_ORANGE),
     CANNING_LINE("canning_line", true, 6, MachineLayout.items(3, 3), () -> Larder.CANNING, MapColor.METAL),
+    // Gulab jamun: the Syrup Vat soaks in syrup from its tank, heated like the Brick Oven
+    SYRUP_VAT("syrup_vat", true, 4, MachineLayout.items(3, 3).withInputTank(2000), () -> Mithai.SYRUP_SOAKING, MapColor.COLOR_ORANGE),
     // chat 4, the drinks; four of them pour a drink into a 2000 mB output tank, the Soda Fountain needs a Cold Plate instead of heat
     TEA_PRESS("tea_press", true, 2, MachineLayout.items(3, 0).withInputTank(2000).withOutputTanks(1, 2000), () -> Drinks.TEA_PRESSING, MapColor.COLOR_GREEN),
     WITHERING_RACK("withering_rack", false, 1, MachineLayout.items(3, 3), () -> Drinks.WITHERING, MapColor.WOOD),

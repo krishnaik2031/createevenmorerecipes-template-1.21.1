@@ -26,10 +26,10 @@ The last section (`main checkout`) is the main checkout's state: if it has uncom
 ## 3. Verify and build (one Bash call, never two requests)
 
 ```bash
-python3 tools/precommit.py --check --boot; ./gradlew build 2>&1 | tail -15; ls -l build/libs/createevenmorerecipes-*.jar
+python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; ls -l build/libs/createevenmorerecipes-*.jar
 ```
 
-- `./gradlew build` compiles and writes `build/libs/createevenmorerecipes-<mod_version>.jar` (what CI runs). The jar listed by `ls` must carry the version from step 2; if it is missing or stale, the build failed: stop and report.
+- `build_quiet.py build` runs `./gradlew build` (the hook denies it raw), which compiles and writes `build/libs/createevenmorerecipes-<mod_version>.jar` (what CI runs). The jar listed by `ls` must carry the version from step 2; if it is missing or stale, the build failed: stop and report. Build first: in a fresh worktree `check_mixins` finds no Minecraft classes until `build/moddev` exists.
 - Mixins touched: also `python3 tools/check_boot.py --sable 2>&1 | tail -15` (rule in `guide/systems/sable.md`).
 - Generators touched: `check_generated` is in `check_all`; a generator run must leave `git status` clean.
 - Java changed and no client run this session: say "visuals/renderers not seen in game" in the report; do not claim they work.
@@ -51,9 +51,9 @@ python3 tools/precommit.py --check --boot; ./gradlew build 2>&1 | tail -15; ls -
    tools/finish_merge.sh <branch> "Merge <branch> (v<version>)"        # add --no-push to skip the push
    ```
 
-   It takes the lock `.git/finish.lock` (other finishers queue; stale after 20 min), refuses if the main checkout is dirty, mid-merge or off `main` (not yours: leave it alone, tell the user), checks that `main` is an ancestor of the branch, runs `git merge --no-ff` in `main`, pushes `main` (one `pull --rebase=merges` retry; never force), then removes the worktree and branch (no `--force`; a dirty worktree is kept and reported). Exit codes:
+   It takes the lock `.git/finish.lock` (other finishers queue; stale after 20 min), refuses if the main checkout is dirty, mid-merge or off `main` (not yours: leave it alone, tell the user), checks that `main` is an ancestor of the branch, runs `git merge --no-ff` in `main`, pushes `main` (one `pull --rebase=merges` retry; never force), then copies the jar into the main checkout's `build/libs/` and removes the worktree and branch (no `--force`; a dirty worktree is kept and reported). Exit codes:
    - `0` merged (and pushed).
-   - `5` **main moved while you were verifying** (the usual case with parallel chats): in the worktree run `git merge main`, redo the version bump if the number was taken (`chore: bump to X (Y took ...)`), regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators), rerun the FULL check on the merged code (`python3 tools/precommit.py --check`, plus `build_quiet.py`; add `--boot` when the merge brought Java, mixin or registry changes) and read its last `CHECK_ALL:` line, commit, then rerun the script. Do not hold the lock while re-checking: the script only locks for the merge itself.
+   - `5` **main moved while you were verifying** (the usual case with parallel chats): in the worktree run `git merge main`, redo the version bump if the number was taken (`chore: bump to X (Y took ...)`), regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators), rerun the FULL check on the merged code (`python3 tools/precommit.py --check`, plus `build_quiet.py build`, so the kept jar matches; add `--boot` when the merge brought Java, mixin or registry changes) and read its last `CHECK_ALL:` line, commit, then rerun the script. Do not hold the lock while re-checking: the script only locks for the merge itself.
    - `8` **no full `check_all` pass recorded for this exact code** (`tools/tree_stamp.py`: the stamp is written only by a full pass and goes stale on any later edit or merge): run `python3 tools/precommit.py --check`, fix what fails, rerun it in full, then the script. Only if the merge of `main` brought nothing but the version and lang files may you set `FINISH_ALLOW_STALE_CHECK=1` for one run, and say so in the report.
    - `3` lock busy for 10 min, `4` main checkout not clean/mid-merge, `6` merge failed and was aborted, `7` merge done locally but the push failed (report it): stop and tell the user; do not work around it in the main checkout.
    - `9` **the branch holds committed merge conflict markers**: fix the listed lines in the worktree, commit, rerun the full check, then the script.

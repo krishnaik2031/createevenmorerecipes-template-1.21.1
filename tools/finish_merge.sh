@@ -12,7 +12,8 @@
 #   - the branch must already contain main (`git merge main` done and re-verified in the
 #     worktree), so the merge into main is conflict-free and takes milliseconds;
 #   - if the merge still fails, `git merge --abort` in main and exit: never resolve in main;
-#   - the push and the cleanup run only after a successful merge; cleanup never uses --force.
+#   - the push and the cleanup run only after a successful merge; cleanup never uses --force, and first copies
+#     the worktree's jar for mod_version into the main checkout's build/libs.
 #
 # Exit codes: 0 merged (and pushed unless --no-push) | 3 lock busy for 10 min | 4 main checkout
 # is not clean / mid-merge / not on main (someone else's state: do not touch it) | 5 main moved,
@@ -81,7 +82,17 @@ fi
 rmdir "$lock" 2>/dev/null   # release before the (slow) cleanup
 if git -C "$main" branch --merged main | grep -qx "[ *+]*$branch"; then
   wt=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '/^worktree /{p=$2} $1=="branch" && $2==b {print p}')
-  [ -n "$wt" ] && cd "$main" && { git worktree remove "$wt" || echo "worktree $wt not removed (uncommitted or untracked files?): check it by hand"; }
+  if [ -n "$wt" ]; then
+    # The jar was built in the worktree: keep it, or removing the worktree deletes it.
+    ver=$(sed -n 's/^mod_version *= *//p' "$wt/gradle.properties" | tr -d '\r')
+    jar="build/libs/createevenmorerecipes-$ver.jar"
+    if [ -f "$wt/$jar" ]; then
+      mkdir -p "$main/build/libs" && cp "$wt/$jar" "$main/$jar" && echo "jar kept: $main/$jar"
+    else
+      echo "no $jar in the worktree: nothing to keep"
+    fi
+    cd "$main" && { git worktree remove "$wt" || echo "worktree $wt not removed (uncommitted or untracked files?): check it by hand"; }
+  fi
   git -C "$main" branch -d "$branch"
 fi
 exit $rc
