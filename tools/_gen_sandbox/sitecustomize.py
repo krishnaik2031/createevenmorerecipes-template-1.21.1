@@ -129,7 +129,9 @@ def _install(root, out_dir):
             out = BinaryOut()
         else:
             out = TextOut(newline=newline or "\n")  # "\n" = no translation (os.linesep is "\n" here)
-            out.enc, out.err = encoding or locale.getpreferredencoding(False), errors or "strict"
+            # pathlib.write_text passes "locale" (Python 3.10+), which str.encode does not know
+            out.enc = locale.getpreferredencoding(False) if encoding in (None, "locale") else encoding
+            out.err = errors or "strict"
         out.path, out.name, out.mode = path, str(file), mode
         return out
 
