@@ -72,7 +72,8 @@ public final class OrderSlips {
         List<BigItemStack> cut = new ArrayList<>();
         boolean missing = false;
         for (BigItemStack wanted : order.stacks()) {
-            int have = summary.getCountOf(wanted.stack);
+            int have = com.more_recipes.even_more_recipes.supply.control.Reservations.free(network, wanted.stack,
+                summary.getCountOf(wanted.stack));
             if (have >= wanted.count) {
                 cut.add(new BigItemStack(wanted.stack, wanted.count));
                 continue;

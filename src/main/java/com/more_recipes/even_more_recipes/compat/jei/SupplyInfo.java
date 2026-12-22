@@ -1,6 +1,8 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
 import com.more_recipes.even_more_recipes.supply.SupplyChain;
+import com.more_recipes.even_more_recipes.network.NetworkTier;
+import com.more_recipes.even_more_recipes.supply.control.ControlCentre;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.network.chat.Component;
@@ -20,6 +22,10 @@ public final class SupplyInfo {
         addInfo(reg, SupplyChain.TRACKING_TABLET.get(), "tracking_tablet");
         addInfo(reg, SupplyChain.SCAN_POST_ITEM.get(), "scan_post");
         addInfo(reg, SupplyChain.LOST_OFFICE_ITEM.get(), "lost_package_office");
+        addInfo(reg, NetworkTier.NETWORK_MONITOR_ITEM.get(), "network_monitor");
+        addInfo(reg, ControlCentre.STOCK_ALARM_ITEM.get(), "stock_alarm_panel");
+        addInfo(reg, ControlCentre.ORDER_SCHEDULER_ITEM.get(), "order_scheduler");
+        addInfo(reg, ControlCentre.NETWORK_REMOTE.get(), "network_remote");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String name) {

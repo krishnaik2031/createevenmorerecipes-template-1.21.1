@@ -142,6 +142,7 @@
     "ContraptionLubricationMixin",
     "ContraptionBuffMixin",
     "FactoryPanelBehaviourFluidMixin",
+        "FactoryPanelBehaviourReserveMixin",
     "PackagerBlockEntityTrackingMixin",
     "PackagerUnwrapTrackingMixin",
     "PackageItemTrackingMixin",

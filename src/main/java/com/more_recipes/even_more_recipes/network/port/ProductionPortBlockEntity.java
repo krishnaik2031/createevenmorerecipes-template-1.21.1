@@ -440,7 +440,8 @@ public class ProductionPortBlockEntity extends CompressedPackagerBlockEntity imp
         if (covered >= wanted)
             return Status.STOCKED;
 
-        InventorySummary stock = LogisticsManager.getSummaryOfNetwork(network, true);
+        InventorySummary stock = com.more_recipes.even_more_recipes.supply.control.Reservations.unreserved(network,
+            LogisticsManager.getSummaryOfNetwork(network, true));
         List<BigItemStack> order = new ArrayList<>();
         for (int i = 0; i < needs.size(); i++) {
             ProductionRecipes.Need need = needs.get(i);
