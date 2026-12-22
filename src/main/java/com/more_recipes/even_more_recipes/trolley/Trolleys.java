@@ -187,6 +187,21 @@ public final class Trolleys {
     public static final DeferredBlock<UpgradeBenchBlock> UPGRADE_BENCH = BLOCKS.registerBlock("upgrade_bench", UpgradeBenchBlock::new,
         props(MapColor.COLOR_PURPLE, SoundType.COPPER));
 
+    public static final DeferredBlock<WorkshopBlock> ASSEMBLER = BLOCKS.registerBlock("trolley_assembler",
+        props -> new WorkshopBlock(props, StationMode.LOAD, false, () -> Trolleys.ASSEMBLER_BE.get()), props(MapColor.COLOR_ORANGE, SoundType.COPPER));
+    public static final DeferredBlock<WorkshopBlock> AUTO_PAINTER = BLOCKS.registerBlock("auto_painter",
+        props -> new WorkshopBlock(props, StationMode.LOAD, true, () -> Trolleys.AUTO_PAINTER_BE.get()), props(MapColor.COLOR_MAGENTA, SoundType.COPPER));
+    public static final DeferredBlock<WorkshopBlock> PROGRAMMER = BLOCKS.registerBlock("route_programmer",
+        props -> new WorkshopBlock(props, StationMode.LOAD, true, () -> Trolleys.PROGRAMMER_BE.get()), props(MapColor.COLOR_LIGHT_BLUE, SoundType.COPPER));
+    public static final DeferredBlock<WorkshopBlock> DUMPER = BLOCKS.registerBlock("cargo_dumper",
+        props -> new WorkshopBlock(props, StationMode.UNLOAD, false, () -> Trolleys.DUMPER_BE.get()), props(MapColor.COLOR_RED, SoundType.COPPER));
+    public static final DeferredBlock<WorkshopBlock> BULK_LOADER = BLOCKS.registerBlock("bulk_loader",
+        props -> new WorkshopBlock(props, StationMode.LOAD, false, () -> Trolleys.BULK_LOADER_BE.get()), props(MapColor.COLOR_BLUE, SoundType.COPPER));
+    public static final DeferredBlock<WorkshopBlock> INSERTER = BLOCKS.registerBlock("trolley_inserter",
+        props -> new WorkshopBlock(props, StationMode.LOAD, false, () -> Trolleys.INSERTER_BE.get()), props(MapColor.COLOR_GREEN, SoundType.COPPER));
+    public static final DeferredBlock<WorkshopBlock> EJECTOR = BLOCKS.registerBlock("trolley_ejector",
+        props -> new WorkshopBlock(props, StationMode.LOAD, false, () -> Trolleys.EJECTOR_BE.get()), props(MapColor.COLOR_BROWN, SoundType.COPPER));
+
     public static final DeferredBlock<ServiceBayBlock> SERVICE_BAY = BLOCKS.registerBlock("trolley_service_bay", ServiceBayBlock::new,
         props(MapColor.COLOR_GREEN, SoundType.COPPER));
     public static final DeferredBlock<LubricatorArmBlock> LUBRICATOR = BLOCKS.registerBlock("lubricator_arm", LubricatorArmBlock::new,
@@ -258,6 +273,13 @@ public final class Trolleys {
     public static final DeferredItem<BlockItem> SERVICE_BAY_ITEM = ITEMS.registerSimpleBlockItem(SERVICE_BAY);
     public static final DeferredItem<BlockItem> LUBRICATOR_ITEM = ITEMS.registerSimpleBlockItem(LUBRICATOR);
     public static final DeferredItem<BlockItem> WEAR_DETECTOR_ITEM = ITEMS.registerSimpleBlockItem(WEAR_DETECTOR);
+    public static final DeferredItem<BlockItem> ASSEMBLER_ITEM = ITEMS.registerSimpleBlockItem(ASSEMBLER);
+    public static final DeferredItem<BlockItem> AUTO_PAINTER_ITEM = ITEMS.registerSimpleBlockItem(AUTO_PAINTER);
+    public static final DeferredItem<BlockItem> PROGRAMMER_ITEM = ITEMS.registerSimpleBlockItem(PROGRAMMER);
+    public static final DeferredItem<BlockItem> DUMPER_ITEM = ITEMS.registerSimpleBlockItem(DUMPER);
+    public static final DeferredItem<BlockItem> BULK_LOADER_ITEM = ITEMS.registerSimpleBlockItem(BULK_LOADER);
+    public static final DeferredItem<BlockItem> INSERTER_ITEM = ITEMS.registerSimpleBlockItem(INSERTER);
+    public static final DeferredItem<BlockItem> EJECTOR_ITEM = ITEMS.registerSimpleBlockItem(EJECTOR);
     public static final DeferredItem<MaintenanceKitItem> MAINTENANCE_KIT = ITEMS.registerItem("trolley_maintenance_kit",
         props -> new MaintenanceKitItem(props.stacksTo(16)));
     public static final DeferredItem<RouteCardItem> ROUTE_CARD = ITEMS.registerItem("route_card", RouteCardItem::new);
@@ -391,6 +413,27 @@ public final class Trolleys {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<UpgradeBenchBlockEntity>> UPGRADE_BENCH_BE =
         BLOCK_ENTITY_TYPES.register("upgrade_bench", () -> BlockEntityType.Builder.of(
             (pos, state) -> new UpgradeBenchBlockEntity(Trolleys.UPGRADE_BENCH_BE.get(), pos, state), UPGRADE_BENCH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyAssemblerBlockEntity>> ASSEMBLER_BE =
+        BLOCK_ENTITY_TYPES.register("trolley_assembler", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TrolleyAssemblerBlockEntity(Trolleys.ASSEMBLER_BE.get(), pos, state), ASSEMBLER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoPainterBlockEntity>> AUTO_PAINTER_BE =
+        BLOCK_ENTITY_TYPES.register("auto_painter", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new AutoPainterBlockEntity(Trolleys.AUTO_PAINTER_BE.get(), pos, state), AUTO_PAINTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RouteProgrammerBlockEntity>> PROGRAMMER_BE =
+        BLOCK_ENTITY_TYPES.register("route_programmer", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new RouteProgrammerBlockEntity(Trolleys.PROGRAMMER_BE.get(), pos, state), PROGRAMMER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CargoDumperBlockEntity>> DUMPER_BE =
+        BLOCK_ENTITY_TYPES.register("cargo_dumper", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new CargoDumperBlockEntity(Trolleys.DUMPER_BE.get(), pos, state), DUMPER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BulkLoaderBlockEntity>> BULK_LOADER_BE =
+        BLOCK_ENTITY_TYPES.register("bulk_loader", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new BulkLoaderBlockEntity(Trolleys.BULK_LOADER_BE.get(), pos, state), BULK_LOADER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyInserterBlockEntity>> INSERTER_BE =
+        BLOCK_ENTITY_TYPES.register("trolley_inserter", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TrolleyInserterBlockEntity(Trolleys.INSERTER_BE.get(), pos, state), INSERTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrolleyEjectorBlockEntity>> EJECTOR_BE =
+        BLOCK_ENTITY_TYPES.register("trolley_ejector", () -> BlockEntityType.Builder.of(
+            (pos, state) -> new TrolleyEjectorBlockEntity(Trolleys.EJECTOR_BE.get(), pos, state), EJECTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServiceBayBlockEntity>> SERVICE_BAY_BE =
         BLOCK_ENTITY_TYPES.register("trolley_service_bay", () -> BlockEntityType.Builder.of(
             (pos, state) -> new ServiceBayBlockEntity(Trolleys.SERVICE_BAY_BE.get(), pos, state), SERVICE_BAY.get()).build(null));
@@ -442,11 +485,12 @@ public final class Trolleys {
         DisplaySource.BY_BLOCK.add(ADDRESSED.get(), DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(PACKAGE_STOP.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(FILL_DETECTOR, FLUID_DETECTOR, MERGE_GATE, CARGO_DETECTOR, LINE_MONITOR, FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, DOCK, UPGRADE_BENCH,
-            FLUID_STATION, ADDRESSED_FLUID_STATION, SERVICE_BAY, LUBRICATOR, WEAR_DETECTOR))
+            FLUID_STATION, ADDRESSED_FLUID_STATION, SERVICE_BAY, LUBRICATOR, WEAR_DETECTOR,
+            ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR))
             DisplaySource.BY_BLOCK.add(block.get(), DISPLAY_SOURCE.get());
         for (DeferredBlock<? extends Block> block : List.of(STATION, ADDRESSED, PACKAGE_STOP, DEPOT, BUFFER, TIMETABLE, WAYPOINT,
             FILTERED, BRONZE_STATION, STEEL_STATION, TITANIUM_STATION, HANGAR, DOCK, UPGRADE_BENCH, FLUID_STATION, ADDRESSED_FLUID_STATION,
-            SERVICE_BAY))
+            SERVICE_BAY, ASSEMBLER, AUTO_PAINTER, PROGRAMMER, DUMPER, BULK_LOADER, INSERTER, EJECTOR))
             DisplaySource.BY_BLOCK.add(block.get(), ROUTE_SOURCE.get());
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onAnvil);
         NeoForge.EVENT_BUS.addListener(TrolleyUpgradeEvents::onTaken);
@@ -464,7 +508,8 @@ public final class Trolleys {
             LINE_MONITOR_ITEM, TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FLUID_STATION_ITEM,
             ADDRESSED_FLUID_STATION_ITEM, FLUID_DETECTOR_ITEM, COMPRESSED_RAIL_ITEM, RAIL_COVER_ITEM, WALL_HATCH_ITEM, DISPLAY_STAND_ITEM,
             TrolleyPlatforms.FLOOR_ITEM, TrolleyPlatforms.EDGE_ITEM, TrolleyPlatforms.RAILING_ITEM,
-            SERVICE_BAY_ITEM, LUBRICATOR_ITEM, WEAR_DETECTOR_ITEM, MAINTENANCE_KIT, SEALED_BEARING_UPGRADE);
+            SERVICE_BAY_ITEM, LUBRICATOR_ITEM, WEAR_DETECTOR_ITEM, MAINTENANCE_KIT, SEALED_BEARING_UPGRADE,
+            ASSEMBLER_ITEM, AUTO_PAINTER_ITEM, PROGRAMMER_ITEM, DUMPER_ITEM, BULK_LOADER_ITEM, INSERTER_ITEM, EJECTOR_ITEM);
     }
 
     /** The item of an upgrade. */
@@ -500,6 +545,8 @@ public final class Trolleys {
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> TankerTrolleyItem.handler(stack),
             TANKER_TROLLEY.get(), COMPRESSED_TANKER_TROLLEY.get(), INSULATED_TANKER_TROLLEY.get());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, LUBRICATOR_BE.get(), (be, side) -> be.fluidHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, INSERTER_BE.get(), (be, side) -> be.itemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EJECTOR_BE.get(), (be, side) -> be.itemHandler());
     }
 
     /**

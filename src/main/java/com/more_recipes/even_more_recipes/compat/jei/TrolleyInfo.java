@@ -57,6 +57,13 @@ public final class TrolleyInfo {
         add(reg, Trolleys.MAINTENANCE_KIT.get(), "trolley_maintenance_kit");
         add(reg, Trolleys.WEAR_DETECTOR_ITEM.get(), "wear_detector");
         add(reg, Trolleys.SEALED_BEARING_UPGRADE.get(), "sealed_bearing");
+        add(reg, Trolleys.ASSEMBLER_ITEM.get(), "trolley_assembler");
+        add(reg, Trolleys.AUTO_PAINTER_ITEM.get(), "auto_painter");
+        add(reg, Trolleys.PROGRAMMER_ITEM.get(), "route_programmer");
+        add(reg, Trolleys.DUMPER_ITEM.get(), "cargo_dumper");
+        add(reg, Trolleys.BULK_LOADER_ITEM.get(), "bulk_loader");
+        add(reg, Trolleys.INSERTER_ITEM.get(), "trolley_inserter");
+        add(reg, Trolleys.EJECTOR_ITEM.get(), "trolley_ejector");
         add(reg, Trolleys.ROUTE_CARD.get(), "route_card");
         add(reg, Trolleys.WAYPOINT_ITEM.get(), "waypoint_post");
         add(reg, Trolleys.TIMETABLE_ITEM.get(), "timetable_depot");

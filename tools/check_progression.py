@@ -116,6 +116,8 @@ OWN_NATURAL_FLUIDS = {
     MOD + ":sulfur_dioxide",
     MOD + ":compressed_air",
     MOD + ":spent_oil",
+    # Oil Expansion: the Rotary Table returns it from Drilling Mud
+    MOD + ":spent_mud",
     # Fluid Expansion III: pumped by wells / collected by machines straight from the world (no recipe JSON)
     MOD + ":rain_water", MOD + ":atmospheric_water", MOD + ":artesian_water", MOD + ":hard_water", MOD + ":warm_water",
     MOD + ":deep_brine", MOD + ":sulfur_water", MOD + ":carbonic_water", MOD + ":geothermal_brine",

@@ -1,6 +1,6 @@
 ---
 name: fast-travel-plan
-description: "Fast Travel plan, 2026-12-21: 36 features, 6 build chats + polish/audit; rider trolleys, ziplines, ropeways, minecart rails, launchers, gliders/jetpacks; chats 1-3 DONE (v1.0.258), next chat 4 Sonnet low"
+description: "Fast Travel plan, 2026-12-21, expanded 2026-12-22: 66 features; chats 1-4 DONE, next chat 5 Sonnet medium; 4-11 build, 12 polish, 13 audit (Opus high)"
 metadata:
   node_type: memory
   type: project
@@ -14,7 +14,12 @@ Planned 2026-12-21 (`/plan-update Transportation, like faster ways to get to pla
 ## User decisions (2026-12-21)
 - Focus: lines and rails, plus air and launchers. NOT picked: ground vehicles / roads, instant travel (teleport).
 - No new vehicles (infrastructure and wearables only).
-- About 36 features: 6 build chats, then polish + audit (chat 7).
+- About 36 features: 6 build chats, then polish + audit (chat 7). Replaced by the expansion below.
+
+## User decisions (2026-12-22, expansion)
+- Add all four new areas: walkways and lifts, water routes (vanilla boats only), travel wearables, network and stations.
+- One chat that deepens rider seats, ziplines and ropeways.
+- Planned chats 4-6 are built before the new content; polish and audit come last.
 
 ## Already exists (build on it, don't redo)
 - Create: players ride chain conveyors with a wrench; Weighted Ejector launches players; belts carry players.
@@ -26,15 +31,22 @@ Planned 2026-12-21 (`/plan-update Transportation, like faster ways to get to pla
 2. **Ziplines (Sonnet medium, new cable system):** (7) Cable Anchor + cable between any two points; (8) existing Zipline Pulley rides it; (9) Motorised Winch (uphill); (10) Powered Pulley; (11) Arrival Brake; (12) Package Runner (parcels down a line). Rope cable early, steel cable for long spans.
    - DONE 2026-12-22, merged as v1.0.248 (`travel/zip/`, `gen_travel_chat2.py`; guide section "Chat 2: ziplines"). Deviations: steel item is `steel_zip_cable` (`steel_cable` is a Steelworks block); anchors take 4 links, so ropeways can reuse `CableMath`/`CableRoute`. New holder classes must be loaded from `Travel.init` (`Ziplines.init`). Unseen in a client; winch, momentum throw, multi-span, Sable untested.
 3. **Ropeways (Sonnet medium, moving loop on the chat 2 cable):** (13) Drive Station; (14) Support Tower; (15) Chairlift; (16) Gondola (several riders); (17) Cargo Bucket; (18) Express Gondola (Titanium). Brass (Precision Mechanism), express is Thermal. DONE 2026-12-22, v1.0.258 (towers-only lines; cars are drawn, not entities, until ridden).
-4. **Minecart lines (Sonnet low, single blocks):** (19) Steel Speed Rail; (20) Titanium Express Rail; (21) Station Stop (holds, then relaunches); (22) Brake Rail; (23) Cart Dispenser; (24) Cart Catcher. VERIFY first: a NeoForge hook lets a rail raise the minecart speed cap. No Steel or above in pre-Bronze recipes.
+4. **Minecart lines (Sonnet low, single blocks):** (19) Steel Speed Rail; (20) Titanium Express Rail; (21) Timed Station Stop for ridden carts (Postal's `cart_stop_rail` and Trades' `minecart_station` already exist: don't redo them); (22) Brake Rail; (23) Cart Dispenser; (24) Cart Catcher. VERIFY first: a NeoForge hook lets a rail raise the minecart speed cap. No Steel or above in pre-Bronze recipes. DONE 2026-12-22 (`travel/rail/`, `gen_travel_chat4.py`; NeoForge `getRailMaxSpeed` verified; ids `timed_station_rail`, `cart_dispenser_rail`, `cart_catcher_rail`).
 5. **Launchers (Sonnet medium, aimed flight paths):** (25) Launch Cannon (aimed, safe landing); (26) Launch Marker; (27) Compressed Launch Cannon; (28) Landing Net; (29) Angled Launch Pad; (30) Updraft Vent. Cannons Fire gated.
 6. **Personal flight (Sonnet medium, flight controls):** (31) Canvas Glider; (32) Steel Glider; (33) Jetpack (burns our fuels); (34) Titanium Jetpack; (35) Glider Booster; (36) Fuelling Stand. Jetpacks Combustion gated. VERIFY first: a glider item can use elytra flight without a mixin; if not, the chat may need Opus.
-7. **Polish + audit (Sonnet low):** Ponder scenes, advancements, decor for stations and towers, Sable run, bug pass.
+7. **Deeper lines (Sonnet medium):** (37) Rider Switch (per-rider branch choice); (38) multi-leg rider routes with transfers; (39) Tandem Seat; (40) zipline Cable Junction; (41) Ropeway Mid-Station; (42) Compressed Drive Station (more carriers, longer lines). Don't edit the `trolley/` engine (`trolley-automation-plan.md` changes it).
+8. **Walkways and lifts (Sonnet medium, moves players):** (43) Moving Walkway (pre-Bronze); (44) Express Walkway (Steel); (45) Escalator; (46) Paternoster Lift; (47) Passenger Tube with stations (Brass, riders on a fixed path, id distinct from the item `pneumatic_tube`); (48) Slide Pole + Spiral Chute (down only).
+9. **Water routes (Sonnet medium, acts on boats):** (49) Current Jet; (50) Express Jet (Steel); (51) Boat Tow Line (on chat 2 cables); (52) Boat Lock (gate + chamber); (53) Mooring Stage (holds, relaunches); (54) Guide Buoys (boats follow the chain). No new vehicles. VERIFY first: a player-steered boat is moved on the client, so pushes must apply there.
+10. **Wearables (Sonnet medium):** (55) Roller Skates (faster on asphalt and walkways); (56) Steel Skates; (57) Rail Grinders (grind rails and cables); (58) Magnet Boots (VERIFY: may need a mixin; droppable); (59) Steel Grapple; (60) Titanium Grapple (tiers of the existing `grappling_hook`).
+11. **Network and stations (Sonnet medium):** (61) Route Map Table; (62) Waypoint Signpost; (63) Tickets + Ticket Punch; (64) Turnstile; (65) Station Announcer; (66) station decor set (`tools/decor/gen_decor.py` for plain blocks). `station_sign`, `station_bell` and the departure board already exist.
+12. **Polish (Sonnet low):** Ponder scenes, advancements, decor for stations and towers. No new features.
+13. **Audit (Opus high):** all build chats, performance, Sable run, balance, bug pass.
 
 ## Extras to fold in per chat
-- Own recipes, lang and JEI info in each build chat; Ponder waits for chat 7.
+- Own recipes, lang and JEI info in each build chat; Ponder waits for chat 12.
 - Sable: cables, cannons and stations work within one sub-level and refuse to link across two; position checks through `SableCompat`.
 - Performance: riders follow a precomputed path, no per-tick area scans.
-- Stretch cuts if a chat runs long: 12, 17, 23, 35.
+- Gates: walkways pre-Bronze (express Steel), tubes Brass, Titanium tiers Thermal, cannons Fire, jetpacks Combustion.
+- Stretch cuts if a chat runs long: 23, 35, 39, 54, 58.
 
-**Why:** the user wants faster ways to get places; trolleys could not carry players and the zipline pulley was only a hop.
+**Why:** the user wants faster ways to get places; trolleys could not carry players and the zipline pulley was only a hop. Expanded after chat 3 to cover walking, lifts, water, gear and wayfinding.
