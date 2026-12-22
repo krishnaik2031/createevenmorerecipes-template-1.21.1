@@ -58,6 +58,14 @@ BLOCKS = [
     ("ribbed_white_iron_panel_slab", "slab", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Slab"),
     ("ribbed_white_iron_panel_stairs", "stairs", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Stairs"),
     ("ribbed_white_iron_panel_wall", "wall", "ribbed_white_iron_panel", "createevenmorerecipes:block/steel_variants/ribbed_white_iron", "Ribbed White Iron Panel Wall"),
+    ("silal_stovework", "cube", "createevenmorerecipes:silal_plating", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework"),
+    ("silal_stovework_slab", "slab", "silal_stovework", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework Slab"),
+    ("silal_stovework_stairs", "stairs", "silal_stovework", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework Stairs"),
+    ("silal_stovework_wall", "wall", "silal_stovework", "minecraft:block/polished_blackstone_bricks@#7a5c4c", "Silal Stovework Wall"),
+    ("silal_grille_panel", "cube", "createevenmorerecipes:silal_plating", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel"),
+    ("silal_grille_panel_slab", "slab", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Slab"),
+    ("silal_grille_panel_stairs", "stairs", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Stairs"),
+    ("silal_grille_panel_wall", "wall", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Wall"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
