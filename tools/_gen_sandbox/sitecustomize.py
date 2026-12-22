@@ -31,6 +31,8 @@ def _install(root, out_dir):
     import shutil
     import sys
 
+    from png_same import same_picture
+
     root = os.path.realpath(root)
     real_open, real_unlink, real_exists, real_isfile = io.open, os.unlink, os.path.exists, os.path.isfile
     changed, unsure, pending = set(), set(), set()  # pending: absolute paths of files deleted so far and not written again
@@ -57,8 +59,9 @@ def _install(root, out_dir):
         held.pop(path, None)
         try:
             with real_open(path, "rb") as f:
-                if f.read() != data:
-                    held[path] = data
+                old = f.read()
+            if old != data and not (path.endswith(".png") and same_picture(old, data)):
+                held[path] = data
         except FileNotFoundError:
             replace(path, data)  # a new file: put it there now, so that a listing shows it
 
