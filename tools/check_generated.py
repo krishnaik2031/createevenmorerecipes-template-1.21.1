@@ -39,6 +39,9 @@ from pathlib import Path
 
 from _check_common import ROOT, TOOLS, cli
 
+sys.path.append(str(TOOLS / "_gen_sandbox"))
+from png_same import same_picture
+
 NAME = "check_generated"
 PREFIXES = ("gen-",)  # finding ids this check emits (stale-allowlist detection)
 COPY = ["tools", "guide", "gradle.properties", "src/main/resources", "src/main/java"]
@@ -122,8 +125,10 @@ def differences(work, original, before):
             continue
         if not (original / k).is_file():
             created.append(k)
-        elif (work / k).read_bytes() != (original / k).read_bytes():
-            changed.append(k)
+        else:
+            new, old = (work / k).read_bytes(), (original / k).read_bytes()
+            if new != old and not (k.endswith(".png") and same_picture(old, new)):
+                changed.append(k)
     return sorted(changed), sorted(created), sorted(k for k in before if k not in after), after
 
 
