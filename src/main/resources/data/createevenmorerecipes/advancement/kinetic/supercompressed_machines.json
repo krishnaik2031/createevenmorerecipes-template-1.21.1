@@ -676,6 +676,16 @@
         ]
       }
     },
+    "supercompressed_enrober": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_enrober"
+          }
+        ]
+      }
+    },
     "supercompressed_fermentation_vat": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1845,6 +1855,7 @@
       "supercompressed_drip_oiler",
       "supercompressed_egg_collector",
       "supercompressed_electrolyzer",
+      "supercompressed_enrober",
       "supercompressed_fermentation_vat",
       "supercompressed_fertilizer_spreader",
       "supercompressed_fletchers_bench",

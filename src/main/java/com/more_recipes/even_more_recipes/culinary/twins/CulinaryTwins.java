@@ -43,7 +43,9 @@ public final class CulinaryTwins {
         // gulab jamun
         Station.SYRUP_VAT,
         // Dessert Expansion chat 1: bean to bar
-        Station.COCOA_CONCHE, Station.TEMPERING_TABLE, Station.CHOCOLATE_MOULDER);
+        Station.COCOA_CONCHE, Station.TEMPERING_TABLE, Station.CHOCOLATE_MOULDER,
+        // Dessert Expansion chat 2
+        Station.ENROBER);
 
     private static final Map<Station, Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> TWINS =
         new EnumMap<>(Station.class);

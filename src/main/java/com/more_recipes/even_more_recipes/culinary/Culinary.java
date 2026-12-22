@@ -64,6 +64,7 @@ public final class Culinary {
     public static void register(IEventBus modEventBus) {
         WellFed.register(modEventBus);
         Bakery.register(modEventBus);
+        com.more_recipes.even_more_recipes.culinary.chocolate.ChocolateBliss.register(modEventBus);
         Spices.register(modEventBus);
         Pantry.register(modEventBus);
         Culinary2.register(modEventBus);

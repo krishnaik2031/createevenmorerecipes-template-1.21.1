@@ -188,6 +188,9 @@ TEA_PRESS = [
     ("matcha", ["matcha_powder", "matcha_powder"], "water"),
     ("chai_tea", ["black_tea_leaves", "cinnamon_stick"], "milk"),
     ("hot_chocolate", ["cocoa_nibs", "cocoa_nibs", "m:sugar"], "milk"),
+    ("white_hot_chocolate", ["cocoa_butter", "m:sugar"], "milk"),
+    ("spiced_hot_chocolate", ["cocoa_powder", "cinnamon_stick", "m:sugar"], "milk"),
+    ("ruby_hot_chocolate", ["cocoa_butter", "m:sweet_berries"], "milk"),
     ("eggnog", ["m:egg", "m:sugar", "vanilla_extract"], "milk"),
 ]
 # Espresso Machine: drink, items, fluid

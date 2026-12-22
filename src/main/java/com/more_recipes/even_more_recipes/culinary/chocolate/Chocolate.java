@@ -40,6 +40,8 @@ public final class Chocolate {
     public static final WorkshopRecipeType TEMPERING = WorkshopRecipeType.create("chocolate_tempering", ChocolateTemperingRecipe::new);
     public static final WorkshopRecipeType MOULDING = WorkshopRecipeType.create("chocolate_moulding", MouldingRecipe::new);
 
+    public static final WorkshopRecipeType ENROBING = WorkshopRecipeType.create("enrobing", EnrobingRecipe::new);
+
     public static final ExpansionFluid TEMPERED_DARK = ExpansionFluids.def("tempered_dark_chocolate:OILY:3D2012:V3");
     public static final ExpansionFluid TEMPERED_MILK = ExpansionFluids.def("tempered_milk_chocolate:OILY:7A4A2A:V3");
     public static final ExpansionFluid TEMPERED_WHITE = ExpansionFluids.def("tempered_white_chocolate:OILY:F0E2BC:V3");
@@ -54,6 +56,15 @@ public final class Chocolate {
     public static final DeferredItem<Item> GIANT_BAR_MOULD =
         CreateEvenMoreRecipes.ITEMS.registerItem("giant_bar_mould", Item::new, new Item.Properties().stacksTo(16));
 
+    public static final DeferredItem<Item> PRALINE_MOULD =
+        CreateEvenMoreRecipes.ITEMS.registerItem("praline_mould", Item::new, new Item.Properties().stacksTo(16));
+    public static final DeferredItem<Item> EGG_MOULD =
+        CreateEvenMoreRecipes.ITEMS.registerItem("egg_mould", Item::new, new Item.Properties().stacksTo(16));
+    public static final DeferredItem<Item> SCULPTURE_MOULD =
+        CreateEvenMoreRecipes.ITEMS.registerItem("sculpture_mould", Item::new, new Item.Properties().stacksTo(16));
+
+    public static final Machine<KitchenMachineBlock<StationBlockEntity>, StationBlockEntity> ENROBER =
+        machine(Station.ENROBER, StationBlockEntity.class, StationBlockEntity::new);
     public static final Machine<KitchenMachineBlock<StationBlockEntity>, StationBlockEntity> CONCHE =
         machine(Station.COCOA_CONCHE, StationBlockEntity.class, StationBlockEntity::new);
     public static final Machine<KitchenMachineBlock<HeatedStationBlockEntity>, HeatedStationBlockEntity> TEMPERING_TABLE =
@@ -79,19 +90,21 @@ public final class Chocolate {
     }
 
     public static List<Machine<? extends KitchenMachineBlock<?>, ? extends WorkshopMachineBlockEntity<?>>> machines() {
-        return List.of(CONCHE, TEMPERING_TABLE, MOULDER);
+        return List.of(CONCHE, TEMPERING_TABLE, MOULDER, ENROBER);
     }
 
     /** Loading the classes registers everything. */
     public static void init() {
         ChocolateFoods.init();
         GiantBars.init();
+        Chocolatier.init();
     }
 
     public static void commonSetup() {
         WorkshopMachines.stress(CONCHE.block(), Station.COCOA_CONCHE.stress, false);
         WorkshopMachines.stress(TEMPERING_TABLE.block(), Station.TEMPERING_TABLE.stress, false);
         WorkshopMachines.stress(MOULDER.block(), Station.CHOCOLATE_MOULDER.stress, false);
+        WorkshopMachines.stress(ENROBER.block(), Station.ENROBER.stress, false);
         for (var machine : machines())
             DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
     }
@@ -107,8 +120,12 @@ public final class Chocolate {
             items.add(machine.stack());
         items.add(BAR_MOULD.toStack());
         items.add(GIANT_BAR_MOULD.toStack());
+        items.add(PRALINE_MOULD.toStack());
+        items.add(EGG_MOULD.toStack());
+        items.add(SCULPTURE_MOULD.toStack());
         items.addAll(ChocolateFoods.tabItems());
         items.addAll(GiantBars.tabItems());
+        items.addAll(Chocolatier.tabItems());
         return items;
     }
 }

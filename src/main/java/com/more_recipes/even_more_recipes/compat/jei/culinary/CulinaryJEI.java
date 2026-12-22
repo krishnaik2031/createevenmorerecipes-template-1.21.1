@@ -38,6 +38,7 @@ import com.more_recipes.even_more_recipes.culinary.larder.LarderFoods;
 import com.more_recipes.even_more_recipes.culinary.larder.LarderRecipes;
 import com.more_recipes.even_more_recipes.culinary.chocolate.Chocolate;
 import com.more_recipes.even_more_recipes.culinary.chocolate.ConchingRecipe;
+import com.more_recipes.even_more_recipes.culinary.chocolate.EnrobingRecipe;
 import com.more_recipes.even_more_recipes.culinary.chocolate.ChocolateTemperingRecipe;
 import com.more_recipes.even_more_recipes.culinary.chocolate.MouldingRecipe;
 import com.more_recipes.even_more_recipes.culinary.mithai.Mithai;
@@ -103,6 +104,9 @@ public final class CulinaryJEI {
         categories.add(KitchenCategory.station(MouldingRecipe.class, Chocolate.MOULDING, "chocolate_moulding",
             Chocolate.MOULDER.block(), Chocolate.MOULDER::stack, false,
             twin(Station.CHOCOLATE_MOULDER), supertwin(Station.CHOCOLATE_MOULDER)));
+        categories.add(KitchenCategory.station(EnrobingRecipe.class, Chocolate.ENROBING, "enrobing",
+            Chocolate.ENROBER.block(), Chocolate.ENROBER::stack, false,
+            twin(Station.ENROBER), supertwin(Station.ENROBER)));
         categories.add(KitchenCategory.station(DrinkRecipes.TeaPressing.class, Drinks.TEA_PRESSING, "tea_pressing",
             Drinks.TEA_PRESS.block(), Drinks.TEA_PRESS::stack, true,
             twin(Station.TEA_PRESS), supertwin(Station.TEA_PRESS)));
@@ -226,8 +230,16 @@ public final class CulinaryJEI {
             info(registration, stack, "mithai");
         for (var machine : Chocolate.machines())
             info(registration, machine.stack(), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(machine.block().get()).getPath());
-        for (ItemStack stack : Chocolate.tabItems().subList(Chocolate.machines().size(), Chocolate.tabItems().size()))
-            info(registration, stack, "bean_to_bar");
+        for (ItemStack stack : Chocolate.tabItems().subList(Chocolate.machines().size(), Chocolate.tabItems().size())) {
+            String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+            String page = id.endsWith("_praline") || id.startsWith("enrobed_") || id.equals("chocolate_assortment_box")
+                    || id.equals("praline_mould") ? "pralines"
+                : id.equals("chocolate_surprise_egg") || id.equals("egg_mould") ? "chocolate_surprise_egg"
+                : id.equals("chocolate_fondue_pot") ? "chocolate_fondue_pot"
+                : id.equals("sculpture_mould") || id.matches("chocolate_(bunny|swan|castle|heart)") ? "chocolate_sculptures"
+                : "bean_to_bar";
+            info(registration, stack, page);
+        }
         info(registration, Drinks.TEA_PRESS.stack(), "tea_press");
         info(registration, Drinks.WITHERING_RACK.stack(), "withering_rack");
         info(registration, Drinks.COFFEE_ROASTER.stack(), "coffee_roaster");

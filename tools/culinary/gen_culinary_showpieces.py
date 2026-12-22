@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from culinary_art import draw_dish  # noqa: E402
 from culinary_bakery_art import cake_textures, draw_slice  # noqa: E402
+from culinary_chocolate_table import CHOCOLATIER_DESSERTS  # noqa: E402
 from culinary_bakery_table import (BAKERY_DISHES, CAKES, CHOC_DESSERTS, FROSTED_CUPCAKES, OLD_DESSERTS, PASTRY_DISHES, SHOWPIECE_CAKES,  # noqa: E402
                                    SHOWPIECE_DISHES, SHOWPIECE_INGREDIENTS)
 from culinary_common import DATA, MOD, ROOT, append_tag, asset, item_tag, mod, write_json, write_lang  # noqa: E402
@@ -278,6 +279,7 @@ def desserts():
     ids += [d[0] for d in PASTRY_DISHES if d[5] in ("cookie", "glazed", "filled", "seasonal")]
     ids += [i for i in CHOC_DESSERTS if i not in ids]  # chat 4: iced, dipped and Gingerbread House pieces
     ids += [i for i in OLD_DESSERTS if i not in ids]
+    ids += CHOCOLATIER_DESSERTS  # Dessert Expansion chat 2
     return ids
 
 

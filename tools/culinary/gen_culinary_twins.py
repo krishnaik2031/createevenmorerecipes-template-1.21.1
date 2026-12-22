@@ -44,6 +44,7 @@ TWINS = {
     "syrup_vat": "steel",
     # Dessert Expansion chat 1: bean to bar
     "cocoa_conche": "bronze", "tempering_table": "steel", "chocolate_moulder": "bronze",
+    "enrober": "bronze",
 }
 COLD = {"ice_cream_churn"}
 FACES = ("front", "side", "top")

@@ -25,7 +25,7 @@ public class MouldingRecipe extends StandardProcessingRecipe<SingleRecipeInput> 
 
     @Override
     protected int getMaxInputCount() {
-        return 1;
+        return 2;
     }
 
     @Override

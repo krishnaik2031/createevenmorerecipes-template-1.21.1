@@ -62,6 +62,15 @@
     "createevenmorerecipes:chocolate_muffin",
     "createevenmorerecipes:doughnut",
     "createevenmorerecipes:cinnamon_roll",
-    "createevenmorerecipes:churro"
+    "createevenmorerecipes:churro",
+    "createevenmorerecipes:caramel_praline",
+    "createevenmorerecipes:honey_praline",
+    "createevenmorerecipes:berry_praline",
+    "createevenmorerecipes:matcha_praline",
+    "createevenmorerecipes:enrobed_marshmallow",
+    "createevenmorerecipes:enrobed_shortbread",
+    "createevenmorerecipes:enrobed_apple",
+    "createevenmorerecipes:enrobed_toffee",
+    "createevenmorerecipes:chocolate_surprise_egg"
   ]
 }

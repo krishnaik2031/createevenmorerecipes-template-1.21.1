@@ -233,6 +233,7 @@ AUTO = [
     ("compressed_syrup_vat", True),
     # Dessert Expansion chat 1: bean to bar
     ("compressed_cocoa_conche", False), ("compressed_tempering_table", True), ("compressed_chocolate_moulder", True),
+    ("compressed_enrober", True),
     # Fluid Expansion IV chat 5 (SupercompressedMachines4b): the Compressed gas beds. 24x the plain flow (3x the Compressed one), 4x the Compressed tanks; no stress
     ("compressed_air_prepurifier", "does up to _24_ batches a second (3x the Compressed bed): _2400 mB_ of Compressed Air into _2040 mB_ "
      "of Dry Air and _120 mB_ of Carbon Dioxide, and holds _4x_ the fluid (128,000 mB tanks)", False),
