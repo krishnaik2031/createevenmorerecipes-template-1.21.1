@@ -38,6 +38,9 @@
     },
     "createevenmorerecipes:bagasse_block": {
       "burn_time": 1800
+    },
+    "createevenmorerecipes:asphaltene": {
+      "burn_time": 1600
     }
   }
 }
