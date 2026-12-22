@@ -32,7 +32,9 @@ RECIPES = DATA / MOD / "recipe"
 #: new machines and gadgets. None returns metal, so nothing here can loop. Later chats add their dir to this list.
 ALLOWED_CONSUMERS = ("crafting/components", "crafting/components_gadgets", "crafting/components_twins", "crafting/components_decor",
                      # Steel Variants' Magnetic Separator: each recipe returns less than its input cost, so no loop
-                     "magnetic_separating")
+                     "magnetic_separating",
+                     # crafting that builds machines and the Motor Coil from parts
+                     "crafting/steel_variants")
 OWN_TYPE_DIRS = [m["type"] for m in T.MACHINES]
 
 
