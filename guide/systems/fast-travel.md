@@ -1,7 +1,7 @@
 # Fast Travel
 
 <!-- tldr -->
-**TL;DR** Faster ways to move players (plan memory `fast-travel-plan`, 36 features, 6 build chats + polish/audit). Chat 1 built **rider seats** on the trolleys' Overhead Rails, chat 2 **ziplines** (cables between anchors), chat 3 **ropeways** (carriers looping on those cables); minecart lines, launchers and personal flight are later chats.
+**TL;DR** Faster ways to move players (plan memory `fast-travel-plan`, 36 features, 6 build chats + polish/audit). Chat 1 built **rider seats** on the trolleys' Overhead Rails, chat 2 **ziplines** (cables between anchors), chat 3 **ropeways** (carriers looping on those cables); chat 4 the **minecart lines**, chat 5 the **launchers**; personal flight and more are later chats.
 - **Code**: `travel/` (holder `Travel`), generator `tools/travel/gen_travel_chat1.py` (assets, recipes, tags, advancements, lang), JEI `compat/jei/TravelInfo`.
 - **A rider is not a trolley**: it is the entity `rider_seat` (`RiderSeatEntity`) on a route fixed at launch. Server and client both advance it, `lerpTo` is ignored, so there are no movement packets. Routes come from `RiderRoutes` (own BFS over connected rail parts: switch filters, signals and terminals are ignored; no line in-flight limit).
 - **Sable**: a route never leaves its sub-level (adjacency only); positions and dismount spots go through `SableCompat`. Not tested on a live sub-level.
@@ -57,3 +57,27 @@ advancements and lang: `tools/travel/gen_travel_chat4.py`.
 - **Cart Dispenser Rail:** rising redstone edge spawns one vanilla cart taken from an inventory below or beside it.
 - **Cart Catcher Rail:** stores the cart item in an adjacent inventory and ejects the rider; loaded carts or no room = held;
   powered = pass.
+
+## Launchers (chat 5)
+
+`travel/launch/`, holder `Launchers` (items in the Fast Travel tab and JEI via `Travel.tabItems`), generator
+`tools/travel/gen_travel_chat5.py`. Numbers are copied by hand into its lang text.
+
+- **Launch Cannon / Compressed Launch Cannon** (`CannonTier`: range 96 / 384, speed |RPM|/64 from 0.5 up to 1.5 / 3 blocks a
+  tick, stress 8 / 16, needs 16 RPM). Aim: R-Click a marker (stored in the player's data), then the cannon; sneak-click
+  clears. Empty-hand R-Click flies; a redstone rising edge launches every living entity on top. Fire gated (compressed
+  also Thermal).
+- **Flight** (`LaunchArc`, entity `launch_ride`): a parabola fixed at launch, advanced by server and client. The arc is
+  checked for blocks once (three heights tried, else "blocked"); in flight only the current point is checked. Arrival
+  teleports onto the marker; sneaking or an obstacle drops the rider. Either way the next fall does no damage
+  (`Launchers.softLanding`, `LivingFallEvent`). Refused across Sable sub-levels.
+- **Launch Marker**: 3 px plate, 10-tick redstone pulse on arrival.
+- **Rescue Net** (`rescue_net`, not the Package Cannons' `landing_net`): no fall damage, no bounce; from a Safety Net. Its
+  shape is 5 px so the game counts it as the block landed on.
+- **Angled Launch Pad**: throws the way it was placed; R-Click cycles strength 1-3; soft landing.
+- **Updraft Vent**: shaft from below, stress 4, column |RPM|/8 blocks (16 at most, ends at a full block), lifts living
+  entities and items, sneaking sinks. One small entity query per powered vent per tick.
+- Advancements `kinetic/launchers`, `kinetic/long_shot`.
+- **Tested** with a temporary game test (deleted): a powered cannon landed a pig on a marker 40 blocks away unharmed; a
+  vent lifted a pig. Not tested: a player's flight and aiming, redstone launch, the pad, the net, models and textures
+  (never seen in a client), Sable.
