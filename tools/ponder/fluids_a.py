@@ -106,6 +106,23 @@ def oil_deposits():
     return s
 
 
+def drilling_rig():
+    """A Wellhead (3, 1, 3) carrying a Rotary Table (3, 2, 3, shaft along x) with three Derrick Masts above; a shaft and a
+    motor from the west over two casings; a Shale Shaker (6, 1, 3) with a motor on top."""
+    s = Structure("fluids/drilling_rig", 9, 7, 7)
+    s.put(3, 1, 3, ours("wellhead"))
+    s.put(3, 2, 3, ours("rotary_table"), facing="east")
+    for y in (3, 4, 5):
+        s.put(3, y, 3, ours("derrick_mast"))
+    s.put(1, 1, 3, "create:andesite_casing")
+    s.put(2, 1, 3, "create:andesite_casing")
+    shaft(s, 2, 2, 3, "x")
+    motor(s, 1, 2, 3, "east")
+    s.put(6, 1, 3, ours("shale_shaker"))
+    motor(s, 6, 2, 3, "down")
+    return s
+
+
 def tree_tap():
     """An oak with leaves (log x = 9, z = 3, y 1-5) carrying a Tree Tap at (10, 2, 3) facing east, a pipe and a tank beside
     it; a bare log at (1, 1-3, 7) with a second tap at (2, 2, 7), more than 7 blocks away so no leaf is in range."""
@@ -204,5 +221,5 @@ def pyrolysis_retort():
     return s
 
 
-STRUCTURES = [corrosion, viscosity, cold, oil_deposits, tree_tap, fermentation_vat, evaporation_pan, settling_tank,
+STRUCTURES = [corrosion, viscosity, cold, oil_deposits, drilling_rig, tree_tap, fermentation_vat, evaporation_pan, settling_tank,
               dip_tank, vulcanizer, pyrolysis_retort]

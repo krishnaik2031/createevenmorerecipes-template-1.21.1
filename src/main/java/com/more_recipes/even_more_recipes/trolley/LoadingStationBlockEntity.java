@@ -259,7 +259,7 @@ public class LoadingStationBlockEntity extends RailPartBlockEntity implements IH
     }
 
     /** Moves one stack from the inventory into the held trolley; true if anything moved. */
-    private boolean loadOneStack(IItemHandler inventory) {
+    protected boolean loadOneStack(IItemHandler inventory) {
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
             ItemStack probe = inventory.extractItem(slot, 64, true);
             if (probe.isEmpty() || !cargoAllowed(probe) || !TrolleyItem.mayCarry(level, held, probe))

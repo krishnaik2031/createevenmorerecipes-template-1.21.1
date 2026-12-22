@@ -79,6 +79,8 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
     private boolean repHeavy;
     private float repRate;
     private boolean repMud;
+    private int repDrilled;
+    private boolean repDeep;
     private Status status = Status.IDLE;
     private long lastSync;
 
@@ -188,6 +190,12 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         return output.fill(oil, IFluidHandler.FluidAction.EXECUTE);
     }
 
+    /** How deep the well goes and whether the Pumpjack draws from the deep reservoir (synced with the next report). */
+    public void reportWell(int drilled, boolean deep) {
+        repDrilled = drilled;
+        repDeep = deep;
+    }
+
     /** Records what the Pumpjack did. Syncs to clients at most once a second, and at once when the status changes. */
     public void report(OilDeposit deposit, float rate, boolean mudBoost, Status newStatus) {
         boolean changed = newStatus != status;
@@ -219,7 +227,16 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
             .withStyle(ChatFormatting.GOLD)));
         com.more_recipes.even_more_recipes.fluids2.fracking.Fracking.goggleLines(tooltip, frack, proppant);
         wellLines(tooltip, reportedDeposit(), repRate, repMud, status);
+        drilledLines(tooltip);
         return true;
+    }
+
+    /** The well's depth, once it has been drilled. */
+    public void drilledLines(List<Component> tooltip) {
+        if (repDrilled <= 0)
+            return;
+        tooltip.add(Component.literal("    ").append(Component.translatable(KEY + (repDeep ? "drilled_deep" : "drilled"), repDrilled)
+            .withStyle(ChatFormatting.AQUA)));
     }
 
     /** Shared by the Wellhead and Pumpjack goggles. */
@@ -277,6 +294,8 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         tag.putBoolean("RepHeavy", repHeavy);
         tag.putFloat("RepRate", repRate);
         tag.putBoolean("RepMud", repMud);
+        tag.putInt("RepDrilled", repDrilled);
+        tag.putBoolean("RepDeep", repDeep);
         tag.putInt("Status", status.ordinal());
     }
 
@@ -296,6 +315,8 @@ public class WellheadBlockEntity extends SmartBlockEntity implements IHaveGoggle
         repHeavy = tag.getBoolean("RepHeavy");
         repRate = tag.getFloat("RepRate");
         repMud = tag.getBoolean("RepMud");
+        repDrilled = tag.getInt("RepDrilled");
+        repDeep = tag.getBoolean("RepDeep");
         status = Status.values()[Math.min(tag.getInt("Status"), Status.values().length - 1)];
     }
 

@@ -587,7 +587,8 @@ def expansion_fluids():
 JAVA_PRODUCED = {"crude_oil", "sour_crude", "seawater", "compressed_air", "nitrogen", "spent_coolant", "carbon_dioxide",
                  "liquid_nitrogen", "brine", "lye", "chlorine", "crude_hydrogen", "oxygen", "chilled_brine", "ammonia",
                  "diesel", "gasoline", "lpg", "petroleum_gas", "cider", "mead", "molten_glass", "molten_slag",
-                 "wood_gas", "coal_gas", "sulfur_dioxide", "drilling_mud", "liquid_concrete"}
+                 "wood_gas", "coal_gas", "sulfur_dioxide", "drilling_mud", "liquid_concrete",
+                 "spent_mud"}
 JAVA_CONSUMED = {"crude_oil", "diesel", "gasoline", "lpg", "petroleum_gas", "drilling_mud", "chilled_brine", "spent_coolant",
                  "liquid_nitrogen", "argon", "dry_hydrogen", "liquid_oxygen", "oxygen", "molten_salt", "molten_sulfur", "molten_glass",
                  "molten_slag", "wood_gas", "coal_gas", "methanol", "fish_oil", "benzene", "mead", "cider", "maple_syrup",
