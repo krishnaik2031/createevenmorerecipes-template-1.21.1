@@ -5,6 +5,7 @@ import java.util.List;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.pyro.Pyro;
 import com.more_recipes.even_more_recipes.pyro.PyroGoggles;
+import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.ChatFormatting;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
@@ -55,6 +57,9 @@ public class SmokeScreenBlockEntity extends BlockEntity implements IHaveGoggleIn
             sync();
         }
     };
+
+    /** Hoppers and funnels may fill the slot, never empty it. */
+    public final IItemHandler automation = new InsertOnlyItemHandler(items);
 
     public SmokeScreenBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);

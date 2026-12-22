@@ -73,6 +73,14 @@ public class PlungerDetonatorBlock extends Block {
         }
     }
 
+    /** Broken while pressed: what it powered through a block has to hear about it. */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+        if (!moving && state.getValue(POWERED) && !state.is(newState.getBlock()))
+            updateAround(level, pos);
+        super.onRemove(state, level, pos, newState, moving);
+    }
+
     private void updateAround(Level level, BlockPos pos) {
         level.updateNeighborsAt(pos, this);
         for (Direction dir : Direction.values())
