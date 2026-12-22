@@ -1,12 +1,13 @@
 # Fast Travel
 
 <!-- tldr -->
-**TL;DR** Faster ways to move players (plan memory `fast-travel-plan`, 36 features, 6 build chats + polish/audit). Chat 1 built **rider seats** on the trolleys' Overhead Rails, chat 2 **ziplines** (cables between anchors); ropeways, minecart lines, launchers and personal flight are later chats.
+**TL;DR** Faster ways to move players (plan memory `fast-travel-plan`, 36 features, 6 build chats + polish/audit). Chat 1 built **rider seats** on the trolleys' Overhead Rails, chat 2 **ziplines** (cables between anchors), chat 3 **ropeways** (carriers looping on those cables); minecart lines, launchers and personal flight are later chats.
 - **Code**: `travel/` (holder `Travel`), generator `tools/travel/gen_travel_chat1.py` (assets, recipes, tags, advancements, lang), JEI `compat/jei/TravelInfo`.
 - **A rider is not a trolley**: it is the entity `rider_seat` (`RiderSeatEntity`) on a route fixed at launch. Server and client both advance it, `lerpTo` is ignored, so there are no movement packets. Routes come from `RiderRoutes` (own BFS over connected rail parts: switch filters, signals and terminals are ignored; no line in-flight limit).
 - **Sable**: a route never leaves its sub-level (adjacency only); positions and dismount spots go through `SableCompat`. Not tested on a live sub-level.
 - **Numbers** live in `SeatTier` and `BoardingStationBlockEntity.CAPACITY`, copied by hand into the generator's lang text.
 - **Ziplines** (`travel/zip/`, holder `Ziplines`, generator `gen_travel_chat2.py`): ride entity `zipline_ride` on a `CableRoute` fixed at launch; curve and costs in `CableMath`, speeds in `CableRoute`.
+- **Ropeways** (`travel/rope/`, holder `Ropeways`, generator `gen_travel_chat3.py`): the Drive Station's cars are not entities (position = synced phase); only a ridden car is a `ropeway_car` entity. Numbers in `CarrierTier`, `Ropeways`, `RopewayDriveBlockEntity`.
 <!-- /tldr -->
 
 ## Chat 1: rider seats
@@ -29,3 +30,13 @@
 - Anchor and runner blocks pass clicks with a held item through to the item (`SKIP_DEFAULT_BLOCK_INTERACTION`).
 - Recipes `recipe/crafting/travel/`; advancements `kinetic/ziplines`, `kinetic/parcel_lines`.
 - **Tested** with a temporary game test (deleted): linking by clicking, downhill / uphill route rules, a ride to a brake, a parcel between two runners, cutting. Not tested: winch, momentum throw, multi-span rides, cable and ride renderers, models and textures (never seen in a client), Sable.
+
+## Chat 3: ropeways
+- **Support Tower** (`support_tower`, always upright): a `CableAnchorBlock` subclass, so cables and ziplines treat it as an anchor. A ropeway runs only through towers (33 at most, `RopeLine`), from a tower with exactly one cable; loaded chunks past the end are trusted from the last scan. The tower remembers its station.
+- **Drive Station** (`ropeway_drive_station`, beside the end tower, shaft horizontal, stress 8): hang 1-16 carriers of one kind (one per 4 blocks of loop). Speed |RPM|/64 from 16 RPM, capped by the carrier. Rebuilds the line and resyncs every 40 ticks. Sneak empty hand takes everything back.
+- **Carriers**: `chairlift` (1 rider, 0.5), `gondola` (4, 0.6), `cargo_bucket` (items, 0.75), `express_gondola` (4, 1.5, every span steel; gated Titanium + Thermal Mechanism).
+- **Boarding**: empty-hand click on the station or a tower queues the player for the next car passing that tower (middle towers: the way you look; stay within 7 blocks). The ride goes to the end of that direction, sets riders down like a zipline, and frees the car. Sneak gets off; a cut cable ends the ride.
+- **Cargo**: a bucket passing the station takes a stack from its 9 slots (funnels insert only; redstone stops loading) and empties into any item handler beside the far tower, keeping what does not fit.
+- The loop hangs 0.75 blocks either side of the cable; cars pass through terrain (no collision check, unlike ziplines).
+- Recipes `recipe/crafting/travel/`; advancements `kinetic/ropeways`, `kinetic/express_ropeway`.
+- **Tested** with a temporary game test (deleted): cargo to a chest at the far end, then a car ride with a pig to the far tower. The test had to force-load the line's chunks (a pig loads none). Not tested: queued boarding by a player, several riders, the return leg, models, textures and renderers (never seen in a client), Sable.
