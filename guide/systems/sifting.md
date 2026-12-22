@@ -1,11 +1,12 @@
 # Sifting Industry update
 
 <!-- tldr -->
-**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm.
+**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm; chat 4, gravel supply.
 - **Ladder** (`MESHES` in `tools/workshop/gen_sifter_recipes.py`): string, netting, iron, bronze, cast_iron, steel, titanium, blazesteel, cryosteel.
 - **Side-grades** (`SPECIALTY`, same file): coarse, fine, magnetic, silk. Not rungs: each reads one ladder column and keeps part of it.
 - **Rules**: nuggets only, at most 4 per item (veridium gravel, washed, on Cryosteel is exactly 4.0); lava hot wash only on `LAVA_MESHES`.
 - **Upkeep** (`workshop/meshes/`, generator `tools/sifting/gen_mesh_upkeep.py`): see "Mesh upkeep (chat 2)".
+- **Gravel supply** (`workshop/gravel/`, generator `tools/sifting/gen_gravel_supply.py`): see "Gravel supply (chat 4)".
 <!-- /tldr -->
 
 ## Meshes (chat 1)
@@ -50,3 +51,14 @@ Same package and generator as chat 2 (the generator also draws the five item ico
 - **Wear alarm**: the Sifter's comparator is mesh wear 0-14, 15 = no mesh (a Signal Tuning Crystal overrides it); the `workshop_machine` display source adds the mesh's % left, "WORN" at 10% or less.
 - Advancements `workshop/{mesh_patch_kit,mesh_frame,tempered_mesh,mesh_attachment}`; JEI info on each item and on the Sifters.
 - Server logic checked once by a temporary game test (mend, comparator, temper, frame ingredient). Not seen in a client; breaking to frame and the Loom's heat check were not tested.
+
+## Gravel supply (chat 4)
+
+Holder `GravelSupply`, client `client/GravelSupplyClient`, JEI `WeavingCategory.createRockBreaking` + `GravelSupplyInfo`. `tools/sifting/gen_gravel_supply.py` owns `recipe/rock_breaking/`, the three blocks' assets, the tailings and River Silt recipes, `recipe/settling/sifting/silt_water.json`, `tags/item/gravel_bin_contents`, advancements `workshop/{rock_breaker,gravel_bin,gravel_tailings}` and lang.
+
+- **Rock Breaker** (`rock_breaker`, 8 SU/RPM, shaft below, 1 in / 4 out, arm point, `rock_breaking`, `RockBreakingRecipe extends WeavingRecipe`): 150 ticks, the stone's gravel plus 10% flint. Inputs are copied from the `milling/` and `crushing/` gravel recipes, plus cobblestone -> Gravel. **Rule:** the side filter only limits what it takes, never what a stone becomes. Ochrum, Veridium, Asurine and Crimsite gravel are left out on purpose (compacted from flint; their stones are free and their tables are the richest).
+- **Gravel Bin** (`gravel_bin`): 32 stacks of one item from `gravel_bin_contents`, item handler on every side, comparator; every 8 ticks moves up to a stack into a Sifter directly below.
+- **Gravel Tailings** (`gravel_tailings`): 20% from every sifting recipe of vanilla gravel and the 18 sifting gravels (`TAILINGS` in `gen_sifter_recipes.py`). Only decor: `tailings_bricks` / `tailings_concrete` families (`gen_decor.py`), `tailings_path` (speed factor 1.25). Never back into gravel.
+- **River Silt**: Clay Block (compacting), Liquid Fertilizer (mixing), Basic Fertilizer, Clay Slip (Glaze Mill), Brown Glaze.
+- **Wash water**: a water (not lava) run of a Sifter fills touching Settling Tanks with `WASH_RETURN` = 75 mB Silt Water per run; settling 1000 mB gives 900 mB water + 50% River Silt (800 t).
+- A temporary game test checked bin -> Sifter and the tank accepting Silt Water. The Rock Breaker was not run under power; nothing was seen in a client.

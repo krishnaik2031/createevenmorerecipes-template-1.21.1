@@ -20,6 +20,7 @@ public final class FluidIndustryPonderTags {
     public static final String[] ITEMS = {
         "river_intake", "compressed_river_intake", "strainer", "compressed_strainer", "flow_regulator",
         "hand_transfer_pump", "drip_feeder",
+        "thermal_oil_heater", "compressed_thermal_oil_heater", "heat_jacket", "expansion_tank", "heat_meter",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {
@@ -27,7 +28,7 @@ public final class FluidIndustryPonderTags {
             .addToIndex()
             .item(BuiltInRegistries.ITEM.get(KineticPonder.id("strainer")), true, false)
             .title("Fluid and Industry")
-            .description("River intakes, strainers and fittings that meter fluid")
+            .description("River intakes, strainers, metering fittings and thermal oil heat loops")
             .register();
 
         var tag = helper.addToTag(FLUID_INDUSTRY);

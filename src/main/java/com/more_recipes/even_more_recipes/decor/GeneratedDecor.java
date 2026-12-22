@@ -48,6 +48,25 @@ public final class GeneratedDecor {
         add("ribbed_white_iron_panel_slab", SlabBlock::new, Blocks.ANDESITE);
         add("ribbed_white_iron_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
         add("ribbed_white_iron_panel_wall", WallBlock::new, Blocks.ANDESITE);
+        add("lagged_pipe_cladding", RotatedPillarBlock::new, Blocks.ANDESITE);
+        add("lagged_tank_cladding", Block::new, Blocks.ANDESITE);
+        add("lagged_tank_cladding_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("lagged_tank_cladding_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("tailings_bricks", Block::new, Blocks.ANDESITE);
+        add("tailings_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("tailings_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("tailings_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("tailings_concrete", Block::new, Blocks.ANDESITE);
+        add("tailings_concrete_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("tailings_concrete_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("silal_stovework", Block::new, Blocks.ANDESITE);
+        add("silal_stovework_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("silal_stovework_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("silal_stovework_wall", WallBlock::new, Blocks.ANDESITE);
+        add("silal_grille_panel", Block::new, Blocks.ANDESITE);
+        add("silal_grille_panel_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("silal_grille_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("silal_grille_panel_wall", WallBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}
