@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
+import com.more_recipes.even_more_recipes.gasworks.pressure.PressureLevel;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
@@ -48,7 +49,9 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
         /** Oil Works Amine Treater: 2 fluids in, 2 fluids out, heat for regeneration. */
         AMINE_TREATING("amine_treating", 2, 2, 0, true, false, false),
         /** Oil Works Fuel Blending Tank: 2 fluids in, 1 fluid out, no heat. */
-        FUEL_BLENDING("fuel_blending", 2, 1, 0, false, false, false);
+        FUEL_BLENDING("fuel_blending", 2, 1, 0, false, false, false),
+        /** Gas Expansion Gas Dehydrator: 1 gas in, up to 2 fluids out, heat to regenerate, desiccant catalyst. */
+        GAS_DRYING("gas_drying", 2, 2, 0, true, false, true);
 
         public final String id;
         public final int maxFluidIn;
@@ -93,6 +96,11 @@ public class ChemRecipe extends ProcessingRecipe<SingleRecipeInput, ChemParams> 
     /** The catalyst ingredient, or null. */
     public @Nullable Ingredient catalyst() {
         return params.catalyst;
+    }
+
+    /** The pressure the recipe needs, or NONE. */
+    public PressureLevel pressure() {
+        return params.pressure;
     }
 
     /** The heat condition to test and show: Ultra implies superheated. */

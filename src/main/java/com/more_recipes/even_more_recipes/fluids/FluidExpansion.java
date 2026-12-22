@@ -45,6 +45,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.init();
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.init();
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.init();
+        com.more_recipes.even_more_recipes.gasworks.Gasworks.init();
         com.more_recipes.even_more_recipes.fluids.settling.Settling.init(); // F3b
         com.more_recipes.even_more_recipes.fluids.blender.Blender.init();
         com.more_recipes.even_more_recipes.fluids.dip.Dips.init();
@@ -113,6 +114,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.coil.CondensingCoils.commonSetup();
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.commonSetup();
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.commonSetup();
+        com.more_recipes.even_more_recipes.gasworks.Gasworks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.fuels.ExpansionFuels.commonSetup();
         com.more_recipes.even_more_recipes.fluids.horton.HortonSpheres.commonSetup();
         com.more_recipes.even_more_recipes.fluids.airintake.AirIntakes.commonSetup();
@@ -160,6 +162,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.steelb.SteelB.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.gasworks.Gasworks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.settling.Settling.registerCapabilities(event); // F3b
         com.more_recipes.even_more_recipes.fluids.blender.Blender.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.dip.Dips.registerCapabilities(event);
@@ -219,6 +222,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.evaporation.EvaporationPans.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.intake.SeawaterIntakes.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.steelb.SteelB.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.gasworks.Gasworks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.settling.Settling.tabItems()); // F3b
         items.addAll(com.more_recipes.even_more_recipes.fluids.blender.Blender.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.dip.Dips.tabItems());
