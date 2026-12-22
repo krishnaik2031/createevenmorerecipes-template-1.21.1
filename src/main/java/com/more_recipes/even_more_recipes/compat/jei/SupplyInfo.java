@@ -26,6 +26,7 @@ public final class SupplyInfo {
         addInfo(reg, ControlCentre.STOCK_ALARM_ITEM.get(), "stock_alarm_panel");
         addInfo(reg, ControlCentre.ORDER_SCHEDULER_ITEM.get(), "order_scheduler");
         addInfo(reg, ControlCentre.NETWORK_REMOTE.get(), "network_remote");
+        addInfo(reg, com.more_recipes.even_more_recipes.multiblocks.FloorBoard.BLOCK.get(), "factory_floor_board");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String name) {
