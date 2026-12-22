@@ -287,6 +287,12 @@ ALL_INGREDIENTS += INGREDIENTS2_ALL
 ALL_STATIONS += STATIONS2
 STATION_RECIPE_TYPES.update(STATION_RECIPE_TYPES2)
 
+# ---- One-line foods: the table is foods_table.py (gen_foods.py) ----
+from foods_table import FOOD_DISHES, FOOD_INGREDIENTS  # noqa: E402
+
+ALL_DISHES += FOOD_DISHES
+ALL_INGREDIENTS += FOOD_INGREDIENTS
+
 
 def dish_ids():
     return [d[0] for d in ALL_DISHES]

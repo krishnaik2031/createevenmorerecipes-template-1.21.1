@@ -35,6 +35,8 @@
     "createevenmorerecipes:mortared_bricks_wall",
     "createevenmorerecipes:mortared_stone_wall",
     "createevenmorerecipes:riveted_plate_wall",
-    "createevenmorerecipes:boiler_plate_wall"
+    "createevenmorerecipes:boiler_plate_wall",
+    "createevenmorerecipes:brushed_stainless_panel_wall",
+    "createevenmorerecipes:mirror_stainless_panel_wall"
   ]
 }

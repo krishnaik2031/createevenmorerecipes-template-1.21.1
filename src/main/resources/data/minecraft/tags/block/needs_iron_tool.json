@@ -358,6 +358,16 @@
     "createevenmorerecipes:pasteuriser",
     "createevenmorerecipes:hygienic_mixer",
     "createevenmorerecipes:cip_washer",
-    "createevenmorerecipes:pickling_bath"
+    "createevenmorerecipes:pickling_bath",
+    "createevenmorerecipes:stainless_steel_counter",
+    "createevenmorerecipes:stainless_steel_shelving",
+    "createevenmorerecipes:food_conveyor_cover",
+    "createevenmorerecipes:stainless_steel_chute",
+    "createevenmorerecipes:stainless_steel_filtered_chute",
+    "createevenmorerecipes:stainless_steel_funnel",
+    "createevenmorerecipes:stainless_steel_belt_funnel",
+    "createevenmorerecipes:stainless_steel_tunnel",
+    "createevenmorerecipes:stainless_steel_vault",
+    "createevenmorerecipes:stainless_steel_depot"
   ]
 }

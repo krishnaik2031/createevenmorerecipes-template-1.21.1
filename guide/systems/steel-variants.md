@@ -1,9 +1,9 @@
 # Steel Variants
 
 <!-- tldr -->
-**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-2 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath).
+**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-3 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels).
 - **Code**: `steelvariants/` (`SteelVariants`, `AlloyAnnealerBlockEntity`, `AnnealingRecipe`, `AlloyEncased*Block`), client `steelvariants/client/SteelVariantsClient`, JEI `compat/jei/SteelVariantsJEI`.
-- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2).
+- **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3).
 - **Rules**: never more ingots out than in; inputs use `gated/` tags; all Thermal gated; no part turns back into metal.
 <!-- /tldr -->
 
@@ -53,6 +53,11 @@ Later chats should consume these parts (laminations: Motor Coil; armour plate: c
 | Pickling Bath | `acid_pickling` | 4 | 50 mB Sulfuric Acid: patina off Copper Block / Cut Copper / slab / stairs (80) |
 
 Two recipes of one machine must differ in items (the first match wins: cheese and butter once both took Salt).
+
+## Stainless logistics and decor (chat 3)
+- **Transport tier**: `TransportTier.STAINLESS` (ids `stainless_steel_*`): Steel's numbers, chute, filtered chute, funnel, tunnel, belt connector, vault, depot (`guide/systems/transport.md`). It must stay the **last** enum entry, since belts save the ordinal. Its lang is copied from the Steel tier by `gen_stainless_logistics.py`.
+- **Kitchen** (`KitchenBlock`, `gen_stainless_logistics.py`): Stainless Steel Counter, Shelving (decor, no inventory) and the **Food Conveyor Cover**, a glazed hood placed in the block above a belt. The mod has no food freshness, so the cover only keeps hands and dropped items off the belt (by its shape, no code).
+- **Panels**: Brushed and Mirror Stainless Panel + slab / stairs / wall, lines in `tools/decor/gen_decor.py`, stonecut from Stainless plating.
 
 ## Not done
 No Ponder (chat 10), no Compressed machines (chat 9). Never seen in a client; Sable not run (no mixins).

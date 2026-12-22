@@ -1,0 +1,104 @@
+{
+  "brushed_stainless_panel": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brushed_stainless_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brushed_stainless_panel.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brushed_stainless_panel.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brushed_stainless_panel.json"
+    ]
+  },
+  "brushed_stainless_panel_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brushed_stainless_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brushed_stainless_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brushed_stainless_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brushed_stainless_panel_slab.json"
+    ]
+  },
+  "brushed_stainless_panel_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brushed_stainless_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brushed_stainless_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brushed_stainless_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brushed_stainless_panel_stairs.json"
+    ]
+  },
+  "brushed_stainless_panel_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/brushed_stainless_panel_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/brushed_stainless_panel_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/brushed_stainless_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/brushed_stainless_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/brushed_stainless_panel_wall.json"
+    ]
+  },
+  "mirror_stainless_panel": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mirror_stainless_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mirror_stainless_panel.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mirror_stainless_panel.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/mirror_stainless_panel.json"
+    ]
+  },
+  "mirror_stainless_panel_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mirror_stainless_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mirror_stainless_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mirror_stainless_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/mirror_stainless_panel_slab.json"
+    ]
+  },
+  "mirror_stainless_panel_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mirror_stainless_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mirror_stainless_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mirror_stainless_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/mirror_stainless_panel_stairs.json"
+    ]
+  },
+  "mirror_stainless_panel_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mirror_stainless_panel_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mirror_stainless_panel_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mirror_stainless_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mirror_stainless_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/mirror_stainless_panel_wall.json"
+    ]
+  }
+}
