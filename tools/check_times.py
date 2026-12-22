@@ -18,7 +18,7 @@ Exit code 0 except when there is nothing to report, --run lacks the build it nee
 Checks are compared by CPU seconds: they run side by side, so a check's own wall time also counts waiting for the others.
 A run is not comparable when a check failed (a failed generator is rerun, which costs time) or when it had to fill the
 caches in build/ (javap output, generator order), as in a fresh clone or after a jar changed: run it again. A build or game
-running at the same time slows a run down too, which nothing here can see: confirm a `slower` with --run on an idle machine. Baselines are kept per system and core count.
+running at the same time (`precommit.py --check --boot`) slows a run down too, which nothing here can see: confirm a `slower` with --run on an idle machine. Baselines are kept per system and core count.
 Not seen: check_boot.py, check_client.py and Gradle (they print their own seconds; guide/cloud.md has the table).
 """
 import argparse
