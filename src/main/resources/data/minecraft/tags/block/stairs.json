@@ -210,6 +210,18 @@
     "createevenmorerecipes:mortared_bricks_stairs",
     "createevenmorerecipes:mortared_stone_stairs",
     "createevenmorerecipes:riveted_plate_stairs",
-    "createevenmorerecipes:boiler_plate_stairs"
+    "createevenmorerecipes:boiler_plate_stairs",
+    "createevenmorerecipes:stainless_steel_plating_stairs",
+    "createevenmorerecipes:stainless_steel_catwalk_stairs",
+    "createevenmorerecipes:electrical_steel_plating_stairs",
+    "createevenmorerecipes:electrical_steel_catwalk_stairs",
+    "createevenmorerecipes:weathering_steel_plating_stairs",
+    "createevenmorerecipes:weathering_steel_catwalk_stairs",
+    "createevenmorerecipes:armour_steel_plating_stairs",
+    "createevenmorerecipes:armour_steel_catwalk_stairs",
+    "createevenmorerecipes:white_iron_plating_stairs",
+    "createevenmorerecipes:white_iron_catwalk_stairs",
+    "createevenmorerecipes:silal_plating_stairs",
+    "createevenmorerecipes:silal_catwalk_stairs"
   ]
 }

@@ -19,6 +19,11 @@
     "#c:bolts/stainless_steel",
     "#c:bolts/carbon_steel",
     "#c:bolts/fortified_steel",
-    "#c:bolts/cryosteel"
+    "#c:bolts/cryosteel",
+    "#c:bolts/electrical_steel",
+    "#c:bolts/weathering_steel",
+    "#c:bolts/armour_steel",
+    "#c:bolts/white_iron",
+    "#c:bolts/silal"
   ]
 }

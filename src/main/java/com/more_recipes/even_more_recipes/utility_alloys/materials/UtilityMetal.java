@@ -28,7 +28,13 @@ public enum UtilityMetal {
     /** Fortified Steel: a gas-nitrided Steel Ingot (Tempering Bath, Ammonia), the metal between Steel and Titanium; same part set. */
     FORTIFIED_STEEL("fortified_steel", "Fortified Steel", 0xFF3E7A7A, 6.5f, 8.0f, MapColor.WARPED_STEM),
     /** Cryosteel: the main-line metal above Blazesteel (grade 9), made only by the Cryo Forge from a Cryosteel Blend; same part set. */
-    CRYOSTEEL("cryosteel", "Cryosteel", 0xFFA8DCF0, 8.0f, 12.0f, MapColor.ICE);
+    CRYOSTEEL("cryosteel", "Cryosteel", 0xFFA8DCF0, 8.0f, 12.0f, MapColor.ICE),
+    /** Steel Variants: side-grades of Steel and Cast Iron, not steps on the tier ladder (guide {@code steel-variants.md}). */
+    ELECTRICAL_STEEL("electrical_steel", "Electrical Steel", 0xFF6C7FA8, 5.5f, 7.0f, MapColor.COLOR_LIGHT_BLUE),
+    WEATHERING_STEEL("weathering_steel", "Weathering Steel", 0xFFA45A36, 5.5f, 8.0f, MapColor.TERRACOTTA_ORANGE),
+    ARMOUR_STEEL("armour_steel", "Armour Steel", 0xFF56604A, 7.0f, 12.0f, MapColor.TERRACOTTA_GREEN),
+    WHITE_IRON("white_iron", "White Iron", 0xFFC8CCC8, 6.5f, 7.0f, MapColor.QUARTZ),
+    SILAL("silal", "Silal", 0xFF7A5E58, 6.0f, 8.0f, MapColor.TERRACOTTA_BROWN);
 
     public final String id;
     public final String displayName;
