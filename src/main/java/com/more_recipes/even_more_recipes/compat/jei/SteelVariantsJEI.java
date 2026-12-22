@@ -7,6 +7,8 @@ import com.more_recipes.even_more_recipes.steelvariants.AnnealingRecipe;
 import com.more_recipes.even_more_recipes.steelvariants.AcidPicklingRecipe;
 import com.more_recipes.even_more_recipes.steelvariants.CipWashingRecipe;
 import com.more_recipes.even_more_recipes.steelvariants.HygienicMixingRecipe;
+import com.more_recipes.even_more_recipes.steelvariants.Electrical;
+import com.more_recipes.even_more_recipes.steelvariants.MagneticSeparatingRecipe;
 import com.more_recipes.even_more_recipes.steelvariants.PasteurisingRecipe;
 import com.more_recipes.even_more_recipes.steelvariants.SteelVariants;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -34,6 +36,8 @@ final class SteelVariantsJEI {
             SteelVariants.CIP_WASHER.block()::get, "cip_washing"));
         categories.add(GridCategory.create(AcidPicklingRecipe.class, SteelVariants.ACID_PICKLING,
             SteelVariants.PICKLING_BATH.block()::get, "acid_pickling"));
+        categories.add(GridCategory.create(MagneticSeparatingRecipe.class, SteelVariants.MAGNETIC_SEPARATING,
+            SteelVariants.MAGNETIC_SEPARATOR.block()::get, "magnetic_separating"));
     }
 
     static void registerRecipes(IRecipeRegistration registration) {
@@ -42,6 +46,10 @@ final class SteelVariantsJEI {
         registration.addItemStackInfo(SteelVariants.HYGIENIC_MIXER.stack(), Component.translatable(KEY + "hygienic_mixer"));
         registration.addItemStackInfo(SteelVariants.CIP_WASHER.stack(), Component.translatable(KEY + "cip_washer"));
         registration.addItemStackInfo(SteelVariants.PICKLING_BATH.stack(), Component.translatable(KEY + "pickling_bath"));
+        registration.addItemStackInfo(SteelVariants.MAGNETIC_SEPARATOR.stack(), Component.translatable(KEY + "magnetic_separator"));
+        registration.addItemStackInfo(new ItemStack(Electrical.BELT_PULLER.get()), Component.translatable(KEY + "belt_puller"));
+        registration.addItemStackInfo(new ItemStack(Electrical.CRANE.get()), Component.translatable(KEY + "crane"));
+        registration.addItemStackInfo(new ItemStack(Electrical.BILLET_HEATER.get()), Component.translatable(KEY + "billet_heater"));
         registration.addItemStackInfo(SteelVariants.FLUIDS.items().stream().map(i -> new ItemStack(i.get())).toList(),
             Component.translatable(KEY + "stainless_fluids"));
         registration.addItemStackInfo(SteelVariants.SETS.stream().map(s -> new ItemStack(s.casing.get())).toList(),

@@ -91,6 +91,10 @@ public final class MachineUpgrades {
     /** Progress capped at 128 RPM, stress x0.50. */
     public static final DeferredItem<MachineUpgradeItem> PRECISION_GOVERNOR_KIT = governor("precision_governor_kit", 128, 0.50f);
 
+    /** Electrical Steel windings: speed x1.75, stress x0.90, but the machine needs twice its minimum RPM. */
+    public static final DeferredItem<MachineUpgradeItem> MOTOR_COIL = CreateEvenMoreRecipes.ITEMS.registerItem("electrical_steel_motor_coil",
+        props -> new MachineUpgradeItem(props.stacksTo(16), Kind.MOTOR, 1.75f, 0.90f, 0, false, 2f, 0));
+
     private MachineUpgrades() {}
 
     private static DeferredItem<MachineUpgradeItem> servo(String id, float minRpmFactor, float stress) {
@@ -147,6 +151,7 @@ public final class MachineUpgrades {
         items.add(PRECISION_SERVO_KIT.toStack());
         items.add(GOVERNOR_KIT.toStack());
         items.add(PRECISION_GOVERNOR_KIT.toStack());
+        items.add(MOTOR_COIL.toStack());
         return items;
     }
 
