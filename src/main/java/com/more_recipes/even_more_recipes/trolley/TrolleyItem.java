@@ -250,6 +250,7 @@ public class TrolleyItem extends Item {
             if (hasUpgrade(stack, upgrade))
                 tooltip.add(TrolleyUpgrades.describe(upgrade, stack.getOrDefault(Trolleys.PLATE, ""), stack.get(Trolleys.FILTER))
                     .copy().withStyle(ChatFormatting.GREEN));
+        TrolleyCondition.appendTooltip(stack, tooltip);
         RouteData route = Routes.of(stack);
         if (route != null && !route.isEmpty())
             RouteCards.appendRoute(tooltip, route, true);

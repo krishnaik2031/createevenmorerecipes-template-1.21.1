@@ -52,6 +52,8 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
     /** Cargo Detector: the filter on the top face (null for the other kinds). */
     private FilteringBehaviour filtering;
     /** Line Monitor: the last reading of the network (saved and synced for goggles and Display Links). */
+    private int lastWear;
+    private int lastOdometer;
     private int flight;
     private int maxFlight = 1;
     private int rate;
@@ -84,6 +86,15 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
             if (!stack.isEmpty() && (!hasFilter() || filtering.test(stack)))
                 count += stack.getCount();
         return count;
+    }
+
+    /** Wear Detector: how worn the last trolley was, in percent, and its odometer in blocks. */
+    public int lastWear() {
+        return lastWear;
+    }
+
+    public int lastOdometer() {
+        return lastOdometer;
     }
 
     /** Line Monitor: trolleys in flight on the line, its limit and the arrivals during the last minute. */
@@ -175,7 +186,8 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 }
             }
             case BOOSTER -> {
-                float cap = Trolleys.effectiveCap(localCap(), item.stack);
+                float rail = localCap();
+                float cap = Trolleys.conditioned(level, rail, Trolleys.effectiveCap(rail, item.stack), item.stack);
                 if (powered() && item.speed < cap) {
                     item.speed = Math.min(cap, item.speed + Trolleys.BOOST);
                     resend(item);
@@ -241,6 +253,19 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
                 }
             }
             case MONITOR -> {}
+            case WEAR -> {
+                TrolleyCondition condition = TrolleyCondition.of(item.stack);
+                boolean wearing = TrolleyCondition.wearOn(level);
+                passed++;
+                lastWear = condition.wearPercent();
+                lastOdometer = condition.odometer();
+                fillSignal = wearing && condition.wear() > 0 ? Math.max(1, lastWear * 15 / 100) : 0;
+                light(wearing && condition.due());
+                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+                pulseUntil = now + Trolleys.FILL_HOLD;
+                setChanged();
+                sendData();
+            }
             case DETECTOR -> {
                 passed++;
                 lastAddress = TrolleyItem.address(item.stack);
@@ -336,6 +361,8 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         tag.putString("LastAddress", lastAddress);
         tag.putInt("LastItems", lastItems);
         tag.putInt("LastFill", lastFill);
+        tag.putInt("LastWear", lastWear);
+        tag.putInt("LastOdometer", lastOdometer);
         if (kind() == ControlKind.FLUID) {
             tag.putString("LastFluid", lastFluid);
             tag.putInt("LastMb", lastMb);
@@ -354,6 +381,8 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         lastAddress = tag.getString("LastAddress");
         lastItems = tag.getInt("LastItems");
         lastFill = tag.getInt("LastFill");
+        lastWear = tag.getInt("LastWear");
+        lastOdometer = tag.getInt("LastOdometer");
         lastFluid = tag.getString("LastFluid");
         lastMb = tag.getInt("LastMb");
         flight = tag.getInt("Flight");
@@ -375,6 +404,14 @@ public class RailControlBlockEntity extends RailPartBlockEntity implements IHave
         if (kind() == ControlKind.FLUID) {
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.fluid_detector.last",
                 lastMb, lastFluidName())).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
+                passed)).withStyle(ChatFormatting.GRAY));
+        }
+        if (kind() == ControlKind.WEAR) {
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.wear", lastWear))
+                .withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.odometer", lastOdometer))
+                .withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.trolley.control.passed",
                 passed)).withStyle(ChatFormatting.GRAY));
         }
