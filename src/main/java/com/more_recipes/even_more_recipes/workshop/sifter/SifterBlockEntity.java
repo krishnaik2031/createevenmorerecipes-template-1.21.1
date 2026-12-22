@@ -9,6 +9,9 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockE
 import com.more_recipes.even_more_recipes.workshop.sifter.SiftingParams.TagResult;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
+import com.simibubi.create.content.processing.recipe.ProcessingOutput;
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshCoatings;
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshRackBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +25,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -97,13 +101,17 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
     /** The normal results plus the tag results (each rolled, then resolved to one item of its tag; an empty tag gives nothing). */
     @Override
     protected List<ItemStack> rollItemResults(SiftingRecipe recipe) {
-        List<ItemStack> results = new ArrayList<>(super.rollItemResults(recipe));
+        List<ItemStack> results;
+        if (MeshCoatings.has(inputInv.getStackInSlot(MESH_SLOT), MeshCoatings.GILDED)) {
+            List<ProcessingOutput> outputs = recipe.getRollableResults();
+            float factor = MachineBuffs.hasMetalOutput(outputs) ? 1 : MachineBuffs.chanceFactor(this);
+            if (factor > 1)
+                outputs = MachineBuffs.boostChances(outputs, factor);
+            results = new ArrayList<>(recipe.rollResults(MeshCoatings.gild(outputs), level.random));
+        } else
+            results = new ArrayList<>(super.rollItemResults(recipe));
         lastRollHadGold = false;
-        for (TagResult tagResult : recipe.tagResults()) {
-            if (tagResult.chance() < 1 && level.random.nextFloat() >= tagResult.chance())
-                continue;
-            SiftingRecipe.resolveTag(tagResult.tag()).ifPresent(item -> results.add(new ItemStack(item, tagResult.count())));
-        }
+        results.addAll(MeshCoatings.rollTags(recipe, level.random));
         for (ItemStack result : results)
             if (result.is(Items.GOLD_NUGGET))
                 lastRollHadGold = true;
@@ -144,10 +152,12 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
             return;
         if (MachineBuffs.wearDamage(this, 1, level.random) <= 0)
             return; // Maintenance Cutting Fluid
-        boolean[] broke = {false};
-        worn.hurtAndBreak(1, server, null, item -> broke[0] = true);
+        Item kind = worn.getItem();
+        boolean broke = MeshCoatings.wear(worn, server);
+        if (broke)
+            worn = MeshRackBlockEntity.takeSpare(level, worldPosition, kind); // an adjacent Mesh Rack refits it
         inputInv.setStackInSlot(MESH_SLOT, worn);
-        if (broke[0])
+        if (broke)
             machineSound(SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8f, 1f);
     }
 

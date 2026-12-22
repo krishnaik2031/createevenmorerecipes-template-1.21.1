@@ -41,6 +41,14 @@ BLOCKS = [
     ("mirror_stainless_panel_slab", "slab", "mirror_stainless_panel", "createevenmorerecipes:block/steel_variants/mirror_stainless", "Mirror Stainless Panel Slab"),
     ("mirror_stainless_panel_stairs", "stairs", "mirror_stainless_panel", "createevenmorerecipes:block/steel_variants/mirror_stainless", "Mirror Stainless Panel Stairs"),
     ("mirror_stainless_panel_wall", "wall", "mirror_stainless_panel", "createevenmorerecipes:block/steel_variants/mirror_stainless", "Mirror Stainless Panel Wall"),
+    ("corrugated_weathering_facade", "cube", "createevenmorerecipes:weathering_steel_plating", "createevenmorerecipes:block/steel_variants/corrugated_facade", "Corrugated Weathering Facade"),
+    ("corrugated_weathering_facade_slab", "slab", "corrugated_weathering_facade", "createevenmorerecipes:block/steel_variants/corrugated_facade", "Corrugated Weathering Facade Slab"),
+    ("corrugated_weathering_facade_stairs", "stairs", "corrugated_weathering_facade", "createevenmorerecipes:block/steel_variants/corrugated_facade", "Corrugated Weathering Facade Stairs"),
+    ("corrugated_weathering_facade_wall", "wall", "corrugated_weathering_facade", "createevenmorerecipes:block/steel_variants/corrugated_facade", "Corrugated Weathering Facade Wall"),
+    ("riveted_weathering_facade", "cube", "createevenmorerecipes:weathering_steel_plating", "createevenmorerecipes:block/steel_variants/riveted_facade", "Riveted Weathering Facade"),
+    ("riveted_weathering_facade_slab", "slab", "riveted_weathering_facade", "createevenmorerecipes:block/steel_variants/riveted_facade", "Riveted Weathering Facade Slab"),
+    ("riveted_weathering_facade_stairs", "stairs", "riveted_weathering_facade", "createevenmorerecipes:block/steel_variants/riveted_facade", "Riveted Weathering Facade Stairs"),
+    ("riveted_weathering_facade_wall", "wall", "riveted_weathering_facade", "createevenmorerecipes:block/steel_variants/riveted_facade", "Riveted Weathering Facade Wall"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

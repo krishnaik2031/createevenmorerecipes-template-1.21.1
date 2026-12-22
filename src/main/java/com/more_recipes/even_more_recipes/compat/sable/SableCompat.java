@@ -43,6 +43,11 @@ public final class SableCompat {
         return subLevel == null ? local : subLevel.logicalPose().transformPosition(local);
     }
 
+    /** Whether two blocks share a frame: both in the world, or both on the same sub-level (always true without Sable). */
+    public static boolean sameFrame(Level level, BlockPos a, BlockPos b) {
+        return SableCompanion.INSTANCE.getContaining(level, a) == SableCompanion.INSTANCE.getContaining(level, b);
+    }
+
     /** Whether the block at {@code pos} is on a Sable sub-level (always false without Sable). */
     public static boolean onSubLevel(Level level, BlockPos pos) {
         return SableCompanion.INSTANCE.getContaining(level, pos) != null;

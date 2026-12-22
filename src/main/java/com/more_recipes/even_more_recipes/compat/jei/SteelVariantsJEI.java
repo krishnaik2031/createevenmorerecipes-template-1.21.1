@@ -15,6 +15,7 @@ import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import com.more_recipes.even_more_recipes.steelvariants.WeatheringSteel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -54,6 +55,9 @@ final class SteelVariantsJEI {
             Component.translatable(KEY + "stainless_fluids"));
         registration.addItemStackInfo(SteelVariants.SETS.stream().map(s -> new ItemStack(s.casing.get())).toList(),
             Component.translatable(KEY + "casing"));
+        registration.addItemStackInfo(WeatheringSteel.tabItems().subList(0, 24), Component.translatable(KEY + "patina"));
+        registration.addItemStackInfo(new ItemStack(WeatheringSteel.FREIGHT_BUFFER.get()),
+            Component.translatable(KEY + "freight_buffer"));
     }
 
     static void registerCatalysts(IRecipeCatalystRegistration registration) {
