@@ -15,6 +15,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.postal.PostalGauges;
+import com.more_recipes.even_more_recipes.postal.gauge.RecipeCardItem;
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.fluids.DrainOnlyHandler;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
@@ -110,7 +113,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     public static final int FEEDER_ITEMS_PER_TIER = 16;
     private static final ResourceLocation WOOD_ASH_ID =
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "wood_ash");
-    private static final TagKey<Item> CATALYSTS = TagKey.create(Registries.ITEM,
+    static final TagKey<Item> CATALYSTS = TagKey.create(Registries.ITEM,
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "gm_catalysts"));
     private static final ResourceLocation STEAM_ID =
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "steam");
@@ -183,6 +186,13 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     private final List<BlockPos> linkedHatches = new ArrayList<>();
     private final List<BlockPos> kineticPorts = new ArrayList<>();
     private @Nullable GrandMultiblockRecipe lastRecipe;
+
+    /** What the structure makes (a result stack or a fluid stand-in), picked with a Recipe Card or Fluid Marker. */
+    private ItemStack choice = ItemStack.EMPTY;
+    /** The last recipe that ran: what a supply hatch orders for when nothing is chosen. */
+    private @Nullable ResourceLocation supplyRecipe;
+    private final List<BlockPos> supplies = new ArrayList<>();
+    private int supplyWait;
 
     public MultiblockControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, MultiblockDef def) {
         super(type, pos, state);
@@ -460,6 +470,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         boolean foundAsh = false;
         List<BlockPos> foundFeeders = new ArrayList<>();
         List<BlockPos> foundLinks = new ArrayList<>();
+        List<BlockPos> foundSupplies = new ArrayList<>();
         Block laggingBlock = GrandMultiblocks.WALLS.get("lagging_panel").get();
 
         for (BlockPos p : def.shellPositions(worldPosition, facing)) {
@@ -497,6 +508,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                     case ASH_TRAP -> foundAsh = true;
                     case AUTO_FEEDER -> foundFeeders.add(p);
                     case CATALYST -> foundCatalyst = true;
+                    case SUPPLY, FLUID_SUPPLY, MAINTENANCE_BIN, DISPATCH -> foundSupplies.add(p);
                     default -> { }
                 }
                 continue;
@@ -530,6 +542,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         feederCount = feeders.size();
         linkBuses.clear();
         linkBuses.addAll(foundLinks);
+        supplies.clear();
+        supplies.addAll(foundSupplies);
         heatFeeds.clear();
         heatFeeds.addAll(foundHeat);
 
@@ -581,6 +595,10 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                 pullFeeders();
             if (!linkBuses.isEmpty())
                 pushLinks();
+            if (!supplies.isEmpty() && ++supplyWait >= FactorySupply.INTERVAL) {
+                supplyWait = 0;
+                driveSupply();
+            }
         }
         if (dirty) {
             dirty = false;
@@ -717,6 +735,82 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         }
     }
 
+    /** Supply, Fluid Supply, Maintenance Bin and Dispatch hatches: one round of ordering and packing. */
+    private void driveSupply() {
+        GrandMultiblockRecipe target = def.storageOnly ? null : supplyTarget();
+        int runs = Math.max(4, Math.min(def.tier.batchFactor * hatchMultiplier + parallelBonus, 64 + 16 * parallelCount));
+        for (BlockPos pos : supplies) {
+            if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch))
+                continue;
+            hatch.agePending(FactorySupply.INTERVAL);
+            switch (hatch.role) {
+                case SUPPLY -> FactorySupply.orderItems(hatch, inputInv, target, runs);
+                case FLUID_SUPPLY -> FactorySupply.orderFluids(hatch, new FluidTank[]{fluidInA, fluidInB}, target, runs);
+                case MAINTENANCE_BIN -> FactorySupply.orderMaintenance(hatch, maintenanceTank,
+                    catalystBasket ? catalystInv : null);
+                case DISPATCH -> FactorySupply.pack(level, hatch, outputInv);
+                default -> { }
+            }
+        }
+    }
+
+    /** The chosen recipe, the locked one, or the last one that ran. */
+    private @Nullable GrandMultiblockRecipe supplyTarget() {
+        List<GrandMultiblockRecipe> all = recipesFor(level.getRecipeManager(), def.id);
+        ResourceLocation wanted = recipeLockHatch && lockedRecipe != null ? lockedRecipe : supplyRecipe;
+        GrandMultiblockRecipe fallback = null;
+        for (GrandMultiblockRecipe recipe : all) {
+            if (!choice.isEmpty() && !FactorySupply.produces(recipe, choice))
+                continue;
+            if (wanted != null && wanted.equals(RECIPE_IDS.get(recipe)))
+                return recipe;
+            if (fallback == null && !choice.isEmpty())
+                fallback = recipe;
+        }
+        return fallback;
+    }
+
+    /** Recipe Card or Fluid Marker: only run (and supply) recipes that make this. */
+    public void choose(ItemStack held, Player player) {
+        ItemStack picked = held.is(PostalGauges.RECIPE_CARD_ITEM.get()) ? RecipeCardItem.result(held)
+            : FluidStock.of(FluidStock.fluid(held));
+        boolean known = !picked.isEmpty() && recipesFor(level.getRecipeManager(), def.id).stream()
+            .anyMatch(r -> FactorySupply.produces(r, picked));
+        if (!known) {
+            player.displayClientMessage(Component.translatable("createevenmorerecipes.gm.supply.choice_unknown")
+                .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        choice = picked.copyWithCount(1);
+        recheck = true;
+        dirty = true;
+        setChanged();
+        player.displayClientMessage(Component.translatable("createevenmorerecipes.gm.supply.choice_set", choiceName())
+            .withStyle(ChatFormatting.GREEN), true);
+    }
+
+    public void clearChoice() {
+        choice = ItemStack.EMPTY;
+        recheck = true;
+        dirty = true;
+        setChanged();
+    }
+
+    private Component choiceName() {
+        return FluidStock.is(choice) ? FluidStock.fluid(choice).getHoverName() : choice.getHoverName();
+    }
+
+    /** The status of the first supply or dispatch hatch that lacks something, else null (Factory Floor Board). */
+    public @Nullable Component supplyProblem() {
+        for (BlockPos pos : supplies) {
+            if (level != null && level.isLoaded(pos)
+                    && level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch
+                    && hatch.status() == FactorySupply.Status.MISSING)
+                return hatch.statusLine();
+        }
+        return null;
+    }
+
     /** Combined speed factor of Flue Stack, Lagging Panels and the Catalyst Basket, never above {@link #ADDON_SPEED_CAP}. */
     private float addonSpeed() {
         float factor = (def.flueable() ? flue.heat() : 1f)
@@ -774,6 +868,10 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             setRunning(false);
             return;
         }
+
+        ResourceLocation current = RECIPE_IDS.get(lastRecipe);
+        if (current != null)
+            supplyRecipe = current;
 
         heat = readHeat();
         if (!lastRecipe.heatSatisfied(heat)) {
@@ -869,7 +967,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             clearRecipeLock(); // the recipe is gone (data pack reload)
         }
         for (GrandMultiblockRecipe recipe : all) {
-            if (recipe.matches(inputInv, fluidInA.getFluid(), fluidInB.getFluid()))
+            if ((choice.isEmpty() || FactorySupply.produces(recipe, choice))
+                    && recipe.matches(inputInv, fluidInA.getFluid(), fluidInB.getFluid()))
                 return recipe;
         }
         return null;
@@ -1082,6 +1181,10 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             tooltip.add(Component.literal("    Recipe: " + (lockedRecipe == null ? "not locked" : "locked to " + lockedLabel))
                 .withStyle(lockedRecipe == null ? ChatFormatting.GRAY : ChatFormatting.AQUA));
         }
+        if (!choice.isEmpty()) {
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.gm.supply.makes",
+                choiceName()).withStyle(ChatFormatting.AQUA)));
+        }
         if (def.storageOnly) {
             tooltip.add(Component.literal("    Fill: " + storageFillPercent() + "%")
                 .withStyle(ChatFormatting.YELLOW));
@@ -1124,7 +1227,11 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             tag.putString("LockedRecipe", lockedRecipe.toString());
             tag.putString("LockedLabel", lockedLabel);
         }
+        if (!choice.isEmpty())
+            tag.put("Choice", choice.save(registries));
         if (!clientPacket) {
+            if (supplyRecipe != null)
+                tag.putString("SupplyRecipe", supplyRecipe.toString());
             ListTag heatList = new ListTag();
             for (BlockPos p : heatFeeds)
                 heatList.add(NbtUtils.writeBlockPos(p));
@@ -1185,7 +1292,9 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         wasteTank.readFromNBT(registries, tag.getCompound("WasteTank"));
         lockedRecipe = tag.contains("LockedRecipe") ? ResourceLocation.tryParse(tag.getString("LockedRecipe")) : null;
         lockedLabel = lockedRecipe == null ? "" : tag.getString("LockedLabel");
+        choice = tag.contains("Choice") ? ItemStack.parseOptional(registries, tag.getCompound("Choice")) : ItemStack.EMPTY;
         if (!clientPacket) {
+            supplyRecipe = tag.contains("SupplyRecipe") ? ResourceLocation.tryParse(tag.getString("SupplyRecipe")) : null;
             heatFeeds.clear();
             for (Tag t : tag.getList("HeatFeeds", Tag.TAG_COMPOUND))
                 NbtUtils.readBlockPos((CompoundTag) t, "").ifPresent(heatFeeds::add);

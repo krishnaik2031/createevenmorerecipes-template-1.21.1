@@ -27,7 +27,15 @@ public enum HatchRole {
     /** Pulls the ingredients of the structure's recipes out of an adjacent chest, barrel or silo hatch. */
     AUTO_FEEDER("gm_auto_feeder_hatch", "Auto-Feeder Hatch", false, false),
     /** Catches a little Wood Ash from the runs of a heated structure (extract only). */
-    ASH_TRAP("gm_ash_trap", "Ash Trap", false, false);
+    ASH_TRAP("gm_ash_trap", "Ash Trap", false, false),
+    /** Orders the structure's item ingredients from a logistics network. */
+    SUPPLY("gm_supply_hatch", "Supply Hatch", false, false),
+    /** Packs the outputs into addressed packages. */
+    DISPATCH("gm_dispatch_hatch", "Dispatch Hatch", false, false),
+    /** Orders the structure's fluid ingredients from a logistics network. */
+    FLUID_SUPPLY("gm_fluid_supply_hatch", "Fluid Supply Hatch", true, false),
+    /** Orders lubricant and catalyst for the structure. */
+    MAINTENANCE_BIN("gm_maintenance_bin", "Maintenance Supply Bin", true, false);
 
     public final String id;
     public final String displayName;
@@ -44,11 +52,23 @@ public enum HatchRole {
     /** True for the hatches that have a job of their own (they get their own JEI info text). */
     public boolean special() {
         return this == PARALLEL || this == MUFFLER || this == HEAT_INPUT || this == RECIPE_LOCK
-            || this == LINK_BUS || this == ECONOMIZER || this == CATALYST || this == AUTO_FEEDER || this == ASH_TRAP;
+            || this == LINK_BUS || this == ECONOMIZER || this == CATALYST || this == AUTO_FEEDER || this == ASH_TRAP
+            || automated();
+    }
+
+    /** Hatches that order or pack through Create's logistics. */
+    public boolean automated() {
+        return this == DISPATCH || networked();
+    }
+
+    /** Hatches tuned to a logistics network with their item. */
+    public boolean networked() {
+        return this == SUPPLY || this == FLUID_SUPPLY || this == MAINTENANCE_BIN;
     }
 
     public boolean acceptsItems() {
-        return this == ITEM_INPUT || this == ITEM_OUTPUT || this == CATALYST || this == ASH_TRAP;
+        return this == ITEM_INPUT || this == ITEM_OUTPUT || this == CATALYST || this == ASH_TRAP
+            || this == SUPPLY || this == DISPATCH || this == MAINTENANCE_BIN;
     }
 
     public boolean acceptsFluids() {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the instruments and wall panels (Measuring Blocks, chats 1 and 2): textures, models, blockstates, item models, loot,
+"""Generates the instruments and wall panels (Measuring Blocks, chats 1 to 5): textures, models, blockstates, item models, loot,
 recipes, advancements, the mineable tag and lang. Never hand-edit the output; rerun this (from the repo root, needs
 Pillow and Create's jar in the Gradle cache).
 
@@ -126,6 +126,7 @@ def make_art():
 
 AM = "andesite_mechanism"
 PM = "create:precision_mechanism"
+TM = "thermal_mechanism"
 # Basic meters use an Andesite Mechanism, the finer ones a Precision Mechanism. No metal gate: pre-Bronze.
 RECIPES = {
     "tachometer": ["create:speedometer", "create:andesite_casing", AM, "minecraft:glass_pane"],
@@ -153,6 +154,21 @@ RECIPES = {
     "entity_radar": ["create:andesite_casing", PM, "minecraft:compass", "minecraft:redstone"],
     "crop_meter": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:wheat_seeds"],
     "tick_meter": ["create:andesite_casing", PM, "minecraft:clock", "minecraft:comparator"],
+    "day_moon_dial": ["create:andesite_casing", AM, "minecraft:clock", "minecraft:daylight_detector"],
+    "xp_meter": ["create:andesite_casing", PM, "minecraft:glass_pane", "create:experience_nugget"],
+    "apiary_meter": ["create:andesite_casing", AM, "minecraft:glass_pane", "minecraft:honeycomb"],
+    "compressed_entity_radar": ["entity_radar", TM, PM, "minecraft:compass"],
+    "compressed_rangefinder": ["rangefinder", TM, PM, "minecraft:spyglass"],
+    "surveyor_tablet": ["calibration_key", PM, "minecraft:glass_pane", "minecraft:paper"],
+}
+
+# Decor set: id -> (name, ingredient next to Andesite Alloy)
+DECOR = {
+    "dial_face_plate": ("Dial Face Plate", "minecraft:paper"),
+    "control_panel_plate": ("Control Panel Plate", "minecraft:iron_nugget"),
+    "switch_panel_plate": ("Switch Panel Plate", "minecraft:lever"),
+    "lamp_panel_plate": ("Lamp Panel Plate", "minecraft:glowstone_dust"),
+    "gauge_cluster_plate": ("Gauge Cluster Plate", "minecraft:glass_pane"),
 }
 
 
@@ -161,7 +177,8 @@ RECIPES = {
 def panel_face(name):
     img = casing()
     if name in ("peak_hold_dial", "remote_dial", "rate_meter", "idle_monitor", "jam_detector", "light_meter",
-                "altimeter", "rangefinder", "entity_radar", "crop_meter", "tick_meter"):
+                "altimeter", "rangefinder", "entity_radar", "crop_meter", "tick_meter",
+                "day_moon_dial", "xp_meter", "apiary_meter", "compressed_entity_radar", "compressed_rangefinder"):
         return face("dial", PANELS[name])
     if name == "instrument_panel":
         for cx in (0, 8):
@@ -188,6 +205,32 @@ def panel_face(name):
     return img
 
 
+def decor_face(name):
+    img = casing()
+    if name == "dial_face_plate":
+        return face("dial", (0x55, 0x55, 0x55, 255))
+    if name == "control_panel_plate":
+        rect(img, 2, 2, 14, 14, RIM)
+        rect(img, 3, 3, 13, 13, CREAM)
+        for y in (5, 8, 11):
+            rect(img, 4, y, 12, y + 1, INK)
+    elif name == "switch_panel_plate":
+        for x in (2, 7, 12):
+            rect(img, x, 3, x + 2, 13, WINDOW)
+            rect(img, x, 4 if x != 7 else 9, x + 2, 7 if x != 7 else 12, CREAM)
+    elif name == "lamp_panel_plate":
+        for cx, colour in ((4, RED), (12, (0x3A, 0x9A, 0x4A, 255))):
+            for cy in (4, 12):
+                disc(img, cx, cy, 2.8, RIM)
+                disc(img, cx, cy, 1.8, colour)
+    else:
+        for cx, cy in ((4.5, 4.5), (11.5, 4.5), (8, 11.5)):
+            disc(img, cx, cy, 3.6, RIM)
+            disc(img, cx, cy, 2.7, CREAM)
+            disc(img, cx, cy, 0.8, RED)
+    return img
+
+
 def plate_model(face_tex):
     faces = {side: {"texture": "#face" if side == "north" else "#side"} for side in
              ("north", "south", "east", "west", "up", "down")}
@@ -211,6 +254,17 @@ def key_texture():
     return img
 
 
+def tablet_texture():
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    rect(img, 2, 1, 14, 15, (0x7A, 0x58, 0x20, 255))
+    rect(img, 3, 2, 13, 14, (0xD8, 0xA8, 0x40, 255))
+    rect(img, 4, 3, 12, 11, CREAM)
+    for y in (4, 6, 8):
+        rect(img, 5, y, 11, y + 1, INK)
+    disc(img, 8, 12.5, 1.2, RED)
+    return img
+
+
 def make_panel_art():
     g.save_texture("block/measuring/plate", casing())
     g.save_texture("block/measuring/lamp", solid((0xFF, 0xB0, 0x20, 255)))
@@ -219,8 +273,10 @@ def make_panel_art():
         "elements": [part((0, 0, -0.2), (6, 3, -0.05), "lamp")]})
     g.save_texture("item/calibration_key", key_texture())
     g.flat_item("calibration_key")
-    for name in PANELS:
-        g.save_texture("block/measuring/" + name, panel_face(name))
+    g.save_texture("item/surveyor_tablet", tablet_texture())
+    g.flat_item("surveyor_tablet")
+    for name in [*PANELS, *DECOR]:
+        g.save_texture("block/measuring/" + name, decor_face(name) if name in DECOR else panel_face(name))
         g.write_model("block/measuring/" + name, plate_model(T + name))
         model = T + name
         g.write_json(g.ASSETS / ("blockstates/%s.json" % name), {"variants": {
@@ -245,6 +301,11 @@ PANELS = {
     "entity_radar": (0xB4, 0x2A, 0x20, 255),
     "crop_meter": (0x3A, 0x9A, 0x4A, 255),
     "tick_meter": (0x55, 0x55, 0x55, 255),
+    "day_moon_dial": (0x2F, 0x4A, 0x9A, 255),
+    "xp_meter": (0x7A, 0xC8, 0x30, 255),
+    "apiary_meter": (0xE0, 0x9A, 0x10, 255),
+    "compressed_entity_radar": (0x60, 0x10, 0x10, 255),
+    "compressed_rangefinder": (0x46, 0x1A, 0x60, 255),
 }
 
 # Flow gates (chat 3): id -> accent colour
@@ -281,6 +342,10 @@ def make_gate_art():
 
 def make_data():
     g.shapeless("crafting/measuring/calibration_key", RECIPES["calibration_key"], "calibration_key")
+    g.shapeless("crafting/measuring/surveyor_tablet", RECIPES["surveyor_tablet"], "surveyor_tablet")
+    for name, (_, extra) in DECOR.items():
+        g.loot(name)
+        g.shapeless("crafting/measuring/" + name, ["create:andesite_alloy", "create:andesite_alloy", extra], name, 4)
     for name in [*INSTRUMENTS, *PANELS, *GATES]:
         g.loot(name)
         g.shapeless("crafting/measuring/" + name, RECIPES[name], name, 2 if name == "big_digit_display" else 1)
@@ -295,7 +360,7 @@ def make_data():
                 "condition": "minecraft:any_of",
                 "terms": [{"condition": "minecraft:block_state_property", "block": g.ref(name)}]}]}}},
             "requirements": [["got_it"]]})
-    g.tag("minecraft:block/mineable/pickaxe", [*INSTRUMENTS, *PANELS, *GATES])
+    g.tag("minecraft:block/mineable/pickaxe", [*INSTRUMENTS, *PANELS, *GATES, *DECOR])
 
 
 NAMES = {
@@ -345,6 +410,16 @@ NAMES = {
                    "Its lamp lights and it gives a _redstone signal_."),
     "tick_meter": ("Server Tick Meter", "_Milliseconds per tick_ of the server.", "Above 50 ms",
                    "The server is _lagging_: lamp and redstone signal."),
+    "day_moon_dial": ("Day and Moon Dial", "_Time of day_, day count and moon.", "At night",
+                      "Its lamp lights and it gives a _redstone signal_."),
+    "xp_meter": ("XP Meter", "The _experience level_ of the nearest player.", "At level 30",
+                 "Its lamp lights and it gives a _redstone signal_."),
+    "apiary_meter": ("Apiary Meter", "_Honey and bees_ of the hive behind it.", "Honey ready",
+                     "Its lamp lights and it gives a _redstone signal_."),
+    "compressed_entity_radar": ("Compressed Entity Radar", "An Entity Radar with a _much longer reach_.",
+                                "Empty-hand clicking it", "Picks what it counts; sneaking steps 32, 48 or 64 blocks."),
+    "compressed_rangefinder": ("Compressed Rangefinder", "A Rangefinder that sees _256 blocks_.", "Looking across a gap",
+                               "The comparator spans the whole range."),
 }
 
 ADVANCEMENTS = {
@@ -371,6 +446,11 @@ ADVANCEMENTS = {
     "entity_radar": ("Who Goes There", "Place an Entity Radar"),
     "crop_meter": ("Harvest Time?", "Place a Crop Meter"),
     "tick_meter": ("Watching the Clock", "Place a Server Tick Meter"),
+    "day_moon_dial": ("Moonlighting", "Place a Day and Moon Dial"),
+    "xp_meter": ("Feeling Experienced", "Place an XP Meter"),
+    "apiary_meter": ("Busy Bees", "Place an Apiary Meter"),
+    "compressed_entity_radar": ("Early Warning", "Place a Compressed Entity Radar"),
+    "compressed_rangefinder": ("As Far as the Eye", "Place a Compressed Rangefinder"),
 }
 
 JEI = {
@@ -439,6 +519,18 @@ JEI = {
     "tick_meter": "Shows the server's average milliseconds per tick. At 50 and below the server keeps its 20 ticks a "
                   "second; above that the lamp lights and it gives a redstone signal. A comparator reads 0 to 15 for 0 "
                   "to 50 ms.",
+    "day_moon_dial": "Shows the time of day on a 24 hour dial, to ten minutes, with the day count below. At night its "
+                     "lamp lights and it gives a redstone signal. A comparator reads the moon phase, 1 (full) to 8.",
+    "xp_meter": "Shows the experience level of the nearest player within 8 blocks, with the progress to the next level "
+                "on the dial. From level 30 it gives a redstone signal. A comparator reads the level, up to 15.",
+    "apiary_meter": "Hang it on a beehive or bee nest: it shows the honey level (0 to 5) and the bees inside. When the "
+                    "honey is ready it gives a redstone signal. A comparator reads the honey, 15 when full.",
+    "compressed_entity_radar": "An Entity Radar with a radius of 32, 48 or 64 blocks.",
+    "compressed_rangefinder": "A Rangefinder that reaches 256 blocks of loaded chunks. A comparator spreads that range "
+                              "over 1 to 15.",
+    "surveyor_tablet": "Click up to 8 instruments, gauges or blocks with a redstone output to remember them (click again "
+                       "to remove). Use it in the air to list every reading; sneak-use in the air to forget them all. "
+                       "It reads loaded chunks in the same dimension.",
 }
 
 TEXT = {
@@ -472,7 +564,16 @@ PANEL_TEXT = {
     "sea": "Above sea level: %1$s", "range": "Clear ahead: %1$s blocks", "range_none": "Nothing within %1$s blocks",
     "radar.monsters": "Monsters: %1$s", "radar.players": "Players: %1$s", "radar.animals": "Animals: %1$s",
     "radar_radius": "Radius: %1$s", "no_crops": "No crops in front", "ripeness": "Ripeness: %1$s%%",
-    "ripe_count": "Ripe: %1$s of %2$s", "mspt": "Tick: %1$s ms", "tps": "TPS: %1$s",
+    "ripe_count": "Ripe: %1$s of %2$s",
+    "clock": "Time: %1$s", "day": "Day %1$s", "moon.0": "Full moon", "moon.1": "Waning gibbous",
+    "moon.2": "Last quarter", "moon.3": "Waning crescent", "moon.4": "New moon", "moon.5": "Waxing crescent",
+    "moon.6": "First quarter", "moon.7": "Waxing gibbous", "xp_level": "Level: %1$s",
+    "xp_progress": "To next level: %1$s%%", "xp_nobody": "No player within %1$s blocks",
+    "honey": "Honey: %1$s of %2$s", "bees": "Bees inside: %1$s", "no_hive": "No hive behind it",
+    "tablet.added": "Added %1$s (%2$s of %3$s)", "tablet.removed": "Removed %1$s (%2$s of %3$s)",
+    "tablet.full": "The tablet holds %1$s sources", "tablet.empty": "Click a source to add it first",
+    "tablet.cleared": "Forgot all sources", "tablet.holding": "Sources: %1$s of %2$s", "tablet.offline": "Offline",
+    "tablet.line": "%1$s (%2$s %3$s %4$s): %5$s", "mspt": "Tick: %1$s ms", "tps": "TPS: %1$s",
 }
 
 
@@ -486,6 +587,10 @@ def make_lang():
         entries["advancements.createevenmorerecipes.kinetic.%s.description" % name] = ADVANCEMENTS[name][1]
         entries["createevenmorerecipes.jei.info.measuring." + name] = JEI[name]
     entries["item.createevenmorerecipes.calibration_key"] = "Calibration Key"
+    entries["item.createevenmorerecipes.surveyor_tablet"] = "Surveyor's Tablet"
+    entries["createevenmorerecipes.jei.info.measuring.surveyor_tablet"] = JEI["surveyor_tablet"]
+    for name, (title, _) in DECOR.items():
+        entries["block.createevenmorerecipes." + name] = title
     entries["createevenmorerecipes.jei.info.measuring.calibration_key"] = JEI["calibration_key"]
     for key, text in PANEL_TEXT.items():
         entries["createevenmorerecipes.panel." + key] = text
