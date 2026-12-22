@@ -48,6 +48,9 @@ public final class FluidOilScenes {
         helper.forComponents(id("blowout_preventer"), id("production_choke"), id("well_logger"), id("well_casing"),
                 id("perforating_gun"), id("capping_stack"), id("rotary_table"))
             .addStoryBoard("fluids/well_control", FluidOilScenes::wellControl, FLUIDS);
+        helper.forComponents(id("three_phase_separator"), id("compressed_three_phase_separator"), id("produced_water_treater"),
+                id("compressed_produced_water_treater"), id("injection_well"), id("gas_lift_valve"))
+            .addStoryBoard("fluids/well_recovery", FluidOilScenes::wellRecovery, FLUIDS);
     }
 
     public static void oilDeposits(SceneBuilder builder, SceneBuildingUtil util) {
@@ -211,6 +214,57 @@ public final class FluidOilScenes {
             .pointAt(util.vector().topOf(chokePos))
             .text("A Production Choke instead of a Pumpjack lets the deep oil flow up without power while the pressure lasts. After that, fit a Pumpjack for the rest.");
         scene.idle(160);
+        scene.markAsFinished();
+    }
+
+    public static void wellRecovery(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluids/well_recovery", "Separating the Stream and Reviving a Well");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(.7f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos valvePos = util.grid().at(2, 1, 3);
+        BlockPos separatorPos = util.grid().at(5, 1, 3);
+        BlockPos treaterPos = util.grid().at(7, 1, 3);
+        BlockPos injectionPos = util.grid().at(3, 1, 6);
+
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 3, 3, 3, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(4, 1, 3, 5, 2, 3), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(separatorPos))
+            .text("A drilled well brings up Live Crude. A Three-Phase Separator splits it into Crude Oil, Petroleum Gas and Produced Water.");
+        scene.idle(140);
+        scene.world().showSection(util.select().fromTo(6, 1, 3, 7, 2, 3), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(treaterPos))
+            .text("The Produced Water Treater makes Injection Water with fresh water, or Brine over heat.");
+        scene.idle(130);
+        scene.world().showSection(util.select().fromTo(3, 1, 6, 3, 2, 6), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(160)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().topOf(injectionPos))
+            .text("Once a deposit is drained, an Injection Well puts up to 30% of it back, once, with Injection Water, Carbon Dioxide or Steam on heavy oil.");
+        scene.idle(170);
+        scene.world().showSection(util.select().position(valvePos), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(120)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(valvePos))
+            .text("A Gas Lift Valve beside the Wellhead burns Petroleum Gas to pump 1.35 times faster.");
+        scene.idle(130);
         scene.markAsFinished();
     }
 

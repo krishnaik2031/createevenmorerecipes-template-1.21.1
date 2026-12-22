@@ -43,3 +43,22 @@ The state of a well is in the chunk's `DeepReservoir` (`drilled`, `cased`, `perf
 - **Well Logger**: beside the Wellhead; goggles, Display Source `well_logger`, comparator = share left of the reservoir in use.
 
 Assets, recipes, lang, advancements: `python3 tools/fluids/gen_well_control.py`; Ponder `well_control`.
+
+## Chat 3: well stream and recovery (`fluids/recovery/`)
+
+- **Live Crude**: a drilled well's Pumpjack brings up Live Crude (Sour Live Crude from a sour deposit) and the Production
+  Choke always does; heavy deposits still give Heavy Crude, undrilled wells are unchanged.
+- **Three-Phase Separator / Compressed** (8 / 64 SU/RPM, `ChemRecipe.Kind.THREE_PHASE_SEPARATING`): 1000 mB Live Crude to 850
+  crude + 200 gas (Petroleum or Sour) + 250 Produced Water.
+- **Produced Water Treater / Compressed** (`Kind.WATER_TREATING`): 500 Produced Water + 500 water to 1000 Injection Water + 25
+  crude; heated Produced Water alone 1000 to 400 Brine + 50 crude.
+- **Injection Well** (8 SU/RPM, at least 32 RPM, 200 mB/s at 64 RPM, any drilled chunk): puts oil back into a drained deposit
+  (or a drained perforated deep reservoir) up to `OilRecovery.SHARE` = 30% of capacity, once per chunk (attachment
+  `oil_recovery`, one counter for shallow and one for deep). Oil per mB: water 0.5 (heavy 0.25), CO2 and steam 1. Steam is for
+  heavy deposits only; while oil is left it warms the chunk for 40 ticks, and the Pumpjack's heavy factor is then 1.2, not 0.7.
+- **Gas Lift Valve** (beside the Wellhead, 4000 mB Petroleum Gas): pumping x1.35 (inside `COMBINED_CAP` 3.5 for the Pumpjack),
+  0.1 mB gas per mB of oil; a choked well flows down to 0.5 bar per metre.
+- Neither twin has a Supercompressed version yet (`check_supercompressed.py`).
+
+Assets, recipes, lang, advancements: `python3 tools/fluids/gen_recovery.py`; fluid textures: `gen_fluid_textures.py`; Ponder
+`well_recovery`.
