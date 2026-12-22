@@ -317,94 +317,114 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/ribbed_white_iron_panel_wall.json"
     ]
   },
-  "tailings_bricks": {
+  "silal_stovework": {
     "shape": "cube",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tailings_bricks.png",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_stovework.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_stovework.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_stovework.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_stovework.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_stovework.json"
     ]
   },
-  "tailings_bricks_slab": {
+  "silal_stovework_slab": {
     "shape": "slab",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_slab_top.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_slab_double.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks_slab.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks_slab.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks_slab.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_stovework_slab.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_stovework_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_stovework_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_stovework_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_stovework_slab.json"
     ]
   },
-  "tailings_bricks_stairs": {
+  "silal_stovework_stairs": {
     "shape": "stairs",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_stairs_inner.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_stairs_outer.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks_stairs.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_stovework_stairs.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_stovework_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_stovework_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_stovework_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_stovework_stairs.json"
     ]
   },
-  "tailings_bricks_wall": {
+  "silal_stovework_wall": {
     "shape": "wall",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_post.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_side.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_side_tall.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_bricks_wall_inventory.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_bricks_wall.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_bricks_wall.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_bricks_wall.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_bricks_wall.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_stovework_wall.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_stovework_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_stovework_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_stovework_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_stovework_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_stovework_wall.json"
     ]
   },
-  "tailings_concrete": {
+  "silal_grille_panel": {
     "shape": "cube",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tailings_concrete.png",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_concrete.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_concrete.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_concrete.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_concrete.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_grille_panel.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_grille_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_grille_panel.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_grille_panel.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_grille_panel.json"
     ]
   },
-  "tailings_concrete_slab": {
+  "silal_grille_panel_slab": {
     "shape": "slab",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_slab_top.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_slab_double.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_concrete_slab.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_concrete_slab.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_concrete_slab.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_concrete_slab.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_grille_panel_slab.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_grille_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_grille_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_grille_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_grille_panel_slab.json"
     ]
   },
-  "tailings_concrete_stairs": {
+  "silal_grille_panel_stairs": {
     "shape": "stairs",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_stairs_inner.json",
-      "src/main/resources/assets/createevenmorerecipes/models/block/tailings_concrete_stairs_outer.json",
-      "src/main/resources/assets/createevenmorerecipes/blockstates/tailings_concrete_stairs.json",
-      "src/main/resources/assets/createevenmorerecipes/models/item/tailings_concrete_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tailings_concrete_stairs.json",
-      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tailings_concrete_stairs.json"
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_grille_panel_stairs.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_grille_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_grille_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_grille_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_grille_panel_stairs.json"
+    ]
+  },
+  "silal_grille_panel_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/silal_grille_panel_wall.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/silal_grille_panel_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/silal_grille_panel_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/silal_grille_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_grille_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_grille_panel_wall.json"
     ]
   }
 }

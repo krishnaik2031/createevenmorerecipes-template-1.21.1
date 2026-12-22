@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.compat.jei;
 
+import com.more_recipes.even_more_recipes.steelvariants.Silal;
 import com.more_recipes.even_more_recipes.steelvariants.ShotBlastingRecipe;
 import com.more_recipes.even_more_recipes.steelvariants.WhiteIron;
 import java.util.List;
@@ -67,6 +68,16 @@ final class SteelVariantsJEI {
         registration.addItemStackInfo(WeatheringSteel.tabItems().subList(0, 24), Component.translatable(KEY + "patina"));
         registration.addItemStackInfo(new ItemStack(WeatheringSteel.FREIGHT_BUFFER.get()),
             Component.translatable(KEY + "freight_buffer"));
+        silalInfo(registration);
+    }
+
+    private static void silalInfo(IRecipeRegistration registration) {
+        registration.addItemStackInfo(List.of(new ItemStack(Silal.FORGE_HEARTH.get()),
+            new ItemStack(Silal.COMPRESSED_FORGE_HEARTH.get())), Component.translatable(KEY + "forge_hearth"));
+        registration.addItemStackInfo(List.of(new ItemStack(Silal.EMBER_OVEN.get()), Silal.HEAT_BRICK.toStack(),
+            Silal.GLOWING_BRICK.toStack(), Silal.WHITE_HOT_BRICK.toStack(), new ItemStack(Silal.HEAT_GRATE.get())),
+            Component.translatable(KEY + "heat_bricks"));
+        registration.addItemStackInfo(new ItemStack(Silal.CONVEYOR.get()), Component.translatable(KEY + "hot_item_conveyor"));
     }
 
     static void registerCatalysts(IRecipeCatalystRegistration registration) {
