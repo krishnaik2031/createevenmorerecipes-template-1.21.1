@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.workshop.meshes;
 
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import net.minecraft.core.Direction;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -72,6 +75,24 @@ public class MeshLoomBlockEntity extends WorkshopMachineBlockEntity<MeshWorkReci
         return ItemStack.EMPTY;
     }
 
+    /** A lit Blaze Burner beside the loom (tempering needs it). */
+    private boolean heated;
+
+    @Override
+    public void lazyTick() {
+        super.lazyTick();
+        if (level == null || level.isClientSide)
+            return;
+        boolean now = false;
+        for (Direction side : Direction.Plane.HORIZONTAL)
+            now |= BlazeBurnerBlock.getHeatLevelOf(level.getBlockState(worldPosition.relative(side))).isAtLeast(HeatLevel.FADING);
+        if (now != heated) {
+            heated = now;
+            // Look for a recipe again: the inputs did not change, but what they can do has.
+            inputInv.setStackInSlot(0, inputInv.getStackInSlot(0));
+        }
+    }
+
     @Override
     protected boolean matches(MeshWorkRecipe recipe) {
         if (!super.matches(recipe))
@@ -84,6 +105,7 @@ public class MeshLoomBlockEntity extends WorkshopMachineBlockEntity<MeshWorkReci
             case REPAIR -> mesh.isDamaged();
             case WAX -> !MeshCoatings.has(mesh, MeshCoatings.WAXED);
             case GILD -> !MeshCoatings.has(mesh, MeshCoatings.GILDED);
+            case TEMPER -> !MeshCoatings.isTempered(mesh) && heated;
             default -> false;
         };
     }
@@ -99,6 +121,7 @@ public class MeshLoomBlockEntity extends WorkshopMachineBlockEntity<MeshWorkReci
                 mesh.getDamageValue() - (int) Math.ceil(mesh.getMaxDamage() * REPAIR_SHARE)));
             case WAX -> mesh.set(MeshCoatings.COATING.get(), MeshCoatings.WAXED);
             case GILD -> mesh.set(MeshCoatings.COATING.get(), MeshCoatings.GILDED);
+            case TEMPER -> MeshCoatings.temper(mesh);
             default -> { }
         }
         return List.of(mesh);

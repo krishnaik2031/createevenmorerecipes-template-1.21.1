@@ -26,6 +26,8 @@ public class MeshItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+        if (MeshCoatings.isTempered(stack))
+            lines.add(Component.translatable("createevenmorerecipes.mesh_coating.tempered").withStyle(ChatFormatting.RED));
         String coating = stack.get(MeshCoatings.COATING.get());
         if (coating != null)
             lines.add(Component.translatable("createevenmorerecipes.mesh_coating." + coating).withStyle(ChatFormatting.GOLD));

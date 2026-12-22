@@ -1,7 +1,7 @@
 # Sifting Industry update
 
 <!-- tldr -->
-**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve).
+**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm.
 - **Ladder** (`MESHES` in `tools/workshop/gen_sifter_recipes.py`): string, netting, iron, bronze, cast_iron, steel, titanium, blazesteel, cryosteel.
 - **Side-grades** (`SPECIALTY`, same file): coarse, fine, magnetic, silk. Not rungs: each reads one ladder column and keeps part of it.
 - **Rules**: nuggets only, at most 4 per item (veridium gravel, washed, on Cryosteel is exactly 4.0); lava hot wash only on `LAVA_MESHES`.
@@ -38,3 +38,15 @@ Package `workshop/meshes/` (holder `MeshUpkeep`, client `client/MeshUpkeepClient
 - **Mesh Rack** (`mesh_rack`, 6 hooks, item handler on every side, comparator). A Sifter whose mesh breaks takes the same item from a rack on any of its 6 faces (`MeshRackBlockEntity.takeSpare`).
 - **Hand Sieve** (`hand_sieve`, pre-Bronze, planks, sticks, string): mesh tag `hand_sieve_meshes` (string, netting, iron, coarse, fine), 6 empty-hand clicks per item, dry `sifting` recipes only, drops pop out above, mesh wear and coatings apply. No item handler.
 - Not seen in a client.
+
+## Mesh upkeep 2 (chat 3)
+
+Same package and generator as chat 2 (the generator also draws the five item icons).
+
+- **Mesh Patch Kit** / **Reinforced** (`MeshPatchKitItem`): 256 / 1536 uses back (`PATCH_USES`, a fixed amount, so weak on high meshes). Kit in one hand with the worn mesh in the other, or click a Sifter. Netting x2 + Honeycomb -> 2; reinforced: kit + 2 Steel Wire + gated Steel Plate.
+- **Mesh Frame** (`mesh_frame`, component `frame_of` = "steel" etc.): a mesh broken in a Sifter (output slots, else dropped) or Hand Sieve leaves one. `mesh_weaving/reframe_*`: frame (a `neoforge:components` ingredient) + half the wires (rounded up) + any other middle part. Enchantments and coatings are lost. Hidden from creative tabs.
+- **Tempering**: `mesh_weaving/temper_*` (mesh + 2 Blaze Powder) only with a lit Blaze Burner on a side of the Loom (checked in `lazyTick`). Sets `max_damage` x1.5 and component `mesh_tempered`; once, beside any coating.
+- **Attachments**: `mesh_oiler` (stress x1.05) and `auto_mender` (x1.15), `MachineUpgradeItem` kinds `OILER` / `MENDER`: Sifters only, one of each, outside the normal upgrade capacity. Oiler: while lubricated, wear is skipped with chance `speed - 0.85`, max 0.75 (Grease 30%, Plant 40%, Gear Grease 50%, Gear Oil 65%, Synthetic+ 75%). Mender: input slot 2 (`WIRE_SLOT`, takes mesh repair parts only while fitted) repairs 25% once 25% is gone. Thermal gated crafting.
+- **Wear alarm**: the Sifter's comparator is mesh wear 0-14, 15 = no mesh (a Signal Tuning Crystal overrides it); the `workshop_machine` display source adds the mesh's % left, "WORN" at 10% or less.
+- Advancements `workshop/{mesh_patch_kit,mesh_frame,tempered_mesh,mesh_attachment}`; JEI info on each item and on the Sifters.
+- Server logic checked once by a temporary game test (mend, comparator, temper, frame ingredient). Not seen in a client; breaking to frame and the Loom's heat check were not tested.

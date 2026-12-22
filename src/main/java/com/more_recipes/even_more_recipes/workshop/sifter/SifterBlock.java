@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.workshop.sifter;
 
+import com.more_recipes.even_more_recipes.workshop.meshes.MeshPatchKitItem;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 
@@ -46,6 +47,11 @@ public class SifterBlock extends WorkshopMachineBlock<SifterBlockEntity> {
                 return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
             if (!level.isClientSide)
                 sifter.giveMeshTo(player);
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (stack.getItem() instanceof MeshPatchKitItem kit) {
+            if (!level.isClientSide)
+                sifter.patch(player, stack, kit);
             return ItemInteractionResult.SUCCESS;
         }
         if (!sifter.accepts(stack)) {
