@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.travel.client;
 
+import com.more_recipes.even_more_recipes.travel.walk.Walks;
 import com.more_recipes.even_more_recipes.travel.Travel;
 
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
@@ -27,6 +28,7 @@ public final class TravelClient {
             event.registerBlockEntityRenderer(Ziplines.ANCHOR_BE.get(), CableAnchorRenderer::new);
             event.registerBlockEntityRenderer(Ziplines.WINCH_BE.get(), ShaftRenderer::new);
             event.registerEntityRenderer(Launchers.RIDE.get(), NoopRenderer::new);
+            event.registerEntityRenderer(Walks.TUBE_RIDE.get(), NoopRenderer::new);
             event.registerBlockEntityRenderer(Launchers.CANNON_BE.get(), ShaftRenderer::new);
             event.registerBlockEntityRenderer(Launchers.VENT_BE.get(), ShaftRenderer::new);
             event.registerEntityRenderer(Ropeways.CAR.get(), RopewayCarRenderer::new);
