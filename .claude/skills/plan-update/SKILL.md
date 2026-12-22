@@ -1,16 +1,16 @@
 ---
 name: plan-update
-description: Plan a new update for this mod - brainstorm extras, aim for 15 features, split into sequential 5-6 feature chats with model and effort per chat, and save the plan to memory. Use when the user types /plan-update, or asks to plan, brainstorm or scope a new update or system (not for bug fixes or one-line edits).
+description: Plan a new update for this mod - brainstorm extras, aim for 15 features, split into sequential 5-6 feature chats with model and effort per chat, and save the plan to guide/plans. Use when the user types /plan-update, or asks to plan, brainstorm or scope a new update or system (not for bug fixes or one-line edits).
 ---
 
-Plan only; build nothing. Planning stays on Sonnet (Opus only for a large cross-system update). Output: a plan the user approves and a plan memory file the later chats can follow.
+Plan only; build nothing. Planning stays on Sonnet (Opus only for a large cross-system update). Output: a plan the user approves and a plan file in `guide/plans/` the later chats can follow (in git, so local and cloud sessions both see it).
 
 Argument: the idea in a few words (e.g. `pneumatic logistics`). No argument: ask what the update is.
 
 ## 1. Orient (batch in one message)
 
 - `python3 tools/ctx.py <names from the idea> --head <closest guide>`; `python3 tools/guide_find.py <term>` for neighbouring systems so nothing already built is redone.
-- Read `MEMORY.md` (index): is another plan running in parallel (e.g. Bits & Bobs next to Logistics II)? Note shared generator scripts, tag files, lang blocks and the version-number race; parallel is only OK when they share none.
+- `python3 tools/plan_section.py` (lists the plans): is another plan running in parallel (e.g. Bits & Bobs next to Logistics II)? Note shared generator scripts, tag files, lang blocks and the version-number race; parallel is only OK when they share none.
 - Read `guide/rules.md` headings that apply (gates, no infinite metal, pre-Bronze, gated tags, Sable) and `guide/workflow.md` (split and subagent rules), `guide/model-choice.md` (model + effort table). For every new processing recipe choose a machine and input nobody takes yet (`guide/rules.md` "One input, one recipe per machine": Create's own recipes count, e.g. Charcoal milling is Black Dye); several outputs from one input need a filter-slot machine (`FILTER_TYPES` in `tools/check_recipe_conflicts.py`).
 
 ## 2. Brainstorm
@@ -28,4 +28,4 @@ If a design choice is genuinely the user's (headline feature, single vs multipla
 
 ## 4. Present, then save
 
-Show a table: chat, features (numbered across the whole plan), model + effort, gate/recipe notes. Wait for the user's changes. When agreed, write `memory/<name>-plan.md` in the same format as `logistics-2-plan.md` (frontmatter `type: project` plus `chat_topic: <TwoWordTopicInPascalCase>`, the exact topic used to name this planning chat, e.g. `FluidExpansion`; date; **User decisions**; **Features and chats** with one numbered line per chat (`1. ...`, `DONE` added when merged: `tools/plan_section.py` reads this list); **Extras to fold in per chat**; **Why**) and add one `MEMORY.md` line (`status, next chat + model`). Re-read `MEMORY.md` right before editing it (concurrent sessions). Finish by telling the user to run `/chat <name>` in a new chat.
+Show a table: chat, features (numbered across the whole plan), model + effort, gate/recipe notes. Wait for the user's changes. When agreed, write `guide/plans/<name>-plan.md` in the same format as `guide/plans/archive/logistics-2-plan.md` (frontmatter `type: project` plus `chat_topic: <TwoWordTopicInPascalCase>`, the exact topic used to name this planning chat, e.g. `FluidExpansion`; date; **User decisions**; **Features and chats** with one numbered line per chat (`1. ...`, `DONE` added when merged: `tools/plan_section.py` reads this list); **Extras to fold in per chat**; **Why**). The repo is public: no personal details or local paths. Commit it in a worktree (cloud session: the session branch) and `/finish` it, so later chats can see it. Finish by telling the user to run `/chat <name>` in a new chat.

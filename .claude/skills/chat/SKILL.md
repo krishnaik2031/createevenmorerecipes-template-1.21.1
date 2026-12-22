@@ -1,19 +1,23 @@
 ---
 name: chat
-description: Start the next chat of a saved update plan in this repo - read the plan memory, orient, create the worktree and begin building. Use when the user types /chat (optionally with a plan name and chat number) or asks to continue or start the next chat of a plan.
+description: Start the next chat of a saved update plan in this repo - read the plan in guide/plans, orient, create the worktree and begin building. Use when the user types /chat (optionally with a plan name and chat number) or asks to continue or start the next chat of a plan.
 ---
 
-Argument: `<plan> [N]` (e.g. `logistics-2 5`). No plan: take the one in `MEMORY.md` with a "next" chat; if several, ask. No N: the first chat not marked DONE.
+Argument: `<plan> [N]` (e.g. `logistics-2 5`). No plan: `python3 tools/plan_section.py` lists them; take the one in `guide/plans/` with a chat not marked DONE; if several, ask. No N: the first chat not marked DONE.
 
 ## 1. Orient (batch in one message)
 
-- `python3 tools/plan_section.py <plan> [N]` (never `cat` or Read the whole plan or as-built file; add `--built M ...` for the as-built notes of the chats this one builds on) and the plan's `MEMORY.md` line: the chat's features, the user decisions, the VERIFY items, the model + effort suggested. Rename this chat `<chat_topic>Execute` using the plan memory's `chat_topic` frontmatter field (never derive it from the plan file name); if the field is missing, ask the user and add it.
+- First get the latest `main` (other machines and cloud sessions merge too): local `git pull --no-rebase fork main` on a clean main checkout; cloud `git fetch origin main && git merge origin/main`.
+
+- `python3 tools/plan_section.py <plan> [N]` (never `cat` or Read the whole plan or as-built file; add `--built M ...` for the as-built notes of the chats this one builds on) : the chat's features, the user decisions, the VERIFY items, the model + effort suggested. Rename this chat `<chat_topic>Execute` (skip if the rename tool is not available) using the plan file's `chat_topic` frontmatter field (never derive it from the plan file name); if the field is missing, ask the user and add it.
 - `git log --oneline -n 8; git status --short | head; git worktree list; grep -n '^mod_version' gradle.properties`. All earlier chats of the plan must be merged into `main`; if not, stop and say which one is missing. If you are already in the chat's worktree or branch, do not create another.
 - Never `cat` a whole guide or Java file (a guide is 4k+ tokens): `guide_section.py` for guide sections, `java_outline.py` plus a line range for Java.
 - `python3 tools/ctx.py <block / system names of this chat> --head <guide>` and `guide_section.py` for the sections it needs; the system's guide `guide/systems/<name>.md` holds what earlier chats built (reuse their base classes, generators and patterns; do not redo them).
 - Model: if the plan suggests a different model or effort than this session runs, say so in one line and let the user switch (you cannot); do not stall on it.
 
 ## 2. Set up
+
+- Cloud session (`CLAUDE_CODE_REMOTE=true`): no worktree, stay on the session branch (`guide/cloud.md`).
 
 - A larger multi-file chat gets a worktree (tell the user): `git worktree add -q ../<plan>-chat<N> -b <plan>-chat<N>` (the `-q` matters), then work there with absolute paths. A small chat stays on the current branch.
 - Verify every VERIFY item from the plan before building on it (`create_src.py` for Create internals, `javap -c -p` for mixin descriptors); if one is false, tell the user and adjust the plan note.
@@ -24,4 +28,4 @@ Follow CLAUDE.md and the system guide. Do the chat's features plus the extras li
 
 ## 4. Finish automatically
 
-When the chat's features are built and compile, invoke `/finish` yourself (Skill tool, skill `finish`); do not wait for the user to type it. It runs the full checks and stops on any failure, so a red check means no merge. Your final message is `/finish`'s report plus what was not verified (visuals unseen, Ponder skipped) and the next chat of the plan, with the model + effort the plan memory suggests for it (read from the plan memory's entry for that chat; say "plan finished" if there is none).
+When the chat's features are built and compile, invoke `/finish` yourself (Skill tool, skill `finish`); do not wait for the user to type it. It runs the full checks and stops on any failure, so a red check means no merge. Your final message is `/finish`'s report plus what was not verified (visuals unseen, Ponder skipped) and the next chat of the plan, with the model + effort the plan file suggests for it (read from the plan file's entry for that chat; say "plan finished" if there is none).

@@ -100,7 +100,7 @@ Look in one batched message:
 - **Escaped bugs**: `git log -i --grep='^fix' --format='%h %ad %s' --date=short -n 60`; drop fixes that already added a check, `fix(tools)`, pure balance/lang edits. For each remaining fix name the mistake as a *pattern*; two fixes of one class is strong evidence.
 - **Rules with no enforcement**: read the bullets of `guide/rules.md` and name the check enforcing each (`python3 tools/check_all.py --list`, `guide/testing.md` "Safety scripts"). Known soft spots: the Sable rule outside `SableCompat`, "mixin must also load with Sable", hand-copied numbers outside `en_us.json` and `guide/systems/`.
 - **Gotchas the docs name**: `grep -n -i 'gotcha\|crash\|only show\|silently\|never' guide/adding_blocks.md guide/architecture.md guide/testing.md | head -40`; each greppable "only shows in the client log" line is a candidate.
-- **Leftovers**: memory `finished-updates.md`, `grep -rn 'NOT verified' guide`.
+- **Leftovers**: `guide/plans/finished-updates.md`, `grep -rn 'NOT verified' guide`.
 - **Log noise**: if `run/logs/latest.log` exists, `python3 tools/check_log.py 2>&1 | tail -30` (never start a client run just for this).
 - **Existing checks' blind spots**: each docstring ends with "Not seen: ..."; a blind spot that a fix then hit is the best evidence. Prefer **extending** a check over a new file.
 
