@@ -2,7 +2,16 @@ package com.more_recipes.even_more_recipes.multiblocks;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.logistics2.orders.OrderSlips;
+
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -44,16 +53,68 @@ public class MultiblockHatchBlock extends Block implements EntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())) {
             BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof MultiblockHatchBlockEntity hatch)
+            if (be instanceof MultiblockHatchBlockEntity hatch) {
                 hatch.notifyControllerDirty();
+                Block.popResource(level, pos, hatch.box.getStackInSlot(0));
+            }
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    /**
+     * Supply and Dispatch Hatches take their address from a Name Tag or Order Slip; a Recipe Card or Fluid Marker on any
+     * of them picks what the structure makes.
+     */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+            InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        if (!role.automated() || !(level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        String address = null;
+        if (stack.is(Items.NAME_TAG) && stack.has(DataComponents.CUSTOM_NAME))
+            address = stack.getHoverName().getString();
+        else if (OrderSlips.isSlip(stack) && OrderSlips.data(stack) != null)
+            address = OrderSlips.data(stack).address();
+        if (address != null) {
+            if (!level.isClientSide) {
+                hatch.setAddress(address);
+                player.displayClientMessage(Component.translatable("createevenmorerecipes.gm.supply.address", address), true);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (MultiblockControllerBlock.isChooser(stack)) {
+            if (!level.isClientSide) {
+                MultiblockControllerBlockEntity controller = hatch.controller();
+                if (controller == null)
+                    player.displayClientMessage(Component.translatable("createevenmorerecipes.gm.lock.unformed")
+                        .withStyle(ChatFormatting.RED), true);
+                else
+                    controller.choose(stack, player);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     /** Recipe Lock Hatch: an empty hand locks the controller to its current recipe, sneaking clears the lock. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             net.minecraft.world.phys.BlockHitResult hit) {
+        if (role.automated() && player.getMainHandItem().isEmpty()
+                && level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch) {
+            if (!level.isClientSide) {
+                MultiblockControllerBlockEntity controller = hatch.controller();
+                if (player.isShiftKeyDown() && controller != null) {
+                    controller.clearChoice();
+                    player.displayClientMessage(Component.translatable("createevenmorerecipes.gm.supply.choice_cleared"), true);
+                } else if (role == HatchRole.DISPATCH && !hatch.box.getStackInSlot(0).isEmpty()) {
+                    player.getInventory().placeItemBackInInventory(hatch.box.extractItem(0, 1, false));
+                } else {
+                    player.displayClientMessage(hatch.statusLine(), true);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (role == HatchRole.LINK_BUS && player.getMainHandItem().isEmpty()) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch) {
                 BlockPos target = hatch.linkTarget();
@@ -96,11 +157,18 @@ public class MultiblockHatchBlock extends Block implements EntityBlock {
 
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return role.redstone;
+        return role.redstone || role.automated();
     }
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (role.automated()) {
+            if (!(level.getBlockEntity(pos) instanceof MultiblockHatchBlockEntity hatch))
+                return 0;
+            if (role == HatchRole.DISPATCH)
+                return hatch.box.getStackInSlot(0).isEmpty() ? 0 : 15;
+            return hatch.status() == FactorySupply.Status.MISSING ? 15 : 0;
+        }
         if (!role.redstone)
             return 0;
         BlockEntity be = level.getBlockEntity(pos);

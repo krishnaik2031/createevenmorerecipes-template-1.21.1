@@ -25,6 +25,7 @@ public class LinkToolItem extends Item {
 
     private static final String SRC = "Src";
     private static final String DIM = "Dim";
+    private static final String BOARD = "Board";
 
     public LinkToolItem(Properties properties) {
         super(properties);
@@ -40,6 +41,10 @@ public class LinkToolItem extends Item {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof FloorBoardBlockEntity board)
+            return selectBoard(context, board);
+        if (be instanceof MultiblockControllerBlockEntity)
+            return listOnBoard(context);
         if (!(be instanceof MultiblockHatchBlockEntity bus) || bus.role != HatchRole.LINK_BUS)
             return InteractionResult.PASS;
         if (level.isClientSide)
@@ -90,6 +95,54 @@ public class LinkToolItem extends Item {
         }
         src.setLinkTarget(pos);
         message(player, Component.translatable("createevenmorerecipes.gm.link.done").withStyle(ChatFormatting.GREEN));
+        return InteractionResult.CONSUME;
+    }
+
+    /** Right-click a Factory Floor Board to select it (sneak: empty it), then right-click controllers to list them. */
+    private InteractionResult selectBoard(UseOnContext context, FloorBoardBlockEntity board) {
+        Level level = context.getLevel();
+        Player player = context.getPlayer();
+        if (level.isClientSide)
+            return InteractionResult.SUCCESS;
+        if (player != null && player.isShiftKeyDown()) {
+            board.clear();
+            clear(context.getItemInHand());
+            message(player, Component.translatable("createevenmorerecipes.gm.board.cleared").withStyle(ChatFormatting.YELLOW));
+            return InteractionResult.CONSUME;
+        }
+        CompoundTag tag = new CompoundTag();
+        tag.putLong(BOARD, board.getBlockPos().asLong());
+        tag.putString(DIM, level.dimension().location().toString());
+        context.getItemInHand().set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        message(player, Component.translatable("createevenmorerecipes.gm.board.selected").withStyle(ChatFormatting.AQUA));
+        return InteractionResult.CONSUME;
+    }
+
+    private InteractionResult listOnBoard(UseOnContext context) {
+        Level level = context.getLevel();
+        CompoundTag data = context.getItemInHand()
+            .getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (!data.contains(BOARD) || !level.dimension().location().toString().equals(data.getString(DIM)))
+            return InteractionResult.PASS;
+        if (level.isClientSide)
+            return InteractionResult.SUCCESS;
+        Player player = context.getPlayer();
+        BlockPos at = BlockPos.of(data.getLong(BOARD));
+        Component text;
+        if (!(level.getBlockEntity(at) instanceof FloorBoardBlockEntity board)) {
+            clear(context.getItemInHand());
+            text = Component.translatable("createevenmorerecipes.gm.link.lost").withStyle(ChatFormatting.RED);
+        } else if (com.more_recipes.even_more_recipes.compat.sable.SableCompat.distanceSqr(level, at,
+                context.getClickedPos()) > (double) FloorBoardBlockEntity.RANGE * FloorBoardBlockEntity.RANGE) {
+            text = Component.translatable("createevenmorerecipes.gm.link.far", FloorBoardBlockEntity.RANGE)
+                .withStyle(ChatFormatting.RED);
+        } else if (!board.add(context.getClickedPos())) {
+            text = Component.translatable("createevenmorerecipes.gm.board.full", FloorBoardBlockEntity.MAX_STRUCTURES)
+                .withStyle(ChatFormatting.RED);
+        } else {
+            text = Component.translatable("createevenmorerecipes.gm.board.added").withStyle(ChatFormatting.GREEN);
+        }
+        message(player, text);
         return InteractionResult.CONSUME;
     }
 

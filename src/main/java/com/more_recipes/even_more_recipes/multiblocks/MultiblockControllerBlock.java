@@ -7,7 +7,16 @@ import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
+
+import com.more_recipes.even_more_recipes.postal.PostalGauges;
+import com.more_recipes.even_more_recipes.supply.FluidMarkerItem;
+import com.more_recipes.even_more_recipes.supply.FluidStock;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -79,6 +88,36 @@ public class MultiblockControllerBlock extends HorizontalDirectionalBlock
             c.dropContents();
         }
         super.onRemove(state, level, pos, newState, isMoving);
+    }
+
+    /** A Recipe Card or a set Fluid Marker: what the structure should make. */
+    public static boolean isChooser(ItemStack stack) {
+        return stack.is(PostalGauges.RECIPE_CARD_ITEM.get())
+            || stack.getItem() instanceof FluidMarkerItem && !FluidStock.fluid(stack).isEmpty();
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+            InteractionHand hand, BlockHitResult hit) {
+        if (!isChooser(stack) || !(level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity c))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!level.isClientSide)
+            c.choose(stack, player);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Sneaking with an empty hand forgets the chosen recipe. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+            BlockHitResult hit) {
+        if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity c))
+            return InteractionResult.PASS;
+        if (!level.isClientSide) {
+            c.clearChoice();
+            player.displayClientMessage(net.minecraft.network.chat.Component
+                .translatable("createevenmorerecipes.gm.supply.choice_cleared"), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
