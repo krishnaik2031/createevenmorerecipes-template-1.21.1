@@ -10,7 +10,7 @@ Reads run/logs/latest.log (and run/logs/debug.log next to it, for the mixin line
 Errors:
   log-error      an `/ERROR]` line, an InvalidInjection / MixinApplyError / "Mixin apply failed", a "Missing textures in
                  model", an "Unable to", a "Failed to load / parse", a "Parsing error loading recipe" / "Couldn't parse",
-                 an "Unbound values in registry".
+                 an "Unbound values in registry", an "Exception loading blockstate definition".
   log-mixin      no `createevenmorerecipes.mixins.json` mixin was applied at all (the config never loaded)
 Warnings:
   log-stale      the log is older than the newest file under src/ (a run of an older build)
@@ -34,13 +34,22 @@ from _check_common import ROOT, RES, cli, rel
 NAME = "check_log"
 PREFIXES = ("log-",)  # finding ids this check emits (stale-allowlist detection)
 BAD = re.compile(r"/ERROR\]|InvalidInjection|MixinApplyError|Mixin apply failed|Missing textures in model|Unable to|"
-                 r"Failed to (?:load|parse)|Parsing error loading recipe|Couldn't parse|Unbound values in registry")
-EXPECTED = re.compile(r"minecraft:placeable|smoketest/\]|LogTestReporter")  # TaCZ's tag error, harmless; game test failures (check_boot reports them)
+                 r"Failed to (?:load|parse)|Parsing error loading recipe|Couldn't parse|Unbound values in registry|"
+                 r"Exception loading blockstate definition")
+EXPECTED = re.compile(
+    r"minecraft:placeable|smoketest/\]|LogTestReporter"  # TaCZ's tag error, harmless; game test failures (check_boot reports them)
+    r"|Failed to load properties from file: server\.properties"  # the first server run in a new clone: it then writes the file
+    # No route to Mojang's account servers or no sound card (a cloud VM): nothing of ours is involved.
+    r"|Failed to request yggdrasil public key|Failed to read from https://(?:api\.minecraftservices|sessionserver\.mojang)\.com"
+    r"|Error starting SoundSystem|Failed to open OpenAL device")
 
 
 def normalise(line):
     line = re.sub(r"^\[[^\]]*\]\s*", "", line)  # timestamp
     line = re.sub(r"\[[^\]]*/(?:ERROR|WARN|INFO|DEBUG)\]\s*", "", line)
+    # One finding per block, not one per variant or model part.
+    line = re.sub(r"(Unable to load model: '[^'/]+/[^'/]+)/.*", r"\1/...'", line)
+    line = re.sub(r"(Exception loading blockstate definition: '[^']+').*", r"\1", line)
     line = re.sub(r"-?\d+(\.\d+)?", "#", line)
     return line.strip()[:240]
 

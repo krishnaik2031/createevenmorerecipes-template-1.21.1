@@ -27,11 +27,16 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Check generated files
-        run: python3 tools/check_generated.py
+      # Same version as the cloud VMs and the Mac: the generators draw textures.
+      - name: Install Pillow
+        run: pip install pillow==11.3.0
 
       - name: Headless boot & smoke tests
         run: python3 tools/check_boot.py --no-warn
+
+      # After a game run: gen_rockets.py reads TaCZ's default pack, which the run extracts to run/tacz.
+      - name: Check generated files
+        run: python3 tools/check_generated.py
 
       - name: Headless boot & smoke tests (with Sable)
         run: python3 tools/check_boot.py --sable --no-warn
