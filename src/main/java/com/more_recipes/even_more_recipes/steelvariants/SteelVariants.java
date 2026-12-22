@@ -48,6 +48,9 @@ public final class SteelVariants {
     public static final WorkshopRecipeType CIP_WASHING = WorkshopRecipeType.create("cip_washing", CipWashingRecipe::new);
     public static final WorkshopRecipeType ACID_PICKLING = WorkshopRecipeType.create("acid_pickling", AcidPicklingRecipe::new);
 
+    public static final WorkshopRecipeType MAGNETIC_SEPARATING =
+        WorkshopRecipeType.create("magnetic_separating", MagneticSeparatingRecipe::new);
+
     /** The Stainless tank, pipes, pumps and valve (FluidTier.STAINLESS). */
     public static final FluidSet FLUIDS = new FluidSet(FluidTier.STAINLESS, CreateEvenMoreRecipes.BLOCKS,
         CreateEvenMoreRecipes.ITEMS, CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES);
@@ -67,8 +70,12 @@ public final class SteelVariants {
         p -> new TradeBlock(p, () -> SteelVariants.PICKLING_BATH.type().get()), PicklingBathBlockEntity::new,
         WorkshopMachines.properties(MapColor.METAL));
 
+    public static final Machine<TradeBlock, MagneticSeparatorBlockEntity> MAGNETIC_SEPARATOR = WorkshopMachines.register("magnetic_separator",
+        p -> new TradeBlock(p, () -> SteelVariants.MAGNETIC_SEPARATOR.type().get()), MagneticSeparatorBlockEntity::new,
+        WorkshopMachines.properties(MapColor.METAL));
+
     /** Stress per RPM, in the order of {@link #machines()} (the Annealer first). */
-    private static final double[] MACHINE_STRESS = {ANNEALER_STRESS, 6, 8, 6, 4};
+    private static final double[] MACHINE_STRESS = {ANNEALER_STRESS, 6, 8, 6, 4, 8};
 
     /** The signature parts, in the order of the alloys (Stainless, Electrical, Weathering, Armour, White Iron, Silal). */
     public static final List<DeferredItem<Item>> PARTS = List.of(
@@ -98,7 +105,7 @@ public final class SteelVariants {
 
     /** The Workshop-base machines of this update. */
     public static List<Machine<TradeBlock, ? extends TradeBlockEntity>> machines() {
-        return List.of(ALLOY_ANNEALER, PASTEURISER, HYGIENIC_MIXER, CIP_WASHER, PICKLING_BATH);
+        return List.of(ALLOY_ANNEALER, PASTEURISER, HYGIENIC_MIXER, CIP_WASHER, PICKLING_BATH, MAGNETIC_SEPARATOR);
     }
 
     private static DeferredBlock<KitchenBlock> kitchen(String id, KitchenBlock.Kind kind) {
@@ -124,7 +131,9 @@ public final class SteelVariants {
     }
 
     /** Loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        Electrical.init();
+    }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress, Display Source and the encasing variants. */
     public static void commonSetup() {
@@ -134,6 +143,7 @@ public final class SteelVariants {
             DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         }
         SETS.forEach(MetalDecorSet::commonSetup);
+        Electrical.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -142,6 +152,7 @@ public final class SteelVariants {
         WorkshopMachineBlockEntity.registerCapabilities(event, HYGIENIC_MIXER.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, CIP_WASHER.type().get());
         WorkshopMachineBlockEntity.registerCapabilities(event, PICKLING_BATH.type().get());
+        WorkshopMachineBlockEntity.registerCapabilities(event, MAGNETIC_SEPARATOR.type().get());
     }
 
     public static List<ItemStack> tabItems() {
@@ -151,6 +162,7 @@ public final class SteelVariants {
         PARTS.forEach(p -> items.add(p.toStack()));
         KITCHEN.forEach(b -> items.add(new ItemStack(b.get())));
         SETS.forEach(s -> items.addAll(s.tabItems()));
+        items.addAll(Electrical.tabItems());
         return items;
     }
 }
