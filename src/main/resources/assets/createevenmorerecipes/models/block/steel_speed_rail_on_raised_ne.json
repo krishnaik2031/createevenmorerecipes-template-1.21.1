@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_rail_raised_ne",
+  "textures": {
+    "rail": "createevenmorerecipes:block/steel_speed_rail_on"
+  }
+}
