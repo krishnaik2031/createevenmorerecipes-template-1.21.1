@@ -119,3 +119,19 @@ Lube Cut and Asphalt Binder get a second use each; Toluene, Slack Wax and Asphal
 - No Supercompressed twins (`check_supercompressed.py`). Assets, recipes, lang, advancements: `tools/fluids/gen_lube.py`;
   fluid textures: `gen_fluid_textures.py`. No Ponder.
 
+
+## Chat 7: rubber (`fluids/rubber/`)
+
+Latex to Crumb Rubber to Compound to fabric, cord and tyres, and tyres back to crumb at a loss.
+
+- **Latex:** Tree Tap, or heated Mixer 500 mB Butadiene + 250 mB Styrene to 1000 mB. 500 mB Latex + 50 mB Sulfuric Acid
+  to 3 Crumb Rubber. 2 Crumb + sulfur vulcanize to 1 Rubber; 2 Compound compact (heated) to 2 Rubber.
+- **Four Workshop machines** (Cast Iron, shaft below, 8 / 64 SU/RPM, Compressed twins, `TradeRecipe`, times at 16 RPM):
+  Banbury Mixer (`banbury_mixing`: 4 Crumb, Carbon Black, sulfur, 250 mB Base Oil to 4 Compound), Calender
+  (`calendering`: 2 Compound + Synthetic Fabric to 2 Rubberised Fabric; Compound + 4 string to 2 Tyre Cord), Tyre Press
+  (`tyre_pressing`), Tyre Shredder (`tyre_shredding`: small/medium/large to 1/2/3 Crumb, 25/50/100% Carbon Black,
+  50/100/150 mB Fuel Oil).
+- **Tyres** (2 / 4 / 6 Compound): `TyreBlock`, an axis wheel, half fall damage; they do not spin on contraptions.
+- **Dock Bumper** (`DockBumperBlock`: entities inside lose 70% horizontal speed, no fall damage). **Waders**: boots with
+  `WATER_MOVEMENT_EFFICIENCY` 1, leather armor layer.
+- No Supercompressed twins yet (polish chat). Assets, recipes, lang, advancements: `tools/fluids/gen_rubber.py`. No Ponder.
