@@ -115,3 +115,24 @@ Four Grand Multiblock hatch roles (`HatchRole.SUPPLY`, `DISPATCH`, `FLUID_SUPPLY
 ### Tested (chat 5)
 - Temporary game test (deleted): Charcoal Pit Mound, barrel + packager + Stock Link: supply ordered and packed 32 logs, dispatch boxed the output, board listed the structure. Force-load chunks around any network in such a test (a link outside ticking chunks drops off the network).
 - Not tested in game: fluid and maintenance ordering, Recipe Card / Marker choice, hatch tuning by clicking a link, arrivals through a real Packager, visuals.
+
+## Contracts (chat 6)
+
+Code `supply/contracts/` (holder `Contracts`), screen `supply/client/ContractScreen`, generator `tools/supply/gen_supply_chat6.py` (blocks, recipes, every contract and exchange JSON, lang). No mixins, no tickers except the board's 1 s re-read.
+
+| Id | What |
+| --- | --- |
+| `freight_office` | screen: offers, taken contracts, voucher exchange; a clipboard used on it drops that contract |
+| `delivery_dock` | one clipboard; item + fluid capability, takes only what is missing (a package only when all of it is wanted); vouchers wait inside; comparator progress, 15 with vouchers; Display Source |
+| `contract_board` | wall board of the placer's taken contracts: goggles, chat, Display Source, comparator = count |
+| `contract_clipboard` (item) | from the office; component `ContractRef` mirrors the ledger (refreshed every 40 ticks); on an Order Scheduler it loads what is missing |
+| `freight_voucher` (item) | pay; only the exchange takes it |
+
+- **Ledger** (`ContractLedger`, SavedData `createevenmorerecipes_contracts`, per player): reputation, 4 offers (redrawn every 10 min or for 2 vouchers), taken contracts with progress. It is the truth: a copied clipboard cannot be filled twice; a dropped or filled one reads "closed".
+- **Levels** 1-5 (Courier, Hauler, Shipper, Freighter, Magnate) at 0 / 50 / 150 / 350 / 700 reputation; taken contracts max level + 1.
+- **Datapack:** `data/<ns>/freight_contract/<name>.json` = `level`, `items` (`SizedIngredient` flat: `item`/`tag` + `count`), `fluids` (`SizedFluidIngredient` flat: `fluid`/`tag` + `amount`), `vouchers`, `reputation`, `weight`; title is lang `contract.<ns>.<name>`. `freight_exchange/<name>.json` = `item`, `count`, `cost`, `level`.
+- **Vouchers never buy metal or gated items:** the generator's `check_exchange` refuses them (our own offers; a datapack is free to add what it likes).
+- Recipes (Brass level): office = Brass Casing + Lectern + Electron Tube + Logistics Mechanism; dock = Brass Casing + Chute + Electron Tube + Logistics Mechanism; board = Andesite Casing + Display Board + Paper + Logistics Mechanism.
+- For chat 7: `ContractRef` carries its own lines, but the dock matches them against `ContractDefs` by id, so player-posted contracts need their own lookup there.
+- **Tested** (temporary game test, deleted): all contracts and exchange offers load; a dock filled one by items and packages (a box with a stray stick refused) and one by fluid across a reload, paid vouchers and reputation; a dropped clipboard refused; the board counts.
+- Not seen in a client: the office screen and its buttons, the three models, goggles, Display Links, the Order Scheduler taking a clipboard.

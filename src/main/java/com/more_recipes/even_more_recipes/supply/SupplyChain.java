@@ -28,6 +28,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.List;
 import java.util.stream.Stream;
 import com.more_recipes.even_more_recipes.supply.control.ControlCentre;
+import com.more_recipes.even_more_recipes.supply.contracts.Contracts;
+import com.more_recipes.even_more_recipes.supply.contracts.DeliveryDockBlockEntity;
 
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
@@ -155,16 +157,19 @@ public final class SupplyChain {
         DISPLAY_SOURCES.register(modEventBus);
         modEventBus.addListener(TrackingPackets::register);
         ControlCentre.register(modEventBus);
+        Contracts.register(modEventBus);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         InlineBlockEntity.registerCapabilities(event, SCAN_POST_BE.get());
         LostOfficeBlockEntity.registerCapabilities(event, LOST_OFFICE_BE.get());
+        DeliveryDockBlockEntity.registerCapabilities(event);
     }
 
     /** Called inside commonSetup's enqueueWork. */
     public static void commonSetup() {
         ControlCentre.commonSetup();
+        Contracts.commonSetup();
         DisplaySource.BY_BLOCK.add(TANK_FARM_BOARD.get(), TANK_FARM_SOURCE.get());
         DisplaySource.BY_BLOCK.add(SCAN_POST.get(), SCAN_POST_SOURCE.get());
         DisplaySource.BY_BLOCK.add(LOST_OFFICE.get(), LOST_OFFICE_SOURCE.get());
@@ -172,7 +177,7 @@ public final class SupplyChain {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return Stream.concat(Stream.of(FLUID_STOCK_LINK_ITEM, FLUID_MARKER, DISPENSING_TAP_ITEM, TANK_FARM_BOARD_ITEM,
-            TRACKING_TABLET, SCAN_POST_ITEM, LOST_OFFICE_ITEM), ControlCentre.tabItems().stream())
+            TRACKING_TABLET, SCAN_POST_ITEM, LOST_OFFICE_ITEM), Stream.concat(ControlCentre.tabItems().stream(), Contracts.tabItems().stream()))
             .<DeferredItem<? extends Item>>map(item -> item).toList();
     }
 }
