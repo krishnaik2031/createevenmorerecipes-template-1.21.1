@@ -23,6 +23,7 @@ public final class OilUnitsClient {
         modEventBus.addListener(OilUnitsClient::registerRenderers);
         modEventBus.addListener(OilUnitsClient::clientSetup);
         com.more_recipes.even_more_recipes.fluids.lube.LubeClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.rubber.RubberClient.init(modEventBus);
     }
 
     private static BlockEntityType<?>[] shaftTypes() {

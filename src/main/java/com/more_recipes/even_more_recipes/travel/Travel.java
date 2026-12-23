@@ -15,6 +15,7 @@ import com.more_recipes.even_more_recipes.travel.launch.Launchers;
 import com.more_recipes.even_more_recipes.travel.rope.Ropeways;
 import com.more_recipes.even_more_recipes.travel.walk.Walks;
 import com.more_recipes.even_more_recipes.travel.water.Waterways;
+import com.more_recipes.even_more_recipes.travel.wear.Wearables;
 import com.more_recipes.even_more_recipes.travel.zip.Ziplines;
 import com.more_recipes.even_more_recipes.trolley.RailPartBlockEntity;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -95,6 +96,7 @@ public final class Travel {
         Launchers.init();
         Walks.init();
         Waterways.init();
+        Wearables.init();
         Flight.init(modEventBus);
     }
 
@@ -119,6 +121,7 @@ public final class Travel {
         items.addAll(Flight.tabItems());
         items.addAll(Walks.tabItems());
         items.addAll(Waterways.tabItems());
+        items.addAll(Wearables.tabItems());
         return items;
     }
 }

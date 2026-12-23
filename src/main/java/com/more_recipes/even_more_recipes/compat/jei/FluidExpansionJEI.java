@@ -100,6 +100,23 @@ final class FluidExpansionJEI {
         info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.WAXED_PAPER.toStack(), "waxed_paper");
         info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.GRADED_AGGREGATE.toStack(), "graded_aggregate");
         info(registration, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.DETERGENT.toStack(), "detergent");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.BANBURY.stack(), "banbury_mixer");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_BANBURY.stack(), "banbury_mixer");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.CALENDER.stack(), "calender");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_CALENDER.stack(), "calender");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.TYRE_PRESS.stack(), "tyre_press");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_TYRE_PRESS.stack(), "tyre_press");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.SHREDDER.stack(), "tyre_shredder");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_SHREDDER.stack(), "tyre_shredder");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.CRUMB_RUBBER.toStack(), "crumb_rubber");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.RUBBER_COMPOUND.toStack(), "rubber_compound");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.RUBBERISED_FABRIC.toStack(), "rubberised_fabric");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.TYRE_CORD.toStack(), "tyre_cord");
+        info(registration, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.WADERS.toStack(), "waders");
+        info(registration, new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.SMALL_TYRE.get()), "tyres");
+        info(registration, new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.MEDIUM_TYRE.get()), "tyres");
+        info(registration, new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.LARGE_TYRE.get()), "tyres");
+        info(registration, new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.DOCK_BUMPER.get()), "dock_bumper");
         for (var crayon : com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.CRAYONS)
             info(registration, crayon.toStack(), "crayon");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");
