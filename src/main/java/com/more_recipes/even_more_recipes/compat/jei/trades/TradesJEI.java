@@ -99,6 +99,15 @@ public final class TradesJEI {
         // Oil Expansion chat 6
         categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.lube.AsphaltBatching.class, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.ASPHALT_BATCHING,
             com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.BATCH_PLANT.block()::get, "asphalt_batching"));
+        // Oil Expansion chat 7
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.rubber.BanburyMixing.class, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.BANBURY_MIXING,
+            com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.BANBURY.block()::get, "banbury_mixing"));
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.rubber.Calendering.class, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.CALENDERING,
+            com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.CALENDER.block()::get, "calendering"));
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.rubber.TyrePressing.class, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.TYRE_PRESSING,
+            com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.TYRE_PRESS.block()::get, "tyre_pressing"));
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.rubber.TyreShredding.class, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.TYRE_SHREDDING,
+            com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.SHREDDER.block()::get, "tyre_shredding"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -276,6 +285,22 @@ public final class TradesJEI {
             .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "asphalt_batching"))
             .ifPresent(type -> registration.addRecipeCatalysts(type,
                 com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.COMPRESSED_BATCH_PLANT.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "banbury_mixing"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_BANBURY.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "calendering"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_CALENDER.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "tyre_pressing"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_TYRE_PRESS.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "tyre_shredding"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_SHREDDER.block().get()));
         for (TradeTiers.Twin twin : TradeTiers.TWINS)
             registration.getJeiHelpers()
                 .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", twin.category()))
