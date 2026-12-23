@@ -15,5 +15,6 @@ public final class TrolleyPonderScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         com.more_recipes.even_more_recipes.trolley.ponder.scenes.TrolleyScenes.register(helper);
         com.more_recipes.even_more_recipes.trolley.ponder.scenes.TrolleyExpansionScenes.register(helper);
+        com.more_recipes.even_more_recipes.trolley.ponder.scenes.TrolleyAutomationScenes.register(helper);
     }
 }
