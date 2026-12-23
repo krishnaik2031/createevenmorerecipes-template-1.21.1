@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
-/** JEI info pages for Fast Travel. Numbers: SeatTier, BoardingStationBlockEntity, CableMath, CableRoute, CarrierTier, GliderItem, JetpackItem, Waterways. */
+/** JEI info pages for Fast Travel. Numbers: SeatTier, BoardingStationBlockEntity, CableMath, CableRoute, CarrierTier, GliderItem, JetpackItem, Waterways, Wearables, GrapplingHookItem. */
 public final class TravelInfo {
 
     private TravelInfo() {}

@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.travel.zip;
 
+import com.more_recipes.even_more_recipes.travel.wear.Wearables;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
@@ -9,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -77,12 +79,21 @@ public class CableAnchorBlock extends DirectionalBlock implements IBE<CableAncho
             if (player.isShiftKeyDown()) {
                 int refund = anchor.cutAll();
                 player.displayClientMessage(Component.translatable(Ziplines.TEXT + "cut", refund), true);
-            } else {
+            } else if (!grind(level, pos, player)) {
                 player.displayClientMessage(Component.translatable(Ziplines.TEXT + "links", anchor.links().size(),
                     anchor.maxLinks()), true);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Worn Rail Grinders hook the wearer's boots over the cable. */
+    private static boolean grind(Level level, BlockPos pos, Player player) {
+        ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
+        if (!boots.is(Wearables.RAIL_GRINDERS.get()) || !Ziplines.ride(level, pos, player, boots, false))
+            return false;
+        boots.hurtAndBreak(1, player, EquipmentSlot.FEET);
+        return true;
     }
 
     @Override

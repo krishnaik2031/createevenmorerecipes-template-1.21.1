@@ -138,3 +138,11 @@ Package `travel/walk/` (`Walks` registers), generator `tools/travel/gen_travel_c
 - **Guide Buoy** (`guide_buoy`, placed on water): click one then the next (32 blocks, same Sable frame) to chain; sneak-click unchains. Boats within 2.5 of a link move at 0.35 towards the next buoy.
 - Recipes `recipe/crafting/travel/`; advancements `kinetic/water_routes`, `kinetic/boat_locks`.
 - **Tested** with a temporary game test (deleted) on unmanned boats: jet push, buoy chain, mooring hold and redstone release, tow, lock fill (no leak past the gate), boat rise and drain. Not tested: a player-steered boat (the client path), Express Jet, gate clicking, buoy linking by clicking, mooring timer, models and textures in a client, Sable.
+
+## Wearables (chat 10)
+`travel/wear/`, holder `Wearables`, generator `tools/travel/gen_travel_chat10.py`, no mixins. All boots render as iron boots.
+- **Roller / Steel Skates:** server-side speed modifier (+60% / +90% on `tags/block/skate_surfaces`, +10% / +20% elsewhere; kept in the air); Steel also +0.5 step height. Gates: andesite; Steel plates.
+- **Rail Grinders** (Brass): sprinting (or moving 0.25+) onto any `BaseRailBlock` grinds along its shape, +0.02 per tick up to 0.7; sneak gets off. Client-side (`isLocalPlayer`), world rails only (not Sable sub-levels). Empty-hand R-click on a Cable Anchor starts a normal unpowered zipline ride carrying the boots (1 durability).
+- **Magnet Boots** (Brass): touching `tags/block/magnetic_surfaces`, walking into it climbs 0.15, sneak holds, else slides 0.1; no fall damage while touching; standing on it gives full knockback resistance. Magnet Boots needed no mixin.
+- **Steel / Titanium Grappling Hook:** `GrapplingHookItem.Tier` range 20 / 32 / 48, pull 1.15 / 1.6 / 2.1, cooldown 30 / 25 / 20 ticks. Titanium is Thermal gated.
+- Advancements `kinetic/skates`, `kinetic/grapples`. Not tested in game: any of the movement (needs a real player), textures.
