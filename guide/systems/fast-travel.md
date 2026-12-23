@@ -10,6 +10,7 @@
 - **Ziplines** (`travel/zip/`, holder `Ziplines`, generator `gen_travel_chat2.py`): ride entity `zipline_ride` on a `CableRoute` fixed at launch; curve and costs in `CableMath`, speeds in `CableRoute`.
 - **Water routes** (`travel/water/`, holder `Waterways`, generator `gen_travel_chat9.py`): boats move on the controlling side (client for a player's), so every water block ticks on both sides and `Boating.steer` writes only where `isControlledByLocalInstance()`.
 - **Ropeways** (`travel/rope/`, holder `Ropeways`, generator `gen_travel_chat3.py`): the Drive Station's cars are not entities (position = synced phase); only a ridden car is a `ropeway_car` entity. Numbers in `CarrierTier`, `Ropeways`, `RopewayDriveBlockEntity`.
+- **Network and stations** (`travel/station/`, holder `Stations`, generator `gen_travel_chat11.py`): map table, signposts, tickets, turnstile, announcer; everything looks things up on a click or an arrival, never per tick.
 <!-- /tldr -->
 
 ## Chat 1: rider seats
@@ -146,3 +147,14 @@ Package `travel/walk/` (`Walks` registers), generator `tools/travel/gen_travel_c
 - **Magnet Boots** (Brass): touching `tags/block/magnetic_surfaces`, walking into it climbs 0.15, sneak holds, else slides 0.1; no fall damage while touching; standing on it gives full knockback resistance. Magnet Boots needed no mixin.
 - **Steel / Titanium Grappling Hook:** `GrapplingHookItem.Tier` range 20 / 32 / 48, pull 1.15 / 1.6 / 2.1, cooldown 30 / 25 / 20 ticks. Titanium is Thermal gated.
 - Advancements `kinetic/skates`, `kinetic/grapples`. Not tested in game: any of the movement (needs a real player), textures.
+
+## Network and stations (chat 11)
+
+`travel/station/`, holder `Stations`, client `RouteMapScreen` and `SignpostRenderer`, generator `tools/travel/gen_travel_chat11.py`. All Andesite gated (the Season Pass is Brass).
+- **Route Map Table:** reads the nearest Boarding Station within `Journeys.TRANSFER_RANGE` (10) and sends up to 48 `Journeys.destinations` (packet `route_map`); the screen is north-up, lines run from the home station, coloured by line changes.
+- **Waypoint Signpost:** named with a Name Tag (BE plus `SignpostData`, per-dimension SavedData, so reading never scans); empty hand lists the 6 nearest named posts with compass direction, same Sable frame only.
+- **Tickets:** `ticket`; the Ticket Punch stamps the other hand's Tickets (into `punched_ticket`) or `season_pass` with its anvil name (custom data `PassLine`, "" for unnamed).
+- **Turnstile:** 1.5-high collision, opens 40 ticks for a punched ticket (consumed) or Season Pass; a punch click restricts it to that line ("" = any); redstone holds it open, comparator 15 while open; never closes on a mob or player inside.
+- **Station Announcer:** action bar + chime to players within 16 blocks, on a redstone rising edge or `ringAround` (called from `RailPartBlockEntity.landed` and `RiderSeatEntity.end` when arrived). Name Tag message wins over "Now arriving at <station beside it>".
+- **Decor** (from `tools/decor/gen_decor.py`): Station Tile, Hazard Platform Tile, Station Bricks, Platform Pillar.
+- Advancements `kinetic/wayfinding`, `kinetic/fare_please`. Tested with a temporary game test: punching, line-restricted entry, auto-close, redstone hold, signpost naming. Not seen in game: the map screen, signpost text, models, announcer.

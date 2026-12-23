@@ -568,5 +568,134 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/silal_grille_panel_wall.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/silal_grille_panel_wall.json"
     ]
+  },
+  "station_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_tile.json"
+    ]
+  },
+  "station_tile_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_tile_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_tile_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_tile_slab.json"
+    ]
+  },
+  "station_tile_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_tile_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_tile_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_tile_stairs.json"
+    ]
+  },
+  "hazard_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hazard_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hazard_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hazard_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hazard_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hazard_tile.json"
+    ]
+  },
+  "hazard_tile_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_tile_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_tile_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hazard_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hazard_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hazard_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hazard_tile_slab.json"
+    ]
+  },
+  "station_brick": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_brick.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_brick.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_brick.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_brick.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_brick.json"
+    ]
+  },
+  "station_brick_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_brick_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_brick_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_brick_slab.json"
+    ]
+  },
+  "station_brick_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_brick_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_brick_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_brick_stairs.json"
+    ]
+  },
+  "station_brick_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_brick_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_brick_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_brick_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_brick_wall.json"
+    ]
+  },
+  "platform_pillar": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/platform_pillar_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/platform_pillar_end.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/platform_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/platform_pillar_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/platform_pillar.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/platform_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/platform_pillar.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/platform_pillar.json"
+    ]
   }
 }

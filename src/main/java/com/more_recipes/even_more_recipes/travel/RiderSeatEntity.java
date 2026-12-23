@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
+import com.more_recipes.even_more_recipes.travel.station.StationAnnouncerBlock;
 import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.TubeItem;
 import com.more_recipes.even_more_recipes.trolley.RailPartBlock;
@@ -179,6 +180,8 @@ public class RiderSeatEntity extends Entity implements IEntityWithComplexSpawn {
                     return;
             }
         }
+        if (arrived)
+            StationAnnouncerBlock.ringAround(level(), stop);
         List<Entity> passengers = List.copyOf(getPassengers());
         for (Entity passenger : passengers) {
             passenger.stopRiding();
