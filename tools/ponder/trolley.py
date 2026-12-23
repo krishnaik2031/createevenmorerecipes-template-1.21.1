@@ -24,6 +24,9 @@ junctions (12x4x6): a line along x at z = 3: Depot (0), rail, Overflow Switch (2
   from a rail + Depot south), rail, Buffer (11).
 tankers (10x3x5): Fluid Tank (0,1,2), Fluid Station (1,1,2) facing west (Load), rails, Fluid Detector (4,1,2), rail, an
   Addressed Fluid Station (6,1,2) facing north into a Fluid Tank (6,1,1), rail, Trolley Depot (8,1,2).
+
+Trolley Automation (scenes in TrolleyAutomationScenes): tuning, workshop, dispatch, orders, freight, trains are straight
+lines at y = 1 built by line(): a part every second x, its inventory one block north.
 """
 
 from gen_ponder_structures import Structure, motor, ours
@@ -180,4 +183,79 @@ def tankers():
     return s
 
 
-STRUCTURES = [overhead_line, stations, signals, sorting_yard, upgrades, routes, junctions, tankers]
+# ---- Trolley Automation (scenes in TrolleyAutomationScenes) ---------------------------------------------------------
+
+def line(s, z, parts):
+    """One straight line along x at y = 1: parts[i] sits at x = 2i. Each entry is (name, what is behind it, props);
+    the block behind (a chest, vault or tank) stands at z - 1 and the part faces north into it."""
+    for i, (name, behind, props) in enumerate(parts):
+        x = 2 * i
+        ends = (("west",) if i else ()) + (("east",) if i < len(parts) - 1 else ())
+        if behind:
+            props = dict(props, facing="north")
+        put(s, x, 1, z, name, *ends, **props)
+        if behind == "chest":
+            chest(s, x, 1, z - 1, "south")
+        elif behind == "vault":
+            s.put(x, 1, z - 1, "create:item_vault", axis="x", large=False)
+        elif behind == "tank":
+            s.put(x, 1, z - 1, "create:fluid_tank", top=True, bottom=True, shape="window")
+        if i < len(parts) - 1:
+            put(s, x + 1, 1, z, "overhead_rail", "west", "east")
+
+
+LIT = dict(lit=False)
+
+
+def tuning():
+    s = Structure("trolley/tuning", 11, 3, 5)
+    line(s, 2, [("trolley_depot", None, dict(auto=False)), ("upgrade_bench", "chest", dict(mode="load")),
+                ("trolley_service_bay", "chest", dict(mode="load")), ("lubricator_arm", None, {}),
+                ("wear_detector", None, LIT), ("trolley_buffer", None, dict(auto=False))])
+    s.put(0, 1, 4, "minecraft:anvil", facing="north")
+    return s
+
+
+def workshop():
+    s = Structure("trolley/workshop", 13, 3, 5)
+    line(s, 2, [("trolley_inserter", "chest", {}), ("trolley_assembler", "chest", {}), ("auto_painter", "chest", {}),
+                ("route_programmer", "chest", {}), ("cargo_dumper", "chest", {}), ("bulk_loader", "chest", {}),
+                ("trolley_ejector", "chest", {})])
+    return s
+
+
+def dispatch():
+    s = Structure("trolley/dispatch", 9, 3, 5)
+    line(s, 2, [("parking_yard", None, {}), ("dispatch_controller", None, {}),
+                ("demand_station", "chest", dict(mode="load")), ("dispatch_monitor", None, LIT),
+                ("trolley_buffer", None, dict(auto=False))])
+    return s
+
+
+def orders():
+    s = Structure("trolley/orders", 11, 3, 6)
+    line(s, 1, [("freight_requester", None, {}), ("stock_loading_station", "chest", {}),
+                ("restock_station", "chest", {}), ("freight_board", None, {}),
+                ("shortage_alarm", None, LIT), ("trolley_buffer", None, dict(auto=False))])
+    line(s, 4, [("gauge_station", "chest", {}), ("batch_station", "chest", {}), ("cross_dock", None, {}),
+                ("overflow_warehouse", "chest", {}), ("address_switch", None, dict(output="north", powered=False)),
+                ("trolley_buffer", None, dict(auto=False))])
+    return s
+
+
+def freight():
+    s = Structure("trolley/freight", 9, 5, 5)
+    line(s, 2, [("vault_dock", "vault", {}), ("compressed_vault_dock", "vault", {}), ("fluid_dock", "tank", {}),
+                ("floor_grabber", "chest", {}), ("trolley_buffer", None, dict(auto=False))])
+    return s
+
+
+def trains():
+    s = Structure("trolley/trains", 11, 3, 5)
+    line(s, 2, [("trolley_coupler", None, {}), ("train_signal", None, LIT), ("train_board", None, LIT),
+                ("train_station", "chest", {}), ("decoupling_yard", None, {}), ("trolley_depot", None, dict(auto=False))])
+    return s
+
+
+STRUCTURES = [overhead_line, stations, signals, sorting_yard, upgrades, routes, junctions, tankers,
+              tuning, workshop, dispatch, orders, freight, trains]
