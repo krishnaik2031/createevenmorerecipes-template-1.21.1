@@ -241,6 +241,8 @@
     "createevenmorerecipes:silal_grille_panel_stairs",
     "createevenmorerecipes:tailings_bricks_stairs",
     "createevenmorerecipes:tailings_concrete_stairs",
-    "createevenmorerecipes:lagged_tank_cladding_stairs"
+    "createevenmorerecipes:lagged_tank_cladding_stairs",
+    "createevenmorerecipes:station_tile_stairs",
+    "createevenmorerecipes:station_brick_stairs"
   ]
 }

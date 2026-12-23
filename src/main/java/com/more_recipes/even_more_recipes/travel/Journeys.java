@@ -67,7 +67,7 @@ public final class Journeys {
     }
 
     /** The other Boarding Stations in walking range, read from the loaded chunks around {@code pos}. */
-    private static List<BlockPos> nearby(Level level, BlockPos pos) {
+    public static List<BlockPos> nearby(Level level, BlockPos pos) {
         List<BlockPos> near = new ArrayList<>();
         for (int x = pos.getX() - TRANSFER_RANGE >> 4; x <= pos.getX() + TRANSFER_RANGE >> 4; x++)
             for (int z = pos.getZ() - TRANSFER_RANGE >> 4; z <= pos.getZ() + TRANSFER_RANGE >> 4; z++) {
