@@ -108,6 +108,15 @@ public final class TradesJEI {
             com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.TYRE_PRESS.block()::get, "tyre_pressing"));
         categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.rubber.TyreShredding.class, com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.TYRE_SHREDDING,
             com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.SHREDDER.block()::get, "tyre_shredding"));
+        // Oil Expansion chat 8
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.plastics.BlowMoulding.class, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.BLOW_MOULDING,
+            com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.BLOW_MOULDER.block()::get, "blow_moulding"));
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.plastics.FilmBlowing.class, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.FILM_BLOWING,
+            com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.FILM_BLOWER.block()::get, "film_blowing"));
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.plastics.Thermoforming.class, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.THERMOFORMING,
+            com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.THERMOFORMER.block()::get, "thermoforming"));
+        categories.add(GridCategory.create(com.more_recipes.even_more_recipes.fluids.plastics.PlasticsRecycling.class, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.RECYCLING,
+            com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.RECYCLER.block()::get, "plastics_recycling"));
     }
 
     public static void registerRecipes(IRecipeRegistration registration) {
@@ -301,6 +310,22 @@ public final class TradesJEI {
             .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "tyre_shredding"))
             .ifPresent(type -> registration.addRecipeCatalysts(type,
                 com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.COMPRESSED_SHREDDER.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "blow_moulding"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_BLOW_MOULDER.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "film_blowing"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_FILM_BLOWER.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "thermoforming"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_THERMOFORMER.block().get()));
+        registration.getJeiHelpers()
+            .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "plastics_recycling"))
+            .ifPresent(type -> registration.addRecipeCatalysts(type,
+                com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_RECYCLER.block().get()));
         for (TradeTiers.Twin twin : TradeTiers.TWINS)
             registration.getJeiHelpers()
                 .getRecipeType(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", twin.category()))

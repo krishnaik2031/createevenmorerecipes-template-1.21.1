@@ -117,6 +117,19 @@ final class FluidExpansionJEI {
         info(registration, new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.MEDIUM_TYRE.get()), "tyres");
         info(registration, new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.LARGE_TYRE.get()), "tyres");
         info(registration, new net.minecraft.world.item.ItemStack(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.DOCK_BUMPER.get()), "dock_bumper");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.BLOW_MOULDER.stack(), "blow_moulder");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_BLOW_MOULDER.stack(), "blow_moulder");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.FILM_BLOWER.stack(), "film_blower");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_FILM_BLOWER.stack(), "film_blower");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.THERMOFORMER.stack(), "thermoformer");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_THERMOFORMER.stack(), "thermoformer");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.RECYCLER.stack(), "plastics_recycler");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.COMPRESSED_RECYCLER.stack(), "plastics_recycler");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.POLYTHENE_FILM.toStack(), "polythene_film");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.FOAM_BOARD.toStack(), "foam_board");
+        info(registration, com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.PLASTIC_REGRIND.toStack(), "plastic_regrind");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.GREENHOUSE_SHEETING.get()), "greenhouse_sheeting");
+        info(registration, new ItemStack(com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.WRAPPED_FODDER_BALE.get()), "wrapped_fodder_bale");
         for (var crayon : com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.CRAYONS)
             info(registration, crayon.toStack(), "crayon");
         info(registration, new ItemStack(CrudeWorks.SEISMIC_CHARGE.get()), "seismic_charge");

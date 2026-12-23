@@ -33,6 +33,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.tar.TarWorks.init();
         com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.init();
         com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.init();
+        com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.init();
         com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.init();
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.init();
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.init();
@@ -115,6 +116,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.tar.TarWorks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.commonSetup();
+        com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.commonSetup();
         com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.commonSetup();
         com.more_recipes.even_more_recipes.fluids.sulfur.SulfurBurners.commonSetup();
@@ -171,6 +173,7 @@ public final class FluidExpansion {
         com.more_recipes.even_more_recipes.fluids.tar.TarWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.loading.FluidLoadingArms.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.railtank.RailTanks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.fluids.hose.Hoses.registerCapabilities(event);
@@ -229,6 +232,7 @@ public final class FluidExpansion {
         items.addAll(com.more_recipes.even_more_recipes.fluids.tar.TarWorks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.rubber.RubberWorks.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.fluids.plastics.PlasticWorks.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.pyrolysis.Pyrolysis.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.sulfur.SulfurBurners.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.fluids.scrubber.Scrubbers.tabItems());

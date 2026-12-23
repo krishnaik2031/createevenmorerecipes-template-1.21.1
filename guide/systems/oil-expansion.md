@@ -135,3 +135,18 @@ Latex to Crumb Rubber to Compound to fabric, cord and tyres, and tyres back to c
 - **Dock Bumper** (`DockBumperBlock`: entities inside lose 70% horizontal speed, no fall damage). **Waders**: boots with
   `WATER_MOVEMENT_EFFICIENCY` 1, leather armor layer.
 - No Supercompressed twins yet (polish chat). Assets, recipes, lang, advancements: `tools/fluids/gen_rubber.py`. No Ponder.
+
+## Chat 8: plastics (`fluids/plastics/`)
+
+Pellets and sheets to packaging, film and thermoformed goods, and back to pellets at a loss.
+
+- **Four Workshop machines** (Cast Iron, shaft below, 8 / 64 SU/RPM, Compressed twins, one `PlasticBlock` /
+  `PlasticBlockEntity` pair, `TradeRecipe` types): Blow Moulder (`blow_moulding`: pellets to 4 bottles, 2 PVC Resin to
+  2 cans, 4 Plastic Sheet to a drum), Film Blower (`film_blowing`: pellets to 4 film), Thermoformer (`thermoforming`:
+  Acrylic Sheet to domes and curved windows, Plastic Sheet to 4 trays), Plastics Recycler (`plastics_recycling`).
+- **Goods:** Greenhouse Sheeting (in `c:glass_blocks`, so it roofs a Greenhouse Controller room), Plant Cloche, Can
+  Rack, Pontoon, Wrapped Fodder Bale (compacts to Silage Bale), Foam Board (Polystyrene Pellets + Butane or Isobutane,
+  heated Mixer; 4 boards to 2 Foam Insulation).
+- **Recycling:** 8 bottles (2 pellets) give 1 Regrind, 4 Regrind give 1 Polyethylene Pellets, so it always loses.
+- No Supercompressed twins yet (polish chat). Assets, recipes, lang, advancements: `tools/fluids/gen_plastics.py`.
+  No Ponder.
