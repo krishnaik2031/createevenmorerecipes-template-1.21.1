@@ -22,7 +22,7 @@ Planned 2026-12-22. Extends Overhead Trolleys (`guide/systems/trolley.md`, plans
 6. **DONE 2026-12-22, v1.0.288.** **Supply chains (Sonnet medium, builds on chat 5):** (31) Factory Gauge trolley mode; (32) empty package returns; (33) Batch Station; (34) Cross-dock (splits cargo by address); (35) Overflow Warehouse stop; (36) Shortage Alarm.
 7. **DONE 2026-12-22, v1.0.295.** **Bulk freight (Sonnet medium, mostly Titanium):** (37) Vault Dock; (38) high-rate Fluid Dock; (39) Freight Trolley; (40) Hopper Trolley (drops cargo while passing); (41) Floor Grabber; (42) Compressed Vault Dock.
 8. **DONE 2026-12-22, v1.0.301.** **Trolley trains (Opus high, shared tube engine, highest risk so last):** (43) Coupler; (44) Tractor Trolley; (45) Train Station; (46) Train Signal; (47) Decoupling Yard; (48) train display.
-9. **Polish + audit (Sonnet low):** Ponder, advancements, decor, balance, performance, Sable run. No new features.
+9. **DONE 2026-12-22.** **Polish + audit (Sonnet low):** Ponder, advancements, decor, balance, performance, Sable run. No new features.
 
 
 ## Extras to fold in per chat

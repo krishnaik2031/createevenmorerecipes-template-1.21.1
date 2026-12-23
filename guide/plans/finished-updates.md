@@ -57,3 +57,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Faster checks (v1.0.231, tooling):** check_generated runs all generators at once in a write sandbox, fast checks share one tree read (`guide/testing.md`, plan and numbers in `archive/faster-checks-plan.md`).
 
 **Measuring Blocks (v1.0.287-v1.0.303, 5 chats, 30 features):** `measuring/` (`guide/systems/instruments.md`, plan in `archive/measuring-blocks-plan.md`): kinetic instruments, wall panels + Calibration Key, item sensors + flow gates, world sensors, extras + Surveyor's Tablet + decor set. Never seen in game: everything visual and the Ponder scenes.
+
+**Trolley Automation (v1.0.264-v1.0.307, 9 chats, 48 features):** `trolley/` (`guide/systems/trolley.md`, plan in `archive/trolley-automation-plan.md`): upgrade tiers, servicing, workshop machines, smart dispatch, stock-network orders, supply chains, bulk freight, trolley trains, Ponder. Never seen in game: visuals and the Ponder scenes.
