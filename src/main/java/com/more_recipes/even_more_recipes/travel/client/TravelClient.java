@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.travel.client;
 
+import com.more_recipes.even_more_recipes.travel.station.Stations;
 import com.more_recipes.even_more_recipes.travel.walk.Walks;
 import com.more_recipes.even_more_recipes.travel.Travel;
 
@@ -31,6 +32,7 @@ public final class TravelClient {
             event.registerEntityRenderer(Walks.TUBE_RIDE.get(), NoopRenderer::new);
             event.registerBlockEntityRenderer(Launchers.CANNON_BE.get(), ShaftRenderer::new);
             event.registerBlockEntityRenderer(Launchers.VENT_BE.get(), ShaftRenderer::new);
+            event.registerBlockEntityRenderer(Stations.SIGNPOST_BE.get(), SignpostRenderer::new);
             event.registerEntityRenderer(Ropeways.CAR.get(), RopewayCarRenderer::new);
             event.registerBlockEntityRenderer(Ropeways.TOWER_BE.get(), CableAnchorRenderer::new);
             event.registerBlockEntityRenderer(Ropeways.DRIVE_BE.get(), RopewayDriveRenderer::new);

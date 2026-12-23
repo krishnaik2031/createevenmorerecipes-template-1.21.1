@@ -13,6 +13,7 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.logistics2.Logistics2;
 import com.more_recipes.even_more_recipes.travel.launch.Launchers;
 import com.more_recipes.even_more_recipes.travel.rope.Ropeways;
+import com.more_recipes.even_more_recipes.travel.station.Stations;
 import com.more_recipes.even_more_recipes.travel.walk.Walks;
 import com.more_recipes.even_more_recipes.travel.water.Waterways;
 import com.more_recipes.even_more_recipes.travel.wear.Wearables;
@@ -98,6 +99,7 @@ public final class Travel {
         Waterways.init();
         Wearables.init();
         Flight.init(modEventBus);
+        Stations.init(modEventBus);
     }
 
     /** Called inside commonSetup's enqueueWork. */
@@ -122,6 +124,7 @@ public final class Travel {
         items.addAll(Walks.tabItems());
         items.addAll(Waterways.tabItems());
         items.addAll(Wearables.tabItems());
+        items.addAll(Stations.tabItems());
         return items;
     }
 }
