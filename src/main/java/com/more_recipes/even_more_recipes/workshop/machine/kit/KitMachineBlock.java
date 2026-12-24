@@ -6,35 +6,33 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlock;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * The block of a {@link MachineKit} machine; it knows its recipe type, which the shared block entity reads.
- * A heated one ({@link MachineLayout#withHeat}) stands on its burner, so its shaft goes in on top.
- */
+/** The block of a {@link MachineKit} machine; it knows its recipe type, which the shared block entity reads. */
 public final class KitMachineBlock extends WorkshopMachineBlock<KitMachineBlockEntity> {
 
     private final Supplier<BlockEntityType<KitMachineBlockEntity>> type;
     private final WorkshopRecipeType recipes;
     private final boolean heated;
 
-    KitMachineBlock(Properties properties, boolean compressed, boolean heated, Supplier<BlockEntityType<KitMachineBlockEntity>> type,
-                    WorkshopRecipeType recipes) {
+    KitMachineBlock(Properties properties, boolean compressed, Supplier<BlockEntityType<KitMachineBlockEntity>> type,
+                    WorkshopRecipeType recipes, boolean heated) {
         super(properties, compressed);
         this.type = type;
         this.recipes = recipes;
         this.heated = heated;
     }
 
+    /** A heated machine has its burner below, so it takes its shaft from above. */
     @Override
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
-        return face == (heated ? Direction.UP : Direction.DOWN);
+        return heated ? face == Direction.UP : super.hasShaftTowards(world, pos, state, face);
     }
 
     @Override

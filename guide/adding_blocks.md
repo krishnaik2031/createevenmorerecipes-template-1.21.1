@@ -9,6 +9,9 @@
 | Plain item or part | One line in `ITEMS` in `tools/tables/items_table.py`, run `tools/tables/gen_items.py` |
 | Processing machine with its own recipe type, plus its Compressed and Supercompressed versions, JEI and Ponder | One entry in `MACHINES` in `tools/tables/machines_table.py`, run `tools/tables/gen_machines.py` |
 | The same with a model or art of its own | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from one `g.machine(...)` call in a `genlib` generator |
+| Recipes of any type, single or in bulk (per metal, wood, colour) | One line in `RECIPES` in `tools/tables/recipes_table.py`, run `tools/tables/gen_recipes.py` (`--list` shows what bulk entries expand to) |
+| Fluid with bucket, tags, JEI page and optional bottle and recipes | One line in `FLUIDS` in `tools/tables/fluids_table.py`, run `tools/tables/gen_fluids.py` |
+| Pipe, pump, valve, tank and Steam Engine set of a material, plain and Compressed | One entry in `SETS` in `tools/tables/fluid_sets_table.py`, run `tools/tables/gen_fluid_sets.py` |
 | Ponder scene of an existing single-block Workshop machine | One entry in `SCENES` in `tools/tables/ponder_table.py`, run `tools/tables/gen_machine_ponder.py` |
 | Grand Multiblock | One entry in `NEW_MULTIBLOCKS` in `tools/multiblocks/multiblocks_table.py`, run `tools/multiblocks/gen_multiblocks.py` |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |

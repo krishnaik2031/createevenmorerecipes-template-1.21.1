@@ -56,10 +56,13 @@ def crafting(owned, m):
     owned.file(*(g.RECIPES / ("crafting/machines/%s%s.json" % (p, uid)) for p in ("", "compressed_")))
 
 
+def heated(m):
+    return ".withHeat()" in m["layout"]
+
+
 def info(m, known):
     """The JEI text: numbers and recipes come from the entry, so they cannot drift from the code."""
-    where = "shaft on top, burner below" if heated(m) else "shaft below"
-    text = "%s Kinetic (%g SU/RPM, %s)." % (m["info"], m["stress"], where)
+    text = "%s Kinetic (%g SU/RPM, shaft %s)." % (m["info"], m["stress"], "on top, heat from the block below" if heated(m) else "below")
     if len(m["recipes"]) <= 6:
         text += " Recipes: %s." % "; ".join("%s into %s" % (" and ".join(shown(i, known) for i in line[1]),
                                                              " and ".join(shown(r, known) for r in line[2]))
@@ -67,13 +70,9 @@ def info(m, known):
     return text
 
 
-def heated(m):
-    return any(extra and "heat" in extra[0] for _, _, _, *extra in m["recipes"])
-
-
 def java(machines):
     rows = ['    public static final MachineKit.Tiers %s =\n        MachineKit.machine("%s", "%s", MachineLayout.%s, %s, MapColor.%s);'
-            % (m["id"].upper(), m["id"], m["type"][0], m["layout"] + (".withHeat()" if heated(m) else ""), m["stress"], m.get("map", "METAL")) for m in machines]
+            % (m["id"].upper(), m["id"], m["type"][0], m["layout"], m["stress"], m.get("map", "METAL")) for m in machines]
     imports = """import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 
 import net.minecraft.world.level.material.MapColor;
@@ -103,12 +102,17 @@ def check(m):
         sys.exit("%s: shapes are %s; metals %s" % (uid, " ".join(g.MACHINE_SHAPES), " ".join(g.METALS)))
     if not re.match(r"items\(\d+, \d+\)", m["layout"]):
         sys.exit("%s: the layout starts with items(in, out)" % uid)
-    for line in m["recipes"]:
-        options = line[3] if len(line) > 3 else {}
-        if set(options) - {"time", "heat"} or options.get("heat", "heated") not in ("heated", "superheated"):
-            sys.exit('%s, recipe %s: options are "time" and "heat" ("heated" or "superheated")' % (uid, line[0]))
-    if "withHeat" in m["layout"]:
-        sys.exit("%s: leave .withHeat() out, a recipe with \"heat\" adds it" % uid)
+    fluids = (".withInputTank(" in m["layout"]) + (".withSecondTank(" in m["layout"])
+    if re.search(r"SecondTank.*InputTank", m["layout"]):
+        sys.exit("%s: .withSecondTank() comes after .withInputTank()" % uid)
+    for name, ins, outs, *extra in m["recipes"]:
+        extra = extra[0] if extra else {}
+        if set(extra) - {"time", "heat"} or extra.get("heat") not in (None, "heated", "superheated"):
+            sys.exit("%s/%s: extra has \"time\" and \"heat\" (heated or superheated)" % (uid, name))
+        if extra.get("heat") and not heated(m):
+            sys.exit("%s/%s: a recipe with heat needs .withHeat() in the layout" % (uid, name))
+        if sum(isinstance(i, tuple) for i in ins) > fluids:
+            sys.exit("%s/%s: more fluids than input tanks (.withInputTank(mb), .withSecondTank(mb))" % (uid, name))
     if not m["recipes"]:
         sys.exit("%s: a machine needs at least one recipe" % uid)
 
@@ -135,8 +139,8 @@ def main():
         crafting(owned, m)
         for name, ins, outs, *extra in m["recipes"]:
             path = "%s/machines/%s" % (kind, name)
-            options = extra[0] if extra else {}
-            g.processing(kind, path, inputs(ins), results(outs), time=options.get("time", 100), heat=options.get("heat"))
+            extra = extra[0] if extra else {}
+            g.processing(kind, path, inputs(ins), results(outs), time=extra.get("time", 100), heat=extra.get("heat"))
             owned.file(g.RECIPES / (path + ".json"))
         owned.lang({key: labels[key], "block.%s.compressed_%s" % (g.MOD, uid): "Compressed " + labels[key],
                     "%s.recipe.%s" % (g.MOD, kind): kind_title, "%s.info.machine.%s" % (g.MOD, uid): info(m, known)})

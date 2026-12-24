@@ -25,7 +25,7 @@ public class BottomShaftRenderer<T extends KineticBlockEntity> extends KineticBl
         this(context, Direction.DOWN);
     }
 
-    /** The same for a block powered from {@code side} (up or down). */
+    /** With the shaft on another side: {@code UP} for machines heated from below. */
     public BottomShaftRenderer(BlockEntityRendererProvider.Context context, Direction side) {
         super(context);
         this.side = side;
@@ -41,7 +41,7 @@ public class BottomShaftRenderer<T extends KineticBlockEntity> extends KineticBl
     }
 
     public static <T extends KineticBlockEntity> SimpleBlockEntityVisualizer.Factory<T> visual(Direction side) {
-        // Create's SHAFT_HALF model points south, so rotate it from SOUTH to DOWN.
+        // Create's SHAFT_HALF model points south, so rotate it from SOUTH to the side.
         return (context, be, partialTick) -> new OrientedRotatingVisual<>(context, be, partialTick,
             Direction.SOUTH, side, Models.partial(AllPartialModels.SHAFT_HALF));
     }

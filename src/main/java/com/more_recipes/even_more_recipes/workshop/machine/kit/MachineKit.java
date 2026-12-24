@@ -86,7 +86,7 @@ public final class MachineKit {
         Machine<KitMachineBlock, KitMachineBlockEntity>[] machine = new Machine[1];
         boolean compressed = tier.isCompressed();
         Function<BlockBehaviour.Properties, KitMachineBlock> block =
-            props -> new KitMachineBlock(props, compressed, layout.heated(), () -> machine[0].type().get(), recipes);
+            props -> new KitMachineBlock(props, compressed, () -> machine[0].type().get(), recipes, layout.heated());
         BlockEntityFactory<KitMachineBlockEntity> blockEntity =
             (type, pos, state) -> new KitMachineBlockEntity(type, pos, state, compressed, layout);
         machine[0] = tier == CompressionTier.SUPER ? WorkshopMachines.registerSuper(id, block, blockEntity, properties)

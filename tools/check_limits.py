@@ -343,7 +343,7 @@ def run(ctx):
             elif own(rtype) in limited:
                 resolved[rtype] = (limited[own(rtype)], "RecipeLimits", [])
             elif kit.get(own(rtype)):
-                resolved[rtype] = ([*kit[own(rtype)][:4], True, kit[own(rtype)][4]], "KitRecipe", [])
+                resolved[rtype] = (list(kit[own(rtype)][:4]) + [True, kit[own(rtype)][4]], "KitRecipe", [])
             else:
                 cls, found = registered_class(java, index, classes, own(rtype))
                 resolved[rtype] = (found, cls, rules_for(classes, cls) if cls else [])
