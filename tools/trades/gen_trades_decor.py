@@ -85,10 +85,18 @@ def box(frm, to, tex):
     return {"from": frm, "to": to, "faces": {f: {"texture": tex} for f in ("north", "south", "east", "west", "up", "down")}}
 
 
+def candle(x):
+    """A candle with the UVs of vanilla's template_candle: the texture is empty outside its corner."""
+    e = box([x, 10.5, 7], [x + 2, 14, 9], "#candle")
+    for f, face in e["faces"].items():
+        face["uv"] = {"up": [0, 6, 2, 8], "down": [0, 14, 2, 16]}.get(f, [0, 8, 2, 11.5])
+    return e
+
+
 def candelabrum(cid, metal_tex, ingot):
     elements = [box([5, 0, 6], [11, 2, 10], "#metal"), box([7.25, 2, 7.25], [8.75, 10, 8.75], "#metal"),
                 box([3, 9, 7.25], [13, 10.5, 8.75], "#metal"),
-                box([3, 10.5, 7], [5, 14, 9], "#candle"), box([7, 10.5, 7], [9, 14, 9], "#candle"), box([11, 10.5, 7], [13, 14, 9], "#candle")]
+                candle(3), candle(7), candle(11)]
     dec.model("block/" + cid, {"textures": {"metal": metal_tex, "candle": "minecraft:block/candle", "particle": metal_tex},
                                "elements": elements})
     dec.blockstate(cid, {"variants": {"": {"model": dec.mdl(cid)}}})

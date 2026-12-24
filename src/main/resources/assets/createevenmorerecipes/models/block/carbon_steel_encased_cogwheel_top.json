@@ -1,5 +1,6 @@
 {
   "parent": "create:block/encased_cogwheel/block_top",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
     "1": "createevenmorerecipes:block/carbon_steel_casing_end",
     "4": "createevenmorerecipes:block/carbon_steel_casing_opening",

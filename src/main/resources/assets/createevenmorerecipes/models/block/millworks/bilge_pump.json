@@ -3,6 +3,7 @@
     "metal": "createevenmorerecipes:block/millworks/bilge_pump",
     "grate": "createevenmorerecipes:block/millworks/bilge_pump_grate",
     "shaft": "create:block/axis",
+    "shaft_end": "create:block/axis_top",
     "particle": "createevenmorerecipes:block/millworks/bilge_pump"
   },
   "elements": [
@@ -229,16 +230,17 @@
             10,
             10
           ],
-          "texture": "#shaft"
+          "texture": "#shaft_end"
         },
         "east": {
           "uv": [
-            0,
             6,
-            3,
-            10
+            13,
+            10,
+            16
           ],
-          "texture": "#shaft"
+          "texture": "#shaft",
+          "rotation": 90
         },
         "south": {
           "uv": [
@@ -247,16 +249,17 @@
             10,
             10
           ],
-          "texture": "#shaft"
+          "texture": "#shaft_end"
         },
         "west": {
           "uv": [
-            13,
             6,
-            16,
-            10
+            13,
+            10,
+            16
           ],
-          "texture": "#shaft"
+          "texture": "#shaft",
+          "rotation": 90
         },
         "up": {
           "uv": [
@@ -270,9 +273,9 @@
         "down": {
           "uv": [
             6,
-            0,
+            13,
             10,
-            3
+            16
           ],
           "texture": "#shaft"
         }

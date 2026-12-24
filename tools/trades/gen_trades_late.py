@@ -150,7 +150,7 @@ def decor_assets():
         t = mod("block/trades/" + r)
         box_block(r, [box([0, 0, 0], [16, 1, 16], "#r", name="rug")], {"r": t, "particle": t})
     bronze = {"b": mod("block/bronze_sheet_block"), "w": "minecraft:block/dark_oak_planks", "g": "minecraft:block/gold_block",
-              "i": "minecraft:block/iron_block", "glass": "minecraft:block/glass", "particle": mod("block/bronze_sheet_block")}
+              "i": "minecraft:block/iron_block", "glass": "minecraft:block/light_blue_stained_glass", "particle": mod("block/bronze_sheet_block")}
     # Carillon: a timber frame with a row of three bells, small to large (fixed shape 1..15)
     box_block("carillon", [
         box([1, 0, 1], [3, 16, 15], "#w", name="post_a"), box([13, 0, 1], [15, 16, 15], "#w", name="post_b"),

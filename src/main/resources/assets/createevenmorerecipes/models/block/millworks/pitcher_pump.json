@@ -3,6 +3,7 @@
     "metal": "createevenmorerecipes:block/millworks/pitcher_pump",
     "handle": "createevenmorerecipes:block/millworks/pitcher_pump_handle",
     "shaft": "create:block/axis",
+    "shaft_end": "create:block/axis_top",
     "particle": "createevenmorerecipes:block/millworks/pitcher_pump"
   },
   "elements": [
@@ -365,16 +366,17 @@
             10,
             10
           ],
-          "texture": "#shaft"
+          "texture": "#shaft_end"
         },
         "east": {
           "uv": [
-            0,
             6,
-            5,
-            10
+            11,
+            10,
+            16
           ],
-          "texture": "#shaft"
+          "texture": "#shaft",
+          "rotation": 90
         },
         "south": {
           "uv": [
@@ -383,16 +385,17 @@
             10,
             10
           ],
-          "texture": "#shaft"
+          "texture": "#shaft_end"
         },
         "west": {
           "uv": [
-            11,
             6,
-            16,
-            10
+            11,
+            10,
+            16
           ],
-          "texture": "#shaft"
+          "texture": "#shaft",
+          "rotation": 90
         },
         "up": {
           "uv": [
@@ -406,9 +409,9 @@
         "down": {
           "uv": [
             6,
-            0,
+            11,
             10,
-            5
+            16
           ],
           "texture": "#shaft"
         }

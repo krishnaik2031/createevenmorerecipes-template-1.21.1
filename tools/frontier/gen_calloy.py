@@ -125,7 +125,7 @@ def models_and_loot():
         parents = {"": "block", "_top": "block_top", "_bottom": "block_bottom", "_top_bottom": "block_top_bottom"}
         for suffix, parent in parents.items():
             write_model("block/calloy_encased_%s%s" % (kind, suffix),
-                        {"parent": "create:block/%s/%s" % (base, parent), "textures": textures_map})
+                        {"parent": "create:block/%s/%s" % (base, parent), "render_type": "minecraft:cutout_mipped", "textures": textures_map})
         item_model("calloy_encased_" + kind, {"parent": "create:block/%s/item" % base, "textures": {
             "1": cast("casing_end"), "casing": cast("casing"), "particle": cast("casing"), "side": side}})
         variants = {}

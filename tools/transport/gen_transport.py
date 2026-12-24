@@ -122,7 +122,8 @@ def make_filtered_chutes():
         remap = {"create:block/" + src: tex("%s_filtered_%s" % (tier, dst)) for src, dst in FILTERED_TEX.items()}
         block = jar_json("assets/create/models/block/smart_chute/block.json")
         write_model("block/transport/%s_filtered_chute/block" % tier, {
-            "parent": block["parent"], "textures": {k: remap.get(v, v) for k, v in block["textures"].items()},
+            "parent": block["parent"], "render_type": "minecraft:cutout_mipped",  # the open top and bottom, as Create's
+            "textures": {k: remap.get(v, v) for k, v in block["textures"].items()},
             "elements": block["elements"]})
         powered = jar_json("assets/create/models/block/smart_chute/block_powered.json")
         write_model("block/transport/%s_filtered_chute/block_powered" % tier, {
@@ -225,15 +226,18 @@ def make_depots():
 
 
 def plate_model(front, body, depth):
-    """A flat plate against the north face; the blockstate turns it to the block's facing."""
-    return {"parent": "minecraft:block/block", "textures": {"front": front, "body": body, "particle": body},
+    """A flat plate against the north face; the blockstate turns it to the block's facing. The holes of a see-through front show a
+    dark backing half a pixel behind it."""
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"front": front, "body": body, "particle": body},
             "elements": [{"from": [0, 0, 0], "to": [16, 16, depth],
                           "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#front"},
                                     "south": {"uv": [0, 0, 16, 16], "texture": "#body"},
                                     "east": {"uv": [0, 0, 16, depth], "texture": "#body", "rotation": 0},
                                     "west": {"uv": [0, 0, 16, depth], "texture": "#body", "rotation": 0},
                                     "up": {"uv": [0, 0, 16, depth], "texture": "#body"},
-                                    "down": {"uv": [0, 0, 16, depth], "texture": "#body"}}}]}
+                                    "down": {"uv": [0, 0, 16, depth], "texture": "#body"}}},
+                         {"from": [0, 0, 0.5], "to": [16, 16, 0.5],
+                          "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#body"}}}]}
 
 
 FACING_ROT = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "down": {"x": 90}, "up": {"x": 270}}

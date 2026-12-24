@@ -168,6 +168,17 @@ def cube(frm, to, tex):
     return box(frm, to, tex)
 
 
+def shaft_stub(z0):
+    """A shaft end on the south side. Create's axis textures are only opaque in the middle 4 pixels."""
+    side, end = [6, z0, 10, 16], [6, 6, 10, 10]
+    e = box([6, 6, z0], [10, 10, 16], {"north": "#shaft_end", "south": "#shaft_end", "east": "#shaft", "west": "#shaft", "up": "#shaft",
+                                       "down": "#shaft"},
+            uv={"north": end, "south": end, "east": side, "west": side, "up": side, "down": side})
+    for f in ("east", "west"):
+        e["faces"][f]["rotation"] = 90
+    return e
+
+
 def tower_model(prefix, part):
     side, top, leg_t = "#side", "#top", "#leg"
     faces = {"north": side, "south": side, "east": side, "west": side, "up": top, "down": top}
@@ -196,11 +207,11 @@ def pitcher_pump_model():
         box([6, 5, 0], [10, 7, 5], "#metal"),
         box([7, 9, 6], [9, 11, 8], "#handle"),
         box([7, 11, 2], [9, 13, 12], "#handle"),
-        box([6, 6, 11], [10, 10, 16], "#shaft"),
+        shaft_stub(11),
     ]
     write_model("block/millworks/pitcher_pump", {
         "textures": {"metal": TEXREF + "pitcher_pump", "handle": TEXREF + "pitcher_pump_handle",
-                     "shaft": "create:block/axis", "particle": TEXREF + "pitcher_pump"},
+                     "shaft": "create:block/axis", "shaft_end": "create:block/axis_top", "particle": TEXREF + "pitcher_pump"},
         "elements": elements})
 
 
@@ -223,11 +234,11 @@ def bilge_pump_model():
         box([3, 3, 3], [13, 13, 13], "#metal"),
         box([2, 2, 5], [14, 14, 7], "#metal"),
         box([5, 5, 0], [11, 11, 3], "#grate"),
-        box([6, 6, 13], [10, 10, 16], "#shaft"),
+        shaft_stub(13),
     ]
     write_model("block/millworks/bilge_pump", {
         "textures": {"metal": TEXREF + "bilge_pump", "grate": TEXREF + "bilge_pump_grate",
-                     "shaft": "create:block/axis", "particle": TEXREF + "bilge_pump"},
+                     "shaft": "create:block/axis", "shaft_end": "create:block/axis_top", "particle": TEXREF + "bilge_pump"},
         "elements": elements})
 
 

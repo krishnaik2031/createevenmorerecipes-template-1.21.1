@@ -1,5 +1,6 @@
 {
   "parent": "block/block",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
     "5": "createevenmorerecipes:block/transport/blazesteel_filtered_chute_large",
     "7": "createevenmorerecipes:block/transport/blazesteel_filtered_chute_smart",
