@@ -3,10 +3,10 @@
 import sys
 from pathlib import Path
 
-from gen_ponder_structures import Structure, burner, motor, ours, pipe, tank
+from gen_ponder_structures import Structure, burner, motor, ours, pipe, shaft, tank
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tables")]
-from ponder_scenes import all_scenes  # noqa: E402
+from ponder_scenes import all_engines, all_scenes  # noqa: E402
 
 
 def builder(scene):
@@ -40,4 +40,24 @@ def builder(scene):
     return build
 
 
-STRUCTURES = [builder(scene) for scene in all_scenes()]
+def engine_builder(e):
+    def build():
+        y = 1 if e["free"] in (None, "wind") else 2
+        s = Structure(e["id"], 5, y + 2, 5)
+        if e["free"] == "heat":
+            burner(s, 2, 1, 1)
+        elif e["free"] == "water":
+            s.put(2, 1, 1, "minecraft:water", level="0")
+        s.put(2, y, 1, ours(e["id"]), facing="north", lit=False)
+        shaft(s, 2, y, 2, "z")
+        s.put(2, y, 3, "create:large_cogwheel", axis="z")
+        if e["fluid"]:
+            pipe(s, 1, y, 1, "west", "east")
+            tank(s, 0, y, 1)
+            if y == 2:
+                s.put(0, 1, 1, "create:andesite_casing")
+        return s
+    return build
+
+
+STRUCTURES = [builder(scene) for scene in all_scenes()] + [engine_builder(e) for e in all_engines()]

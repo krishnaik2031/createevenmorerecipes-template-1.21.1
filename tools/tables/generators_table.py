@@ -1,6 +1,6 @@
 """Power sources, one entry each: run tools/tables/gen_generators.py after editing. An entry gives a block that burns items or a fluid,
-or runs on heat, and turns a shaft at its back, plus its Compressed version (4x the stress capacity, fuel use and tank): code, art,
-recipes, loot, names, JEI page. A redstone signal stops it, a comparator reads its fuel, goggles show it.
+or runs on heat, wind or water, and turns a shaft at its back, plus its Compressed version (4x the stress capacity, fuel use and tank): code, art,
+recipes, loot, names, JEI page, Ponder scene. A redstone signal stops it, a comparator reads its fuel, goggles show it.
 
 An entry is a dict:
   id, rpm, su   "peat_engine", 32, 64    speed, and stress capacity in SU per RPM (compare the Stirling Engine: 16, 48; the
@@ -9,12 +9,18 @@ An entry is a dict:
                                   ("any", 4)                     every furnace fuel, its burn time divided by 4
                                   ("fluid", "diesel", 20)        fluid or tag, mB a second
                                   "heat"                         the block below: heated 1x speed, superheated 2x
+                                  "wind"                         open sky; still at Y 64, faster up high, x1.5 in rain, x2 in a storm. "rpm"
+                                                                 is its best (as the Anemometer: 48 there)
+                                  "water"                        the block below: flowing water full speed, still water half
+                heat, wind and water stand alone or beside burned fuels, never two of them
   look          (metal, accent RGB); metals: cast_iron bronze steel
   craft         (pattern, key) of the plain block. Keep the gates: guide/rules.md
   info          what it is, in a sentence. Numbers and fuels are added to the JEI text by the generator
 Optional:
   name          shown name (default: the id in words)
   tank          mB (default 4000 with a fluid)
+  exhaust       ("exhaust_gas_id", 10)   a fluid it gives while it burns, mB a second; its tank full (4000 mB), it stops
+  ash           ("slag", 0.25)           an item it leaves after a share of the items it burns; 64 of them inside, it stops
   mechanism     of the Compressed recipe (default "thermal_mechanism")
   map           MapColor constant (default METAL)
 
@@ -23,7 +29,9 @@ Example:
    "craft": (["PPP", "PMS", "PPP"], {"P": "#gated/plates/cast_iron", "M": "thermal_mechanism", "S": "create:shaft"}),
    "info": "A small engine for any furnace fuel."},
 
-By hand: wind and water power, exhaust or by-products, engines of several blocks, a Ponder scene.
+  ponder        False for no scene
+
+By hand: engines of several blocks, turning sails and wheels, output that changes with the biome or the moon (Tide Mill).
 """
 
 GENERATORS = [

@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
+from generators_table import GENERATORS  # noqa: E402
 from machines_table import MACHINES  # noqa: E402
 from ponder_table import SCENES  # noqa: E402
 
@@ -25,6 +26,21 @@ def of_machine(m):
             % (name, m["info"], "above" if heat else "below"), "stress": m["stress"], "item": first(ins, False), "result": first(outs, False),
             "fluid": first(ins, True), "fluid_result": first(outs, True), "heat": "ultra" if ultra else heat, "cold": ".withCold()" in m["layout"],
             "second_fluid": fluids[1] if len(fluids) > 1 else None, **(m.get("ponder") or {})}
+
+
+def of_engine(e):
+    name = e.get("name") or " ".join(w.capitalize() for w in e["id"].split("_"))
+    fuels = e["fuel"] if isinstance(e["fuel"], list) else [e["fuel"]]
+    items = [f[0] for f in fuels if isinstance(f, tuple) and f[0] != "fluid"]
+    item = next(("minecraft:coal" if i == "any" else i for i in items if not i.startswith("#")), "minecraft:coal" if "#minecraft:coals" in items else None)
+    fluid = next((f[1] for f in fuels if isinstance(f, tuple) and f[0] == "fluid" and not f[1].startswith("#")), None)
+    return {"id": e["id"], "title": "Making power with the %s" % name, "name": name, "info": e["info"], "rpm": e["rpm"], "su": e["su"],
+            "item": item, "fluid": fluid, "free": next((f for f in fuels if isinstance(f, str)), None),
+            "exhaust": e["exhaust"][0] if "exhaust" in e else None, "ash": e["ash"][0] if "ash" in e else None}
+
+
+def all_engines():
+    return [of_engine(e) for e in GENERATORS if e.get("ponder", True)]
 
 
 def all_scenes():
