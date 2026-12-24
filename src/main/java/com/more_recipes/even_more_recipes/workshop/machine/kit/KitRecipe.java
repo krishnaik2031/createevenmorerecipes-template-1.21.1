@@ -15,13 +15,22 @@ public final class KitRecipe extends TradeRecipe {
     public static final int MAX_ITEMS = 9;
 
     private final boolean needsItems;
+    private final boolean heated;
 
     public KitRecipe(WorkshopRecipeType type, ProcessingRecipeParams params, MachineLayout layout) {
-        super(type, params, layout.inputSlots() > 0 ? MAX_ITEMS : 0, layout.inputTankCapacity() > 0 ? 1 : 0, layout.outputTanks());
+        super(type, params, layout.inputSlots() > 0 ? MAX_ITEMS : 0, (layout.inputTankCapacity() > 0 ? 1 : 0) + (layout.secondTankCapacity() > 0 ? 1 : 0),
+            layout.outputTanks());
         needsItems = layout.inputTankCapacity() == 0;
+        heated = layout.heated();
     }
 
     /** A machine with an input tank may run on its fluid alone. */
+    /** Heat comes from the block below ({@link MachineLayout#withHeat}). */
+    @Override
+    protected boolean canRequireHeat() {
+        return heated;
+    }
+
     @Override
     protected boolean needsItems() {
         return needsItems;

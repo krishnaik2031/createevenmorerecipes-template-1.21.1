@@ -116,6 +116,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
     public final ItemStackHandler inputInv;
     public final ItemStackHandler outputInv;
     public final @Nullable FluidTank inputTank;
+    /** For recipes with two fluids ({@link MachineLayout#withSecondTank}). */
+    public final @Nullable FluidTank secondTank;
     public final List<FluidTank> outputTanks;
     private final IItemHandler itemHandler;
     private final @Nullable IFluidHandler fluidHandler;
@@ -180,13 +182,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 markDirty();
             }
         };
-        inputTank = layout.inputTankCapacity() > 0 ? new FluidTank(layout.inputTankCapacity()) {
-            @Override
-            protected void onContentsChanged() {
-                inputsChanged = true;
-                markDirty();
-            }
-        } : null;
+        inputTank = inputTank(layout.inputTankCapacity());
+        secondTank = inputTank(layout.secondTankCapacity());
         List<FluidTank> outputs = new ArrayList<>();
         for (int i = 0; i < layout.outputTanks(); i++)
             outputs.add(new FluidTank(layout.outputTankCapacity()) {
@@ -212,7 +209,25 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         List<SizedFluidIngredient> fluids = recipe.getFluidIngredients();
         if (fluids.isEmpty())
             return true;
-        return inputTank != null && fluids.size() == 1 && fluids.get(0).test(inputTank.getFluid());
+        if (secondTank == null)
+            return inputTank != null && fluids.size() == 1 && fluids.get(0).test(inputTank.getFluid());
+        return fluidsFit(fluids, inputTank, secondTank) || fluidsFit(fluids, secondTank, inputTank);
+    }
+
+    /** Whether the first fluid is in {@code first} and the second one, if any, in {@code second}. */
+    private static boolean fluidsFit(List<SizedFluidIngredient> fluids, FluidTank first, FluidTank second) {
+        return fluids.size() <= 2 && fluids.get(0).test(first.getFluid())
+            && (fluids.size() == 1 || fluids.get(1).test(second.getFluid()));
+    }
+
+    private @Nullable FluidTank inputTank(int capacity) {
+        return capacity <= 0 ? null : new FluidTank(capacity) {
+            @Override
+            protected void onContentsChanged() {
+                inputsChanged = true;
+                markDirty();
+            }
+        };
     }
 
     /**
@@ -232,8 +247,12 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 inputInv.extractItem(slot, used[slot], false);
             }
         List<SizedFluidIngredient> fluids = recipe.getFluidIngredients();
-        if (!fluids.isEmpty() && inputTank != null)
-            inputTank.drain(fluids.get(0).amount(), IFluidHandler.FluidAction.EXECUTE);
+        if (!fluids.isEmpty() && inputTank != null) {
+            boolean swapped = secondTank != null && !fluidsFit(fluids, inputTank, secondTank);
+            (swapped ? secondTank : inputTank).drain(fluids.get(0).amount(), IFluidHandler.FluidAction.EXECUTE);
+            if (fluids.size() > 1 && secondTank != null)
+                (swapped ? inputTank : secondTank).drain(fluids.get(1).amount(), IFluidHandler.FluidAction.EXECUTE);
+        }
         return remainders;
     }
 
@@ -807,6 +826,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         upgrades.write(compound, registries);
         if (inputTank != null)
             compound.put("InputTank", inputTank.writeToNBT(registries, new CompoundTag()));
+        if (secondTank != null)
+            compound.put("SecondTank", secondTank.writeToNBT(registries, new CompoundTag()));
         for (int i = 0; i < outputTanks.size(); i++)
             compound.put("OutputTank" + i, outputTanks.get(i).writeToNBT(registries, new CompoundTag()));
         if (clientPacket) {
@@ -825,6 +846,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         upgrades.read(compound, registries);
         if (inputTank != null)
             inputTank.readFromNBT(registries, compound.getCompound("InputTank"));
+        if (secondTank != null)
+            secondTank.readFromNBT(registries, compound.getCompound("SecondTank"));
         for (int i = 0; i < outputTanks.size(); i++)
             outputTanks.get(i).readFromNBT(registries, compound.getCompound("OutputTank" + i));
         if (clientPacket) {
@@ -911,6 +934,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         }
     }
 
+    private boolean usedTogether(FluidStack a, FluidStack b) {
+        if (level == null)
+            return false;
+        for (RecipeHolder<R> holder : recipes()) {
+            List<SizedFluidIngredient> fluids = holder.value().getFluidIngredients();
+            if (fluids.size() == 2 && (fluids.get(0).ingredient().test(a) && fluids.get(1).ingredient().test(b)
+                || fluids.get(0).ingredient().test(b) && fluids.get(1).ingredient().test(a)))
+                return true;
+        }
+        return false;
+    }
+
     /** Tanks: [input] (if any), then the output tanks. */
     private class MachineFluids implements IFluidHandler {
 
@@ -918,11 +953,35 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
             List<FluidTank> all = new ArrayList<>(outputTanks.size() + 1);
             if (inputTank != null)
                 all.add(inputTank);
+            if (secondTank != null)
+                all.add(secondTank);
             all.addAll(outputTanks);
             return all;
         }
 
+        /**
+         * With two input tanks: the one already holding this fluid, else an empty one, but next to another fluid only when
+         * some recipe uses both (so a wrong fluid cannot block the second tank).
+         */
+        private @Nullable FluidTank tankFor(FluidStack stack) {
+            if (inputTank == null || secondTank == null || stack.isEmpty())
+                return null;
+            if (FluidStack.isSameFluidSameComponents(inputTank.getFluid(), stack))
+                return inputTank;
+            if (FluidStack.isSameFluidSameComponents(secondTank.getFluid(), stack))
+                return secondTank;
+            if (inputTank.isEmpty())
+                return (secondTank.isEmpty() ? acceptsFluid(stack) : usedTogether(stack, secondTank.getFluid())) ? inputTank : null;
+            return secondTank.isEmpty() && usedTogether(stack, inputTank.getFluid()) ? secondTank : null;
+        }
+
+        private boolean secondStuck() {
+            return secondTank != null && !secondTank.isEmpty() && !acceptsFluid(secondTank.getFluid());
+        }
+
         private boolean accepts(FluidStack stack) {
+            if (secondTank != null)
+                return tankFor(stack) != null;
             if (inputTank == null || stack.isEmpty())
                 return false;
             if (!inputTank.isEmpty())
@@ -937,7 +996,7 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         @Override
         public int getTanks() {
-            return (inputTank != null ? 1 : 0) + outputTanks.size();
+            return (inputTank != null ? 1 : 0) + (secondTank != null ? 1 : 0) + outputTanks.size();
         }
 
         @Override
@@ -952,11 +1011,15 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return inputTank != null && tank == 0 && accepts(stack);
+            return inputTank != null && tank < (secondTank != null ? 2 : 1) && accepts(stack);
         }
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
+            if (secondTank != null) {
+                FluidTank target = tankFor(resource);
+                return target == null ? 0 : target.fill(resource, action);
+            }
             return accepts(resource) ? inputTank.fill(resource, action) : 0;
         }
 
@@ -969,7 +1032,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 if (!drained.isEmpty())
                     return drained;
             }
-            return inputStuck() ? inputTank.drain(resource, action) : FluidStack.EMPTY;
+            FluidStack stuck = inputStuck() ? inputTank.drain(resource, action) : FluidStack.EMPTY;
+            return stuck.isEmpty() && secondStuck() ? secondTank.drain(resource, action) : stuck;
         }
 
         @Override
@@ -979,7 +1043,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
                 if (!drained.isEmpty())
                     return drained;
             }
-            return inputStuck() ? inputTank.drain(maxDrain, action) : FluidStack.EMPTY;
+            FluidStack stuck = inputStuck() ? inputTank.drain(maxDrain, action) : FluidStack.EMPTY;
+            return stuck.isEmpty() && secondStuck() ? secondTank.drain(maxDrain, action) : stuck;
         }
     }
 }

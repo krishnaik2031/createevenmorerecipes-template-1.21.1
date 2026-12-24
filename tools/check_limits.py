@@ -330,7 +330,7 @@ def run(ctx):
             elif own(rtype) in industry4:
                 resolved[rtype] = (list(industry4[own(rtype)]), "Industry4Recipe", rules_for(classes, "Industry4Recipe"))
             elif kit.get(own(rtype)):
-                resolved[rtype] = (list(kit[own(rtype)]) + [True, False], "KitRecipe", [])
+                resolved[rtype] = (list(kit[own(rtype)][:4]) + [True, kit[own(rtype)][4]], "KitRecipe", [])
             else:
                 cls, found = registered_class(java, index, classes, own(rtype))
                 resolved[rtype] = (found, cls, rules_for(classes, cls) if cls else [])

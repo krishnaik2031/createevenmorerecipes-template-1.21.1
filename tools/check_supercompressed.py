@@ -22,7 +22,10 @@ sets and no Supercompressed version.
 import re
 import sys
 
-from _check_common import ASSETS, DATA, MOD, cli, own
+from _check_common import ASSETS, DATA, MOD, ROOT, cli, own
+
+sys.path.insert(0, str(ROOT / "tools/tables"))
+from fluid_sets_table import SETS as FLUID_SETS  # noqa: E402
 
 NAME = "check_supercompressed"
 PREFIXES = ("super-",)
@@ -66,7 +69,8 @@ PENDING = {"compressed_" + base for base in (
     "blow_moulder", "film_blower", "thermoformer", "plastics_recycler")}
 
 FLUID_BLOCK = re.compile(
-    r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")
+    r"compressed_(?:(?:%s)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$"
+    % "|".join(["bronze", "steel", "cast_iron", *(t["id"] for t in FLUID_SETS)]))
 LINE = {"bronze": "titanium", "steel": "blazesteel", "cast_iron": "fortified_steel"}
 SHEETS = {m: "%s:%s_sheet_block" % (MOD, m) for m in ("bronze", "steel", "cast_iron", "titanium", "blazesteel", "fortified_steel")}
 
