@@ -116,9 +116,10 @@ class Owned:
         self.old = json.loads(manifest.read_text()) if manifest.exists() else {}
         self.sources = b"".join(Path(s).read_bytes() for s in (__file__, *sources))
         self.new_entries, self.lang_entries, self.current = {}, {}, None
+        self.paths = set()  # recipes written so far (recipe_lines.py)
 
     def new(self, name, line, key):
-        """Starts a line. `key`: its lang key, which must not exist yet when the line is new."""
+        """Starts a line. `key`: its lang key, which must not exist yet when the line is new (None: it has no name)."""
         if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
             sys.exit("%r: ids are lowercase with underscores" % name)
         if name in self.new_entries:

@@ -52,7 +52,11 @@ public enum FluidTier implements StringRepresentable {
     CRYOSTEEL("cryosteel_", Material.CRYOSTEEL, false),
     COMPRESSED_CRYOSTEEL("compressed_cryosteel_", Material.CRYOSTEEL, true),
     // Steel Variants chat 2: Stainless Steel, a food-grade side-grade of Steel (grade 4, no steam engine), appended.
-    STAINLESS("stainless_steel_", Material.STAINLESS, false);
+    STAINLESS("stainless_steel_", Material.STAINLESS, false),
+    // Appended by tools/tables/gen_fluid_sets.py from fluid_sets_table.py: never edit between the marks.
+    // <table>
+    // </table>
+    ;
 
     public static final Codec<FluidTier> CODEC = StringRepresentable.fromEnum(FluidTier::values);
 
@@ -88,7 +92,10 @@ public enum FluidTier implements StringRepresentable {
         // Plastic: corrosion resistant, but melts in any fluid at 400 K or hotter (lava 1300, molten metals 1500).
         PVC(0.5, Blocks.WHITE_CONCRETE, false, 2, 400),
         // Fluid Expansion III: fluoropolymer, resists every corrosion level incl. superacids (C3); melts above 590 K.
-        PTFE(2, Blocks.WHITE_CONCRETE, false, 3, 590);
+        PTFE(2, Blocks.WHITE_CONCRETE, false, 3, 590),
+        // <table>
+        // </table>
+        ;
 
         /** Multiplies every stat; fractional (Galvanized 1.5), so int stats are rounded at their call sites. */
         public final double grade;
@@ -127,8 +134,14 @@ public enum FluidTier implements StringRepresentable {
     public final String prefix;
     public final Material material;
     public final boolean compressed;
+    private final boolean engine;
 
     FluidTier(String prefix, Material material, boolean compressed) {
+        this(prefix, material, compressed, true);
+    }
+
+    FluidTier(String prefix, Material material, boolean compressed, boolean engine) {
+        this.engine = engine;
         this.prefix = prefix;
         this.material = material;
         this.compressed = compressed;
@@ -161,7 +174,7 @@ public enum FluidTier implements StringRepresentable {
 
     /** Fluid Expansion: the plastics (PVC, PTFE) and Stainless have no steam engine (so no boiler); every other tier does. */
     public boolean hasSteamEngine() {
-        return !material.plastic() && material != Material.STAINLESS;
+        return engine && !material.plastic() && material != Material.STAINLESS;
     }
 
     /** Block properties of this tier's blocks: the material's base block, PVC softened to strength 1, PTFE to 1.5. */

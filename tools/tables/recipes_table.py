@@ -1,0 +1,32 @@
+"""Recipes, one line each: run tools/tables/gen_recipes.py after editing. No JSON files by hand: a deleted line takes its file along.
+
+A line is (kind, name, inputs, result[, extra]). Specs ("4x minecraft:sand", "25% slag", "#gated/plates/steel", ("minecraft:water", 250)):
+tables_common.py; a bare id or tag is ours. `inputs` and `result` are one spec or a list of them.
+  Create kind    ("mixing", "wet_slag", ["2x slag", ("minecraft:water", 250)], ["wet_slag", "10% minecraft:flint"], {"heat": "heated"})
+                 milling crushing mixing compacting pressing cutting filling emptying splashing haunting deploying item_application
+                 sandpaper_polishing; any other bare kind is a type of ours (chem_mixing, a machine table type, ...)
+  crafting       ("shaped", "name", (["AB", "BA"], {"A": "slag", "B": "#c:ingots/iron"}), "4x slag_bricks")
+                 ("shapeless", "name", ["2x slag", "minecraft:clay_ball"], "slag_bricks"); "mechanical_crafting" is written like "shaped"
+  cooking        ("smelting", "name", "raw_thing", "thing", {"xp": 0.35, "time": 200}); also blasting smoking campfire_cooking
+  stonecutting   ("stonecutting", "name", "slag_bricks", "2x slag_brick_slab")
+  both ways      ("pack", "slag", "slag", "slag_block")                    9 to 1 and 1 to 9
+                 ("bottle", "syrup", ("syrup", 250), ("minecraft:glass_bottle", "syrup_bottle"))   Spout and Item Drain
+  sequence       ("sequenced_assembly", "name", ("start_item", [("filling", ("minecraft:lava", 250)), ("deploying", "#gated/plates/steel"),
+                 ("pressing",)]), "result", {"loops": 2, "via": "incomplete_thing"})
+  extra          time (ticks), heat ("heated" | "superheated"), xp, "if": "modid" (only with that mod), "if_tag": "c:ingots/tin" (only when
+                 the tag has items), "fields": {...} for any other JSON field of the type ("keep_held_item", "min_temperature", ...)
+
+In bulk: a dict writes its recipes once per row, with {names} filled in anywhere (names, ids, tags, patterns, amounts):
+  {"for": {"m": ["iron", "copper", "zinc"]}, "recipes": [
+      ("pressing", "{m}_foil", "#c:plates/{m}", "2x {m}_foil"), ("mixing", "{m}_paste", ["{m}_dust", ("minecraft:water", 100)], "{m}_paste")]},
+  "for": {"m": [...], "c": COLOURS} gives every combination; "for": [{"m": "iron", "mb": 90}, {"m": "zinc", "mb": 45}] only these rows
+  (values that belong together; "{mb}" alone stays a number). COLOURS are the 16 dyes; WOODS has {wood} and {log} for the 11 vanilla woods.
+  "skip": ["zinc_foil"] leaves single recipes out.
+
+Files go to recipe/<kind>/table/<name>.json. The rules still hold: gates and "no infinite metal" in guide/rules.md (check_all looks).
+"""
+
+from recipe_lines import COLOURS, WOODS  # noqa: F401
+
+RECIPES = [
+]

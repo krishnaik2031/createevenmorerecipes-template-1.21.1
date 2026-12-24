@@ -11,16 +11,19 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
+import com.simibubi.create.foundation.utility.CreateLang;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.createmod.catnip.gui.element.GuiGameElement;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -115,5 +118,9 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
             .scale(1.6)
             .at(90, 6)
             .render(graphics);
+        HeatCondition heat = recipe.getRequiredHeat();
+        if (heat != HeatCondition.NONE)
+            graphics.drawCenteredString(Minecraft.getInstance().font, CreateLang.translateDirect(heat.getTranslationKey()), 103, 60,
+                heat.getColor());
     }
 }
