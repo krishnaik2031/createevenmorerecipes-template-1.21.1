@@ -146,6 +146,8 @@ sessions), waits for the title screen, saves `build/client.png`, stops the game 
 server never loads: client setup and client mixins, blockstates, models, atlases, shaders. 1-2 minutes. Not part of `check_all.py`.
 
 **Pictures from a world:** `--world changed` (blocks and items whose blockstate, model or texture differs from `origin/main`) or `--world '<regex over ids>'`
+
+**Table Ponder scenes:** every `--world` run also plays each scene of `tools/tables/ponder_table.py` (and of the machine table) to its end, fails on a broken one (`client-ponder`) and takes a picture of the changed ones (`build/shots/ponder-NN.png`). Handwritten scenes are not played.
 (use it after a change that is only in Java). `gametest/WorldShots` opens a new flat world, places the blocks in their default state, 12 per
 picture, and saves `build/shots/blocks-NN.png` and `icons-NN.png` (item icons); the output says which block is where. `--flywheel-off` takes the
 blocks again with Flywheel off, so renderer and visual can be compared; `--max N` raises the limit of 48. It does nothing in a normal game (system

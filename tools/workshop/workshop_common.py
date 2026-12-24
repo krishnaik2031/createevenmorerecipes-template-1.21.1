@@ -129,8 +129,18 @@ def recolour(img, ramp):
     return out
 
 
+def save_png(path, img, **options):
+    """Saves `img` unless the file already holds the same pixels: Pillow versions encode differently, which would show as a change."""
+    from PIL import Image
+    path = Path(path)
+    if path.exists():
+        with Image.open(path) as old:
+            if old.size == img.size and old.convert("RGBA").tobytes() == img.convert("RGBA").tobytes():
+                return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, **options)
+
+
 def save_texture(path, img):
     """Writes textures/<path>.png (e.g. "block/compressed_seed_oil_press/casing")."""
-    out = TEXTURES / (path + ".png")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
+    save_png(TEXTURES / (path + ".png"), img)

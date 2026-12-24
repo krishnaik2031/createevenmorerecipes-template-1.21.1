@@ -6,7 +6,11 @@
 | :--- | :--- |
 | Plain decor (cube, pillar, stairs, slab, wall) | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it |
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
-| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from one `g.machine(...)` call in a `genlib` generator |
+| Plain item or part | One line in `ITEMS` in `tools/tables/items_table.py`, run `tools/tables/gen_items.py` |
+| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions, JEI and Ponder | One entry in `MACHINES` in `tools/tables/machines_table.py`, run `tools/tables/gen_machines.py` |
+| The same with a model or art of its own | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from one `g.machine(...)` call in a `genlib` generator |
+| Ponder scene of an existing single-block Workshop machine | One entry in `SCENES` in `tools/tables/ponder_table.py`, run `tools/tables/gen_machine_ponder.py` |
+| Grand Multiblock | One entry in `NEW_MULTIBLOCKS` in `tools/multiblocks/multiblocks_table.py`, run `tools/multiblocks/gen_multiblocks.py` |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
 | Any other block with a block entity | One `BlockKit.block(...).entity(...)` chain (`util/BlockKit`): stress, item / fluid access and creative tab included |
 | Block whose front faces the player | Extend `util/HorizontalFacingBlock` (combines with `IBE`) |

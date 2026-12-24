@@ -197,6 +197,22 @@ TIER_COLORS = {
 }
 
 
+# New structures: multiblocks_table.py (one entry each), merged into the tables above
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/tables"), str(pathlib.Path(__file__).resolve().parent)]
+import tables_common as tc  # noqa: E402
+from multiblocks_table import NEW_MULTIBLOCKS  # noqa: E402
+
+NEW_WALLS = {m["wall"]["id"]: m["wall"] for m in NEW_MULTIBLOCKS if isinstance(m["wall"], dict)}
+WALLS.update({wid: (w["base"], w["dark"], w["style"]) for wid, w in NEW_WALLS.items()})
+
+
+def wall_of(m):
+    return m["wall"]["id"] if isinstance(m["wall"], dict) else m["wall"]
+
+
+MULTIBLOCKS += [(m["id"], m["name"], m["tier"], *m["size"], wall_of(m), m["summary"]) for m in NEW_MULTIBLOCKS]
+
+
 def write_json(path: pathlib.Path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2) + "\n")
@@ -234,7 +250,7 @@ def make_wall_texture(path: pathlib.Path, base, dark, style):
         d.rectangle([0, 0, 15, 15], outline=(*dark, 255))
         d.line([(0, 0), (15, 15)], fill=(*dark, 255))
         d.line([(15, 0), (0, 15)], fill=(*dark, 255))
-    img.save(path)
+    tc.g.save_png(path, img)
 
 
 def make_hatch_texture(path: pathlib.Path, frame, accent):
@@ -245,7 +261,7 @@ def make_hatch_texture(path: pathlib.Path, frame, accent):
     d.rectangle([0, 0, 15, 15], outline=(*darker, 255))
     d.rectangle([3, 3, 12, 12], fill=(38, 42, 48, 255), outline=(*accent, 255))
     d.rectangle([6, 6, 9, 9], fill=(*accent, 255))
-    img.save(path)
+    tc.g.save_png(path, img)
 
 
 def make_controller_front(path: pathlib.Path, base, dark, state):
@@ -257,7 +273,7 @@ def make_controller_front(path: pathlib.Path, base, dark, state):
     lamp = (200, 50, 50, 255) if state == "off" else (240, 190, 50, 255) if state == "formed" else (70, 230, 110, 255)
     d.rectangle([4, 4, 11, 7], fill=lamp)
     d.rectangle([3, 11, 12, 13], fill=(*dark, 255))
-    img.save(path)
+    tc.g.save_png(path, img)
 
 
 def make_item_texture(path: pathlib.Path, color, shape):
@@ -276,7 +292,7 @@ def make_item_texture(path: pathlib.Path, color, shape):
     else:
         d.rectangle([3, 3, 12, 12], fill=(*color, 255), outline=(*dark, 255))
         d.rectangle([6, 6, 9, 9], fill=(240, 246, 252, 255))
-    img.save(path)
+    tc.g.save_png(path, img)
 
 
 def loot_table(block_id):
@@ -453,6 +469,8 @@ def gen_crafting_recipes():
         # Deep Freeze chat 5: Cryosteel plates + Cryo Insulation Panels; Titanium plates + Insulated Glass (both cold-gated inputs)
         "superconductor_casing": (["CI", "IC"], {"C": {"tag": f"{MOD}:gated/plates/cryosteel"}, "I": {"item": f"{MOD}:cryo_insulation_panel"}}, 4),
         "deep_freeze_casing": (["TG", "GT"], {"T": {"tag": f"{MOD}:gated/plates/titanium"}, "G": {"item": f"{MOD}:insulated_glass"}}, 4),
+        **{wid: (w["craft"][0], {k: tc.g.ing(tc.one(v)) for k, v in w["craft"][1].items()},
+                 w["craft"][2] if len(w["craft"]) > 2 else 4) for wid, w in NEW_WALLS.items()},
     }
     for wid, (pat, key, count) in wall_recipes.items():
         write_json(DATA / f"recipe/crafting/multiblocks/{wid}.json", {
@@ -553,7 +571,8 @@ def gen_crafting_recipes():
         "cryosteel": {"item": f"{MOD}:cryosteel_sheet_block"},
     }
     # Deep Freeze chat 5: the cold structures take a cold mechanism instead of the Thermal Mechanism (both are built on one)
-    controller_mech = {"superconductor_foundry": "cryo_mechanism", "deep_freeze_hall": "ice_mechanism"}
+    controller_mech = {"superconductor_foundry": "cryo_mechanism", "deep_freeze_hall": "ice_mechanism",
+                       **{m["id"]: m["mechanism"] for m in NEW_MULTIBLOCKS if "mechanism" in m}}
     for mid, _name, tier, _w, _h, _d, wall_id, _summary in MULTIBLOCKS:
         mech = f"{MOD}:andesite_mechanism" if tier == "frontier" else f"{MOD}:{controller_mech.get(mid, 'thermal_mechanism')}"
         write_json(DATA / f"recipe/crafting/multiblocks/{mid}_controller.json", {
@@ -1133,7 +1152,91 @@ def gen_lang():
     subprocess.run([sys.executable, str(ROOT / "tools/lang_add.py"), *pairs], cwd=str(ROOT), check=True)
 
 
+def table_files(m):
+    """Every file one table entry owns (the generator writes them with the older structures' code)."""
+    mid, wall = m["id"], wall_of(m) if isinstance(m["wall"], dict) else None
+    found = list((DATA / f"recipe/grand_multiblock/{mid}").glob("*.json"))
+    for name in [mid + "_controller"] + ([wall] if wall else []):
+        found += [DATA / f"loot_table/blocks/{name}.json", DATA / f"recipe/crafting/multiblocks/{name}.json",
+                  ASSETS / f"blockstates/{name}.json", ASSETS / f"models/item/{name}.json"]
+        for folder in ("models/block/multiblocks", "textures/block/multiblocks"):
+            found += (ASSETS / folder).glob(name + ".*")
+    for folder in ("models/block/multiblocks", "textures/block/multiblocks"):
+        found += (ASSETS / folder).glob(mid + "_controller_*")
+    return sorted(set(found))
+
+
+def table_java():
+    """The table's MultiblockDef constants and wall ids, written between the // <table> marks."""
+    defs, walls = "", ""
+    for m in NEW_MULTIBLOCKS:
+        w, h, d = m["size"]
+        shell = w * h * d - max(0, w - 2) * max(0, h - 2) * max(0, d - 2) - 1
+        flag = lambda value: "true" if value else "false"  # noqa: E731
+        cold = f"ColdLevel.{m['cold']}, " if m.get("cold") else ""
+        defs += (f'    {m["id"].upper()}("{m["id"]}", {json.dumps(m["name"])}, GrandTier.{m["tier"].upper()},\n'
+                 f'        {w}, {h}, {d}, "{wall_of(m)}", {m.get("walls", shell // 2)}, {m["time"]}, {m.get("stress", 0)}, '
+                 f'{flag(m.get("heat"))}, {flag(m.get("stress"))}, false, false, {cold}\n'.replace(", \n", ",\n")
+                 + f'        {json.dumps(m["summary"], ensure_ascii=False)}),\n')
+        if isinstance(m["wall"], dict):
+            walls += f'        "{wall_of(m)}",\n'
+    for name, indent, body in (("MultiblockDef", "    ", defs), ("GrandMultiblocks", "        ", walls)):
+        path = tc.g.JAVA / f"multiblocks/{name}.java"
+        text = path.read_text(encoding="utf-8")
+        head, rest = text.split("// <table>", 1)
+        first, rest = rest.split("\n", 1)
+        tc.write_text(path, head + "// <table>" + first + "\n" + body + indent + "// </table>" + rest.split("// </table>", 1)[1])
+
+
+def gen_table():
+    """Recipes, Java and clean-up of multiblocks_table.py. The shared passes above already wrote the rest."""
+    owned = tc.Owned(pathlib.Path(__file__).with_name("multiblocks_manifest.json"))
+    keys = {"id", "name", "tier", "size", "wall", "time", "summary", "recipes", "stress", "heat", "cold", "walls", "mechanism"}
+    for m in NEW_MULTIBLOCKS:
+        mid = m["id"]
+        if set(m) - keys or m["tier"] not in TIER_COLORS or not m["recipes"]:
+            sys.exit(f"{mid}: bad entry (see the format in multiblocks_table.py)")
+        for recipe in m["recipes"]:
+            if recipe[0] == "copy":
+                scaled_copy(mid, *recipe[1:])
+                continue
+            name, ins, outs, *extra = recipe
+            opts = extra[0] if extra else {}
+            gm_recipe(mid, name, items=tc.inputs(ins), results=tc.results(outs), time=opts.get("time", m["time"]),
+                      heat=opts.get("heat", "heated" if m.get("heat") else "none"))
+        owned.new(mid, m, None)  # check_new_ids() already looked for a clash
+        owned.file(*table_files(m))
+        owned.tag("minecraft:block/mineable/pickaxe", mid + "_controller")
+        text = tc.names()
+        mine = [f"block.{MOD}.{mid}_controller", f"{MOD}.info.gm.{mid}"]
+        if isinstance(m["wall"], dict):
+            wall = wall_of(m)
+            mine.append(f"block.{MOD}.{wall}")
+            owned.tag("minecraft:block/mineable/" + ("axe" if m["wall"]["style"] == "slat" else "pickaxe"), wall)
+        owned.lang({k: text[k] for k in mine})
+    table_java()
+    owned.finish()
+
+
+def check_new_ids():
+    """Before anything is written: a new entry must not take an id the mod already has."""
+    manifest = pathlib.Path(__file__).with_name("multiblocks_manifest.json")
+    old = json.loads(manifest.read_text()) if manifest.exists() else {}
+    known = tc.names()
+    ids = [m[0] for m in MULTIBLOCKS]
+    for m in NEW_MULTIBLOCKS:
+        if ids.count(m["id"]) > 1 or m["id"] not in old and f"block.{MOD}.{m['id']}_controller" in known:
+            sys.exit(f"{m['id']}: there is already a Grand Multiblock with this id")
+        if isinstance(m["wall"], str) and m["wall"] not in WALLS:
+            sys.exit(f"{m['id']}: no wall block {m['wall']}")
+    # Claim new ids before writing, so a run that stops halfway can simply be repeated
+    fresh = {m["id"]: {"hash": "", "files": [], "tags": [], "lang": []} for m in NEW_MULTIBLOCKS if m["id"] not in old}
+    if fresh:
+        write_json(manifest, {**old, **fresh})
+
+
 def main():
+    check_new_ids()
     p1, a1 = gen_walls()
     p2 = gen_hatches()
     p3 = gen_controllers()
@@ -1144,6 +1247,7 @@ def main():
     gen_processing_recipes()
     gen_advancements()
     gen_lang()
+    gen_table()
     print(f"Generated Grand Multiblocks assets/recipes/advancements/lang ({len(MULTIBLOCKS)} controllers, {len(WALLS)} walls, {len(HATCH_ROLES)+1} hatches/ports).")
 
 

@@ -16,7 +16,7 @@ Plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: block
 Subclass Create's block, give it **its own `BlockEntityType`** (often reusing Create's BE class, e.g. `FluidPipeBlockEntity`, `SmartFluidPipeBlockEntity`). The distinct type is what keeps behaviour separate: Create's `ConnectivityHandler` only merges tanks of the same BE type, renderers are per type, and mixins test `instanceof` on our subclasses. Override Create methods that hard-code `AllBlocks.X` / `AllBlockEntityTypes.X` where they are overridable. Where they aren't, use a mixin.
 
 ## Machine kit
-Three levels; take the first that fits a new machine (existing machines are not converted):
+First choice: an entry in `tools/tables/machines_table.py`. `gen_machines.py` writes the `MachineKit` line (`workshop/machine/kit/GeneratedMachines.java`), seven stock shapes with recoloured casing, crafting, recipes, JEI text and Ponder scene, and runs the Supercompressed generator. Otherwise three levels; take the first that fits a new machine (existing machines are not converted):
 
 1. **`workshop/machine/kit/MachineKit.machine(id, recipeType, layout, stressPerRpm, colour)`**: a plain processing machine with its own recipe type **and** its Compressed and Supercompressed versions from one line in a holder:
    ```java
