@@ -13,10 +13,11 @@ Planned 2026-12-24. Create's machines and logistics freeze in unloaded chunks. A
 - As cheat-resistant as possible: the rules below are the core of the update, not polish.
 - Factories without inputs: only an allowed list of renewables (cobblestone, logs, crops, ...) at a low fixed cap per hour that measuring cannot raise; never metals or gems.
 - Balanced payout: 50% speed for up to 2 h per trip at the first tier, up to 75% for up to 8 h at the best tier. Always worse than keeping the factory loaded.
+- Model and effort (changed 2026-12-24): chat 1 on Opus low, chats 2-3 on Sonnet low. Opus low was not in the effort trial (`guide/model-choice.md`): note there how chat 1 went.
 
 ## Features and chats (sequential, each merged before the next; model + effort are suggestions)
-1. **Core (Opus high, exploits pass every normal check):** (1) Factory Ledger, Brass tier; (2) Input Dock; (3) Output Dock; (4) linking tool with area outline; (5) measuring; (6) recipe checking; (7) owner-online clock and safe payout.
-2. **Content (Sonnet medium):** (8) Steel Ledger; (9) Titanium Ledger; (10) Fluid Docks; (11) fuel use (fuel is an input like any other); (12) renewables list and Harvest Dock; (13) factory-to-factory links at average rates (no simulated packages).
+1. **Core (Opus low; medium only if recipe checking or safe payout proves difficult; a mixin into Create internals goes to Opus high):** (1) Factory Ledger, Brass tier; (2) Input Dock; (3) Output Dock; (4) linking tool with area outline; (5) measuring; (6) recipe checking; (7) owner-online clock and safe payout.
+2. **Content (Sonnet low):** (8) Steel Ledger; (9) Titanium Ledger; (10) Fluid Docks; (11) fuel use (fuel is an input like any other); (12) renewables list and Harvest Dock; (13) factory-to-factory links at average rates (no simulated packages).
 3. **Polish (Sonnet low):** (14) "While you were away" report; (15) Display Source and comparator output; (16) time and efficiency upgrades; (17) server config; (18) Ponder, JEI pages, advancements. Also guide, Sable run and performance check.
 
 ## Anti-cheat rules (chat 1 builds them, later chats must keep them)
