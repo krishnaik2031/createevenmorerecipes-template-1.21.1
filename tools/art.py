@@ -38,6 +38,15 @@ MACHINE_SHAPES = {
 
 # Drawn in order: (primitive, coordinates, colour). b = base, a = accent, d = dark accent, 0 = cut a hole.
 ITEM_SHAPES = {
+    # finds (tools/tables/treasure_table.py)
+    "fossil": [("oval", (2, 2, 13, 13), "b"), ("oval", (4, 4, 11, 11), "d"), ("oval", (5, 5, 11, 11), "b"), ("oval", (7, 7, 9, 9), "a")],
+    "coin": [("oval", (3, 3, 12, 12), "b"), ("oval", (5, 5, 10, 10), "d"), ("rect", (7, 6, 8, 9), "a")],
+    "bone": [("line", (4, 11, 11, 4), "b"), ("line", (5, 11, 12, 4), "b"), ("line", (4, 10, 11, 3), "b"), ("rect", (2, 10, 3, 11), "b"),
+             ("rect", (4, 12, 5, 13), "b"), ("rect", (10, 2, 11, 3), "a"), ("rect", (12, 4, 13, 5), "a")],
+    "tablet": [("poly", (3, 2, 12, 2, 13, 5, 12, 13, 5, 13, 2, 10), "b"), ("line", (5, 5, 10, 5), "d"), ("line", (5, 7, 8, 7), "d"),
+               ("line", (6, 9, 10, 9), "d"), ("rect", (10, 7, 10, 7), "a")],
+    "vase": [("rect", (5, 2, 10, 3), "a"), ("rect", (6, 4, 9, 4), "b"), ("oval", (3, 5, 12, 13), "b"), ("line", (3, 9, 12, 9), "a"),
+             ("rect", (6, 14, 9, 14), "b")],
     "plate": [("poly", (1, 8, 9, 3, 14, 7, 6, 12), "b")],
     "sheet": [("poly", (2, 3, 13, 3, 13, 12, 2, 12), "b"), ("line", (4, 6, 11, 6), "a"), ("line", (4, 9, 11, 9), "a")],
     "rod": [("poly", (2, 12, 11, 3, 13, 5, 4, 14), "b")],

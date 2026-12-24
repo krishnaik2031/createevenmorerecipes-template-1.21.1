@@ -338,6 +338,17 @@ SELF_RETURN_LIMIT = 3.99
 SELF_RETURN = {("clay", "minecraft:clay_ball"), ("dripstone_gravel", "minecraft:pointed_dripstone")}
 
 
+# Finds that turn up in a sifter: ("sift", group, chance) in tools/tables/treasure_table.py
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tables"))
+from treasure_table import TREASURE  # noqa: E402
+
+for _find in TREASURE:
+    for _kind, _group, _chance, *_ in _find["found"]:
+        if _kind == "sift":
+            _ingredient, _time, _first, _organics, _metals = GROUPS[_group]
+            GROUPS[_group] = (_ingredient, _time, _first, _organics + [("%s:%s" % (MOD, _find["id"]), P_from(_chance * 100, _chance * 140))], _metals)
+
+
 def tokens(ident):
     return set(re.split(r"[:/_]", ident))
 

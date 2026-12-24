@@ -571,6 +571,7 @@ public class CreateEvenMoreRecipes {
 
     static {
         LOOT_MODIFIERS.register("advanced_factory_gauge", () -> TieredGaugeLootModifier.CODEC);
+        LOOT_MODIFIERS.register("find", () -> com.more_recipes.even_more_recipes.util.FindLootModifier.CODEC); // tools/tables/gen_treasure.py
         LOOT_MODIFIERS.register("culinary_seeds", () -> com.more_recipes.even_more_recipes.culinary.crops.CulinarySeedsLootModifier.CODEC);
     }
 
@@ -744,6 +745,11 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.workshop.generator.GeneratedGenerators.init(); // tools/tables/gen_generators.py
         com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.init(); // tools/tables/gen_sensors.py
         com.more_recipes.even_more_recipes.gear.GearKit.init(modEventBus); // tools/tables/gen_gear.py
+        com.more_recipes.even_more_recipes.gear.ArmorSetKit.init(modEventBus); // tools/tables/gen_armor_sets.py
+        com.more_recipes.even_more_recipes.hardware.upgrade.GeneratedUpgrades.init(); // tools/tables/gen_upgrades.py
+        com.more_recipes.even_more_recipes.culinary.crops.GeneratedCrops.init(); // tools/tables/gen_crops.py
+        com.more_recipes.even_more_recipes.util.GeneratedTreasure.init(); // tools/tables/gen_treasure.py
+        com.more_recipes.even_more_recipes.util.TradeKit.init(); // what the crop and treasure tables trade
         com.more_recipes.even_more_recipes.pipekit.PipeDeviceKit.init(); // tools/tables/gen_pipe_devices.py
         com.more_recipes.even_more_recipes.linkkit.LinkKit.init(); // tools/tables/gen_links.py
         com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
@@ -1179,6 +1185,8 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.ITEMS.forEach(out);
             com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.ITEMS.forEach(out);
             com.more_recipes.even_more_recipes.gear.GearKit.tabItems().forEach(out); // tools/tables/gear_table.py
+            com.more_recipes.even_more_recipes.gear.ArmorSetKit.tabItems().forEach(out); // tools/tables/armor_sets_table.py
+            com.more_recipes.even_more_recipes.util.GeneratedTreasure.ITEMS.forEach(item -> out.accept(item.toStack())); // tools/tables/treasure_table.py
             com.more_recipes.even_more_recipes.linkkit.LinkKit.tabItems().forEach(out); // the lines; the ends are BlockKit blocks
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(out); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(out);

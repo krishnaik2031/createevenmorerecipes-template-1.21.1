@@ -31,7 +31,7 @@ public final class GearKit {
 
     public static DeferredItem<GearItem> gear(String id, GearSpec spec) {
         DeferredItem<GearItem> item = CreateEvenMoreRecipes.ITEMS.registerItem(id,
-            properties -> spec.use == GearSpec.Use.WEAR ? new WornGearItem(properties, spec) : new GearItem(properties, spec));
+            properties -> spec.slot != null ? new WornGearItem(properties, spec) : new GearItem(properties, spec));
         ALL.add(item);
         return item;
     }

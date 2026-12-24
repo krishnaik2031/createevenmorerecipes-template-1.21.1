@@ -145,6 +145,32 @@ def check_fluid(uid, spec):
         sys.exit("%s: no fluid is in the tag %s; name the fluid, or a tag that exists (tools/tag_find.py)" % (uid, spec))
 
 
+TRADERS = ("armorer butcher cartographer cleric farmer fisherman fletcher leatherworker librarian mason shepherd toolsmith weaponsmith "
+           "wanderer").split()
+
+
+def check_trades(uid, trades):
+    """The "trades" list of a crop or find: ("farmer", level 1-5, "sells" or "buys", how many, emeralds)."""
+    for trade in trades:
+        if len(trade) != 5 or trade[0] not in TRADERS or not 1 <= trade[1] <= (2 if trade[0] == "wanderer" else 5) or \
+                trade[2] not in ("sells", "buys") or trade[0] == "wanderer" and trade[2] == "buys":
+            sys.exit('%s: a trade is ("farmer", level, "sells" or "buys", count, emeralds), or ("wanderer", 1 or 2, "sells", count, emeralds)' % uid)
+    return trades
+
+
+def trade_code(trades, sold, bought):
+    """Java lines: `sold` is the item they sell, `bought` the one they buy."""
+    return ['        TradeKit.%s("%s", %d, "%s", %d, %d);' % (
+        what, who if who == "wanderer" else "minecraft:" + who, level, g.ref(sold if what == "sells" else bought), count, emeralds)
+        for who, level, what, count, emeralds in trades]
+
+
+def trade_words(trades):
+    return " ".join("%s %s %d for %d emerald%s." % (
+        "The Wandering Trader" if who == "wanderer" else "A level %d %s" % (level, title(who)), what, count, emeralds, "" if emeralds == 1 else "s")
+        for who, level, what, count, emeralds in trades)
+
+
 DOES = {"damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3}  # a GearAction and how many numbers it takes
 
 
@@ -248,7 +274,19 @@ class Owned:
     def tag(self, path, name):
         self.current["tags"].append([path, g.ref(name)])
 
+    def json(self, path, container, name, value=None):
+        """One entry of a shared JSON file: `name` in the list `container`, or `name: value` in the dict. Goes when the line goes."""
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data[container], list):
+            if name not in data[container]:
+                data[container].append(name)
+        else:
+            data[container][name] = value
+        g.write_json(path, data)
+        self.current.setdefault("json", []).append([str(path.relative_to(g.ROOT)), container, name])
+
     def lang(self, entries):
+        entries = {k: re.sub(r"(?<!%)%(?![%sd0-9])", "%%", v) for k, v in entries.items()}  # the game formats them: a percent sign is %%
         self.current["lang"] += list(entries)
         self.lang_entries.update(entries)
 
@@ -258,7 +296,7 @@ class Owned:
 
     def finish(self):
         def every(entries, field):
-            return {tuple(x) if isinstance(x, list) else x for e in entries.values() for x in e[field]}
+            return {tuple(x) if isinstance(x, list) else x for e in entries.values() for x in e.get(field, ())}
         for f in every(self.old, "files") - every(self.new_entries, "files"):
             path = g.ROOT / f
             path.unlink(missing_ok=True)
@@ -266,6 +304,13 @@ class Owned:
             while folder.is_dir() and not any(folder.iterdir()):
                 folder.rmdir()
                 folder = folder.parent
+        for path, container, name in every(self.old, "json") - every(self.new_entries, "json"):
+            data = json.loads((g.ROOT / path).read_text(encoding="utf-8"))
+            if isinstance(data[container], list):
+                data[container] = [n for n in data[container] if n != name]
+            else:
+                data[container].pop(name, None)
+            g.write_json(g.ROOT / path, data)
         wanted = every(self.new_entries, "tags")
         for path, name in sorted(every(self.old, "tags") - wanted):
             target = g._tag_path(path)

@@ -188,6 +188,10 @@ public final class MachineUpgrades {
             player.displayClientMessage(Component.translatable("createevenmorerecipes.upgrade.sifter_only"), true);
             return InteractionResult.FAIL;
         }
+        if (!item.fits(machine.getBlockState().getBlock())) {
+            player.displayClientMessage(Component.translatable("createevenmorerecipes.upgrade.other_machine"), true);
+            return InteractionResult.FAIL;
+        }
         MachineUpgradeState.Refusal refusal = machine.upgrades.check(item);
         if (refusal != null) {
             player.displayClientMessage(Component.translatable(refusal == MachineUpgradeState.Refusal.FULL
