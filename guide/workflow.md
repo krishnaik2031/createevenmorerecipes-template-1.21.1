@@ -53,3 +53,11 @@ Measured 2026-12-21 on one Sonnet build task (the Millwright brief, 5 runs): wit
 
 **Target: at least half of your messages contain two or more tool calls, and the whole task in about 25 requests or fewer.** Plan two or three steps ahead every single time. Before you send each message, look at it again: if it has one call, ask whether anything else could go with it. Almost always, something can.
 ```
+
+## Full text of the shortened CLAUDE.md rules
+Moved 2026-12-24; where this differs from an older section above (small tasks on the current branch), this one holds.
+
+- **Naming chats:** on the first prompt of an update chat (new features or systems; never other chats) rename it (cloud: `mcp__claude-code-remote__set_session_title`; local: `mcp__claude-vscode__renameSession`, `isAskedFor: true`; load it with ToolSearch first) to `<TwoWordTopic><Plan|Execute>`, PascalCase, no spaces: `MoreTreesPlan` (planning, `/ask`), `MoreTreesExecute` (building). Name the topic, not the chat number; planning and building use the same topic (the plan file's `chat_topic`).
+- **Models:** planning on Sonnet; building on Sonnet low (medium for a new framework: higher effort did not help, `guide/model-choice.md`); Opus high only for large cross-system updates, mixins against Create internals and final review of large merges. Main agent by default (each subagent re-pays CLAUDE.md, the brief and the review); large updates only: 2-4 subagents (`haiku` bulk JSON copied from named siblings, `sonnet` independent Java chunks or generators), never one per block or for generated files, balance or mixins. Briefing rules: `guide/workflow.md`.
+- **Local sessions, worktrees:** do ALL work in a worktree, never directly on `main` or the current branch: every task that changes files, however small (bug fixes and one-line edits too), gets its own (tell the user): `git worktree add -q ../<name> -b <name>` (without `-q` the progress lines cost ~1-2k tokens). Read-only questions and planning that write nothing need none.
+- **Local sessions, when a task is finished** (build and checks pass): run `/finish` yourself, do not wait to be asked (full checks, guide, version, commit, merge into `main`, **push `main`**, delete the worktree and branch). Only remove worktrees and branches you created; leave other tools' worktrees alone.

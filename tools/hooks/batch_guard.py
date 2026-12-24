@@ -9,10 +9,12 @@ Rules (Bash command, or Read/Edit/Write file_path):
   2. A lone `grep -n ...` / `sed -n 'A,Bp' ...` on a file                      -> tools/grep_ctx.py REGEX PATH [-C N]
   3. Raw `./gradlew build|compileJava|classes|jar`                             -> tools/build_quiet.py [task]
   4. Reading/editing en_us.json, fabrication/yields.json, mineable/pickaxe.json -> lang_find/lang_add, the generator, tag_find/tag_add
-  5. `cat` of more than 8 KB of .java / .md / .py files (guides, memory)        -> outline + Read a range, guide_section.py, plan_section.py
+  5. `cat` / `sed -n A,Bp` / `head` / `tail` printing more than 8 KB of .java / .md / .py text in one command, or a Read of a
+     whole such file over 20 KB (no offset/limit)                               -> outline + Read a range, guide_section.py, plan_section.py
   6. Cloud sessions only: a push to `main`, `git worktree add`, tools/finish_merge.sh -> the session branch and tools/cloud_finish.sh
-Escape hatch: put `#single` anywhere in a Bash command to skip rules 1-3 and 5 when one lone call is really what is needed (and rule 6
-when the user asked for exactly that).
+Escape hatch: put `#single` anywhere in a Bash command to skip rules 1-3 when one lone call is really what is needed (and rule 6
+when the user asked for exactly that). For rule 5 it only raises the limit to 20 KB: it was on 37% of all commands and those printed
+53% of all output (measured 2026-12-24, 8 chats).
 Wired up in .claude/settings.json; documented in guide/testing.md ("Batching hooks").
 """
 import glob
@@ -25,7 +27,7 @@ from pathlib import Path
 
 BIG_FILES = [
     (re.compile(r"createevenmorerecipes/lang/en_us\.json$"),
-     "en_us.json is 1.7 MB: search with `python3 tools/lang_find.py <regex>`, add keys with `python3 tools/lang_add.py KEY=VALUE ...`."),
+     "en_us.json is 3.8 MB: search with `python3 tools/lang_find.py <regex>`, add keys with `python3 tools/lang_add.py KEY=VALUE ...`."),
     (re.compile(r"fabrication/yields\.json$"),
      "yields.json is generated: read the generator script instead (`python3 tools/which_gen.py yields.json`)."),
     (re.compile(r"mineable/pickaxe\.json$"),
@@ -33,9 +35,11 @@ BIG_FILES = [
 ]
 BIG_CMD = re.compile(r"\b(cat|head|tail|less|more|sed|awk|nl|bat)\b[^|;&]*(en_us\.json|fabrication/yields\.json|mineable/pickaxe\.json)")
 
-CAT_LIMIT = 8000  # bytes, about 2k tokens: what one `cat` may leave in the context for the rest of a session
+CAT_LIMIT = 8000  # bytes, about 3.5k tokens (source runs near 2.2 bytes per token): what one command may leave in the context
+SINGLE_LIMIT = 20000  # the same limit for a command with #single
+READ_LIMIT = 20000  # a Read without offset/limit of a file larger than this
 CAT_TYPES = (".java", ".md", ".py")
-CAT_SPLIT = re.compile(r"&&|\|\||;|\n")
+CAT_SPLIT = re.compile(r"""((?:'[^']*'|"(?:\\.|[^"\\])*"|\\.|(?!&&|\|\||;|\n).)+)""", re.S)  # one shell step; separators inside quotes don't split
 
 GIT_LONE = re.compile(r"^\s*git\s+(add|commit|push)\b")
 GREP_N = re.compile(r"^\s*grep\s+(?:-\S*\s+)*-\S*n\S*\s")
@@ -54,8 +58,34 @@ def deny(reason):
     sys.exit(0)
 
 
+def printed_bytes(words, path):
+    """Bytes of `path` that one cat / sed -n / head / tail prints; 0 for a form it does not understand."""
+    tool = words[0]
+    if tool == "cat":
+        return os.path.getsize(path)
+    with open(path, "rb") as fh:
+        lines = fh.read().splitlines(True)
+    if tool == "sed":
+        if "-n" not in words:
+            return 0
+        script = next((w for w in words[1:] if not w.startswith("-")), "")
+        keep = set()
+        for a, _, b in re.findall(r"(?:^|;)\s*(\d+)(,(\d+|\$))?\s*p", script):
+            keep.update(range(int(a), (len(lines) if b == "$" else min(int(b), len(lines)) if b else int(a)) + 1))
+        return sum(len(lines[i - 1]) for i in keep if 1 <= i <= len(lines))
+    m = re.search(r"\s-(?:n\s*)?(\+?)(\d+)(?=\s|$)", " " + " ".join(words[1:]))
+    if not m and any(w.startswith("-") for w in words[1:]):
+        return 0
+    n = int(m.group(2)) if m else 10
+    if tool == "head":
+        part = lines[:n]
+    else:
+        part = lines[max(n - 1, 0):] if m and m.group(1) else lines[-n:] if n else []
+    return sum(map(len, part))
+
+
 def cat_bytes(cmd, cwd):
-    """Bytes of source and notes that the command's plain `cat`s print (piped or redirected ones don't count).
+    """Bytes of source and notes that the command's cat, sed -n, head and tail print (piped or redirected ones don't count).
     Follows `cd` and `VAR=path` steps and globs; a path it cannot resolve counts as nothing."""
     env = {"HOME": str(Path.home())}
     here = Path(cwd or ".")
@@ -64,7 +94,7 @@ def cat_bytes(cmd, cwd):
         return os.path.expanduser(re.sub(r"\$\{?(\w+)\}?", lambda m: env.get(m.group(1), m.group(0)), text))
 
     total = 0
-    for seg in CAT_SPLIT.split(cmd):
+    for seg in CAT_SPLIT.findall(cmd):
         seg = re.sub(r"2>\s*(/dev/null|&1)", "", seg)
         try:
             words = shlex.split(seg)
@@ -77,11 +107,11 @@ def cat_bytes(cmd, cwd):
         elif len(words) == 1 and re.match(r"\w+=", words[0]):
             name, value = words[0].split("=", 1)
             env[name] = expand(value)
-        elif words[0] == "cat" and not any(c in seg for c in "|<>"):
+        elif words[0] in ("cat", "sed", "head", "tail") and not any(c in seg for c in "|<>"):
             for word in words[1:]:
                 for path in glob.glob(str(here / expand(word))):
                     if path.endswith(CAT_TYPES) and os.path.isfile(path):
-                        total += os.path.getsize(path)
+                        total += printed_bytes(words, path)
     return total
 
 
@@ -93,13 +123,15 @@ def check_bash(cmd, cwd=None):
             # BIG_FILES patterns end in the file name; test them against the (possibly shorter) name seen in the command
             if name.endswith(rx.pattern.replace("\\", "").rstrip("$").split("/")[-1]):
                 deny("Blocked by batch_guard: " + msg)
-    if "#single" in cmd:
+    single = "#single" in cmd
+    size, limit = cat_bytes(cmd, cwd), SINGLE_LIMIT if single else CAT_LIMIT
+    if size > limit:
+        deny(f"Blocked by batch_guard: this command would keep {size / 1000:.1f} KB of source in the context for the rest of the session "
+             f"(limit {limit // 1000} KB). Print only the methods you need: `java_outline.py` / `py_outline.py` then a line range, "
+             "`grep_ctx.py`, `guide_section.py` for guides, `plan_section.py <plan> [N]` for plans."
+             + ("" if single else f" If all of it is needed, `#single` raises the limit to {SINGLE_LIMIT // 1000} KB."))
+    if single:
         return
-    size = cat_bytes(cmd, cwd)
-    if size > CAT_LIMIT:
-        deny(f"Blocked by batch_guard: this `cat` would keep {size // 1000} KB of whole files in the context for the rest of the "
-             "session. Use `java_outline.py` / `py_outline.py` then Read a line range, `guide_section.py` for guides, "
-             "`plan_section.py <plan> [N]` for plan memory, or `grep_ctx.py`. If all of it is really needed, add `#single`.")
     if GRADLE_RAW.search(cmd) and "build_quiet" not in cmd:
         deny("Blocked by batch_guard: use `python3 tools/build_quiet.py [task]` (prints OK or only the javac errors; full log in "
              "build/quiet-build.log). If you really need the raw Gradle output, add `#single` to the command.")
@@ -130,6 +162,11 @@ def main():
         for rx, msg in BIG_FILES:
             if rx.search(path):
                 deny("Blocked by batch_guard: " + msg)
+        if tool == "Read" and path.endswith(CAT_TYPES) and not (inp.get("offset") or inp.get("limit")) and os.path.isfile(path):
+            size = os.path.getsize(path)
+            if size > READ_LIMIT:
+                deny(f"Blocked by batch_guard: a whole Read of this file keeps {size // 1000} KB in the context for the rest of the session. "
+                     "Get line ranges from `java_outline.py` / `py_outline.py` (`guide_section.py` for guides), then Read with offset and limit.")
 
 
 if __name__ == "__main__":

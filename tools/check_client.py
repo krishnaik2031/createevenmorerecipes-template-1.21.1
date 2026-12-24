@@ -1,24 +1,36 @@
 #!/usr/bin/env python3
 """Starts the real client without a screen (Xvfb, software OpenGL), waits for the title screen, takes a screenshot, stops it and
-greps the log. For cloud sessions; also works on any Linux machine with Xvfb. Standard library only.
+greps the log. With --world it then opens a world and takes pictures of blocks. For cloud sessions; also works on any Linux machine
+with Xvfb. Standard library only.
 
 Usage (repo root):  python3 tools/check_client.py [--sable] [--timeout SECONDS] [--shot PATH] [--no-warn] [--grep REGEX [-m N] [-C N]]
+                                                      [--world changed|REGEX [--max N] [--flywheel-off]]
 
 What it adds to check_boot.py (a server): client setup, renderer and client mixins, every blockstate, model, texture atlas and
 shader. About 1-2 minutes. Needs a finished build first in a new clone (`python3 tools/build_quiet.py`).
     --sable       adds -Pwith_sable=true
     --timeout     give up after this many seconds (default 400)
     --shot PATH   where the screenshot goes (default build/client.png)
+    --world WHAT  also place blocks in a new flat world and save pictures (gametest/WorldShots): build/shots/blocks-NN.png, 12 blocks
+                  each, and icons-NN.png, 32 item icons each. The output says which block is where. WHAT is `changed` (blocks and
+                  items whose blockstate, model or texture differs from origin/main) or a regex over ids. After a change that is
+                  only in Java (a renderer, a visual) give the ids as a regex. Look at the pictures with Read
+    --max N       with --world: at most this many blocks, and as many items (default 48)
+    --flywheel-off  with --world: the block pictures a second time with Flywheel off (blocks-flywheel-off-NN.png): the renderers
     --grep REGEX  print matching log lines afterwards (as in check_log.py)
 
 Errors:
   client-fail     the client crashed or exited before its resources were loaded
   client-timeout  the resources were not loaded in time (stopped)
   client-setup    no Xvfb, or it did not start
+  client-shots    --world: nothing matched, or the pictures were not all taken
+Warnings:
+  client-shot-gone  --world: a block did not stay where it was placed (it needs a wall or a neighbour), so no picture shows it
 Plus every log-* finding of check_log.py.
 
-Not seen: anything inside a world (placed blocks, block entity renderers, Flywheel visuals, contraptions, GUIs, JEI, Ponder). A pass
-means "the client loads and every model resolves", not "it looks right": those visuals stay "not seen in game".
+Not seen without --world: anything inside a world. A pass means "the client loads and every model resolves", not "it looks right".
+Not seen with --world: running machines, multiblocks, other block states than the default, contraptions, GUIs, JEI, Ponder. Those stay
+"not seen in game", and so does every block whose picture nobody looked at.
 """
 
 import os
@@ -31,7 +43,7 @@ import threading
 import time
 from pathlib import Path
 
-from _check_common import ROOT, cli, rel
+from _check_common import ASSETS, MOD, ROOT, cli, rel
 
 NAME = "check_client"
 PREFIXES = ("client-", "log-")  # finding ids this check emits (stale-allowlist detection)
@@ -63,9 +75,94 @@ def _stop(proc, seconds=20):
             pass
 
 
+def _changed_ids():
+    """(block ids, item ids) whose blockstate or item model is, or uses, a file that differs from origin/main."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+
+    names = git("diff", "--name-only", "origin/main", "--", str(ASSETS)) + git("ls-files", "-o", "--exclude-standard", "--", str(ASSETS))
+    base = rel(ASSETS) + "/"
+    hot = set()  # "block/x" for models and textures, "blockstates/x" for blockstates
+    for name in names:
+        kind, _, rest = name[len(base):].partition("/")
+        stem = rest.split(".")[0]
+        if kind == "blockstates":
+            hot.add("blockstates/" + stem)
+        elif kind == "models":
+            hot.add("model:" + stem)
+        elif kind == "textures":
+            hot.add("texture:" + stem)
+    uses = {}
+    ref = re.compile(r'"%s:((?:block|item)/[^"]+)"' % MOD)
+    for path in (ASSETS / "models").rglob("*.json"):
+        uses["model:" + path.relative_to(ASSETS / "models").as_posix()[:-5]] = ref.findall(path.read_text())
+    for path in (ASSETS / "blockstates").glob("*.json"):
+        uses["blockstates/" + path.stem] = ref.findall(path.read_text())
+    grew = True
+    while grew:
+        more = {k for k, refs in uses.items() if k not in hot and any("model:" + r in hot or "texture:" + r in hot for r in refs)}
+        hot |= more
+        grew = bool(more)
+    return ({k[12:] for k in hot if k.startswith("blockstates/")}, {k[11:] for k in hot if k.startswith("model:item/")})
+
+
+def _write_shot_list(argv):
+    """Write the list WorldShots reads; returns (list file, blocks, items)."""
+    what, most = _arg(argv, "--world", "changed"), int(_arg(argv, "--max", 48))
+    all_blocks = {p.stem for p in (ASSETS / "blockstates").glob("*.json")}
+    all_items = {p.stem for p in (ASSETS / "models/item").glob("*.json")}
+    if what == "changed":
+        blocks, items = _changed_ids()
+        blocks |= items & all_blocks  # a block drawn by its renderer: only its item model names the textures
+    else:
+        blocks, items = ({i for i in ids if re.search(what, i)} for ids in (all_blocks, all_items))
+    blocks, items = sorted(blocks & all_blocks), sorted(items & all_items)
+    for kind, ids in (("blocks", blocks), ("items", items)):
+        if len(ids) > most:
+            print("%d %s match, taking the first %d (--max); left out: %s ..." % (len(ids), kind, most, ", ".join(ids[most:most + 8])))
+    blocks, items = blocks[:most], items[:most]
+    folder = ROOT / "build/shots"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*.png"):
+        old.unlink()
+    shutil.rmtree(ROOT / "run/saves/createevenmorerecipes_shots", ignore_errors=True)  # WorldShots.WORLD, made by the last run
+    path = folder / "list.txt"
+    path.write_text("".join("block %s:%s\n" % (MOD, b) for b in blocks) + "".join("item %s:%s\n" % (MOD, i) for i in items)
+                    + ("flywheel_off\n" if "--flywheel-off" in argv else ""))
+    return path, blocks, items
+
+
+def _report_shots(ctx, lines, blocks, items):
+    text = "\n".join(lines)
+    gone = set(re.findall(r"SHOTS block-gone %s:(\S+)" % MOD, text))
+    unknown = set(re.findall(r"SHOTS unknown (block|item) %s:(\S+)" % MOD, text))
+    if "SHOTS DONE" not in text or "SHOTS FAILED" in text:
+        why = [l for l in lines if "SHOTS FAILED" in l] or lines[-3:]
+        ctx.error("client-shots", "the pictures were not all taken: %s" % " | ".join(why)[:400])
+    for block in sorted(gone):
+        ctx.warn("client-shot-gone", "%s did not stay in place: not in any picture" % block, key=block)
+    for name, kind, ids, across, size in (("blocks", "block", blocks, 4, 12), ("icons", "item", items, 8, 32)):
+        ids = [i for i in ids if (kind, i) not in unknown]
+        for page in range(0, len(ids), size):
+            shot = ROOT / "build/shots" / ("%s-%02d.png" % (name, page // size + 1))
+            print("%s%s (rows from the top, left to right)" % (rel(shot), "" if shot.exists() else " MISSING"))
+            for row in range(page, min(page + size, len(ids)), across):
+                print("    " + " | ".join(i + (" (gone)" if i in gone else "") for i in ids[row:min(row + across, page + size)]))
+
+
 def run(ctx):
     argv = sys.argv[1:]
-    timeout = int(_arg(argv, "--timeout", 400))
+    world = "--world" in argv
+    timeout = int(_arg(argv, "--timeout", 600 if world else 400))
+    shots = blocks = items = None
+    if world:
+        shots, blocks, items = _write_shot_list(argv)
+        if not blocks and not items and _arg(argv, "--world", "changed") == "changed":
+            print("no block or item looks different from origin/main: only loading the client (Java changed? --world REGEX)")
+            world = False
+        elif not blocks and not items:
+            ctx.error("client-shots", "--world %s matches no block or item" % _arg(argv, "--world", "changed"))
+            return
     shot = Path(_arg(argv, "--shot", ROOT / "build" / "client.png"))
     if not shutil.which("Xvfb"):
         ctx.error("client-setup", "Xvfb is not installed (Linux only: apt-get install xvfb; on a Mac use ./gradlew runClient)")
@@ -76,11 +173,13 @@ def run(ctx):
         return
     # --no-daemon: the game is then below our own process group, and stopping it cannot touch another build's daemon.
     cmd = [str(ROOT / "gradlew"), "runClient", "--console=plain", "--no-daemon"] + (["-Pwith_sable=true"] if "--sable" in argv else [])
+    if world:
+        cmd.append("-Pshots=%s" % shots)
     print("running: %s on display %s (timeout %ds)" % (" ".join(cmd[1:]), display, timeout))
     started = time.time()
     proc = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                             errors="replace", start_new_session=True, env=dict(os.environ, DISPLAY=display, LIBGL_ALWAYS_SOFTWARE="1"))
-    lines, last, loaded = [], [started], threading.Event()
+    lines, last, loaded, pictured = [], [started], threading.Event(), threading.Event()
 
     def pump():
         for line in proc.stdout:
@@ -88,18 +187,20 @@ def run(ctx):
             last[0] = time.time()
             if LOADED in line:
                 loaded.set()
+            if "SHOTS DONE" in line:
+                pictured.set()
 
     reader = threading.Thread(target=pump, daemon=True)
     reader.start()
     ready = False
     try:
         while proc.poll() is None and time.time() - started < timeout:
-            if loaded.is_set() and time.time() - last[0] > QUIET:
+            if pictured.is_set() if world else loaded.is_set() and time.time() - last[0] > QUIET:
                 ready = True
                 break
             time.sleep(0.5)
         exit_code = proc.poll()
-        if ready and shutil.which("import"):
+        if ready and not world and shutil.which("import"):
             shot.parent.mkdir(parents=True, exist_ok=True)
             took = subprocess.run(["import", "-display", display, "-window", "root", str(shot)], capture_output=True, timeout=30)
             print("screenshot: %s" % (rel(shot) if took.returncode == 0 else "failed"))
@@ -110,12 +211,14 @@ def run(ctx):
     reader.join(timeout=10)
 
     if ready:
-        print("client loaded its resources in %.0fs and was stopped" % (time.time() - started))
+        print("client %s in %.0fs and was stopped" % ("took its pictures" if world else "loaded its resources", time.time() - started))
     elif exit_code is not None:
         tail = [l for l in lines if re.search(r"error|exception|crash|what went wrong", l, re.I)][-4:] or lines[-4:]
         ctx.error("client-fail", "the client exited early (%s): %s" % (exit_code, " | ".join(tail)[:600]))
     else:
         ctx.error("client-timeout", "not loaded after %ds; last lines: %s" % (timeout, " | ".join(lines[-3:])[:400]))
+    if world:
+        _report_shots(ctx, lines, blocks, items)
     import check_log
     check_log.run(ctx)
 

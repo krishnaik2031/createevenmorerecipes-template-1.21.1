@@ -78,6 +78,7 @@ public class CreateEvenMoreRecipesClient {
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
+        com.more_recipes.even_more_recipes.gametest.WorldShots.init();
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
         modEventBus.addListener(NozzlesClient::registerParticles);
