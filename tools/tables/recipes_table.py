@@ -29,4 +29,8 @@ Files go to recipe/<kind>/table/<name>.json. The rules still hold: gates and "no
 from recipe_lines import COLOURS, WOODS  # noqa: F401
 
 RECIPES = [
+    # the Compressed Steel chemistry machines (assets: tools/fluids/gen_compressed_fluids.py)
+    {"for": {"id": ["steam_cracker", "hydrotreater", "prilling_tower"]}, "recipes": [
+        ("shaped", "compressed_{id}", (["GMG", "SXS", "RSR"], {"G": "steel_gear", "M": "chemical_mechanism", "S": "steel_sheet_block",
+                                                             "X": "{id}", "R": "steel_bolts"}), "compressed_{id}")]},
 ]
