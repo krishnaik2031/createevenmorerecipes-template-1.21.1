@@ -254,6 +254,14 @@ def check_registrations(ctx):
             elif field.endswith("BLOCKS") and ident not in REG_SKIP:
                 if ident not in ctx.blockstates():
                     ctx.error("reg-assets", "block %s is registered but has no blockstates/%s.json" % (ident, ident), file=path)
+    for ident, path in ctx.kit_blocks().items():
+        produced.add(ident)
+        for field in ("BLOCKS", "ITEMS"):
+            if (field, ident) in first_file:
+                ctx.error("reg-duplicate", "%s is a BlockKit block and is registered on %s in %s" % (
+                    ident, field, Path(first_file[(field, ident)]).name), file=path)
+        if ident not in ctx.blockstates() or ident not in ctx.item_models():
+            ctx.error("reg-assets", "BlockKit block %s has no blockstate or item model" % ident, file=path)
     return produced
 
 

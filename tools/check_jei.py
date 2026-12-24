@@ -128,6 +128,11 @@ def run(ctx):
                         ctx.error("jei-info-key", "%s references missing info lang key '%s'" % (path.rsplit("/", 1)[-1], full_key),
                                   file=path, key=full_key)
 
+    # `info.item.<id>` pages are added by AutoInfoJEI: the id must be one of our items
+    for key in sorted(lang):
+        if key.startswith(MOD + ".info.item.") and not ctx.own_item_exists(key.rsplit(".", 1)[-1]):
+            ctx.error("jei-info-key", "info page '%s' names no own item" % key, file=lang_file, key=key)
+
     # 4. Check tooltip.summary lang keys resolve to existing items/blocks/fluids
     for key in sorted(lang):
         m = re.fullmatch(r"(item|block)\." + re.escape(MOD) + r"\.([a-z0-9_]+)\.tooltip\.summary", key)
@@ -143,7 +148,7 @@ def run(ctx):
     for path, txt in ctx.java_files().items():
         for m in re.finditer(r'(\w+)\s*=\s*[A-Z_]*BLOCKS\.register\w*\(\s*"([a-z0-9_]+)"', txt):
             field_to_bid[m.group(1)] = m.group(2)
-    be_blocks = set()
+    be_blocks = set(ctx.kit_blocks())
     for path, txt in ctx.java_files().items():
         for m in re.finditer(r'BlockEntityType\.Builder\.of\s*\([^;]+?\.build\(', txt, re.S):
             chunk = m.group(0)

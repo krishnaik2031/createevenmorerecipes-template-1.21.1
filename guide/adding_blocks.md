@@ -6,8 +6,14 @@
 | :--- | :--- |
 | Plain decor (cube, pillar, stairs, slab, wall) | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it |
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
-| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
+| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from one `g.machine(...)` call in a `genlib` generator |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
+| Any other block with a block entity | One `BlockKit.block(...).entity(...)` chain (`util/BlockKit`): stress, item / fluid access and creative tab included |
+| Block whose front faces the player | Extend `util/HorizontalFacingBlock` (combines with `IBE`) |
+| Facing pillar, row or custom-shape decor block | Look at `infrastructure/decor/classic/DecorShapes` and `fluids/plastics/ShapedDecorBlock` (one `VoxelShape`) first |
+| JEI info page | Lang key `createevenmorerecipes.info.item.<id>` only (`g.info(id, text)`); Compressed versions share it |
+| Food class with its own behaviour | `util/FoodSet`; Encased Fan processing type: `util/FanProcessingKit` |
+| The import block of any new class | Leave it out, run `python3 tools/fix_imports.py` |
 | Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
 | Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
 

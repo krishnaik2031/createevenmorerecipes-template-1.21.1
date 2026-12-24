@@ -246,6 +246,17 @@ class Ctx:
             return out
         return self._memo("kit_machines", go)
 
+    def kit_blocks(self):
+        """{id: file} of every `BlockKit.block("id", ...)` (all have a block entity)."""
+        def go():
+            out = {}
+            for path, text in self.java_files().items():
+                if "BlockKit" in text:
+                    code = re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)", "", text, flags=re.S)
+                    out.update((i, path) for i in re.findall(r'\bBlockKit\s*\.\s*block\(\s*"([a-z0-9_]+)"', code))
+            return out
+        return self._memo("kit_blocks", go)
+
     def fluids(self):
         """Own fluid ids: `fluid_type.<mod>.<id>` lang keys (every registered fluid has one)."""
         prefix = "fluid_type.%s." % MOD
