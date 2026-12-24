@@ -5,7 +5,7 @@ Usage (repo root):  python3 tools/check_boot.py [--boot-only] [--sable] [--offli
 
 Default: `./gradlew runGameTestServer` (no EULA needed, ~30 s once Gradle is warm). It loads every mod and mixin,
 registers every block, item and fluid, loads every recipe and loot table, runs the game tests in
-src/main/java/.../gametest/SmokeGameTests.java and exits. Then check_log's rules run on run/logs/latest.log.
+src/main/java/.../gametest/ (SmokeGameTests, MachineGameTests) and exits. Then check_log's rules run on run/logs/latest.log.
     --boot-only   `./gradlew runServer` instead: waits for "Done (", sends `stop`. Needs run/eula.txt with eula=true
                   (this script never writes it: accepting the EULA is yours to do).
     --sable       adds -Pwith_sable=true (the mixin check with Sable installed, see guide/systems/sable.md)
