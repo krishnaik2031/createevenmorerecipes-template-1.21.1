@@ -11,9 +11,11 @@ gen_ponder_structures.py and gen_ponder_lang.py, which write the structures and 
 import json
 import subprocess
 import sys
+from types import SimpleNamespace
 
 from tables_common import g, names, parse
 from ponder_scenes import all_engines, all_scenes, all_steps
+import ponder_power
 
 JAVA = g.JAVA / "workshop/ponder/scenes/GeneratedMachineScenes.java"
 
@@ -260,7 +262,8 @@ def steps_scene(e):
 
 
 def java(scenes, engines, steps):
-    if not scenes and not engines and not steps:
+    sensors = ponder_power.scenes(SimpleNamespace(q=q, text=text, stack=stack, fluid=fluid))
+    if not scenes and not engines and not steps and not sensors:
         return """package com.more_recipes.even_more_recipes.workshop.ponder.scenes;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -297,7 +300,12 @@ public final class GeneratedMachineScenes {
         ids += [i for i in e["for"] if i not in ids]
         boards.append("        helper.forComponents(%s)\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, tag);"
                       % (", ".join('id("%s")' % i for i in e["for"]), e["id"], camel(e["id"])))
-    methods = "\n".join([scene(s, blocks) for s in scenes] + [engine_scene(e) for e in engines] + [steps_scene(e) for e in steps])
+    for method, uid, _ in sensors:
+        ids.append(uid)
+        boards.append("        helper.forComponents(id(\"%s\"))\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, "
+                      "AllCreatePonderTags.REDSTONE, tag);" % (uid, uid, method))
+    methods = "\n".join([scene(s, blocks) for s in scenes] + [engine_scene(e) for e in engines] + [steps_scene(e) for e in steps]
+                        + [m for _, _, m in sensors])
     helpers = ""
     if "item(" in methods:
         helpers += """
@@ -320,6 +328,7 @@ public final class GeneratedMachineScenes {
     pick = [("ItemStack item(", "net.minecraft.world.item.ItemStack"), ("Block block(", "net.minecraft.world.level.block.Block"),
             ("FluidStack fluid(", "net.neoforged.neoforge.fluids.FluidStack")]
     pick.insert(2, ("BlockStateProperties.", "net.minecraft.world.level.block.state.properties.BlockStateProperties"))
+    pick += [("EntityType.", "net.minecraft.world.entity.EntityType"), ("Zombie ", "net.minecraft.world.entity.monster.Zombie")]
     late = [name for mark, name in pick if mark in helpers + methods]
     pointing = "import net.createmod.catnip.math.Pointing;\n" if "Pointing." in methods else ""
     registries = "import net.minecraft.core.registries.BuiltInRegistries;\n" if helpers else ""
@@ -372,7 +381,8 @@ def main():
         JAVA.write_text(source, encoding="utf-8")
         for script in ("gen_ponder_structures.py", "gen_ponder_lang.py"):
             subprocess.run([sys.executable, str(g.TOOLS / script)], check=True)
-    print("%d machine scenes, %d engine scenes, %d step scenes" % (len(scenes), len(engines), len(steps)))
+    print("%d machine scenes, %d engine scenes, %d step scenes, %d sensor scenes"
+          % (len(scenes), len(engines), len(steps), len(ponder_power.scene_ids())))
 
 
 if __name__ == "__main__":

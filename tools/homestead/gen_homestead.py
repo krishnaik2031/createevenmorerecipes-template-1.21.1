@@ -414,7 +414,7 @@ def generate_recipes():
         write_json(DATA / f"recipe/sluicing/{slug}.json", {
             "type": f"{MOD}:sluicing",
             "ingredients": [{"item": mat}, {"type": "neoforge:single", "fluid": "minecraft:water", "amount": 100}],
-            "processing_time": 80,
+            "processing_time": 120,
             "results": res
         })
 

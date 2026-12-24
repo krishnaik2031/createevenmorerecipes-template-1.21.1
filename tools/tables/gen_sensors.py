@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the redstone devices of sensors_table.py (format there): blocks of workshop/sensor/SensorBlock."""
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -105,7 +106,7 @@ public final class GeneratedSensors {
 def main():
     owned = Owned(HERE / "generated_sensors.json", __file__, g.TOOLS / "art.py")
     for e in SENSORS:
-        check_keys(e, {"id", "reads", "gives", "look", "craft", "info"}, {"name", "range", "interval"})
+        check_keys(e, {"id", "reads", "gives", "look", "craft", "info"}, {"name", "range", "interval", "ponder"})
         uid, key, name = e["id"], "block.%s.%s" % (g.MOD, e["id"]), e.get("name", title(e["id"]))
         if e["look"][0] not in METALS or e["reads"] not in READS:
             sys.exit("%s: metals are %s; it reads %s" % (uid, " ".join(METALS), " ".join(READS)))
@@ -120,7 +121,9 @@ def main():
                     **g.info(uid, "%s Reads %s and gives %s, on every side but the one it reads. Click it with an empty hand to turn the "
                                   "signal inside out." % (e["info"], reads, gives))})
     write_text(JAVA, java())
-    print("%d sensors, %d removed" % (len(SENSORS), owned.finish()))
+    gone = owned.finish()
+    subprocess.run([sys.executable, str(HERE / "gen_machine_ponder.py")], check=True)  # their Ponder scenes (ponder_power.py)
+    print("%d sensors, %d removed" % (len(SENSORS), gone))
 
 
 if __name__ == "__main__":

@@ -3,10 +3,13 @@
 import sys
 from pathlib import Path
 
+from types import SimpleNamespace
+
 from gen_ponder_structures import Structure, burner, motor, ours, pipe, shaft, tank
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tables")]
 from ponder_scenes import all_engines, all_scenes, all_steps  # noqa: E402
+import ponder_power  # noqa: E402
 
 
 def builder(scene):
@@ -71,3 +74,4 @@ def steps_builder(e):
 
 
 STRUCTURES = [builder(scene) for scene in all_scenes()] + [engine_builder(e) for e in all_engines()] + [steps_builder(e) for e in all_steps()]
+STRUCTURES += ponder_power.structures(SimpleNamespace(Structure=Structure, burner=burner, motor=motor, ours=ours, tank=tank))

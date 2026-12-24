@@ -8,6 +8,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 from generators_table import GENERATORS  # noqa: E402
 from machines_table import MACHINES  # noqa: E402
 from ponder_table import SCENES  # noqa: E402
+from sensors_table import SENSORS  # noqa: E402
 from scenes_table import SCENES as STEPS  # noqa: E402
 
 KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed", "second_fluid", "heat", "cold"}
@@ -65,7 +66,7 @@ def all_steps():
                 sys.exit("%s: bad step %r" % (uid, (kind, *args)))
             if kind in ("click", "set", "swap", "tank") and args[0] not in e["build"]:
                 sys.exit("%s: %r works on %s, where nothing is built" % (uid, kind, args[0]))
-    ids = [e["id"] for e in STEPS] + [s["id"] for s in SCENES] + [m["id"] for m in MACHINES] + [e["id"] for e in GENERATORS]
+    ids = [e["id"] for e in STEPS] + [s["id"] for s in SCENES] + [m["id"] for m in MACHINES] + [e["id"] for e in GENERATORS] + [e["id"] for e in SENSORS]
     if len(set(ids)) != len(ids):
         sys.exit("two Ponder scenes with one id: %s" % sorted({i for i in ids if ids.count(i) > 1}))
     return STEPS
