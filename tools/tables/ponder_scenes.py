@@ -8,7 +8,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 from machines_table import MACHINES  # noqa: E402
 from ponder_table import SCENES  # noqa: E402
 
-KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed", "second_fluid", "heat"}
+KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed", "second_fluid", "heat", "cold"}
 
 
 def first(specs, fluid):
@@ -20,9 +20,10 @@ def of_machine(m):
     _, ins, outs, *_ = m["recipes"][0]
     fluids = [i for i in ins if isinstance(i, tuple)]
     heat = ".withHeat()" in m["layout"]
+    ultra = heat and any(line[3].get("heat") == "ultra" for line in m["recipes"][:1] if len(line) > 3)
     return {"id": m["id"], "title": "%s with the %s" % (m["type"][1], name), "intro": "The %s: %s It is powered by a shaft from %s."
             % (name, m["info"], "above" if heat else "below"), "stress": m["stress"], "item": first(ins, False), "result": first(outs, False),
-            "fluid": first(ins, True), "fluid_result": first(outs, True), "heat": heat,
+            "fluid": first(ins, True), "fluid_result": first(outs, True), "heat": "ultra" if ultra else heat, "cold": ".withCold()" in m["layout"],
             "second_fluid": fluids[1] if len(fluids) > 1 else None, **(m.get("ponder") or {})}
 
 

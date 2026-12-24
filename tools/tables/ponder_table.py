@@ -12,7 +12,8 @@ An entry is a dict:
   item        what goes in, "8x minecraft:sand" (no tags), or None
   result      what comes out, "slag", or None
 Optional:
-  heat          True: the machine stands on a burner, its shaft is on top
+  heat          True (or "ultra"): the machine stands on a burner, its shaft is on top
+  cold          True: a Cold Plate beside it
   second_fluid  a second fluid that goes in, ("minecraft:lava", 100)
   fluid       ("minecraft:water", 4000): piped in from a tank
   fluid_result  piped out into a tank

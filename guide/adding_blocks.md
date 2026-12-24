@@ -12,6 +12,10 @@
 | Recipes of any type, single or in bulk (per metal, wood, colour) | One line in `RECIPES` in `tools/tables/recipes_table.py`, run `tools/tables/gen_recipes.py` (`--list` shows what bulk entries expand to) |
 | Fluid with bucket, tags, JEI page and optional bottle and recipes | One line in `FLUIDS` in `tools/tables/fluids_table.py`, run `tools/tables/gen_fluids.py` |
 | Pipe, pump, valve, tank and Steam Engine set of a material, plain and Compressed | One entry in `SETS` in `tools/tables/fluid_sets_table.py`, run `tools/tables/gen_fluid_sets.py` |
+| Metal: ingot, nugget, sheet, parts, storage blocks, optionally molten with casting and an ore with world generation | One entry in `METALS` in `tools/tables/metals_table.py`, run `tools/tables/gen_metals.py` |
+| Belt Connector, Chutes, Funnel, Tunnel, Vault and Depot of a metal | One entry in `SETS` in `tools/tables/transport_sets_table.py`, run `tools/tables/gen_transport_sets.py` |
+| Engine that burns items or a fluid, or runs on heat, plain and Compressed | One entry in `GENERATORS` in `tools/tables/generators_table.py`, run `tools/tables/gen_generators.py` |
+| Redstone device that reads a block or its surroundings | One entry in `SENSORS` in `tools/tables/sensors_table.py`, run `tools/tables/gen_sensors.py` |
 | Ponder scene of an existing single-block Workshop machine | One entry in `SCENES` in `tools/tables/ponder_table.py`, run `tools/tables/gen_machine_ponder.py` |
 | Grand Multiblock | One entry in `NEW_MULTIBLOCKS` in `tools/multiblocks/multiblocks_table.py`, run `tools/multiblocks/gen_multiblocks.py` |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |

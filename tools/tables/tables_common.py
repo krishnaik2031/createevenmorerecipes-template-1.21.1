@@ -7,7 +7,9 @@ Specs, the same in every table (a bare id is ours, "ns:id" is kept):
 """
 
 import hashlib
+import importlib.util
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -98,6 +100,54 @@ def write_text(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_text(encoding="utf-8") != text:
         path.write_text(text, encoding="utf-8")
+
+
+def fill_marks(path, *blocks):
+    """Writes each list of lines between the next `// <table>` and `// </table>` of a Java file."""
+    text, left = path.read_text(encoding="utf-8"), iter(blocks)
+    text, n = re.subn(r"( *// <table>\n).*?( *// </table>\n)", lambda m: m.group(1) + "".join(r + "\n" for r in next(left)) + m.group(2),
+                      text, flags=re.S)
+    if n != len(blocks):
+        sys.exit("%s needs %d pairs of // <table> ... // </table> marks" % (path.name, len(blocks)))
+    write_text(path, text)
+
+
+def colours(ramp):
+    """("2E3A34", ...) as RGB tuples."""
+    if len(ramp) < 2 or not all(re.fullmatch("[0-9A-Fa-f]{6}", c) for c in ramp):
+        sys.exit("%r: a ramp is 2 or more RRGGBB colours, dark to light" % (ramp,))
+    return [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in ramp]
+
+
+def stops(ramp):
+    """[(0.0, rgb), ..., (1.0, rgb)], the form the older recolouring functions take."""
+    rgb = colours(ramp)
+    return [(n / (len(rgb) - 1), c) for n, c in enumerate(rgb)]
+
+
+def load(rel):
+    """An older generator as a module, to reuse its functions (its main() does not run)."""
+    spec = importlib.util.spec_from_file_location(Path(rel).stem + "_reused", g.TOOLS / rel)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def files_named(pattern):
+    """Every asset and data file with a file or folder name that fully matches the regex (extension left out)."""
+    out, name = [], re.compile(pattern)
+    for root in (g.ASSETS, g.DATA):
+        for folder, dirs, files in os.walk(root):
+            for d in [d for d in dirs if name.fullmatch(d)]:
+                out += [p for p in sorted((Path(folder) / d).rglob("*")) if p.is_file()]
+                dirs.remove(d)
+            out += [Path(folder) / f for f in files if name.fullmatch(f.split(".")[0])]
+    return sorted(out)
+
+
+def check_keys(entry, needed, optional):
+    if needed - set(entry) or set(entry) - needed - optional:
+        sys.exit("%s: missing %s, unknown %s" % (entry.get("id"), sorted(needed - set(entry)), sorted(set(entry) - needed - optional)))
 
 
 class Owned:

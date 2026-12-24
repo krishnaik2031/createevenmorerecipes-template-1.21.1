@@ -12,7 +12,7 @@ Errors:
                   or a blockstate / item model (of any of the three tiers)
 Warnings:
   jei-catalyst    a JEI category class has no visible catalyst registration
-  jei-tooltip     a registered block-entity machine block has no `.tooltip.summary` lang entry
+  jei-tooltip     a registered block-entity machine block has no `.tooltip.summary` (or postal `tooltip.<mod>.<id>`) lang entry
 
 Usage (repo root, standard library only):
     python3 tools/check_jei.py [--only s] [--changed] [--no-warn]
@@ -160,6 +160,7 @@ def run(ctx):
     missing_tips = [
         bid for bid in sorted(be_blocks)
         if ("block.%s.%s.tooltip.summary" % (MOD, bid)) not in lang and ("item.%s.%s.tooltip.summary" % (MOD, bid)) not in lang
+        and "tooltip.%s.%s" % (MOD, bid) not in lang  # one plain line, shown by postal's TooltipBlockItem
     ]
     if len(missing_tips) > 15:
         ctx.warn("jei-tooltip", "%d registered BE blocks lack a .tooltip.summary entry (sample: %s)"

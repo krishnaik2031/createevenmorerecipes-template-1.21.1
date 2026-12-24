@@ -21,18 +21,5 @@
   "compressed_hydrotreater": 1,
   "compressed_prilling_tower": 1,
   "compressed_steam_cracker": 1
- },
- "jei-tooltip": {
-  "cart_dock": 1,
-  "mailbox": 1,
-  "order_lectern": 1,
-  "package_crate": 1,
-  "package_shelf": 1,
-  "price_board": 1,
-  "shop_counter": 1,
-  "till": 1,
-  "train_board": 1,
-  "train_signal": 1,
-  "vending_machine": 1
  }
 }
