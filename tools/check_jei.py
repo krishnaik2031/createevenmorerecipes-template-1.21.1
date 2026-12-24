@@ -8,6 +8,8 @@ Errors:
                   does not exist in `en_us.json`
   jei-tooltip-ref a `<kind>.createevenmorerecipes.<id>.tooltip.summary` lang key refers to an item/block
                   that does not exist
+  jei-kit         a `MachineKit.machine(...)` lacks its recipe title, info page or block names in `en_us.json`,
+                  or a blockstate / item model (of either tier)
 Warnings:
   jei-catalyst    a JEI category class has no visible catalyst registration
   jei-tooltip     a registered block-entity machine block has no `.tooltip.summary` lang entry
@@ -70,6 +72,17 @@ def run(ctx):
                     if m.group(1):
                         enum_types[m.group(1)] = enum
 
+    # MachineKit machines: MachineKitJEI gives each a category and an info page, so only their texts can be missing
+    kit_types = {kind for _id, kind, _limits, _path in ctx.kit_machines()}
+    for ident, kind, _limits, path in ctx.kit_machines():
+        for key in ("%s.recipe.%s" % (MOD, kind), "%s.info.machine.%s" % (MOD, ident),
+                    "block.%s.%s" % (MOD, ident), "block.%s.compressed_%s" % (MOD, ident)):
+            if key not in lang:
+                ctx.error("jei-kit", "MachineKit machine '%s' has no lang key '%s'" % (ident, key), file=path, key=key)
+        for block in (ident, "compressed_" + ident):
+            if block not in ctx.blockstates() or block not in ctx.item_models():
+                ctx.error("jei-kit", "MachineKit machine '%s' has no blockstate or item model" % block, file=path, key=block)
+
     # Find registered category recipe-type tokens in JEI java
     for rtype in sorted(used_types):
         if rtype in SHARED_OR_SPECIAL_TYPES or rtype in special_crafting:
@@ -79,6 +92,7 @@ def run(ctx):
             or re.search(r'\b' + re.escape(rtype.upper()) + r'\b', jei_text)
             or re.search(r'\b' + re.escape(rtype.replace("_", "")) + r'(?:Category|Recipe)\b', jei_text, re.I)
             or (rtype in enum_types and enum_types[rtype] in jei_text)
+            or (rtype in kit_types and "MachineKit.all()" in jei_text)
         )
         if not has_jei_ref:
             ctx.error("jei-category", "own recipe type '%s:%s' has no matching JEI category/registration in compat/jei/" % (MOD, rtype))

@@ -1195,6 +1195,7 @@ public class CreateEvenMoreRecipes {
             out.accept(SUGARED_GLOW_BERRIES);
             out.accept(CANDIED_MELON);
             out.accept(SWEET_COCOA);
+            com.more_recipes.even_more_recipes.workshop.machine.kit.MachineKit.tabItems().forEach(out); // every MachineKit machine
         }
     }
     

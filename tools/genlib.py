@@ -17,6 +17,8 @@ Blocks   g.loot(block, kind="self"|"slab"), g.cube_blockstate(block), g.facing_b
 Tags     g.tag(path, ids) appends to tags, path like "minecraft:block/mineable/pickaxe" or "item/foods" (ours);
          g.own_tag(path, ids) replaces a tag file this generator owns
 Lang     g.lang({key: text}) once per run, g.tooltip(key, summary, (condition, behaviour), ...) -> dict for it
+Advance  g.advancement("oil_expansion/tyred_out", icon, parent, title, description, items=None, every=False, frame="task")
+           -> dict for g.lang(). Done on holding any of `items` (every=True: all of them; default: the icon)
 Art      g.box, g.write_model, g.child_model, g.create_texture, g.minecraft_texture, g.recolour, g.save_texture
            (all from tools/workshop/workshop_common.py)
 """
@@ -166,6 +168,30 @@ def tooltip(key, summary, *pairs):
         entries["%s.tooltip.condition%d" % (key, n)] = condition
         entries["%s.tooltip.behaviour%d" % (key, n)] = behaviour
     return entries
+
+
+def advancement(path, icon, parent, title, description, items=None, every=False, frame="task"):
+    """Writes advancement/<path>.json (own the item(s): any of them, or all with every=True) and returns its two lang entries.
+    items: item ids or "#tags", default the icon. Custom triggers, placed blocks and item components: write the JSON yourself."""
+    key = "advancements.%s.%s." % (MOD, path.replace("/", "."))
+    names = [ref(i) for i in ([icon] if items is None else items)]
+    if not names:
+        raise ValueError("%s: an advancement needs at least one item" % path)
+    if frame not in ("task", "goal", "challenge"):
+        raise ValueError("%s: unknown frame %r" % (path, frame))
+    criteria = ["done"] if len(names) == 1 else [n.lstrip("#").split(":")[-1].replace("/", "_") for n in names]
+    if len(set(criteria)) != len(criteria):
+        raise ValueError("%s: two items share a criterion name" % path)
+    write_json(DATA / ("advancement/%s.json" % path), {
+        "display": {"icon": {"id": ref(icon)}, "title": {"translate": key + "title"},
+                    "description": {"translate": key + "description"}, "frame": frame, "show_toast": True,
+                    "announce_to_chat": True, "hidden": False},
+        "parent": ref(parent),
+        "criteria": {c: {"trigger": "minecraft:inventory_changed",
+                         "conditions": {"items": [{"items": n if n.startswith("#") else [n]}]}}
+                     for c, n in zip(criteria, names)},
+        "requirements": [[c] for c in criteria] if every else [criteria]})
+    return {key + "title": title, key + "description": description}
 
 
 def lang(entries, remove=()):
