@@ -85,6 +85,11 @@ neoForge {
     runs {
         client {
             client()
+            // tools/check_client.py --world: the list of blocks to take pictures of (gametest/WorldShots)
+            if (project.hasProperty('shots')) {
+                systemProperty 'emr.worldshots', project.property('shots').toString()
+                programArguments.addAll '--width', '1280', '--height', '720'
+            }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
