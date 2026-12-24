@@ -14,8 +14,8 @@
 | Pipe, pump, valve, tank and Steam Engine set of a material, plain and Compressed | One entry in `SETS` in `tools/tables/fluid_sets_table.py`, run `tools/tables/gen_fluid_sets.py` |
 | Metal: ingot, nugget, sheet, parts, storage blocks, optionally molten with casting and an ore with world generation | One entry in `METALS` in `tools/tables/metals_table.py`, run `tools/tables/gen_metals.py` |
 | Belt Connector, Chutes, Funnel, Tunnel, Vault and Depot of a metal | One entry in `SETS` in `tools/tables/transport_sets_table.py`, run `tools/tables/gen_transport_sets.py` |
-| Engine that burns items or a fluid, or runs on heat, plain and Compressed | One entry in `GENERATORS` in `tools/tables/generators_table.py`, run `tools/tables/gen_generators.py` |
-| Redstone device that reads a block or its surroundings | One entry in `SENSORS` in `tools/tables/sensors_table.py`, run `tools/tables/gen_sensors.py` |
+| Engine that burns items or a fluid, or runs on heat, plain and Compressed | One entry in `GENERATORS` in `tools/tables/generators_table.py`, run `tools/tables/gen_generators.py` (Ponder scene included) |
+| Redstone device that reads a block or its surroundings | One entry in `SENSORS` in `tools/tables/sensors_table.py`, run `tools/tables/gen_sensors.py` (Ponder scene included) |
 | Stackable framework multiblock (Industry III): Controller, body and special segments in all six tiers | One entry in `FRAMES` in `tools/tables/frames_table.py`, run `tools/tables/gen_frames.py` |
 | Tool that changes blocks, sprayer, throwable, worn gear with effects | One entry in `GEAR` in `tools/tables/gear_table.py`, run `tools/tables/gen_gear.py` |
 | Display Link source | `DisplayKit.source(id, X.class, DisplayKit.mode(...))` (`util/DisplayKit`) and `.display(SOURCE)` on the `BlockKit` chain; table machines and engines have one |
