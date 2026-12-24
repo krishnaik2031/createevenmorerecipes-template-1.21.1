@@ -103,6 +103,11 @@ AUTO = [
     ("compressed_catalytic_reformer", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
     ("compressed_polymerizer", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (36) and holds _4x_ "
      "the fluid"),
+    ("compressed_steam_cracker", "works _1.5x faster_ again (_3x_ the plain speed), has _2x_ the output slots (36) and holds _4x_ "
+     "the fluid", False),
+    ("compressed_hydrotreater", "works _1.5x faster_ again (_3x_ the plain speed) and holds _4x_ the fluid"),
+    ("compressed_prilling_tower", "works _1.5x faster_ again (_3x_ the plain speed), has _2x_ the output slots (36) and holds _4x_ "
+     "the fluid", False),
     ("compressed_fluid_catalytic_cracker", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (12) and "
      "holds _4x_ the fluid"),
     ("compressed_fuel_blending_tank", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
@@ -378,7 +383,9 @@ GOLD_FRAME = {(0xF2, 0xCC, 0x6A): 0.85, (0x8E, 0x62, 0x18): 0.25, (0xFF, 0xEE, 0
 
 # Textures whose copper-red-looking pixels are the machine's own colours (bricks, terracotta, tea green): only the gold frame turns
 # into the line's metal. Culinary chat 5's Compressed kitchen twins.
-FRAME_ONLY = ("machines/compressed_", "culinary/compressed_", "frontier2/tiers/compressed_", "gemworks/tiers/compressed_", "trades/tiers/compressed_")
+# The three Steel chemistry machines differ only in the colour of their band: it stays, and FRAMED below gives them the line's metal.
+STEEL_CHEM = tuple("compressed_fluids/compressed_%s/" % m for m in ("steam_cracker", "hydrotreater", "prilling_tower"))
+FRAME_ONLY = (*STEEL_CHEM, "machines/compressed_", "culinary/compressed_", "frontier2/tiers/compressed_", "gemworks/tiers/compressed_", "trades/tiers/compressed_")
 
 
 def recolour(img, ramp, metal=True):
@@ -402,7 +409,7 @@ def recolour(img, ramp, metal=True):
 
 # Textures that get a 1-pixel frame in the line's metal on top of the recolour: the controllers of the multiblocks, whose other
 # five faces are the shared Compressed shell, so the frame is the only thing that tells a Supercompressed controller apart.
-FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_")
+FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_", *STEEL_CHEM)
 
 
 # Parts of a Cast Iron machine that keep their look: see-through glass, the liquid, the coil

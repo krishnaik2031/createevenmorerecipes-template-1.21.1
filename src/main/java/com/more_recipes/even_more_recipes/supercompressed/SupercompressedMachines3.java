@@ -6,6 +6,12 @@ import com.more_recipes.even_more_recipes.fluids.cylinder.GasCylinders;
 import com.more_recipes.even_more_recipes.fluids.etcher.AcidEtcherBlock;
 import com.more_recipes.even_more_recipes.fluids.etcher.AcidEtcherBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.etcher.AcidEtchers;
+import com.more_recipes.even_more_recipes.fluids.cracker.SteamCrackerBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.cracker.SteamCrackers;
+import com.more_recipes.even_more_recipes.fluids.hydrotreater.HydrotreaterBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.hydrotreater.Hydrotreaters;
+import com.more_recipes.even_more_recipes.fluids.prilling.PrillingTowerBlockEntity;
+import com.more_recipes.even_more_recipes.fluids.prilling.PrillingTowers;
 import com.more_recipes.even_more_recipes.fluids.polymerizer.PolymerizerBlockEntity;
 import com.more_recipes.even_more_recipes.fluids.polymerizer.Polymerizers;
 import com.more_recipes.even_more_recipes.fluids.reactor.ReactorBlock;
@@ -160,6 +166,27 @@ public final class SupercompressedMachines3 {
             props -> new ChemKineticBlock<>(props, PolymerizerBlockEntity.class,
                 () -> SupercompressedMachines3.POLYMERIZER.type().get()),
             (type, pos, state) -> new PolymerizerBlockEntity(type, pos, state, true),
+            chemProps(MapColor.COLOR_LIGHT_GRAY, 4f, 8f), SupercompressedMachines3::chemCaps);
+
+    public static final Machine<ChemBlock<SteamCrackerBlockEntity>, SteamCrackerBlockEntity> STEAM_CRACKER =
+        SupercompressedMachines.addNoArm(SteamCrackers.COMPRESSED.block(), "supercompressed_steam_cracker",
+            props -> new ChemBlock<>(props, SteamCrackerBlockEntity.class,
+                () -> SupercompressedMachines3.STEAM_CRACKER.type().get()),
+            (type, pos, state) -> new SteamCrackerBlockEntity(type, pos, state, true),
+            chemProps(MapColor.COLOR_BLACK, 4f, 8f), SupercompressedMachines3::chemCaps);
+
+    public static final Machine<ChemKineticBlock<HydrotreaterBlockEntity>, HydrotreaterBlockEntity> HYDROTREATER =
+        SupercompressedMachines.addNoArm(Hydrotreaters.COMPRESSED.block(), "supercompressed_hydrotreater",
+            props -> new ChemKineticBlock<>(props, HydrotreaterBlockEntity.class,
+                () -> SupercompressedMachines3.HYDROTREATER.type().get()),
+            (type, pos, state) -> new HydrotreaterBlockEntity(type, pos, state, true),
+            chemProps(MapColor.COLOR_GRAY, 4f, 8f), SupercompressedMachines3::chemCaps);
+
+    public static final Machine<ChemBlock<PrillingTowerBlockEntity>, PrillingTowerBlockEntity> PRILLING_TOWER =
+        SupercompressedMachines.addNoArm(PrillingTowers.COMPRESSED.block(), "supercompressed_prilling_tower",
+            props -> new ChemBlock<>(props, PrillingTowerBlockEntity.class,
+                () -> SupercompressedMachines3.PRILLING_TOWER.type().get()),
+            (type, pos, state) -> new PrillingTowerBlockEntity(type, pos, state, true),
             chemProps(MapColor.COLOR_LIGHT_GRAY, 4f, 8f), SupercompressedMachines3::chemCaps);
 
     public static final Machine<ChemKineticBlock<CatalyticCrackerBlockEntity>, CatalyticCrackerBlockEntity> FLUID_CATALYTIC_CRACKER =

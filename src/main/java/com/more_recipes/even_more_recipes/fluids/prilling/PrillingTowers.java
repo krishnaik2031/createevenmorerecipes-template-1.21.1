@@ -33,7 +33,8 @@ public final class PrillingTowers {
     public static final DeferredBlock<TowerSegmentBlock> SEGMENT =
         CreateEvenMoreRecipes.BLOCKS.registerBlock("prilling_tower_segment",
             props -> new TowerSegmentBlock(props,
-                state -> state.is(PrillingTowers.BASE.get()) || state.is(PrillingTowers.COMPRESSED.block().get())), properties());
+                state -> state.is(PrillingTowers.BASE.get()) || state.is(PrillingTowers.COMPRESSED.block().get())
+                    || state.is(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.PRILLING_TOWER.block().get())), properties());
     public static final DeferredItem<BlockItem> SEGMENT_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(SEGMENT);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PrillingTowerBlockEntity>> BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("prilling_tower", () -> BlockEntityType.Builder.of(
