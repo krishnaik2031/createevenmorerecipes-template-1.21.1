@@ -2,14 +2,14 @@
 """Measure where tokens go in this repo (stdlib only; backs the /optimize skill, token area).
 
 Usage (repo root):
-    python3 tools/token_audit.py [context|files|guides|sessions|batching|window|all] [-n N] [--sessions K] [--full] [--no-self]
+    python3 tools/token_audit.py [context|files|guides|sessions|batching|window|all] [-n N] [--sessions K] [--full] [--with-self]
     python3 tools/token_audit.py record | history [-n N]
     python3 tools/token_audit.py batching [--since ISO_DATETIME] [--sessions K]
     python3 tools/token_audit.py window [--sessions K]
     python3 tools/token_audit.py cost [--sessions K] [--saved LABEL:cached=2.4M,input=60k,output=8k ...]
 
     context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings, and the MEASURED size of the
-              first request (median of the last 12 sessions) split into the pieces the transcript records (system prompt, skill
+              first request (median of the newest 3 sessions, then of the last 12) split into the pieces the transcript records (system prompt, skill
               list, connector instructions, ...) and the rest (tool definitions, which transcripts do not record)
               and the trend of that size, chat by chat
     files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
@@ -17,13 +17,13 @@ Usage (repo root):
     sessions  cadence of all transcripts (sessions per day and per week: multiply a per-session saving by these), then the
               last K transcripts (default 12): turns per session, model mix and cache-read volume, the tool results that cost
               the most in USD (one cache write by the next request + a cache read by each later one), whole-file reads of big
-              files (Read, and cat / sed -n in Bash; with --full also files read 3+ times and noisy commands), and "batchable
-              candidates": consecutive requests whose calls did not need each other's results (session, turn, calls, saved
-              cache-read tokens), so the weak spots in batching show up by name; failed calls (why, result tokens, requests in
-              which every call failed); output tokens by kind (thinking, reply text, tool) and the calls whose text cost the most
+              files (Read, and cat / sed -n in Bash; with --full also files read 3+ times and noisy commands); failed calls (why,
+              result tokens, requests in which every call failed); output tokens by kind (thinking, reply text, tool) and the
+              calls whose text cost the most
     batching  only the batching habit, in sessions started from --since on (default: the commit that added tools/ctx.py, i.e. the
               "Batch calls" reminder), against the recorded baseline (92% single-call / 7% multi-call, 53 requests per
-              session): tool calls per request, requests per session, mergeable runs, a verdict, the tools most often called
+              session): tool calls per request, requests per session, a verdict, "batchable candidates" (consecutive requests whose
+              calls did not need each other's results: session, turn, calls, saved cache-read tokens), the tools most often called
               alone, ctx.py use and sessions that open with serial lookups
     record    save one line of numbers per chat found on this machine to tools/token_history.jsonl (cloud machines are wiped, their
               transcripts with them). /finish runs it; rerunning updates the lines of chats that grew. The repo is public: numbers
@@ -31,17 +31,17 @@ Usage (repo root):
     history   the saved chats plus the ones on this machine, one row each. `batching` and the context trend use them too
     window    auto-compact window per model: peak context per session (p50/p90/p95/max) from the last K transcripts (default
               300), the `autoCompactWindow` set in settings (per model, else top-level, else the ~400k auto default), how
-              many sessions came within 10% of it, what each candidate window (250k-450k) would touch and save (an upper
-              bound: assumes a restart at the newest chat's start + 10k), and a suggestion near p95. Read-only: never edits settings
+              many sessions came within 10% of it, and a replay of the sessions with each smaller window (50k steps, below the
+              largest peak): compactions and net USD, best case. Read-only: never edits settings
     cost      what the last K transcripts (default 30) cost per token family at the rates in tools/token_prices.json:
               cached input (cache reads), input (fresh + cache writes) and output, per model; per session and per request
               averages (what turns "N requests saved" into tokens); what the cache writes were (start, growth, rebuilds); the effective $/MTok of each family at your model mix.
               `--saved LABEL:cached=..,input=..,output=..` (repeatable; k / M suffixes) converts estimated saved tokens into
               dollars at those effective rates, one row per label. Read-only
-    all       everything (default; does not include batching, which sessions already summarises, nor window, cost, record, history)
+    all       everything (default; does not include batching, window, cost, record, history)
 
     --full     sessions: also list files read 3+ times and noisy Bash commands (they mostly repeat the USD ranking)
-    --no-self  sessions, batching, cost: leave out chats that worked on this audit tool
+    --with-self  sessions, batching, cost: count chats that worked on this audit tool too (left out by default: they skew every ranking)
 
 A session here is one chat, not one file: /clear starts a new one, and a cloud container's main transcript also keeps copies of
 all its chats; load_chats() splits the files and counts each request once. Subagents have their own files
@@ -117,7 +117,9 @@ def audit_start(k=12):
         return
     sizes = sorted(c for _, c in firsts)
     s, ctx = firsts[0]
-    print(f"\n  MEASURED first request of the last {len(firsts)} sessions: median {fmt(quantile(sizes, .5))} tokens (min {fmt(sizes[0])}, max {fmt(sizes[-1])})")
+    now = sorted(c for _, c in firsts[:3])
+    print(f"\n  MEASURED first request, newest {len(now)} sessions: median {fmt(quantile(now, .5))} tokens (use this one for savings estimates);"
+          f" last {len(firsts)}: median {fmt(quantile(sizes, .5))}, min {fmt(sizes[0])}, max {fmt(sizes[-1])}")
     trend = [r for r in all_rows() if r["start_ctx"]][-10:]
     if len(trend) > 1:
         print("  Trend, oldest to newest chat: " + " > ".join(fmt(r["start_ctx"]) for r in trend)
@@ -766,11 +768,12 @@ def about_audit(s):
     return 3 * sum(1 for r in wc if any("token_audit" in json.dumps(c[2]) for c in r["calls"])) >= max(len(wc), 1)
 
 
-def pick_chats(k, no_self, results=True):
+def pick_chats(k, with_self, results=True):
     chats = load_agents(load_chats(k, results))
-    if no_self:
+    if not with_self:
         kept = [s for s in chats if not about_audit(s)]
-        print(f"  --no-self: left out {len(chats) - len(kept)} of {len(chats)} chats that worked on this audit tool")
+        if len(kept) < len(chats):
+            print(f"  Left out {len(chats) - len(kept)} of {len(chats)} chats that worked on this audit tool (--with-self counts them)")
         return kept
     return chats
 
@@ -798,7 +801,8 @@ def chat_row(s, prices):
     return {"chat": s["sid"], "start": s["start"][:19], "requests": len(reqs), "start_ctx": 0 if s["continued"] else reqs[0]["ctx"],
             "peak_ctx": max(r["ctx"] for r in reqs), "cached": tok["cached"], "input": tok["input"], "output": tok["output"],
             "usd": round(cost, 4), "tool_requests": b["with_calls"], "multi": b["multi"], "mergeable": b["saved"],
-            "failed_calls": sum(len(r["errors"]) for r in reqs), "agents": agents, "agent_requests": sub_requests, "agent_usd": round(sub_usd, 4)}
+            "failed_calls": sum(len(r["errors"]) for r in reqs), "agents": agents, "agent_requests": sub_requests, "agent_usd": round(sub_usd, 4),
+            "self": about_audit(s)}
 
 
 def saved_rows():
@@ -882,16 +886,15 @@ def default_since():
     return None
 
 
-def audit_batching(n, since, after_cap, no_self=False):
+def audit_batching(n, since, after_cap, with_self=False):
     section("BATCHING (tool calls per request, against the baseline before the reminder)")
     since = since or default_since()
     if not since:
         print("  no --since given and no commit found")
         return
-    chats = pick_chats(after_cap, no_self)
+    chats = pick_chats(after_cap, with_self)
     after = [s for s in chats if s["start"][:19] >= since[:19]]
-    # --no-self works on transcripts, which saved rows no longer have
-    rows = [r for r in (map(lambda s: chat_row(s, load_prices()[1]), after) if no_self else all_rows(chats)) if r["start"] >= since[:19]]
+    rows = [r for r in all_rows() if r["start"] >= since[:19] and (with_self or not r.get("self"))]
     print(f"  sessions from {since}Z (UTC); override with --since YYYY-MM-DDTHH:MM:SS")
     if not rows:
         print("  no sessions started after that moment yet")
@@ -900,7 +903,7 @@ def audit_batching(n, since, after_cap, no_self=False):
     t = Counter()
     for r in rows:
         t.update({k: r[k] for k in ("requests", "tool_requests", "multi", "mergeable", "cached")})
-    print(f"  {len(rows)} sessions: {len(after)} with a transcript on this machine, {len(rows) - len(after)} from the saved history" + (" (not used with --no-self)" if no_self else ""))
+    print(f"  {len(rows)} sessions: {len(after)} with a transcript on this machine, {len(rows) - len(after)} from the saved history")
     print(f"\n  {'':22}{'now':>10}{'baseline*':>11}")
     ma = pct(t["multi"], t["tool_requests"])
     table = [("sessions", len(rows), ""),
@@ -1043,11 +1046,11 @@ def audit_output(chats, n):
         print(f"    {usd(cost):>7} {fmt(int(v)):>7} {c:>3}x  {key}")
 
 
-def audit_sessions(n, k, full=False, no_self=False):
+def audit_sessions(n, k, full=False, with_self=False):
     section(f"TRANSCRIPTS (last {k} sessions of this project)")
-    chats = pick_chats(k, no_self)
+    chats = pick_chats(k, with_self)
     if not chats:
-        print("  no transcripts found at", project_memory_dir())
+        print("  no chats to report from", project_memory_dir())
         return
     audit_cadence()
     models = defaultdict(lambda: [0, 0])  # turns, cache-read tokens
@@ -1057,11 +1060,9 @@ def audit_sessions(n, k, full=False, no_self=False):
     prices = load_prices()[1]
     reads = defaultdict(list)
     whole_big = []
-    runs_all = []  # (session id, [requests]) that could have been one message
     total = 0
     turns_total = sum(s["turns"] for s in chats)
     for s in chats:
-        runs_all += [(s["sid"], run) for run in find_batchable(s["seq"])]
         reqs = requests_of([s])
         for r in reqs:
             later = reqs[r["no"]:]
@@ -1099,7 +1100,6 @@ def audit_sessions(n, k, full=False, no_self=False):
         print(f"  Tool calls per request: {100 * batch[1] // with_calls}% of the requests that call a tool make exactly one call, "
               f"{100 * batch[2] // with_calls}% make two or more (independent calls in one message share one request;"
               " each extra request re-reads the whole context)")
-    audit_batchable(runs_all, turns_total, reads_total, n)
     audit_failures(chats, n)
     audit_output(chats, n)
     print("\n  Tool results by tool:")
@@ -1129,7 +1129,20 @@ def audit_sessions(n, k, full=False, no_self=False):
 
 COMPACT_AUTO = 400_000  # documented default window on native 1M models (compacts near 367k)
 COMPACT_SUMMARY = 10_000  # assumed size of the summary a compaction leaves; the always-loaded context on top of it is measured
-COMPACT_CANDIDATES = (250_000, 300_000, 350_000, 400_000, 450_000)
+COMPACT_STEP = 50_000  # candidate windows are the multiples of this from half a step above the largest restart size to the largest peak
+
+
+def compact_saving(ctxs, w, price):
+    """(compactions, net USD) had one chat (context of each request, in order) compacted at `w`: every request after a compaction
+    carries less, minus writing the summary (output) and caching it. Files that must be read again afterwards are not counted."""
+    restart = ctxs[0] + COMPACT_SUMMARY
+    if w <= restart:
+        return 0, 0.0
+    done = saved = 0
+    for c in ctxs:
+        done = max(done, (c - restart) // (w - restart) if c > w else 0)
+        saved += min(done * (w - restart), max(c - restart, 0))
+    return done, (saved * price["cache_read"] - done * COMPACT_SUMMARY * (price["output"] + price["cache_write_1h"])) / 1e6
 
 
 def compact_settings():
@@ -1158,53 +1171,56 @@ def audit_window(k):
     if not chats:
         print("  no transcripts found at", project_memory_dir())
         return
-    peaks = defaultdict(list)  # model -> peak context of each session
-    turns = defaultdict(list)  # model -> context of every request
+    ctxs = defaultdict(list)  # model -> the contexts of each session's requests, in order
     for s in chats:
-        pk = {}
+        by_model = defaultdict(list)
         for r in s["seq"]:
             if r and r["ctx"] and not r["side"]:
-                pk[r["model"]] = max(pk.get(r["model"], 0), r["ctx"])
-                turns[r["model"]].append(r["ctx"])
-        for m, c in pk.items():
-            peaks[m].append(c)
+                by_model[r["model"]].append(r["ctx"])
+        for m, c in by_model.items():
+            ctxs[m].append(c)
+    prices = load_prices()[1]
     top, per = compact_settings()
-    restart = COMPACT_SUMMARY + next((next(r["ctx"] for r in s["seq"] if r) for s in chats if not s["continued"]), 0)
     print("  Peak context of a session = the most tokens one request carried (a session that compacted peaks near its window).")
     print(f"  Set in settings: top-level {fmt(top) if top else 'none'}; per model "
           + (", ".join(f"{m} {fmt(v)}" for m, v in sorted(per.items())) or "none") + f". Default when unset: auto, about {fmt(COMPACT_AUTO)}.")
-    for m, ps in sorted(peaks.items(), key=lambda kv: -len(kv[1])):
-        if len(ps) < 5:
+    for m, runs in sorted(ctxs.items(), key=lambda kv: -len(kv[1])):
+        if len(runs) < 5:
             continue
-        ps = sorted(ps)
+        ps = sorted(max(c) for c in runs)
         win = per.get(m, top)
         eff = win or COMPACT_AUTO
         hit = sum(1 for p in ps if p >= 0.9 * eff)
         p95 = quantile(ps, 0.95)
-        print(f"\n  {m}: {len(ps)} sessions; peak p50 {fmt(quantile(ps, .5))}, p90 {fmt(quantile(ps, .9))}, p95 {fmt(p95)}, max {fmt(ps[-1])}")
-        print(f"    window now: {fmt(win) if win else 'auto (~' + fmt(COMPACT_AUTO) + ')'}; {hit} sessions ({100 * hit // len(ps)}%) came within 10% of it")
-        reads = sum(turns[m])
-        print("    candidate window: sessions it touches, upper-bound cache-read saving (restart at ~" + fmt(restart) + ": the newest chat's start + a summary)")
-        for w in COMPACT_CANDIDATES:
-            n = sum(1 for p in ps if p > w)
-            sav = sum(c - restart for c in turns[m] if c > w)
-            print(f"      {fmt(w):>6}: {n:>3} sessions ({100 * n // len(ps)}%), {100 * sav // max(reads, 1)}% of this model's context reads")
-        sug = max(150_000, int(round(p95 / 50_000)) * 50_000)
         share = 100 * hit // len(ps)
-        at_stake = 100 * sum(c - restart for c in turns[m] if c > sug) // max(reads, 1)
-        if share > 25 or share < 5:
-            how = "reached by " + (f"{share}% of sessions" if share else "almost no session")
-            if at_stake < 3:
-                print(f"    verdict: window {how}, but under 3% of reads sit above {fmt(sug)} (p95 rounded to 50k): nothing at stake, leave it.")
-            else:
-                if sug > eff:
-                    print(f"    verdict: window {how}; raising it to about {fmt(sug)} (p95 rounded to 50k) would keep more context per session"
-                          " (costs more cache reads, loses less detail).")
-                else:
-                    print(f"    verdict: window {how}; consider lowering it to about {fmt(sug)} (p95 rounded to 50k, up to ~{at_stake}% of"
-                          " reads). Trade-off: compacting mid-feature loses exact file contents.")
+        print(f"\n  {m}: {len(ps)} sessions; peak p50 {fmt(quantile(ps, .5))}, p90 {fmt(quantile(ps, .9))}, p95 {fmt(p95)}, max {fmt(ps[-1])}")
+        print(f"    window now: {fmt(win) if win else 'auto (~' + fmt(COMPACT_AUTO) + ')'}; {hit} sessions ({share}%) came within 10% of it")
+        best = (0.0, None)
+        if m not in prices:
+            print("    no price for this model in tools/token_prices.json: candidate windows not simulated")
         else:
-            print(f"    verdict: window reached by {share}% of sessions: fine (p95 suggests about {fmt(sug)}); no change needed.")
+            reads = sum(sum(c) for c in runs) * prices[m]["cache_read"] / 1e6
+            first = (max(c[0] for c in runs) + COMPACT_SUMMARY + COMPACT_STEP // 2) // COMPACT_STEP + 1  # half a step of room to work in
+            cands = [w for w in range(first * COMPACT_STEP, ps[-1], COMPACT_STEP) if w < eff]
+            print(f"    candidate windows below the largest peak: net USD over these sessions (context reads cost {usd(reads)}; a compaction = a"
+                  f" {fmt(COMPACT_SUMMARY)} summary written and cached; files read again afterwards are NOT counted, so this is the best case)")
+            if not cands:
+                print("      none: the sessions start too large or peak too low for a smaller window")
+            for w in cands:
+                sims = [compact_saving(c, w, prices[m]) for c in runs]
+                net = sum(x[1] for x in sims)
+                print(f"      {fmt(w):>6}: {sum(1 for x in sims if x[0]):>3} sessions compact, {sum(x[0] for x in sims):>3} times, net "
+                      + (f"saves {usd(net)}" if net >= 0 else f"COSTS {usd(-net)}"))
+                best = max(best, (net, w), key=lambda x: x[0])
+        sug = int(round(p95 / COMPACT_STEP)) * COMPACT_STEP
+        if share > 25 and sug > eff:
+            print(f"    verdict: {share}% of sessions reach the window; raising it to about {fmt(sug)} (p95 rounded to 50k) would keep more context"
+                  " per session (costs more cache reads, loses less detail).")
+        elif best[1] and best[0] >= 0.1 * reads:
+            print(f"    verdict: {fmt(best[1])} would save at best {usd(best[0])} ({100 * best[0] / reads:.0f}% of the context reads). Trade-off:"
+                  " compacting mid-feature loses exact file contents.")
+        else:
+            print("    verdict: leave it, no smaller window saves 10% of the context reads.")
 
 
 PRICES_FILE = ROOT / "tools" / "token_prices.json"
@@ -1276,7 +1292,7 @@ def audit_cache_writes(chats, prices):
         print(f"    {kind:<8}{c:>5} requests {fmt(w):>8} {usd(cost):>8}  {note[kind]}")
 
 
-def audit_cost(k, saved, no_self=False):
+def audit_cost(k, saved, with_self=False):
     section(f"COST BY TOKEN FAMILY (last {k} sessions, USD at first-party API rates)")
     meta, prices = load_prices()
     if not prices:
@@ -1284,7 +1300,7 @@ def audit_cost(k, saved, no_self=False):
         return
     age = (date.today() - date.fromisoformat(meta["as_of"])).days if meta.get("as_of") else None
     print(f"  Rates: {PRICES_FILE.relative_to(ROOT)}, as of {meta.get('as_of', '?')}" + (f" ({age} days old" + ("; REFRESH: prices may have changed)" if age > 90 else ")") if age is not None else ""))
-    chats = pick_chats(k, no_self, results=False)
+    chats = pick_chats(k, with_self, results=False)
     if not chats:
         print("  no transcripts found at", project_memory_dir())
         return
@@ -1359,7 +1375,7 @@ def main():
     ap.add_argument("--since", help="batching: count sessions from this moment, UTC ISO (default: when tools/ctx.py was added)")
     ap.add_argument("--saved", nargs="+", metavar="LABEL:cached=N,input=N,output=N", help="cost: convert estimated saved tokens (k / M suffixes) into USD, one row per entry")
     ap.add_argument("--full", action="store_true", help="sessions: also list files read 3+ times and noisy Bash commands")
-    ap.add_argument("--no-self", action="store_true", help="sessions, batching, cost: leave out chats that worked on this audit tool")
+    ap.add_argument("--with-self", action="store_true", help="sessions, batching, cost: also count chats that worked on this audit tool")
     a = ap.parse_args()
     if a.what == "record":
         record()
@@ -1372,13 +1388,13 @@ def main():
     if a.what in ("guides", "all"):
         audit_guides(a.n)
     if a.what in ("sessions", "all"):
-        audit_sessions(a.n, a.sessions, a.full, a.no_self)
+        audit_sessions(a.n, a.sessions, a.full, a.with_self)
     if a.what == "batching":
-        audit_batching(a.n, a.since, a.sessions if "--sessions" in sys.argv else 200, a.no_self)
+        audit_batching(a.n, a.since, a.sessions if "--sessions" in sys.argv else 200, a.with_self)
     if a.what == "window":
         audit_window(a.sessions if "--sessions" in sys.argv else 300)
     if a.what == "cost":
-        audit_cost(a.sessions if "--sessions" in sys.argv else 30, a.saved, a.no_self)
+        audit_cost(a.sessions if "--sessions" in sys.argv else 30, a.saved, a.with_self)
     return 0
 
 
