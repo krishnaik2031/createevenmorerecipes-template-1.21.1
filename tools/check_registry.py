@@ -278,7 +278,7 @@ def run(ctx, deep=None):
         with zipfile.ZipFile(jar) as z:
             jar_classes = set(z.namelist())
     else:
-        ctx.warn("mixin-target", "Create jar not found in the Gradle cache: target checks skipped")
+        ctx.error("mixin-target", "Create jar not found in the Gradle cache: target checks skipped (run ./gradlew compileJava)")
     targets = check_mixin_config(ctx, jar_classes)
     if deep and jar:
         check_deep(ctx, targets, jar)

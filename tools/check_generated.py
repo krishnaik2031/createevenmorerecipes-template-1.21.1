@@ -16,7 +16,11 @@ something the sandbox cannot model reruns alone, without the sandbox, in a fresh
 RERUN_COPIES of them side by side, each with its own copy); only this plain rerun reports errors. A last comparison of the first copy catches anything done behind the
 sandbox's back: if the suspects do not explain it, every generator is rerun plainly.
 
+Setup: generators read Create's jar, the Minecraft client jar and TaCZ's default pack, so when one is missing the check stops at
+once with gen-setup instead of running for minutes and reporting a hundred failures.
+
 Errors:
+  gen-setup   a file the generators read is not on this machine yet; the message says which command makes it
   gen-drift   a generator rewrites or deletes a file: the file was hand-edited (never do that), the generator is out of date
               (extend the script so a rerun keeps the file), or it clears a directory another generator also writes
   gen-fail    a generator exits non-zero (its own rule checks, such as the yield cap and the gates, exit 1 on a violation)
@@ -30,6 +34,7 @@ import concurrent.futures
 import ctypes
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -278,7 +283,25 @@ def check(plan, jobs, seconds, keep=False, timing=False):
                 drop_copy(c)
 
 
+def missing_setup():
+    """[(what, command that makes it)] of the files outside the repo's tracked tree that generators read and this machine lacks."""
+    caches = Path.home() / ".gradle/caches"
+    version = re.search(r"(?m)^create_version *= *(\S+)", (ROOT / "gradle.properties").read_text()).group(1)
+    compile_java = "python3 tools/build_quiet.py compileJava"
+    needed = [
+        ("Create's jar", compile_java, list((caches / "modules-2/files-2.1/com.simibubi.create/create-1.21.1" / version).glob("*/*%s.jar" % version))),
+        ("the Minecraft client jar", compile_java, list((caches / "neoformruntime/artifacts").glob("minecraft_1.21.1_client.jar"))),
+        ("TaCZ's default pack (run/tacz)", "python3 tools/check_boot.py", list((ROOT / "run/tacz").glob("*/assets/tacz/display/ammo"))),
+    ]
+    return [(what, command) for what, command, hits in needed if not hits]
+
+
 def run(ctx):
+    missing = missing_setup()
+    for what, command in missing:
+        ctx.error("gen-setup", "%s is missing, no generator was run: first run `%s`" % (what, command))
+    if missing:
+        return
     manifest = json.loads((TOOLS / "generators.json").read_text())
     argv = sys.argv[1:]
     only_script = argv[argv.index("--script") + 1] if "--script" in argv else None

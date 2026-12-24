@@ -136,7 +136,7 @@ OWN_NATURAL_FLUIDS = {
 
 # Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.
 # whitewashed_/fireproofed_/sealed_: made in world by the Liquid Sprayer (Fluid Expansion II)
-NATURAL_PREFIXES = ("incomplete_", "whitewashed_", "fireproofed_", "sealed_")
+NATURAL_PREFIXES = ("incomplete_", "whitewashed_", "fireproofed_", "sealed_stone", "sealed_concrete")
 # *_painted_* / *_glossy_tile: coloured in world by the Spray Painter
 NATURAL_SUFFIXES = ("_poured_concrete", "_bucket", "_spawn_egg", "_glossy_tile", "_painted_brick", "_painted_planks", "_painted_plaster", "_painted_tile")
 
@@ -247,7 +247,7 @@ def parse_recipe_graph_entry(ctx, path, data):
             k = "item:" + r["id"]
             outputs[k] = outputs.get(k, 0.0) + float(r.get("count", 1)) * chance * mult
 
-    if rtype == "minecraft:crafting_shaped":
+    if rtype in ("minecraft:crafting_shaped", "create:mechanical_crafting"):
         pattern = data.get("pattern") or []
         counts = {}
         for row in pattern:
@@ -569,7 +569,7 @@ def check_gate_bypasses(ctx, parsed_recipes):
             if rx.search(ident) and ("item:" + MOD + ":" + ident) in have_no_therm:
                 # ignore items that are natural or have no recipe anyway
                 if any("item:" + MOD + ":" + ident in outs for _, _, _, outs in parsed_recipes):
-                    ctx.warn("prog-gate-bypass", "%s is reachable without thermal_mechanism (check gate)" % ident)
+                    ctx.error("prog-gate-bypass", "%s is reachable without thermal_mechanism (check gate)" % ident)
                     break  # one sample per pattern to keep output concise
 
     # 5. Cold gate (Deep Freeze): every rung needs the one below, so blocking a mechanism blocks everything above it

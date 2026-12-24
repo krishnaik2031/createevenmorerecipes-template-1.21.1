@@ -21,7 +21,11 @@ forked workers sharing one read of the tree (`--serial` turns that off): in a ch
 `ctx.has_file` instead of reading or globbing resources again. `check_mixins` keeps parsed `javap` output in `build/check_mixins_javap.json`.
 
 **Iterate cheap, finish full.** The full run is about 30 s on an idle machine, a minute on a busy one (the `generated` check reruns every generator in a throwaway copy)
-and prints every long-standing warning. A full run (no `--fast`, `--changed`, `--checks`, `--only`) ends with a `CHECK_ALL: PASS/FAIL` line and, on a pass, writes a stamp (`tools/tree_stamp.py`) that `tools/cloud_finish.sh` and `tools/finish_merge.sh` require for the exact code they merge, `mod_version` aside (exit 8 without it). While working use `check_all.py --fast --changed --no-warn` (about 10 s) or `--checks recipes,lang`;
+and prints every long-standing warning. **Warning ratchet:** the accepted ones are listed in `tools/check_warnings.json`; any other warning is
+printed as `NEW WARNING` and fails the run as `warnings`, also with `--no-warn` and in CI (`--fast`), but not with `--changed` or `--only`. Fix it,
+allow it in `tools/check_allow.json` when it is deliberate, or (a real but harmless one) run the full `check_all.py --accept-warnings`, which
+rewrites the list; never accept one you have not read. On a machine without the Gradle cache or `run/tacz` the checks that need them fail at once
+and name the command to run first (`build_quiet.py compileJava`, `check_boot.py`): a skipped check is not a pass. A full run (no `--fast`, `--changed`, `--checks`, `--only`) ends with a `CHECK_ALL: PASS/FAIL` line and, on a pass, writes a stamp (`tools/tree_stamp.py`) that `tools/cloud_finish.sh` and `tools/finish_merge.sh` require for the exact code they merge, `mod_version` aside (exit 8 without it). While working use `check_all.py --fast --changed --no-warn` (about 10 s) or `--checks recipes,lang`;
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
 `tools/guide_find.py` and `tools/guide_section.py` (several section titles per call) do the same for the guides. `tools/plan_section.py <plan> [N] [--built M ...]` prints a saved update plan from memory with only chat N in full (and only the named as-built notes). `tools/ctx.py <names>` runs `guide_find`, `reg_find`, `which_gen`, `lang_find` and `java_outline` in one call (plus `--head GUIDE`, `--section GUIDE=Title,Title`, `--class X`): the first call of a task. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
@@ -102,6 +106,7 @@ what the code does at runtime; these tests can. Each test collects every problem
 | `everyBlockStateAnswersQueries` | any state (up to 4096 per block) of any block throwing from shape / collision / render shape / light / destroy speed / clone item |
 | `everyBlockPlacesTicksAndBreaks` | a block entity missing or invalid for its block after placing, an NBT key lost by save/load, a ticker that throws in its first 20 ticks, drops that throw, breaking that throws. A block that only has a block entity in some states (`TrackBlock`, `HAS_BE`) is judged by `newBlockEntity` on the default state |
 | `everyBlockHasLootTable` | a block (not `BuiltInLootTables.EMPTY`) whose loot table file is missing |
+| `everyToolBlockHasAToolThatMinesIt` | a block with `requiresCorrectToolForDrops` that no netherite tool mines (it is in no `minecraft:mineable/*` tag), so it never drops in survival |
 | `everyBlockstateFileFitsItsBlock` | a blockstate JSON the client could not load: a property or value the block's class does not have (`variants` and `multipart` `when`), a state with no variant or with two, a block with no blockstate file |
 | `everyBlockEntityTypeHasBlocks` | a registered block entity type that no block uses |
 | `everyItemBuildsStackAndTooltip` | an item whose stack, name, tooltip or NBT round trip throws |
