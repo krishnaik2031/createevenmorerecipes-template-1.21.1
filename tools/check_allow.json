@@ -17,5 +17,9 @@
   "_actors_reasons": {
     "FoamSprayerBlock": "acts on AIR only (fillLine stops at the first solid block): a pushed solid block means there was nothing to foam; a check would end the sprayer inside that block and destroy it at disassembly",
     "LiquidSprayerBlock.placement / SprayPainterBlock.placement": "deliberate: the nozzle points at the block you click (Bitumen, Varnish, a Painter against a wall); sneak flips it for mounting on a contraption"
+  },
+  "occ-missing": ["assembly_station", "routed_assembly_station", "compressed_assembly_station"],
+  "_occlusion_reasons": {
+    "*assembly_station": "a closed full cube drawn as two elements (body and plinth), because the side texture's bottom rows are empty"
   }
 }
