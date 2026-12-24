@@ -2,6 +2,8 @@
 
 Status: **spec written 2026-12-11.** Branch `steel-works` (worktree `.worktrees/steel-works`). Part 2 of 2 (Part 1: `ironworks.md`). Package `steelworks/`, holder `SteelWorks`, client `steelworks/client/SteelWorksClient`, advancement root `advancement/steelworks/root`.
 
+**Not built yet:** the blocks from `SteelWorks.machine(...)` share `SteelWorksBlockEntity`, one plain tank plus the Fire Suppression Sprinkler, the two gas / cryo traps and the Foam Cannon. No other one processes anything, whatever its tooltip or JEI page says: `compressed_steam_cracker`, `compressed_hydrotreater` and `compressed_prilling_tower` have no recipes and do not use their base machine's code. That is why their recipes stay cheaper than the base machines (`check_balance` warnings): do not make them cost a base machine before they work.
+
 ## Rules
 - Thermal gate: every Steel Works machine/block recipe contains `#c:plates/steel`, `#c:flanges/cast_iron`, or `chemical_mechanism`.
 - **No infinite metal.** `stainless_steel` outputs no more ingots than it takes in (2 Steel + 1 Copper + 1 Zinc -> 4 Stainless Steel). `spring_steel` already exists in `UtilityMetal` and is reused.
