@@ -225,15 +225,18 @@ def make_depots():
 
 
 def plate_model(front, body, depth):
-    """A flat plate against the north face; the blockstate turns it to the block's facing."""
-    return {"parent": "minecraft:block/block", "textures": {"front": front, "body": body, "particle": body},
+    """A flat plate against the north face; the blockstate turns it to the block's facing. The holes of a see-through front show a
+    dark backing half a pixel behind it."""
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"front": front, "body": body, "particle": body},
             "elements": [{"from": [0, 0, 0], "to": [16, 16, depth],
                           "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#front"},
                                     "south": {"uv": [0, 0, 16, 16], "texture": "#body"},
                                     "east": {"uv": [0, 0, 16, depth], "texture": "#body", "rotation": 0},
                                     "west": {"uv": [0, 0, 16, depth], "texture": "#body", "rotation": 0},
                                     "up": {"uv": [0, 0, 16, depth], "texture": "#body"},
-                                    "down": {"uv": [0, 0, 16, depth], "texture": "#body"}}}]}
+                                    "down": {"uv": [0, 0, 16, depth], "texture": "#body"}}},
+                         {"from": [0, 0, 0.5], "to": [16, 16, 0.5],
+                          "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#body"}}}]}
 
 
 FACING_ROT = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "down": {"x": 90}, "up": {"x": 270}}

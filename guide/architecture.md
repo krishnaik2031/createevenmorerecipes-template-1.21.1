@@ -18,14 +18,16 @@ Subclass Create's block, give it **its own `BlockEntityType`** (often reusing Cr
 ## Machine kit
 Three levels; take the first that fits a new machine (existing machines are not converted):
 
-1. **`workshop/machine/kit/MachineKit.machine(id, recipeType, layout, stressPerRpm, colour)`**: a plain processing machine with its own recipe type **and** its Compressed version from one line in a holder:
+1. **`workshop/machine/kit/MachineKit.machine(id, recipeType, layout, stressPerRpm, colour)`**: a plain processing machine with its own recipe type **and** its Compressed and Supercompressed versions from one line in a holder:
    ```java
    public static final MachineKit.Tiers BLOW_MOULDER =
        MachineKit.machine("blow_moulder", "blow_moulding", MachineLayout.items(3, 9), 8, MapColor.COLOR_LIGHT_BLUE);
    ```
-   - The holder needs only an `init()` called from the mod constructor. Stress (8x when Compressed), capabilities, arm points, creative tab, bottom shaft, JEI category, catalysts and info pages come from the shared hooks: add no line for them, and do not list the machine in a `tabItems()` (duplicate).
+   - The holder needs only an `init()` called from the mod constructor. Stress (8x Compressed, 32x Supercompressed), capabilities, arm points, creative tab, bottom shaft, JEI category, catalysts and info pages come from the shared hooks: add no line for them, and do not list the machine in a `tabItems()` (duplicate).
    - Layout: `MachineLayout.items(in, out)`, then `.withInputTank(mb)`, `.withOutputTanks(n, mb)`, `.withMinRpm(rpm)`. Write it inline, `check_limits` reads it. Recipe limits (`KitRecipe`): 9 item entries, 1 fluid in with an input tank, 1 fluid out per output tank, 2 item results, no heat.
-   - Still yours, from a `genlib` generator: models, textures, blockstates, loot and pickaxe tag of `<id>` and `compressed_<id>`, crafting, and lang: both block names, `createevenmorerecipes.recipe.<recipeType>` (JEI title), `createevenmorerecipes.info.machine.<id>` (one info page for both). `check_jei` (`jei-kit`) fails on a missing one. No Supercompressed version: list the Compressed one in `check_supercompressed.py` or build the sibling.
+   - Still yours, from a `genlib` generator: models, textures, blockstates, loot and pickaxe tag of `<id>` and `compressed_<id>`, crafting, and lang: both block names, `createevenmorerecipes.recipe.<recipeType>` (JEI title), `createevenmorerecipes.info.machine.<id>` (one info page for both).
+   - Supercompressed: after that generator run `python3 tools/supercompressed/gen_supercompressed.py`. It finds kit machines in the Java by itself and writes the whole `supercompressed_<id>` (models, recoloured textures, recipe, loot, tag, lang, JEI page) from the Compressed files. The Compressed crafting recipe must hold a Bronze, Steel or Cast Iron Sheet Block and the plain machine once: the sheet picks Titanium, Blazesteel or Fortified Steel. Add nothing to `AUTO` or `check_supercompressed.py`.
+   - `check_jei` (`jei-kit`) fails when a text, blockstate or item model of any tier is missing.
 2. **`workshop/machine/WorkshopMachines.register(id, block, blockEntity, properties)`**: block, item and block entity type of a machine with its own classes, usually extending `WorkshopMachineBlock` / `WorkshopMachineBlockEntity` (slots, tanks, batching, capabilities, goggles, upgrades). Also `registerSuper` / `registerTwin` (more tiers), `stress`, `armPoint`, `properties`. Its recipe type is `WorkshopRecipeType.create(name, X::new)` with a recipe class (`trades/TradeRecipe` is the short base), its JEI page `GridCategory.create(...)`.
 3. Create's own classes subclassed by hand (the pattern above).
 

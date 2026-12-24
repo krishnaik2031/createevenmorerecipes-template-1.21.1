@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Plain decor (cube, pillar, stairs, slab, wall) | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it |
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
-| Processing machine with its own recipe type, plus its Compressed version | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
+| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
 | Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
 | Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
@@ -140,6 +140,11 @@ If your texture has any clear or see-through pixels, add a `"render_type"` line 
 | `minecraft:cutout` | Pixels are **fully clear or fully solid** | Glass, leaves, ladders |
 | `minecraft:cutout_mipped` | Same, but it looks fuzzy or flickers at a distance | Leaves, grass |
 | `minecraft:translucent` | **Partly see-through** pixels (tinted or faded) | Stained glass, ice |
+
+A vanilla or Create parent (`template_torch`, `rail_flat`, `create:block/chute/block`, ...) does **not** bring a render type:
+Minecraft and Create set theirs in code. Add the line to your own model. `python3 tools/check_assets.py` reports a face that
+shows clear pixels without one. If it is a face reading an empty part of the texture (Create's `axis` is only filled in the
+middle 4 pixels), fix the `uv` instead. On a solid full cube, fill the texture: cutout would let you see through the block.
 
 > Re-exporting from Blockbench may remove this line (like the parent). Check the JSON after
 > every export.

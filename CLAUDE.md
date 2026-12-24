@@ -28,7 +28,7 @@
 
 **Plain decor blocks** (cube, pillar, stairs, slab, wall): never write their JSON, registration or a new generator; add one line each to `BLOCKS` in `tools/decor/gen_decor.py` (format in its docstring) and run it.
 
-**New machines:** a plain processing machine plus its Compressed version is one `MachineKit.machine(...)` line, hooks and JEI included; other machines start from `WorkshopMachines.register`. See `python3 tools/guide_section.py architecture "Machine kit"` before copying a sibling; don't port old machines.
+**New machines:** a plain processing machine plus its Compressed and Supercompressed versions is one `MachineKit.machine(...)` line, hooks and JEI included; other machines start from `WorkshopMachines.register`. See `python3 tools/guide_section.py architecture "Machine kit"` before copying a sibling; don't port old machines.
 
 **New generators** import `tools/genlib.py` (its docstring is the manual: recipes, loot, blockstates, tags, lang, advancements, art) instead of copying helpers from older scripts; don't port old scripts to it. **Plain foods and food ingredients:** never write their JSON, texture or registration; add one line each to `FOODS` in `tools/culinary/foods_table.py` and run `tools/culinary/gen_foods.py` (a food with its own behaviour, container or effect stays hand-registered).
 

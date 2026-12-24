@@ -39,5 +39,9 @@ jobs:
 
       # Static safety checks (standard library only; the Create jar is in the Gradle cache after the build,
       # so the mixin target checks run too). check_generated.py (reruns every generator) is local only.
+      # check_numbers imports the ore generators, which draw with Pillow; without it that check is skipped
+      - name: Install Pillow
+        run: pip install pillow==11.3.0
+
       - name: Safety checks
         run: python3 tools/check_all.py --fast --no-warn

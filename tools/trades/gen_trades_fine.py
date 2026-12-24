@@ -244,9 +244,11 @@ def heliograph_assets():
     keys = {"iron": "minecraft:block/iron_block", "brass": "create:block/brass_casing", "particle": "create:block/brass_casing"}
     for state, lens in (("off", "minecraft:block/light_gray_stained_glass"), ("lit", "minecraft:block/yellow_concrete")):
         els = [box([4, 0, 4], [12, 2, 12], "#brass", name="foot"), box([7, 2, 7], [9, 9, 9], "#iron", name="post"),
-               box([3, 9, 6.5], [13, 15, 8], "#brass", name="frame"), box([4, 10, 5], [12, 14, 6.5], "#lens", name="mirror"),
-               box([6.5, 8, 5.5], [9.5, 9, 7], "#iron", name="hinge")]
-        dec.model("block/heliograph_" + state, {"parent": "minecraft:block/block", "textures": {**keys, "lens": lens}, "elements": els})
+               box([3, 9, 6.5], [13, 15, 8], "#brass", name="frame"), box([6.5, 8, 5.5], [9.5, 9, 7], "#iron", name="hinge"),
+               box([4, 10, 5.75], [12, 14, 6.5], "#iron", name="silvering"),
+               box([4, 10, 5], [12, 14, 5.75], "#lens", name="mirror")]  # the see-through part last
+        dec.model("block/heliograph_" + state, {"parent": "minecraft:block/block", "render_type": "minecraft:translucent",
+                                                "textures": {**keys, "lens": lens}, "elements": els})
     variants = {}
     for facing, rot in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
         for sending in ("false", "true"):
@@ -350,7 +352,7 @@ def book_press():
 def machines():
     brass = {"casing": "create:block/brass_casing"}
     tan.machine("lens_grinder", tex("birch_planks", "stripped_birch_log", brass), lens_frame(), ("casing", "wood", "log", "stone", "glass", "brass", "iron"),
-                "disc", lens_disc(), ("axis", "axis_top", "grind"))
+                "disc", lens_disc(), ("axis", "axis_top", "grind"), clear="glass")
     tan.machine("roll_punch", tex("oak_planks", "stripped_oak_log"), punch_frame(), ("casing", "wood", "log", "paper", "iron"),
                 "drum", punch_drum(), ("axis", "axis_top", "iron"))
     tan.machine("locksmiths_bench", tex("spruce_planks", "stripped_spruce_log", brass), lock_frame(), ("casing", "wood", "log", "iron", "gold", "brass"),

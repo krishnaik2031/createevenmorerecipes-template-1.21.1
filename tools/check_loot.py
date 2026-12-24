@@ -91,6 +91,9 @@ def run(ctx):
                 if dropped:
                     m_pipe = re.fullmatch(r"(.+)_(?:encased|glass)_fluid_pipe", bid)
                     expected = (m_pipe.group(1) + "_fluid_pipe") if m_pipe else bid
+                    m_part = re.fullmatch(r"(.+)_belt(_funnel)|(.+)_wall", bid)  # the placed form of another block's item
+                    if m_part and dropped == (m_part.group(1) + m_part.group(2) if m_part.group(1) else m_part.group(3)):
+                        continue
                     if dropped != expected and not bid.endswith(("_crop", "_ore", "_top", "_leaves", "_bush", "_plant")):
                         ctx.warn("loot-drop-mismatch", "block '%s' drops '%s' (expected '%s')" % (bid, dropped, expected),
                                  file=p, key=bid)

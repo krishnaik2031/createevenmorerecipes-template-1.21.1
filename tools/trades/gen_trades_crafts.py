@@ -445,13 +445,15 @@ def machines():
     tan.machine("wax_press", tex("oak_planks", "stripped_oak_log"), wax_frame(), ("casing", "wood", "comb", "log", "wax"),
                 "screw", wax_screw(), ("axis", "axis_top", "iron", "log"))
     tan.machine("tincture_press", tex("jungle_planks", "stripped_jungle_log"), tincture_frame(),
-                ("casing", "wood", "log", "herb", "glass", "copper"), "screw", tincture_screw(), ("axis", "axis_top", "wood", "iron"))
+                ("casing", "wood", "log", "herb", "glass", "copper"), "screw", tincture_screw(), ("axis", "axis_top", "wood", "iron"),
+                clear="glass")
     tan.machine("toolwrights_bench", tex("spruce_planks", "stripped_spruce_log"), toolwright_frame(),
                 ("casing", "wood", "log", "iron", "dark"), "stone", toolwright_stone(), ("axis", "axis_top", "grind", "iron"))
     tan.machine("scribes_desk", tex("dark_oak_planks", "stripped_dark_oak_log"), desk_frame(),
                 ("casing", "wood", "log", "paper", "ink", "dark"), "wheel", desk_wheel(), ("axis", "axis_top", "log", "cloth"))
     tan.machine("watchmakers_bench", tex("birch_planks", "stripped_birch_log", {"casing": "create:block/brass_casing"}), watch_frame(),
-                ("casing", "brass", "gold", "glass"), "escapement", watch_escapement(), ("axis", "axis_top", "gold", "brass"))
+                ("casing", "brass", "gold", "glass"), "escapement", watch_escapement(), ("axis", "axis_top", "gold", "brass"),
+                clear="glass")
     append_tag(DATA / "minecraft/tags/block/mineable/pickaxe.json", [mod(m) for m in MACHINES] + [mod("clockwork_timer"), mod("beeswax_block")])
     append_tag(DATA / "minecraft/tags/block/mineable/axe.json", [mod("tool_rack")])
 

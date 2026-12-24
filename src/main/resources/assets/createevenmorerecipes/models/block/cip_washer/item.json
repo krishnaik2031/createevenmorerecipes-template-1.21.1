@@ -355,75 +355,6 @@
       }
     },
     {
-      "name": "sump",
-      "from": [
-        2,
-        4,
-        2
-      ],
-      "to": [
-        14,
-        6,
-        14
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            2,
-            10,
-            14,
-            12
-          ],
-          "texture": "#lye"
-        },
-        "east": {
-          "uv": [
-            2,
-            10,
-            14,
-            12
-          ],
-          "texture": "#lye"
-        },
-        "south": {
-          "uv": [
-            2,
-            10,
-            14,
-            12
-          ],
-          "texture": "#lye"
-        },
-        "west": {
-          "uv": [
-            2,
-            10,
-            14,
-            12
-          ],
-          "texture": "#lye"
-        },
-        "up": {
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ],
-          "texture": "#lye"
-        },
-        "down": {
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ],
-          "texture": "#lye"
-        }
-      }
-    },
-    {
       "name": "lip_n",
       "from": [
         1,
@@ -905,6 +836,76 @@
           "texture": "#sheet"
         }
       }
+    },
+    {
+      "name": "sump",
+      "from": [
+        2,
+        4,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ],
+          "texture": "#lye"
+        },
+        "east": {
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ],
+          "texture": "#lye"
+        },
+        "south": {
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ],
+          "texture": "#lye"
+        },
+        "west": {
+          "uv": [
+            2,
+            10,
+            14,
+            12
+          ],
+          "texture": "#lye"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#lye"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#lye"
+        }
+      }
     }
-  ]
+  ],
+  "render_type": "minecraft:translucent"
 }

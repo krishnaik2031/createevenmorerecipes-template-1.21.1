@@ -770,75 +770,6 @@
       }
     },
     {
-      "name": "cover",
-      "from": [
-        1,
-        14,
-        1
-      ],
-      "to": [
-        15,
-        15,
-        15
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            1,
-            1,
-            15,
-            2
-          ],
-          "texture": "#glass"
-        },
-        "east": {
-          "uv": [
-            1,
-            1,
-            15,
-            2
-          ],
-          "texture": "#glass"
-        },
-        "south": {
-          "uv": [
-            1,
-            1,
-            15,
-            2
-          ],
-          "texture": "#glass"
-        },
-        "west": {
-          "uv": [
-            1,
-            1,
-            15,
-            2
-          ],
-          "texture": "#glass"
-        },
-        "up": {
-          "uv": [
-            1,
-            1,
-            15,
-            15
-          ],
-          "texture": "#glass"
-        },
-        "down": {
-          "uv": [
-            1,
-            1,
-            15,
-            15
-          ],
-          "texture": "#glass"
-        }
-      }
-    },
-    {
       "name": "shaft",
       "from": [
         6,
@@ -1113,6 +1044,76 @@
           "texture": "#gold"
         }
       }
+    },
+    {
+      "name": "cover",
+      "from": [
+        1,
+        14,
+        1
+      ],
+      "to": [
+        15,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            15,
+            2
+          ],
+          "texture": "#glass"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            15,
+            2
+          ],
+          "texture": "#glass"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            15,
+            2
+          ],
+          "texture": "#glass"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            15,
+            2
+          ],
+          "texture": "#glass"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#glass"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#glass"
+        }
+      }
     }
-  ]
+  ],
+  "render_type": "minecraft:translucent"
 }
