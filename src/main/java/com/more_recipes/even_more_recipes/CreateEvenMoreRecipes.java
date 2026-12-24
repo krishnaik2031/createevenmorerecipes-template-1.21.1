@@ -785,6 +785,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         com.more_recipes.even_more_recipes.indlog.IndLog.register(modEventBus); // Industrial Logistics
         com.more_recipes.even_more_recipes.postal.Postal.register(modEventBus); // Vanilla+ Logistics (Postal)
+        com.more_recipes.even_more_recipes.awayfactory.AwayFactory.init(); // Away Factory
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         com.more_recipes.even_more_recipes.measuring.Measuring.register(modEventBus);
@@ -1199,6 +1200,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
             com.more_recipes.even_more_recipes.indlog.IndLog.tabItems().forEach(out); // Industrial Logistics
             com.more_recipes.even_more_recipes.postal.Postal.tabItems().forEach(out); // Postal
+            com.more_recipes.even_more_recipes.awayfactory.AwayFactory.tabItems().forEach(out); // Away Factory
             KineticTier.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.measuring.Measuring.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(out);

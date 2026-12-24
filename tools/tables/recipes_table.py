@@ -33,4 +33,14 @@ RECIPES = [
     {"for": {"id": ["steam_cracker", "hydrotreater", "prilling_tower"]}, "recipes": [
         ("shaped", "compressed_{id}", (["GMG", "SXS", "RSR"], {"G": "steel_gear", "M": "chemical_mechanism", "S": "steel_sheet_block",
                                                              "X": "{id}", "R": "steel_bolts"}), "compressed_{id}")]},
+    # Away Factory (assets: tools/awayfactory/gen_away_factory.py)
+    ("shaped", "factory_ledger", (["EPE", "SCS", "SBS"], {
+        "E": "create:electron_tube", "P": "create:precision_mechanism", "S": "#c:plates/brass", "C": "create:brass_casing",
+        "B": "minecraft:book"}), "factory_ledger"),
+    ("shaped", "factory_input_dock", ([" E ", "SHS"], {
+        "E": "create:electron_tube", "S": "#c:plates/brass", "H": "minecraft:hopper"}), "2x factory_input_dock"),
+    ("shaped", "factory_output_dock", (["SHS", " E "], {
+        "E": "create:electron_tube", "S": "#c:plates/brass", "H": "minecraft:hopper"}), "2x factory_output_dock"),
+    ("shaped", "factory_survey_tool", ([" GE", " SG", "S  "], {
+        "E": "create:electron_tube", "G": "#c:plates/brass", "S": "minecraft:stick"}), "factory_survey_tool"),
 ]
