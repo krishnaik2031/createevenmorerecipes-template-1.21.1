@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generates the Away Factory's assets and data (never hand-edit them): Factory Ledger, Input Dock, Output Dock and Factory Survey
-Tool: textures, models, blockstates, loot tables, the block tags `dockable_storage` (what a dock may stand on) and
+"""Generates the Away Factory's assets and data (never hand-edit them): the three Factory Ledgers, the item, fluid and Harvest Docks,
+the Factory Survey Tool and the tag `away_renewables`: textures, models, blockstates, loot tables, the block tags `dockable_storage` (what a dock may stand on) and
 `away_factory_machines` (machines without a shaft that count as machines), tooltips, JEI info pages and all `away.*` lang keys.
 The recipes are lines in tools/tables/recipes_table.py.
 
@@ -17,7 +17,6 @@ BRASS, BRASS_DARK, BRASS_LIGHT = (214, 160, 72), (138, 94, 38), (246, 208, 120)
 PAGE, INK, SCREEN = (238, 226, 196), (92, 70, 52), (44, 40, 50)
 GREEN, ORANGE, TEAL = (111, 207, 111), (240, 138, 75), (110, 200, 210)
 ROTATIONS = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
-TIER = {"speed": 50, "hours": 2, "edge": 32, "docks": 8}     # LedgerTier.BRASS
 
 VAULTS = ["blazesteel_vault", "bronze_vault", "cast_iron_vault", "cryosteel_vault", "stainless_steel_vault", "steel_vault",
           "titanium_cryo_vault", "titanium_vault"]
@@ -36,9 +35,17 @@ MACHINES = """acid_etcher compressed_acid_etcher parallel_acid_etcher routed_aci
     compressed_alloy_hearth tempering_bath compressed_tempering_bath inline_fluid_mixer""".split()
 
 
-def ledger():
-    front = g.plate(BRASS, 1)
-    g.rect(front, 2, 3, 14, 13, BRASS_DARK)
+STEEL, TITAN = (139, 146, 156), (188, 196, 210)
+# LedgerTier: id -> (name, plate colour, casing, speed %, hours, edge, docks)
+LEDGERS = {"factory_ledger": ("Factory Ledger", BRASS, "create:block/brass_casing", 50, 2, 32, 8),
+           "steel_factory_ledger": ("Steel Factory Ledger", STEEL, "createevenmorerecipes:block/steel_casing", 60, 4, 48, 12),
+           "titanium_factory_ledger": ("Titanium Factory Ledger", TITAN, "createevenmorerecipes:block/titanium_casing", 75, 8, 64, 16)}
+
+
+def ledger(name, colour, casing):
+    dark = tuple(c * 2 // 3 for c in colour)
+    front = g.plate(colour, 1)
+    g.rect(front, 2, 3, 14, 13, dark)
     g.rect(front, 3, 4, 13, 12, PAGE)                    # an open book
     g.rect(front, 8, 4, 9, 12, (204, 188, 150))
     for y, left, right in ((5, 7, 12), (7, 6, 11), (9, 7, 12)):
@@ -46,20 +53,20 @@ def ledger():
         g.rect(front, 10, y, right, y + 1, INK)
     g.rect(front, 4, 11, 6, 12, GREEN)
     g.rect(front, 10, 11, 12, 12, ORANGE)
-    g.save_texture("block/factory_ledger/front", front)
-    top = g.plate(BRASS, 2)
+    g.save_texture("block/%s/front" % name, front)
+    top = g.plate(colour, 2)
     g.rect(top, 4, 4, 12, 12, SCREEN)                    # the clock on top
     g.rect(top, 5, 5, 11, 11, PAGE)
     g.rect(top, 7, 6, 8, 9, INK)
     g.rect(top, 7, 8, 10, 9, INK)
-    g.save_texture("block/factory_ledger/top", top)
-    g.write_json(g.ASSETS / "models/block/factory_ledger/block.json", {
+    g.save_texture("block/%s/top" % name, top)
+    g.write_json(g.ASSETS / ("models/block/%s/block.json" % name), {
         "parent": "minecraft:block/orientable_with_bottom",
-        "textures": {"front": g.ref("block/factory_ledger/front"), "top": g.ref("block/factory_ledger/top"),
-                     "side": "create:block/brass_casing", "bottom": "create:block/brass_casing"}})
-    g.facing_blockstate("factory_ledger")
-    g.block_item("factory_ledger")
-    g.loot("factory_ledger")
+        "textures": {"front": g.ref("block/%s/front" % name), "top": g.ref("block/%s/top" % name),
+                     "side": casing, "bottom": casing}})
+    g.facing_blockstate(name)
+    g.block_item(name)
+    g.loot(name)
 
 
 def dock(name, colour, inward):
@@ -99,19 +106,41 @@ def survey_tool():
     g.flat_item("factory_survey_tool")
 
 
+# what a Harvest Dock pays without inputs: things the world grows or makes endlessly, never metals, gems or sifting gravel
+RENEWABLES = ["minecraft:cobblestone", "minecraft:cobbled_deepslate", "minecraft:stone", "minecraft:basalt", "#minecraft:logs",
+              "#minecraft:saplings", "minecraft:stick", "minecraft:apple", "minecraft:wheat", "minecraft:wheat_seeds",
+              "minecraft:carrot", "minecraft:potato", "minecraft:beetroot", "minecraft:beetroot_seeds", "minecraft:sugar_cane",
+              "minecraft:bamboo", "minecraft:cactus", "minecraft:pumpkin", "minecraft:melon_slice", "minecraft:nether_wart",
+              "minecraft:sweet_berries", "minecraft:kelp", "minecraft:cocoa_beans"]
+
+
 def lang():
     away = "createevenmorerecipes.away."
     block = "block.createevenmorerecipes."
     keys = {
-        block + "factory_ledger": "Factory Ledger",
+        block + "factory_fluid_input_dock": "Factory Fluid Input Dock",
+        block + "factory_fluid_output_dock": "Factory Fluid Output Dock",
+        block + "factory_harvest_dock": "Factory Harvest Dock",
         block + "factory_input_dock": "Factory Input Dock",
         block + "factory_output_dock": "Factory Output Dock",
         "item.createevenmorerecipes.factory_survey_tool": "Factory Survey Tool",
     }
-    keys.update(g.tooltip(
-        block + "factory_ledger", "Measures a _factory_ while you are there and pays for its work after its chunks were _unloaded_.",
-        ("When used with an empty Hand", "_Measures_ for 6 minutes what leaves the Input Docks and what reaches the Output Docks."),
-        ("When you come back", "Pays _%(speed)s%%%%_ of the measured speed for up to _%(hours)s hours_, out of _real inputs_." % TIER)))
+    for name, (title, _, _, speed, hours, edge, docks) in LEDGERS.items():
+        keys[block + name] = title
+        tier = {"speed": speed, "hours": hours, "edge": edge, "docks": docks}
+        keys.update(g.tooltip(
+            block + name, "Measures a _factory_ while you are there and pays for its work after its chunks were _unloaded_.",
+            ("When used with an empty Hand", "_Measures_ for 6 minutes what leaves the Input Docks and what reaches the Output Docks."),
+            ("When you come back", "Pays _%(speed)s%%%%_ of the measured speed for up to _%(hours)s hours_, out of _real inputs_." % tier)))
+        keys.update(g.info(name,
+            "Pays for a factory's work while its chunks are unloaded. Set the area (up to %(edge)s blocks a side) and link up to "
+            "%(docks)s docks with the Factory Survey Tool, let the factory run, then use the Ledger with an empty hand: it measures "
+            "for 6 minutes, and the slowest of four parts counts. When you come back it pays %(speed)s%%%% of that speed for up to "
+            "%(hours)s hours per trip. Only recipes that the machines in the area can run are paid, the inputs are taken from the "
+            "docked storages, and nothing is paid once they are empty or the outputs are full. Heated recipes need fuel to leave a "
+            "docked storage while measuring, and every Blaze Burner is charged for the whole time. Time counts only while the "
+            "player who placed the Ledger is in the game and no chunk of the factory is loaded. If machines or their speeds "
+            "changed, measure again." % tier))
     keys.update(g.tooltip(
         block + "factory_input_dock", "Tells a _Factory Ledger_ which storage a factory _takes from_.",
         ("When placed on a Chest, Barrel or Vault", "Everything the factory uses is taken from there, also for the time you were away.")))
@@ -122,23 +151,30 @@ def lang():
         "item.createevenmorerecipes.factory_survey_tool", "Sets up a _Factory Ledger_ and shows its area.",
         ("When used on a Factory Ledger", "_Picks_ it."),
         ("When used on a Dock", "_Links_ it to the picked Ledger, or unlinks it."),
+        ("When sneak-used on two Docks", "Sends what one factory is paid to _another factory_."),
         ("When used on two other Blocks", "Sets the two _corners_ of the factory's area. _Sneak_ to drop the first corner.")))
-    keys.update(g.info("factory_ledger",
-        "Pays for a factory's work while its chunks are unloaded. Set the area (up to %(edge)s blocks a side) and link up to "
-        "%(docks)s docks with the Factory Survey Tool, let the factory run, then use the Ledger with an empty hand: it measures "
-        "for 6 minutes, and the slowest of four parts counts. When you come back it pays %(speed)s%%%% of that speed for up to "
-        "%(hours)s hours per trip. Only recipes that the machines in the area can run are paid, the inputs are taken from the "
-        "docked storages, and nothing is paid once they are empty or the outputs are full. Time counts only while the player "
-        "who placed the Ledger is in the game and no chunk of the factory is loaded. If machines or their speeds changed, "
-        "measure again. Outputs that need a pumped-in fluid other than water, or no inputs at all, are not paid." % TIER))
     for name, what in (("input", "takes its materials from"), ("output", "puts its products into")):
         keys.update(g.info("factory_%s_dock" % name,
             "Marks the storage a factory %s for a Factory Ledger: a chest, barrel, shulker box or any vault. Place it on the "
             "storage and link it with the Factory Survey Tool. One storage takes one dock, and dock and storage must lie "
             "inside the Ledger's area. A dock that is moved or printed from a schematic starts unlinked." % what))
+    for name, what in (("fluid_input", "takes its fluids from"), ("fluid_output", "puts its fluids into")):
+        keys.update(g.tooltip(
+            block + "factory_%s_dock" % name, "Tells a _Factory Ledger_ which tank a factory %s." % what,
+            ("When placed on a Fluid Tank", "The fluid is measured and paid like items are.")))
+        keys.update(g.info("factory_%s_dock" % name,
+            "Marks the fluid tank a factory %s for a Factory Ledger: any tank except the creative one. Place it on the tank and "
+            "link it with the Factory Survey Tool. One tank takes one dock." % what))
+    keys.update(g.tooltip(
+        block + "factory_harvest_dock", "Pays _renewables_ such as cobblestone, logs and crops that need _no inputs_.",
+        ("When placed on a Chest, Barrel or Vault", "At most _256 items an hour_ per Ledger, whatever was measured.")))
+    keys.update(g.info("factory_harvest_dock",
+        "For farms and generators that take nothing in: cobblestone, stone, basalt, logs, saplings and crops that arrive in its "
+        "storage are measured. While you are away the Ledger pays them at its speed, but all its Harvest Docks together give at "
+        "most 256 items an hour. Metals, gems and everything else are never paid here."))
     keys.update(g.info("factory_survey_tool",
         "Use it on a Factory Ledger to pick it, on docks to link or unlink them, and on two other blocks to set the corners of "
-        "the factory's area. While held it shows the area, the Input Docks in green and the Output Docks in orange."))
+        "the factory's area. While held it shows the area, the Input Docks in green and the Output Docks in orange. Freight link: sneak-use it on an Output Dock of one factory, then on an Input Dock of another. What the first is paid while you are away then arrives at the second (at most 3456 items wait in a link). Sneak-use a linked dock again to end it."))
     texts = {
         "dock.unlinked": "Not linked to a Factory Ledger",
         "dock.linked": "Linked to the Ledger at %s",
@@ -147,6 +183,15 @@ def lang():
         "tool.corner": "First corner set",
         "tool.corner_cleared": "First corner dropped",
         "tool.area": "Area set: measure the factory next",
+        "dock.sends": "Freight link: sends its away pay on",
+        "dock.receives": "Freight link: receives from another factory",
+        "tool.freight_dock": "Freight links join a linked Output Dock to a linked Input Dock",
+        "tool.freight_from": "Freight source picked: sneak-use another factory's Input Dock",
+        "tool.freight_no_source": "Sneak-use another factory's Output Dock first",
+        "tool.freight_on": "Freight link made",
+        "tool.freight_off": "Freight link ended at this dock",
+        "goggles.harvest": "Harvests per hour (paid: at most %s together):",
+        "goggles.fluid_rate": "%s mB %s",
         "tool.too_big": "Too big: at most %s blocks a side",
         "tool.ledger_outside": "The Ledger must be inside the area",
         "tool.dock_added": "Dock linked (%s of %s)",
@@ -165,10 +210,11 @@ def lang():
         "goggles.rate": "%sx %s",
         "goggles.last": "Last payout: %s items for %s min away",
         "problem.none": "All is well",
+        "problem.no_fuel": "Heated recipes: fuel must come out of a docked storage",
         "problem.no_owner": "No owner: break it and place it by hand",
         "problem.moving": "Does not work on moving structures",
         "problem.no_area": "No area set",
-        "problem.no_docks": "Needs an Input Dock and an Output Dock",
+        "problem.no_docks": "Needs an Input and an Output Dock, or a Harvest Dock",
         "problem.dock_lost": "A linked dock is missing",
         "problem.no_storage": "A dock needs a chest, barrel or vault behind it",
         "problem.outside": "A dock or its storage is outside the area",
@@ -189,9 +235,14 @@ def lang():
 
 
 def main():
-    ledger()
+    for name, (_, colour, casing, *_numbers) in LEDGERS.items():
+        ledger(name, colour, casing)
     dock("factory_input_dock", GREEN, False)
     dock("factory_output_dock", ORANGE, True)
+    dock("factory_fluid_input_dock", TEAL, False)
+    dock("factory_fluid_output_dock", (90, 130, 230), True)
+    dock("factory_harvest_dock", (190, 220, 80), True)
+    g.write_json(g.DATA / "tags/item/away_renewables.json", {"values": RENEWABLES})
     survey_tool()
     g.write_json(g.DATA / "tags/block/dockable_storage.json", {"values": [
         {"id": "#c:chests", "required": False}, {"id": "#c:barrels", "required": False}, "#minecraft:shulker_boxes",
