@@ -18,7 +18,7 @@ Area IDs used in the report: **T** (token), **P** (perf), **C** (checks), **E** 
 
 ```bash
 cd <repo root>; [ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch -q --unshallow origin   # cloud clones are shallow: the baselines below need the history
-echo '== TOKEN'; python3 tools/token_audit.py context 2>&1 | head -45; python3 tools/token_audit.py files -n 8 2>&1 | grep -E '!!|NO TOOL' | head -12; python3 tools/token_audit.py guides -n 6 2>&1 | head -20; python3 tools/token_audit.py sessions --sessions 5 -n 6 2>&1 | grep -E 'Cadence|Models|Batchable|whole-file|3\+|Read [0-9]+x|big output' | head -20
+echo '== TOKEN'; python3 tools/token_audit.py context 2>&1 | head -60; python3 tools/token_audit.py files -n 8 2>&1 | grep -E '!!|NO TOOL' | head -12; python3 tools/token_audit.py guides -n 6 2>&1 | head -20; python3 tools/token_audit.py sessions --sessions 5 -n 6 2>&1 | grep -E 'Cadence|Models|Batchable|Failed calls|batch_guard: |Output tokens|by kind|[Ww]hole-file|3\+ times|USD' | head -20
 python3 tools/token_audit.py window 2>&1 | grep -E '^  claude|window now|verdict' | head -12; python3 tools/token_audit.py batching 2>&1 | grep -E 'Verdict|no sessions'
 echo '== PERF'; python3 tools/check_perf.py 2>&1 | sed 's#src/main/java/com/more_recipes/even_more_recipes/#~/#' | tail -15
 echo '== CHECKS'; C=$(git log -1 --no-merges --format=%h -i -E --grep='^feat\(tools\): check_|^[a-z]+\(optimize\)'); echo "last check commit: $C ($(git log --oneline $C..HEAD | wc -l) commits ago)"; echo "fixes since:"; git log $C..HEAD -i --grep='^fix' --format='%h %s' | grep -v -i 'fix(tools)' | head -12; echo "rule edits since:"; git log $C..HEAD --format='%h %s' -- guide/rules.md | head -8; echo "NOT verified notes: $(grep -rn 'NOT verified' guide --include='*.md' --exclude-dir=archive | wc -l)"; ls tools/check_*.py | wc -l
@@ -30,7 +30,7 @@ echo '== SPEED'; python3 tools/check_times.py -n 5 || python3 tools/check_times.
 
 The baselines are commit-message searches, not "last commit touching `tools/check_*.py`": feature chats edit check files all the time, and a path baseline resets on every one of them. `token_audit.py` section names and flags may drift: if a grep above prints nothing, run that part unfiltered once before concluding "no signal". Confirm flags with `<tool> -h`, never guess.
 
-**Cloud sessions** have no older transcripts and no memory folder: `sessions`, `window`, `batching`, `cost` and the skill-use count see only this chat. Judge Token by the always-loaded context, the `!!` files and the guides, give savings in tokens only (no per-week or dollar tables), and say so; the transcript parts need a local run.
+**Cloud sessions** have no older transcripts and no memory folder: `sessions`, `window`, `batching`, `cost` and the skill-use count see only the chats of this container. Judge Token by the always-loaded context (the MEASURED first request too: what is not recorded there is mostly tool definitions, which the user shrinks by turning off unused connectors), the `!!` files and the guides, give savings in tokens only (no per-week or dollar tables), and say so; the transcript parts need a local run.
 
 ### Verdict per area
 

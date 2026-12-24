@@ -3,42 +3,51 @@
 
 Usage (repo root):
     python3 tools/token_audit.py [context|files|guides|sessions|batching|window|all] [-n N] [--sessions K]
-    python3 tools/token_audit.py batching [--since ISO_DATETIME] [--before K] [--sessions K]
+    python3 tools/token_audit.py batching [--since ISO_DATETIME] [--sessions K]
     python3 tools/token_audit.py window [--sessions K]
     python3 tools/token_audit.py cost [--sessions K] [--saved LABEL:cached=2.4M,input=60k,output=8k ...]
 
-    context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings
+    context   what every session pays up front: CLAUDE.md, MEMORY.md, skill descriptions, settings, and the MEASURED size of the
+              first request (median of the last 12 sessions) split into the pieces the transcript records (system prompt, skill
+              list, connector instructions, ...) and the rest (tool definitions, which transcripts do not record)
     files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
     guides    guide files by size, with the ones that are big and not split / have no contents block
     sessions  cadence of all transcripts (sessions per day and per week: multiply a per-session saving by these), then the
               last K transcripts (default 12): turns per session, model mix and cache-read volume, the tool results that cost
-              the most, whole-file Reads of big files, repeated Reads of the same file, noisy Bash commands, "carry cost"
-              (result tokens x assistant turns that came after it, because a result stays in context), and "batchable
+              the most in USD (one cache write by the next request + a cache read by each later one), whole-file reads of big
+              files and files read 3+ times (Read, and cat / sed -n in Bash), noisy Bash commands, and "batchable
               candidates": consecutive requests whose calls did not need each other's results (session, turn, calls, saved
-              cache-read tokens), so the weak spots in batching show up by name
-    batching  only the batching habit: sessions started before --since (default: the commit that added tools/ctx.py, i.e. the
-              "Batch calls" reminder) vs from then on; tool calls per request, requests per session, mergeable runs, the
-              tools most often called alone, ctx.py use, sessions that open with serial lookups, and a verdict against
-              the recorded baseline (92% single-call / 7% multi-call, 53 requests per session)
+              cache-read tokens), so the weak spots in batching show up by name; failed calls (why, result tokens, requests in
+              which every call failed); output tokens by kind (thinking, reply text, tool) and the calls whose text cost the most
+    batching  only the batching habit, in sessions started from --since on (default: the commit that added tools/ctx.py, i.e. the
+              "Batch calls" reminder), against the recorded baseline (92% single-call / 7% multi-call, 53 requests per
+              session): tool calls per request, requests per session, mergeable runs, a verdict, the tools most often called
+              alone, ctx.py use and sessions that open with serial lookups
     window    auto-compact window per model: peak context per session (p50/p90/p95/max) from the last K transcripts (default
               300), the `autoCompactWindow` set in settings (per model, else top-level, else the ~400k auto default), how
               many sessions came within 10% of it, what each candidate window (250k-450k) would touch and save (an upper
               bound: assumes a restart at ~80k), and a suggestion near p95. Read-only: never edits settings
     cost      what the last K transcripts (default 30) cost per token family at the rates in tools/token_prices.json:
               cached input (cache reads), input (fresh + cache writes) and output, per model; per session and per request
-              averages (what turns "N requests saved" into tokens); the effective $/MTok of each family at your model mix.
+              averages (what turns "N requests saved" into tokens); what the cache writes were (start, growth, rebuilds); the effective $/MTok of each family at your model mix.
               `--saved LABEL:cached=..,input=..,output=..` (repeatable; k / M suffixes) converts estimated saved tokens into
               dollars at those effective rates, one row per label. Read-only
     all       everything (default; does not include batching, which sessions already summarises, nor window, nor cost)
+
+A session here is one chat, not one file: /clear starts a new one, and a cloud container's main transcript also keeps copies of
+all its chats; load_chats() splits the files and counts each request once.
 
 Token counts are estimates: bytes / 4 (code and JSON run closer to 3.5, prose to 4.5). Good enough to rank, not to bill.
 """
 
 import argparse
+import base64
 import glob
 import json
 import os
 import re
+import shlex
+import struct
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -88,6 +97,40 @@ def section(title):
 
 
 # ---------------------------------------------------------------- context
+def audit_start(k=12):
+    """What the first request of a session really carried, and which recorded pieces explain it."""
+    chats = [s for s in load_chats(k, results=False) if not s["continued"]]
+    firsts = [(s, next(r["ctx"] for r in s["seq"] if r)) for s in chats]
+    firsts = [(s, c) for s, c in firsts if c]
+    if not firsts:
+        print("  Measured first request: no transcripts here")
+        return
+    sizes = sorted(c for _, c in firsts)
+    s, ctx = firsts[0]
+    print(f"\n  MEASURED first request of the last {len(firsts)} sessions: median {fmt(quantile(sizes, .5))} tokens (min {fmt(sizes[0])}, max {fmt(sizes[-1])})")
+    print(f"  Newest session ({s['sid']}): {fmt(ctx)}, of which the transcript records (estimates):")
+    known = 0
+    tools = {lab[len(TOOL_PART):]: toks(c) for lab, c in s["parts"].items() if lab.startswith(TOOL_PART)}
+    parts = Counter({lab: c for lab, c in s["parts"].items() if not lab.startswith(TOOL_PART)})
+    if tools:
+        parts["tool definitions"] = 4 * sum(tools.values())
+    for label, chars in parts.most_common():
+        if toks(chars):
+            known += toks(chars)
+            print(f"    {fmt(toks(chars)):>7}  {label}")
+    print(f"    {fmt(max(0, ctx - known)):>7}  not recorded: {'estimate error (JSON and code run under 4 bytes per token)' if tools else 'mostly tool definitions, plus estimate error'}")
+    if tools:
+        used = Counter(c[1] for x in load_chats(k) for r in x["seq"] if r for c in r["calls"])
+        groups = defaultdict(list)
+        for name in tools:
+            groups["__".join(name.split("__")[:2]) if name.startswith("mcp__") else "built-in"].append(name)
+        print(f"  Tool definitions by server ({len(tools)} tools; unused in the last {k} sessions = candidates for `permissions.deny` in .claude/settings.json):")
+        for g, names in sorted(groups.items(), key=lambda kv: -sum(tools[x] for x in kv[1])):
+            idle = sorted((x for x in names if not used[x]), key=lambda x: -tools[x])
+            print(f"    {fmt(sum(tools[x] for x in names)):>7}  {g}: {len(names)} tools, {len(idle)} unused ({fmt(sum(tools[x] for x in idle))})"
+                  + (": " + ", ".join(x.split("__")[-1] for x in idle[:8]) if idle else ""))
+
+
 def audit_context(n):
     section("ALWAYS-LOADED CONTEXT (paid by every session and every subagent)")
     rows = []
@@ -101,7 +144,8 @@ def audit_context(n):
             rows.append((label, p.stat().st_size))
     for r, b in rows:
         print(f"  {r:<28}{fmt(toks(b)):>8} tokens  ({b} B)")
-    print(f"  {'TOTAL':<28}{fmt(toks(sum(b for _, b in rows))):>8} tokens")
+    print(f"  {'TOTAL (repo files)':<28}{fmt(toks(sum(b for _, b in rows))):>8} tokens")
+    audit_start()
     claude = ROOT / "CLAUDE.md"
     if claude.exists():
         text = claude.read_text(encoding="utf-8")
@@ -218,9 +262,6 @@ def audit_files(n):
     for c, p in big_java[:8]:
         if c > 800:
             print(f"    {c:>5} lines  {p}")
-    mm = ROOT / "tools"
-    scripts = [p for p in mm.glob("*.py")]
-    print(f"\n  tools/*.py scripts: {len(scripts)}; docs naming them: CLAUDE.md ({'yes' if 'java_outline' in (ROOT / 'CLAUDE.md').read_text(encoding='utf-8') else 'NO'} for java_outline).")
 
 
 # ---------------------------------------------------------------- guides
@@ -253,6 +294,94 @@ def result_text(content):
     if isinstance(content, list):
         return "".join(b.get("text", "") for b in content if isinstance(b, dict))
     return ""
+
+
+def result_tokens(content):
+    """Estimated tokens of a tool result: text bytes / 4, images width x height / 750 (measured on a transcript; PNG only, else 1500)."""
+    n = toks(len(result_text(content).encode("utf-8", "replace")))
+    for b in content if isinstance(content, list) else []:
+        if isinstance(b, dict) and b.get("type") == "image":
+            head = base64.b64decode(((b.get("source") or {}).get("data") or "")[:64])
+            w, h = struct.unpack(">II", head[16:24]) if head[:4] == b"\x89PNG" and len(head) >= 24 else (1500, 750)
+            n += w * h // 750
+    return n
+
+
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n.*?(?:\n\s*\2(?=\n|$)|\Z)", re.S)
+
+
+def bash_reads(cmd):
+    """[(path, start line or None, end line)] of the files a Bash command prints with `cat` or `sed -n A,Bp` (None = the whole
+    file). Follows `cd` and plain NAME=value; skips writes and heredocs. A `cat` piped onwards is skipped: its size is unknown."""
+    try:
+        lx = shlex.shlex(HEREDOC.sub(r"<<\2 \3\n", cmd).replace("\n", " ; "), posix=True, punctuation_chars=";&|<>()")
+        lx.whitespace_split, lx.commenters = True, ""
+        words = list(lx)
+    except ValueError:
+        return []
+    segs, seg = [], []
+    for w in words + [";"]:
+        if w and set(w) <= set(";&|()") and w != "&":
+            segs.append((seg, w == "|"))
+            seg = []
+        else:
+            seg.append(w)
+    env, cwd, out = {}, ROOT, []
+    for seg, piped in segs:
+        seg = [re.sub(r"\$\{?(\w+)\}?", lambda m: env.get(m.group(1), m.group(0)), w) for w in seg]
+        while seg and re.match(r"\w+=", seg[0]):
+            k, _, v = seg.pop(0).partition("=")
+            env[k] = v
+        if len(seg) > 1 and seg[0] == "cd":
+            cwd = cwd / seg[1]
+        if not seg or seg[0] not in ("cat", "sed") or piped:
+            continue
+        redirect = next((i for i, w in enumerate(seg) if set(w) & set("<>")), None)
+        if redirect is not None:
+            if ">" in seg[redirect] and seg[redirect - 1] != "2" or "<<" in seg[redirect]:
+                continue  # writes a file
+            seg = seg[:redirect - 1 if seg[redirect - 1] == "2" else redirect]
+        args = [w for w in seg[1:] if not w.startswith(("-", "#"))]
+        spans = [(None, None)]
+        if seg[0] == "sed":
+            if "-n" not in seg or not args:
+                continue
+            spans = [(int(x), int(y or x)) for x, y in re.findall(r"(\d+)(?:,(\d+))?p", args.pop(0))]
+        for a in args:
+            for f in sorted(glob.glob(str(cwd / a))) or [str(cwd / a)]:
+                out += [(f, x, y) for x, y in spans]
+    return out
+
+
+FILE_INFO = {}
+
+
+def file_info(path):
+    """(path relative to the repo, tokens, lines) of a file as it is now; a relative path from an unknown folder is found by its end."""
+    if path not in FILE_INFO:
+        rel = path.replace(str(ROOT) + "/", "")
+        f = Path(path)
+        if not f.is_file():
+            FILE_INFO.setdefault("", git_files())
+            hits = [p for p in FILE_INFO[""] if p.endswith("/" + rel)]
+            rel, f = (hits[0], ROOT / hits[0]) if len(hits) == 1 else (rel, None)
+        data = f.read_bytes() if f else b""
+        FILE_INFO[path] = (rel, toks(len(data)), data.count(b"\n") + 1)
+    return FILE_INFO[path]
+
+
+def file_reads(name, inp, size):
+    """[(path, tokens, whole file?)] a call read. Several files in one Bash result share its size by the weight of what was printed."""
+    if name == "Read":
+        return [(inp.get("file_path", "?").replace(str(ROOT) + "/", ""), size, not inp.get("offset") and not inp.get("limit"))]
+    got = {}
+    for path, a, b in bash_reads(inp.get("command") or "") if name == "Bash" else []:
+        rel, t, lines = file_info(path)
+        part = 1.0 if a is None else max(0, min(b, lines) - a + 1) / lines
+        w, p = got.get(rel, (0, 0))
+        got[rel] = (w + t * part, p + part)
+    scale = min(1.0, size / max(sum(w for w, _ in got.values()), 1))  # never more than the result really held
+    return [(rel, int(w * scale), p >= 0.95) for rel, (w, p) in got.items()]
 
 
 def key_of(name, inp):
@@ -376,25 +505,30 @@ def find_batchable(seq):
     return runs
 
 
-TS_RX = re.compile(r'"timestamp"\s*:\s*"(\d{4}-\d{2}-\d{2})')
-ASSISTANT_RX = re.compile(r'"type"\s*:\s*"assistant"')
-
-
-def audit_cadence(d):
-    """How often sessions happen (what turns a per-session saving into a per-day / per-week one): the first date of every
-    transcript that has at least one assistant turn. Cheap: each file is read only up to its first assistant line."""
-    days = Counter()
-    for f in glob.glob(str(d / "*.jsonl")):
-        first = None
+def audit_cadence():
+    """How often chats happen (what turns a per-session saving into a per-day / per-week one): the day of every chat's first
+    request, over all transcripts. Tool results (most of the bytes) are never parsed."""
+    days, seen_chats, seen_ids = Counter(), set(), set()
+    for f in transcripts():
+        clear = ""
         with open(f, encoding="utf-8", errors="replace") as fh:
             for line in fh:
-                m = TS_RX.search(line)
-                if m and first is None:
-                    first = m.group(1)
-                if ASSISTANT_RX.search(line):
-                    if first:
-                        days[first] += 1
-                    break
+                if '"assistant"' not in line and "/clear<" not in line:
+                    continue
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                if is_clear(o):
+                    clear = o.get("timestamp") or o.get("uuid") or ""
+                msg = o.get("message") or {}
+                if o.get("type") != "assistant" or not str(msg.get("model", "")).startswith("claude"):
+                    continue
+                key, mid = (o.get("sessionId") or f, clear), msg.get("id")
+                if key not in seen_chats and mid not in seen_ids and o.get("timestamp"):
+                    days[o["timestamp"][:10]] += 1
+                    seen_chats.add(key)
+                seen_ids.add(mid)
     if not days:
         return
     ordered = sorted(days)
@@ -434,43 +568,130 @@ TS_FULL = re.compile(r'"timestamp"\s*:\s*"([^"]+)"')
 BASELINE_SINGLE, BASELINE_MULTI, BASELINE_TURNS = 92, 7, 53  # measured 2026-12-19 before the "Batch calls" reminder (memory: batching-baseline)
 
 
-def load_session(f):
-    """One transcript as {sid, start (ISO UTC string), seq (requests in order, None where the user typed), turns, cache}.
-    A request is {calls: [(id, name, input)], results, cache, turn}; Claude Code writes one line per content block, so
-    one API request = one message id."""
-    start, seq, byid, seen, callreq = None, [], {}, set(), {}
-    with open(f, encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            try:
-                o = json.loads(line)
-            except ValueError:
-                continue
-            start = start or o.get("timestamp")
-            t = o.get("type")
-            c = (o.get("message") or {}).get("content")
-            if t == "assistant" and isinstance(c, list):
-                msg = o["message"]
-                mid = msg.get("id")
-                if mid is None or mid not in seen:
-                    seen.add(mid)
-                    byid[mid] = {"calls": [], "results": {}, "cache": (msg.get("usage") or {}).get("cache_read_input_tokens", 0), "turn": len(seq) + 1}
-                    seq.append(byid[mid])
-                for b in c:
-                    if b.get("type") == "tool_use" and mid in byid:
-                        byid[mid]["calls"].append((b["id"], b["name"], b.get("input") or {}))
-                        callreq[b["id"]] = byid[mid]
-            elif t == "user" and isinstance(c, list):
-                if not any(b.get("type") == "tool_result" for b in c):
-                    seq.append(None)
-                for b in c:
-                    if b.get("type") == "tool_result" and b.get("tool_use_id") in callreq:
-                        callreq[b["tool_use_id"]]["results"][b["tool_use_id"]] = result_text(b.get("content"))[:30000]
-    reqs = [r for r in seq if r]
-    return {"sid": os.path.basename(f)[:8], "start": start or "", "seq": seq, "turns": len(reqs), "cache": sum(r["cache"] for r in reqs)}
+TOOL_PART = "tool: "  # prefix of the per-tool entries in a chat's `parts`
+
+
+def start_parts(o):
+    """[(label, chars)] of the starting context one transcript line records (attachments and typed text before the first request)."""
+    if o.get("type") == "user":
+        c = (o.get("message") or {}).get("content")
+        return [("first message + skill bodies", len(c if isinstance(c, str) else result_text(c)))]
+    a = o.get("attachment") or {}
+    kind = a.get("type")
+    size = lambda v: len(v) if isinstance(v, str) else sum(len(x) if isinstance(x, str) else len(json.dumps(x, ensure_ascii=False)) for x in v or [])
+    if kind == "instructions":
+        return [("CLAUDE.md / memory files", sum(len(f.get("content") or "") for f in a.get("files") or []))]
+    field = {"prompt_snapshot": ("system prompt", "systemPrompt"), "skill_listing": ("skill list (all skills)", "content"),
+             "deferred_tools_delta": ("deferred tool names", "addedLines"), "deferred_tools_record": ("deferred tool schemas loaded", "entries"),
+             "mcp_instructions_delta": ("connector (MCP) instructions", "addedBlocks"), "agent_listing_delta": ("agent types", "addedLines")}.get(kind)
+    parts = [(field[0], size(a.get(field[1])))] if field else []
+    if kind == "prompt_snapshot":
+        parts += [(TOOL_PART + tool.get("name", "?"), len(json.dumps(tool, ensure_ascii=False))) for tool in a.get("tools") or []]
+    return parts
+
+
+def transcripts():
+    return sorted(glob.glob(str(project_memory_dir() / "*.jsonl")), key=os.path.getmtime, reverse=True)
+
+
+def is_clear(o):
+    c = (o.get("message") or {}).get("content")
+    return o.get("type") == "user" and isinstance(c, str) and c.lstrip().startswith("<command-name>/clear<")
+
+
+def load_chats(k, results=True):
+    """The newest k chats, newest first. A chat is NOT a file: /clear starts a new chat (own session id, own transcript), and a
+    cloud container's main transcript also keeps a copy of every such chat, so files are split at the session id and /clear,
+    and a line (uuid) or request (message id) found in several files counts once.
+    A chat is {sid, start (ISO UTC), seq (requests in order, None where the user typed), turns, cache, parts (Counter: characters
+    of the recorded starting context), continued (its first requests belong to another chat)}. A request is {calls: [(id, name,
+    input)], results {id: text, cut at 30k characters; empty when results=False}, sizes {id: tokens}, errors {id: first line},
+    text (characters of reply text), usage, model, side, cache, ctx, turn (place in seq), no (request number)}.
+    Claude Code writes one line per content block, so one API request = one message id."""
+    chats, owner, lines = {}, {}, set()
+    for f in transcripts():
+        if sum(1 for c in chats.values() if c["turns"]) >= k:
+            break
+        clear = ""
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                t = o.get("type")
+                if t not in ("user", "assistant", "attachment"):
+                    continue
+                if is_clear(o):
+                    clear = o.get("timestamp") or o.get("uuid") or ""
+                uid = o.get("uuid")
+                if uid in lines:
+                    continue
+                if uid:
+                    lines.add(uid)
+                key = (o.get("sessionId") or os.path.basename(f), clear)
+                chat = chats.get(key)
+                if chat is None:
+                    chat = chats[key] = {"sid": key[0][:8], "start": "", "seq": [], "turns": 0, "cache": 0, "parts": Counter(),
+                                         "continued": False, "byid": {}, "callreq": {}}
+                msg = o.get("message") or {}
+                c = msg.get("content")
+                if not chat["turns"] and t != "assistant":
+                    for label, n in start_parts(o):
+                        chat["parts"][label] += n
+                elif t == "attachment" and (o.get("attachment") or {}).get("type") == "prompt_snapshot" and not any(
+                        lab.startswith(TOOL_PART) for lab in chat["parts"]):
+                    for label, n in start_parts(o):  # the tool definitions are recorded only after the first request
+                        if label.startswith(TOOL_PART):
+                            chat["parts"][label] += n
+                if t == "assistant" and isinstance(c, list):
+                    model = str(msg.get("model", ""))
+                    if model and not model.startswith("claude"):
+                        continue  # <synthetic> placeholder, not an API request
+                    mid = msg.get("id") or uid
+                    if owner.setdefault(mid, key) != key:
+                        chat["continued"] = chat["continued"] or not chat["turns"]
+                        continue
+                    req = chat["byid"].get(mid)
+                    if req is None:
+                        u = msg.get("usage") or {}
+                        read = u.get("cache_read_input_tokens") or 0
+                        chat["turns"] += 1
+                        chat["cache"] += read
+                        chat["start"] = chat["start"] or o.get("timestamp") or ""
+                        req = chat["byid"][mid] = {
+                            "calls": [], "results": {}, "sizes": {}, "errors": {}, "text": 0, "usage": u, "model": model,
+                            "side": bool(o.get("isSidechain")), "cache": read, "turn": len(chat["seq"]) + 1, "no": chat["turns"],
+                            "ctx": (u.get("input_tokens") or 0) + read + (u.get("cache_creation_input_tokens") or 0)}
+                        chat["seq"].append(req)
+                    for b in c:
+                        if b.get("type") == "tool_use":
+                            req["calls"].append((b["id"], b["name"], b.get("input") or {}))
+                            chat["callreq"][b["id"]] = req
+                        elif b.get("type") == "text":
+                            req["text"] += len(b.get("text") or "")
+                elif t == "user" and isinstance(c, list):
+                    if not any(b.get("type") == "tool_result" for b in c):
+                        chat["seq"].append(None)
+                    for b in c:
+                        i = b.get("tool_use_id")
+                        if b.get("type") == "tool_result" and i in chat["callreq"]:
+                            req, rt = chat["callreq"][i], result_text(b.get("content"))
+                            req["sizes"][i] = result_tokens(b.get("content"))
+                            if results:
+                                req["results"][i] = rt[:30000]
+                            if b.get("is_error"):
+                                req["errors"][i] = " ".join(rt[:300].split())
+    out = sorted((c for c in chats.values() if c["turns"]), key=lambda c: c["start"], reverse=True)[:k]
+    return out
+
+
+def requests_of(chats):
+    return [r for s in chats for r in s["seq"] if r]
 
 
 def batching_stats(sess):
-    reqs = [r for s in sess for r in s["seq"] if r]
+    reqs = requests_of(sess)
     wc = [r for r in reqs if r["calls"]]
     single = sum(1 for r in wc if len(r["calls"]) == 1)
     runs = [(s["sid"], run) for s in sess for run in find_batchable(s["seq"])]
@@ -491,49 +712,39 @@ def default_since():
     return None
 
 
-def audit_batching(n, since, before_k, after_cap):
-    section("BATCHING (tool calls per request, before vs after the reminder)")
+def audit_batching(n, since, after_cap):
+    section("BATCHING (tool calls per request, against the baseline before the reminder)")
     since = since or default_since()
     if not since:
         print("  no --since given and no commit found")
         return
-    d = project_memory_dir()
-    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)
-    before, after = [], []
-    for f in files[:after_cap + before_k + 40]:
-        s = load_session(f)
-        if not s["turns"] or not s["start"]:
-            continue
-        (after if s["start"][:19] >= since[:19] else before).append(s)
-        if len(before) >= before_k and len(after) >= after_cap:
-            break
-    before = sorted(before, key=lambda s: s["start"], reverse=True)[:before_k]
-    after = sorted(after, key=lambda s: s["start"], reverse=True)[:after_cap]
-    print(f"  split at {since}Z (UTC); override with --since YYYY-MM-DDTHH:MM:SS")
+    chats = load_chats(after_cap)
+    after = [s for s in chats if s["start"][:19] >= since[:19]]
+    print(f"  sessions from {since}Z (UTC); override with --since YYYY-MM-DDTHH:MM:SS")
     if not after:
         print("  no sessions started after that moment yet")
         return
-    b, a = batching_stats(before), batching_stats(after)
-    print(f"\n  {'':22}{'before':>10}{'after':>10}{'baseline*':>11}")
-    rows = [("sessions", b["n"], a["n"], ""),
-            ("requests per session", round(b["turns"] / max(b["n"], 1)), round(a["turns"] / max(a["n"], 1)), BASELINE_TURNS),
-            ("single-call requests %", round(pct(b["single"], b["with_calls"]), 1), round(pct(a["single"], a["with_calls"]), 1), BASELINE_SINGLE),
-            ("multi-call requests %", round(pct(b["multi"], b["with_calls"]), 1), round(pct(a["multi"], a["with_calls"]), 1), BASELINE_MULTI),
-            ("mergeable requests %", round(pct(b["saved"], b["turns"]), 1), round(pct(a["saved"], a["turns"]), 1), ""),
-            ("cache-read per session", fmt(b["cache"] // max(b["n"], 1)), fmt(a["cache"] // max(a["n"], 1)), "8.8M")]
-    for lab, x, y, z in rows:
-        print(f"  {lab:22}{x:>10}{y:>10}{z:>11}")
+    a = batching_stats(after)
+    print(f"\n  {'':22}{'now':>10}{'baseline*':>11}")
+    rows = [("sessions", a["n"], ""),
+            ("requests per session", round(a["turns"] / max(a["n"], 1)), BASELINE_TURNS),
+            ("single-call requests %", round(pct(a["single"], a["with_calls"]), 1), BASELINE_SINGLE),
+            ("multi-call requests %", round(pct(a["multi"], a["with_calls"]), 1), BASELINE_MULTI),
+            ("mergeable requests %", round(pct(a["saved"], a["turns"]), 1), ""),
+            ("cache-read per session", fmt(a["cache"] // max(a["n"], 1)), "8.8M")]
+    for lab, x, z in rows:
+        print(f"  {lab:22}{x:>10}{z:>11}")
     print("  * recorded 2026-12-19 on the 25 sessions before the reminder (memory: batching-baseline); 'mergeable' is an upper bound")
-    ma, mb = pct(a["multi"], a["with_calls"]), pct(b["multi"], b["with_calls"])
+    ma = pct(a["multi"], a["with_calls"])
     need = 15
     if a["n"] < need:
-        verdict = f"too early: {a['n']} sessions after the split, wait for about {need} (about {need - a['n']} more) before judging"
-    elif ma >= max(mb, BASELINE_MULTI) + 3:
-        verdict = f"working: multi-call share {ma:.1f}% vs {mb:.1f}% before (keep the CLAUDE.md line)"
-    elif ma <= min(mb, BASELINE_MULTI) - 3:
-        verdict = f"worse: multi-call share {ma:.1f}% vs {mb:.1f}% before (check what changed: more dependent work, a different task mix?)"
+        verdict = f"too early: {a['n']} sessions since the reminder, wait for about {need} (about {need - a['n']} more) before judging"
+    elif ma >= BASELINE_MULTI + 3:
+        verdict = f"working: multi-call share {ma:.1f}% vs {BASELINE_MULTI}% before (keep the CLAUDE.md line)"
+    elif ma <= BASELINE_MULTI - 3:
+        verdict = f"worse: multi-call share {ma:.1f}% vs {BASELINE_MULTI}% before (check what changed: more dependent work, a different task mix?)"
     else:
-        verdict = f"no clear effect: {ma:.1f}% vs {mb:.1f}% before (within 3 points; reword with a concrete example, or drop the line)"
+        verdict = f"no clear effect: {ma:.1f}% vs {BASELINE_MULTI}% before (within 3 points; reword with a concrete example, or drop the line)"
     print(f"  Verdict: {verdict}")
 
     # weak spots in the after group
@@ -557,104 +768,150 @@ def audit_batching(n, since, before_k, after_cap):
     audit_batchable(a["runs"], a["turns"], a["cache"], n)
 
 
+def failure_kind(text):
+    if "batch_guard" in text:
+        return "blocked by batch_guard"
+    if "hook error" in text[:200]:
+        return "blocked by another hook"
+    m = re.match(r"Exit code (\d+)", text)
+    if m:
+        return f"exit code {m.group(1)}"
+    if re.search(r"doesn't want|permission|denied", text[:200], re.I):
+        return "permission refused"
+    return "tool error"
+
+
+def keep_cost(prices, later, size):
+    """USD of `size` tokens that join the context: the next request writes them to the cache, every request after it reads them.
+    `later` = the requests after the one that produced them; (0 when the chat ended there, or the model has no price)."""
+    total = 0.0
+    for j, r in enumerate(later):
+        p = prices.get(r["model"])
+        if p:
+            c = p["long"] if p.get("long") and r["ctx"] > p.get("long_over", 0) else p
+            hour = (r["usage"].get("cache_creation") or {}).get("ephemeral_1h_input_tokens")
+            total += size * (c["cache_read"] if j else c["cache_write_1h" if hour else "cache_write_5m"]) / 1e6
+    return total
+
+
+def audit_failures(chats, n):
+    """Failed tool calls: how many, why, what their results weigh, and the requests that achieved nothing else."""
+    kinds, keys = defaultdict(lambda: [0, 0, 0]), Counter()  # kind -> calls, result tokens, USD
+    prices = load_prices()[1]
+    calls = failed = wasted = wasted_ctx = wasted_out = 0
+    for s in chats:
+        reqs = requests_of([s])
+        for r in reqs:
+            later = reqs[r["no"]:]
+            calls += len(r["calls"])
+            failed += len(r["errors"])
+            if r["calls"] and len(r["errors"]) == len(r["calls"]):
+                wasted += 1
+                wasted_ctx += r["ctx"]
+                wasted_out += r["usage"].get("output_tokens") or 0
+            for i, name, inp in r["calls"]:
+                if i in r["errors"]:
+                    kind = failure_kind(r["errors"][i])
+                    e, size = kinds[kind], r["sizes"].get(i, 0)
+                    e[0] += 1
+                    e[1] += size
+                    e[2] += keep_cost(prices, later, size)
+                    keys[(kind, call_label(name, inp))] += 1
+    print(f"\n  Failed calls: {failed} of {calls} tool calls ({pct(failed, calls):.0f}%); in {wasted} requests every call failed"
+          f" (those requests re-read {fmt(wasted_ctx)} context tokens and wrote {fmt(wasted_out)} output tokens)")
+    for kind, (c, size, cost) in sorted(kinds.items(), key=lambda kv: -kv[1][0]):
+        top = ", ".join(f"{label} {v}" for (kd, label), v in keys.most_common() if kd == kind)
+        print(f"    {c:>4}x  {kind}: results {fmt(size)} = {usd(cost)}  ({top[:150]})")
+    if any(k.startswith("exit code") for k in kinds):
+        print("    (an exit code is not always a mistake: grep without a match and a check that finds something also exit 1)")
+
+
+def output_key(name, inp):
+    p = inp.get("file_path") or inp.get("notebook_path")
+    if p and name != "Read":
+        return f"{name} {p.replace(str(ROOT) + '/', '')}"
+    return key_of(name, inp)
+
+
+def audit_output(chats, n):
+    """Where output tokens go. The transcript has them per request (thinking apart); within a request the rest is shared out over
+    the reply text and the calls by their length. A call's USD = its output tokens + keeping its text in the context."""
+    by_kind, by_key, total = Counter(), defaultdict(lambda: [0, 0, 0.0]), 0
+    prices = load_prices()[1]
+    for r, later in ((r, reqs[r["no"]:]) for reqs in (requests_of([s]) for s in chats) for r in reqs):
+        out = r["usage"].get("output_tokens") or 0
+        think = min(out, (r["usage"].get("output_tokens_details") or {}).get("thinking_tokens") or 0)
+        total += out
+        by_kind["thinking"] += think
+        parts = [("reply text", None, r["text"])] + [(name, output_key(name, inp), len(json.dumps(inp, ensure_ascii=False))) for _, name, inp in r["calls"]]
+        chars = sum(p[2] for p in parts)
+        if not chars:
+            by_kind["not attributed"] += out - think
+            continue
+        out_rate = request_cost(prices[r["model"]], r["usage"])[1]["output"] / out if out and r["model"] in prices else 0
+        for name, key, size in parts:
+            share = (out - think) * size / chars
+            by_kind[name] += share
+            if key:
+                by_key[key][0] += share
+                by_key[key][1] += 1
+                by_key[key][2] += share * out_rate + keep_cost(prices, later, share)
+    if not total:
+        return
+    print(f"\n  Output tokens: {fmt(total)} in total, {fmt(total // len(chats))} per session (the dearest family per token; `cost` prices it)")
+    print("    by kind: " + ", ".join(f"{k} {fmt(int(v))} ({100 * v / total:.0f}%)" for k, v in by_kind.most_common(8) if v >= 1))
+    print("    biggest calls by what was written in them (USD: output + cache write + later cache reads; tokens, calls):")
+    for key, (v, c, cost) in sorted(by_key.items(), key=lambda kv: (-kv[1][2], -kv[1][0]))[:n]:
+        print(f"    {usd(cost):>7} {fmt(int(v)):>7} {c:>3}x  {key}")
+
+
 def audit_sessions(n, k):
     section(f"TRANSCRIPTS (last {k} sessions of this project)")
-    d = project_memory_dir()
-    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)[:k]
-    if not files:
-        print("  no transcripts found at", d)
+    chats = load_chats(k)
+    if not chats:
+        print("  no transcripts found at", project_memory_dir())
         return
-    audit_cadence(d)
+    audit_cadence()
     models = defaultdict(lambda: [0, 0])  # turns, cache-read tokens
     batch = Counter()  # tool calls in one request: 1, or 2 and more
     by_tool = Counter()
-    by_key = defaultdict(lambda: [0, 0, 0])  # tokens, calls, carry
+    by_key = defaultdict(lambda: [0, 0, 0])  # tokens, calls, USD
+    prices = load_prices()[1]
     reads = defaultdict(list)
     whole_big = []
     runs_all = []  # (session id, [requests]) that could have been one message
     total = 0
-    turns_total = 0
-    for f in files:
-        uses = {}
-        order = []
-        seen_ids = set()
-        calls = Counter()  # message id -> tool calls it made
-        seq = []  # requests in order, None where the user typed (for the batchable-candidates part)
-        byid = {}
-        callreq = {}  # tool_use id -> request
-        with open(f, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                try:
-                    o = json.loads(line)
-                except ValueError:
+    turns_total = sum(s["turns"] for s in chats)
+    for s in chats:
+        runs_all += [(s["sid"], run) for run in find_batchable(s["seq"])]
+        reqs = requests_of([s])
+        for r in reqs:
+            later = reqs[r["no"]:]
+            models[r["model"]][0] += 1
+            models[r["model"]][1] += r["cache"]
+            if r["calls"]:
+                batch[min(len(r["calls"]), 2)] += 1
+            for i, name, inp in r["calls"]:
+                if i not in r["sizes"]:
                     continue
-                t = o.get("type")
-                c = (o.get("message") or {}).get("content")
-                if t == "assistant" and isinstance(c, list):
-                    # Claude Code writes one transcript line per content block (thinking / text / each tool_use), all carrying the
-                    # same message id and usage: one API request is one id, so count a turn only the first time an id is seen.
-                    msg = o.get("message") or {}
-                    mid = msg.get("id")
-                    if mid is not None:
-                        calls[mid] += sum(1 for b in c if b.get("type") == "tool_use")
-                    if mid is None or mid not in seen_ids:
-                        seen_ids.add(mid)
-                        order.append("a")
-                        byid[mid] = {"calls": [], "results": {}, "cache": (msg.get("usage") or {}).get("cache_read_input_tokens", 0), "turn": len(seq) + 1}
-                        seq.append(byid[mid])
-                        if str(msg.get("model", "")).startswith("claude"):
-                            models[msg["model"]][0] += 1
-                            models[msg["model"]][1] += (msg.get("usage") or {}).get("cache_read_input_tokens", 0)
-                    for b in c:
-                        if b.get("type") == "tool_use":
-                            uses[b["id"]] = (b["name"], b.get("input") or {}, len(order))
-                            if mid in byid:
-                                byid[mid]["calls"].append((b["id"], b["name"], b.get("input") or {}))
-                                callreq[b["id"]] = byid[mid]
-                elif t == "user" and isinstance(c, list):
-                    if not any(b.get("type") == "tool_result" for b in c):
-                        seq.append(None)  # the user typed: a new turn starts
-                    for b in c:
-                        if b.get("type") == "tool_result" and b.get("tool_use_id") in uses:
-                            name, inp, at = uses[b["tool_use_id"]]
-                            rt = result_text(b.get("content"))
-                            if b["tool_use_id"] in callreq:
-                                callreq[b["tool_use_id"]]["results"][b["tool_use_id"]] = rt[:30000]
-                            size = toks(len(rt.encode("utf-8", "replace")))
-                            order.append(("r", name, inp, size, at))
-        turns = sum(1 for x in order if x == "a")
-        turns_total += turns
-        for run in find_batchable(seq):
-            runs_all.append((os.path.basename(f)[:8], run))
-        for v in calls.values():
-            if v:
-                batch[min(v, 2)] += 1
-        seen_a = 0
-        for x in order:
-            if x == "a":
-                seen_a += 1
-                continue
-            _, name, inp, size, at = x
-            carry = size * max(0, turns - at)
-            key = key_of(name, inp)
-            by_tool[name] += size
-            total += size
-            e = by_key[key]
-            e[0] += size
-            e[1] += 1
-            e[2] += carry
-            if name == "Read":
-                p = inp.get("file_path", "?")
-                reads[p].append(size)
-                if not inp.get("offset") and not inp.get("limit") and size > FLAG_TOKENS:
-                    whole_big.append((size, p.replace(str(ROOT) + "/", ""), os.path.basename(f)[:8]))
-    print(f"  {len(files)} sessions, {turns_total} model requests = turns ({turns_total // len(files)} per session), {fmt(total)} tokens of tool results.")
+                size = r["sizes"][i]
+                by_tool[name] += size
+                total += size
+                e = by_key[key_of(name, inp)]
+                e[0] += size
+                e[1] += 1
+                e[2] += keep_cost(prices, later, size)
+                for p, t, whole in file_reads(name, inp, size):
+                    reads[p].append(t)
+                    if whole and t > FLAG_TOKENS:
+                        whole_big.append((t, p, s["sid"]))
+    print(f"  {len(chats)} sessions, {turns_total} model requests = turns ({turns_total // len(chats)} per session), {fmt(total)} tokens of tool results.")
     reads_total = sum(v[1] for v in models.values())
     if reads_total:
         mix = ", ".join(f"{m} {v[0]} turns ({100 * v[0] // max(turns_total, 1)}%, cache-read {100 * v[1] // reads_total}%)"
                         for m, v in sorted(models.items(), key=lambda kv: -kv[1][1]))
         print(f"  Models: {mix}")
-        print(f"  Cache-read tokens (every turn re-reads the whole context): {fmt(reads_total)} in total, {fmt(reads_total // len(files))} per session,"
+        print(f"  Cache-read tokens (every turn re-reads the whole context): {fmt(reads_total)} in total, {fmt(reads_total // len(chats))} per session,"
               f" {fmt(reads_total // max(turns_total, 1))} per turn on average")
         print("  (a saving of S context tokens is re-read on each later turn: S x turns of the session in cache-read tokens)")
     with_calls = sum(batch.values())
@@ -663,21 +920,26 @@ def audit_sessions(n, k):
               f"{100 * batch[2] // with_calls}% make two or more (independent calls in one message share one request;"
               " each extra request re-reads the whole context)")
     audit_batchable(runs_all, turns_total, reads_total, n)
+    audit_failures(chats, n)
+    audit_output(chats, n)
     print("\n  Tool results by tool:")
     for name, v in by_tool.most_common(8):
         print(f"    {fmt(v):>8}  {name}")
-    print("\n  Biggest single costs (total tokens, calls, carry = tokens x later turns):")
-    for key, (t, c, carry) in sorted(by_key.items(), key=lambda kv: -kv[1][2])[:n]:
-        print(f"    {fmt(t):>7} {c:>3}x carry {fmt(carry):>7}  {key}")
+    print("\n  Biggest tool results by USD (one cache write + a cache read by every later request; tokens, calls):")
+    missing = {r["model"] for r in requests_of(chats)} - set(prices)
+    if missing:
+        print("    no price for " + ", ".join(sorted(missing)) + ": their requests count as $0 (add them to tools/token_prices.json)")
+    for key, (t, c, cost) in sorted(by_key.items(), key=lambda kv: (-kv[1][2], -kv[1][0]))[:n]:
+        print(f"    {usd(cost):>7} {fmt(t):>7} {c:>3}x  {key}")
     if whole_big:
-        print("\n  Whole-file Reads over 6k tokens (use java_outline / guide_section / offset+limit):")
+        print("\n  Whole-file reads over 6k tokens, Read or Bash (use java_outline / guide_section / offset+limit):")
         for size, p, sid in sorted(whole_big, reverse=True)[:n]:
             print(f"    {fmt(size):>7}  {p}  (session {sid})")
     rep = [(len(v), sum(v), p) for p, v in reads.items() if len(v) >= 3]
     if rep:
-        print("\n  Files Read 3+ times across the sampled sessions (candidates for a CLAUDE.md pointer or a tool):")
+        print("\n  Files read 3+ times across the sampled sessions, Read or Bash (reads, tokens; candidates for a CLAUDE.md pointer or a tool):")
         for c, s, p in sorted(rep, reverse=True)[:n]:
-            print(f"    {c:>3}x {fmt(s):>7}  {p.replace(str(ROOT) + '/', '')}")
+            print(f"    {c:>3}x {fmt(s):>7}  {p}")
     noisy = [(t, c, key) for key, (t, c, _) in by_key.items() if key.startswith("Bash") and t / max(c, 1) > 2500]
     if noisy:
         print("\n  Bash commands averaging >2.5k tokens of output (wrap in a quiet tool or add | tail / -q):")
@@ -712,33 +974,18 @@ def quantile(xs, q):
 
 def audit_window(k):
     section(f"AUTO-COMPACT WINDOW (last {k} sessions of this project)")
-    d = project_memory_dir()
-    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)[:k]
-    if not files:
-        print("  no transcripts found at", d)
+    chats = load_chats(k, results=False)
+    if not chats:
+        print("  no transcripts found at", project_memory_dir())
         return
     peaks = defaultdict(list)  # model -> peak context of each session
     turns = defaultdict(list)  # model -> context of every request
-    for f in files:
-        seen, pk = set(), {}
-        with open(f, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                try:
-                    o = json.loads(line)
-                except ValueError:
-                    continue
-                msg = o.get("message")
-                if o.get("type") != "assistant" or o.get("isSidechain") or not isinstance(msg, dict) or not msg.get("usage"):
-                    continue
-                m = str(msg.get("model", ""))
-                mid = msg.get("id")
-                if not m.startswith("claude") or (mid is not None and mid in seen):
-                    continue  # one request is one id (a transcript line per content block repeats the usage)
-                seen.add(mid)
-                u = msg["usage"]
-                c = u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
-                pk[m] = max(pk.get(m, 0), c)
-                turns[m].append(c)
+    for s in chats:
+        pk = {}
+        for r in s["seq"]:
+            if r and r["ctx"] and not r["side"]:
+                pk[r["model"]] = max(pk.get(r["model"], 0), r["ctx"])
+                turns[r["model"]].append(r["ctx"])
         for m, c in pk.items():
             peaks[m].append(c)
     top, per = compact_settings()
@@ -819,6 +1066,35 @@ def parse_tokens(s):
     return float(m.group(1)) * {"": 1, "k": 1e3, "m": 1e6}[m.group(2).lower()]
 
 
+def audit_cache_writes(chats, prices):
+    """What the cache writes were: the start of a chat, growth (new results, output, reminders), or a rebuild (the request read back
+    under half of the context the one before it carried: another model, an expired cache or a compaction)."""
+    kinds, results, output = {k: [0, 0, 0.0] for k in ("start", "growth", "rebuild")}, 0, 0
+    why = Counter()
+    for s in chats:
+        prev = None
+        for r in requests_of([s]):
+            u, p = r["usage"], prices.get(r["model"])
+            if u and p:
+                kind = "start" if prev is None else "rebuild" if r["cache"] < 0.5 * prev["ctx"] else "growth"
+                e, w = kinds[kind], u.get("cache_creation_input_tokens") or 0
+                e[0] += 1
+                e[1] += w
+                e[2] += request_cost(p, dict(u, input_tokens=0))[1]["input"]
+                if kind == "rebuild":
+                    why["model switch" if r["model"] != prev["model"] else "expired cache or compaction"] += 1
+                elif kind == "growth":
+                    results += sum(prev["sizes"].values())
+                    output += prev["usage"].get("output_tokens") or 0
+            prev = r
+    note = {"start": "the first request of a chat: always-loaded context the cache did not hold yet",
+            "growth": f"new context: about {fmt(results)} of tool results and {fmt(output)} of output; the rest is reminders, typed text, skills and estimate error",
+            "rebuild": "the cache was lost: " + (", ".join(f"{k} {v}" for k, v in why.items()) or "never happened")}
+    print("\n  Cache writes (nearly all of the input column), by cause:")
+    for kind, (c, w, cost) in kinds.items():
+        print(f"    {kind:<8}{c:>5} requests {fmt(w):>8} {usd(cost):>8}  {note[kind]}")
+
+
 def audit_cost(k, saved):
     section(f"COST BY TOKEN FAMILY (last {k} sessions, USD at first-party API rates)")
     meta, prices = load_prices()
@@ -827,40 +1103,25 @@ def audit_cost(k, saved):
         return
     age = (date.today() - date.fromisoformat(meta["as_of"])).days if meta.get("as_of") else None
     print(f"  Rates: {PRICES_FILE.relative_to(ROOT)}, as of {meta.get('as_of', '?')}" + (f" ({age} days old" + ("; REFRESH: prices may have changed)" if age > 90 else ")") if age is not None else ""))
-    d = project_memory_dir()
-    files = sorted(glob.glob(str(d / "*.jsonl")), key=os.path.getmtime, reverse=True)[:k]
-    if not files:
-        print("  no transcripts found at", d)
+    chats = load_chats(k, results=False)
+    if not chats:
+        print("  no transcripts found at", project_memory_dir())
         return
     per = defaultdict(lambda: {"req": 0, "tok": Counter(), "usd": Counter(), "fresh": 0})
     unpriced = Counter()
-    for f in files:
-        seen = set()
-        with open(f, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                try:
-                    o = json.loads(line)
-                except ValueError:
-                    continue
-                msg = o.get("message")
-                if o.get("type") != "assistant" or not isinstance(msg, dict) or not msg.get("usage"):
-                    continue
-                mid = msg.get("id")
-                if mid is not None and mid in seen:
-                    continue  # one request is one id (a transcript line per content block repeats the usage)
-                seen.add(mid)
-                m = str(msg.get("model", ""))
-                if not m.startswith("claude"):
-                    continue  # <synthetic> placeholders carry no usage worth pricing
-                if m not in prices:
-                    unpriced[m] += 1
-                    continue
-                tok, cost, fresh = request_cost(prices[m], msg["usage"])
-                e = per[m]
-                e["req"] += 1
-                e["fresh"] += fresh
-                e["tok"].update(tok)
-                e["usd"].update(cost)
+    for r in requests_of(chats):
+        m = r["model"]
+        if not r["usage"]:
+            continue
+        if m not in prices:
+            unpriced[m] += 1
+            continue
+        tok, cost, fresh = request_cost(prices[m], r["usage"])
+        e = per[m]
+        e["req"] += 1
+        e["fresh"] += fresh
+        e["tok"].update(tok)
+        e["usd"].update(cost)
     if unpriced:
         print("  NOT PRICED (add them to token_prices.json; left out of every number below): " + ", ".join(f"{m} x{n}" for m, n in unpriced.items()))
     if not per:
@@ -876,13 +1137,14 @@ def audit_cost(k, saved):
         reqs += e["req"]
         fresh_all += e["fresh"]
     print(f"  {'TOTAL':<20}{reqs:>9}   " + "   ".join(f"{fmt(tot_tok[f]):>8} {usd(tot_usd[f]):>8}" for f, _ in FAMILIES) + f"   {usd(sum(tot_usd.values())):>9}")
-    n = len(files)
+    n = len(chats)
     print(f"\n  Per session ({n} sessions): {reqs // n} requests, " + ", ".join(f"{lab} {fmt(tot_tok[f] // n)} = {usd(tot_usd[f] / n)}" for f, lab in FAMILIES)
           + f"; {usd(sum(tot_usd.values()) / n)} in all")
     print("  Per request (average): " + ", ".join(f"{lab} {fmt(tot_tok[f] // max(reqs, 1))}" for f, lab in FAMILIES)
           + f"  (input = {fmt(fresh_all // max(reqs, 1))} fresh + {fmt((tot_tok['input'] - fresh_all) // max(reqs, 1))} written to cache)")
+    audit_cache_writes(chats, prices)
     rate = {f: (tot_usd[f] / tot_tok[f] * 1e6 if tot_tok[f] else 0.0) for f, _ in FAMILIES}
-    print("  Effective rate at this model mix, USD per million tokens: " + ", ".join(f"{lab} {rate[f]:.3f}" for f, lab in FAMILIES)
+    print("\n  Effective rate at this model mix, USD per million tokens: " + ", ".join(f"{lab} {rate[f]:.3f}" for f, lab in FAMILIES)
           + "\n    (a saved token is worth this much; input blends fresh reads and cache writes at their own rates)")
     print("  How the families move: a CLAUDE.md / memory / skill-description cut of S tokens = S input once (the cache write) + S x (requests per session - 1)"
           " cached input; a tool result of R tokens avoided = R input + R x later requests cached input;"
@@ -910,9 +1172,8 @@ def main():
     ap.add_argument("what", nargs="?", default="all", choices=["context", "files", "guides", "sessions", "batching", "window", "cost", "all"])
     ap.add_argument("-n", type=int, default=12, help="rows per list")
     ap.add_argument("--sessions", type=int, default=12, help="transcripts to scan (batching: cap on sessions after --since, default 200)")
-    ap.add_argument("--since", help="batching: split moment, UTC ISO (default: when tools/ctx.py was added)")
+    ap.add_argument("--since", help="batching: count sessions from this moment, UTC ISO (default: when tools/ctx.py was added)")
     ap.add_argument("--saved", nargs="+", metavar="LABEL:cached=N,input=N,output=N", help="cost: convert estimated saved tokens (k / M suffixes) into USD, one row per entry")
-    ap.add_argument("--before", type=int, default=25, help="batching: baseline sessions before the split")
     a = ap.parse_args()
     if a.what in ("context", "all"):
         audit_context(a.n)
@@ -923,7 +1184,7 @@ def main():
     if a.what in ("sessions", "all"):
         audit_sessions(a.n, a.sessions)
     if a.what == "batching":
-        audit_batching(a.n, a.since, a.before, a.sessions if "--sessions" in sys.argv else 200)
+        audit_batching(a.n, a.since, a.sessions if "--sessions" in sys.argv else 200)
     if a.what == "window":
         audit_window(a.sessions if "--sessions" in sys.argv else 300)
     if a.what == "cost":

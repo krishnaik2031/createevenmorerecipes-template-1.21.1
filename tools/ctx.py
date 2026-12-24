@@ -9,7 +9,7 @@ TERM is a registry name (`acid_etcher`), an id, a class name (`FrameControllerBl
   guides   tools/guide_find.py  (which guide sections mention the terms)
   reg      tools/reg_find.py -s (java / assets / data / lang use of each registry name; terms nothing registers are skipped)
   gen      tools/which_gen.py   (is the file generated, and by which script)
-  lang     tools/lang_find.py   (count of matching lang keys, first few keys; never the 1.7 MB file)
+  lang     tools/lang_find.py   (count of matching lang keys, first few keys; never the 3.8 MB file)
   java     tools/java_outline.py (only for terms that look like a class name, or with --class)
 
     --head GUIDE      also print the head (title, TL;DR, Contents) of that guide, e.g. --head thermal (repeatable)

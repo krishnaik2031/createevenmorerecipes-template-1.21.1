@@ -29,7 +29,7 @@ The Token part of the report also has:
 2. If T was audited: **tokens and dollars saved per token family.** Run `python3 tools/token_audit.py cost` once (prices come from `tools/token_prices.json`; it prints their date, the per-session and per-request averages, and the effective $ per million tokens of each family at the model mix of the sampled sessions). Then:
    - **Split every estimated saving into the three families** (the script prints the same rules): **cached input** = cache reads, **input** = fresh input plus cache writes, **output**.
      - Cut of S tokens from always-loaded context (CLAUDE.md, MEMORY.md index, skill descriptions; each subagent pays them again): input S (written to cache once) and cached input S x (requests per session - 1). Output 0.
-     - Tool result or file read that gets smaller or disappears, R tokens per use: input R and cached input R x the requests that still follow it (use the `carry` figure of `token_audit.py sessions` when it names that call, else half the session's requests). Output: only the tokens of calls added or removed.
+     - Tool result or file read that gets smaller or disappears, R tokens per use: input R and cached input R x the requests that still follow it (half the session's requests on average; `token_audit.py sessions` prints the USD of the biggest calls with this already counted). Output: only the tokens of calls added or removed.
      - Requests avoided (batching, merged lookups): per request, one average request of each family from the script's "Per request (average)" line. An upper bound.
      - Auto-compact window change: cached input only, from the `window` figures.
      - One-offs (moving a finished plan, a one-time rewrite): input only, unless the text is re-read each session.
