@@ -603,6 +603,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
     }
 
+    /** Runs of the recipe per tick at the present speed if inputs never run short; 0 while the shaft is too slow. */
+    @SuppressWarnings("unchecked")
+    public double maxRunsPerTick(ProcessingRecipe<?, ?> recipe) {
+        float speed = workingSpeed();
+        if (speed == 0 || speed < effectiveRequiredRpm())
+            return 0;
+        if (upgrades.speedCap() > 0)
+            speed = Math.min(speed, upgrades.speedCap());
+        return speed / REFERENCE_RPM * speedMultiplier() * upgrades.speedFactor() * Lubrications.speedFactor(this)
+            / processingTime((R) recipe) * Math.max(1, layout.maxRuns());
+    }
+
     private void processTick() {
         R recipe = activeRecipe();
         if (recipe == null) {

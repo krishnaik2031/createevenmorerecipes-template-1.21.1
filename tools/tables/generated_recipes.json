@@ -22,5 +22,37 @@
   ],
   "tags": [],
   "lang": []
+ },
+ "shaped_factory_ledger": {
+  "hash": "fef8ff3d9597",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_ledger.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_input_dock": {
+  "hash": "4dd59a362a73",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_input_dock.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_output_dock": {
+  "hash": "b4075ba1381c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_output_dock.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "shaped_factory_survey_tool": {
+  "hash": "ff944f62e910",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_survey_tool.json"
+  ],
+  "tags": [],
+  "lang": []
  }
 }
