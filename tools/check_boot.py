@@ -120,7 +120,12 @@ def run(ctx):
         if passed:
             print("game tests: all %s required tests passed" % passed.group(1))
         elif failed:
-            if not problems:
+            names = sorted({m.group(1) + ": " + m.group(2)[:200] for m in
+                            (re.search(r"LogTestReporter\S*: (\w+) failed at [^!]*! (.*)", line) for line in lines) if m
+                            and not any(m.group(1) == t.replace("_", "") or t in m.group(2) for t in problems)})
+            for name in names:
+                ctx.error("boot-test", "failed: " + name, key=name.split(":")[0])
+            if not problems and not names:
                 ctx.error("boot-test", "%s required game test(s) failed (see the log)" % failed.group(1))
         elif proc.returncode != 0:
             tail = [l for l in lines if l.strip()][-6:]
