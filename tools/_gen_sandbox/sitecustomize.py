@@ -12,7 +12,8 @@ tag_add.py, ...). It lets all generators run at the same time in one copy of the
     (open, exists, is_file).
   * anything it cannot model (append and update modes, rename, spawning a program that is not Python) is recorded as "unsure".
 
-Each process writes one JSON record at exit to $GEN_SANDBOX_OUT. Any entry in a record makes check_generated.py rerun that
+Each process writes one JSON record at exit to $GEN_SANDBOX_OUT; its "wrote" lists every file the process wrote, also with the
+same content, and "read" what it read (tools/which_gen.py answers from them). Any other entry in a record makes check_generated.py rerun that
 generator alone WITHOUT this sandbox, and only that plain run can report an error.
 """
 
@@ -35,7 +36,7 @@ def _install(root, out_dir):
 
     root = os.path.realpath(root)
     real_open, real_unlink, real_exists, real_isfile = io.open, os.unlink, os.path.exists, os.path.isfile
-    changed, unsure, pending = set(), set(), set()  # pending: absolute paths of files deleted so far and not written again
+    wrote, read, changed, unsure, pending = set(), set(), set(), set(), set()  # pending: absolute paths of files deleted so far and not written again
     held = {}  # {absolute path: bytes} written with other content than the file on disk has
     busy = [False]  # True while the sandbox itself does I/O
 
@@ -55,6 +56,7 @@ def _install(root, out_dir):
         return None if "__pycache__" in p else p
 
     def commit(path, data):
+        wrote.add(path)
         pending.discard(path)
         held.pop(path, None)
         try:
@@ -106,6 +108,7 @@ def _install(root, out_dir):
             return real_open(file, mode, buffering, encoding, errors, newline, closefd, opener)
         kind = mode.replace("b", "").replace("t", "")
         if kind == "r":
+            read.add(path)
             if path in pending:
                 raise FileNotFoundError(2, "No such file or directory", str(file))
             if path in held:
@@ -211,7 +214,7 @@ def _install(root, out_dir):
         cut = len(root) + 1
         short = lambda paths: sorted(p[cut:] if p.startswith(root) else p for p in paths)
         with real_open(os.path.join(out_dir, "%d.json" % os.getpid()), "w") as f:
-            json.dump({"changed": short(changed), "deleted": short(deleted), "unsure": short(unsure)}, f)
+            json.dump({"wrote": short(wrote - set(deleted)), "read": short(read), "changed": short(changed), "deleted": short(deleted), "unsure": short(unsure)}, f)
 
     atexit.register(finish)
 

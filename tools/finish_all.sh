@@ -1,27 +1,24 @@
 #!/usr/bin/env bash
-# The whole end of a cloud /finish in one call: sync with main, jar build, FULL check_all, boot test, publish. When another session
-# merges first, it syncs, checks everything again and publishes again by itself (at most 3 rounds). It skips no check: every round
-# runs all of them on the exact code that is published.
+# The end of a cloud /finish in one call: sync with main, jar build, FULL check_all, boot test, then tools/cloud_finish.sh (which
+# publishes, and catches up by itself when main moves meanwhile). It skips no check; it only saves the requests between the steps.
 #
 #   tools/finish_all.sh [--sable] "<PR title>" <body file>        after everything is committed
 #
 # --sable runs the boot test a second time with Sable installed (mixins touched). Run it in the background with a timeout of 2 hours
-# (7200000): a round takes the checks plus CI. It prints little on success; the output of a failing step is printed, the full logs are in build/finish/.
+# (7200000). It prints little on success; the output of a failing step is printed, the full logs are in build/finish/.
 #
-# Exit codes: those of tools/cloud_finish.sh, plus 1 build or checks failed | 3 not a cloud session | 5 main moved in all 3 rounds
+# Exit codes: those of tools/cloud_finish.sh, plus 1 build or checks failed | 3 not a cloud session
 set -u
 cd "$(dirname "$0")/.." || exit 1
-usage() { echo "usage: finish_all.sh [--sable] \"<PR title>\" <body file>"; exit 2; }
-sable=; [ "${1:-}" = "--sable" ] && { sable=--sable; shift; }
-[ $# -eq 2 ] && [ -n "$1" ] && [ -f "$2" ] || usage
-[ "${CLAUDE_CODE_REMOTE:-}" = true ] || { echo "cloud sessions only; local: tools/finish_merge.sh (exit 3)"; exit 3; }
-branch=$(git branch --show-current)
-if [ -z "$branch" ] || [ "$branch" = main ]; then echo "on '${branch:-detached HEAD}': switch to the session branch first (exit 4)"; exit 4; fi
-[ -n "$(git status --porcelain)" ] && { echo "uncommitted changes (exit 4): commit them first"; git status --short | head -10; exit 4; }
-logs=build/finish; mkdir -p "$logs"
 
-for round in 1 2 3; do
-  echo "== round $round =="
+# In a function, so that bash has read the whole file before a merge of main can replace it.
+main() {
+  local sable= logs=build/finish before version code
+  [ "${1:-}" = "--sable" ] && { sable=1; shift; }
+  [ $# -eq 2 ] && [ -n "$1" ] && [ -f "$2" ] || { echo "usage: finish_all.sh [--sable] \"<PR title>\" <body file>"; exit 2; }
+  [ "${CLAUDE_CODE_REMOTE:-}" = true ] || { echo "cloud sessions only; local: tools/finish_merge.sh (exit 3)"; exit 3; }
+  mkdir -p "$logs"
+
   before=$(git rev-parse HEAD)
   tools/cloud_finish.sh --sync >"$logs/sync.log" 2>&1; code=$?
   [ $code -eq 0 ] || { tail -30 "$logs/sync.log"; exit $code; }
@@ -38,9 +35,6 @@ for round in 1 2 3; do
     python3 tools/check_boot.py --sable >"$logs/sable.log" 2>&1 || { echo "SABLE BOOT FAILED (exit 1)"; tail -40 "$logs/sable.log"; exit 1; }
     echo "CHECK_BOOT --sable: PASS"
   fi
-
-  tools/cloud_finish.sh "$1" "$2" >"$logs/publish.log" 2>&1; code=$?
-  [ $code -eq 5 ] && { echo "main moved: next round"; continue; }
-  cat "$logs/publish.log"; exit $code
-done
-echo "main moved in all 3 rounds (exit 5): the work is committed, run this script again"; exit 5
+  tools/cloud_finish.sh "$1" "$2"; exit $?
+}
+main "$@"

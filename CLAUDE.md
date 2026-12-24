@@ -63,7 +63,7 @@ These hold everywhere, whether or not you read a guide (full text, with the long
 - **Hand-copied numbers.** JEI info pages and lang text quote numbers from the code (yields, speeds, odds, capacities). When you change a number, update the lang text and the guide too.
 - **Sable.** A check that mixes a block position with a global one (players, entities, distances) goes through `SableCompat`. When adding or changing a mixin, also run with `-Pwith_sable=true` and make the target class load. See `guide/systems/sable.md`.
 - **Validation & assets.** After adding blocks, items, recipes, lang or mixins run `python3 tools/check_all.py`. While iterating use `--fast --changed --no-warn` (about 10 s) or `--checks recipes,lang`; the full check must pass on the exact code you merge: `python3 tools/precommit.py --check`, judged by its last line (the pass stamp: `/finish`). After asset, renderer or client changes run `check_client.py` (cloud) or `check_log.py` after a client run (local); after Java, registry or mixin changes also run `python3 tools/check_boot.py` (`--sable` for the Sable run). The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem. Details: `guide/testing.md`.
-- **Game tests.** The permanent smoke tests are `gametest/SmokeGameTests`; any other game test is temporary. Rules in `guide/testing.md`.
+- **Game tests.** The permanent tests are `gametest/SmokeGameTests` and `gametest/MachineGameTests` (runs every recipe of every Workshop-based machine; never add to its `KNOWN_BROKEN` lists); any other game test is temporary. Rules in `guide/testing.md`.
 
 ## Data / assets
 

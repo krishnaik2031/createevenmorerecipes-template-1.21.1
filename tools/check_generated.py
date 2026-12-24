@@ -27,7 +27,8 @@ Errors:
   gen-new     a generator creates a file that is not in the working tree (run it and commit, or the file is stale output)
 
 --script limits the run to generators whose path contains the substring; --jobs 1 runs one at a time; --keep leaves the copy
-(path printed). CHECK_GENERATED_TIMING=1 prints where the time goes and which generators were rerun.
+(path printed). Every run also saves which files each generator writes to build/generated_files.json: tools/which_gen.py answers
+from it. CHECK_GENERATED_TIMING=1 prints where the time goes and which generators were rerun.
 """
 
 import concurrent.futures
@@ -51,6 +52,9 @@ NAME = "check_generated"
 PREFIXES = ("gen-",)  # finding ids this check emits (stale-allowlist detection)
 COPY = ["tools", "guide", "gradle.properties", "src/main/resources", "src/main/java"]
 SANDBOX = TOOLS / "_gen_sandbox"
+# {script: {"wrote": [files]}} of the last run, for tools/which_gen.py. A script that wrote nothing compares first and leaves an equal
+# file alone: {"read": [files]}, its own output and whatever else it reads.
+FILE_MAP = ROOT / "build" / "generated_files.json"
 SECONDS = ROOT / "build" / "check_generated_seconds.json"  # {script: seconds} of the last run: only used to start the slow ones first
 TIMEOUT = 300
 RERUN_COPIES = 6
@@ -165,16 +169,18 @@ def run_script(script, work, sandbox_out=None):
 
 
 def first_pass(plan, work, jobs, seconds):
-    """Run all of `plan` side by side in the sandbox; returns ({script: why it is suspect}, {script: seconds}, paths touched)."""
+    """Run all of `plan` side by side in the sandbox; returns ({script: why it is suspect}, {script: seconds}, paths touched, {script: its FILE_MAP entry})."""
     records = Path(tempfile.mkdtemp(prefix="cemr_records_"))
-    suspects, took, touched = {}, {}, set()
+    suspects, took, touched, wrote = {}, {}, set(), {}
 
     def one(j):
         out = records / str(j)
         out.mkdir()
         rc, tail, secs = run_script(plan[j], work, out)
         entries = [json.loads(p.read_text()) for p in out.iterdir()]
-        paths = {kind: sorted({x for e in entries for x in e[kind]}) for kind in ("changed", "deleted", "unsure")}
+        paths = {kind: sorted({x for e in entries for x in e[kind]}) for kind in ("wrote", "read", "changed", "deleted", "unsure")}
+        files, read = paths.pop("wrote"), [f for f in paths.pop("read") if f.startswith("src/main/")]
+        wrote[plan[j]] = {"wrote": files} if files else {"read": read}
         why = ["%s %s" % (kind, v[0]) for kind, v in paths.items() if v]
         if rc != 0:
             why.append("exit %s: %s" % (rc, tail[:200]))
@@ -193,7 +199,7 @@ def first_pass(plan, work, jobs, seconds):
                     suspects[script] = "; ".join(why)
     finally:
         shutil.rmtree(records, ignore_errors=True)
-    return suspects, took, touched
+    return suspects, took, touched, wrote
 
 
 def plain_rerun(scripts, jobs, original, copies):
@@ -243,7 +249,7 @@ def rerun_one(script, work, original, before):
 # ---- the check ------------------------------------------------------------------------------------------------------
 
 def check(plan, jobs, seconds, keep=False, timing=False):
-    """Run the generators of `plan`; returns (findings, {script: seconds}, number of plain reruns)."""
+    """Run the generators of `plan`; returns (findings, {script: seconds}, number of plain reruns, {script: its FILE_MAP entry})."""
     clock = [time.time()]
 
     def lap(what):
@@ -257,7 +263,7 @@ def check(plan, jobs, seconds, keep=False, timing=False):
     try:
         before = snapshot(work)
         lap("copies")
-        suspects, took, touched = first_pass(plan, work, jobs, seconds)
+        suspects, took, touched, wrote = first_pass(plan, work, jobs, seconds)
         lap("generators")
         changed, created, deleted, _ = differences(work, original, before)
         hidden = {k for k in changed + created + deleted if not k.startswith("tools/")} - touched
@@ -274,7 +280,7 @@ def check(plan, jobs, seconds, keep=False, timing=False):
             findings += plain_rerun(rest, jobs, original, copies)[0]
             rerun += rest
         lap("plain reruns")
-        return findings, took, len(rerun)
+        return findings, took, len(rerun), wrote
     finally:
         for c in copies:
             if keep:
@@ -296,6 +302,15 @@ def missing_setup():
     return [(what, command) for what, command, hits in needed if not hits]
 
 
+def save_file_map(wrote, scripts):
+    """Keep which files each generator wrote; a run with --script updates only its own entries."""
+    try:
+        known = json.loads(FILE_MAP.read_text())
+    except (OSError, ValueError):
+        known = {}
+    FILE_MAP.write_text(json.dumps({s: files for s, files in {**known, **wrote}.items() if s in scripts}))
+
+
 def run(ctx):
     missing = missing_setup()
     for what, command in missing:
@@ -315,10 +330,11 @@ def run(ctx):
         seconds = json.loads(SECONDS.read_text())
     except (OSError, ValueError):
         seconds = {}
-    findings, took, reruns = check(plan, jobs, seconds, "--keep" in argv, bool(os.environ.get("CHECK_GENERATED_TIMING")))
+    findings, took, reruns, wrote = check(plan, jobs, seconds, "--keep" in argv, bool(os.environ.get("CHECK_GENERATED_TIMING")))
     for kind, msg, file, key in findings:
         ctx.error(kind, msg, file=ROOT / file, key=key)
     SECONDS.parent.mkdir(parents=True, exist_ok=True)
+    save_file_map(wrote, scripts)
     SECONDS.write_text(json.dumps({**seconds, **{s: round(t, 2) for s, t in took.items()}}))
     print("%d generator(s) run, %d job(s), %d rerun alone" % (len(plan), jobs, reruns))
 
