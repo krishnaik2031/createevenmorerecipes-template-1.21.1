@@ -113,8 +113,8 @@ def lang(s, known):
     pattern = re.compile(r"block\.%s\.(%s)titanium_(%s)(\.|$)" % (g.MOD, "|".join(tiers(s)), "|".join(parts(s))))
     out = {recoloured(k, s): recoloured(v, s) for k, v in known.items() if pattern.match(k)}
     name, grade = s.get("name", title(s["id"])), s["grade"]
-    text = ("%s pipes, pumps, valves and tanks%s: %gx the tank size and pump pressure of Create's." % (
-        name, " and a Steam Engine" if s.get("engine", True) else "", grade))
+    text = ("%s pipes, pumps, valves%s: %gx the tank size and pump pressure of Create's." % (
+        name, ", tanks and Steam Engine" if s.get("engine", True) else " and tanks", grade))
     if "compressed_" in tiers(s):
         text += " The Compressed set is %gx." % (grade * 10)
     text += {0: " Any acid rusts them.", 2: " They resist mild and strong acids, not superacids.",
@@ -132,11 +132,11 @@ def java():
     for s in SETS:
         const = s["id"].upper()
         heat = ", %d" % s["max_temp"] if s.get("max_temp") else ""
-        material_rows.append("        , %s(%g, Blocks.IRON_BLOCK, %s, %d%s)" % (const, s["grade"], str(bool(s.get("ultra"))).lower(),
+        material_rows.append("        %s(%g, Blocks.IRON_BLOCK, %s, %d%s)," % (const, s["grade"], str(bool(s.get("ultra"))).lower(),
                                                                                  s.get("corrosion", 2), heat))
         for pre in tiers(s):
             tier = pre.upper() + const
-            tier_rows.append('    , %s("%s%s_", Material.%s, %s%s)' % (tier, pre, s["id"], const, "true" if pre else "false",
+            tier_rows.append('    %s("%s%s_", Material.%s, %s%s),' % (tier, pre, s["id"], const, "true" if pre else "false",
                                                                       "" if s.get("engine", True) else ", false"))
             sets.append("    public static final FluidSet %s = create(FluidTier.%s);" % (tier, tier))
     file = PACKAGE / "FluidTier.java"

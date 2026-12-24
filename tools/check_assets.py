@@ -74,6 +74,8 @@ LANES = (
     "parallel_fuel_blending_tank_lane",
     "routed_fuel_blending_tank_lane",
 )
+sys.path.insert(0, str(TOOLS / "tables"))
+from fluids_table import FLUIDS as TABLE_FLUIDS  # noqa: E402
 # Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
 FLUID_BLOCKS = (
     "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
@@ -86,6 +88,8 @@ FLUID_BLOCKS = (
     # chat 4 extras
     "warm_water", "chilled_water", "deep_brine", "scale_slurry", "sulfur_water", "geothermal_brine", "synthetic_crude",
     "charged_electrolyte", "hydrofluoric_acid", "fluorosulfuric_acid",
+    # tools/tables/fluids_table.py, flag P
+    *(f[0] for f in TABLE_FLUIDS if "P" in f[3].split(",")),
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
