@@ -25,7 +25,8 @@ Errors:
   limit-heat      a `heat_requirement` other than "none" on a class that cannot require heat (Create rejects it)
 Warnings:
   limit-unmapped  an own recipe type whose class this check could not find or read (its recipes are not checked)
-ChemRecipe's limits come from its `Kind` enum rows, the six Armory types' from the `ArmoryKind` rows. Not checked: `validate()` rules that read anything but the four counts (params, kind, levels, ...).
+ChemRecipe's limits come from its `Kind` enum rows, the six Armory types' from the `ArmoryKind` rows, a
+MachineKit machine's from its inline `MachineLayout`. Not checked: `validate()` rules that read anything but the four counts (params, kind, levels, ...).
 """
 
 import re
@@ -235,6 +236,7 @@ def run(ctx):
     kinds = chem_kinds(ctx.java_files())
     armory = armory_kinds(ctx.java_files(), classes)
     index = index_java(java)
+    kit = {kind: limits for _id, kind, limits, _path in ctx.kit_machines()}
     unmapped = {}
     resolved = {}
 
@@ -249,6 +251,8 @@ def run(ctx):
                 resolved[rtype] = (list(kinds[own(rtype)]), "ChemRecipe.Kind", rules_for(classes, "ChemRecipe"))
             elif own(rtype) in armory:
                 resolved[rtype] = (list(armory[own(rtype)]), "ArmoryRecipe", rules_for(classes, "ArmoryRecipe"))
+            elif kit.get(own(rtype)):
+                resolved[rtype] = (list(kit[own(rtype)]) + [True, False], "KitRecipe", [])
             else:
                 cls, found = registered_class(java, index, classes, own(rtype))
                 resolved[rtype] = (found, cls, rules_for(classes, cls) if cls else [])

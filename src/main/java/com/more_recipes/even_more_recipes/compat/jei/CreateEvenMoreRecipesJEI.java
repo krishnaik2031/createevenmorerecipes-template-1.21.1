@@ -172,6 +172,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
 
         // Workshop machines (Seed Oil Press, ...)
         WorkshopJEI.addCategories(categories);
+        MachineKitJEI.addCategories(categories);
         FluidIndustryJEI.addCategories(categories);
         NatureJEI.addCategories(categories);
         // Industry: Steel Crucible
@@ -266,6 +267,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         DeepFreezeJEI.registerRecipes(registration);
         RocketsJEI.registerRecipes(registration);
         WorkshopJEI.registerRecipes(registration);
+        MachineKitJEI.registerRecipes(registration);
         FluidIndustryJEI.registerRecipes(registration);
         NatureJEI.registerRecipes(registration);
         FrontierJEI.registerRecipes(registration);
