@@ -122,8 +122,7 @@ def make_filtered_chutes():
         remap = {"create:block/" + src: tex("%s_filtered_%s" % (tier, dst)) for src, dst in FILTERED_TEX.items()}
         block = jar_json("assets/create/models/block/smart_chute/block.json")
         write_model("block/transport/%s_filtered_chute/block" % tier, {
-            "parent": block["parent"], "render_type": "minecraft:cutout_mipped",  # the open top and bottom, as Create's
-            "textures": {k: remap.get(v, v) for k, v in block["textures"].items()},
+            "parent": block["parent"], "textures": {k: remap.get(v, v) for k, v in block["textures"].items()},
             "elements": block["elements"]})
         powered = jar_json("assets/create/models/block/smart_chute/block_powered.json")
         write_model("block/transport/%s_filtered_chute/block_powered" % tier, {

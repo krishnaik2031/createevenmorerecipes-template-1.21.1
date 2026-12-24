@@ -1,6 +1,5 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
   "textures": {
     "casing": "create:block/andesite_casing",
     "wood": "minecraft:block/jungle_planks",
@@ -630,5 +629,6 @@
         }
       }
     }
-  ]
+  ],
+  "render_type": "minecraft:cutout"
 }

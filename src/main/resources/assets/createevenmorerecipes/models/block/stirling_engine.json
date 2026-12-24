@@ -232,21 +232,20 @@
         "north": {
           "uv": [
             6,
-            6,
+            7,
             10,
-            10
+            11
           ],
-          "texture": "#axis_top"
+          "texture": "#axis"
         },
         "east": {
           "uv": [
             6,
-            15,
-            10,
-            16
+            0,
+            7,
+            4
           ],
-          "texture": "#axis",
-          "rotation": 90
+          "texture": "#axis"
         },
         "south": {
           "uv": [
@@ -260,28 +259,27 @@
         "west": {
           "uv": [
             6,
-            15,
-            10,
-            16
+            0,
+            7,
+            4
           ],
-          "texture": "#axis",
-          "rotation": 90
+          "texture": "#axis"
         },
         "up": {
           "uv": [
             6,
-            15,
+            0,
             10,
-            16
+            1
           ],
           "texture": "#axis"
         },
         "down": {
           "uv": [
             6,
-            15,
+            0,
             10,
-            16
+            1
           ],
           "texture": "#axis"
         }

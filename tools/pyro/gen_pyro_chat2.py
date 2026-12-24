@@ -243,7 +243,8 @@ def blockstates():
     # Torches: the vanilla templates, so the torch shape and the wall tilt come for free
     tex = {"torch": mod(TEX_BLOCK + "pitch_torch")}
     dec.model("block/pitch_torch", {"parent": "minecraft:block/template_torch", "render_type": "minecraft:cutout", "textures": tex})
-    dec.model("block/pitch_torch_wall", {"parent": "minecraft:block/template_torch_wall", "render_type": "minecraft:cutout", "textures": tex})
+    dec.model("block/pitch_torch_wall", {"parent": "minecraft:block/template_torch_wall", "render_type": "minecraft:cutout",
+                                         "textures": tex})
     dec.blockstate("pitch_torch", {"variants": {"": {"model": dec.mdl("pitch_torch")}}})
     dec.blockstate("pitch_torch_wall", {"variants": {"facing=%s" % f: {"model": dec.mdl("pitch_torch_wall"), "y": (y - 90) % 360}
                                                      for f, y in rot.items()}})

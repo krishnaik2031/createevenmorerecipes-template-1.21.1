@@ -1,6 +1,5 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
   "elements": [
     {
       "name": "plinth",
@@ -624,6 +623,7 @@
       }
     }
   ],
+  "render_type": "minecraft:cutout",
   "textures": {
     "casing": "createevenmorerecipes:block/supercompressed/titanium/trades_tiers_compressed_net_maker_create_block_andesite_casing",
     "wood": "createevenmorerecipes:block/supercompressed/titanium/trades_tiers_compressed_net_maker_minecraft_block_jungle_planks",

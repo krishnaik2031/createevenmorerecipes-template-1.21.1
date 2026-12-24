@@ -199,20 +199,21 @@ def vat_paddle():
     ]
 
 
-def model(elements, textures, keys, render_type=None):
+def model(elements, textures, keys):
     return {
         "parent": "minecraft:block/block",
-        **({"render_type": render_type} if render_type else {}),
         "textures": {k: textures[k] for k in keys} | {"particle": textures["particle"]},
         "elements": elements,
     }
 
 
 def machine(block_id, textures, frame, frame_keys, part, part_elements, part_keys, render_type=None):
-    """`render_type`: of the frame, needed when one of its textures has see-through pixels."""
-    write_model("block/%s/block" % block_id, model(frame, textures, frame_keys, render_type))
+    """`render_type`: "minecraft:cutout" when the frame shows a texture with see-through pixels (else they are drawn black)."""
+    layer = {"render_type": render_type} if render_type else {}
+    write_model("block/%s/block" % block_id, dict(model(frame, textures, frame_keys), **layer))
     write_model("block/%s/%s" % (block_id, part), model(part_elements, textures, part_keys))
-    write_model("block/%s/item" % block_id, model(frame + part_elements, textures, tuple(dict.fromkeys(frame_keys + part_keys)), render_type))
+    write_model("block/%s/item" % block_id,
+                dict(model(frame + part_elements, textures, tuple(dict.fromkeys(frame_keys + part_keys))), **layer))
     write_json(ASSETS / "blockstates" / (block_id + ".json"),
                {"variants": {"": {"model": "%s:block/%s/block" % (MOD, block_id)}}})
     write_json(ASSETS / "models" / "item" / (block_id + ".json"), {"parent": "%s:block/%s/item" % (MOD, block_id)})

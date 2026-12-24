@@ -230,7 +230,8 @@ def gen_rail():
     for on in ("", "_on"):
         for suffix, parent in models.items():
             write_json(ASSETS / "models/block" / ("cart_stop_rail%s%s.json" % (on, suffix)),
-                       {"parent": parent, "render_type": "minecraft:cutout", "textures": {"rail": lg("block/cart_stop_rail%s" % on)}})
+                       {"parent": parent, "render_type": "minecraft:cutout",
+                        "textures": {"rail": lg("block/cart_stop_rail%s" % on)}})
     variants = {}
     vanilla = vanilla_json("assets/minecraft/blockstates/powered_rail.json")["variants"]
     for key, value in vanilla.items():

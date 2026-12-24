@@ -38,6 +38,8 @@ JAVA_MAPS = {
     "Transport.FUNNELS.get(tier).get()": r"(?!overflow)\w+(?<!_belt)_funnel",
     "Transport.TUNNELS.get(tier).get()": r"(?!item_buffer)\w+_tunnel",
     "chute.get()": r"(?!steel_)\w+(?<!_filtered)(?<!_bulk)_chute",
+    "smartChute.get()": r"\w+_filtered_chute",
+    "cog.get()": r"\w+_encased_(large_)?cogwheel",
     "router.get()": r"chute_splitter|belt_splitter|belt_merger|item_buffer_tunnel|overflow_funnel",
 }
 
