@@ -21,9 +21,9 @@ Most work on this repo happens in Claude Code cloud sessions; local sessions fol
 1. Start it from claude.ai/code, or `claude --cloud "/chat <plan>"` in a terminal. The `SessionStart` hook runs `tools/cloud_setup.sh` (Pillow, the Maven mirror, Create's sources, TaCZ's default pack).
 2. `/chat <plan>` or a plain request. Build and check with the usual tools.
 3. `/finish`: sync, full checks, commit, `tools/cloud_finish.sh "<title>" <body file>`.
-4. The script takes the next free version number, waits for CI (2 minutes, 3-5 when `tools/` changed) and merges the PR without asking. The local checkout then needs `git pull --no-rebase fork main`.
+4. The script takes the next free version number, waits for CI (2 minutes, 4-5 when code or `tools/` changed: then the game tests and generators run too) and merges the PR without asking. The local checkout then needs `git pull --no-rebase fork main`.
 
-**Several sessions at once** each have their own VM, so they never disturb each other's files; they meet in the PRs. The second session to finish finds `main` moved: in that session run `tools/cloud_finish.sh --sync`, rerun the full check, then `tools/cloud_finish.sh` again (it updates the same PR and merges it). Resolve conflicts yourself; ask the user only if there is no telling how. Regenerate `en_us.json` and other generated files instead of merging them by hand.
+**Several sessions at once** each have their own VM, so they never disturb each other's files; they meet in the PRs. The second session to finish finds `main` moved: `tools/cloud_finish.sh` then merges `main`, compiles, reruns the full check, pushes and waits for CI again by itself, until it is merged. It stops only on a real conflict or a red check. Resolve conflicts yourself; ask the user only if there is no telling how. Regenerate `en_us.json` and other generated files instead of merging them by hand.
 
 ## Checks and their cost (4 cores, 16 GB; measured 2026-12-22)
 

@@ -22,12 +22,18 @@ Local only: the last section (`main checkout`) is the main checkout's state: if 
 
 ## 2. Sync
 
-- **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, settles a conflict about the version number by itself). **Local:** `git merge main` in the worktree. Resolve conflicts yourself, here on the branch (ask the user only if you have no idea how); regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 3 must run again.
+- **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, settles a conflict about the version number by itself). **Local:** `git merge main` in the worktree. Resolve conflicts yourself, here on the branch (ask the user only if you have no idea how); regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 4 must run again.
 - **Version:** cloud: never touch `mod_version`; `tools/cloud_finish.sh` gives the next free number when it publishes, and the check stamp ignores that value. For a new minor or major version (or a number passed as the argument) commit it yourself: a number above `main`'s is kept. **Local:** set it to the next patch above the larger of `main`'s and the branch's, after the merge, committed with the work (`chore: bump to X (Y took ...)` when the planned number was taken).
 
-## 3. Verify and build (one Bash call, never two requests)
+## 3. Record (before the checks)
 
-Write step 4's guide, tag and plan edits first: the pass is stamped for the exact tree, so any later edit means a second full run.
+The check pass is stamped for the exact tree, so an edit after it means a second full run: write these first.
+
+- **Guide:** the system's guide in `guide/systems/` (new classes, numbers, recipes, what is NOT done, e.g. "no Ponder"); `guide/generated-files.md` for a new generator (what it is for, run order; `which_gen.py` knows the files by itself); then `python3 tools/gen_guide_toc.py`. Lang/JEI text that quotes a number must match the code (rule "Hand-copied numbers").
+- **Hand-listed tags:** a new metal, alloy or gem needs the advancement item tags updated (`ore_dusts`, `crystals`, ...); a new gated form/metal pair needs its `gated/` tag file.
+- **Plan** (`guide/plans/`, committed with the work, never in Claude's memory folder, which cloud sessions do not have): find the chat's line with `python3 tools/plan_section.py <plan> <N>`, Read only that range and mark it `DONE <date>` (no version: it has none yet; the merge commit names it) **on the numbered line itself** (that is what `plan_section.py` reads), plus the facts the guide does not hold (verified hooks, deviations, free parts). When the last chat of a plan is done: add the update to `guide/plans/finished-updates.md` and `git mv` the plan to `guide/plans/archive/`. The repo is public: no personal details or local paths.
+
+## 4. Verify and build (one Bash call, never two requests)
 
 ```bash
 python3 tools/token_audit.py record; python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; ls -l build/libs/createevenmorerecipes-*.jar
@@ -40,12 +46,6 @@ python3 tools/token_audit.py record; python3 tools/build_quiet.py build; python3
 - Assets, models, renderers, client code or client mixins touched: also `python3 tools/check_client.py --world changed` (cloud; after the call above, not beside it; only Java changed: `--world '<ids regex>'`; a new renderer or visual: add `--flywheel-off`). Look at the findings that name your blocks **and at the pictures** in `build/shots/` (Read them), and fix what looks wrong. They show blocks standing still in their default state: still say "not seen in game" for running machines, multiblocks, GUIs, JEI and Ponder.
 - Fix real errors in the code or the generator (never hand-edit generated files, never loosen a gate). Then rerun the whole step.
 
-## 4. Record
-
-- **Guide:** the system's guide in `guide/systems/` (new classes, numbers, recipes, what is NOT done, e.g. "no Ponder"); `guide/generated-files.md` for any new generator output; then `python3 tools/gen_guide_toc.py`. Lang/JEI text that quotes a number must match the code (rule "Hand-copied numbers").
-- **Hand-listed tags:** a new metal, alloy or gem needs the advancement item tags updated (`ore_dusts`, `crystals`, ...); a new gated form/metal pair needs its `gated/` tag file.
-- **Plan** (`guide/plans/`, committed with the work, never in Claude's memory folder, which cloud sessions do not have): find the chat's line with `python3 tools/plan_section.py <plan> <N>`, Read only that range and mark it `DONE <date>` (no version: it has none yet; the merge commit names it) **on the numbered line itself** (that is what `plan_section.py` reads), plus the facts the guide does not hold (verified hooks, deviations, free parts). When the last chat of a plan is done: add the update to `guide/plans/finished-updates.md` and `git mv` the plan to `guide/plans/archive/`. The repo is public: no personal details or local paths.
-
 ## 5. Commit and publish
 
 1. Stage by name (never `git add -A` blindly; no `run/`, `build/`, screenshots, `.claude/settings.local.json`). Local: `gradle.properties` is staged with the bump.
@@ -53,13 +53,13 @@ python3 tools/token_audit.py record; python3 tools/build_quiet.py build; python3
 
 ### 5A. Cloud: push, open the PR and merge it
 
-The stamp of step 3 is for exact code, so commit everything (guide and plan too) and make sure the full check ran on that code. Write the PR text to a file in the scratchpad (what changed, checks with results, what was NOT verified, then the attribution lines from the system reminder), and run this **with `run_in_background`** (CI takes 2-5 minutes; you are called back when it ends):
+The stamp of step 4 is for exact code, so commit everything (guide and plan too) and make sure the full check ran on that code. Write the PR text to a file in the scratchpad (what changed, checks with results, what was NOT verified, then the attribution lines from the system reminder), and run this **with `run_in_background` and `timeout: 7200000`** (CI takes 2-5 minutes, and each time another session merges first the script merges `main`, reruns the full check and waits for CI again, by itself; you are called back when it ends):
 
 ```bash
 tools/cloud_finish.sh "<system>: <features>" <body file>
 ```
 
-It refuses dirty or unchecked code, commits the next free version number, pushes the branch, creates the PR (title + version) or updates the one that is open, waits until every CI check has passed, and merges it into `main`. Exit codes: `0` merged; `4` uncommitted changes or on `main`; `5` `main` moved: `tools/cloud_finish.sh --sync`, full check, again; `8` no full `check_all` pass for this exact code: run `python3 tools/precommit.py --check`, fix, again; `9` conflict markers; `10` the version could not be raised; `7` push or PR failed: report it, never force-push; `11` GitHub refused the merge: fix the cause it prints (a conflict: `--sync` and resolve it) and run the script again; `12` CI failed or did not finish: the PR stays open; read the failed job's log (`gh api repos/{owner}/{repo}/actions/jobs/<id>/logs`), fix the cause, full check, commit, run the script again. Never merge past a red check.
+It refuses dirty or unchecked code, commits the next free version number, pushes the branch, creates the PR (title + version) or updates the one that is open, waits until every CI check has passed, and merges it into `main`. Exit codes: `0` merged; `4` uncommitted changes or on `main`; `5` `main` kept moving for 90 minutes: run it again; `6` merging `main` hit a real conflict: resolve it on the branch, commit, full check, again; `8` no full `check_all` pass for this exact code, or the build or check failed after merging `main` (the output says which; fix the cause): run `python3 tools/precommit.py --check`, fix, again; `9` conflict markers; `10` the version could not be raised; `7` push or PR failed: report it, never force-push; `11` GitHub refused the merge: fix the cause it prints (a conflict: `--sync` and resolve it) and run the script again; `12` CI failed or did not finish: the PR stays open; read the failed job's log (`gh api repos/{owner}/{repo}/actions/jobs/<id>/logs`), fix the cause, full check, commit, run the script again. Never merge past a red check.
 
 Do not ask the user before merging. Say in the report that the PR was merged, with the version and the `PLAYTEST:` line the script printed.
 

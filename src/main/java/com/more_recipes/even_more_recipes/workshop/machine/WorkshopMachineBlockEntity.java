@@ -4,7 +4,11 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -39,6 +43,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -102,6 +107,8 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "no_chance_boost"));
 
     // Assigned after super(): see the class comment.
+    private static final Map<RecipeManager, Map<RecipeType<?>, List<? extends RecipeHolder<?>>>> SORTED = new WeakHashMap<>();
+
     protected final boolean compressed;
     /** NONE, COMPRESSED, or SUPER for a block registered by {@link WorkshopMachines#registerSuper}. */
     protected final CompressionTier compressionTier;
@@ -636,8 +643,32 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
         return found;
     }
 
+    /**
+     * The recipes this machine looks through; it takes the first that matches. More ingredients come first, then the id: a recipe
+     * that needs {@code opal + 2 grit} is tried before one that needs {@code opal + grit}, whatever the load order. Sorted once per
+     * recipe type and recipe manager (a reload makes a new manager).
+     */
     protected List<RecipeHolder<R>> recipes() {
-        return level.getRecipeManager().getAllRecipesFor(recipeType());
+        RecipeManager manager = level.getRecipeManager();
+        RecipeType<R> type = recipeType();
+        // The client keeps one manager and swaps its recipes on /reload, so nothing is cached there.
+        if (level.isClientSide)
+            return mostSpecificFirst(manager.getAllRecipesFor(type));
+        synchronized (SORTED) {
+            @SuppressWarnings("unchecked")
+            List<RecipeHolder<R>> sorted = (List<RecipeHolder<R>>) (List<?>) SORTED
+                .computeIfAbsent(manager, m -> new HashMap<>())
+                .computeIfAbsent(type, t -> mostSpecificFirst(manager.getAllRecipesFor(type)));
+            return sorted;
+        }
+    }
+
+    private static <T extends ProcessingRecipe<SingleRecipeInput, ?>> List<RecipeHolder<T>> mostSpecificFirst(List<RecipeHolder<T>> recipes) {
+        List<RecipeHolder<T>> sorted = new ArrayList<>(recipes);
+        sorted.sort(Comparator
+            .comparingInt((RecipeHolder<T> holder) -> -(holder.value().getIngredients().size() + holder.value().getFluidIngredients().size()))
+            .thenComparing(holder -> holder.id().toString()));
+        return List.copyOf(sorted);
     }
 
     /** Completes as many runs as the inputs, the output room and {@link MachineLayout#maxRuns()} allow. */
