@@ -1,6 +1,6 @@
 # Adding Blocks Guide (NeoForge 1.21.1)
 
-**First: does a shortcut already make it?** Most blocks need none of the steps below.
+**First: does a shortcut already make it?** Most blocks need none of the steps below. `tools/check_templates.py` (in `check_all`) warns when a new file skips one.
 
 | You want | Do this |
 | :--- | :--- |
@@ -20,7 +20,10 @@
 | Facing pillar, row or custom-shape decor block | Look at `infrastructure/decor/classic/DecorShapes` and `fluids/plastics/ShapedDecorBlock` (one `VoxelShape`) first |
 | JEI info page | Lang key `createevenmorerecipes.info.item.<id>` only (`g.info(id, text)`); Compressed versions share it |
 | Food class with its own behaviour | `util/FoodSet`; Encased Fan processing type: `util/FanProcessingKit` |
-| The import block of any new class | Leave it out, run `python3 tools/fix_imports.py` |
+| Recipe type whose recipes only have limits | `WorkshopRecipeType.create(name, RecipeLimits.items(in, out).withFluids(in, out).withHeat())`: no recipe class, its recipes are `LimitedRecipe`s |
+| Moving parts, items or fluids drawn on a `MachineKit` machine | Extend `workshop/client/KitMachineRenderer`, set it with `MachineKitClient.renderer(TIERS, X::new)` |
+| Drawn textures (casing, plate, noise, item shapes, letter pictures) | `g.casing`, `g.plate`, `g.noise`, `g.item_shape`, `g.pixels`, ... (`tools/art.py`) |
+| New Java files | `python3 tools/java_new.py`: leave out package and imports; `--imports --changed` after edits |
 | Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
 | Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
 

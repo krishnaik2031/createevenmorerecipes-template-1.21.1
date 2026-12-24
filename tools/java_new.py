@@ -11,6 +11,7 @@ Usage (repo root):
     JAVA
     python3 tools/java_new.py --imports FILE|Class ...     add the missing imports to files already there (after edits)
     python3 tools/java_new.py --imports --changed          the same for every changed or new Java file
+    python3 tools/java_new.py --selftest [N]               accuracy: strips the imports of every Nth file in memory and compares
     python3 tools/java_new.py --add FILE|Class FQN ...     add these imports to one file
 
 An import is added when the other files of the mod nearly always (90%) import that name from one place. Everything else is reported
@@ -196,9 +197,41 @@ def changed():
     return [ROOT / l[3:] for l in out.splitlines() if l.endswith(".java") and (ROOT / l[3:]).is_file()]
 
 
+def selftest(step):
+    """Leaves each file out of the index, so it cannot learn a file's imports from that file."""
+    global jar_classes
+    jar_classes = lambda wanted: {}  # a name only the jars know is counted as "left"
+    index, right, wrong, left, extra = Index(), 0, Counter(), 0, Counter()
+    for path in sorted(SRC.rglob("*.java"))[::step]:
+        text = path.read_text(encoding="utf-8")
+        plain = {fqn for static, fqn in IMPORT.findall(text) if not static}
+        if any(fqn.endswith("*") for fqn in plain):
+            continue
+        used, _ = names(text)
+        real = {fqn for fqn in plain if simple(fqn) in used}
+        for fqn in plain:
+            index.imported[simple(fqn)] -= Counter({fqn: 1})
+        added, _ = index.resolve(path, IMPORT.sub(lambda m: m.group(0) if m.group(1) else "", text))
+        for fqn in plain:
+            index.imported[simple(fqn)][fqn] += 1
+        right += len(real & added)
+        by_name = {simple(fqn) for fqn in real}
+        wrong.update(f for f in added - real if simple(f) in by_name)
+        extra.update(f for f in added - real if simple(f) not in by_name)
+        left += len(real - added) - sum(simple(f) in by_name for f in added - real)
+    total = right + left + sum(wrong.values())
+    print("%d imports: %.2f%% right, %d wrong, %d reported instead of added, %d added needlessly"
+          % (total, 100.0 * right / max(total, 1), sum(wrong.values()), left, sum(extra.values())))
+    for kind, counter in (("wrong", wrong), ("needless", extra)):
+        for fqn, n in counter.most_common(5):
+            print("  %s x%d  %s" % (kind, n, fqn))
+
+
 def main(argv):
     if "-h" in argv or "--help" in argv:
         print(__doc__)
+    elif argv[:1] == ["--selftest"]:
+        selftest(int(argv[1]) if len(argv) > 1 else 1)
     elif argv[:1] == ["--add"] and len(argv) > 2:
         path, wanted = locate(argv[1]), argv[2:]
         if any("." not in fqn for fqn in wanted):

@@ -23,7 +23,8 @@ Machine  g.machine(id, name, elements, textures, compressed_textures, pattern, k
            the Java and the Supercompressed tier of a machine and its Compressed version: see its docstring.
 Info     g.info(id, text) -> dict for g.lang(): the item's JEI page (no Java needed)
 Art      g.box, g.write_model, g.child_model, g.create_texture, g.minecraft_texture, g.recolour, g.save_texture, g.save_png
-           (all from tools/workshop/workshop_common.py)
+           (all from tools/workshop/workshop_common.py), and g.shade, g.rect, g.pixels, g.noise, g.plate, g.item_shape, g.casing,
+           g.ribbed, g.MACHINE_SHAPES, g.ITEM_SHAPES, g.METALS (tools/art.py: its docstring says what each draws)
 """
 
 import contextlib
@@ -38,6 +39,7 @@ TOOLS = Path(__file__).resolve().parent
 sys.path[:0] = [str(TOOLS), str(TOOLS / "workshop")]
 import lang_add  # noqa: E402
 import tag_add  # noqa: E402
+from art import (ITEM_SHAPES, MACHINE_SHAPES, METALS, casing, item_shape, noise, pixels, plate, rect, ribbed, shade)  # noqa: E402,F401
 from workshop_common import (ASSETS, MOD, ROOT, box, child_model, create_texture, minecraft_texture, recolour,  # noqa: E402,F401
                              save_png, save_texture, write_model)
 
