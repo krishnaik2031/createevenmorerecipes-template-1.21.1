@@ -7,12 +7,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from gear_table import GEAR  # noqa: E402
-from tables_common import Owned, check_fluid, check_keys, fluid_id, g, names, one, said, title, write_text  # noqa: E402
+from tables_common import Owned, action_code, action_words, check_actions, check_fluid, check_keys, fluid_id, g, names, one, said, title, write_text  # noqa: E402
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/gear/GeneratedGear.java"
 TEX = "item/gear/"
 SLOTS = ("head", "chest", "legs", "feet")
-DOES = {"damage": 1, "heal": 1, "burn": 1, "push": 1, "douse": 0, "effect": 3}
 
 
 def check(e):
@@ -25,10 +24,7 @@ def check(e):
         sys.exit('%s: a tool has "changes", the other kinds have "does"' % uid)
     if kind == "throw" and "runs" in e:
         sys.exit("%s: a thrown item is used up, it has no \"runs\"" % uid)
-    does = [d if isinstance(d, tuple) else (d,) for d in e.get("does", ())]
-    for name, *args in does:
-        if DOES.get(name) != len(args):
-            sys.exit("%s: bad entry %r in \"does\" (tools/tables/gear_table.py)" % (uid, (name, *args)))
+    does = check_actions(uid, e.get("does", ()))
     runs = e.get("runs")
     if runs and (runs[0], len(runs)) not in (("uses", 2), ("fluid", 4)):
         sys.exit('%s: runs is ("uses", n) or ("fluid", id, tank, mB a use)' % uid)
@@ -62,12 +58,7 @@ def spec(e, kind, arg, does, runs):
         code += ".uses(%d)" % runs[1] if runs[0] == "uses" else '.fluid("%s", %d, %d)' % (fluid_id(runs[1]), runs[2], runs[3])
     if "cooldown" in e:
         code += ".cooldown(%d)" % e["cooldown"]
-    for name, *args in does:
-        if name == "effect":
-            args = ['"%s"' % args[0], str(args[1]), str(args[2] - 1)]
-        elif name in ("damage", "heal"):
-            args = ["%sf" % args[0]]
-        code += "\n                .does(GearAction.%s(%s))" % (name, ", ".join(map(str, args)))
+    code += action_code(does)
     for old, new in e.get("changes", ()):
         code += '\n                .changes("%s", "%s")' % (fluid_id(old), fluid_id(new))
     return '        GearKit.gear("%s", %s);\n' % (e["id"], code)
@@ -75,14 +66,7 @@ def spec(e, kind, arg, does, runs):
 
 def words(e, kind, arg, does, runs, known):
     """(when, what it does, what it runs on)."""
-    def one_of(name, *args):
-        if name == "effect":
-            what = known.get("effect.%s" % fluid_id(args[0]).replace(":", "."), title(args[0].split(":")[-1]))
-            return "gives %s%s for %d seconds" % (what, " " + "I" * args[2] if 1 < args[2] < 4 else "", args[1])
-        return {"damage": "deals %s damage", "heal": "heals %s health", "burn": "sets on fire for %s seconds", "push": "pushes away",
-                "douse": "puts out fires"}[name] % (tuple(args) if name in ("damage", "heal", "burn") else ())
-    acts = [one_of(*d) for d in does]
-    what = ", ".join(acts[:-1]) + " and " + acts[-1] if len(acts) > 1 else "".join(acts)
+    what = action_words(does, known)
     if kind == "tool":
         when, what = "Clicked on a block", "turns " + ", ".join("%s into %s" % (said(a, known), said(b, known)) for a, b in e["changes"])
     elif kind == "spray":

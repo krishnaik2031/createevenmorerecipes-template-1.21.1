@@ -8,6 +8,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 from generators_table import GENERATORS  # noqa: E402
 from machines_table import MACHINES  # noqa: E402
 from ponder_table import SCENES  # noqa: E402
+from scenes_table import SCENES as STEPS  # noqa: E402
 
 KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed", "second_fluid", "heat", "cold"}
 
@@ -41,6 +42,33 @@ def of_engine(e):
 
 def all_engines():
     return [of_engine(e) for e in GENERATORS if e.get("ponder", True)]
+
+
+ACTS = {"show": (1, 2), "hide": (1, 2), "text": (2, 3), "wait": (1, 1), "spin": (2, 2), "click": (2, 3), "set": (2, 2), "swap": (2, 3),
+        "tank": (2, 2), "drop": (2, 2), "signal": (1, 1)}
+
+
+def all_steps():
+    """The entries of scenes_table.py, checked."""
+    for e in STEPS:
+        uid = e.get("id")
+        if not {"id", "title", "for", "build", "steps"} <= set(e) or set(e) - {"id", "title", "for", "build", "steps", "size"}:
+            sys.exit("%s: a scene has id, title, for, build, steps and maybe size (tools/tables/scenes_table.py)" % uid)
+        size = e.setdefault("size", 5)
+        if not 3 <= size <= 9:
+            sys.exit("%s: size is 3 to 9" % uid)
+        for at in e["build"]:
+            if not (0 <= at[0] < size and 0 <= at[1] < 12 and 0 <= at[2] < size):
+                sys.exit("%s: %s is outside the plate" % (uid, at))
+        for kind, *args in e["steps"]:
+            if kind not in ACTS or not ACTS[kind][0] <= len(args) <= ACTS[kind][1]:
+                sys.exit("%s: bad step %r" % (uid, (kind, *args)))
+            if kind in ("click", "set", "swap", "tank") and args[0] not in e["build"]:
+                sys.exit("%s: %r works on %s, where nothing is built" % (uid, kind, args[0]))
+    ids = [e["id"] for e in STEPS] + [s["id"] for s in SCENES] + [m["id"] for m in MACHINES] + [e["id"] for e in GENERATORS]
+    if len(set(ids)) != len(ids):
+        sys.exit("two Ponder scenes with one id: %s" % sorted({i for i in ids if ids.count(i) > 1}))
+    return STEPS
 
 
 def all_scenes():

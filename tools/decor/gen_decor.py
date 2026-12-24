@@ -8,16 +8,24 @@ walls), the lang name, a recoloured texture if asked for, and the registration i
 included). Deleting or renaming a line removes what it wrote (tracked in tools/decor/manifest.json).
 
 A line is (id, shape, source, texture, name[, options]):
-  shape    cube | pillar | stairs | slab | wall
+  shape    cube | pillar | stairs | slab | wall | fence | bars, or "set": the cube with its _slab, _stairs and _wall from one line
+           a stock shape of shapes.py: catwalk railing pipe flanged_pipe chimney chimney_cap drainpipe gutter lamp wall_lamp
+           porthole barrels cylinders plinth statue table; or "boxes" with the options "boxes" and "turns" (format in shapes.py)
   source   the stonecutter input: "minecraft:andesite", "create:..." or one of our block ids
   texture  "namespace:block/x" reuses a texture; "namespace:block/x@#rrggbb" writes a recoloured copy of a vanilla or
-           Create one to textures/block/decor/. A pillar takes "side|end", each written either way.
+           Create one to textures/block/decor/. A pillar takes "side|end", a stock shape
+           "main|second" (lamp: "light|metal", porthole: "frame|glass"), each written either way.
   options  {"like": "OAK_PLANKS", "tool": "axe"}: the vanilla Blocks constant whose properties are copied (default
            ANDESITE) and the mineable tag (default pickaxe)
+           {"craft": (pattern, key[, count])}: a crafting recipe instead of stonecutting (`source` is then None)
+           {"light": 15}, {"smoke": True} (smokes with air above), {"render": "cutout" | "translucent"} for see-through textures:
+           these three for stock shapes and "boxes" only (bars are cutout by themselves)
 
 Example:
   ("slate_column", "pillar", "minecraft:andesite",
    "minecraft:block/quartz_pillar@#6b7280|minecraft:block/quartz_pillar_top@#6b7280", "Slate Column"),
+  ("slate_tile", "set", "minecraft:andesite", "minecraft:block/stone@#6b7280", "Slate Tile"),
+  ("steel_railing", "railing", "steel_plating", "minecraft:block/iron_block@#80868f|minecraft:block/iron_block@#c8a03c", "Steel Railing"),
   ("slate_column_slab", "slab", "slate_column", "createevenmorerecipes:block/decor/slate_column_end", "Slate Column Slab"),
 """
 
@@ -26,10 +34,13 @@ import sys
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(TOOLS), str(TOOLS / "fluids"), str(TOOLS / "workshop")]
+sys.path[:0] = [str(TOOLS), str(TOOLS / "fluids"), str(TOOLS / "workshop"), str(TOOLS / "tables"),
+                str(TOOLS / "decor")]
 import lang_add  # noqa: E402
 import tag_add  # noqa: E402
 import workshop_common as wc  # noqa: E402
+from shapes import SHAPES as BOXES  # noqa: E402
+from tables_common import g, one  # noqa: E402
 from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, write_json  # noqa: E402
 
 BLOCKS = [
@@ -90,8 +101,10 @@ BLOCKS = [
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
-          "wall": "WallBlock::new"}
-PLURAL = {"stairs": "stairs", "slab": "slabs", "wall": "walls"}
+          "wall": "WallBlock::new", "fence": "FenceBlock::new", "bars": "IronBarsBlock::new"}
+PLURAL = {"stairs": "stairs", "slab": "slabs", "wall": "walls", "fence": "fences"}
+SET = (("slab", "Slab"), ("stairs", "Stairs"), ("wall", "Wall"))
+OPTIONS = {"like", "tool", "craft", "light", "smoke", "render", "boxes", "turns"}
 MANIFEST = Path(__file__).resolve().parent / "manifest.json"
 JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/decor/GeneratedDecor.java"
 
@@ -130,7 +143,41 @@ def vanilla_state(shape, replacements):
     return json.loads(text)
 
 
-def block(bid, shape, source, tex, files):
+def vanilla_joined(name, ref):
+    """The blockstate of a vanilla block that joins its neighbours, with our models."""
+    text = wc.open_zip(wc.CLIENT_JAR).read("assets/minecraft/blockstates/%s.json" % name).decode()
+    return json.loads(text.replace('"minecraft:block/%s' % name, '"' + ref))
+
+
+def boxed(shape, opts):
+    """(turns, boxes) of a stock shape or of a line's own boxes."""
+    if shape != "boxes":
+        return BOXES[shape]
+    return opts.get("turns", "none"), opts["boxes"]
+
+
+def lines():
+    """BLOCKS with each "set" written out."""
+    for bid, shape, source, tex, name, *rest in BLOCKS:
+        opts = rest[0] if rest else {}
+        if set(opts) - OPTIONS:
+            sys.exit("%s: unknown options %s" % (bid, sorted(set(opts) - OPTIONS)))
+        if shape not in SHAPES and shape not in BOXES and shape not in ("set", "boxes"):
+            sys.exit("%s: unknown shape %r" % (bid, shape))
+        if shape == "boxes" and (not opts.get("boxes") or opts.get("turns", "none") not in ("none", "facing", "axis")):
+            sys.exit('%s: "boxes" needs the options "boxes" and "turns" (tools/decor/shapes.py)' % bid)
+        if set(opts) & {"light", "smoke", "render"} and (shape in SHAPES or shape == "set"):
+            sys.exit("%s: light, smoke and render are for stock shapes and boxes" % bid)
+        if (source is None) != ("craft" in opts):
+            sys.exit('%s: give a stonecutting source, or None and "craft"' % bid)
+        yield bid, "cube" if shape == "set" else shape, source, tex, name, opts
+        if shape == "set":
+            own = "%s:block/decor/%s" % (MOD, bid) if "@" in tex else tex
+            for part, word in SET:
+                yield "%s_%s" % (bid, part), part, bid, own, "%s %s" % (name, word), {k: v for k, v in opts.items() if k != "craft"}
+
+
+def block(bid, shape, source, tex, files, opts):
     """Writes one block's asset and data files, appending each path to `files`."""
     ref = "%s:block/%s" % (MOD, bid)
 
@@ -138,12 +185,22 @@ def block(bid, shape, source, tex, files):
         write_json(path, obj)
         files.append(path)
 
-    def model(suffix, parent, textures):
-        put(ASSETS / ("models/block/%s%s.json" % (bid, suffix)), {"parent": "minecraft:block/" + parent, "textures": textures})
+    def model(suffix, parent, textures, **more):
+        put(ASSETS / ("models/block/%s%s.json" % (bid, suffix)), {"parent": "minecraft:block/" + parent, "textures": textures, **more})
 
     state = None
     item = ref
-    if shape == "pillar":
+    if shape not in SHAPES:
+        turns, boxes = boxed(shape, opts)
+        used = [texture(t, bid, "" if not n else "_%d" % n, files) for n, t in enumerate(tex.split("|"))]
+        more = {"render_type": "minecraft:" + opts["render"]} if "render" in opts else {}
+        model("", "block", {"particle": used[0], **{str(n): t for n, t in enumerate(used)}},
+              elements=[g.box(a, b, "#%d" % min(n, len(used) - 1)) for a, b, n in boxes], **more)
+        state = {"variants": {"none": {"": {"model": ref}},
+                              "facing": {"facing=" + side: {"model": ref, **({"y": y} if y else {})}
+                                         for side, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))},
+                              "axis": {"axis=x": {"model": ref, "x": 90, "y": 90}, "axis=y": {"model": ref}, "axis=z": {"model": ref, "x": 90}}}[turns]}
+    elif shape == "pillar":
         side, end = (texture(t, bid, s, files) for t, s in zip(tex.split("|"), ("_side", "_end")))
         model("", "cube_column", {"end": end, "side": side})
         model("_horizontal", "cube_column_horizontal", {"end": end, "side": side})
@@ -171,18 +228,41 @@ def block(bid, shape, source, tex, files):
                 model(suffix, parent, {"wall": tex})
             state = vanilla_state("wall", [("stone_brick_wall", ref)])
             item = ref + "_inventory"
+        elif shape == "fence":
+            for suffix, parent in (("_post", "fence_post"), ("_side", "fence_side"), ("_inventory", "fence_inventory")):
+                model(suffix, parent, {"texture": tex})
+            state = vanilla_joined("oak_fence", ref)
+            item = ref + "_inventory"
+        elif shape == "bars":
+            for part in ("post", "post_ends", "cap", "cap_alt", "side", "side_alt"):
+                model("_" + part, "iron_bars_" + part, {"particle": tex, "bars": tex, "edge": tex}, render_type="minecraft:cutout")
+            state = vanilla_joined("iron_bars", ref)
     put(ASSETS / ("blockstates/%s.json" % bid), state)
 
-    item_model(bid, item)
+    if shape == "bars":
+        write_json(ASSETS / ("models/item/%s.json" % bid), {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
+    else:
+        item_model(bid, item)
     loot(bid, "slab" if shape == "slab" else "self")
-    recipe = DATA / ("recipe/stonecutting/decor/%s.json" % bid)
-    cutting(recipe, source, bid, 2 if shape == "slab" else 1)
+    if "craft" in opts:
+        pattern, keys, *count = opts["craft"]
+        recipe = DATA / ("recipe/crafting/decor/%s.json" % bid)
+        g.shaped("crafting/decor/" + bid, pattern, {k: one(v) for k, v in keys.items()}, bid, *count)
+    else:
+        recipe = DATA / ("recipe/stonecutting/decor/%s.json" % bid)
+        cutting(recipe, source, bid, 2 if shape == "slab" else 1)
     files += [ASSETS / ("models/item/%s.json" % bid), DATA / ("loot_table/blocks/%s.json" % bid), recipe]
 
 
 def java(specs):
     lines = []
-    for bid, shape, like in specs:
+    for bid, shape, like, opts in specs:
+        if shape not in SHAPES:
+            turns, boxes = boxed(shape, opts)
+            lines.append('        shaped("%s", BoxDecorBlock%s::new, Blocks.%s, %d, %s%s);' % (
+                bid, {"none": "", "facing": ".Facing", "axis": ".Pillar"}[turns], like, opts.get("light", 0), str(bool(opts.get("smoke"))).lower(),
+                "".join(",\n            new double[] {%s}" % ", ".join("%g" % v for v in (*a, *b)) for a, b, _ in boxes)))
+            continue
         factory = SHAPES[shape] or "p -> new StairBlock(Blocks.%s.defaultBlockState(), p)" % like
         lines.append('        add("%s", %s, Blocks.%s);' % (bid, factory, like))
     return """package com.more_recipes.even_more_recipes.decor;
@@ -197,6 +277,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -220,6 +302,16 @@ public final class GeneratedDecor {
             CreateEvenMoreRecipes.BLOCKS.registerBlock(id, factory, BlockBehaviour.Properties.ofFullCopy(like))));
     }
 
+    private interface Shaped {
+        Block create(BlockBehaviour.Properties properties, boolean smokes, double[]... boxes);
+    }
+
+    private static void shaped(String id, Shaped factory, Block like, int light, boolean smokes, double[]... boxes) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(like).noOcclusion();
+        ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
+            p -> factory.create(p, smokes, boxes), light > 0 ? properties.lightLevel(state -> light) : properties)));
+    }
+
     /** Loading the class registers everything above. */
     public static void init() {}
 
@@ -233,20 +325,17 @@ public final class GeneratedDecor {
 def main():
     old = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     new, names, specs = {}, {}, []
-    for bid, shape, source, tex, name, *rest in BLOCKS:
-        opts = rest[0] if rest else {}
+    for bid, shape, source, tex, name, opts in lines():
         like, tool = opts.get("like", "ANDESITE"), opts.get("tool", "pickaxe")
-        if shape not in SHAPES:
-            sys.exit("%s: unknown shape %r" % (bid, shape))
         if bid in new:
             sys.exit("%s is listed twice" % bid)
         if bid not in old and (ASSETS / ("blockstates/%s.json" % bid)).exists():
             sys.exit("%s is already a block of the mod; pick another id" % bid)
         files = []
-        block(bid, shape, source, tex, files)
+        block(bid, shape, source, tex, files, opts)
         new[bid] = {"shape": shape, "tool": tool, "files": [str(f.relative_to(ROOT)) for f in files]}
         names["block.%s.%s" % (MOD, bid)] = name
-        specs.append((bid, shape, like))
+        specs.append((bid, shape, like, opts))
 
     # Whatever an earlier run wrote and this one did not
     kept = {f for entry in new.values() for f in entry["files"]}

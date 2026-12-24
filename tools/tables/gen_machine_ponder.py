@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 from tables_common import g, names, parse
-from ponder_scenes import all_engines, all_scenes
+from ponder_scenes import all_engines, all_scenes, all_steps
 
 JAVA = g.JAVA / "workshop/ponder/scenes/GeneratedMachineScenes.java"
 
@@ -207,8 +207,60 @@ def engine_scene(e):
     return out + "        scene.markAsFinished();\n    }\n"
 
 
-def java(scenes, engines):
-    if not scenes and not engines:
+COLOURS = {"red": "RED", "green": "GREEN", "blue": "BLUE", "fast": "FAST", "input": "INPUT", "output": "OUTPUT"}
+
+
+def steps_scene(e):
+    """A scene of scenes_table.py, step by step."""
+    def pos(at):
+        return "util.grid().at(%d, %d, %d)" % tuple(at)
+
+    def where(at):
+        return "util.select().fromTo(%d, %d, %d, %d, %d, %d)" % (*at[0], *at[1]) if isinstance(at[0], tuple) else "util.select().position(%d, %d, %d)" % tuple(at)
+
+    def middle(at):
+        return "util.vector().centerOf(%s)" % pos(at)
+
+    out = """    public static void %s(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("%s", %s);
+        scene.configureBasePlate(0, 0, %d);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+""" % (camel(e["id"]), e["id"], q(e["title"]), e["size"])
+    for kind, *a in e["steps"]:
+        if kind in ("show", "hide"):
+            side = a[1].upper() if len(a) > 1 else "DOWN" if kind == "show" else "UP"
+            out += "        scene.world().%sSection(%s, Direction.%s);\n        scene.idle(%d);\n" % (kind, where(a[0]), side, 10 if kind == "show" else 15)
+        elif kind == "text":
+            out += text(middle(a[0]), a[1], colour=COLOURS[a[2]] if len(a) > 2 else None)
+        elif kind == "wait":
+            out += "        scene.idle(%d);\n" % a[0]
+        elif kind == "spin":
+            out += "        scene.world().setKineticSpeed(%s, %d);\n" % (where(a[0]), a[1])
+        elif kind == "click":
+            out += "        scene.overlay().showControls(util.vector().topOf(%s), Pointing.DOWN, 40).%sClick().withItem(%s);\n        scene.idle(50);\n" % (
+                pos(a[0]), a[2] if len(a) > 2 else "right", stack(a[1]))
+        elif kind in ("set", "swap"):
+            props = a[1] if kind == "set" else a[2] if len(a) > 2 else {}
+            if kind == "swap":
+                out += "        scene.world().setBlock(%s, block(\"%s\").defaultBlockState(), true);\n" % (pos(a[0]), g.ref(a[1]))
+            for name, value in props.items():
+                out += '        WorkshopSceneKit.set(scene, %s, "%s", "%s");\n' % (pos(a[0]), name, str(value).lower())
+            out += "        scene.idle(5);\n"
+        elif kind == "tank":
+            out += "        WorkshopSceneKit.tank(scene, %s, %s);\n" % (pos(a[0]), fluid(a[1]))
+        elif kind == "drop":
+            out += "        scene.world().createItemEntity(util.vector().centerOf(%d, %d, %d), util.vector().of(0, 0, 0), %s);\n        scene.idle(20);\n" % (
+                a[0][0], a[0][1] + 2, a[0][2], stack(a[1]))
+        elif kind == "signal":
+            first = a[0][0] if isinstance(a[0][0], tuple) else a[0]
+            out += "        scene.world().toggleRedstonePower(%s);\n        scene.effects().indicateRedstone(%s);\n        scene.idle(5);\n" % (where(a[0]), pos(first))
+    return out + "        scene.markAsFinished();\n    }\n"
+
+
+def java(scenes, engines, steps):
+    if not scenes and not engines and not steps:
         return """package com.more_recipes.even_more_recipes.workshop.ponder.scenes;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -238,7 +290,14 @@ public final class GeneratedMachineScenes {
         ids += mine
         boards.append("        helper.forComponents(%s)\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, "
                       "AllCreatePonderTags.KINETIC_SOURCES, tag);" % (", ".join('id("%s")' % i for i in mine), e["id"], camel(e["id"])))
-    methods = "\n".join([scene(s, blocks) for s in scenes] + [engine_scene(e) for e in engines])
+    for e in steps:
+        for i in e["for"]:
+            if not {"block.%s.%s" % (g.MOD, i), "item.%s.%s" % (g.MOD, i)} & set(blocks):
+                sys.exit("%s: no such block or item %s" % (e["id"], i))
+        ids += [i for i in e["for"] if i not in ids]
+        boards.append("        helper.forComponents(%s)\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, tag);"
+                      % (", ".join('id("%s")' % i for i in e["for"]), e["id"], camel(e["id"])))
+    methods = "\n".join([scene(s, blocks) for s in scenes] + [engine_scene(e) for e in engines] + [steps_scene(e) for e in steps])
     helpers = ""
     if "item(" in methods:
         helpers += """
@@ -306,13 +365,14 @@ public final class GeneratedMachineScenes {
 def main():
     scenes = all_scenes()
     engines = all_engines()
-    source = java(scenes, engines)
+    steps = all_steps()
+    source = java(scenes, engines, steps)
     before = JAVA.read_text(encoding="utf-8") if JAVA.exists() else None
     if source != before:
         JAVA.write_text(source, encoding="utf-8")
         for script in ("gen_ponder_structures.py", "gen_ponder_lang.py"):
             subprocess.run([sys.executable, str(g.TOOLS / script)], check=True)
-    print("%d machine scenes, %d engine scenes" % (len(scenes), len(engines)))
+    print("%d machine scenes, %d engine scenes, %d step scenes" % (len(scenes), len(engines), len(steps)))
 
 
 if __name__ == "__main__":

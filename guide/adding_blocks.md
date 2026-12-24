@@ -4,7 +4,7 @@
 
 | You want | Do this |
 | :--- | :--- |
-| Plain decor (cube, pillar, stairs, slab, wall) | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it |
+| Decor: cube, pillar, stairs, slab, wall (all from one `"set"` line), fence, bars, or a stock shape (catwalk, railing, pipe, chimney, drainpipe, gutter, lamp, porthole, barrels, cylinders, plinth, statue, table) or your own boxes | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it; stock shapes live in `tools/decor/shapes.py` |
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
 | Plain item or part | One line in `ITEMS` in `tools/tables/items_table.py`, run `tools/tables/gen_items.py` |
 | Processing machine with its own recipe type, plus its Compressed and Supercompressed versions, JEI and Ponder | One entry in `MACHINES` in `tools/tables/machines_table.py`, run `tools/tables/gen_machines.py` |
@@ -18,6 +18,10 @@
 | Redstone device that reads a block or its surroundings | One entry in `SENSORS` in `tools/tables/sensors_table.py`, run `tools/tables/gen_sensors.py` |
 | Inline pipe device: meter, valve, limiter, dosing pump, one-fluid filter, converter, heater | One entry in `DEVICES` in `tools/tables/pipe_devices_table.py`, run `tools/tables/gen_pipe_devices.py` |
 | Two ends joined by a line: hose, buried pipe, item tube, signal cable | One entry in `LINKS` in `tools/tables/links_table.py`, run `tools/tables/gen_links.py` |
+| Trap, jet, fan, sprayer, healing post: works on what is in front of it or round it | One entry in `DEVICES` in `tools/tables/area_devices_table.py`, run `tools/tables/gen_area_devices.py` |
+| Crate, cabinet, museum case, rack or plinth: keeps items and may show them | One entry in `STORAGE` in `tools/tables/storage_table.py`, run `tools/tables/gen_storage.py` |
+| Advancement (own, place, effect; also a new tab) | One line in `ADVANCEMENTS` in `tools/tables/advancements_table.py`, run `tools/tables/gen_advancements.py` |
+| Ponder scene of anything else, step by step | One entry in `SCENES` in `tools/tables/scenes_table.py`, run `tools/tables/gen_machine_ponder.py` |
 | Stackable framework multiblock (Industry III): Controller, body and special segments in all six tiers | One entry in `FRAMES` in `tools/tables/frames_table.py`, run `tools/tables/gen_frames.py` |
 | Tool that changes blocks, sprayer, throwable, worn gear with effects | One entry in `GEAR` in `tools/tables/gear_table.py`, run `tools/tables/gen_gear.py` |
 | Display Link source | `DisplayKit.source(id, X.class, DisplayKit.mode(...))` (`util/DisplayKit`) and `.display(SOURCE)` on the `BlockKit` chain; table machines and engines have one |
@@ -26,7 +30,6 @@
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
 | Any other block with a block entity | One `BlockKit.block(...).entity(...)` chain (`util/BlockKit`): stress, item / fluid access and creative tab included |
 | Block whose front faces the player | Extend `util/HorizontalFacingBlock` (combines with `IBE`) |
-| Facing pillar, row or custom-shape decor block | Look at `infrastructure/decor/classic/DecorShapes` and `fluids/plastics/ShapedDecorBlock` (one `VoxelShape`) first |
 | JEI info page | Lang key `createevenmorerecipes.info.item.<id>` only (`g.info(id, text)`); Compressed versions share it |
 | Food class with its own behaviour | `util/FoodSet`; Encased Fan processing type: `util/FanProcessingKit` |
 | Recipe type whose recipes only have limits | `WorkshopRecipeType.create(name, RecipeLimits.items(in, out).withFluids(in, out).withHeat())`: no recipe class, its recipes are `LimitedRecipe`s |

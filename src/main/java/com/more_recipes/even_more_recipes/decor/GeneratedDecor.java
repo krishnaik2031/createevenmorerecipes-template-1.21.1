@@ -10,6 +10,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -84,6 +86,16 @@ public final class GeneratedDecor {
     private static void add(String id, Function<BlockBehaviour.Properties, Block> factory, Block like) {
         ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(
             CreateEvenMoreRecipes.BLOCKS.registerBlock(id, factory, BlockBehaviour.Properties.ofFullCopy(like))));
+    }
+
+    private interface Shaped {
+        Block create(BlockBehaviour.Properties properties, boolean smokes, double[]... boxes);
+    }
+
+    private static void shaped(String id, Shaped factory, Block like, int light, boolean smokes, double[]... boxes) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(like).noOcclusion();
+        ITEMS.add(CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CreateEvenMoreRecipes.BLOCKS.registerBlock(id,
+            p -> factory.create(p, smokes, boxes), light > 0 ? properties.lightLevel(state -> light) : properties)));
     }
 
     /** Loading the class registers everything above. */

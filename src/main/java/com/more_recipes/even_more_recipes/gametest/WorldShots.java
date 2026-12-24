@@ -41,6 +41,10 @@ import java.util.ArrayList;
 import java.util.List;
 import com.more_recipes.even_more_recipes.linkkit.LinkEndBlock;
 import com.more_recipes.even_more_recipes.linkkit.LinkEndBlockEntity;
+import com.more_recipes.even_more_recipes.storagekit.StorageBlockEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * Pictures of blocks in a real world, for {@code python3 tools/check_client.py --world}: opens a new flat world, places the listed
@@ -253,6 +257,10 @@ public final class WorldShots {
         }
         for (int i = 0; i < blocks.size(); i++)
             level.setBlock(spot(i), blocks.get(i).defaultBlockState(), Block.UPDATE_ALL);
+        for (int i = 0; i < blocks.size(); i++) // something to show in every storage block
+            if (level.getBlockEntity(spot(i)) instanceof StorageBlockEntity store)
+                for (Item item : List.of(Items.EMERALD, Items.IRON_PICKAXE, Items.OAK_PLANKS, Items.BOOK, Items.CLOCK, Items.BIRCH_PLANKS))
+                    ItemHandlerHelper.insertItem(store.handler(), new ItemStack(item, store.spec().limit()), false);
         for (int i = 0; i < blocks.size(); i++) // a second end for each link, so that its line shows
             if (blocks.get(i) instanceof LinkEndBlock) {
                 BlockPos up = spot(i).offset(-2, 2, 0);
