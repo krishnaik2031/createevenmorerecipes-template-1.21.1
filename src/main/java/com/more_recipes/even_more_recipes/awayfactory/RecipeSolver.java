@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.awayfactory;
 
+import com.simibubi.create.AllTags;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -72,7 +74,7 @@ public final class RecipeSolver {
      * @param costs      input items per whole measurement
      * @param speedLimit 1, or less if the machines could not have run that fast
      */
-    public record Plan(Set<Item> paid, Map<Item, Double> costs, double speedLimit) {}
+    public record Plan(Set<Object> paid, Map<Object, Double> costs, double speedLimit, boolean noFuel) {}
 
     private static @Nullable RecipeManager indexedFor;
     private static final Map<RecipeType<?>, List<Entry>> INDEX = new HashMap<>();
@@ -84,9 +86,9 @@ public final class RecipeSolver {
         measured.inputs.forEach((item, count) -> ways.put(item, Way.source(item, 1.0 / count)));
         ways.put(Fluids.WATER, Way.source(Fluids.WATER, 0)); // endless in the world
         extendAll(ways, entries, DEPTH);
-        Map<Item, Long> outputs = measured.outputTotals();
+        Map<Object, Long> outputs = measured.outputTotals();
         List<Way> wanted = new ArrayList<>();
-        for (Item item : outputs.keySet())
+        for (Object item : outputs.keySet())
             if (ways.containsKey(item))
                 wanted.add(ways.get(item));
         // only recipes everything of which can be had here may turn by-products into outputs
@@ -94,21 +96,21 @@ public final class RecipeSolver {
             need -> need.options.stream().anyMatch(ways::containsKey))).toList();
 
         // which output is worked out first decides how well by-products are used: the cheapest of a few orders counts
-        Comparator<Way> byPrice = Comparator.comparingDouble((Way way) -> way.cost * outputs.get((Item) way.key));
+        Comparator<Way> byPrice = Comparator.comparingDouble((Way way) -> way.cost * outputs.get(way.key));
         Explosion total = null;
-        Set<Item> paid = Set.of();
+        Set<Object> paid = Set.of();
         Comparator<Way> longest = Comparator.comparingInt(way -> -way.round);
         List<Comparator<Way>> orders = wanted.size() < 2 ? List.of(byPrice)
             : List.of(Comparator.comparingDouble(Way::yield).thenComparing(longest), longest.thenComparing(byPrice), byPrice);
         for (Comparator<Way> order : orders) {
             Explosion next = new Explosion();
-            Set<Item> done = new HashSet<>();
+            Set<Object> done = new HashSet<>();
             for (Way way : wanted.stream().sorted(order).toList()) {
-                Explosion with = next.with(way, outputs.get((Item) way.key), usable);
+                Explosion with = next.with(way, outputs.get(way.key), usable);
                 if (with == null)
                     continue;
                 next = with;
-                done.add((Item) way.key);
+                done.add(way.key);
             }
             if (total == null || done.size() > paid.size()
                 || done.size() == paid.size() && next.price(measured.inputs) < total.price(measured.inputs)) {
@@ -116,11 +118,11 @@ public final class RecipeSolver {
                 paid = done;
             }
         }
-        Map<Item, Double> costs = new HashMap<>();
+        Map<Object, Double> costs = new HashMap<>();
         measured.inputs.forEach((item, count) -> costs.put(item, (double) count));
         total.taken.forEach((key, count) -> {
-            if (key instanceof Item item)
-                costs.merge(item, count, Math::max);
+            if (measured.inputs.containsKey(key))
+                costs.merge(key, count, Math::max);
         });
 
         Map<RecipeType<?>, Double> busy = new HashMap<>();
@@ -129,7 +131,40 @@ public final class RecipeSolver {
                 busy.merge(step.type, runs * step.runs / machines.rate(step.type, step.recipe), Double::sum);
         });
         double busiest = busy.values().stream().mapToDouble(Double::doubleValue).max().orElse(0);
-        return new Plan(paid, costs, busiest <= measured.ticks ? 1 : measured.ticks / busiest);
+        boolean heated = total.runs.keySet().stream().flatMap(entry -> entry.steps.stream()).anyMatch(
+            step -> step.recipe instanceof ProcessingRecipe<?, ?> processing && processing.getRequiredHeat() != HeatCondition.NONE);
+        boolean noFuel = heated && machines.burners() > 0 && !chargeFuel(costs, total.taken, machines.burners() * measured.ticks);
+        return new Plan(paid, costs, busiest <= measured.ticks ? 1 : measured.ticks / busiest, noFuel);
+    }
+
+    /**
+     * A burner can be filled before measuring, so fuel is charged for every burner and the whole measurement: more of the fuel the
+     * factory was seen to take. A measured fluid that no recipe uses counts as liquid fuel. False if no fuel was seen at all.
+     */
+    private static boolean chargeFuel(Map<Object, Double> costs, Map<Object, Double> used, long burnTicks) {
+        Item best = null;
+        double seen = 0;
+        boolean liquid = false;
+        for (Map.Entry<Object, Double> cost : costs.entrySet()) {
+            if (used.containsKey(cost.getKey()))
+                continue;
+            if (cost.getKey() instanceof Item item) {
+                int burn = burnTime(item);
+                seen += burn * cost.getValue();
+                if (burn > 0 && (best == null || burn > burnTime(best)))
+                    best = item;
+            } else {
+                liquid = true;
+            }
+        }
+        if (best != null && seen < burnTicks)
+            costs.merge(best, (burnTicks - seen) / burnTime(best), Double::sum);
+        return best != null || liquid;
+    }
+
+    private static int burnTime(Item item) {
+        ItemStack stack = new ItemStack(item);
+        return stack.is(AllTags.AllItemTags.BLAZE_BURNER_FUEL_SPECIAL.tag) ? 3200 : stack.getBurnTime(null);
     }
 
     /** Works outwards from what is there, one recipe further each round, keeping the cheapest way to everything reached. */
@@ -190,11 +225,11 @@ public final class RecipeSolver {
         }
 
         /** What the inputs taken are worth, each item weighed as in the search for the cheapest way. */
-        double price(Map<Item, Long> inputs) {
+        double price(Map<Object, Long> inputs) {
             double sum = 0;
             for (Map.Entry<Object, Double> each : taken.entrySet())
-                if (each.getKey() instanceof Item item)
-                    sum += each.getValue() / inputs.get(item);
+                if (inputs.containsKey(each.getKey()))
+                    sum += each.getValue() / inputs.get(each.getKey());
             return sum;
         }
 

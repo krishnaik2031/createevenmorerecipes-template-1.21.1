@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.awayfactory;
 
+import net.minecraft.tags.ItemTags;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -30,6 +35,27 @@ public final class DockStorage {
     public static final TagKey<Block> DOCKABLE = BlockTags.create(
         ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "dockable_storage"));
 
+    public static final TagKey<Item> RENEWABLES = ItemTags.create(
+        ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "away_renewables"));
+
+    /** A fluid tank of Create's or ours; never the creative one. */
+    @Nullable
+    public static IFluidHandler tank(Level level, BlockPos storage, Direction side) {
+        if (!(level.getBlockEntity(storage) instanceof FluidTankBlockEntity tank) || tank instanceof CreativeFluidTankBlockEntity)
+            return null;
+        return level.getCapability(Capabilities.FluidHandler.BLOCK, storage, side);
+    }
+
+    public static Map<Object, Long> count(IFluidHandler handler) {
+        Map<Object, Long> found = new HashMap<>();
+        for (int i = 0; i < handler.getTanks(); i++) {
+            FluidStack fluid = handler.getFluidInTank(i);
+            if (!fluid.isEmpty() && fluid.isComponentsPatchEmpty())
+                found.merge(fluid.getFluid(), (long) fluid.getAmount(), Long::sum);
+        }
+        return found;
+    }
+
     @Nullable
     public static IItemHandler handler(Level level, BlockPos storage, Direction side) {
         if (!level.getBlockState(storage).is(DOCKABLE))
@@ -44,6 +70,14 @@ public final class DockStorage {
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
             blocks.add(pos.relative(ChestBlock.getConnectedDirection(state)));
+        } else if (level.getBlockEntity(pos) instanceof FluidTankBlockEntity part) {
+            FluidTankBlockEntity tank = part.getControllerBE();
+            if (tank != null) {
+                BlockPos from = tank.getBlockPos();
+                int width = tank.getWidth() - 1;
+                for (BlockPos each : BlockPos.betweenClosed(from, from.offset(width, tank.getHeight() - 1, width)))
+                    blocks.add(each.immutable());
+            }
         } else if (level.getBlockEntity(pos) instanceof ItemVaultBlockEntity part) {
             ItemVaultBlockEntity vault = part.getControllerBE();
             if (vault != null) {
@@ -76,8 +110,8 @@ public final class DockStorage {
     }
 
     /** Plain stacks per item. A stack with data of its own (a name, enchantments, a package) is never counted, taken or paid. */
-    public static Map<Item, Long> count(IItemHandler handler) {
-        Map<Item, Long> counts = new HashMap<>();
+    public static Map<Object, Long> count(IItemHandler handler) {
+        Map<Object, Long> counts = new HashMap<>();
         for (int slot = 0; slot < handler.getSlots(); slot++) {
             ItemStack stack = handler.getStackInSlot(slot);
             if (!stack.isEmpty() && stack.isComponentsPatchEmpty())

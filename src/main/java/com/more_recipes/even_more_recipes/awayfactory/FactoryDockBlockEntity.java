@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.awayfactory;
 
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -27,8 +30,10 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
     private @Nullable UUID ledgerId;
     private @Nullable BlockPos ledgerPos;
     private long paidUpTo;
+    /** A freight link: an Output Dock sends its away pay here, an Input Dock with the same id receives it. */
+    private @Nullable UUID channel;
     /** The storage's items at the last look while the Ledger measures; null = the next look only starts the count. */
-    private @Nullable Map<Item, Long> last;
+    private @Nullable Map<Object, Long> last;
 
     public FactoryDockBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -37,8 +42,31 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
+    public FactoryDockBlock.Kind kind() {
+        return getBlockState().getBlock() instanceof FactoryDockBlock dock ? dock.kind : FactoryDockBlock.Kind.INPUT;
+    }
+
     public boolean isInput() {
-        return getBlockState().getBlock() instanceof FactoryDockBlock dock && dock.input;
+        return kind().input;
+    }
+
+    public @Nullable UUID channel() {
+        return channel;
+    }
+
+    void setChannel(@Nullable UUID id) {
+        channel = id;
+        notifyUpdate();
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (channel == null || !isInput() || !(level instanceof ServerLevel server) || server.getGameTime() % 20 != 0)
+            return;
+        IItemHandler storage = storage();
+        if (storage != null)
+            AwayClock.get(server.getServer()).deliver(channel, storage);
     }
 
     public @Nullable UUID ledgerId() {
@@ -77,6 +105,7 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
     void clearLink() {
         ledgerId = null;
         ledgerPos = null;
+        channel = null;
         last = null;
         if (level != null && !isRemoved())
             notifyUpdate();
@@ -87,8 +116,17 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
     }
 
     public @Nullable IItemHandler storage() {
-        return level == null ? null
+        return level == null || kind().fluid ? null
             : DockStorage.handler(level, storagePos(), getBlockState().getValue(FactoryDockBlock.FACING).getOpposite());
+    }
+
+    public @Nullable IFluidHandler tank() {
+        return level == null || !kind().fluid ? null
+            : DockStorage.tank(level, storagePos(), getBlockState().getValue(FactoryDockBlock.FACING).getOpposite());
+    }
+
+    boolean hasStorage() {
+        return kind().fluid ? tank() != null : storage() != null;
     }
 
     void startCount() {
@@ -96,22 +134,28 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
     }
 
     /** Compares the storage with the last look: an Input Dock tells what left it, an Output Dock what came in. */
-    void sample(IItemHandler storage, Measurement into) {
-        Map<Item, Long> now = DockStorage.count(storage);
+    /** False if the storage is gone. */
+    boolean sample(Measurement into) {
+        if (!hasStorage())
+            return false;
+        Map<Object, Long> now = kind().fluid ? DockStorage.count(tank()) : DockStorage.count(storage());
         if (last != null) {
-            Map<Item, Long> from = isInput() ? now : last;
-            Map<Item, Long> to = isInput() ? last : now;
+            Map<Object, Long> from = isInput() ? now : last;
+            Map<Object, Long> to = isInput() ? last : now;
             to.forEach((item, count) -> {
                 long moved = count - from.getOrDefault(item, 0L);
                 if (moved <= 0)
                     return;
                 if (isInput())
                     into.took(item, moved);
-                else
+                else if (kind() != FactoryDockBlock.Kind.HARVEST)
                     into.made(worldPosition, item, moved);
+                else if (item instanceof Item found && found.builtInRegistryHolder().is(DockStorage.RENEWABLES))
+                    into.harvested(worldPosition, item, moved);
             });
         }
         last = now;
+        return true;
     }
 
     @Override
@@ -123,6 +167,8 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
         tag.putLong("LedgerPos", ledgerPos.asLong());
         tag.putLong("Paid", paidUpTo);
         tag.putLong("Own", worldPosition.asLong());
+        if (channel != null)
+            tag.putUUID("Channel", channel);
     }
 
     @Override
@@ -132,6 +178,7 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
         ledgerId = own ? tag.getUUID("LedgerId") : null;
         ledgerPos = own ? BlockPos.of(tag.getLong("LedgerPos")) : null;
         paidUpTo = own ? tag.getLong("Paid") : 0;
+        channel = own && tag.hasUUID("Channel") ? tag.getUUID("Channel") : null;
     }
 
     @Override
@@ -140,7 +187,11 @@ public class FactoryDockBlockEntity extends SmartBlockEntity implements IHaveGog
         tooltip.add(Component.literal("    ").append(ledgerPos == null
             ? AwayFactory.text("dock.unlinked").withStyle(ChatFormatting.GRAY)
             : AwayFactory.text("dock.linked", ledgerPos.toShortString()).withStyle(ChatFormatting.GREEN)));
-        if (storage() == null && !level.getBlockState(storagePos()).is(DockStorage.DOCKABLE))
+        if (channel != null)
+            tooltip.add(Component.literal("    ").append(AwayFactory.text(isInput() ? "dock.receives" : "dock.sends")
+                .withStyle(ChatFormatting.AQUA)));
+        if (kind().fluid ? !(level.getBlockEntity(storagePos()) instanceof FluidTankBlockEntity)
+            : !level.getBlockState(storagePos()).is(DockStorage.DOCKABLE))
             tooltip.add(Component.literal("    ").append(AwayFactory.text("problem.no_storage").withStyle(ChatFormatting.RED)));
         return true;
     }

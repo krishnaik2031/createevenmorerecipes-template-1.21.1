@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.awayfactory;
 
+import net.minecraft.world.level.material.Fluid;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -25,22 +26,37 @@ public class Measurement {
 
     /** Windows of one measurement; the slowest one sets the speed. */
     public static final int WINDOWS = 4;
+    private static final String DOCK_POS = "DockPos";
+    private static final String FLUID = "fluid:";
 
-    public final Map<Item, Long> inputs = new HashMap<>();
-    public final Map<BlockPos, Map<Item, Long>> outputs = new HashMap<>();
+    public final Map<Object, Long> inputs = new HashMap<>();
+    public final Map<BlockPos, Map<Object, Long>> outputs = new HashMap<>();
     /** Items put out per finished window. */
     public final List<Long> windows = new ArrayList<>();
     public Map<String, Integer> machines = new TreeMap<>();
     public long ticks;
     private long windowItems;
 
-    public void took(Item item, long count) {
+    public void took(Object item, long count) {
         inputs.merge(item, count, Long::sum);
     }
 
-    public void made(BlockPos dock, Item item, long count) {
+    public void made(BlockPos dock, Object item, long count) {
         outputs.computeIfAbsent(dock.immutable(), p -> new HashMap<>()).merge(item, count, Long::sum);
+        windowItems += weight(item, count);
+    }
+
+    /** What Harvest Docks saw arrive: paid without inputs, under a fixed cap. */
+    public final Map<BlockPos, Map<Object, Long>> harvest = new HashMap<>();
+
+    public void harvested(BlockPos dock, Object item, long count) {
+        harvest.computeIfAbsent(dock.immutable(), p -> new HashMap<>()).merge(item, count, Long::sum);
         windowItems += count;
+    }
+
+    /** A quarter bucket of a fluid counts like one item when windows are compared. */
+    private static long weight(Object key, long count) {
+        return key instanceof Fluid ? Math.max(1, count / 250) : count;
     }
 
     public void closeWindow(long length) {
@@ -50,9 +66,9 @@ public class Measurement {
     }
 
     /** Items made in total, over all output docks. */
-    public Map<Item, Long> outputTotals() {
-        Map<Item, Long> totals = new HashMap<>();
-        for (Map<Item, Long> dock : outputs.values())
+    public Map<Object, Long> outputTotals() {
+        Map<Object, Long> totals = new HashMap<>();
+        for (Map<Object, Long> dock : outputs.values())
             dock.forEach((item, count) -> totals.merge(item, count, Long::sum));
         return totals;
     }
@@ -69,13 +85,8 @@ public class Measurement {
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.put("In", saveItems(inputs));
-        ListTag docks = new ListTag();
-        outputs.forEach((pos, items) -> {
-            CompoundTag row = saveItems(items);
-            row.putLong("DockPos", pos.asLong());
-            docks.add(row);
-        });
-        tag.put("Out", docks);
+        tag.put("Out", saveDocks(outputs));
+        tag.put("Harvest", saveDocks(harvest));
         tag.putLongArray("Windows", windows);
         CompoundTag seen = new CompoundTag();
         machines.forEach(seen::putInt);
@@ -87,11 +98,8 @@ public class Measurement {
     public static Measurement load(CompoundTag tag) {
         Measurement m = new Measurement();
         loadItems(tag.getCompound("In"), m.inputs);
-        for (Tag each : tag.getList("Out", Tag.TAG_COMPOUND)) {
-            Map<Item, Long> items = new HashMap<>();
-            loadItems((CompoundTag) each, items);
-            m.outputs.put(BlockPos.of(((CompoundTag) each).getLong("DockPos")), items);
-        }
+        loadDocks(tag.getList("Out", Tag.TAG_COMPOUND), m.outputs);
+        loadDocks(tag.getList("Harvest", Tag.TAG_COMPOUND), m.harvest);
         for (long window : tag.getLongArray("Windows"))
             m.windows.add(window);
         CompoundTag seen = tag.getCompound("Machines");
@@ -101,16 +109,41 @@ public class Measurement {
         return m;
     }
 
-    private static CompoundTag saveItems(Map<Item, Long> items) {
+    private static void loadDocks(ListTag rows, Map<BlockPos, Map<Object, Long>> into) {
+        for (Tag each : rows) {
+            Map<Object, Long> items = new HashMap<>();
+            loadItems((CompoundTag) each, items);
+            into.put(BlockPos.of(((CompoundTag) each).getLong("DockPos")), items);
+        }
+    }
+
+    private static ListTag saveDocks(Map<BlockPos, Map<Object, Long>> docks) {
+        ListTag rows = new ListTag();
+        docks.forEach((pos, items) -> {
+            CompoundTag row = saveItems(items);
+            row.putLong("DockPos", pos.asLong());
+            rows.add(row);
+        });
+        return rows;
+    }
+
+    static CompoundTag saveItems(Map<Object, Long> items) {
         CompoundTag tag = new CompoundTag();
-        items.forEach((item, count) -> tag.putLong(BuiltInRegistries.ITEM.getKey(item).toString(), count));
+        items.forEach((key, count) -> tag.putLong(key instanceof Fluid fluid
+            ? FLUID + BuiltInRegistries.FLUID.getKey(fluid)
+            : BuiltInRegistries.ITEM.getKey((Item) key).toString(), count));
         return tag;
     }
 
-    private static void loadItems(CompoundTag tag, Map<Item, Long> items) {
+    static void loadItems(CompoundTag tag, Map<Object, Long> items) {
         for (String key : tag.getAllKeys()) {
-            ResourceLocation id = ResourceLocation.tryParse(key);
-            if (id != null && BuiltInRegistries.ITEM.containsKey(id))
+            boolean fluid = key.startsWith(FLUID);
+            ResourceLocation id = ResourceLocation.tryParse(fluid ? key.substring(FLUID.length()) : key);
+            if (id == null || key.equals(DOCK_POS))
+                continue;
+            if (fluid && BuiltInRegistries.FLUID.containsKey(id))
+                items.put(BuiltInRegistries.FLUID.get(id), tag.getLong(key));
+            else if (!fluid && BuiltInRegistries.ITEM.containsKey(id))
                 items.put(BuiltInRegistries.ITEM.get(id), tag.getLong(key));
         }
     }

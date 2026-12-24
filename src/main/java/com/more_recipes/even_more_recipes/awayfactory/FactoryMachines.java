@@ -79,7 +79,7 @@ public final class FactoryMachines {
      */
     public record Machine(List<RecipeType<?>> types, Predicate<Recipe<?>> filter, ToDoubleFunction<Recipe<?>> rate) {}
 
-    public record Scan(Map<String, Integer> signature, Map<RecipeType<?>, List<Machine>> byType) {
+    public record Scan(Map<String, Integer> signature, Map<RecipeType<?>, List<Machine>> byType, int burners) {
 
         /** Runs of the recipe per tick that all machines here together could do; 0 if none can. */
         public double rate(RecipeType<?> type, Recipe<?> recipe) {
@@ -102,6 +102,7 @@ public final class FactoryMachines {
     public static Scan scan(ServerLevel level, BoundingBox area) {
         Map<String, Integer> signature = new TreeMap<>();
         Map<RecipeType<?>, List<Machine>> byType = new HashMap<>();
+        int burners = 0;
         for (int x = area.minX() >> 4; x <= area.maxX() >> 4; x++)
             for (int z = area.minZ() >> 4; z <= area.maxZ() >> 4; z++)
                 for (BlockEntity be : List.copyOf(level.getChunk(x, z).getBlockEntities().values())) {
@@ -114,11 +115,13 @@ public final class FactoryMachines {
                     if (be instanceof KineticBlockEntity kinetic)
                         key += "@" + Math.round(Math.abs(kinetic.getSpeed()));
                     signature.merge(key, 1, Integer::sum);
+                    if (be instanceof BlazeBurnerBlockEntity burner && !burner.isCreative())
+                        burners++;
                     if (machine != null)
                         for (RecipeType<?> type : machine.types)
                             byType.computeIfAbsent(type, t -> new ArrayList<>()).add(machine);
                 }
-        return new Scan(signature, byType);
+        return new Scan(signature, byType, burners);
     }
 
     /** Not a recipe machine itself, but the factory works differently without it. */
