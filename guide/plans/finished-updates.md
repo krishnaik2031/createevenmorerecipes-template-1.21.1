@@ -59,3 +59,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Measuring Blocks (v1.0.287-v1.0.303, 5 chats, 30 features):** `measuring/` (`guide/systems/instruments.md`, plan in `archive/measuring-blocks-plan.md`): kinetic instruments, wall panels + Calibration Key, item sensors + flow gates, world sensors, extras + Surveyor's Tablet + decor set. Never seen in game: everything visual and the Ponder scenes.
 
 **Trolley Automation (v1.0.264-v1.0.307, 9 chats, 48 features):** `trolley/` (`guide/systems/trolley.md`, plan in `archive/trolley-automation-plan.md`): upgrade tiers, servicing, workshop machines, smart dispatch, stock-network orders, supply chains, bulk freight, trolley trains, Ponder. Never seen in game: visuals and the Ponder scenes.
+
+**Away Factory (3 chats, 18 features):** `awayfactory/` (`guide/systems/away-factory.md`, plan in `archive/away-factory-plan.md`): Factory Ledgers that pay a measured factory's work out of real inputs after its chunks were unloaded; fluid, fuel and Harvest Docks, freight links, upgrades, server config, report, Ponder. No playtest yet.

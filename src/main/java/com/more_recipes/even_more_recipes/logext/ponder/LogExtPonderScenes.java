@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.logext.ponder.scenes.LogExtScenes;
+import com.more_recipes.even_more_recipes.logext.ponder.scenes.AwayScenes;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -27,6 +28,10 @@ public final class LogExtPonderScenes {
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         ResourceLocation tag = LogExtPonderTags.LOGEXT;
+        helper.forComponents(plain("factory_ledger", "steel_factory_ledger", "titanium_factory_ledger", "factory_input_dock",
+                "factory_output_dock", "factory_fluid_input_dock", "factory_fluid_output_dock", "factory_harvest_dock",
+                "factory_survey_tool", "factory_time_upgrade", "factory_efficiency_upgrade"))
+            .addStoryBoard("away_factory/ledger", AwayScenes::ledger, tag);
         helper.forComponents(plain("vault_stack_i", "vault_stack_ii", "vault_stack_iii", "vault_filter", "vault_lock",
                 "vault_magnet_i", "vault_magnet_ii", "vault_magnet_iii", "vault_ledger", "vault_label", "vault_void", "vault_tidy",
                 "vault_ejector", "vault_overflow"))

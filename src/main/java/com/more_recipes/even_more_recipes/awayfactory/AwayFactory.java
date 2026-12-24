@@ -16,12 +16,20 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
+import com.more_recipes.even_more_recipes.util.DisplayKit;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import java.util.function.Supplier;
 
 /**
  * The Away Factory update: a Factory Ledger measures a factory while it is loaded and pays its production out of the real docked
  * inputs after its chunks were away. Notes and the anti-cheat rules: {@code guide/systems/away-factory.md}.
  */
 public final class AwayFactory {
+
+    /** What a Display Link on a Ledger shows. */
+    public static final Supplier<DisplaySource> LEDGER_SOURCE = DisplayKit.source("away_factory", FactoryLedgerBlockEntity.class,
+        DisplayKit.mode("status", FactoryLedgerBlockEntity::statusLines), DisplayKit.mode("last", FactoryLedgerBlockEntity::lastLines),
+        DisplayKit.mode("rates", FactoryLedgerBlockEntity::ratesLines));
 
     public static final BlockKit<FactoryLedgerBlock, FactoryLedgerBlockEntity> LEDGER = ledger(LedgerTier.BRASS, MapColor.GOLD);
     public static final BlockKit<FactoryLedgerBlock, FactoryLedgerBlockEntity> STEEL_LEDGER = ledger(LedgerTier.STEEL, MapColor.COLOR_GRAY);
@@ -43,7 +51,7 @@ public final class AwayFactory {
 
     private static BlockKit<FactoryLedgerBlock, FactoryLedgerBlockEntity> ledger(LedgerTier tier, MapColor colour) {
         return BlockKit.block(tier.id(), p -> new FactoryLedgerBlock(p, tier), WorkshopMachines.properties(colour))
-            .entity(FactoryLedgerBlockEntity::new).tab();
+            .entity(FactoryLedgerBlockEntity::new).display(LEDGER_SOURCE).tab();
     }
 
     static BlockEntityType<FactoryDockBlockEntity> dockType(FactoryDockBlock.Kind kind) {
@@ -59,6 +67,7 @@ public final class AwayFactory {
     }
 
     public static void init() {
+        AwayConfig.register();
         NeoForge.EVENT_BUS.addListener(AwayClock::onServerTick);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> RecipeSolver.clear());
     }
