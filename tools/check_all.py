@@ -32,7 +32,7 @@ from _check_common import Ctx
 CHECKS = [
     "assets", "gated_tags", "json", "recipes", "recipe_conflicts", "limits", "registry", "bus", "mixins", "tags", "lang", "gates",
     "progression", "numbers", "balance", "jei", "jei_text", "advancements", "ponder", "loot", "unused", "perf", "version", "guide",
-    "textures", "occlusion", "tabs", "assembly_routes", "filter_items", "supercompressed", "actors", "food", "food2", "frontier2",
+    "textures", "occlusion", "cutout", "tabs", "assembly_routes", "filter_items", "supercompressed", "actors", "food", "food2", "frontier2",
     "generated", "log", "boot",
 ]
 SLOW = {"generated", "boot"}
