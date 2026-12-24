@@ -155,14 +155,23 @@ Per-system tips are in each guide under `guide/systems/`.
 
 A `PreToolUse` hook (`tools/hooks/batch_guard.py`, matcher `Bash|Read|Edit|Write|NotebookEdit`) denies the calls that waste a
 context re-send and says what to do instead: a lone `git add`/`commit`/`push` (chain them or run `/finish`), in a cloud session a push to `main`, `git worktree add` or `tools/finish_merge.sh` (use `tools/cloud_finish.sh`), a lone `grep -n` /
-`sed -n 'A,Bp'` (use `tools/grep_ctx.py`), a `cat` of more than 8 KB of
-`.java`/`.md`/`.py` files (`CAT_LIMIT`; outline tools, `guide_section.py`, `plan_section.py`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
+`sed -n 'A,Bp'` (use `tools/grep_ctx.py`), more than 8 KB of
+`.java`/`.md`/`.py` text printed by `cat`, `sed -n`, `head` or `tail` in one command (`CAT_LIMIT`; outline tools, `guide_section.py`, `plan_section.py`), a Read without offset/limit of such a file over 20 KB (`READ_LIMIT`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
 read or edit of `en_us.json`, `fabrication/yields.json` or `mineable/pickaxe.json` (use `lang_find/lang_add`, the generator,
-`tag_find/tag_add`). Put `#single` anywhere in a Bash command to skip the git, grep/sed, `cat` and gradle rules once. To add a rule, edit the
+`tag_find/tag_add`). Put `#single` anywhere in a Bash command to skip the git, grep/sed and gradle rules once; for the 8 KB rule it only raises the limit to 20 KB (`SINGLE_LIMIT`). To add a rule, edit the
 regexes at the top of the script and pipe-test it (`echo '{"tool_name":"Bash","tool_input":{"command":"..."}}' | python3 tools/hooks/batch_guard.py`:
 a deny prints JSON, an allow prints nothing). A new hook only loads after `/hooks` is opened once or the session restarts.
+
+**Denied tools (`permissions.deny` in `.claude/settings.json`, 2026-12-24):** the first request of a chat carried ~108k tokens, mostly definitions of tools no chat used. Denied: 10 built-in tools, the artifacts, Docs and `ccd_*` servers, and the unused `claude-code-remote` tools (scheduled tasks, other sessions, environments). Delete a line to get that tool back; `python3 tools/token_audit.py context` shows the measured start and what is unused. Off as a result: `/loop`, workflows, scheduled tasks, artifacts, the `/code-review` findings list, changing the cloud environment from chat.
 
 **Tried and left out (2026-12-21):** a check that denied Agent briefs without the batching block (v1.0.223, removed in the next version: the
 block has little left to save on Sonnet 5.6, `guide/workflow.md`), and a `PostToolBatch` reminder in long chats (from request 20, after 4 lone calls in a row). Two runs each
 on the Millwright brief (Sonnet 5.6 low): 23 and 22 requests with it, 19 and 23 without. The task was too short to judge it (it fired
 once per run, near the end); a fair test needs a task of about 50 or more requests.
+
+## Token-saving tools: one line each
+Moved from CLAUDE.md 2026-12-24.
+
+**Token-saving tools** (`python3 tools/<name>.py`; usage in `guide/testing.md`; use them instead of reading or running big things raw): `build_quiet.py [task]` (`OK` or only javac errors), `lang_find.py <regex>` / `lang_add.py KEY=VALUE ...` (`en_us.json` is 3.8 MB: never Read or Edit it by hand), `guide_find.py` / `guide_section.py`, `plan_section.py <plan> [N]` (one chat's part of a plan memory; never read the whole plan), `java_outline.py <Class> [-g REGEX]` / `py_outline.py <gen_script> [-g REGEX]` (line ranges, then Read only a range), `create_src.py <CreateClass> [-g REGEX | -s REGEX | -l A-B]` (Create's own source: never unzip or cat the sources jar), `which_gen.py <path|name>` (before hand-editing a file), `reg_find.py <name>` (every use of a block or item id), `tag_find.py` / `tag_add.py <tag> ...` (big tag files such as `mineable/pickaxe`: never Read whole; `fabrication/yields.json` is generated: read its script).
+
+Other Gradle runs: `./gradlew runServer`; `./gradlew --refresh-dependencies` if IDE libraries go missing.

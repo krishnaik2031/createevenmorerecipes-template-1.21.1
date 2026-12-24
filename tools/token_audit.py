@@ -110,11 +110,25 @@ def audit_start(k=12):
     print(f"\n  MEASURED first request of the last {len(firsts)} sessions: median {fmt(quantile(sizes, .5))} tokens (min {fmt(sizes[0])}, max {fmt(sizes[-1])})")
     print(f"  Newest session ({s['sid']}): {fmt(ctx)}, of which the transcript records (estimates):")
     known = 0
-    for label, chars in s["parts"].most_common():
+    tools = {lab[len(TOOL_PART):]: toks(c) for lab, c in s["parts"].items() if lab.startswith(TOOL_PART)}
+    parts = Counter({lab: c for lab, c in s["parts"].items() if not lab.startswith(TOOL_PART)})
+    if tools:
+        parts["tool definitions"] = 4 * sum(tools.values())
+    for label, chars in parts.most_common():
         if toks(chars):
             known += toks(chars)
             print(f"    {fmt(toks(chars)):>7}  {label}")
-    print(f"    {fmt(max(0, ctx - known)):>7}  not recorded: mostly definitions of the built-in and connector tools (fewer enabled connectors = less), plus estimate error")
+    print(f"    {fmt(max(0, ctx - known)):>7}  not recorded: {'estimate error (JSON and code run under 4 bytes per token)' if tools else 'mostly tool definitions, plus estimate error'}")
+    if tools:
+        used = Counter(c[1] for x in load_chats(k) for r in x["seq"] if r for c in r["calls"])
+        groups = defaultdict(list)
+        for name in tools:
+            groups["__".join(name.split("__")[:2]) if name.startswith("mcp__") else "built-in"].append(name)
+        print(f"  Tool definitions by server ({len(tools)} tools; unused in the last {k} sessions = candidates for `permissions.deny` in .claude/settings.json):")
+        for g, names in sorted(groups.items(), key=lambda kv: -sum(tools[x] for x in kv[1])):
+            idle = sorted((x for x in names if not used[x]), key=lambda x: -tools[x])
+            print(f"    {fmt(sum(tools[x] for x in names)):>7}  {g}: {len(names)} tools, {len(idle)} unused ({fmt(sum(tools[x] for x in idle))})"
+                  + (": " + ", ".join(x.split("__")[-1] for x in idle[:8]) if idle else ""))
 
 
 def audit_context(n):
@@ -554,6 +568,9 @@ TS_FULL = re.compile(r'"timestamp"\s*:\s*"([^"]+)"')
 BASELINE_SINGLE, BASELINE_MULTI, BASELINE_TURNS = 92, 7, 53  # measured 2026-12-19 before the "Batch calls" reminder (memory: batching-baseline)
 
 
+TOOL_PART = "tool: "  # prefix of the per-tool entries in a chat's `parts`
+
+
 def start_parts(o):
     """[(label, chars)] of the starting context one transcript line records (attachments and typed text before the first request)."""
     if o.get("type") == "user":
@@ -567,7 +584,10 @@ def start_parts(o):
     field = {"prompt_snapshot": ("system prompt", "systemPrompt"), "skill_listing": ("skill list (all skills)", "content"),
              "deferred_tools_delta": ("deferred tool names", "addedLines"), "deferred_tools_record": ("deferred tool schemas loaded", "entries"),
              "mcp_instructions_delta": ("connector (MCP) instructions", "addedBlocks"), "agent_listing_delta": ("agent types", "addedLines")}.get(kind)
-    return [(field[0], size(a.get(field[1])))] if field else []
+    parts = [(field[0], size(a.get(field[1])))] if field else []
+    if kind == "prompt_snapshot":
+        parts += [(TOOL_PART + tool.get("name", "?"), len(json.dumps(tool, ensure_ascii=False))) for tool in a.get("tools") or []]
+    return parts
 
 
 def transcripts():
@@ -619,6 +639,11 @@ def load_chats(k, results=True):
                 if not chat["turns"] and t != "assistant":
                     for label, n in start_parts(o):
                         chat["parts"][label] += n
+                elif t == "attachment" and (o.get("attachment") or {}).get("type") == "prompt_snapshot" and not any(
+                        lab.startswith(TOOL_PART) for lab in chat["parts"]):
+                    for label, n in start_parts(o):  # the tool definitions are recorded only after the first request
+                        if label.startswith(TOOL_PART):
+                            chat["parts"][label] += n
                 if t == "assistant" and isinstance(c, list):
                     model = str(msg.get("model", ""))
                     if model and not model.startswith("claude"):
