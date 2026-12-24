@@ -80,7 +80,7 @@ public class GeneratorBlock extends HorizontalKineticBlock implements IBE<Genera
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (spec.tank() > 0 && FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection()))
+        if ((spec.tank() > 0 || spec.exhaust() != null) && FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection()))
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         if (spec.itemTicks(stack) <= 0)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -100,7 +100,7 @@ public class GeneratorBlock extends HorizontalKineticBlock implements IBE<Genera
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(LIT) && random.nextInt(3) == 0)
+        if (state.getValue(LIT) && (spec.source() == GeneratorSpec.Source.NONE || spec.heat()) && random.nextInt(3) == 0)
             level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 0, 0.02, 0);
     }
 

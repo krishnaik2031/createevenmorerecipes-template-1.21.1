@@ -1,5 +1,10 @@
 package com.more_recipes.even_more_recipes.awayfactory;
 
+import java.util.List;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -117,6 +122,43 @@ public class AwayClock extends SavedData {
             setDirty();
     }
 
+        /** Items one freight link holds before the sending factory counts as full. */
+    public static final long FREIGHT_CAP = 3456;
+    private final Map<UUID, Map<Object, Long>> freight = new HashMap<>();
+
+    long freightRoom(UUID channel) {
+        return FREIGHT_CAP - freight.getOrDefault(channel, Map.of()).values().stream().mapToLong(Long::longValue).sum();
+    }
+
+    void send(UUID channel, Item item, long count) {
+        freight.computeIfAbsent(channel, c -> new HashMap<>()).merge(item, count, Long::sum);
+        setDirty();
+    }
+
+    void deliver(UUID channel, IItemHandler storage) {
+        Map<Object, Long> waiting = freight.get(channel);
+        if (waiting == null)
+            return;
+        for (var entry : List.copyOf(waiting.entrySet())) {
+            long left = entry.getValue();
+            while (left > 0) {
+                ItemStack stack = new ItemStack((Item) entry.getKey());
+                stack.setCount((int) Math.min(left, stack.getMaxStackSize()));
+                int sent = stack.getCount() - ItemHandlerHelper.insertItemStacked(storage, stack, false).getCount();
+                if (sent == 0)
+                    break;
+                left -= sent;
+                setDirty();
+            }
+            if (left > 0)
+                waiting.put(entry.getKey(), left);
+            else
+                waiting.remove(entry.getKey());
+        }
+        if (waiting.isEmpty())
+            freight.remove(channel);
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
@@ -131,6 +173,9 @@ public class AwayClock extends SavedData {
             list.add(row);
         });
         tag.put("Factories", list);
+        CompoundTag links = new CompoundTag();
+        freight.forEach((id, items) -> links.put(id.toString(), Measurement.saveItems(items)));
+        tag.put("Freight", links);
         return tag;
     }
 
@@ -143,6 +188,12 @@ public class AwayClock extends SavedData {
             if (area != null && dimension != null && row.hasUUID("Id") && row.hasUUID("Owner"))
                 clock.factories.put(row.getUUID("Id"), new Factory(ResourceKey.create(Registries.DIMENSION, dimension),
                     BlockPos.of(row.getLong("Ledger")), row.getUUID("Owner"), area, row.getLong("Away")));
+        }
+        CompoundTag links = tag.getCompound("Freight");
+        for (String key : links.getAllKeys()) {
+            Map<Object, Long> items = new HashMap<>();
+            Measurement.loadItems(links.getCompound(key), items);
+            clock.freight.put(UUID.fromString(key), items);
         }
         return clock;
     }

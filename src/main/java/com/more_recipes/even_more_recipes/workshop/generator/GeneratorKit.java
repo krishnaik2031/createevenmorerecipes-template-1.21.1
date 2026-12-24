@@ -58,7 +58,7 @@ public final class GeneratorKit {
             GeneratorSpec spec = entry.spec();
             BlockStressValues.CAPACITIES.register(entry.kit().block().get(), () -> spec.capacity() * entry.factor());
             BlockStressValues.RPM.register(entry.kit().block().get(), new BlockStressValues.GeneratedRpm(
-                spec.rpm() * (spec.heat() ? GeneratorSpec.SUPERHEATED_FACTOR : 1), spec.heat()));
+                spec.rpm() * (spec.heat() ? GeneratorSpec.SUPERHEATED_FACTOR : 1), spec.source() != GeneratorSpec.Source.NONE));
         }
     }
 }

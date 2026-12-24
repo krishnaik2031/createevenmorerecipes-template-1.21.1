@@ -7,23 +7,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from gear_table import GEAR  # noqa: E402
-from tables_common import Owned, check_fluid, check_keys, g, names, one, title, write_text  # noqa: E402
+from tables_common import Owned, check_fluid, check_keys, fluid_id, g, names, one, said, title, write_text  # noqa: E402
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/gear/GeneratedGear.java"
 TEX = "item/gear/"
 SLOTS = ("head", "chest", "legs", "feet")
 DOES = {"damage": 1, "heal": 1, "burn": 1, "push": 1, "douse": 0, "effect": 3}
-
-
-def ref(name):
-    return "#" + g.ref(name[1:]) if name.startswith("#") else g.ref(name)
-
-
-def said(name, known):
-    """An id or tag in words."""
-    ns, path = ref(name).lstrip("#").split(":")
-    return next((known[k] for k in ("%s.%s.%s" % (kind, ns, path) for kind in ("block", "fluid_type", "item")) if k in known),
-                title(path.split("/")[-1]))
 
 
 def check(e):
@@ -44,7 +33,7 @@ def check(e):
     if runs and (runs[0], len(runs)) not in (("uses", 2), ("fluid", 4)):
         sys.exit('%s: runs is ("uses", n) or ("fluid", id, tank, mB a use)' % uid)
     if runs and runs[0] == "fluid":
-        check_fluid(uid, ref(runs[1]))
+        check_fluid(uid, fluid_id(runs[1]))
     return kind, arg[0] if arg else None, does, runs
 
 
@@ -70,7 +59,7 @@ def spec(e, kind, arg, does, runs):
              "wear": "worn(EquipmentSlot.%s)" % str(arg).upper()}[kind]
     code = "GearSpec." + start
     if runs:
-        code += ".uses(%d)" % runs[1] if runs[0] == "uses" else '.fluid("%s", %d, %d)' % (ref(runs[1]), runs[2], runs[3])
+        code += ".uses(%d)" % runs[1] if runs[0] == "uses" else '.fluid("%s", %d, %d)' % (fluid_id(runs[1]), runs[2], runs[3])
     if "cooldown" in e:
         code += ".cooldown(%d)" % e["cooldown"]
     for name, *args in does:
@@ -80,7 +69,7 @@ def spec(e, kind, arg, does, runs):
             args = ["%sf" % args[0]]
         code += "\n                .does(GearAction.%s(%s))" % (name, ", ".join(map(str, args)))
     for old, new in e.get("changes", ()):
-        code += '\n                .changes("%s", "%s")' % (ref(old), ref(new))
+        code += '\n                .changes("%s", "%s")' % (fluid_id(old), fluid_id(new))
     return '        GearKit.gear("%s", %s);\n' % (e["id"], code)
 
 
@@ -88,7 +77,7 @@ def words(e, kind, arg, does, runs, known):
     """(when, what it does, what it runs on)."""
     def one_of(name, *args):
         if name == "effect":
-            what = known.get("effect.%s" % ref(args[0]).replace(":", "."), title(args[0].split(":")[-1]))
+            what = known.get("effect.%s" % fluid_id(args[0]).replace(":", "."), title(args[0].split(":")[-1]))
             return "gives %s%s for %d seconds" % (what, " " + "I" * args[2] if 1 < args[2] < 4 else "", args[1])
         return {"damage": "deals %s damage", "heal": "heals %s health", "burn": "sets on fire for %s seconds", "push": "pushes away",
                 "douse": "puts out fires"}[name] % (tuple(args) if name in ("damage", "heal", "burn") else ())

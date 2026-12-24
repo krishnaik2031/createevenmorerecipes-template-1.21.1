@@ -24,17 +24,33 @@ public class FactoryDockBlock extends DirectionalBlock implements IBE<FactoryDoc
 
     private static final VoxelShaper SHAPE = VoxelShaper.forDirectional(Block.box(1, 1, 0, 15, 15, 5), Direction.NORTH);
 
-    public final boolean input;
+    public enum Kind {
+        INPUT("factory_input_dock", true, false), OUTPUT("factory_output_dock", false, false),
+        FLUID_INPUT("factory_fluid_input_dock", true, true), FLUID_OUTPUT("factory_fluid_output_dock", false, true),
+        HARVEST("factory_harvest_dock", false, false);
 
-    public FactoryDockBlock(Properties properties, boolean input) {
+        public final String id;
+        public final boolean input;
+        public final boolean fluid;
+
+        Kind(String id, boolean input, boolean fluid) {
+            this.id = id;
+            this.input = input;
+            this.fluid = fluid;
+        }
+    }
+
+    public final Kind kind;
+
+    public FactoryDockBlock(Properties properties, Kind kind) {
         super(properties);
-        this.input = input;
+        this.kind = kind;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 
     @Override
     protected MapCodec<? extends DirectionalBlock> codec() {
-        return simpleCodec(p -> new FactoryDockBlock(p, input));
+        return simpleCodec(p -> new FactoryDockBlock(p, kind));
     }
 
     @Override
@@ -76,6 +92,6 @@ public class FactoryDockBlock extends DirectionalBlock implements IBE<FactoryDoc
 
     @Override
     public BlockEntityType<? extends FactoryDockBlockEntity> getBlockEntityType() {
-        return (input ? AwayFactory.INPUT_DOCK : AwayFactory.OUTPUT_DOCK).type();
+        return AwayFactory.dockType(kind);
     }
 }

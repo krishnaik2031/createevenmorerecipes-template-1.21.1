@@ -1,7 +1,7 @@
 # Away Factory
 
 <!-- tldr -->
-**TL;DR** A Factory Ledger measures a factory while it is loaded and pays its work out of the real docked inputs after its chunks were away (plan `away-factory`, 18 features, 3 chats). Chat 1 built the core.
+**TL;DR** A Factory Ledger measures a factory while it is loaded and pays its work out of the real docked inputs after its chunks were away (plan `away-factory`, 18 features, 3 chats). Chat 1 built the core, chat 2 the upper tiers, fluids, renewables and freight links.
 - **Code**: `awayfactory/` (holder `AwayFactory`), client outline `awayfactory/client/SurveyToolClient`, generator `tools/awayfactory/gen_away_factory.py` (assets, two block tags, all lang), recipes in `tools/tables/recipes_table.py`.
 - **Recipes decide what, measuring only how fast**: `RecipeSolver` runs again at every payout; `FactoryMachines` says which recipes the machines present can run and how fast at most; `Payout` is one calculation.
 - **Clock**: `AwayClock` counts per Ledger, only while the owner is online and no chunk of the area ticks.
@@ -33,3 +33,12 @@
 - Cost: no scan per tick. The clock looks at up to 9 chunks per Ledger a second; the solver ran 5-20 ms with Create's machines and about 0.2 s with every machine type of the mod at once, only at the end of a measurement and at a payout.
 - **Tested** with a temporary game test (deleted): honest payout, no second payout, stale save after a crash, reload, trip limit, missing input, full output, fake output, hand-fed yield, no input or output, changed RPM, dismantled machine, copied dock, two docks on one storage, a dock of another Ledger, overlapping areas, the clock with away / half-loaded / loaded factories and an offline owner; solver runs for crushing, washing with by-products, brass and Precision Mechanisms, and 9 nuggets per raw iron at most with every machine present.
 - Not tested: a real trip by a player, vaults (only barrels were docked), a Sable structure, the outline in the hand.
+
+## Chat 2: content
+- **Ledgers** (`LedgerTier`, one BlockEntityType each): Brass 50% / 2 h / 32 blocks / 8 docks, Steel 60% / 4 h / 48 / 12, Titanium 75% / 8 h / 64 / 16. Steel and Titanium upgrade the tier below (Thermal Mechanism, `gated/` plates); `LEDGERS` in the generator copies the numbers.
+- **Docks** (`FactoryDockBlock.Kind`): item input/output, fluid input/output (any `FluidTankBlockEntity` but the creative one), Harvest. `Measurement`, `Payout` and `RecipeSolver` key goods by `Object`: an `Item` or a `Fluid` (mB). In window comparisons 250 mB count as one item.
+- **Fuel**: if a paid recipe needs heat and the area has non-creative Blaze Burners, `RecipeSolver.chargeFuel` charges every burner for the whole measurement in the best fuel seen leaving a dock (a pre-filled burner hides its use); none seen = `NO_FUEL`. A measured fluid no recipe uses counts as liquid fuel and is charged as measured.
+- **Harvest Dock**: item tag `away_renewables` (generator `RENEWABLES`; no metals, gems, gravel or sand). No inputs needed, all Harvest Docks of a Ledger together give at most `Payout.HARVEST_PER_HOUR` (256) an hour of away time. Items that also left an Input Dock are not harvested.
+- **Freight links**: sneak with the Survey Tool on an Output Dock, then on an Input Dock of another Ledger (shared `channel` id in both docks). The source's away pay goes into `AwayClock` (at most `FREIGHT_CAP` 3456 items a link) and the receiving dock moves it into its storage while loaded. Nothing is simulated between them, so a receiver that is paid before its supplier only uses what it already has.
+- Tested (temporary game test, deleted, also with Sable): tank sampling and draining, save/load, harvest cap and metal refusal, freight send, save and delivery. Not tested: a real trip, a heated factory's fuel charge, the sneak-clicks by a player, multiblock tanks.
+

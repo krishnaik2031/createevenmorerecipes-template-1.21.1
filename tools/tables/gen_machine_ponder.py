@@ -14,7 +14,7 @@ import sys
 from types import SimpleNamespace
 
 from tables_common import g, names, parse
-from ponder_scenes import all_scenes
+from ponder_scenes import all_engines, all_scenes
 import ponder_power
 
 JAVA = g.JAVA / "workshop/ponder/scenes/GeneratedMachineScenes.java"
@@ -143,9 +143,75 @@ def scene(s, blocks):
     return out + "        scene.markAsFinished();\n    }\n"
 
 
-def java(scenes):
-    others = ponder_power.scenes(SimpleNamespace(q=q, text=text, stack=stack, fluid=fluid, ref=g.ref))
-    if not scenes and not others:
+def engine_scene(e):
+    """The engine on its fuel, its shaft turning a cogwheel, what it leaves, the redstone stop, the Compressed version."""
+    y = 1 if e["free"] in (None, "wind") else 2
+    out = """    public static void %s(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("%s", %s);
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos enginePos = util.grid().at(2, %d, 1);
+        Selection engine = util.select().position(enginePos);
+        Selection shafts = util.select().fromTo(2, %d, 2, 2, %d, 3);
+
+        scene.idle(10);
+""" % (camel(e["id"]), e["id"], q(e["title"]), y, y, y)
+    if y == 2:
+        out += "        scene.world().showSection(util.select().position(2, 1, 1), Direction.DOWN);\n        scene.idle(5);\n"
+    top = "util.vector().topOf(enginePos)"
+    out += """        scene.world().showSection(engine, Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(shafts, Direction.DOWN);
+        scene.idle(10);
+""" + text(top, "The %s: %s" % (e["name"], e["info"]))
+    if e["fluid"]:
+        out += """
+        BlockPos supplyPos = util.grid().at(0, %d, 1);
+        scene.world().showSection(util.select().fromTo(0, 1, 1, 0, %d, 1), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, %s);
+        scene.world().showSection(util.select().position(1, %d, 1), Direction.EAST);
+        scene.idle(10);
+""" % (y, y, fluid((e["fluid"], 4000)), y) + text("util.vector().centerOf(1, %d, 1)" % y, "Pipe its fuel in from any side.")
+    if e["item"]:
+        out += """
+        scene.overlay().showControls(%s, Pointing.DOWN, 40).rightClick().withItem(%s);
+        scene.idle(10);
+""" % (top, stack(e["item"])) + text(top, "Click it with fuel, or feed it with funnels, belts and arms.")
+    out += """
+        scene.world().modifyBlock(enginePos, state -> state.setValue(BlockStateProperties.LIT, true), false);
+        scene.world().setKineticSpeed(engine, %d);
+        scene.world().setKineticSpeed(shafts, %d);
+""" % (e["rpm"], e["rpm"])
+    words = {"heat": "It runs on the heat of the burner below. Superheated, it turns twice as fast.",
+             "wind": "It needs open sky. The higher it stands, the faster it turns, and rain and storms help.",
+             "water": "It runs on the water below: flowing water gives full speed, still water half."}.get(e["free"])
+    if words:
+        out += text(top if y == 1 else "util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.WEST)", words)
+    out += "\n" + text("util.vector().centerOf(2, %d, 2)" % y, "The shaft at its back gives %g stress units per RPM at up to %d RPM."
+                        % (e["su"], e["rpm"] * (2 if e["free"] == "heat" else 1)), colour="FAST")
+    for key, words in (("exhaust", "It gives off a fluid while it burns. Pipe it away: with a full tank the engine stops."),
+                       ("ash", "Some of its fuel leaves something behind. Take it out with a funnel, or the engine stops when it is full.")):
+        if e[key]:
+            out += "\n" + text(top, words)
+    out += """
+        scene.world().modifyBlock(enginePos, state -> state.setValue(BlockStateProperties.LIT, false), false);
+        scene.world().setKineticSpeed(engine, 0);
+        scene.world().setKineticSpeed(shafts, 0);
+""" + text(top, "A redstone signal stops it%s." % (" and keeps the fuel" if e["item"] or e["fluid"] else ""), colour="RED") + """
+        scene.world().setBlock(enginePos, block("%s").defaultBlockState().setValue(BlockStateProperties.LIT, true), true);
+        scene.world().setKineticSpeed(engine, %d);
+        scene.world().setKineticSpeed(shafts, %d);
+        scene.idle(10);
+""" % (g.ref("compressed_" + e["id"]), e["rpm"], e["rpm"]) + text(top, "The Compressed %s gives 4x the stress units for 4x the fuel." % e["name"]
+                                                                  if e["item"] or e["fluid"] else "The Compressed %s gives 4x the stress units." % e["name"])
+    return out + "        scene.markAsFinished();\n    }\n"
+
+
+def java(scenes, engines):
+    sensors = ponder_power.scenes(SimpleNamespace(q=q, text=text, stack=stack, fluid=fluid))
+    if not scenes and not engines and not sensors:
         return """package com.more_recipes.even_more_recipes.workshop.ponder.scenes;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -170,13 +236,16 @@ public final class GeneratedMachineScenes {
         ids += mine
         boards.append("        helper.forComponents(%s)\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, "
                       "AllCreatePonderTags.KINETIC_APPLIANCES, tag);" % (", ".join('id("%s")' % i for i in mine), s["id"], camel(s["id"])))
-    for method, mine, structure, category, _ in others:
-        if set(mine) & set(ids):
-            sys.exit("%s has two Ponder entries" % structure)
+    for e in engines:
+        mine = [e["id"], "compressed_" + e["id"]]
         ids += mine
         boards.append("        helper.forComponents(%s)\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, "
-                      "AllCreatePonderTags.%s, tag);" % (", ".join('id("%s")' % i for i in mine), structure, method, category))
-    methods = "\n".join([scene(s, blocks) for s in scenes] + [o[4] for o in others])
+                      "AllCreatePonderTags.KINETIC_SOURCES, tag);" % (", ".join('id("%s")' % i for i in mine), e["id"], camel(e["id"])))
+    for method, uid, _ in sensors:
+        ids.append(uid)
+        boards.append("        helper.forComponents(id(\"%s\"))\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, "
+                      "AllCreatePonderTags.REDSTONE, tag);" % (uid, uid, method))
+    methods = "\n".join([scene(s, blocks) for s in scenes] + [engine_scene(e) for e in engines] + [m for _, _, m in sensors])
     helpers = ""
     if "item(" in methods:
         helpers += """
@@ -198,17 +267,16 @@ public final class GeneratedMachineScenes {
 """
     pick = [("ItemStack item(", "net.minecraft.world.item.ItemStack"), ("Block block(", "net.minecraft.world.level.block.Block"),
             ("FluidStack fluid(", "net.neoforged.neoforge.fluids.FluidStack")]
-    late = [name for mark, name in pick if mark in helpers]
+    pick.insert(2, ("BlockStateProperties.", "net.minecraft.world.level.block.state.properties.BlockStateProperties"))
+    pick += [("EntityType.", "net.minecraft.world.entity.EntityType"), ("Zombie ", "net.minecraft.world.entity.monster.Zombie")]
+    late = [name for mark, name in pick if mark in helpers + methods]
     pointing = "import net.createmod.catnip.math.Pointing;\n" if "Pointing." in methods else ""
-    state = "import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity.State;\n" if "State." in methods else ""
-    late = [name for mark, name in (("BlockStateProperties.", "net.minecraft.world.level.block.state.properties.BlockStateProperties"),
-                                    ("EntityType.", "net.minecraft.world.entity.EntityType"),
-                                    ("Zombie ", "net.minecraft.world.entity.monster.Zombie")) if mark in methods] + late
     registries = "import net.minecraft.core.registries.BuiltInRegistries;\n" if helpers else ""
     return """package com.more_recipes.even_more_recipes.workshop.ponder.scenes;
 
 import com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder;
-%simport com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity.State;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
 %simport net.createmod.ponder.api.PonderPalette;
@@ -239,19 +307,20 @@ public final class GeneratedMachineScenes {
     }
 %s
 %s}
-""" % (state, pointing, registries, "".join("import %s;\n" % i for i in late), "\n".join('        "%s",' % i for i in ids), "\n".join(boards),
+""" % (pointing, registries, "".join("import %s;\n" % i for i in late), "\n".join('        "%s",' % i for i in ids), "\n".join(boards),
        helpers, methods)
 
 
 def main():
     scenes = all_scenes()
-    source = java(scenes)
+    engines = all_engines()
+    source = java(scenes, engines)
     before = JAVA.read_text(encoding="utf-8") if JAVA.exists() else None
     if source != before:
         JAVA.write_text(source, encoding="utf-8")
         for script in ("gen_ponder_structures.py", "gen_ponder_lang.py"):
             subprocess.run([sys.executable, str(g.TOOLS / script)], check=True)
-    print("%d machine scenes, %d generator and sensor blocks" % (len(scenes), len(ponder_power.scene_ids())))
+    print("%d machine scenes, %d engine scenes, %d sensor scenes" % (len(scenes), len(engines), len(ponder_power.scene_ids())))
 
 
 if __name__ == "__main__":

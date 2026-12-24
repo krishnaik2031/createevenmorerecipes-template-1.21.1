@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.awayfactory;
 
+import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -21,6 +22,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class SurveyToolItem extends Item {
 
+    private static final String SOURCE = "Source";
     private static final String LEDGER = "Ledger";
     private static final String DIMENSION = "Dim";
     private static final String CORNER = "Corner";
@@ -52,6 +54,8 @@ public class SurveyToolItem extends Item {
         if (ledgerPos == null || !level.isLoaded(ledgerPos)
             || !(level.getBlockEntity(ledgerPos) instanceof FactoryLedgerBlockEntity ledger))
             return AwayFactory.text("tool.no_ledger").withStyle(ChatFormatting.RED);
+        if (sneaking && level.getBlockEntity(pos) instanceof FactoryDockBlockEntity dock)
+            return freight(stack, level, ledger, dock);
         if (level.getBlockEntity(pos) instanceof FactoryDockBlockEntity dock)
             return ledger.toggleDock(dock).copy().withStyle(ChatFormatting.YELLOW);
         BlockPos corner = corner(stack);
@@ -68,6 +72,32 @@ public class SurveyToolItem extends Item {
             return refused.copy().withStyle(ChatFormatting.RED);
         setCorner(stack, null);
         return AwayFactory.text("tool.area").withStyle(ChatFormatting.GREEN);
+    }
+
+    /** Sneak-click a linked Output Dock, then another Ledger's Input Dock: what the first is paid arrives at the second. */
+    private static Component freight(ItemStack stack, Level level, FactoryLedgerBlockEntity picked, FactoryDockBlockEntity dock) {
+        if (dock.ledgerId() == null || dock.kind().fluid || dock.kind() == FactoryDockBlock.Kind.HARVEST)
+            return AwayFactory.text("tool.freight_dock").withStyle(ChatFormatting.RED);
+        if (dock.channel() != null) {
+            dock.setChannel(null);
+            return AwayFactory.text("tool.freight_off").withStyle(ChatFormatting.YELLOW);
+        }
+        CompoundTag tag = data(stack);
+        if (!dock.isInput()) {
+            tag.putLong(SOURCE, dock.getBlockPos().asLong());
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+            return AwayFactory.text("tool.freight_from").withStyle(ChatFormatting.AQUA);
+        }
+        BlockPos from = tag.contains(SOURCE) ? BlockPos.of(tag.getLong(SOURCE)) : null;
+        if (from == null || !level.isLoaded(from) || !(level.getBlockEntity(from) instanceof FactoryDockBlockEntity source)
+            || source.isInput() || source.ledgerId() == null || source.ledgerId().equals(dock.ledgerId()))
+            return AwayFactory.text("tool.freight_no_source").withStyle(ChatFormatting.RED);
+        UUID channel = source.channel() != null ? source.channel() : UUID.randomUUID();
+        source.setChannel(channel);
+        dock.setChannel(channel);
+        tag.remove(SOURCE);
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return AwayFactory.text("tool.freight_on").withStyle(ChatFormatting.GREEN);
     }
 
     private static CompoundTag data(ItemStack stack) {

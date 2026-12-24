@@ -10,12 +10,12 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from sensors_table import SENSORS  # noqa: E402
-from tables_common import Owned, check_keys, g, one, title, write_text  # noqa: E402
+from tables_common import METALS, TURN, Owned, check_keys, g, one, title, write_text  # noqa: E402
 import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/workshop/sensor/GeneratedSensors.java"
 TEX = "block/sensors/"
-METALS = {"cast_iron": (92, 95, 102), "bronze": (176, 122, 62), "steel": (128, 138, 150), "brass": (206, 166, 82)}
+METALS = {**METALS, "brass": (206, 166, 82)}
 READS = {"signal": "the redstone signal of the block it is placed against", "fluid": "how full the tank it is placed against is",
          "items": "how full the inventory it is placed against is", "speed": "the speed of the shaft or machine it is placed against (15 at 256 RPM)",
          "stress": "how much stress of the network it is placed against is in use", "heat": "the heat of the burner it is placed against",
@@ -23,7 +23,6 @@ READS = {"signal": "the redstone signal of the block it is placed against", "flu
          "light": "the light in front of it", "players": "players within %d blocks", "monsters": "monsters within %d blocks",
          "dropped_items": "items on the ground within %d blocks", "weather": "rain and thunder"}
 BODY = [((3, 3, 0), (13, 13, 3), "#side"), ((4, 4, 3), (12, 12, 12), "#drum"), ((6, 6, 12), (10, 10, 14), "#lamp")]
-TURN = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
 
 
 def output(e):
