@@ -740,6 +740,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.fluids.GeneratedFluids.init(); // tools/tables/gen_fluids.py
         com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.init(); // tools/tables/gen_fluid_sets.py
         com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.init(); // tools/tables/gen_metals.py
+        com.more_recipes.even_more_recipes.workshop.generator.GeneratorKit.init();
         com.more_recipes.even_more_recipes.workshop.generator.GeneratedGenerators.init(); // tools/tables/gen_generators.py
         com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.init(); // tools/tables/gen_sensors.py
         com.more_recipes.even_more_recipes.gear.GearKit.init(modEventBus); // tools/tables/gen_gear.py

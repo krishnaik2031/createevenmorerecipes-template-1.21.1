@@ -29,6 +29,9 @@ public final class GeneratorKit {
 
     private GeneratorKit() {}
 
+    /** From the mod constructor: registers {@link #DISPLAY} in time also when the table has no engine yet. */
+    public static void init() {}
+
     /** Registers {@code id} and {@code compressed_<id>}. */
     public static void generator(String id, GeneratorSpec spec, MapColor colour) {
         register(id, spec, false, colour);
