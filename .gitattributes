@@ -3,3 +3,5 @@
 # are changed when only line endings change.
 src/generated/**/.cache/* text eol=lf
 src/generated/**/*.json text eol=lf
+# One line per chat, appended by parallel branches: keep both sides (token_audit.py drops duplicates)
+tools/token_history.jsonl text eol=lf merge=union
