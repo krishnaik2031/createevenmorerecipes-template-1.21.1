@@ -4,5 +4,6 @@
     "2": "createevenmorerecipes:block/steel_variants/white_iron_bulk_chute",
     "3": "createevenmorerecipes:block/steel_variants/white_iron_bulk_chute_hole",
     "particle": "createevenmorerecipes:block/white_iron_sheet_block"
-  }
+  },
+  "render_type": "minecraft:cutout_mipped"
 }

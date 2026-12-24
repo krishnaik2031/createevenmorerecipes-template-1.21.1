@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "textures": {
     "candle": "createevenmorerecipes:item/culinary/number_candle_8",
     "particle": "createevenmorerecipes:item/culinary/number_candle_8"

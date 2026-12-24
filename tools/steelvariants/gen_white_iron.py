@@ -122,6 +122,7 @@ def bulk_chute():
     for source in sorted((MODELS / "block/millworks/steel_chute").glob("*.json")):
         model = read(source)
         model["textures"] = {k: swap.get(v, v) for k, v in model["textures"].items()}
+        model["render_type"] = "minecraft:cutout_mipped"  # the chute holes; the Steel Chute gets its layer in TransportClient
         g.write_json(MODELS / ("block/%s/%s" % (block, source.name)), model)
     states = (g.ASSETS / "blockstates/steel_chute.json").read_text().replace("millworks/steel_chute/", block + "/")
     g.write_json(g.ASSETS / ("blockstates/%s.json" % block), json.loads(states))
