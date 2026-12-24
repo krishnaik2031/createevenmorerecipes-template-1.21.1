@@ -113,6 +113,23 @@ def fill_marks(path, *blocks):
     write_text(path, text)
 
 
+# Casing colours of the small table blocks, and how a model facing north turns to each side
+METALS = {"cast_iron": (92, 95, 102), "bronze": (176, 122, 62), "steel": (128, 138, 150)}
+TURN = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
+
+
+def fluid_id(name):
+    """The full id of a fluid or "#tag"; a bare one is ours."""
+    return "#" + g.ref(name[1:]) if name.startswith("#") else g.ref(name)
+
+
+def said(name, known):
+    """An id or tag in words."""
+    ns, path = fluid_id(name).lstrip("#").split(":")
+    return next((known[k] for k in ("%s.%s.%s" % (kind, ns, path) for kind in ("block", "fluid_type", "item")) if k in known),
+                title(path.split("/")[-1]))
+
+
 def check_fluid(uid, spec):
     """Stops on a fluid tag nothing fills: the game does not mind one, the block or item would just never take a fluid. Knows our own
     tags and those in the NeoForge and Create jars (no jars yet: no check). `spec`: "ns:id" or "#ns:tag"."""

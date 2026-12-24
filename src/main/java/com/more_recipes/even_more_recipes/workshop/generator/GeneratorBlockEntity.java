@@ -29,6 +29,14 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import com.more_recipes.even_more_recipes.util.DisplayKit;
 import java.util.ArrayList;
 import net.minecraft.network.chat.MutableComponent;
+import com.more_recipes.even_more_recipes.compat.sable.SableCompat;
+import com.more_recipes.even_more_recipes.millworks.instruments.AnemometerBlockEntity;
+import com.more_recipes.even_more_recipes.util.InputOutputItemHandler;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /** Burns what its {@link GeneratorSpec} says and turns the shaft. Fuel is taken in units: one item, or one second of fluid. */
 public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implements HeatDemander {
@@ -39,8 +47,11 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
     private final FluidTank tank;
     private final IItemHandler itemHandler;
     private final IFluidHandler fluidHandler;
+    private final ItemStackHandler ash;
+    private final FluidTank exhaust;
     private int burnTime;
-    private int heatRpm;
+    private int exhaustTicks;
+    private int freeRpm;
     private boolean powered;
     private boolean dirty;
 
@@ -66,8 +77,21 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
                 changed();
             }
         };
-        itemHandler = new InsertOnlyItemHandler(fuel);
-        fluidHandler = OneTankFluidHandler.fillOnly(tank);
+        ash = new ItemStackHandler(1) {
+            @Override
+            protected void onContentsChanged(int slot) {
+                changed();
+            }
+        };
+        exhaust = new FluidTank(GeneratorSpec.EXHAUST_TANK * factor) {
+            @Override
+            protected void onContentsChanged() {
+                changed();
+            }
+        };
+        itemHandler = spec.ash() == null ? new InsertOnlyItemHandler(fuel)
+            : new InputOutputItemHandler(fuel, ash, stack -> spec.itemTicks(stack) > 0);
+        fluidHandler = spec.exhaust() == null ? OneTankFluidHandler.fillOnly(tank) : new FuelAndExhaust(tank, exhaust, spec.tank() > 0);
     }
 
     private void changed() {
@@ -80,7 +104,7 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
     }
 
     public @Nullable IFluidHandler fluidHandler() {
-        return spec.tank() > 0 ? fluidHandler : null;
+        return spec.tank() > 0 || spec.exhaust() != null ? fluidHandler : null;
     }
 
     /** The tank, the item fuel left and the burn time, for a Display Link. */
@@ -91,20 +115,28 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
         ItemStack stack = fuel.getStackInSlot(0);
         if (spec.takesItems())
             lines.add(stack.isEmpty() ? DisplayKit.empty() : Component.translatable("%s x%s", stack.getHoverName(), stack.getCount()));
+        if (spec.exhaust() != null)
+            lines.add(DisplayKit.tank(exhaust));
         if (burnTime > 0)
             lines.add(DisplayKit.timeLeft(burnTime));
         return lines;
     }
 
+    /** Whether its exhaust or ash has nowhere to go: it stops, with its fuel kept. */
+    public boolean choked() {
+        return spec.exhaust() != null && exhaust.getSpace() < spec.exhaust().mbPerSecond() * factor
+            || spec.ash() != null && ash.getStackInSlot(0).getCount() >= ash.getSlotLimit(0);
+    }
+
     public boolean isRunning() {
-        return !powered && (burnTime > 0 || heatRpm > 0);
+        return !powered && (burnTime > 0 && !choked() || freeRpm > 0);
     }
 
     @Override
     public float getGeneratedSpeed() {
         if (!isRunning() || !(getBlockState().getBlock() instanceof GeneratorBlock))
             return 0;
-        int rpm = Math.min(AllConfigs.server().kinetics.maxRotationSpeed.get(), burnTime > 0 ? spec.rpm() : heatRpm);
+        int rpm = Math.min(AllConfigs.server().kinetics.maxRotationSpeed.get(), burnTime > 0 && !choked() ? spec.rpm() : freeRpm);
         return convertToDirection(rpm, getBlockState().getValue(GeneratorBlock.HORIZONTAL_FACING));
     }
 
@@ -122,11 +154,18 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
             return;
         float before = getGeneratedSpeed();
         powered = level.hasNeighborSignal(worldPosition);
-        if (spec.heat() && level.getGameTime() % 20 == 0)
-            heatRpm = readHeat();
-        if (!powered) {
-            if (burnTime > 0)
+        if (spec.source() != GeneratorSpec.Source.NONE
+            && Math.floorMod(level.getGameTime() + worldPosition.hashCode(), spec.source() == GeneratorSpec.Source.WIND ? 100 : 20) == 0)
+            freeRpm = readSource();
+        if (!powered && !choked()) {
+            if (burnTime > 0) {
                 burnTime--;
+                if (spec.exhaust() != null && ++exhaustTicks >= 20) {
+                    exhaustTicks = 0;
+                    exhaust.fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(spec.exhaust().match())),
+                        spec.exhaust().mbPerSecond() * factor), IFluidHandler.FluidAction.EXECUTE);
+                }
+            }
             if (burnTime == 0)
                 burnTime = takeUnit();
         }
@@ -143,7 +182,18 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
         }
     }
 
-    private int readHeat() {
+    private int readSource() {
+        if (spec.source() == GeneratorSpec.Source.WATER) {
+            FluidState water = level.getFluidState(worldPosition.below());
+            return water.is(Fluids.FLOWING_WATER) ? spec.rpm() : water.is(Fluids.WATER) ? spec.rpm() / 2 : 0;
+        }
+        if (spec.source() == GeneratorSpec.Source.WIND) {
+            BlockPos above = worldPosition.above();
+            boolean rain = level.isRaining() && level.getBiome(above).value().hasPrecipitation();
+            int wind = AnemometerBlockEntity.rpmFor(SableCompat.toGlobal(level, worldPosition, worldPosition.getCenter()).y,
+                level.canSeeSky(above), rain, rain && level.isThundering());
+            return Math.round(spec.rpm() * wind / (float) AnemometerBlockEntity.MAX_RPM);
+        }
         HeatLevel heat = BasinBlockEntity.getHeatLevelOf(level.getBlockState(worldPosition.below()));
         return !heat.isAtLeast(HeatLevel.FADING) ? 0
             : heat.isAtLeast(HeatLevel.SEETHING) ? spec.rpm() * GeneratorSpec.SUPERHEATED_FACTOR : spec.rpm();
@@ -155,6 +205,8 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
         int ticks = spec.itemTicks(stack) / factor;
         if (ticks > 0) {
             fuel.extractItem(0, 1, false);
+            if (spec.ash() != null && level.random.nextFloat() < spec.ash().chance())
+                ash.insertItem(0, new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.ash().item()))), false);
             return ticks;
         }
         int use = spec.fluidUse(tank.getFluid()) * factor;
@@ -182,14 +234,19 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
     public void destroy() {
         super.destroy();
         ItemHelper.dropContents(level, worldPosition, fuel);
+        ItemHelper.dropContents(level, worldPosition, ash);
     }
 
     @Override
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.put("Fuel", fuel.serializeNBT(registries));
         compound.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        if (spec.ash() != null)
+            compound.put("Ash", ash.serializeNBT(registries));
+        if (spec.exhaust() != null)
+            compound.put("Exhaust", exhaust.writeToNBT(registries, new CompoundTag()));
         compound.putInt("BurnTime", burnTime);
-        compound.putInt("HeatRpm", heatRpm);
+        compound.putInt("HeatRpm", freeRpm);
         compound.putBoolean("Powered", powered);
         super.write(compound, registries, clientPacket);
     }
@@ -199,7 +256,11 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
         fuel.deserializeNBT(registries, compound.getCompound("Fuel"));
         tank.readFromNBT(registries, compound.getCompound("Tank"));
         burnTime = compound.getInt("BurnTime");
-        heatRpm = compound.getInt("HeatRpm");
+        freeRpm = compound.getInt("HeatRpm");
+        if (compound.contains("Ash"))
+            ash.deserializeNBT(registries, compound.getCompound("Ash"));
+        if (compound.contains("Exhaust"))
+            exhaust.readFromNBT(registries, compound.getCompound("Exhaust"));
         powered = compound.getBoolean("Powered");
         super.read(compound, registries, clientPacket);
     }
@@ -207,7 +268,12 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        String status = powered ? "stopped" : isRunning() ? "running" : spec.takesItems() || spec.tank() > 0 ? "no_fuel" : "no_heat";
+        String status = powered ? "stopped" : isRunning() ? "running" : choked() ? "choked" : spec.takesItems() || spec.tank() > 0 ? "no_fuel"
+            : switch (spec.source()) {
+                case WIND -> "no_wind";
+                case WATER -> "no_water";
+                default -> "no_heat";
+            };
         tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.generator_kit." + status))
             .withStyle(isRunning() ? ChatFormatting.GREEN : ChatFormatting.GOLD));
         if (!fuel.getStackInSlot(0).isEmpty())
@@ -215,6 +281,8 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
                 .withStyle(ChatFormatting.GRAY));
         if (spec.tank() > 0)
             containedFluidTooltip(tooltip, isPlayerSneaking, tank);
+        if (spec.exhaust() != null)
+            containedFluidTooltip(tooltip, isPlayerSneaking, exhaust);
         return true;
     }
 }

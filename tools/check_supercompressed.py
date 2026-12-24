@@ -30,6 +30,7 @@ from _check_common import ASSETS, DATA, MOD, ROOT, cli, own
 sys.path.insert(0, str(ROOT / "tools/tables"))
 from fluid_sets_table import SETS as FLUID_SETS  # noqa: E402
 from generators_table import GENERATORS  # noqa: E402
+from pipe_devices_table import DEVICES  # noqa: E402
 
 NAME = "check_supercompressed"
 PREFIXES = ("super-",)
@@ -71,6 +72,8 @@ PENDING = {"compressed_" + base for base in (
     "banbury_mixer", "calender", "tyre_press", "tyre_shredder",
     # Oil Expansion chat 8: plastics machines, same
     "blow_moulder", "film_blower", "thermoformer", "plastics_recycler",
+    # Pipe devices of tools/tables/pipe_devices_table.py stop at Compressed, like the plumbing twins
+    *(e["id"] for e in DEVICES if e.get("compressed")),
     # Engines stop at Compressed, those of tools/tables/generators_table.py too
     *(e["id"] for e in GENERATORS))}
 

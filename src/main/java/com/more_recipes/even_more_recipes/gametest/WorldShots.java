@@ -39,6 +39,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import com.more_recipes.even_more_recipes.linkkit.LinkEndBlock;
+import com.more_recipes.even_more_recipes.linkkit.LinkEndBlockEntity;
 
 /**
  * Pictures of blocks in a real world, for {@code python3 tools/check_client.py --world}: opens a new flat world, places the listed
@@ -251,6 +253,13 @@ public final class WorldShots {
         }
         for (int i = 0; i < blocks.size(); i++)
             level.setBlock(spot(i), blocks.get(i).defaultBlockState(), Block.UPDATE_ALL);
+        for (int i = 0; i < blocks.size(); i++) // a second end for each link, so that its line shows
+            if (blocks.get(i) instanceof LinkEndBlock) {
+                BlockPos up = spot(i).offset(-2, 2, 0);
+                level.setBlock(up, blocks.get(i).defaultBlockState(), Block.UPDATE_ALL);
+                if (level.getBlockEntity(spot(i)) instanceof LinkEndBlockEntity from && level.getBlockEntity(up) instanceof LinkEndBlockEntity to)
+                    LinkEndBlockEntity.link(from, to, 1);
+            }
         double middle = -(COLUMNS - 1) * SPACING / 2.0 + 0.5;
         // Frames the whole page at the field of view set above.
         player.teleportTo(level, middle, FLOOR + 6.85, -(ROWS - 1) * SPACING - 5.4, 0, 38);

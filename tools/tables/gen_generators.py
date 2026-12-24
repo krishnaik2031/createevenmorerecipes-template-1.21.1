@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Writes the power sources of generators_table.py (format there) on workshop/generator/GeneratorKit."""
 
+import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from generators_table import GENERATORS  # noqa: E402
-from tables_common import Owned, check_fluid, check_keys, g, names, one, shown, title, write_text  # noqa: E402
+from tables_common import METALS, Owned, check_fluid, check_keys, g, names, one, shown, title, write_text  # noqa: E402
 import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/workshop/generator/GeneratedGenerators.java"
@@ -15,11 +16,27 @@ TEX = "block/generators/"
 FACTOR = 4  # GeneratorSpec.COMPRESSED_FACTOR
 BODY = [((0, 0, 0), (16, 4, 16), "#side"), ((1, 4, 2), (15, 14, 15), "#drum"), ((0, 14, 0), (16, 16, 16), "#side"),
         ((3, 4, 0), (13, 14, 2), "#front")]
-METALS = {"cast_iron": (92, 95, 102), "bronze": (176, 122, 62), "steel": (128, 138, 150)}
 
 
 def fuels(e):
     return e["fuel"] if isinstance(e["fuel"], list) else [e["fuel"]]
+
+
+FREE = {"heat": "runsOnHeat", "wind": "runsOnWind", "water": "runsOnWater"}
+
+
+def rotor(metal, accent, lit):
+    """Eight blades round a hub: the front of a wind or water engine."""
+    img = art.casing(metal, accent, False)
+    for y in range(3, 13):
+        for x in range(3, 13):
+            dx, dy = x - 7.5, y - 7.5
+            if dx * dx + dy * dy > 27:
+                continue
+            blade = dx * dy == 0 or abs(dx) < 1 or abs(dy) < 1 or abs(abs(dx) - abs(dy)) < 0.6
+            hub = dx * dx + dy * dy < 3
+            img.putpixel((x, y), (art.shade(metal, 0.7) if hub else (accent if lit else art.shade(accent, 0.7)) if blade else (28, 28, 32)) + (255,))
+    return img
 
 
 def front(metal, accent, lit):
@@ -34,8 +51,9 @@ def front(metal, accent, lit):
 
 def assets(owned, e, name, compressed):
     metal, accent = METALS[e["look"][0]], e["look"][1]
+    face = rotor if {"wind", "water"} & set(f for f in fuels(e) if isinstance(f, str)) else front
     images = {"side": art.casing(metal, accent, compressed), "drum": art.ribbed(metal, accent, compressed),
-              "front": front(metal, accent, False), "front_lit": front(metal, accent, True)}
+              "front": face(metal, accent, False), "front_lit": face(metal, accent, True)}
     for part, img in images.items():
         g.save_texture("%s%s_%s" % (TEX, name, part), img)
         owned.file(g.ASSETS / ("textures/%s%s_%s.png" % (TEX, name, part)))
@@ -67,14 +85,18 @@ def crafting(owned, e):
 def spec(e):
     out = "GeneratorSpec.of(%d, %g)" % (e["rpm"], e["su"])
     for fuel in fuels(e):
-        if fuel == "heat":
-            out += ".runsOnHeat()"
+        if fuel in FREE:
+            out += ".%s()" % FREE[fuel]
         elif fuel[0] == "any":
             out += ".burnsAnyFuel(%d)" % fuel[1]
         elif fuel[0] == "fluid":
             out += '.burnsFluid("%s", %d)' % (ref(fuel[1]), fuel[2])
         else:
             out += '.burnsItem("%s", %d)' % (ref(fuel[0]), fuel[1])
+    if "exhaust" in e:
+        out += '.givesExhaust("%s", %d)' % (ref(e["exhaust"][0]), e["exhaust"][1])
+    if "ash" in e:
+        out += '.leavesAsh("%s", %gf)' % (ref(e["ash"][0]), e["ash"][1])
     return out + (".withTank(%d)" % e["tank"] if "tank" in e else "")
 
 
@@ -87,14 +109,27 @@ def info(e, factor, known):
     for fuel in fuels(e):
         if fuel == "heat":
             said.append("the heat of a burner below (superheated: twice the speed)")
+        elif fuel == "wind":
+            said.append("wind under open sky (nothing below Y 64, faster up high, in rain and in storms)")
+        elif fuel == "water":
+            said.append("water below it (flowing: full speed, still: half)")
         elif fuel[0] == "any":
             said.append("any furnace fuel, for 1/%d of its burn time" % (fuel[1] * factor))
         elif fuel[0] == "fluid":
             said.append("%s a second" % shown((fuel[1], fuel[2] * factor), known))
         else:
             said.append("%s (%g seconds each)" % (shown(fuel[0], known), fuel[1] / factor / 20))
-    return ("%s Runs on %s. Gives %s SU at %d RPM (%g SU per RPM), from the shaft at the back. A redstone signal stops it."
-            % (e["info"], " or ".join(said), format(int(e["su"] * factor * e["rpm"]), ","), e["rpm"], e["su"] * factor))
+    return ("%s Runs on %s. Gives %s SU at %d RPM (%g SU per RPM), from the shaft at the back. A redstone signal stops it.%s"
+            % (e["info"], " or ".join(said), format(int(e["su"] * factor * e["rpm"]), ","), e["rpm"], e["su"] * factor, left_over(e, factor, known)))
+
+
+def left_over(e, factor, known):
+    out = ""
+    if "exhaust" in e:
+        out += " It gives %s a second while it burns: pipe it off, a full tank stops it." % shown((e["exhaust"][0], e["exhaust"][1] * factor), known)
+    if "ash" in e:
+        out += " It leaves %s after %d%%%% of the items it burns: take it out, 64 of them stop it." % (shown(e["ash"][0], known), round(e["ash"][1] * 100))
+    return out
 
 
 def java():
@@ -118,12 +153,17 @@ def main():
     labels = {"block.%s.%s" % (g.MOD, e["id"]): e.get("name", title(e["id"])) for e in GENERATORS}
     known = {**names(), **labels}
     for e in GENERATORS:
-        check_keys(e, {"id", "rpm", "su", "fuel", "look", "craft", "info"}, {"name", "tank", "mechanism", "map"})
+        check_keys(e, {"id", "rpm", "su", "fuel", "look", "craft", "info"}, {"name", "tank", "mechanism", "map", "exhaust", "ash", "ponder"})
         uid, key = e["id"], "block.%s.%s" % (g.MOD, e["id"])
         if e["look"][0] not in METALS:
             sys.exit("%s: metals are %s" % (uid, " ".join(METALS)))
-        fuels = e["fuel"] if isinstance(e["fuel"], list) else [e["fuel"]]
-        for fuel in fuels:
+        free = [f for f in fuels(e) if isinstance(f, str)]
+        if len(free) > 1 or set(free) - set(FREE):
+            sys.exit('%s: one of "heat", "wind", "water" at most' % uid)
+        burned = [f for f in fuels(e) if not isinstance(f, str)]
+        if "exhaust" in e and not burned or "ash" in e and all(f[0] == "fluid" for f in burned):
+            sys.exit("%s: exhaust comes from a burned fuel, ash from a burned item" % uid)
+        for fuel in fuels(e):
             if fuel[0] == "fluid":
                 check_fluid(e["id"], ref(fuel[1]))
         owned.new(uid, e, key)
@@ -132,7 +172,10 @@ def main():
             owned.lang({"block.%s.%s" % (g.MOD, name): ("Compressed " if factor > 1 else "") + labels[key], **g.info(name, info(e, factor, known))})
         crafting(owned, e)
     write_text(JAVA, java())
+    changed = owned.changed()
     print("%d generators, %d removed" % (len(GENERATORS), owned.finish()))
+    if changed:  # after finish(): the scenes read the names it wrote
+        subprocess.run([sys.executable, str(HERE / "gen_machine_ponder.py")], check=True)
 
 
 if __name__ == "__main__":

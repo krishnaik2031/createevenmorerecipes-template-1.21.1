@@ -122,6 +122,7 @@ public class CreateEvenMoreRecipesClient {
         WorkshopClient.init(modEventBus);
         com.more_recipes.even_more_recipes.workshop.client.GeneratorKitClient.init(modEventBus); // every GeneratorKit block
         com.more_recipes.even_more_recipes.workshop.client.MachineKitClient.init(modEventBus); // every MachineKit machine
+        com.more_recipes.even_more_recipes.linkkit.client.LinkKitClient.init(modEventBus); // every LinkKit link
         // Industry update: fluids (and later its machines' partials, renderers and visuals)
         IndustryClient.init(modEventBus);
         // Fabrication update: partials, renderers and visuals of its machines
