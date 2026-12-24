@@ -19,12 +19,16 @@ Errors: gated-tag
 """
 import re
 import sys
+from pathlib import Path
 
 from _check_common import RES, cli
 
 NAME = "check_gated_tags"
 PREFIXES = ("gated-tag",)  # finding ids this check emits (stale-allowlist detection)
 METALS = "steel|bronze|forged_bronze|cast_iron|titanium|blazesteel|galvanized_iron|hardened_steel|red_alloy|calloy|wrought_iron|pewter|babbitt_metal|brazing_alloy|silicon_bronze|spring_steel|tool_steel|ferrosilicon|nichrome|invar|constantan|titanium_carbide|ductile_iron|gunmetal|stainless_steel|carbon_steel|fortified_steel|cryosteel|electrical_steel|weathering_steel|armour_steel|white_iron|silal"
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tables"))
+from metals_table import METALS as TABLE_METALS  # noqa: E402
+METALS = "|".join([METALS, *(m["id"] for m in TABLE_METALS)])
 # Names a foreign mod may fill in a c: form without a gate. Anything else under a metal form fails the check.
 UNGATED = {"iron", "copper", "gold", "lead", "tin", "zinc", "nickel", "silver", "aluminum", "uranium", "osmium",
            "brass", "electrum", "obsidian", "redstone", "wooden", "blaze", "fiberglass"}

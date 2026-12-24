@@ -19,7 +19,11 @@ public enum TransportTier {
     BLAZESTEEL("blazesteel", "Blazesteel", 9f, 64, 2, 64, 2, 2.5f, 7, 21, 32, 16, 4f),
     CRYOSTEEL("cryosteel", "Cryosteel", 12f, 64, 1, 64, 1, 3f, 8, 24, 36, 20, 4f),
     // Side-grade with Steel's numbers. Keep it last: belts save the tier's ordinal.
-    STAINLESS("stainless_steel", "Stainless Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f);
+    STAINLESS("stainless_steel", "Stainless Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f),
+    // Appended by tools/tables/gen_transport_sets.py from transport_sets_table.py: never edit between the marks.
+    // <table>
+    // </table>
+    ;
 
     public final String id;
     public final String displayName;
@@ -43,6 +47,21 @@ public enum TransportTier {
     public final int depotStacks;
     /** Depot: how fast an item settles in the middle where it can be processed or passed on (Create's depot: 1; 4 or more is instant). */
     public final float depotSpeed;
+
+    private MapColor mapColor = MapColor.METAL;
+    private float hardness = 4f;
+    private DyeColor dye = DyeColor.LIGHT_GRAY;
+
+    /** A table tier: also its map colour, hardness and belt colour. */
+    TransportTier(String id, String displayName, float chuteMotion, int chuteExtract, int funnelCooldown, int funnelAmount,
+                  int tunnelTimer, float beltSpeed, int vaultWidth, int vaultLength, int vaultSlots, int depotStacks, float depotSpeed,
+                  MapColor mapColor, float hardness, DyeColor dye) {
+        this(id, displayName, chuteMotion, chuteExtract, funnelCooldown, funnelAmount, tunnelTimer, beltSpeed, vaultWidth, vaultLength,
+            vaultSlots, depotStacks, depotSpeed);
+        this.mapColor = mapColor;
+        this.hardness = hardness;
+        this.dye = dye;
+    }
 
     TransportTier(String id, String displayName, float chuteMotion, int chuteExtract, int funnelCooldown, int funnelAmount,
                   int tunnelTimer, float beltSpeed, int vaultWidth, int vaultLength, int vaultSlots, int depotStacks, float depotSpeed) {
@@ -89,6 +108,7 @@ public enum TransportTier {
             case BLAZESTEEL -> base.mapColor(MapColor.COLOR_ORANGE).strength(5.0f, 8.0f);
             case CRYOSTEEL -> base.mapColor(MapColor.ICE).strength(5.5f, 9.0f);
             case STAINLESS -> base.mapColor(MapColor.METAL).strength(4.0f, 6.0f);
+            default -> base.mapColor(mapColor).strength(hardness, hardness * 1.5f);
         };
     }
 
@@ -102,6 +122,7 @@ public enum TransportTier {
             case BLAZESTEEL -> DyeColor.ORANGE;
             case CRYOSTEEL -> DyeColor.CYAN;
             case STAINLESS -> DyeColor.LIGHT_GRAY;
+            default -> dye;
         };
     }
 

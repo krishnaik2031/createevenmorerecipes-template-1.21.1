@@ -76,7 +76,13 @@ def scene(s, blocks):
 """ if heat else "") % (camel(uid), uid, q(s["title"])) + text(top, s["intro"])
     if heat:
         out += "\n" + text("util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST)",
+                           "The Extreme Blaze Burner below gives Ultra heat. Without it the machine waits." if heat == "ultra" else
                            "The Blaze Burner below gives the heat. Without enough of it the machine waits.")
+    if s.get("cold"):
+        out += """
+        scene.world().showSection(util.select().position(0, %d, 2), Direction.EAST);
+        scene.idle(10);
+""" % y + text("util.vector().topOf(0, %d, 2)" % y, "A Cold Plate on any side gives the cold. Recipes say how cold it must be.")
     for key, var, z, pipe_z, side, words in (
             ("fluid", "supplyPos", 4, 3, "NORTH", "Pipe the fluid in from any side but %s." % ("the top" if heat else "the bottom")),
             ("second_fluid", "secondPos", 0, 1, "SOUTH", "The second fluid has a tank of its own inside.")):

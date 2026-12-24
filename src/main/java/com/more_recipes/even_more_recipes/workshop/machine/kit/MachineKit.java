@@ -69,8 +69,7 @@ public final class MachineKit {
     public static Tiers machine(String id, String recipeName, MachineLayout layout, double stressPerRpm,
                                 Supplier<BlockBehaviour.Properties> properties) {
         WorkshopRecipeType[] type = new WorkshopRecipeType[1];
-        StandardProcessingRecipe.Factory<KitRecipe> factory = params -> new KitRecipe(type[0], params, layout);
-        type[0] = WorkshopRecipeType.create(recipeName, factory);
+        type[0] = WorkshopRecipeType.create(recipeName, () -> KitRecipe.serializer(params -> new KitRecipe(type[0], params, layout)));
         Tiers tiers = new Tiers(id, recipeName, type[0], layout, stressPerRpm,
             register(id, CompressionTier.NONE, type[0], layout, properties.get()),
             register("compressed_" + id, CompressionTier.COMPRESSED, type[0], layout.compressed(), properties.get()),
@@ -86,7 +85,7 @@ public final class MachineKit {
         Machine<KitMachineBlock, KitMachineBlockEntity>[] machine = new Machine[1];
         boolean compressed = tier.isCompressed();
         Function<BlockBehaviour.Properties, KitMachineBlock> block =
-            props -> new KitMachineBlock(props, compressed, () -> machine[0].type().get(), recipes, layout.heated());
+            props -> new KitMachineBlock(props, compressed, () -> machine[0].type().get(), recipes, layout.heated(), layout.cooled());
         BlockEntityFactory<KitMachineBlockEntity> blockEntity =
             (type, pos, state) -> new KitMachineBlockEntity(type, pos, state, compressed, layout);
         machine[0] = tier == CompressionTier.SUPER ? WorkshopMachines.registerSuper(id, block, blockEntity, properties)

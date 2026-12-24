@@ -739,6 +739,9 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.workshop.machine.kit.GeneratedMachines.init(); // tools/tables/gen_machines.py
         com.more_recipes.even_more_recipes.fluids.GeneratedFluids.init(); // tools/tables/gen_fluids.py
         com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.init(); // tools/tables/gen_fluid_sets.py
+        com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.init(); // tools/tables/gen_metals.py
+        com.more_recipes.even_more_recipes.workshop.generator.GeneratedGenerators.init(); // tools/tables/gen_generators.py
+        com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.init(); // tools/tables/gen_sensors.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.init();
         com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();
@@ -818,6 +821,7 @@ public class CreateEvenMoreRecipes {
         // Hook our blocks into the Create systems Create's own blocks join through Registrate (which we don't use).
         event.enqueueWork(() -> {
             BlockKit.commonSetup();
+            com.more_recipes.even_more_recipes.workshop.generator.GeneratorKit.commonSetup();
             ParallelMachines.commonSetup();
             // Tiered fluid blocks: contraption storage, Display Links, stress values, encasing.
             for (FluidSet set : FluidSet.all())
@@ -1163,6 +1167,8 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.culinary.FoodTable.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.parts.GeneratedItems.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.ITEMS.forEach(out);
+            com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.ITEMS.forEach(out);
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(out); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(out);

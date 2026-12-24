@@ -18,12 +18,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 
 /** The block entity of every {@link MachineKit} machine. */
 public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitRecipe> implements HeatDemander {
 
     /** The heat below, for machines with {@link MachineLayout#withHeat}; always NONE for the others. */
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
+    /** The best Cold Plate around, for machines with {@link MachineLayout#withCold}. */
+    private ColdLevel cold = ColdLevel.NONE;
+    /** Client copy of what the running recipe lacks, for the status line. */
+    private boolean needsUltra;
+    private ColdLevel needsCold = ColdLevel.NONE;
     private boolean heatScanRequested = true;
 
     KitMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, boolean compressed, MachineLayout layout) {
@@ -47,17 +53,21 @@ public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitR
     }
 
     private boolean heatOk() {
-        return !layout.heated() || currentRecipe == null || heat.satisfies(currentRecipe.getRequiredHeat());
+        return currentRecipe == null || !layout.heated() && !layout.cooled()
+            || currentRecipe.heatSatisfied(heat) && cold.satisfies(currentRecipe.cold());
     }
 
     @Override
     public void tick() {
-        if (layout.heated() && level != null && !level.isClientSide) {
+        if ((layout.heated() || layout.cooled()) && level != null && !level.isClientSide) {
             if (heatScanRequested) {
                 heatScanRequested = false;
-                AutoclaveHeat found = holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())));
-                if (!found.equals(heat)) {
+                AutoclaveHeat found = layout.heated() ? holdHeat(AutoclaveHeat.of(level.getBlockState(worldPosition.below())))
+                    : AutoclaveHeat.NONE;
+                ColdLevel foundCold = layout.cooled() ? ColdLevel.around(level, worldPosition) : ColdLevel.NONE;
+                if (!found.equals(heat) || foundCold != cold) {
                     heat = found;
+                    cold = foundCold;
                     markDirty();
                 }
             }
@@ -80,12 +90,15 @@ public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitR
 
     @Override
     protected MutableComponent needsHeatText() {
-        return Component.translatable("createevenmorerecipes.gemworks.needs_heat");
+        if (needsCold != ColdLevel.NONE)
+            return Component.translatable("createevenmorerecipes.chiller.needs_cold",
+                Component.translatable("createevenmorerecipes.cold." + needsCold.key()));
+        return Component.translatable("createevenmorerecipes.gemworks." + (needsUltra ? "needs_ultra" : "needs_heat"));
     }
 
     @Override
     public HeatCondition heatDemand() {
-        return !layout.heated() || currentRecipe == null || stalled || workingSpeed() < layout.minRpm() ? HeatCondition.NONE
+        return !layout.heated() || currentRecipe == null || currentRecipe.ultra() || stalled || workingSpeed() < layout.minRpm() ? HeatCondition.NONE
             : currentRecipe.getRequiredHeat();
     }
 
@@ -95,6 +108,12 @@ public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitR
             compound.putInt("HeatLevel", heat.level().ordinal());
             compound.putBoolean("HeatUltra", heat.ultra());
         }
+        if (layout.cooled())
+            compound.putInt("Cold", cold.ordinal());
+        if (clientPacket && currentRecipe != null && !heatOk()) {
+            compound.putBoolean("NeedsUltra", currentRecipe.ultra());
+            compound.putInt("NeedsCold", cold.satisfies(currentRecipe.cold()) ? 0 : currentRecipe.cold().ordinal());
+        }
         super.write(compound, registries, clientPacket);
     }
 
@@ -103,8 +122,11 @@ public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitR
         if (layout.heated()) {
             HeatLevel[] levels = HeatLevel.values();
             heat = new AutoclaveHeat(levels[Math.clamp(compound.getInt("HeatLevel"), 0, levels.length - 1)], compound.getBoolean("HeatUltra"));
-            heatScanRequested = true;
         }
+        cold = ColdLevel.byOrdinal(compound.getInt("Cold"));
+        heatScanRequested = true;
+        needsUltra = compound.getBoolean("NeedsUltra");
+        needsCold = ColdLevel.byOrdinal(compound.getInt("NeedsCold"));
         super.read(compound, registries, clientPacket);
     }
 
@@ -114,6 +136,9 @@ public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitR
         if (layout.heated())
             tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.crucible.heat",
                 Component.translatable("createevenmorerecipes.crucible.heat." + heat.key()))).withStyle(ChatFormatting.GRAY));
+        if (layout.cooled())
+            tooltip.add(Component.literal("    ").append(Component.translatable("createevenmorerecipes.machine_kit.cold",
+                Component.translatable("createevenmorerecipes.cold." + cold.key()))).withStyle(ChatFormatting.GRAY));
         return true;
     }
 }
