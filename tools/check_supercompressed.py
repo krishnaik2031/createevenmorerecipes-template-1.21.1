@@ -50,6 +50,8 @@ PENDING = {"compressed_" + base for base in (
     "flash_freezer", "cryo_crystallizer", "vacuum_deposition_chamber",
     # Deep Freeze chat 5: the Compressed Boil-Off Turbine (a TankGenerator; its Supercompressed twin was dropped in chat 6)
     "boil_off_turbine",
+    # The Steel chemistry twins that were empty Steel Works shells at first; possible Supercompressed twins later
+    "steam_cracker", "hydrotreater", "prilling_tower",
     # Pyro chat 10: the Compressed Pyro twins; no Supercompressed siblings (by design, the update stops at Compressed)
     "fuel_briquette_press", "star_roller", "rocket_roller", "dynamite_roller", "stirling_engine", "two_stroke_engine", "gas_engine",
     "rotary_engine", "cogeneration_unit", "pellet_burner", "gas_burner", "oil_burner",

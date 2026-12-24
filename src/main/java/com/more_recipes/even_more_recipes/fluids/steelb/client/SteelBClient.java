@@ -20,6 +20,7 @@ public final class SteelBClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Hydrotreaters.BE.get(), TopShaftRenderer::new);
+        event.registerBlockEntityRenderer(Hydrotreaters.COMPRESSED.type(), TopShaftRenderer::new);
         event.registerBlockEntityRenderer(Polymerizers.BE.get(), TopShaftRenderer::new);
         event.registerBlockEntityRenderer(Polymerizers.COMPRESSED_BE.get(), TopShaftRenderer::new);
         event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.POLYMERIZER.type().get(), TopShaftRenderer::new);
@@ -28,6 +29,8 @@ public final class SteelBClient {
     private static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             SimpleBlockEntityVisualizer.builder(Hydrotreaters.BE.get())
+                .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
+            SimpleBlockEntityVisualizer.builder(Hydrotreaters.COMPRESSED.type())
                 .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
             SimpleBlockEntityVisualizer.builder(Polymerizers.BE.get())
                 .factory(TopShaftRenderer.visual()).skipVanillaRender(be -> true).apply();
