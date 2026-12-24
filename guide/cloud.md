@@ -23,7 +23,7 @@ Most work on this repo happens in Claude Code cloud sessions; local sessions fol
 3. `/finish`: sync, full checks, commit, `tools/cloud_finish.sh "<title>" <body file>`.
 4. The script takes the next free version number, waits for CI (2 minutes, 4-5 when code or `tools/` changed: then the game tests and generators run too) and merges the PR without asking. The local checkout then needs `git pull --no-rebase fork main`.
 
-**Several sessions at once** each have their own VM, so they never disturb each other's files; they meet in the PRs. The second session to finish finds `main` moved: `tools/cloud_finish.sh` then merges `main`, compiles, reruns the full check, pushes and waits for CI again by itself, until it is merged. It stops only on a real conflict or a red check. Resolve conflicts yourself; ask the user only if there is no telling how. Regenerate `en_us.json` and other generated files instead of merging them by hand.
+**Several sessions at once** each have their own VM, so they never disturb each other's files; they meet in the PRs. The second session to finish finds `main` moved: `tools/cloud_finish.sh` then merges `main`, compiles, reruns the full check, pushes and waits for CI again by itself, until it is merged. It stops only on a real conflict or a red check. Resolve conflicts yourself; ask the user only if there is no telling how. `en_us.json` and the tag files merge by key on their own (`tools/merge_json.py`, a git merge driver); regenerate other generated files instead of merging them by hand.
 
 ## Checks and their cost (4 cores, 16 GB; measured 2026-12-22)
 

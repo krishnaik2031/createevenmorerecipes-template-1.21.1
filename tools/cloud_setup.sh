@@ -20,6 +20,9 @@ python3 -c 'import PIL, sys; sys.exit(PIL.__version__ != "11.3.0")' 2>/dev/null 
 mkdir -p "$gradle_home/init.d" && cp "$root/tools/cloud/mirror.init.gradle" "$gradle_home/init.d/" \
   || echo "cloud_setup: could not install the Maven mirror (tools/cloud/mirror.init.gradle)"
 
+# en_us.json and the tag files merge by key (.gitattributes).
+(cd "$root" && git config merge.cemr-json.driver "python3 tools/merge_json.py %O %A %B")
+
 # Create's sources jar for tools/create_src.py (the build alone does not download it).
 ver=$(prop create_version); mc=$(prop minecraft_version); name="create-$mc-$ver-sources.jar"
 dir="$modules/com.simibubi.create/create-$mc/$ver/manual"

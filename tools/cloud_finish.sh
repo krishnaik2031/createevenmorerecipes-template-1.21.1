@@ -57,6 +57,7 @@ sync_main() {
   # A cloud clone holds only the last commits: without the rest, merging an older branch fails with "unrelated histories".
   [ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch -q --unshallow origin
   fetch_main
+  git config merge.cemr-json.driver "python3 tools/merge_json.py %O %A %B"
   echo "mod_version: branch $(version_of HEAD), main $(version_of origin/main)"
   git merge --no-edit origin/main || resolve_version || { echo "CONFLICTS (exit 6): resolve them on this branch, never on main; ask the user only if you have no idea how"; exit 6; }
 }
