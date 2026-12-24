@@ -30,6 +30,9 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.simibubi.create.content.processing.recipe.HeatCondition;
+import com.simibubi.create.foundation.utility.CreateLang;
+import net.minecraft.client.Minecraft;
 
 /**
  * JEI page of a Workshop-base machine of the Frontier + Workshop expansion (Retting Tank, Spinning Wheel): the ingredients in a
@@ -41,9 +44,16 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
 
     private final Supplier<? extends Block> machine;
 
+    private final boolean heated;
+
     public GridCategory(Info<R> info, Supplier<? extends Block> machine) {
+        this(info, machine, false);
+    }
+
+    private GridCategory(Info<R> info, Supplier<? extends Block> machine, boolean heated) {
         super(info);
         this.machine = machine;
+        this.heated = heated;
     }
 
     /**
@@ -53,15 +63,23 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
     @SafeVarargs
     public static <R extends StandardProcessingRecipe<SingleRecipeInput>> CreateRecipeCategory<R> create(
         Class<R> recipeClass, IRecipeTypeInfo type, Supplier<? extends Block> machine, String name, Supplier<? extends Block>... twins) {
+        return create(recipeClass, type, false, machine, name, twins);
+    }
+
+    /** {@code heated}: with Create's heat bar under the grid, for recipes that may have a heat requirement. */
+    @SafeVarargs
+    public static <R extends StandardProcessingRecipe<SingleRecipeInput>> CreateRecipeCategory<R> create(
+        Class<R> recipeClass, IRecipeTypeInfo type, boolean heated, Supplier<? extends Block> machine, String name,
+        Supplier<? extends Block>... twins) {
         CreateRecipeCategory.Builder<R> builder = new CreateRecipeCategory.Builder<R>(recipeClass)
             .addTypedRecipes(type)
             .catalyst(machine::get)
             .itemIcon(machine.get())
-            .emptyBackground(190, 76);
+            .emptyBackground(190, heated ? 99 : 76);
         for (Supplier<? extends Block> twin : twins)
             builder.catalyst(twin::get);
         return builder.build(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name),
-            info -> new GridCategory<>(info, machine));
+            info -> new GridCategory<>(info, machine, heated));
     }
 
     /** The recipe's ingredients with equal ones merged: one stack list per distinct ingredient, sized to its count. */
@@ -115,5 +133,10 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
             .scale(1.6)
             .at(90, 6)
             .render(graphics);
+        if (!heated)
+            return;
+        HeatCondition heat = recipe.getRequiredHeat();
+        (heat == HeatCondition.NONE ? AllGuiTextures.JEI_NO_HEAT_BAR : AllGuiTextures.JEI_HEAT_BAR).render(graphics, 4, 76);
+        graphics.drawString(Minecraft.getInstance().font, CreateLang.translateDirect(heat.getTranslationKey()), 9, 82, heat.getColor(), false);
     }
 }

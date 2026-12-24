@@ -8,7 +8,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 from machines_table import MACHINES  # noqa: E402
 from ponder_table import SCENES  # noqa: E402
 
-KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed"}
+KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed", "heat"}
 
 
 def first(specs, fluid):
@@ -18,16 +18,17 @@ def first(specs, fluid):
 def of_machine(m):
     name = m.get("name") or " ".join(w.capitalize() for w in m["id"].split("_"))
     _, ins, outs, *_ = m["recipes"][0]
-    return {"id": m["id"], "title": "%s with the %s" % (m["type"][1], name), "intro": "The %s: %s It is powered by a shaft from below."
-            % (name, m["info"]), "stress": m["stress"], "item": first(ins, False), "result": first(outs, False),
-            "fluid": first(ins, True), "fluid_result": first(outs, True), **(m.get("ponder") or {})}
+    return {"id": m["id"], "title": "%s with the %s" % (m["type"][1], name), "intro": "The %s: %s" % (name, m["info"]), "stress": m["stress"], "item": first(ins, False), "result": first(outs, False),
+            "heat": any(line[3:] and "heat" in line[3] for line in m["recipes"]),
+            "fluid": first(ins, True), "fluid_result": first(outs, True), **(m.get("ponder") or {}), "shaft": "intro" not in (m.get("ponder") or {})}
 
 
 def all_scenes():
     scenes = list(SCENES) + [of_machine(m) for m in MACHINES if m.get("ponder") is not False]
     for s in scenes:
-        if set(s) - KEYS or not {"id", "title", "intro", "stress"} <= set(s):
+        if set(s) - KEYS - {"shaft"} or not {"id", "title", "intro", "stress"} <= set(s):
             sys.exit("%s: a Ponder entry has the keys of tools/tables/ponder_table.py" % s.get("id"))
+        s["intro"] += " It is powered by a shaft from %s." % ("above" if s.get("heat") else "below") if s.pop("shaft", False) else ""
         for key in ("item", "result", "fluid", "fluid_result"):
             spec = s.setdefault(key, None)
             if "#" in str(spec[0] if isinstance(spec, tuple) else spec):

@@ -19,7 +19,7 @@ import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
  * @param minRpm            the machine makes no progress below this speed (0: any speed above 0)
  */
 public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapacity, int outputTanks,
-                            int outputTankCapacity, int maxRuns, float minRpm) {
+                            int outputTankCapacity, int maxRuns, float minRpm, boolean heated) {
 
     /** Runs per cycle of a Compressed machine made by {@link #compressed()}. */
     public static final int COMPRESSED_RUNS = 16;
@@ -33,25 +33,36 @@ public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapaci
             throw new IllegalArgumentException("Bad machine layout");
     }
 
+    /** Without heat (only {@link #withHeat} machines have it). */
+    public MachineLayout(int inputSlots, int outputSlots, int inputTankCapacity, int outputTanks, int outputTankCapacity, int maxRuns,
+                         float minRpm) {
+        this(inputSlots, outputSlots, inputTankCapacity, outputTanks, outputTankCapacity, maxRuns, minRpm, false);
+    }
+
     /** Items only: input and output slots, one run per cycle, no tanks. */
     public static MachineLayout items(int inputSlots, int outputSlots) {
-        return new MachineLayout(inputSlots, outputSlots, 0, 0, 0, 1, 0);
+        return new MachineLayout(inputSlots, outputSlots, 0, 0, 0, 1, 0, false);
     }
 
     public MachineLayout withInputTank(int capacity) {
-        return new MachineLayout(inputSlots, outputSlots, capacity, outputTanks, outputTankCapacity, maxRuns, minRpm);
+        return new MachineLayout(inputSlots, outputSlots, capacity, outputTanks, outputTankCapacity, maxRuns, minRpm, heated);
     }
 
     public MachineLayout withOutputTanks(int count, int capacity) {
-        return new MachineLayout(inputSlots, outputSlots, inputTankCapacity, count, capacity, maxRuns, minRpm);
+        return new MachineLayout(inputSlots, outputSlots, inputTankCapacity, count, capacity, maxRuns, minRpm, heated);
     }
 
     public MachineLayout withMaxRuns(int runs) {
-        return new MachineLayout(inputSlots, outputSlots, inputTankCapacity, outputTanks, outputTankCapacity, runs, minRpm);
+        return new MachineLayout(inputSlots, outputSlots, inputTankCapacity, outputTanks, outputTankCapacity, runs, minRpm, heated);
     }
 
     public MachineLayout withMinRpm(float rpm) {
-        return new MachineLayout(inputSlots, outputSlots, inputTankCapacity, outputTanks, outputTankCapacity, maxRuns, rpm);
+        return new MachineLayout(inputSlots, outputSlots, inputTankCapacity, outputTanks, outputTankCapacity, maxRuns, rpm, heated);
+    }
+
+    /** MachineKit machines only: recipes may ask for heat, from a burner below; the shaft then goes in on top. */
+    public MachineLayout withHeat() {
+        return new MachineLayout(inputSlots, outputSlots, inputTankCapacity, outputTanks, outputTankCapacity, maxRuns, minRpm, true);
     }
 
     /**
@@ -60,7 +71,7 @@ public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapaci
      */
     public MachineLayout compressed() {
         return new MachineLayout(inputSlots, outputSlots * 2, inputTankCapacity * COMPRESSED_TANK_MULTIPLIER, outputTanks,
-            outputTankCapacity * COMPRESSED_TANK_MULTIPLIER, COMPRESSED_RUNS, minRpm);
+            outputTankCapacity * COMPRESSED_TANK_MULTIPLIER, COMPRESSED_RUNS, minRpm, heated);
     }
 
     /**
@@ -70,7 +81,7 @@ public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapaci
     public MachineLayout supercompressed() {
         return new MachineLayout(inputSlots, outputSlots * CompressionTier.SUPER_SLOT_FACTOR,
             inputTankCapacity * CompressionTier.SUPER_TANK_FACTOR, outputTanks,
-            outputTankCapacity * CompressionTier.SUPER_TANK_FACTOR, maxRuns * CompressionTier.SUPER_BATCH_FACTOR, minRpm);
+            outputTankCapacity * CompressionTier.SUPER_TANK_FACTOR, maxRuns * CompressionTier.SUPER_BATCH_FACTOR, minRpm, heated);
     }
 
     /**
@@ -79,7 +90,7 @@ public record MachineLayout(int inputSlots, int outputSlots, int inputTankCapaci
      */
     public MachineLayout calloy() {
         return new MachineLayout(inputSlots, (outputSlots * 3 + 1) / 2, inputTankCapacity * 2, outputTanks,
-            outputTankCapacity * 2, Math.max(maxRuns, CALLOY_RUNS), minRpm);
+            outputTankCapacity * 2, Math.max(maxRuns, CALLOY_RUNS), minRpm, heated);
     }
 
     public boolean hasTanks() {

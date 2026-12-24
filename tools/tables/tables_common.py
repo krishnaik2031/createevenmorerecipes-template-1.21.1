@@ -94,13 +94,6 @@ def names():
     return json.loads(LANG.read_text(encoding="utf-8"))
 
 
-def shade(colour, factor):
-    """factor < 1 darkens, > 1 lightens towards white."""
-    if factor <= 1:
-        return tuple(int(c * factor) for c in colour)
-    return tuple(int(c + (255 - c) * (factor - 1)) for c in colour)
-
-
 def write_text(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_text(encoding="utf-8") != text:

@@ -10,7 +10,8 @@ An entry is a dict:
   metal             cast_iron | bronze | steel: plates, gears, sheet block, casing colour, and the Supercompressed upgrade metal
   craft             (top, centre) of the plain recipe CTC/PMP/CKC (C plate, P centre, M mechanism, K shaft), or
                     (pattern, key) for your own. Keep the gates: guide/rules.md
-  recipes           [(name, inputs, results[, {"time": ticks}])]   specs: tables_common.py; at most 100 ticks by default
+  recipes           [(name, inputs, results[, {"time": ticks, "heat": "heated" | "superheated"}])]   specs: tables_common.py; at most 100 ticks by default.
+                    One recipe with heat makes it a heated machine: burner below, shaft on top
   info              what it does, in a sentence. Stress and a recipe list are added to the JEI text by the generator
 Optional:
   name              shown name (default: the id in words)

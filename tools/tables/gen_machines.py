@@ -16,82 +16,23 @@ import sys
 
 from PIL import Image
 
-from tables_common import HERE, Owned, g, inputs, names, one, parse, results, shade, shown, title, write_text
+from tables_common import HERE, Owned, g, inputs, names, one, parse, results, shown, title, write_text
 from machines_table import MACHINES
 
 MANIFEST = HERE / "machines_manifest.json"
 JAVA = g.JAVA / "workshop/machine/kit/GeneratedMachines.java"
 TEX = "block/machines/"
-METALS = {"cast_iron": (92, 95, 102), "bronze": (176, 122, 62), "steel": (128, 138, 150)}
-# The frame gen_supercompressed.py recognises by its exact colours and recasts in the upgrade metal (its GOLD_FRAME)
-GOLD_LIGHT, GOLD_DARK, GOLD_RIVET = (0xF2, 0xCC, 0x6A), (0x8E, 0x62, 0x18), (0xFF, 0xEE, 0xA0)
-SHAPES = {
-    "press": [((0, 0, 0), (16, 6, 16), "#side"), ((1, 6, 1), (3, 14, 3), "#drum"), ((13, 6, 13), (15, 14, 15), "#drum"),
-              ((1, 6, 13), (3, 14, 15), "#drum"), ((13, 6, 1), (15, 14, 3), "#drum"), ((4, 7, 4), (12, 11, 12), "#drum"),
-              ((0, 13, 0), (16, 16, 16), "#side")],
-    "drum": [((0, 0, 0), (16, 5, 16), "#side"), ((1, 5, 3), (15, 15, 13), "#drum"), ((0, 5, 5), (1, 12, 11), "#side"),
-             ((15, 5, 5), (16, 12, 11), "#side")],
-    "hood": [((0, 0, 0), (16, 7, 16), "#side"), ((2, 7, 2), (14, 9, 14), "#drum"), ((0, 7, 14), (16, 13, 16), "#side"),
-             ((0, 13, 0), (16, 16, 16), "#side")],
-    "hopper": [((0, 0, 0), (16, 9, 16), "#side"), ((2, 9, 2), (14, 12, 14), "#drum"), ((0, 12, 0), (16, 16, 3), "#side"),
-               ((0, 12, 13), (16, 16, 16), "#side"), ((0, 12, 3), (3, 16, 13), "#side"), ((13, 12, 3), (16, 16, 13), "#side")],
-    "tank": [((0, 0, 0), (16, 4, 16), "#side"), ((1, 4, 1), (15, 14, 15), "#drum"), ((0, 14, 0), (16, 16, 16), "#side")],
-    "tower": [((0, 0, 0), (16, 4, 16), "#side"), ((3, 4, 3), (13, 13, 13), "#drum"), ((1, 7, 1), (15, 9, 15), "#side"),
-              ((5, 13, 5), (11, 16, 11), "#side")],
-    "bed": [((0, 0, 0), (16, 8, 16), "#side"), ((1, 8, 5), (15, 11, 11), "#drum"), ((0, 8, 1), (2, 14, 15), "#side"),
-            ((14, 8, 1), (16, 14, 15), "#side")],
-}
-
-
-def grain(x, y):
-    return 0.95 + 0.025 * ((x * 5 + y * 11) % 5)
-
-
-def side(metal, accent, compressed):
-    """Bolted casing with a band in the machine's colour; the Compressed one has the gold frame."""
-    img = Image.new("RGBA", (16, 16))
-    for y in range(16):
-        for x in range(16):
-            edge_light, edge_dark = x == 0 or y == 0, x == 15 or y == 15
-            if x in (0, 15) and y in (0, 15) and compressed:
-                c = GOLD_RIVET
-            elif edge_dark:
-                c = GOLD_DARK if compressed else shade(metal, 0.55)
-            elif edge_light:
-                c = GOLD_LIGHT if compressed else shade(metal, 1.35)
-            elif y in (6, 7, 8, 9):
-                c = shade(accent, {6: 1.25, 9: 0.65}.get(y, 1.0) * grain(x, y) if y != 6 else 1.25)
-            elif x in (2, 13) and y in (3, 12):
-                c = shade(metal, 1.5)
-            elif x in (2, 13) and y in (4, 13):
-                c = shade(metal, 0.6)
-            else:
-                c = shade(metal, grain(x, y))
-            img.putpixel((x, y), c + (255,))
-    return img
-
-
-def drum(metal, accent, compressed):
-    """Ribbed inner body, a darker cut of the same metal with thin seams in the machine's colour."""
-    img = Image.new("RGBA", (16, 16))
-    body = shade(metal, 0.72 if not compressed else 0.6)
-    for y in range(16):
-        for x in range(16):
-            rib = x % 4
-            c = shade(accent, 0.8) if y in (2, 13) else shade(body, (1.18, 1.0, 0.92, 0.7)[rib])
-            img.putpixel((x, y), c + (255,))
-    return img
 
 
 def block(owned, name, shape, metal, accent, compressed):
-    tex = {"side": side(METALS[metal], accent, compressed), "drum": drum(METALS[metal], accent, compressed)}
+    tex = {"side": g.casing(g.METALS[metal], accent, compressed), "drum": g.ribbed(g.METALS[metal], accent, compressed)}
     for part, img in tex.items():
         g.save_texture("%s%s_%s" % (TEX, name, part), img)
         owned.file(g.ASSETS / ("textures/%s%s_%s.png" % (TEX, name, part)))
     ref = {part: "%s:%s%s_%s" % (g.MOD, TEX, name, part) for part in tex}
     g.write_model("block/%s/block" % name, {
         "parent": "minecraft:block/block", "textures": {**ref, "particle": ref["side"]},
-        "elements": [g.box(*b) for b in SHAPES[shape]]})
+        "elements": [g.box(*b) for b in g.MACHINE_SHAPES[shape]]})
     g.block_item(name)
     g.loot(name)
     g.cube_blockstate(name)
@@ -117,7 +58,8 @@ def crafting(owned, m):
 
 def info(m, known):
     """The JEI text: numbers and recipes come from the entry, so they cannot drift from the code."""
-    text = "%s Kinetic (%g SU/RPM, shaft below)." % (m["info"], m["stress"])
+    where = "shaft on top, burner below" if heated(m) else "shaft below"
+    text = "%s Kinetic (%g SU/RPM, %s)." % (m["info"], m["stress"], where)
     if len(m["recipes"]) <= 6:
         text += " Recipes: %s." % "; ".join("%s into %s" % (" and ".join(shown(i, known) for i in line[1]),
                                                              " and ".join(shown(r, known) for r in line[2]))
@@ -125,9 +67,13 @@ def info(m, known):
     return text
 
 
+def heated(m):
+    return any(extra and "heat" in extra[0] for _, _, _, *extra in m["recipes"])
+
+
 def java(machines):
     rows = ['    public static final MachineKit.Tiers %s =\n        MachineKit.machine("%s", "%s", MachineLayout.%s, %s, MapColor.%s);'
-            % (m["id"].upper(), m["id"], m["type"][0], m["layout"], m["stress"], m.get("map", "METAL")) for m in machines]
+            % (m["id"].upper(), m["id"], m["type"][0], m["layout"] + (".withHeat()" if heated(m) else ""), m["stress"], m.get("map", "METAL")) for m in machines]
     imports = """import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 
 import net.minecraft.world.level.material.MapColor;
@@ -153,10 +99,16 @@ def check(m):
                       "advancement", "ponder"}
     if missing or extra:
         sys.exit("%s: missing %s, unknown %s" % (uid, sorted(missing), sorted(extra)))
-    if m["look"][0] not in SHAPES or m["metal"] not in METALS:
-        sys.exit("%s: shapes are %s; metals %s" % (uid, " ".join(SHAPES), " ".join(METALS)))
+    if m["look"][0] not in g.MACHINE_SHAPES or m["metal"] not in g.METALS:
+        sys.exit("%s: shapes are %s; metals %s" % (uid, " ".join(g.MACHINE_SHAPES), " ".join(g.METALS)))
     if not re.match(r"items\(\d+, \d+\)", m["layout"]):
         sys.exit("%s: the layout starts with items(in, out)" % uid)
+    for line in m["recipes"]:
+        options = line[3] if len(line) > 3 else {}
+        if set(options) - {"time", "heat"} or options.get("heat", "heated") not in ("heated", "superheated"):
+            sys.exit('%s, recipe %s: options are "time" and "heat" ("heated" or "superheated")' % (uid, line[0]))
+    if "withHeat" in m["layout"]:
+        sys.exit("%s: leave .withHeat() out, a recipe with \"heat\" adds it" % uid)
     if not m["recipes"]:
         sys.exit("%s: a machine needs at least one recipe" % uid)
 
@@ -164,12 +116,12 @@ def check(m):
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--art":
         sheet = Image.new("RGBA", (16 * 12, 16))
-        for n, (metal, colour) in enumerate(METALS.items()):
-            for k, img in enumerate(f(colour, (70, 140, 190), c) for c in (False, True) for f in (side, drum)):
+        for n, (metal, colour) in enumerate(g.METALS.items()):
+            for k, img in enumerate(f(colour, (70, 140, 190), c) for c in (False, True) for f in (g.casing, g.ribbed)):
                 sheet.paste(img, (16 * (n * 4 + k), 0))
         sheet.resize((sheet.width * 8, sheet.height * 8), Image.NEAREST).save(sys.argv[2])
         return
-    owned = Owned(MANIFEST, __file__)
+    owned = Owned(MANIFEST, __file__, g.TOOLS / "art.py")
     for m in MACHINES:
         check(m)
     labels = {"block.%s.%s" % (g.MOD, m["id"]): m.get("name", title(m["id"])) for m in MACHINES}
@@ -183,7 +135,8 @@ def main():
         crafting(owned, m)
         for name, ins, outs, *extra in m["recipes"]:
             path = "%s/machines/%s" % (kind, name)
-            g.processing(kind, path, inputs(ins), results(outs), time=(extra[0] if extra else {}).get("time", 100))
+            options = extra[0] if extra else {}
+            g.processing(kind, path, inputs(ins), results(outs), time=options.get("time", 100), heat=options.get("heat"))
             owned.file(g.RECIPES / (path + ".json"))
         owned.lang({key: labels[key], "block.%s.compressed_%s" % (g.MOD, uid): "Compressed " + labels[key],
                     "%s.recipe.%s" % (g.MOD, kind): kind_title, "%s.info.machine.%s" % (g.MOD, uid): info(m, known)})

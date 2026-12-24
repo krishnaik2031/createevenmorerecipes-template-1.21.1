@@ -7,18 +7,41 @@ import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
-/** The block of a {@link MachineKit} machine; it knows its recipe type, which the shared block entity reads. */
+/**
+ * The block of a {@link MachineKit} machine; it knows its recipe type, which the shared block entity reads.
+ * A heated one ({@link MachineLayout#withHeat}) stands on its burner, so its shaft goes in on top.
+ */
 public final class KitMachineBlock extends WorkshopMachineBlock<KitMachineBlockEntity> {
 
     private final Supplier<BlockEntityType<KitMachineBlockEntity>> type;
     private final WorkshopRecipeType recipes;
+    private final boolean heated;
 
-    KitMachineBlock(Properties properties, boolean compressed, Supplier<BlockEntityType<KitMachineBlockEntity>> type,
+    KitMachineBlock(Properties properties, boolean compressed, boolean heated, Supplier<BlockEntityType<KitMachineBlockEntity>> type,
                     WorkshopRecipeType recipes) {
         super(properties, compressed);
         this.type = type;
         this.recipes = recipes;
+        this.heated = heated;
+    }
+
+    @Override
+    public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
+        return face == (heated ? Direction.UP : Direction.DOWN);
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+        if (heated && !level.isClientSide)
+            withBlockEntityDo(level, pos, KitMachineBlockEntity::requestHeatScan);
     }
 
     WorkshopRecipeType recipes() {

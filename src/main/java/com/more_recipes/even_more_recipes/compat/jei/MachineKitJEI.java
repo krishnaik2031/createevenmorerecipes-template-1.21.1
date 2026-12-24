@@ -24,7 +24,7 @@ final class MachineKitJEI {
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         for (MachineKit.Tiers tiers : MachineKit.all())
-            categories.add(GridCategory.create(KitRecipe.class, tiers.recipeType(), tiers.plain().block(), tiers.recipeName(),
+            categories.add(GridCategory.create(KitRecipe.class, tiers.recipeType(), tiers.layout().heated(), tiers.plain().block(), tiers.recipeName(),
                 tiers.compressed().block(), tiers.supercompressed().block()));
     }
 

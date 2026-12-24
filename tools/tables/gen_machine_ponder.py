@@ -49,7 +49,10 @@ def text(at, words, ticks=None, colour=None):
 
 
 def scene(s, blocks):
-    uid, top = s["id"], "util.vector().topOf(machinePos)"
+    uid, hot = s["id"], bool(s.get("heat"))  # a heated machine stands on its burner, one block higher, with the shaft on top
+    y, shaft = (2, 3) if hot else (1, 0)
+    west = "util.vector().blockSurface(machinePos, Direction.WEST)"
+    top = west if hot else "util.vector().topOf(machinePos)"
     name = blocks["block.%s.%s" % (g.MOD, uid)]
     out = """    public static void %s(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
@@ -57,31 +60,40 @@ def scene(s, blocks):
         scene.configureBasePlate(0, 0, 5);
         scene.world().showSection(util.select().layer(0), Direction.UP);
 
-        BlockPos machinePos = util.grid().at(1, 1, 2);
-        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+        BlockPos machinePos = util.grid().at(1, %d, 2);
+        Selection kinetics = util.select().position(1, %d, 2).add(util.select().position(machinePos));
 
         scene.idle(10);
-        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+%s        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
         scene.idle(10);
-        scene.world().setKineticSpeed(kinetics, 32);
-""" % (camel(uid), uid, q(s["title"])) + text(top, s["intro"])
+%s        scene.world().setKineticSpeed(kinetics, 32);
+""" % (camel(uid), uid, q(s["title"]), y, shaft,
+       """        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+""" if hot else "", """        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(5);
+""" if hot else "") + text(top, s["intro"])
+    if hot:
+        out += "\n" + text("util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST)",
+                           "Heated recipes need a lit Blaze Burner under it. Without enough heat it waits.")
     if s["fluid"]:
         out += """
-        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        BlockPos supplyPos = util.grid().at(1, %d, 4);
         scene.world().showSection(util.select().position(supplyPos), Direction.DOWN);
         WorkshopSceneKit.tank(scene, supplyPos, %s);
         scene.idle(5);
-        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.world().showSection(util.select().position(1, %d, 3), Direction.NORTH);
         scene.idle(10);
         WorkshopSceneKit.setInputFluid(scene, machinePos, %s);
-""" % (fluid(s["fluid"]), fluid(s["fluid"])) + text("util.vector().centerOf(1, 1, 3)", "Pipe the fluid in from any side but the bottom.")
+""" % (y, fluid(s["fluid"]), y, fluid(s["fluid"])) + text("util.vector().centerOf(1, %d, 3)" % y, "Pipe the fluid in from the side." if hot else "Pipe the fluid in from any side but the bottom.")
     if s["item"]:
         out += """
         scene.overlay().showControls(%s, Pointing.DOWN, 40).rightClick().withItem(%s);
         scene.idle(10);
         WorkshopSceneKit.input(scene, machinePos, 0, %s);
         WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
-""" % (top, stack(s["item"]), stack(s["item"])) + text(top, "Click it with items, drop them on top, or feed it with belts, funnels and arms.")
+""" % (top, stack(s["item"]), stack(s["item"])) + text(top, "Click it with items, or feed it with belts, funnels and arms." if hot
+                                                             else "Click it with items, drop them on top, or feed it with belts, funnels and arms.")
     else:
         out += "        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);\n        scene.idle(20);\n"
     if s["result"]:
@@ -93,13 +105,13 @@ def scene(s, blocks):
                                                         "Take the results with an empty hand, or pull them out with funnels and arms.")
     if s["fluid_result"]:
         out += """
-        BlockPos drainPos = util.grid().at(3, 1, 2);
-        scene.world().showSection(util.select().position(2, 1, 2), Direction.WEST);
+        BlockPos drainPos = util.grid().at(3, %d, 2);
+        scene.world().showSection(util.select().position(2, %d, 2), Direction.WEST);
         scene.idle(5);
         scene.world().showSection(util.select().position(drainPos), Direction.DOWN);
         scene.idle(10);
         WorkshopSceneKit.tank(scene, drainPos, %s);
-""" % fluid(s["fluid_result"]) + text("util.vector().centerOf(2, 1, 2)", "The fluid it makes waits in a tank inside: pipe it out.")
+""" % (y, y, fluid(s["fluid_result"])) + text("util.vector().centerOf(2, %d, 2)" % y, "The fluid it makes waits in a tank inside: pipe it out.")
     out += "\n" + text(top, "Recipe times are counted at 16 RPM: faster shafts work faster. It needs %g stress units per RPM." % s["stress"],
                        colour="FAST")
     for words in s.get("extra") or ():
