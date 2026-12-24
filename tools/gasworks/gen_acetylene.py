@@ -56,9 +56,9 @@ def blocks():
         parts = {"body": mod("block/bronze_sheet_block"),
                  "glass": "minecraft:block/glowstone" if glow else "minecraft:block/tinted_glass",
                  "particle": mod("block/bronze_sheet_block")}
-        g.write_model("block/carbide_lamp/" + name, {"parent": "minecraft:block/block", "textures": parts, "elements": [
-            g.box((5, 0, 5), (11, 3, 11), "#body"), g.box((6, 3, 6), (10, 9, 10), "#glass"),
-            g.box((5, 9, 5), (11, 11, 11), "#body")]})
+        g.write_model("block/carbide_lamp/" + name, {
+            "parent": "minecraft:block/block", **({} if glow else {"render_type": "minecraft:translucent"}), "textures": parts, "elements": [
+                g.box((5, 0, 5), (11, 3, 11), "#body"), g.box((5, 9, 5), (11, 11, 11), "#body"), g.box((6, 3, 6), (10, 9, 10), "#glass")]})
     g.write_json(g.ASSETS / "blockstates/carbide_lamp.json", {"variants": {
         "fuel=%d" % n: {"model": mod("block/carbide_lamp/carbide_lamp" + ("_lit" if n else ""))} for n in range(5)}})
     g.block_item("carbide_lamp", mod("block/carbide_lamp/carbide_lamp_lit"))

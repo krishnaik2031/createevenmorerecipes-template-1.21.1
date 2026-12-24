@@ -121,11 +121,14 @@ def clock_assets():
     tex_keys = {"wood": "minecraft:block/spruce_planks", "glass": "minecraft:block/light_blue_stained_glass",
                 "water": "minecraft:block/light_blue_concrete", "copper": "minecraft:block/copper_block", "particle": "minecraft:block/spruce_planks"}
     for state, lamp in (("off", "minecraft:block/redstone_lamp"), ("on", "minecraft:block/redstone_block")):
-        els = [box([2, 0, 2], [14, 2, 14], "#wood", name="base"), box([3, 2, 3], [13, 5, 13], "#glass", name="lower"),
+        els = [box([2, 0, 2], [14, 2, 14], "#wood", name="base"),
                box([4, 2, 4], [12, 3.5, 12], "#water", name="lower_water"), box([7, 5, 7], [9, 8, 9], "#copper", name="spigot"),
-               box([4, 8, 4], [12, 15, 12], "#glass", name="upper"), box([5, 8, 5], [11, 13, 11], "#water", name="upper_water"),
-               box([3, 15, 3], [13, 16, 13], "#wood", name="lid"), box([14, 5, 7], [15.5, 7, 9], "#lamp", name="lamp")]
-        dec.model("block/water_clock_" + state, {"parent": "minecraft:block/block", "textures": {**tex_keys, "lamp": lamp}, "elements": els})
+               box([5, 8, 5], [11, 13, 11], "#water", name="upper_water"),
+               box([3, 15, 3], [13, 16, 13], "#wood", name="lid"), box([14, 5, 7], [15.5, 7, 9], "#lamp", name="lamp"),
+               # The glass last: the inventory and Ponder do not sort see-through faces.
+               box([3, 2, 3], [13, 5, 13], "#glass", name="lower"), box([4, 8, 4], [12, 15, 12], "#glass", name="upper")]
+        dec.model("block/water_clock_" + state, {"parent": "minecraft:block/block", "render_type": "minecraft:translucent",
+                                                 "textures": {**tex_keys, "lamp": lamp}, "elements": els})
     dec.blockstate("water_clock", {"variants": {"powered=false": {"model": dec.mdl("water_clock_off")},
                                                 "powered=true": {"model": dec.mdl("water_clock_on")}}})
     dec.item_model("water_clock", dec.mdl("water_clock_off"))

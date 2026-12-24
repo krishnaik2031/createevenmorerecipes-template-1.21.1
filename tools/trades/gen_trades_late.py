@@ -150,7 +150,7 @@ def decor_assets():
         t = mod("block/trades/" + r)
         box_block(r, [box([0, 0, 0], [16, 1, 16], "#r", name="rug")], {"r": t, "particle": t})
     bronze = {"b": mod("block/bronze_sheet_block"), "w": "minecraft:block/dark_oak_planks", "g": "minecraft:block/gold_block",
-              "i": "minecraft:block/iron_block", "glass": "minecraft:block/glass", "particle": mod("block/bronze_sheet_block")}
+              "i": "minecraft:block/iron_block", "glass": "minecraft:block/light_blue_stained_glass", "particle": mod("block/bronze_sheet_block")}
     # Carillon: a timber frame with a row of three bells, small to large (fixed shape 1..15)
     box_block("carillon", [
         box([1, 0, 1], [3, 16, 15], "#w", name="post_a"), box([13, 0, 1], [15, 16, 15], "#w", name="post_b"),
@@ -169,7 +169,7 @@ def decor_assets():
         box([3, 0, 3], [5, 7, 5], "#w", name="leg_a"), box([11, 0, 3], [13, 7, 5], "#w", name="leg_b"),
         box([7, 0, 11], [9, 7, 13], "#w", name="leg_c"), box([4, 7, 4], [12, 9, 12], "#b", name="mount"),
         box([6, 9, 1], [10, 13, 13], "#g", name="tube"), box([5.5, 9.5, 0], [10.5, 13.5, 2], "#g", name="eyepiece"),
-        box([6.5, 10, 12.5], [9.5, 13, 15], "#glass", name="lens")], bronze)
+        box([6.5, 10, 12.5], [9.5, 13, 15], "#glass", name="lens")], bronze, clear=True)
     for m in MACHINES:
         tan.loot_table(m)
 

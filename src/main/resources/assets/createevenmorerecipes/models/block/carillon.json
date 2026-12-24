@@ -5,7 +5,7 @@
     "w": "minecraft:block/dark_oak_planks",
     "g": "minecraft:block/gold_block",
     "i": "minecraft:block/iron_block",
-    "glass": "minecraft:block/glass",
+    "glass": "minecraft:block/light_blue_stained_glass",
     "particle": "createevenmorerecipes:block/bronze_sheet_block"
   },
   "elements": [

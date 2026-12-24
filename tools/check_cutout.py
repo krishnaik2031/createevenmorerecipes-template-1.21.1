@@ -9,12 +9,15 @@ A block is drawn in the `solid` layer unless its model (or a parent) has a `rend
 Errors:
   cutout-missing  a model named by a blockstate has a face that shows both drawn and fully transparent (alpha 0) pixels, and neither
                   the model nor its parents name a `render_type`
+  cutout-glass    a face shows vanilla stained or tinted glass, but the model is not in the `minecraft:translucent` layer: solid
+                  looking glass. Put the glass boxes last in the model: the inventory and Ponder do not sort faces
+  cutout-empty    a face shows only fully transparent pixels, drawn as plain black or white (no `render_type`): wrong UVs (e.g. the candle texture, drawn in a 2 px strip only)
 Fix: `"render_type": "minecraft:cutout"` in the model (in its generator); a full cube also needs `.noOcclusion()`. Blocks whose layer
 is set in Java are listed in JAVA_LAYER below. If black is what the texture is meant to show, add it to tools/check_allow.json.
 Warnings:
   cutout-skipped  Pillow or the Create / Minecraft jars are missing, so parents and textures cannot be read (build first)
 
-Not seen: faces with only transparent pixels (wrong UVs), half-transparent pixels (glass drawn opaque), models of partials and items.
+Not seen: other half-transparent textures drawn opaque (honey, lamp lenses), models of partials and items.
 """
 
 import functools
@@ -89,14 +92,17 @@ class Assets:
         # Animated: the first frame.
         return image.crop((0, 0, image.width, min(image.width, image.height)))
 
-    def holes(self, ref):
-        """The first texture that a face shows with both empty and drawn pixels, or None."""
-        textures, elements, _ = self.model(ref)
+    def problems(self, ref):
+        """{finding id: the first texture that has it}."""
+        textures, elements, layer = self.model(ref)
+        found = {}
         for element in elements:
             for side, face in element.get("faces", {}).items():
                 texture, hops = face["texture"], 0
                 while texture and ("#" in texture or (":" not in texture and texture in textures)) and hops < 10:
                     texture, hops = textures.get(texture.lstrip("#")), hops + 1
+                if texture and layer != "minecraft:translucent" and re.fullmatch(r"minecraft:block/(\w+_stained|tinted)_glass", texture):
+                    found.setdefault("cutout-glass", texture)
                 image = self.alpha(texture) if texture else None
                 if image is None:
                     continue
@@ -106,9 +112,10 @@ class Assets:
                        min(image.width, round(max(u1, u2) * w)), min(image.height, round(max(v1, v2) * h)))
                 if box[0] < box[2] and box[1] < box[3]:
                     empty = image.crop(box).histogram()[0]
-                    if 0 < empty < (box[2] - box[0]) * (box[3] - box[1]):
-                        return texture
-        return None
+                    if empty and not layer:
+                        whole = empty == (box[2] - box[0]) * (box[3] - box[1])
+                        found.setdefault("cutout-empty" if whole else "cutout-missing", texture)
+        return found
 
 
 def default_uv(side, a, b):
@@ -128,17 +135,17 @@ def run(ctx):
         ctx.warn("cutout-skipped", "the Create or Minecraft jar is not there yet (run a build first): not checked")
         return
     assets = Assets(ctx, minecraft + create)
+    text = {"cutout-missing": "shows see-through pixels of %s as black: no render_type",
+            "cutout-glass": "shows %s as solid: render_type is not minecraft:translucent",
+            "cutout-empty": "has a face with only see-through pixels of %s: wrong UVs"}
     for path in sorted((ASSETS / "blockstates").glob("*.json")):
-        if any(rx.fullmatch(path.stem) for rx in JAVA_LAYER):
-            continue
+        java_layer = any(rx.fullmatch(path.stem) for rx in JAVA_LAYER)
+        seen = set()
         for ref in sorted(set(re.findall(r'"model": *"([^"]+)"', ctx.json_text(path)))):
-            if assets.model(ref)[2]:
-                continue
-            texture = assets.holes(ref)
-            if texture:
-                ctx.error("cutout-missing", "%s: model %s shows see-through pixels of %s as black: no render_type"
-                          % (path.stem, ref, texture), file=path, key=path.stem)
-                break
+            for finding, texture in assets.problems(ref).items():
+                if finding not in seen and not (java_layer and finding != "cutout-glass"):
+                    seen.add(finding)
+                    ctx.error(finding, "%s: model %s %s" % (path.stem, ref, text[finding] % texture), file=path, key=path.stem)
 
 
 if __name__ == "__main__":
