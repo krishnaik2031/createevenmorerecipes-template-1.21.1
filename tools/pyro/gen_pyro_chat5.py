@@ -55,7 +55,8 @@ def sides(tex, **faces):
 def shaft(z0=13):
     """The shaft stub on the back (south in the base orientation)."""
     return box([6, 5, z0], [10, 9, 16], {"north": "#axis", "south": "#axis_top", "east": "#axis", "west": "#axis", "up": "#axis", "down": "#axis"},
-               name="shaft")
+               uv={"east": [6, 0, 6 + 16 - z0, 4], "west": [6, 0, 6 + 16 - z0, 4], "up": [6, 0, 10, 16 - z0], "down": [6, 0, 10, 16 - z0],
+                   "south": [6, 6, 10, 10]}, name="shaft")  # the drawn parts of Create's axis textures
 
 
 def engine_elements(kind):

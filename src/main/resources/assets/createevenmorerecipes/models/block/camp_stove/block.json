@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "body": "createevenmorerecipes:block/steel_casing",
     "top": "minecraft:block/iron_bars",

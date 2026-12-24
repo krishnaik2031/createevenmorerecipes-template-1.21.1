@@ -241,6 +241,10 @@ public final class KineticClient {
         KineticWirelessClient.registerVisuals();
 
         event.enqueueWork(() -> {
+            // The slot in the side texture, through which the cog shows (the other casings: EncasedCasingClient).
+            for (var cog : java.util.List.of(KineticTier.STEEL_ENCASED_COGWHEEL, KineticTier.STEEL_ENCASED_LARGE_COGWHEEL))
+                net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(cog.get(),
+                    net.minecraft.client.renderer.RenderType.cutoutMipped());
             var connectivity = CreateClient.CASING_CONNECTIVITY;
             connectivity.makeCasing(KineticTier.STEEL_CASING.get(), STEEL_CASING);
             // The shaft's casing joins on every side except its two open ends.
