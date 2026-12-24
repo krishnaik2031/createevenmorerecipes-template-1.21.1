@@ -3,7 +3,7 @@
   "textures": {
     "side": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_hydrotreater_side_hydrotreater_side",
     "top": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_hydrotreater_top_hydrotreater_top",
-    "bottom": "createevenmorerecipes:block/compressed_fluids/compressed_hydrotreater/bottom_hydrotreater_bottom",
+    "bottom": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_hydrotreater_bottom_hydrotreater_bottom",
     "particle": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_hydrotreater_side_hydrotreater_side"
   }
 }

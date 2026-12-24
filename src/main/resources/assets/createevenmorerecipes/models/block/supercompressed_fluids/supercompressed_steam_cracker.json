@@ -3,7 +3,7 @@
   "textures": {
     "side": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_steam_cracker_side_steam_cracker_side",
     "top": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_steam_cracker_top_steam_cracker_top",
-    "bottom": "createevenmorerecipes:block/compressed_fluids/compressed_steam_cracker/bottom_steam_cracker_bottom",
+    "bottom": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_steam_cracker_bottom_steam_cracker_bottom",
     "particle": "createevenmorerecipes:block/supercompressed/blazesteel/compressed_fluids_compressed_steam_cracker_side_steam_cracker_side"
   }
 }
