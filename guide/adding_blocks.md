@@ -141,6 +141,11 @@ If your texture has any clear or see-through pixels, add a `"render_type"` line 
 | `minecraft:cutout_mipped` | Same, but it looks fuzzy or flickers at a distance | Leaves, grass |
 | `minecraft:translucent` | **Partly see-through** pixels (tinted or faded) | Stained glass, ice |
 
+A vanilla or Create parent (`template_torch`, `rail_flat`, `create:block/chute/block`, ...) does **not** bring a render type:
+Minecraft and Create set theirs in code. Add the line to your own model. `python3 tools/check_assets.py` reports a face that
+shows clear pixels without one. If it is a face reading an empty part of the texture (Create's `axis` is only filled in the
+middle 4 pixels), fix the `uv` instead. On a solid full cube, fill the texture: cutout would let you see through the block.
+
 > Re-exporting from Blockbench may remove this line (like the parent). Check the JSON after
 > every export.
 

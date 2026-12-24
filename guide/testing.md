@@ -49,7 +49,7 @@ Looked at and left (check speed, 2026-12-22): `check_progression` (`compute_reac
 
 | Script | Catches |
 | --- | --- |
-| `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles, a `FluidTier` without the partial models `TieredFluidPartials` loads (pipe `connection/`, `drain/`, `rim/`, `rim_connector/`, casing, pump cog, valve pointer) |
+| `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles, a block model face that shows clear texels without a render type (black in the world; `_render_types.py`, whose `--refresh` rewrites the snapshot `tools/external_models.json` when a new vanilla or Create parent is used), a `FluidTier` without the partial models `TieredFluidPartials` loads (pipe `connection/`, `drain/`, `rim/`, `rim_connector/`, casing, pump cog, valve pointer) |
 | `check_gated_tags.py` | a recipe or Java check using `c:<form>/<metal>` where `gated/` is required |
 | `check_json.py` | invalid JSON, duplicate keys (the parser silently keeps the last), BOM / non-UTF-8 |
 | `check_recipes.py` | dangling own items / fluids / tags, `amount` vs `count` mixups, fluid ingredient shape, shaped pattern vs key, `chance` / `count` range, unregistered recipe types, duplicate files |
