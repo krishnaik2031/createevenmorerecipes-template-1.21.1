@@ -9,7 +9,8 @@ GUIDE   a name (`fan`, `fluid-expansion`), a file name, or a path under guide/. 
 TITLE   a case-insensitive substring of a section title (`##`/`###` heading or big top-level bullet, the same units as the
         Contents block). A `##` section includes its `###` children. Several titles (and several matches) are all printed, in one call.
 --list  print every section with its line range and size (what the Contents block shows)
---max-kb  stop after N KB (default 24; 0 = no limit)
+--max-kb  print at most N KB (default 8, the limit of the batching hook; 0 = no limit). What did not fit is listed with its
+        subsections, line ranges and sizes: ask for the one you need by title.
 Without TITLE the file's title, TL;DR and Contents block are printed (its first lines), which is usually the right start.
 """
 
@@ -35,7 +36,7 @@ def find(name):
 
 
 def main(argv):
-    mx = 24
+    mx = 8
     if "--max-kb" in argv:
         i = argv.index("--max-kb")
         mx = int(argv[i + 1])
@@ -78,17 +79,25 @@ def main(argv):
     if not out:
         print("no section of %s has %s in its title (try --list)" % (path.relative_to(ROOT), " or ".join(repr(t) for t in args[1:])))
         return 1
-    budget = mx * 1000 if mx else None
+    left = mx * 1000 if mx else None
     for f, lines, a, b in out:
-        text = "\n".join(lines[a:b])
-        print("[%s:%d-%d]" % (f.relative_to(ROOT), a + 1, b))
-        if budget is not None and len(text) > budget:
-            print(text[:budget])
-            print("[cut at %d KB; Read %s with offset=%d for the rest, or --max-kb 0]" % (mx, f.relative_to(ROOT), a + 1))
-            return 0
-        print(text)
-        if budget is not None:
-            budget -= len(text)
+        name = f.relative_to(ROOT)
+        end = b
+        if left is not None:
+            end, size = a, 0
+            while end < b and size + len(lines[end]) + 1 <= left:
+                size += len(lines[end]) + 1
+                end += 1
+            left = left - size if end == b else 0
+        if end > a:
+            print("[%s:%d-%d]" % (name, a + 1, end))
+            print("\n".join(lines[a:end]))
+        if end < b:
+            print("[NOT PRINTED: %s:%d-%d, %.1f KB (limit %d KB). Read it with offset=%d, or --max-kb 0]"
+                  % (name, end + 1, b, sum(len(x) + 1 for x in lines[end:b]) / 1000, mx, end + 1))
+            for sa, sb, d, title, size in build(lines):
+                if a < sa < b and sb > end:
+                    print("  %s%s: lines %d-%d, %.1f KB" % ("  " * d, title, sa + 1, sb, size / 1000))
     return 0
 
 

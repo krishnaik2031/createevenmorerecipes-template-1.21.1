@@ -102,7 +102,7 @@ def main(argv):
         section("head: " + h, run("tools/guide_section.py", h), 60)
     for s in sections:
         guide, _, titles = s.partition("=")
-        section("section: " + s, run("tools/guide_section.py", guide, *[t for t in titles.split(",") if t], "--max-kb", 12), 400)
+        section("section: " + s, run("tools/guide_section.py", guide, *[t for t in titles.split(",") if t]), 400)
     return 0
 
 
