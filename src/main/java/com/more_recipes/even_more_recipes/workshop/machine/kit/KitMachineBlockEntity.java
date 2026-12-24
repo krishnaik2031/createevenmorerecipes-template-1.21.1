@@ -10,6 +10,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.ore_processing.autoclave.AutoclaveHeat;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 /** The block entity of every {@link MachineKit} machine. A heated one works only while the burner below is hot enough for its recipe. */
 public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitRecipe> implements HeatDemander {
