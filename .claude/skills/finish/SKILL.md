@@ -31,9 +31,10 @@ Local only: the last section (`main checkout`) is the main checkout's state: if 
 Write step 4's guide, tag and plan edits first: the pass is stamped for the exact tree, so any later edit means a second full run.
 
 ```bash
-python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; ls -l build/libs/createevenmorerecipes-*.jar
+python3 tools/token_audit.py record; python3 tools/build_quiet.py build; python3 tools/precommit.py --check --boot; ls -l build/libs/createevenmorerecipes-*.jar
 ```
 
+- `token_audit.py record` saves this machine's chat numbers (no text) to `tools/token_history.jsonl`: commit it with the work. Don't run it again after the check (it changes the stamped tree); the next `/finish` updates the line.
 - `build_quiet.py build` runs `./gradlew build` (the hook denies it raw), which compiles and writes `build/libs/createevenmorerecipes-<mod_version>.jar` (what CI runs). The jar listed by `ls` must carry the version from step 2; if it is missing or stale, the build failed: stop and report. Build first: in a fresh worktree `check_mixins` finds no Minecraft classes until `build/moddev` exists.
 - Mixins touched: also `python3 tools/check_boot.py --sable 2>&1 | tail -15` (rule in `guide/systems/sable.md`).
 - Generators touched: `check_generated` is in `check_all`; a generator run must leave `git status` clean.
