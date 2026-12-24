@@ -169,7 +169,7 @@ def decor_assets():
         box([3, 0, 3], [5, 7, 5], "#w", name="leg_a"), box([11, 0, 3], [13, 7, 5], "#w", name="leg_b"),
         box([7, 0, 11], [9, 7, 13], "#w", name="leg_c"), box([4, 7, 4], [12, 9, 12], "#b", name="mount"),
         box([6, 9, 1], [10, 13, 13], "#g", name="tube"), box([5.5, 9.5, 0], [10.5, 13.5, 2], "#g", name="eyepiece"),
-        box([6.5, 10, 12.5], [9.5, 13, 15], "#glass", name="lens")], bronze)
+        box([6.5, 10, 12.5], [9.5, 13, 15], "#glass", name="lens")], bronze, clear=True)
     for m in MACHINES:
         tan.loot_table(m)
 

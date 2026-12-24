@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
   "textures": {
     "iron": "minecraft:block/iron_block",
     "brass": "create:block/brass_casing",
@@ -215,75 +216,6 @@
       }
     },
     {
-      "name": "mirror",
-      "from": [
-        4,
-        10,
-        5
-      ],
-      "to": [
-        12,
-        14,
-        6.5
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            4,
-            2,
-            12,
-            6
-          ],
-          "texture": "#lens"
-        },
-        "east": {
-          "uv": [
-            9.5,
-            2,
-            11,
-            6
-          ],
-          "texture": "#lens"
-        },
-        "south": {
-          "uv": [
-            4,
-            2,
-            12,
-            6
-          ],
-          "texture": "#lens"
-        },
-        "west": {
-          "uv": [
-            5,
-            2,
-            6.5,
-            6
-          ],
-          "texture": "#lens"
-        },
-        "up": {
-          "uv": [
-            4,
-            5,
-            12,
-            6.5
-          ],
-          "texture": "#lens"
-        },
-        "down": {
-          "uv": [
-            4,
-            9.5,
-            12,
-            11
-          ],
-          "texture": "#lens"
-        }
-      }
-    },
-    {
       "name": "hinge",
       "from": [
         6.5,
@@ -349,6 +281,144 @@
             10.5
           ],
           "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "silvering",
+      "from": [
+        4,
+        10,
+        5.75
+      ],
+      "to": [
+        12,
+        14,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            2,
+            10.25,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            5.75,
+            2,
+            6.5,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            4,
+            5.75,
+            12,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            4,
+            9.5,
+            12,
+            10.25
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "mirror",
+      "from": [
+        4,
+        10,
+        5
+      ],
+      "to": [
+        12,
+        14,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "east": {
+          "uv": [
+            10.25,
+            2,
+            11,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "south": {
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "west": {
+          "uv": [
+            5,
+            2,
+            5.75,
+            6
+          ],
+          "texture": "#lens"
+        },
+        "up": {
+          "uv": [
+            4,
+            5,
+            12,
+            5.75
+          ],
+          "texture": "#lens"
+        },
+        "down": {
+          "uv": [
+            4,
+            10.25,
+            12,
+            11
+          ],
+          "texture": "#lens"
         }
       }
     }
