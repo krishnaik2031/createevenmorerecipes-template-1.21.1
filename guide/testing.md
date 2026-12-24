@@ -32,7 +32,7 @@ full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.p
 file's types and methods with line ranges (Read just that range; the 1,000-line files cost ~19k tokens whole), `tools/py_outline.py <script> [-g REGEX] [-n]`
 does the same for a generator script (defs, classes, data tables such as `MACHINES = dict[21]`, and its `# ---- section` banners; `gen_industry4.py` is 17k
 tokens whole and ~0.8k as an outline; a script name under `tools/` is enough), `tools/which_gen.py <path or name>`
-says which script writes a file (guide/generated-files.md entry, else the scripts that mention the name) and `tools/create_src.py <CreateClass> [-g REGEX | -s REGEX | -l A-B]` reads Create's own source from the Gradle sources jar (outline, matching lines, or a numbered line range; output is capped; never unzip or cat the jar) and `tools/reg_find.py <name>`
+says which script writes a file (from the record every full check keeps in `build/generated_files.json`, plus the guide/generated-files.md notes; `--refresh` makes the record in a new clone) and `tools/create_src.py <CreateClass> [-g REGEX | -s REGEX | -l A-B]` reads Create's own source from the Gradle sources jar (outline, matching lines, or a numbered line range; output is capped; never unzip or cat the jar) and `tools/reg_find.py <name>`
 lists every use of a registry name (register line and constant users, assets, recipes and tags, lang keys, scripts, guides).
 `tools/tag_find.py <tag> [regex | --missing id...]` and `tools/tag_add.py <tag> id... [--rm]` search and edit big tag files (`mineable/pickaxe` is 27k tokens whole; a generator may own the block, see `which_gen.py`); `fabrication/yields.json` (23k tokens) is generated, so read `tools/fabrication/gen_fabrication_recipes.py`, not the output. Both files have a Read deny rule.
 **Batching helpers** (CLAUDE.md "Batch calls"): `tools/grep_ctx.py REGEX PATH [PATH ...] [-C N] [-m N] [-i] [--glob G]` prints every match with its surrounding lines in one call (replaces `grep -n` followed by `sed -n A,Bp`; files and directories, skips big generated files); `tools/precommit.py [--check] [--fast] [--boot] [--sable]` prints branch, worktrees, `git status`, `git diff --stat`, `mod_version` and the main checkout's state, and with `--check` / `--boot` runs `check_all.py --no-warn` and `check_boot.py` in the same call (the pre-commit / pre-finish snapshot in one request); `check_boot.py --grep REGEX [-m N] [-C N]` and `check_log.py --grep REGEX` print the matching lines of `run/logs/latest.log` after the run (a temporary game test's own lines, `FAILED`, a block name) so no separate `grep`/`sed` on the log is needed. Independent Reads, Edits and Writes (several new files, several generator tables) belong in one message, not one per turn. The effect is measured with `token_audit.py batching --since ISO_UTC` (it counts sessions that used each helper).
@@ -49,7 +49,7 @@ Looked at and left (check speed, 2026-12-22): `check_progression` (`compute_reac
 
 | Script | Catches |
 | --- | --- |
-| `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles, a block model face that shows clear texels without a render type (black in the world; `_render_types.py`, whose `--refresh` rewrites the snapshot `tools/external_models.json` when a new vanilla or Create parent is used), a `FluidTier` without the partial models `TieredFluidPartials` loads (pipe `connection/`, `drain/`, `rim/`, `rim_connector/`, casing, pump cog, valve pointer) |
+| `check_assets.py` | blockstate / model / texture / loot / item-model references, bare `%` in lang, bad rotation angles, a `FluidTier` without the partial models `TieredFluidPartials` loads (pipe `connection/`, `drain/`, `rim/`, `rim_connector/`, casing, pump cog, valve pointer) |
 | `check_gated_tags.py` | a recipe or Java check using `c:<form>/<metal>` where `gated/` is required |
 | `check_json.py` | invalid JSON, duplicate keys (the parser silently keeps the last), BOM / non-UTF-8 |
 | `check_recipes.py` | dangling own items / fluids / tags, `amount` vs `count` mixups, fluid ingredient shape, shaped pattern vs key, `chance` / `count` range, unregistered recipe types, duplicate files |
@@ -73,7 +73,7 @@ Looked at and left (check speed, 2026-12-22): `check_progression` (`compute_reac
 | `check_version.py` | `gradle.properties` semver and `mod_id`, `create_version_range` `[6.0.10,6.1)` cap, `neoforge.mods.toml` placeholders and required/optional dependencies; no merge conflict markers in any tracked or new file |
 | `check_guide.py` | stale Contents blocks, `tools/` / `guide/` / `src/` paths that no longer exist, renamed mixin and holder classes |
 | `check_occlusion.py` | blocks with a non-full-cube model whose registration lacks `.noOcclusion()` (neighbour faces get culled, sky shows through, e.g. Hot Blast Stove); follows Properties helpers / constants |
-| `check_cutout.py` | see-through texture pixels drawn solid black: a block model face with alpha 0 pixels and no `render_type` in the model or its parents (blocks whose layer is set in Java are listed in the script); stained or tinted glass outside the translucent layer; faces that show only empty pixels. Needs Pillow and a finished build |
+| `check_cutout.py` | blocks in the wrong render layer: a face whose own UV area shows clear texels while neither the model, a parent nor Java gives a render type (solid black in the world), and stained or tinted glass that is not `translucent` (solid looking glass). Reads the parents and textures of Create and Minecraft from `tools/external_models.json` (`--refresh` rewrites it after a build) |
 | `check_tabs.py` | JEI shows only what is in a creative tab, and NeoForge throws on an item added twice, which makes JEI drop the whole Create tab (1.0.50 shipped like that): an item or `X.tabItems()` listed twice in the Create-tab branch of `addCreative`, a direct `event.accept(` there (must be `out.accept(`), a subclass of a Create BlockItem that fixes its block (BeltConnectorItem) without a `registerBlocks` override. Items in no tab are the smoke test's job |
 | `check_assembly_routes.py` | Create picks a sequenced assembly at its FIRST step, so two own `create:sequenced_assembly` recipes for the same base item that open with the same step (same type, same held item) leave one unreachable (the Parallel Mechanism steel route was shadowed by the gold-wire one). Fix by reordering the generator's sequence |
 | `check_filter_items.py` | A machine with a `FilteringBehaviour` must not compare the filter slot's stack as an item (`ItemStack.isSameItem(x, filter)`, `.is(filter)`): a List / Attribute / Package Filter is a matcher, not a result (the Assembly Station said "No Sequenced Assembly makes List Filter"). Use `filtering.test(stack)` or `FilterItemStack.of(filter).test(level, stack)`; a use of `FilterItemStack` / `instanceof FilterItem` within 30 lines clears a hit |
@@ -114,8 +114,27 @@ what the code does at runtime; these tests can. Each test collects every problem
 | `everyItemIsInACreativeTab` | an own item in no creative tab (so not in JEI), or listed twice (`CreateEvenMoreRecipes.TAB_DUPLICATES`); hide on purpose via `SmokeGameTests.HIDDEN_FROM_TABS` |
 | `everyRecipeIsUsable` | a recipe of ours with an ingredient that matches no item (an empty tag), or a crafting recipe with an empty result (special `CustomRecipe`s are skipped) |
 
-Not covered: machine behaviour (inputs to outputs), client code, visuals, and states other than the default one for
+Not covered by these: machine behaviour ("Machine recipe tests" below), client code, visuals, and states other than the default one for
 block entities. The template is the empty `data/createevenmorerecipes/structure/smoke.nbt`
+(`tools/gen_gametest_structure.py`). To add a test: a `@GameTest(template = "smoke", batch = "<own>")` in
+`SmokeGameTests`, collecting problems with `Problems`; the rules below apply. The game tests ship in the jar but only
+run under a game test server.
+
+### Machine recipe tests
+
+`gametest/MachineGameTests` (same run, about 4 s) builds every machine based on `WorkshopMachineBlockEntity`, all tiers, and runs each of
+its recipes (about 7,000 runs): inputs go in through the machine's own item and fluid handlers, the shaft turns at 256 RPM, and every
+certain result must come out. It tries heat on all sides, cold on all sides, heat below with cold around, and nothing, and gives the
+machine its filter, tool, hob, mesh, electrode, water or vacuum. A new machine on that base is covered without a line; one that needs
+another kind of tool gets it in `prepare`.
+
+It finds a recipe that needs more kinds of item than the machine has slots, a recipe another one always beats, too small a tank, and a
+result that never comes. `KNOWN_BROKEN_RECIPES` / `KNOWN_BROKEN_MACHINES` list the bugs it found on 2026-12-24 that are not fixed yet;
+the test fails when one of them works again, so remove its line with the fix. Never add a new recipe there.
+
+Not covered: machines with a base of their own (Autoclave, Kettle, Reactor, Distillation tower, Grand Multiblocks, ...), the `_lane` parts of
+Parallel and Routed machines, speeds, stress, chances and running several recipes in a row.
+
 
 ## Client load check (`check_client.py`)
 
@@ -137,9 +156,6 @@ Static scripts and `check_boot.py` run headless and cannot execute client render
 - Launch `./gradlew runClient`, place/spin any changed machine, and inspect it with Flywheel enabled and disabled (`/flywheel backend off` vs instancing) so both `BlockEntityRenderer` and `SimpleBlockEntityVisualizer` paths execute.
 - Check block item rendering in hand, inventory, and JEI, plus connected textures (`CreateClient.MODEL_SWAPPER`) and Ponder scenes.
 - After closing the client, run `python3 tools/check_log.py` (and `check_log.py --sable` after `-Pwith_sable=true`) to verify zero `Missing textures`, `Unable to resolve`, or `InvalidInjection` errors.
-(`tools/gen_gametest_structure.py`). To add a test: a `@GameTest(template = "smoke", batch = "<own>")` in
-`SmokeGameTests`, collecting problems with `Problems`; the rules below apply. The game tests ship in the jar but only
-run under a game test server.
 
 ## Temporary game tests
 
@@ -168,13 +184,19 @@ Per-system tips are in each guide under `guide/systems/`.
 A `PreToolUse` hook (`tools/hooks/batch_guard.py`, matcher `Bash|Read|Edit|Write|NotebookEdit`) denies the calls that waste a
 context re-send and says what to do instead: a lone `git add`/`commit`/`push` (chain them or run `/finish`), in a cloud session a push to `main`, `git worktree add` or `tools/finish_merge.sh` (use `tools/cloud_finish.sh`), a lone `grep -n` /
 `sed -n 'A,Bp'` (use `tools/grep_ctx.py`), more than 8 KB of
-`.java`/`.md`/`.py` text printed by `cat`, `sed -n`, `head` or `tail` in one command (`CAT_LIMIT`; outline tools, `guide_section.py`, `plan_section.py`), a Read without offset/limit of such a file over 20 KB (`READ_LIMIT`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
+`.java`/`.md`/`.py` text or saved tool output printed by `cat`, `sed -n`, `head`, `tail` or `grep -v` in one command (`CAT_LIMIT`; `java_src.py`, outline tools, `guide_section.py`, `plan_section.py`; loops and pipes into `head`, `tail`, `grep -v` count too), a Read of over 20 KB of it (`READ_LIMIT`), raw `./gradlew build|compileJava|classes|jar` (use `tools/build_quiet.py`), and any
 read or edit of `en_us.json`, `fabrication/yields.json` or `mineable/pickaxe.json` (use `lang_find/lang_add`, the generator,
 `tag_find/tag_add`). Put `#single` anywhere in a Bash command to skip the git, grep/sed and gradle rules once; for the 8 KB rule it only raises the limit to 20 KB (`SINGLE_LIMIT`). To add a rule, edit the
 regexes at the top of the script and pipe-test it (`echo '{"tool_name":"Bash","tool_input":{"command":"..."}}' | python3 tools/hooks/batch_guard.py`:
 a deny prints JSON, an allow prints nothing). A new hook only loads after `/hooks` is opened once or the session restarts.
 
-**Denied tools (`permissions.deny` in `.claude/settings.json`, 2026-12-24):** the first request of a chat carried ~108k tokens, mostly definitions of tools no chat used. Denied: 10 built-in tools, the artifacts, Docs and `ccd_*` servers, and the unused `claude-code-remote` tools (scheduled tasks, other sessions, environments). Delete a line to get that tool back; `python3 tools/token_audit.py context` shows the measured start and what is unused. Off as a result: `/loop`, workflows, scheduled tasks, artifacts, the `/code-review` findings list, changing the cloud environment from chat.
+The text of a here-document is ignored (except by the push/worktree rule): 7 of the first 23 denials hit scripts that only named `en_us.json` or `pickaxe.json`, and each script had to be written again.
+
+**Reading budget:** a `PostToolUse` hook (`tools/hooks/output_budget.py`, matcher `Bash|Read`) adds up what those two tools put in the context and adds one reminder at 100 KB and one at 200 KB (`STEPS`); it never blocks. Why: 8 build chats (2026-12-22 to 24) took in about 77k tokens of output each before their first edit, 51k of it Java. A trial: compare that number after about 10 chats and drop the hook if it did not fall.
+
+**Denied tools (`permissions.deny` in `.claude/settings.json`, 2026-12-24):** the first request of a chat carried ~108k tokens, mostly definitions of tools no chat used. Denied: 12 built-in tools (`Grep` and `Glob` too: chats search through Bash, `grep_ctx.py` and `reg_find.py`), the artifacts, Docs and `ccd_*` servers, and the unused `claude-code-remote` tools (scheduled tasks, other sessions, environments). Delete a line to get that tool back; `python3 tools/token_audit.py context` shows the measured start and what is unused. Off as a result: `/loop`, workflows, scheduled tasks, artifacts, the `/code-review` findings list, changing the cloud environment from chat.
+
+**Connectors off (2026-12-24):** `disableClaudeAiConnectors` keeps the account's claude.ai connectors (Gmail, Drive, Slack, Docs, ...) out of this repo's chats: denying their tools still left 2.1k tokens of their instructions. They stay connected to the account. A headless session started with it had no connectors; that `claude-code-remote` (chat renaming) stays in a new cloud chat is NOT verified yet: if it is missing, delete the line.
 
 **Hidden connectors and skills (2026-12-24):** the same deny list hides Gmail, Google Drive, Slack and vidIQ in this repo only (they stay connected to the account). `skillOverrides` hides skills no chat used: `off` for the claude.ai and vidIQ ones, `user-invocable-only` for bundled ones (typing `/init` and the like still works). Delete a line to get one back. Tested in a fresh session: all 16 claude.ai skills went. Not tested: the vidIQ plugin skills (the docs say `skillOverrides` does not affect plugin skills); check the skill list size with `python3 tools/token_audit.py context`.
 
@@ -186,6 +208,6 @@ once per run, near the end); a fair test needs a task of about 50 or more reques
 ## Token-saving tools: one line each
 Moved from CLAUDE.md 2026-12-24.
 
-**Token-saving tools** (`python3 tools/<name>.py`; usage in `guide/testing.md`; use them instead of reading or running big things raw): `build_quiet.py [task]` (`OK` or only javac errors), `lang_find.py <regex>` / `lang_add.py KEY=VALUE ...` (`en_us.json` is 3.8 MB: never Read or Edit it by hand), `guide_find.py` / `guide_section.py`, `plan_section.py <plan> [N]` (one chat's part of a plan memory; never read the whole plan), `java_outline.py <Class> [-g REGEX]` / `py_outline.py <gen_script> [-g REGEX]` (line ranges, then Read only a range), `create_src.py <CreateClass> [-g REGEX | -s REGEX | -l A-B]` (Create's own source: never unzip or cat the sources jar), `which_gen.py <path|name>` (before hand-editing a file), `reg_find.py <name>` (every use of a block or item id), `tag_find.py` / `tag_add.py <tag> ...` (big tag files such as `mineable/pickaxe`: never Read whole; `fabrication/yields.json` is generated: read its script).
+**Token-saving tools** (`python3 tools/<name>.py`; usage in `guide/testing.md`; use them instead of reading or running big things raw): `build_quiet.py [task]` (`OK` or only javac errors), `lang_find.py <regex>` / `lang_add.py KEY=VALUE ...` (`en_us.json` is 3.8 MB: never Read or Edit it by hand), `guide_find.py` / `guide_section.py`, `plan_section.py <plan> [N]` (one chat's part of a plan memory; never read the whole plan), `java_outline.py <Class> [-g REGEX]` / `py_outline.py <gen_script> [-g REGEX]` (line ranges, then Read only a range), `java_src.py <Class> [-s REGEX] [-c]` (our Java without imports, comments and blank lines, whole or only the matching members; capped at 12 KB), `merge_json.py` (the git merge driver for `en_us.json` and the tag files, not called by hand), `create_src.py <CreateClass> [-g REGEX | -s REGEX | -l A-B]` (Create's own source: never unzip or cat the sources jar), `which_gen.py <path|name>` (before hand-editing a file), `reg_find.py <name>` (every use of a block or item id), `tag_find.py` / `tag_add.py <tag> ...` (big tag files such as `mineable/pickaxe`: never Read whole; `fabrication/yields.json` is generated: read its script).
 
 Other Gradle runs: `./gradlew runServer`; `./gradlew --refresh-dependencies` if IDE libraries go missing.
