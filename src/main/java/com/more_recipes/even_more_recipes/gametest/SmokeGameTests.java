@@ -18,6 +18,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -250,6 +251,35 @@ public class SmokeGameTests {
             LootTable table = level.getServer().reloadableRegistries().getLootTable(block.getLootTable());
             if (table == LootTable.EMPTY) {
                 p.add(entry.getKey().toString(), "loot table " + block.getLootTable().location() + " is missing");
+            }
+        }
+        p.finish(helper, checked);
+    }
+
+    /**
+     * Every block that needs the right tool to drop is dropped by some vanilla netherite tool: one that is in no
+     * {@code minecraft:mineable/*} tag drops nothing in survival, whatever it is mined with.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_tools")
+    public static void everyToolBlockHasAToolThatMinesIt(GameTestHelper helper) {
+        ItemStack[] tools = { new ItemStack(Items.NETHERITE_PICKAXE), new ItemStack(Items.NETHERITE_AXE),
+            new ItemStack(Items.NETHERITE_SHOVEL), new ItemStack(Items.NETHERITE_HOE) };
+        Problems p = new Problems("tool_drops");
+        int checked = 0;
+        for (var entry : ownBlocks()) {
+            Block block = entry.getValue();
+            BlockState state = block.defaultBlockState();
+            if (!state.requiresCorrectToolForDrops() || block.getLootTable() == BuiltInLootTables.EMPTY
+                || block.defaultDestroyTime() < 0) {
+                continue; // drops by hand, deliberately drops nothing, or cannot be broken
+            }
+            checked++;
+            boolean mined = false;
+            for (ItemStack tool : tools) {
+                mined |= tool.isCorrectToolForDrops(state);
+            }
+            if (!mined) {
+                p.add(entry.getKey().toString(), "needs the correct tool but is in no minecraft:mineable/* tag, so it never drops");
             }
         }
         p.finish(helper, checked);

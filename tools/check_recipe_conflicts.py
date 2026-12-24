@@ -23,9 +23,9 @@ design; they only clash when two recipes make the same first result (the filter 
 
 Errors:
   recipe-conflict       two recipes, same type and same single input, different results
+  recipe-conflict-jar   Create's jar was not found, so only our own recipes were compared
 Warnings:
   recipe-conflict-dup   two recipes, same type and input, the SAME results (one is redundant; only the time / experience differs)
-  recipe-conflict-jar   Create's jar was not found, so only our own recipes were compared
 
 A deliberate overlap goes in tools/check_allow.json under "recipe-conflict": ["<type>|<input>", ...] (globs; the key is the type, `|`, then
 the item or `#tag`). Prefer moving one recipe to another machine, as Wood Ash did (Millstone -> Crushing Wheel).
@@ -229,7 +229,7 @@ def run(ctx):
     if jar is not None:
         create, create_tags = load_create(jar)
     else:
-        ctx.warn("recipe-conflict-jar", "Create's jar not found under %s: only our own recipes were compared (run ./gradlew build once)" % GRADLE)
+        ctx.error("recipe-conflict-jar", "Create's jar not found under %s: only our own recipes were compared (run ./gradlew build once)" % GRADLE)
     tags = TagIndex(own_tags(), create_tags)
 
     rows = collect(own, tags, True) + collect(create, tags, False)

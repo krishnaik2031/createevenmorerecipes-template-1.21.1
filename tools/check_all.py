@@ -3,6 +3,7 @@
 
 Usage (repo root):
     python3 tools/check_all.py [--fast] [--with-log] [--with-boot] [--only <substr>] [--changed] [--no-warn] [--checks a,b] [--serial] [--list]
+                               [--accept-warnings]
 
 Default: every static check plus check_generated (reruns all generators in a throwaway copy; about 30-60 s in all).
     --fast       skip check_generated (about 10 s; what CI runs)
@@ -11,9 +12,12 @@ Default: every static check plus check_generated (reruns all generators in a thr
     --checks     only these checks, comma separated (names without the check_ prefix, e.g. recipes,gates)
     --only s     show only findings containing the substring       --changed  only findings in files `git status` lists
     --no-warn    hide warnings                                       --allow-report  also list findings hidden by tools/check_allow.json
+    --accept-warnings   (full run only) rewrite tools/check_warnings.json, the accepted long-standing warnings
     --serial     run the checks one after another (default: side by side in forked processes sharing one cache)
     --list       list the checks and exit
 A full run saves its times to build/check_times.json (read by tools/check_times.py).
+A warning that is not in tools/check_warnings.json is new and fails the run as `warnings`, also with --no-warn and --fast: fix it, or
+if it is right as it is put it in tools/check_allow.json (deliberate) or accept it. Not with --changed or --only.
 Exit code 1 when any check reports an error. Each check also runs alone: python3 tools/check_<name>.py (same options).
 """
 
@@ -113,7 +117,7 @@ def _save_times(rows, cpu, wall, cold):
         check_times.LAST.parent.mkdir(parents=True, exist_ok=True)
         check_times.LAST.write_text(json.dumps({
             "wall": round(wall, 1), "cold": cold, "failed": [r[0] for r in rows if r[1] == "FAIL"],
-            "checks": {name: {"wall": round(secs, 2), "cpu": round(cpu[name], 2)} for name, _, _, secs in rows}}))
+            "checks": {name: {"wall": round(secs, 2), "cpu": round(cpu[name], 2)} for name, _, _, secs in rows if name in cpu}}))
     except OSError as e:
         print("note: could not save the check times: %s" % e)
 
@@ -162,6 +166,24 @@ def main(argv):
             for pat in patterns:
                 if (check_id, pat) not in ctx.allow_hits:
                     print("WARNING [allowlist] tools/check_allow.json: %s entry %r matches no finding any more (remove it)" % (check_id, pat))
+
+    # Warning ratchet: a warning nobody accepted fails the run, so it cannot drown in the long-standing ones.
+    if only is None and "--changed" not in argv:
+        import _warning_baseline
+        found = [f for f in ctx.findings if not ctx.allowed(f)]
+        crashed = any(" crashed: " in f.msg for f in found if f.level == "ERROR")
+        if "--accept-warnings" in argv:
+            if selected is not None or "--fast" in argv or crashed:
+                print("--accept-warnings needs a full run without a crashed check: nothing written")
+                return 2
+            print("accepted %d warning(s) in tools/check_warnings.json" % _warning_baseline.accept(found))
+        new = _warning_baseline.compare(found)
+        for f in new:
+            print("NEW WARNING %s" % f.text())
+        rows.append(("warnings", "FAIL" if new else "ok", "%d new warning(s)" % len(new), 0.0))
+        gone = _warning_baseline.stale(found, ran_prefixes)
+        if gone and not crashed:
+            print("note: %d accepted warning(s) are gone; `check_all.py --accept-warnings` tightens the list" % gone)
 
     print()
     width = max(len(r[0]) for r in rows) if rows else 8
