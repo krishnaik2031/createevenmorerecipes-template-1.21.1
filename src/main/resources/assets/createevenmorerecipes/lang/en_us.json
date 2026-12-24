@@ -3063,7 +3063,7 @@
   "block.createevenmorerecipes.mechanism_fabricator.tooltip.condition2": "When it turns",
   "block.createevenmorerecipes.mechanism_fabricator.tooltip.behaviour2": "A recipe takes 100 to 300 ticks at _64 RPM_, faster the faster it turns.",
   "createevenmorerecipes.workshop.status.needs_heat": "Needs Ultra heat",
-  "createevenmorerecipes.display_source.workshop_machine.needs_heat": "Needs Ultra heat",
+  "createevenmorerecipes.display_source.workshop_machine.needs_heat": "Needs more heat",
   "createevenmorerecipes.display_source.stamping_press": "Stamping Press",
   "createevenmorerecipes.display_source.stamping_press.mode": "Show",
   "createevenmorerecipes.display_source.stamping_press.mode.all": "Everything",
