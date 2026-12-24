@@ -64,6 +64,8 @@ public final class TransportClient {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(Transport.TUNNELS.get(tier).get(), cutout);
             var chute = Transport.CHUTES.get(tier);
             if (chute != null) net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(chute.get(), cutout);
+            var smartChute = Transport.SMART_CHUTES.get(tier);
+            if (smartChute != null) net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(smartChute.get(), cutout);
         }
         for (var router : Transport.ROUTERS.values())
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(router.get(), cutout);

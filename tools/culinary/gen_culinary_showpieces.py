@@ -217,10 +217,12 @@ def models():
     parts = [{"when": {"bites": str(b)}, "apply": {"model": tex("cake/birthday_cake_%d" % b)}} for b in range(7)]
     for d in range(10):
         write_model("block/culinary/cake/birthday_candle_%d" % d, {
+            "render_type": "minecraft:cutout",
             "textures": {"candle": mod("item/culinary/number_candle_%d" % d), "particle": mod("item/culinary/number_candle_%d" % d)},
             "elements": [card("candle", "candle", [5, 8, 7.5], [11, 16, 8.5])]})
         parts.append({"when": {"bites": "0|1|2", "digit": str(d)}, "apply": {"model": tex("cake/birthday_candle_%d" % d)}})
     write_model("block/culinary/cake/birthday_flame", {
+        "render_type": "minecraft:cutout",
         "textures": {"flame": tex("birthday_flame"), "particle": tex("birthday_flame")},
         "elements": [box([6.5, 16, 7.5], [9.5, 19.5, 8.5], "#flame", faces=("north", "south"), uv=[4, 5, 12, 16], name="flame")]})
     parts.append({"when": {"bites": "0|1|2", "lit": "true"}, "apply": {"model": tex("cake/birthday_flame")}})

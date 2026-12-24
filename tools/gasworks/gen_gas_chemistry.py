@@ -36,6 +36,7 @@ def blocks():
         g.loot(block)
 
     stove = {"parent": "minecraft:block/block",
+             "render_type": "minecraft:cutout",
              "textures": {"body": mod("block/steel_casing"), "top": "minecraft:block/iron_bars",
                           "particle": mod("block/steel_casing")},
              "elements": [g.box((2, 0, 2), (14, 5, 14), "#body"), g.box((3, 6, 3), (13, 7, 13), "#top")]}
