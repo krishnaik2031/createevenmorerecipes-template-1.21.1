@@ -1,12 +1,15 @@
-"""Ponder structures of the table scenes (tools/tables/ponder_table.py and machines_table.py; read by tools/gen_ponder_structures.py)."""
+"""Ponder structures of the table scenes (the ponder_, machines_, generators_ and sensors_table.py of tools/tables; read by tools/gen_ponder_structures.py)."""
 
 import sys
 from pathlib import Path
+
+from types import SimpleNamespace
 
 from gen_ponder_structures import Structure, burner, motor, ours, pipe, tank
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tables")]
 from ponder_scenes import all_scenes  # noqa: E402
+import ponder_power  # noqa: E402
 
 
 def builder(scene):
@@ -40,4 +43,5 @@ def builder(scene):
     return build
 
 
-STRUCTURES = [builder(scene) for scene in all_scenes()]
+STRUCTURES = [builder(scene) for scene in all_scenes()] + ponder_power.structures(
+    SimpleNamespace(Structure=Structure, burner=burner, motor=motor, ours=ours, pipe=pipe, tank=tank))

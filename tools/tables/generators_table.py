@@ -23,7 +23,10 @@ Example:
    "craft": (["PPP", "PMS", "PPP"], {"P": "#gated/plates/cast_iron", "M": "thermal_mechanism", "S": "create:shaft"}),
    "info": "A small engine for any furnace fuel."},
 
-By hand: wind and water power, exhaust or by-products, engines of several blocks, a Ponder scene.
+By hand: wind and water power, exhaust or by-products, engines of several blocks.
+
+Every entry gets a Ponder scene (ponder_power.py: fuel, turning shaft, redstone, the Compressed swap). "ponder": {"title": "...",
+"extra": ["More text."]} adds to it, "ponder": False leaves it out.
 """
 
 GENERATORS = [

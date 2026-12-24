@@ -11,9 +11,11 @@ gen_ponder_structures.py and gen_ponder_lang.py, which write the structures and 
 import json
 import subprocess
 import sys
+from types import SimpleNamespace
 
 from tables_common import g, names, parse
 from ponder_scenes import all_scenes
+import ponder_power
 
 JAVA = g.JAVA / "workshop/ponder/scenes/GeneratedMachineScenes.java"
 
@@ -142,7 +144,8 @@ def scene(s, blocks):
 
 
 def java(scenes):
-    if not scenes:
+    others = ponder_power.scenes(SimpleNamespace(q=q, text=text, stack=stack, fluid=fluid, ref=g.ref))
+    if not scenes and not others:
         return """package com.more_recipes.even_more_recipes.workshop.ponder.scenes;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -167,7 +170,13 @@ public final class GeneratedMachineScenes {
         ids += mine
         boards.append("        helper.forComponents(%s)\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, "
                       "AllCreatePonderTags.KINETIC_APPLIANCES, tag);" % (", ".join('id("%s")' % i for i in mine), s["id"], camel(s["id"])))
-    methods = "\n".join(scene(s, blocks) for s in scenes)
+    for method, mine, structure, category, _ in others:
+        if set(mine) & set(ids):
+            sys.exit("%s has two Ponder entries" % structure)
+        ids += mine
+        boards.append("        helper.forComponents(%s)\n            .addStoryBoard(\"%s\", GeneratedMachineScenes::%s, "
+                      "AllCreatePonderTags.%s, tag);" % (", ".join('id("%s")' % i for i in mine), structure, method, category))
+    methods = "\n".join([scene(s, blocks) for s in scenes] + [o[4] for o in others])
     helpers = ""
     if "item(" in methods:
         helpers += """
@@ -191,12 +200,15 @@ public final class GeneratedMachineScenes {
             ("FluidStack fluid(", "net.neoforged.neoforge.fluids.FluidStack")]
     late = [name for mark, name in pick if mark in helpers]
     pointing = "import net.createmod.catnip.math.Pointing;\n" if "Pointing." in methods else ""
+    state = "import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity.State;\n" if "State." in methods else ""
+    late = [name for mark, name in (("BlockStateProperties.", "net.minecraft.world.level.block.state.properties.BlockStateProperties"),
+                                    ("EntityType.", "net.minecraft.world.entity.EntityType"),
+                                    ("Zombie ", "net.minecraft.world.entity.monster.Zombie")) if mark in methods] + late
     registries = "import net.minecraft.core.registries.BuiltInRegistries;\n" if helpers else ""
     return """package com.more_recipes.even_more_recipes.workshop.ponder.scenes;
 
 import com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder;
-import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity.State;
-import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+%simport com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
 %simport net.createmod.ponder.api.PonderPalette;
@@ -227,7 +239,7 @@ public final class GeneratedMachineScenes {
     }
 %s
 %s}
-""" % (pointing, registries, "".join("import %s;\n" % i for i in late), "\n".join('        "%s",' % i for i in ids), "\n".join(boards),
+""" % (state, pointing, registries, "".join("import %s;\n" % i for i in late), "\n".join('        "%s",' % i for i in ids), "\n".join(boards),
        helpers, methods)
 
 
@@ -239,7 +251,7 @@ def main():
         JAVA.write_text(source, encoding="utf-8")
         for script in ("gen_ponder_structures.py", "gen_ponder_lang.py"):
             subprocess.run([sys.executable, str(g.TOOLS / script)], check=True)
-    print("%d machine scenes" % len(scenes))
+    print("%d machine scenes, %d generator and sensor blocks" % (len(scenes), len(ponder_power.scene_ids())))
 
 
 if __name__ == "__main__":

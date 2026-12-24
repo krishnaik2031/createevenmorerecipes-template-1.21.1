@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the power sources of generators_table.py (format there) on workshop/generator/GeneratorKit."""
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -118,7 +119,7 @@ def main():
     labels = {"block.%s.%s" % (g.MOD, e["id"]): e.get("name", title(e["id"])) for e in GENERATORS}
     known = {**names(), **labels}
     for e in GENERATORS:
-        check_keys(e, {"id", "rpm", "su", "fuel", "look", "craft", "info"}, {"name", "tank", "mechanism", "map"})
+        check_keys(e, {"id", "rpm", "su", "fuel", "look", "craft", "info"}, {"name", "tank", "mechanism", "map", "ponder"})
         uid, key = e["id"], "block.%s.%s" % (g.MOD, e["id"])
         if e["look"][0] not in METALS:
             sys.exit("%s: metals are %s" % (uid, " ".join(METALS)))
@@ -132,7 +133,9 @@ def main():
             owned.lang({"block.%s.%s" % (g.MOD, name): ("Compressed " if factor > 1 else "") + labels[key], **g.info(name, info(e, factor, known))})
         crafting(owned, e)
     write_text(JAVA, java())
-    print("%d generators, %d removed" % (len(GENERATORS), owned.finish()))
+    gone = owned.finish()
+    subprocess.run([sys.executable, str(HERE / "gen_machine_ponder.py")], check=True)  # their Ponder scenes (ponder_power.py)
+    print("%d generators, %d removed" % (len(GENERATORS), gone))
 
 
 if __name__ == "__main__":
