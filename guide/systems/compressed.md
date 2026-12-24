@@ -5,7 +5,7 @@
 - Compressed Spout / Item Drain: `21-24`, 0.6 KB
 - Compressed kinetic machines: `25-35`, 1.9 KB
 - Ultra Glue: `36-39`, 0.4 KB
-- Fluid Expansion Compressed machines (F10a): `40-49`, 2.0 KB
+- Fluid Expansion Compressed machines (F10a): `40-49`, 2.1 KB
 - Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty): `50-53`, 0.5 KB
   - Chat 2: the Workshop-base machines (26 machines): `63-64`, 0.1 KB
   - Chat 3: Fluid Expansion, Oil Works, Fluids II, ore processing and one-offs (22 machines): `72-73`, 0.1 KB
@@ -41,7 +41,7 @@ Compressed Spout/Item Drain, compressed kinetic machines, the Supercompressed ti
 
 Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Electrolyzer and Polymerizer (`fluids/<machine>/`, Bronze / Cast Iron / Steel graded sheet block plus Thermal or Chemical Mechanism). 2x speed, 8x tanks, 8x stress on the kinetic ones, up to 16 runs on the Retort, Reactor and Electrolyzer. Details and numbers in `guide/systems/fluid-expansion.md` ("Machine tiers (F10)"); assets from `tools/fluids/gen_compressed_fluids.py`.
 
-Compressed Steam Cracker, Hydrotreater and Prilling Tower (`SteamCrackers`, `Hydrotreaters`, `PrillingTowers`; empty Steel Works shells before): one run at a time at 2x speed, 8x tanks (32,000 mB), 18 output slots (the Hydrotreater has none), 8x stress on the Hydrotreater (128 SU per RPM). The Compressed Prilling Tower takes the same Prilling Tower Segments (1 to 5). Crafting: the base machine, 3 Steel Sheet Blocks, 2 gears, 2 bolts, a Chemical Mechanism (`recipes_table.py`). No Supercompressed twins yet (`PENDING`).
+Compressed Steam Cracker, Hydrotreater and Prilling Tower (`SteamCrackers`, `Hydrotreaters`, `PrillingTowers`; empty Steel Works shells before): one run at a time at 2x speed, 8x tanks (32,000 mB), 18 output slots (the Hydrotreater has none), 8x stress on the Hydrotreater (128 SU per RPM). The Compressed Prilling Tower takes the same Prilling Tower Segments (1 to 5). Crafting: the base machine, 3 Steel Sheet Blocks, 2 gears, 2 bolts, a Chemical Mechanism (`recipes_table.py`). Supercompressed twins (`SupercompressedMachines3`): 3x the plain speed, 128,000 mB tanks, 36 output slots, 512 SU per RPM on the Hydrotreater.
 
 Fluid Expansion III Compressed twins (chat 4: Hydro / Binary-Cycle Turbine, Redox Charger / Discharger, Heat Pump, Atmospheric Water Generator, Ozone Generator, Aquifer / Geothermal Well, Rain Barrel): 8x tanks, 8x throughput, 8x stress, same efficiency; `fluids3/Tiered`, `tools/fluids3/gen_fe3_tiers.py`; details in `guide/systems/fluid-expansion-3.md` ("Chat 4 as built"). Their Supercompressed siblings are in "Chat 4b" below (the Rain Barrel has none).
 

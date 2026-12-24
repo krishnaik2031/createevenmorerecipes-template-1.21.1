@@ -996,6 +996,16 @@
         ]
       }
     },
+    "supercompressed_hydrotreater": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hydrotreater"
+          }
+        ]
+      }
+    },
     "supercompressed_ice_cream_churn": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1356,6 +1366,16 @@
         ]
       }
     },
+    "supercompressed_prilling_tower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_prilling_tower"
+          }
+        ]
+      }
+    },
     "supercompressed_pyrolysis_retort": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1662,6 +1682,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_stabilizing_bath"
+          }
+        ]
+      }
+    },
+    "supercompressed_steam_cracker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_steam_cracker"
           }
         ]
       }
@@ -2007,6 +2037,7 @@
       "supercompressed_hpht_press",
       "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",
+      "supercompressed_hydrotreater",
       "supercompressed_ice_cream_churn",
       "supercompressed_ice_shaver",
       "supercompressed_injection_molder",
@@ -2043,6 +2074,7 @@
       "supercompressed_pot_still",
       "supercompressed_potters_wheel",
       "supercompressed_pottery_kiln",
+      "supercompressed_prilling_tower",
       "supercompressed_pyrolysis_retort",
       "supercompressed_receiver_mill",
       "supercompressed_redox_charger",
@@ -2074,6 +2106,7 @@
       "supercompressed_spinning_wheel",
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",
+      "supercompressed_steam_cracker",
       "supercompressed_steamer",
       "supercompressed_stone_carver",
       "supercompressed_stone_dresser",
