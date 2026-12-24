@@ -198,7 +198,8 @@ def machine(name, title, elements, textures, compressed_textures, pattern, key, 
 
     elements             model boxes from box(), using "#key" of `textures`
     textures             {"side": "block/x/side", ...}; "create:block/..." and "minecraft:block/..." work too. Save ours first
-    compressed_textures  the keys that differ, or a recolour() ramp: recoloured copies go to block/compressed_<name>/<key>
+    compressed_textures  the keys that differ, or a recolour() ramp: recoloured copies go to block/compressed_<name>/<key>.
+                         None: no Compressed version, only the plain block (any BlockKit block)
     pattern, key         crafting of the plain machine (recipe/<path>/<name>.json)
     sheet                cast_iron | bronze | steel: the Compressed recipe is GMG / SBS / GSG with that metal's gears (G) and Sheet
                          Blocks (S), a Thermal Mechanism (M) and the plain machine (B). compressed_key overrides letters
@@ -209,7 +210,10 @@ def machine(name, title, elements, textures, compressed_textures, pattern, key, 
     if sheet not in ("cast_iron", "bronze", "steel"):
         raise ValueError("%s: sheet must be cast_iron, bronze or steel (it picks the Supercompressed metal)" % name)
     twin = "compressed_" + name
-    if not isinstance(compressed_textures, dict):
+    tiers = [name] if compressed_textures is None else [name, twin]
+    if compressed_textures is None:
+        compressed_textures = {}
+    elif not isinstance(compressed_textures, dict):
         ramp, compressed_textures = compressed_textures, {}
         for slot, texture in textures.items():
             compressed_textures[slot] = "block/%s/%s" % (twin, slot)
@@ -223,21 +227,26 @@ def machine(name, title, elements, textures, compressed_textures, pattern, key, 
     if "particle" not in textures and first in strong:
         strong["particle"] = strong[first]
     write_model("block/%s/block" % name, {"parent": "minecraft:block/block", "textures": plain, "elements": elements})
-    write_model("block/%s/block" % twin, child_model("%s:block/%s/block" % (MOD, name), strong))
-    for block in (name, twin):
+    if twin in tiers:
+        write_model("block/%s/block" % twin, child_model("%s:block/%s/block" % (MOD, name), strong))
+    for block in tiers:
         (facing_blockstate if facing else cube_blockstate)(block)
         block_item(block)
         loot(block)
-    tag("minecraft:block/mineable/pickaxe", [name, twin])
+    tag("minecraft:block/mineable/pickaxe", tiers)
     shaped("%s/%s" % (path, name), pattern, key, name)
-    shaped("%s/%s" % (path, twin), ["GMG", "SBS", "GSG"], {
-        "G": "#%s:gated/gears/%s" % (MOD, sheet), "M": "thermal_mechanism", "S": sheet + "_sheet_block", "B": name,
-        **(compressed_key or {})}, twin)
+    if twin in tiers:
+        shaped("%s/%s" % (path, twin), ["GMG", "SBS", "GSG"], {
+            "G": "#%s:gated/gears/%s" % (MOD, sheet), "M": "thermal_mechanism", "S": sheet + "_sheet_block", "B": name,
+            **(compressed_key or {})}, twin)
 
     block = "block.%s." % MOD
-    entries = {block + name: title, block + twin: "Compressed " + title}
+    entries = {block + name: title}
     if summary:
         entries.update(tooltip(block + name, summary, *tips))
+    if twin in tiers:
+        entries[block + twin] = "Compressed " + title
+    if twin in tiers and summary:
         entries.update(tooltip(block + twin, compressed_summary or "A _2x faster_ %s." % title, *tips))
     if recipe:
         entries["%s.recipe.%s" % (MOD, recipe[0])] = recipe[1]
