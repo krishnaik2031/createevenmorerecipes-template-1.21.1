@@ -51,7 +51,8 @@ def textures():
     for name, (dark, light) in BELTS.items():
         save_texture("block/travel/%s_still" % name, chevrons(dark, light, 0))
         animated(name + "_down", [chevrons(dark, light, i) for i in range(8)])
-        animated(name + "_up", [chevrons(dark, light, i).transpose(Image.FLIP_TOP_BOTTOM) for i in range(8)])
+        if name != "express_belt":  # the Express Walkway only uses the other two
+            animated(name + "_up", [chevrons(dark, light, i).transpose(Image.FLIP_TOP_BOTTOM) for i in range(8)])
     save_texture("block/travel/walk_side", panel((58, 60, 68), (128, 132, 144), 380, (34, 36, 42)))
     save_texture("block/travel/lift", panel((110, 76, 38), (178, 132, 74), 381, (60, 40, 18)))
     save_texture("block/travel/tube_station", panel((150, 112, 40), (226, 188, 92), 382, (92, 66, 24)))

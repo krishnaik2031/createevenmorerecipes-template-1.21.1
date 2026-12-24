@@ -16,6 +16,7 @@ The CVD feed gas and the seed plate are drawn by the block entity renderer. Dete
 """
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -549,6 +550,8 @@ def main():
         write_json(DATA / "loot_table/blocks" / (block_id + ".json"), loot(block_id))
         write_json(ASSETS / "blockstates" / (block_id + ".json"),
                    {"variants": {"": {"model": "%s:block/%s/block" % (MOD, block_id)}}})
+    subprocess.run([sys.executable, str(ROOT / "tools/tag_add.py"), "mineable/pickaxe", "lapidary_bench"], check=True, cwd=ROOT,
+                   stdout=subprocess.DEVNULL)
     print("Wrote the Gemworks textures, models, blockstates and loot tables.")
 
 
