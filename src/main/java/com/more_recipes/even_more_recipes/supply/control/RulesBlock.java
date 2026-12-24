@@ -2,6 +2,9 @@ package com.more_recipes.even_more_recipes.supply.control;
 
 import com.more_recipes.even_more_recipes.logistics2.orders.OrderSlipData;
 import com.more_recipes.even_more_recipes.logistics2.orders.OrderSlips;
+import com.more_recipes.even_more_recipes.supply.contracts.ContractClipboardItem;
+import com.simibubi.create.content.logistics.BigItemStack;
+import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,8 +52,15 @@ public abstract class RulesBlock extends HorizontalDirectionalBlock implements I
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide && ControlPackets.mayUse(player, be.network())) {
             OrderSlipData slip = OrderSlips.isSlip(stack) ? OrderSlips.data(stack) : null;
+            var contract = stack.getItem() instanceof ContractClipboardItem ? ContractClipboardItem.ref(stack) : null;
             if (slip != null && be instanceof SchedulerBlockEntity scheduler)
                 scheduler.load(slip);
+            else if (contract != null && be instanceof SchedulerBlockEntity scheduler)
+                // What the contract still lacks, to the address already set.
+                scheduler.load(new OrderSlipData(PackageOrderWithCrafts.simple(contract.lines().stream()
+                    .filter(line -> line.have() < line.need() && !line.icon().isEmpty())
+                    .map(line -> new BigItemStack(line.icon().copy(), line.need() - line.have())).toList()),
+                    scheduler.address()));
             else if (!be.addRow(stack))
                 player.displayClientMessage(Component.translatable("createevenmorerecipes.control.not_added"), true);
         }

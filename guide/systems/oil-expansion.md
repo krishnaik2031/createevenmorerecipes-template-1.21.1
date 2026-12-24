@@ -98,3 +98,55 @@ Superheated, `tar_stilling`): 1000 mB Tar to 450 Creosote + 150 Naphtha + 2 Naph
   Creosote (5 Treated Planks a log). Hand-coded, no recipe type.
 - No Supercompressed twins (`check_supercompressed.py`). Assets, recipes, lang, advancements: `tools/fluids/gen_tar.py`.
   No Ponder.
+
+## Chat 6: lube, wax and road (`fluids/lube/`)
+
+Lube Cut and Asphalt Binder get a second use each; Toluene, Slack Wax and Asphaltene feed the line.
+
+- **Dewaxing Unit / Compressed** (Cast Iron, 8 / 64 SU/RPM, no heat, `dewaxing`): 1000 mB Lube Cut + 100 mB Toluene to
+  750 mB Motor Oil + 2 Slack Wax (200 ticks).
+- **Motor Oil:** lubricant grade x1.75 (Trip Hammer x2.25), 1 mB / 50 ticks, between Gear Oil and Synthetic Lubricant;
+  oilers give Spent Oil back, which distils as before.
+- **Bunker Fuel:** Fuel Blending Tank, 750 Fuel Oil + 250 Asphalt Binder to 1000 mB. Burner fuel (100 mB = 1800 ticks) and
+  Heat Exchanger (Heated, 15 mB / 60 ticks). Not an engine fuel.
+- **Slack Wax** uses: Petroleum Jelly (heated Mixer with 250 mB Base Oil; Gear Grease, torches), 16 Crayons
+  (`CrayonItem`, a `SignApplicator`, not a dye), Waxed Paper (Wax Press; 4 rockets, or Tar Paper in a Spout).
+- **Asphalt Batch Plant / Compressed** (8 / 64 SU/RPM, shaft below, `asphalt_batching`, a Workshop machine): 4 Graded
+  Aggregate (Mixer: gravel, sand, flint) + 250 mB Asphalt Binder to 8 Asphalt, with Blown Bitumen 10, or 3 aggregate +
+  Asphaltene + 100 mB Binder to 8.
+- **Detergent** (heated Mixer: Kerosene + Sulfuric Acid): washes wool, carpets and beds in the Pressure Cooker, makes
+  Degreaser; Kerosene + Toluene also makes Thinner.
+- No Supercompressed twins (`check_supercompressed.py`). Assets, recipes, lang, advancements: `tools/fluids/gen_lube.py`;
+  fluid textures: `gen_fluid_textures.py`. No Ponder.
+
+
+## Chat 7: rubber (`fluids/rubber/`)
+
+Latex to Crumb Rubber to Compound to fabric, cord and tyres, and tyres back to crumb at a loss.
+
+- **Latex:** Tree Tap, or heated Mixer 500 mB Butadiene + 250 mB Styrene to 1000 mB. 500 mB Latex + 50 mB Sulfuric Acid
+  to 3 Crumb Rubber. 2 Crumb + sulfur vulcanize to 1 Rubber; 2 Compound compact (heated) to 2 Rubber.
+- **Four Workshop machines** (Cast Iron, shaft below, 8 / 64 SU/RPM, Compressed twins, `TradeRecipe`, times at 16 RPM):
+  Banbury Mixer (`banbury_mixing`: 4 Crumb, Carbon Black, sulfur, 250 mB Base Oil to 4 Compound), Calender
+  (`calendering`: 2 Compound + Synthetic Fabric to 2 Rubberised Fabric; Compound + 4 string to 2 Tyre Cord), Tyre Press
+  (`tyre_pressing`), Tyre Shredder (`tyre_shredding`: small/medium/large to 1/2/3 Crumb, 25/50/100% Carbon Black,
+  50/100/150 mB Fuel Oil).
+- **Tyres** (2 / 4 / 6 Compound): `TyreBlock`, an axis wheel, half fall damage; they do not spin on contraptions.
+- **Dock Bumper** (`DockBumperBlock`: entities inside lose 70% horizontal speed, no fall damage). **Waders**: boots with
+  `WATER_MOVEMENT_EFFICIENCY` 1, leather armor layer.
+- No Supercompressed twins yet (polish chat). Assets, recipes, lang, advancements: `tools/fluids/gen_rubber.py`. No Ponder.
+
+## Chat 8: plastics (`fluids/plastics/`)
+
+Pellets and sheets to packaging, film and thermoformed goods, and back to pellets at a loss.
+
+- **Four Workshop machines** (Cast Iron, shaft below, 8 / 64 SU/RPM, Compressed twins, one `PlasticBlock` /
+  `PlasticBlockEntity` pair, `TradeRecipe` types): Blow Moulder (`blow_moulding`: pellets to 4 bottles, 2 PVC Resin to
+  2 cans, 4 Plastic Sheet to a drum), Film Blower (`film_blowing`: pellets to 4 film), Thermoformer (`thermoforming`:
+  Acrylic Sheet to domes and curved windows, Plastic Sheet to 4 trays), Plastics Recycler (`plastics_recycling`).
+- **Goods:** Greenhouse Sheeting (in `c:glass_blocks`, so it roofs a Greenhouse Controller room), Plant Cloche, Can
+  Rack, Pontoon, Wrapped Fodder Bale (compacts to Silage Bale), Foam Board (Polystyrene Pellets + Butane or Isobutane,
+  heated Mixer; 4 boards to 2 Foam Insulation).
+- **Recycling:** 8 bottles (2 pellets) give 1 Regrind, 4 Regrind give 1 Polyethylene Pellets, so it always loses.
+- No Supercompressed twins yet (polish chat). Assets, recipes, lang, advancements: `tools/fluids/gen_plastics.py`.
+  No Ponder.

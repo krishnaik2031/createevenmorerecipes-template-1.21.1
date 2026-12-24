@@ -47,6 +47,7 @@ public final class OilUnitsJEI {
         categories.add(ChemCategory.create(ChemRecipe.Kind.DEASPHALTING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.DEASPHALTER.block().get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.BITUMEN_OXIDISING, com.more_recipes.even_more_recipes.fluids.heavy.HeavyCrudeWorks.OXIDISER.block().get()));
         categories.add(ChemCategory.create(ChemRecipe.Kind.TAR_STILLING, com.more_recipes.even_more_recipes.fluids.tar.TarWorks.STILL.block().get()));
+        categories.add(ChemCategory.create(ChemRecipe.Kind.DEWAXING, com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.DEWAXER.block().get()));
     }
 
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
@@ -77,6 +78,7 @@ public final class OilUnitsJEI {
         registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.FUEL_BLENDING_TANK.stack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.PARALLEL.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));
         registration.addRecipeCatalyst(BlendingTanks.ROUTED.item().toStack(), type(ChemRecipe.Kind.FUEL_BLENDING));
+        registration.addRecipeCatalyst(com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.COMPRESSED_DEWAXER.stack(), type(ChemRecipe.Kind.DEWAXING));
     }
 
     public static void register(IRecipeRegistration registration) {

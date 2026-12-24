@@ -26,6 +26,12 @@ public final class SupplyInfo {
         addInfo(reg, ControlCentre.STOCK_ALARM_ITEM.get(), "stock_alarm_panel");
         addInfo(reg, ControlCentre.ORDER_SCHEDULER_ITEM.get(), "order_scheduler");
         addInfo(reg, ControlCentre.NETWORK_REMOTE.get(), "network_remote");
+        addInfo(reg, com.more_recipes.even_more_recipes.multiblocks.FloorBoard.BLOCK.get(), "factory_floor_board");
+        addInfo(reg, com.more_recipes.even_more_recipes.supply.contracts.Contracts.OFFICE_ITEM.get(), "freight_office");
+        addInfo(reg, com.more_recipes.even_more_recipes.supply.contracts.Contracts.DOCK_ITEM.get(), "delivery_dock");
+        addInfo(reg, com.more_recipes.even_more_recipes.supply.contracts.Contracts.BOARD_ITEM.get(), "contract_board");
+        addInfo(reg, com.more_recipes.even_more_recipes.supply.contracts.Contracts.CLIPBOARD.get(), "contract_clipboard");
+        addInfo(reg, com.more_recipes.even_more_recipes.supply.contracts.Contracts.VOUCHER.get(), "freight_voucher");
     }
 
     private static void addInfo(IRecipeRegistration reg, ItemLike item, String name) {

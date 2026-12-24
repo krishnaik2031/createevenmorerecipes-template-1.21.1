@@ -26,6 +26,7 @@ public final class TrolleyPonderTags {
         "route_card", "timetable_depot", "waypoint_post", "route_copier", "station_bell", "rail_call_button",
         "overflow_switch", "ratio_switch", "merge_gate", "fill_detector", "cargo_detector", "line_monitor",
         "tanker_trolley", "compressed_tanker_trolley", "insulated_tanker_trolley", "fluid_station", "addressed_fluid_station", "fluid_detector",
+        "trolley_bearing_ii", "trolley_rack_ii", "trolley_address_plate", "trolley_cargo_filter", "self_drive_motor", "upgrade_bench", "upgrade_template", "trolley_service_bay", "lubricator_arm", "wear_detector", "trolley_maintenance_kit", "sealed_bearing", "trolley_inserter", "trolley_assembler", "auto_painter", "route_programmer", "cargo_dumper", "bulk_loader", "trolley_ejector", "dispatch_controller", "demand_station", "parking_yard", "dispatch_monitor", "priority_tag", "order_ticket", "freight_requester", "stock_loading_station", "restock_station", "freight_board", "shortage_alarm", "gauge_station", "batch_station", "cross_dock", "overflow_warehouse", "address_switch", "return_stamp", "vault_dock", "compressed_vault_dock", "fluid_dock", "floor_grabber", "freight_trolley", "hopper_trolley", "tractor_trolley", "trolley_coupler", "decoupling_yard", "train_station", "train_signal", "train_board",
     };
 
     public static void register(PonderTagRegistrationHelper<ResourceLocation> helper) {

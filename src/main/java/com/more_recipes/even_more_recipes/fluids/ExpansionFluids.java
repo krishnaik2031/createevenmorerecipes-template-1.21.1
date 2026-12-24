@@ -43,6 +43,8 @@ public final class ExpansionFluids {
     public static final ExpansionFluid SHALE_OIL = def("shale_oil:OILY:3A2A18:F,V2");
     public static final ExpansionFluid BIO_CRUDE = def("bio_crude:OILY:3B3015:F,V2");
     public static final ExpansionFluid BITUMEN = def("bitumen:OILY:0C0A08:P,V8");
+    public static final ExpansionFluid MOTOR_OIL = def("motor_oil:OILY:9A6A18");
+    public static final ExpansionFluid BUNKER_FUEL = def("bunker_fuel:OILY:241A10:F,V4");
     public static final ExpansionFluid BASE_OIL = def("base_oil:OILY:C8A040");
     public static final ExpansionFluid DIESEL = def("diesel:OILY:D6C25A:F");
     public static final ExpansionFluid GASOLINE = def("gasoline:OILY:F0D878:F");

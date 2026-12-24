@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.trolley;
 import java.util.List;
 import java.util.function.Predicate;
 
+import com.more_recipes.even_more_recipes.travel.station.StationAnnouncerBlock;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.PneumaticNetwork;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.PneumaticNodeBlockEntity;
 import com.more_recipes.even_more_recipes.millworks.pneumatic.PneumaticPackets;
@@ -158,6 +159,8 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
         }
         if (level != null && !level.isClientSide)
             StationBellBlock.ringAround(level, worldPosition);
+        if (level != null)
+            StationAnnouncerBlock.ringAround(level, worldPosition);
     }
 
     @Override

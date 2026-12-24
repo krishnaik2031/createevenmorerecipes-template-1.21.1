@@ -76,6 +76,10 @@ HATCH_ROLES = [
     ("gm_catalyst_basket", "Catalyst Basket", (230, 190, 70)),
     ("gm_auto_feeder_hatch", "Auto-Feeder Hatch", (90, 200, 160)),
     ("gm_ash_trap", "Ash Trap", (140, 128, 120)),
+    ("gm_supply_hatch", "Supply Hatch", (110, 220, 120)),
+    ("gm_dispatch_hatch", "Dispatch Hatch", (235, 120, 70)),
+    ("gm_fluid_supply_hatch", "Fluid Supply Hatch", (90, 170, 240)),
+    ("gm_maintenance_bin", "Maintenance Supply Bin", (180, 120, 220)),
 ]
 
 HATCH_TIERS = [
@@ -476,16 +480,25 @@ def gen_crafting_recipes():
         "gm_catalyst_basket": {"item": "minecraft:composter"},
         "gm_auto_feeder_hatch": {"item": "create:brass_funnel"},
         "gm_ash_trap": {"item": "minecraft:smoker"},
+        "gm_supply_hatch": {"item": "create:package_filter"},
+        "gm_dispatch_hatch": {"item": "create:package_frogport"},
+        "gm_fluid_supply_hatch": {"item": "create:smart_fluid_pipe"},
+        "gm_maintenance_bin": {"item": "create:item_vault"},
     }
+    # Supply Chain chat 5: the ordering hatches also take a Logistics Mechanism in the bottom row
+    logistics_hatches = ("gm_supply_hatch", "gm_dispatch_hatch", "gm_fluid_supply_hatch", "gm_maintenance_bin")
     for hid, center in hatch_keys.items():
+        keys = {
+            "P": {"tag": f"{MOD}:gated/plates/cast_iron"},
+            "M": {"item": f"{MOD}:thermal_mechanism"},
+            "C": center,
+        }
+        if hid in logistics_hatches:
+            keys["L"] = {"item": f"{MOD}:logistics_mechanism"}
         write_json(DATA / f"recipe/crafting/multiblocks/{hid}.json", {
             "type": "minecraft:crafting_shaped",
-            "pattern": ["PMP", "PCP", "PPP"],
-            "key": {
-                "P": {"tag": f"{MOD}:gated/plates/cast_iron"},
-                "M": {"item": f"{MOD}:thermal_mechanism"},
-                "C": center,
-            },
+            "pattern": ["PMP", "PCP", "PLP" if hid in logistics_hatches else "PPP"],
+            "key": keys,
             "result": {"id": f"{MOD}:{hid}", "count": 2},
         })
 
@@ -1066,6 +1079,10 @@ def gen_lang():
     pairs.append(f"item.{MOD}.cryosteel_hatch_upgrade=Cryosteel Hatch Upgrade Kit")
     pairs.append(f"{MOD}.recipe.grand_multiblock=Grand Multiblock")
     pairs.append(f"{MOD}.info.gm.hatches=Shared passive hatch for all {len(MULTIBLOCKS)} Grand Multiblocks. Right-click with an Upgrade Kit to raise its tier in place (Cast Iron 1x, Steel 2x, Titanium 4x, Carbon Steel 6x, Blazesteel 8x, Cryosteel 10x) without rebuilding the shell.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_supply_hatch=Orders the item ingredients of the structure from a logistics network: right-click a Stock Link with it before placing, then give it an address with a named Name Tag or an Order Slip. It keeps one to two cycles of every ingredient, ordering only what the network has and what is not already on the way (an order that does not arrive within a minute is forgotten). The order arrives as packages, so put a Packager against the hatch and address the chain to it. A Packager with a Stock Link would also offer the structure's inputs back to the network, so use a plain one. Which recipe it orders for: the one picked with a Recipe Card, else the locked one, else the last one that ran. Comparator 15 while the network lacks something.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_dispatch_hatch=Every 5 seconds packs up to nine stacks of the structure's outputs into one package with the hatch's address (Name Tag or Order Slip) and holds it until a Frogport, Funnel or Chute takes it (empty-hand right-click takes it too). Comparator 15 while a package waits. It takes the same outputs a Funnel on an output hatch would, so use one or the other.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_fluid_supply_hatch=Orders the fluid ingredients of the structure from a logistics network (Fluid Stock Links on the tanks). Tune it on a Stock Link before placing and give it an address; a Fluid Packager against the hatch receives the canister packages. It keeps about one to two cycles, never more than the input tank holds.")
+    pairs.append(f"{MOD}.info.gm.hatch.gm_maintenance_bin=Keeps the structure's Maintenance tank topped with the best lubricant on the network (ordered below 2 buckets, up to 4) and, if the shell has a Catalyst Basket, keeps Blaze Powder or Glowstone Dust in it (ordered below 8, up to 32). Tune it on a Stock Link before placing and give it an address; lubricant arrives through a Fluid Packager against the bin, catalyst through a Packager.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_parallel_hatch=Adds extra runs to every cycle of the structure: 2 per hatch-tier multiplier (Cast Iron 2, Steel 4, Titanium 8, Carbon Steel 12, Blazesteel 16, Cryosteel 20), up to 4 Parallel Hatches, and each one makes the cycle 8%% longer. The run cap rises by 16 per hatch. Inputs are still used up one recipe per run, so nothing is multiplied for free.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_muffler_hatch=Vents the gas outputs of a structure that has been stalled for 5 seconds, so a full gas tank (Carbon Dioxide, Biogas, Hydrogen and the rest of the gases tag) never jams the machine for good. Liquids and items are never vented.")
     pairs.append(f"{MOD}.info.gm.hatch.gm_heat_input_hatch=Gives the structure the heat of the block below the hatch: put it on top of a Heat Pipe (or a Blaze Burner) and the structure runs without a burner under the controller. The best of the controller's own heat and every Heat Input Hatch counts. A Heat Exchanger at the end of a Heat Pipe chain serves the structure like any heated machine; Ultra heat still needs an Extreme Blaze Burner or an Oxy-Hydrogen Burner directly below.")

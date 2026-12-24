@@ -22,6 +22,9 @@ public final class OilUnitsClient {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(OilUnitsClient::registerRenderers);
         modEventBus.addListener(OilUnitsClient::clientSetup);
+        com.more_recipes.even_more_recipes.fluids.lube.LubeClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.rubber.RubberClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.fluids.plastics.PlasticClient.init(modEventBus);
     }
 
     private static BlockEntityType<?>[] shaftTypes() {
@@ -43,6 +46,8 @@ public final class OilUnitsClient {
             com.more_recipes.even_more_recipes.fluids.tar.TarWorks.COMPRESSED_STILL.type().get(),
             com.more_recipes.even_more_recipes.fluids.tar.TarWorks.PARALLEL.masterType().get(),
             com.more_recipes.even_more_recipes.fluids.tar.TarWorks.ROUTED.masterType().get(),
+            com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.DEWAXER.type().get(),
+            com.more_recipes.even_more_recipes.fluids.lube.LubeWorks.COMPRESSED_DEWAXER.type().get(),
             com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.SEPARATOR.type().get(),
             com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.COMPRESSED_SEPARATOR.type().get(),
             com.more_recipes.even_more_recipes.fluids.recovery.RecoveryWorks.TREATER.type().get(),

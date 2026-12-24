@@ -77,6 +77,16 @@ BLOCKS = [
     ("silal_grille_panel_slab", "slab", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Slab"),
     ("silal_grille_panel_stairs", "stairs", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Stairs"),
     ("silal_grille_panel_wall", "wall", "silal_grille_panel", "minecraft:block/chiseled_polished_blackstone@#7a5c4c", "Silal Grille Panel Wall"),
+    ("station_tile", "cube", "minecraft:smooth_stone", "minecraft:block/smooth_stone@#aeb4b8", "Station Tile"),
+    ("station_tile_slab", "slab", "station_tile", "createevenmorerecipes:block/decor/station_tile", "Station Tile Slab"),
+    ("station_tile_stairs", "stairs", "station_tile", "createevenmorerecipes:block/decor/station_tile", "Station Tile Stairs"),
+    ("hazard_tile", "cube", "minecraft:smooth_stone", "minecraft:block/smooth_stone@#e0b93c", "Hazard Platform Tile"),
+    ("hazard_tile_slab", "slab", "hazard_tile", "createevenmorerecipes:block/decor/hazard_tile", "Hazard Platform Tile Slab"),
+    ("station_brick", "cube", "minecraft:stone", "minecraft:block/stone_bricks@#8c5b43", "Station Bricks"),
+    ("station_brick_slab", "slab", "station_brick", "createevenmorerecipes:block/decor/station_brick", "Station Brick Slab"),
+    ("station_brick_stairs", "stairs", "station_brick", "createevenmorerecipes:block/decor/station_brick", "Station Brick Stairs"),
+    ("station_brick_wall", "wall", "station_brick", "createevenmorerecipes:block/decor/station_brick", "Station Brick Wall"),
+    ("platform_pillar", "pillar", "minecraft:smooth_stone", "minecraft:block/quartz_pillar@#4a6f63|minecraft:block/quartz_pillar_top@#4a6f63", "Platform Pillar"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

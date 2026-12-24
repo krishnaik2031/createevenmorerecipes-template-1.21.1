@@ -67,6 +67,16 @@ public final class GeneratedDecor {
         add("silal_grille_panel_slab", SlabBlock::new, Blocks.ANDESITE);
         add("silal_grille_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
         add("silal_grille_panel_wall", WallBlock::new, Blocks.ANDESITE);
+        add("station_tile", Block::new, Blocks.ANDESITE);
+        add("station_tile_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("station_tile_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("hazard_tile", Block::new, Blocks.ANDESITE);
+        add("hazard_tile_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("station_brick", Block::new, Blocks.ANDESITE);
+        add("station_brick_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("station_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("station_brick_wall", WallBlock::new, Blocks.ANDESITE);
+        add("platform_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
     }
 
     private GeneratedDecor() {}

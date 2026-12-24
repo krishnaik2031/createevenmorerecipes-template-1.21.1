@@ -16,6 +16,7 @@ Oils and greases make machines work faster, any machine, not only the Trip Hamme
 |---|---|---|---|---|---|
 | Plant Oil | fluid | x1.25 | x1.5 | 1 mB / 20 ticks | Seed Oil Press |
 | Gear Oil | fluid | x1.5 | x2 | 1 mB / 40 ticks | existing (Plant Oil + sulfur, distilling) |
+| Motor Oil | fluid | x1.75 | x2.25 | 1 mB / 50 ticks | Dewaxing Unit (Oil Expansion chat 6, `oil-expansion.md`) |
 | Synthetic Lubricant | fluid (new) | x2 | x2.5 | 1 mB / 60 ticks | `mixing/lubrication/synthetic_lubricant` (heated): 500 Gear Oil + 250 Glycerin -> 500 |
 | Grease | item | x1.15 | x1.3 | 10 min / item | `compacting/lubrication/grease`: 250 Plant Oil + Honeycomb -> 2 |
 | Gear Grease | item | x1.35 | x1.7 | 15 min | `compacting/lubrication/gear_grease`: 250 Gear Oil + Paraffin Wax -> 2 |

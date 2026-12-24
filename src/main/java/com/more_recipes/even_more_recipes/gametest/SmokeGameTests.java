@@ -487,7 +487,8 @@ public class SmokeGameTests {
         "mesh_frame",       // left by a broken mesh, carrying which one; never exists blank
         "cargo_crate",      // a filled crate carrying its contents, made by the Cargo network, never crafted empty
         "freight_container", "pallet", // the same for freight: made by the Container Packager and Pallet Wrapper
-        "fluid_stock");     // the virtual stock entry a fluid has on a network (FluidStockItem), never obtainable
+        "fluid_stock",      // the virtual stock entry a fluid has on a network (FluidStockItem), never obtainable
+        "contract_clipboard"); // handed out by the Freight Office with its contract; a blank one does nothing
 
     // ---- recipes ---------------------------------------------------------------------------------------------
 
