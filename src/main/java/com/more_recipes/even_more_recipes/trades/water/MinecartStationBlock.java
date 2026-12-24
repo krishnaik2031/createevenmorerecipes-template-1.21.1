@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.trades.water;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -45,6 +47,11 @@ public class MinecartStationBlock extends Block implements IBE<MinecartStationBl
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, UNLOAD);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(state, FACING, mirror);
     }
 
     /** Faces the rail beside it when there is one, else the way the player looks. */

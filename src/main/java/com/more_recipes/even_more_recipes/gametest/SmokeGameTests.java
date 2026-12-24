@@ -5,7 +5,15 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.ore_processing.OreProcessing;
+import com.simibubi.create.content.processing.recipe.ProcessingOutput;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
+import com.simibubi.create.content.processing.sequenced.SequencedRecipe;
+import com.mojang.serialization.JsonOps;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -28,6 +36,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -40,8 +50,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.tree.AnnotationNode;
+import org.objectweb.asm.tree.ClassNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.util.Annotations;
 
 import java.io.Reader;
 import java.nio.file.Files;
@@ -53,6 +69,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /**
  * Permanent runtime smoke tests: they run the mod's own code in a real server world, which the static
@@ -118,7 +136,8 @@ public class SmokeGameTests {
             }
             StringBuilder sb = new StringBuilder(list.size() + " problem(s) in " + test + " (all are in the log); first ones:");
             for (int i = 0; i < Math.min(10, list.size()); i++) {
-                sb.append("\n  ").append(list.get(i));
+                // The framework writes this text into a book, which has a size limit.
+                sb.append("\n  ").append(list.get(i), 0, Math.min(80, list.get(i).length()));
             }
             helper.fail(sb.toString());
         }
@@ -283,6 +302,81 @@ public class SmokeGameTests {
             }
         }
         p.finish(helper, checked);
+    }
+
+    /**
+     * Rotating and mirroring a block turns its {@code facing} (and {@code axis}) with it. Without a {@code rotate}
+     * override (vanilla's DirectionalBlock has none) the block faces the wrong way in a rotated schematic or structure
+     * and after a contraption is taken apart at an angle.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_rotation")
+    public static void everyFacingBlockRotates(GameTestHelper helper) {
+        Problems p = new Problems("rotation");
+        int checked = 0;
+        for (var entry : ownBlocks()) {
+            String id = entry.getKey().toString();
+            BlockState base = entry.getValue().defaultBlockState();
+            for (Property<?> property : base.getProperties()) {
+                if (property.getName().equals("facing") && property.getValueClass() == Direction.class) {
+                    checked++;
+                    p.attempt(id, () -> checkFacing(p, id, base, property));
+                } else if (property.getName().equals("axis") && property.getValueClass() == Direction.Axis.class) {
+                    checked++;
+                    p.attempt(id, () -> checkAxis(p, id, base, property));
+                } else if (property.getName().equals("positive") && property.getValueClass() == Boolean.class) {
+                    checked++;
+                    p.attempt(id, () -> checkLaneSide(p, id, base, property));
+                }
+            }
+        }
+        p.finish(helper, checked);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void checkFacing(Problems p, String id, BlockState base, Property<?> property) {
+        Property<Direction> facing = (Property<Direction>) property;
+        String owner = " (" + base.getBlock().getClass().getSimpleName() + ")";
+        for (Direction direction : facing.getPossibleValues()) {
+            BlockState state = base.setValue(facing, direction);
+            for (Rotation rotation : Rotation.values()) {
+                BlockState turned = state.rotate(rotation);
+                if (turned.hasProperty(facing) && turned.getValue(facing) != rotation.rotate(direction)) {
+                    p.add(id, "facing " + direction + " becomes " + turned.getValue(facing) + " under rotation " + rotation + owner);
+                    return;
+                }
+            }
+            for (Mirror mirror : Mirror.values()) {
+                BlockState turned = state.mirror(mirror);
+                if (turned.hasProperty(facing) && turned.getValue(facing) != mirror.mirror(direction)) {
+                    p.add(id, "facing " + direction + " becomes " + turned.getValue(facing) + " under mirror " + mirror + owner);
+                    return;
+                }
+            }
+        }
+    }
+
+    /** A side lane finds its machine through {@code positive}: a half turn, and one of the two mirrors, swap the side. */
+    private static void checkLaneSide(Problems p, String id, BlockState base, Property<?> positive) {
+        Object side = base.getValue(positive);
+        boolean mirrored = base.mirror(Mirror.LEFT_RIGHT).getValue(positive) != side;
+        if (base.rotate(Rotation.CLOCKWISE_180).getValue(positive) == side
+            || mirrored == (base.mirror(Mirror.FRONT_BACK).getValue(positive) != side)) {
+            p.add(id, "keeps its side of the row when it is turned or mirrored (" + base.getBlock().getClass().getSimpleName() + ")");
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void checkAxis(Problems p, String id, BlockState base, Property<?> property) {
+        Property<Direction.Axis> axis = (Property<Direction.Axis>) property;
+        for (Direction.Axis value : axis.getPossibleValues()) {
+            BlockState turned = base.setValue(axis, value).rotate(Rotation.CLOCKWISE_90);
+            Direction.Axis expected = Rotation.CLOCKWISE_90.rotate(Direction.get(Direction.AxisDirection.POSITIVE, value)).getAxis();
+            if (turned.hasProperty(axis) && turned.getValue(axis) != expected) {
+                p.add(id, "axis " + value + " becomes " + turned.getValue(axis) + " under a quarter turn ("
+                    + base.getBlock().getClass().getSimpleName() + ")");
+                return;
+            }
+        }
     }
 
     /**
@@ -522,7 +616,50 @@ public class SmokeGameTests {
 
     // ---- recipes ---------------------------------------------------------------------------------------------
 
-    /** Every recipe of the mod loaded, and no ingredient is an empty tag (such a recipe can never be used). */
+    /** Tags of metals only other mods add: the recipes that take them wait for such a mod, so here the tags are empty. */
+    private static final Pattern OTHER_MODS_METALS = Pattern.compile(
+        "c:(ores|raw_materials|storage_blocks)/(raw_)?(aluminum|lead|nickel|osmium|silver|tin|uranium)");
+
+    /**
+     * An ingredient that no item matches. {@code getItems()} cannot tell: for an empty tag NeoForge returns a Barrier
+     * named after the tag.
+     */
+    private static void checkIngredient(Problems p, String id, Ingredient ingredient) {
+        if (ingredient.isEmpty() || !ingredient.hasNoItems()) {
+            return;
+        }
+        if (!ingredient.isCustom() && ingredient.getValues().length > 0 && Stream.of(ingredient.getValues()).allMatch(value ->
+            value instanceof Ingredient.TagValue tag && OTHER_MODS_METALS.matcher(tag.tag().location().toString()).matches())) {
+            return;
+        }
+        p.add(id, "an ingredient matches no item (empty tag?): "
+            + (ingredient.isCustom() ? ingredient.getCustomIngredient() : List.of(ingredient.getValues())));
+    }
+
+    /** Create accepts a result id that does not exist (an item of a mod that may be missing) and then makes nothing. */
+    private static void checkOutputs(Problems p, String id, List<ProcessingOutput> outputs) {
+        for (ProcessingOutput output : outputs) {
+            if (output.getStack().isEmpty()) {
+                p.add(id, "a result is no existing item (misspelled id?)");
+            }
+        }
+    }
+
+    private static void checkProcessing(Problems p, String id, ProcessingRecipe<?, ?> recipe) {
+        checkOutputs(p, id, recipe.getRollableResults());
+        recipe.getFluidIngredients().forEach(fluid -> {
+            if (fluid.ingredient().hasNoFluids()) {
+                p.add(id, "a fluid ingredient matches no fluid (empty tag?)");
+            }
+        });
+        recipe.getFluidResults().forEach(fluid -> {
+            if (fluid.isEmpty()) {
+                p.add(id, "an empty fluid result");
+            }
+        });
+    }
+
+    /** Every recipe of the mod: each ingredient matches something that exists, each result is an item that exists. */
     @GameTest(template = TEMPLATE, batch = "smoke_recipes", timeoutTicks = 1200)
     public static void everyRecipeIsUsable(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -536,11 +673,18 @@ public class SmokeGameTests {
             Recipe<?> recipe = holder.value();
             String id = holder.id().toString();
             p.attempt(id, () -> {
-                for (Ingredient ingredient : recipe.getIngredients()) {
-                    if (!ingredient.isEmpty() && ingredient.getItems().length == 0) {
-                        throw new IllegalStateException("an ingredient matches no item (empty tag?): " + Ingredient.CODEC.encodeStart(
-                                level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), ingredient)
-                                .result().map(Object::toString).orElse("?"));
+                for (Ingredient ingredient : new LinkedHashSet<>(recipe.getIngredients())) {
+                    checkIngredient(p, id, ingredient);
+                }
+                if (recipe instanceof ProcessingRecipe<?, ?> processing) {
+                    checkProcessing(p, id, processing);
+                }
+                if (recipe instanceof SequencedAssemblyRecipe assembly) {
+                    checkIngredient(p, id, assembly.getIngredient());
+                    checkOutputs(p, id, assembly.resultPool);
+                    for (SequencedRecipe<?> step : assembly.getSequence()) {
+                        step.getRecipe().getIngredients().forEach(ingredient -> checkIngredient(p, id, ingredient));
+                        checkProcessing(p, id, step.getRecipe());
                     }
                 }
                 // Special recipes (CustomRecipe) build their result in assemble(), so their static result is empty.
@@ -551,5 +695,125 @@ public class SmokeGameTests {
             });
         }
         p.finish(helper, checked);
+    }
+
+    // ---- advancements, mixins --------------------------------------------------------------------------------
+
+    /**
+     * Every advancement file loaded, with its display. A bad icon id drops the whole display without a log line: the
+     * advancement (or, for a root, its tab) is then missing from the screen.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_advancements")
+    public static void everyAdvancementKeepsItsDisplay(GameTestHelper helper) {
+        Problems p = new Problems("advancements");
+        Path root = ModList.get().getModFileById(CreateEvenMoreRecipes.MODID).getFile()
+            .findResource("data", CreateEvenMoreRecipes.MODID, "advancement");
+        List<Path> files;
+        try (Stream<Path> walk = Files.walk(root)) {
+            files = walk.filter(file -> file.toString().endsWith(".json")).toList();
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        for (Path file : files) {
+            String path = root.relativize(file).toString().replace('\\', '/').replaceFirst("\\.json$", "");
+            p.attempt(path, () -> {
+                JsonObject json;
+                try (Reader reader = Files.newBufferedReader(file)) {
+                    json = JsonParser.parseReader(reader).getAsJsonObject();
+                } catch (java.io.IOException e) {
+                    throw new java.io.UncheckedIOException(e);
+                }
+                AdvancementHolder holder = helper.getLevel().getServer().getAdvancements()
+                    .get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, path));
+                if (holder == null) {
+                    p.add(path, "did not load");
+                } else if (json.has("display") && holder.value().display().isEmpty()) {
+                    p.add(path, "lost its display when it loaded (an icon id that does not exist?)");
+                }
+                if (holder != null && json.has("criteria")) {
+                    JsonElement loaded = Advancement.CODEC.encodeStart(helper.getLevel().registryAccess()
+                        .createSerializationContext(JsonOps.INSTANCE), holder.value()).getOrThrow();
+                    if (count(loaded.getAsJsonObject().get("criteria"), "items") < count(json.get("criteria"), "items")) {
+                        p.add(path, "lost an item condition when it loaded (an item id that does not exist?)");
+                    }
+                }
+            });
+        }
+        p.finish(helper, files.size());
+    }
+
+    /** How often {@code key} is used in the JSON. */
+    private static int count(JsonElement json, String key) {
+        int found = 0;
+        if (json.isJsonArray()) {
+            for (JsonElement element : json.getAsJsonArray()) {
+                found += count(element, key);
+            }
+        } else if (json.isJsonObject()) {
+            for (var member : json.getAsJsonObject().entrySet()) {
+                found += (member.getKey().equals(key) ? 1 : 0) + count(member.getValue(), key);
+            }
+        }
+        return found;
+    }
+
+    /** The class names in the {@code @Mixin} annotation of a compiled mixin (a mixin class itself can never be loaded). */
+    private static Set<String> mixinTargets(Path file) {
+        ClassNode node = new ClassNode();
+        try {
+            new ClassReader(Files.readAllBytes(file)).accept(node, ClassReader.SKIP_CODE);
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        Set<String> names = new HashSet<>();
+        AnnotationNode mixin = Annotations.getInvisible(node, Mixin.class);
+        List<Type> types = Annotations.getValue(mixin, "value");
+        if (types != null) {
+            types.forEach(type -> names.add(type.getClassName()));
+        }
+        List<String> strings = Annotations.getValue(mixin, "targets");
+        if (strings != null) {
+            strings.forEach(name -> names.add(name.replace('/', '.')));
+        }
+        return names;
+    }
+
+    /**
+     * Loads every class a common mixin targets, so a mixin that no longer fits fails here and not when a player first
+     * meets that class. {@code tools/check_boot.py} then compares the applied mixins in the log with the config. Mixin's
+     * own audit() is no help: it also loads the targets of other mods, and one of Sable's exists only on a client.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_mixins", timeoutTicks = 1200)
+    public static void everyCommonMixinApplies(GameTestHelper helper) {
+        Problems p = new Problems("mixins");
+        Set<String> targets = new HashSet<>();
+        var modFile = ModList.get().getModFileById(CreateEvenMoreRecipes.MODID).getFile();
+        JsonObject config;
+        try (Reader reader = Files.newBufferedReader(modFile.findResource(CreateEvenMoreRecipes.MODID + ".mixins.json"))) {
+            config = JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        String folder = config.get("package").getAsString().replace('.', '/') + "/";
+        for (JsonElement mixin : config.getAsJsonArray("mixins")) {
+            String name = mixin.getAsString();
+            p.attempt(name, () -> {
+                Set<String> found = mixinTargets(modFile.findResource(folder + name.replace('.', '/') + ".class"));
+                if (found.isEmpty()) {
+                    throw new IllegalStateException("no @Mixin target found");
+                }
+                targets.addAll(found);
+            });
+        }
+        for (String target : targets) {
+            p.attempt(target, () -> {
+                try {
+                    Class.forName(target, false, SmokeGameTests.class.getClassLoader());
+                } catch (ClassNotFoundException e) {
+                    throw new IllegalStateException(e);
+                }
+            });
+        }
+        p.finish(helper, targets.size());
     }
 }

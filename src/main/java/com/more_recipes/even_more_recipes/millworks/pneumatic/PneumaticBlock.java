@@ -3,6 +3,7 @@ package com.more_recipes.even_more_recipes.millworks.pneumatic;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -12,7 +13,9 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -49,6 +52,16 @@ public abstract class PneumaticBlock<T extends PneumaticNodeBlockEntity> extends
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         for (BooleanProperty property : CONNECTION)
             builder.add(property);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.connections(state, CONNECTION, rotation::rotate);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.connections(state, CONNECTION, mirror::mirror);
     }
 
     public static boolean connected(BlockState state, Direction side) {

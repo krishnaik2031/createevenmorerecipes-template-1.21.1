@@ -332,7 +332,7 @@ def main():
     lang[f"{MOD}.cast_iron_heat_exchanger.fuel"] = "Fuel: %s items"
     lang[f"{MOD}.cast_iron_heat_exchanger.burn"] = "Burning for %s s"
     lang[f"{MOD}.cast_iron_heat_exchanger.blocked"] = "Blocked: no machine is asking for heat"
-    lang[f"{MOD}.sluice.running"] = "Washing: %s%%"
+    lang[f"{MOD}.sluice.running"] = "Washing"
     lang[f"{MOD}.sluice.dry"] = "Out of water"
     lang[f"{MOD}.sluice.idle"] = "Idle"
     for k, v in JEI_INFO.items():

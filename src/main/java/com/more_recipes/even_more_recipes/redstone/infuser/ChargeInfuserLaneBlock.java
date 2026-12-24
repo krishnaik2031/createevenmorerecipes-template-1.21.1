@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.redstone.infuser;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import java.util.function.Supplier;
 
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,6 +49,11 @@ public class ChargeInfuserLaneBlock extends ChargeInfuserBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(POSITIVE));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.lane(state, ParallelChargeInfuserBlock.rowAxis(state), POSITIVE, mirror);
     }
 
     /** A lane is only ever placed by its master. */
