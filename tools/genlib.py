@@ -19,6 +19,9 @@ Tags     g.tag(path, ids) appends to tags, path like "minecraft:block/mineable/p
 Lang     g.lang({key: text}) once per run, g.tooltip(key, summary, (condition, behaviour), ...) -> dict for it
 Advance  g.advancement("oil_expansion/tyred_out", icon, parent, title, description, items=None, every=False, frame="task")
            -> dict for g.lang(). Done on holding any of `items` (every=True: all of them; default: the icon)
+Machine  g.machine(id, name, elements, textures, compressed_textures, pattern, key, ...) -> dict for g.lang(). Everything but
+           the Java and the Supercompressed tier of a machine and its Compressed version: see its docstring.
+Info     g.info(id, text) -> dict for g.lang(): the item's JEI page (no Java needed)
 Art      g.box, g.write_model, g.child_model, g.create_texture, g.minecraft_texture, g.recolour, g.save_texture
            (all from tools/workshop/workshop_common.py)
 """
@@ -28,6 +31,8 @@ import io
 import json
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 TOOLS = Path(__file__).resolve().parent
 sys.path[:0] = [str(TOOLS), str(TOOLS / "workshop")]
@@ -167,6 +172,77 @@ def tooltip(key, summary, *pairs):
     for n, (condition, behaviour) in enumerate(pairs, 1):
         entries["%s.tooltip.condition%d" % (key, n)] = condition
         entries["%s.tooltip.behaviour%d" % (key, n)] = behaviour
+    return entries
+
+
+def info(item, text):
+    """The JEI info page of one of our items (AutoInfoJEI). compressed_ / supercompressed_ items without a page share it."""
+    return {"%s.info.item.%s" % (MOD, item): text}
+
+
+# ---- Machines -------------------------------------------------------------------------------------------------------
+
+def _texture_image(path):
+    namespace, _, name = path.rpartition(":")
+    if namespace == "create":
+        return create_texture(name)
+    if namespace == "minecraft":
+        return minecraft_texture(name)
+    return Image.open(ASSETS / ("textures/%s.png" % name)).convert("RGBA")
+
+
+def machine(name, title, elements, textures, compressed_textures, pattern, key, sheet="cast_iron", compressed_key=None,
+            recipe=None, info_text=None, summary=None, compressed_summary=None, tips=(), path="crafting", facing=False):
+    """Writes a machine and its Compressed version: models, blockstates, item models, loot, pickaxe tag and both crafting
+    recipes. Returns the lang entries (names, tooltips, JEI title and page) for lang().
+
+    elements             model boxes from box(), using "#key" of `textures`
+    textures             {"side": "block/x/side", ...}; "create:block/..." and "minecraft:block/..." work too. Save ours first
+    compressed_textures  the keys that differ, or a recolour() ramp: recoloured copies go to block/compressed_<name>/<key>
+    pattern, key         crafting of the plain machine (recipe/<path>/<name>.json)
+    sheet                cast_iron | bronze | steel: the Compressed recipe is GMG / SBS / GSG with that metal's gears (G) and Sheet
+                         Blocks (S), a Thermal Mechanism (M) and the plain machine (B). compressed_key overrides letters
+    recipe               (recipe type, "JEI Title") of a MachineKit machine; its page is then info.machine.<name>
+    tips                 (condition, behaviour) pairs of both tooltips; facing=True for a block with horizontal `facing`
+
+    A MachineKit machine still needs `python3 tools/supercompressed/gen_supercompressed.py` afterwards."""
+    if sheet not in ("cast_iron", "bronze", "steel"):
+        raise ValueError("%s: sheet must be cast_iron, bronze or steel (it picks the Supercompressed metal)" % name)
+    twin = "compressed_" + name
+    if not isinstance(compressed_textures, dict):
+        ramp, compressed_textures = compressed_textures, {}
+        for slot, texture in textures.items():
+            compressed_textures[slot] = "block/%s/%s" % (twin, slot)
+            save_texture(compressed_textures[slot], recolour(_texture_image(texture), ramp))
+    unknown = set(compressed_textures) - set(textures)
+    if unknown:
+        raise ValueError("%s: compressed_textures has keys the model lacks: %s" % (name, sorted(unknown)))
+    first = next(iter(textures))
+    plain = {"particle": ref(textures.get("particle", textures[first])), **{k: ref(v) for k, v in textures.items()}}
+    strong = {k: ref(v) for k, v in compressed_textures.items()}
+    if "particle" not in textures and first in strong:
+        strong["particle"] = strong[first]
+    write_model("block/%s/block" % name, {"parent": "minecraft:block/block", "textures": plain, "elements": elements})
+    write_model("block/%s/block" % twin, child_model("%s:block/%s/block" % (MOD, name), strong))
+    for block in (name, twin):
+        (facing_blockstate if facing else cube_blockstate)(block)
+        block_item(block)
+        loot(block)
+    tag("minecraft:block/mineable/pickaxe", [name, twin])
+    shaped("%s/%s" % (path, name), pattern, key, name)
+    shaped("%s/%s" % (path, twin), ["GMG", "SBS", "GSG"], {
+        "G": "#%s:gated/gears/%s" % (MOD, sheet), "M": "thermal_mechanism", "S": sheet + "_sheet_block", "B": name,
+        **(compressed_key or {})}, twin)
+
+    block = "block.%s." % MOD
+    entries = {block + name: title, block + twin: "Compressed " + title}
+    if summary:
+        entries.update(tooltip(block + name, summary, *tips))
+        entries.update(tooltip(block + twin, compressed_summary or "A _2x faster_ %s." % title, *tips))
+    if recipe:
+        entries["%s.recipe.%s" % (MOD, recipe[0])] = recipe[1]
+    if info_text:
+        entries.update({"%s.info.machine.%s" % (MOD, name): info_text} if recipe else info(name, info_text))
     return entries
 
 

@@ -28,9 +28,13 @@
 
 **Plain decor blocks** (cube, pillar, stairs, slab, wall): never write their JSON, registration or a new generator; add one line each to `BLOCKS` in `tools/decor/gen_decor.py` (format in its docstring) and run it.
 
-**New machines:** a plain processing machine plus its Compressed and Supercompressed versions is one `MachineKit.machine(...)` line, hooks and JEI included; other machines start from `WorkshopMachines.register`. See `python3 tools/guide_section.py architecture "Machine kit"` before copying a sibling; don't port old machines.
+**New machines:** a plain processing machine plus its Compressed and Supercompressed versions is one `MachineKit.machine(...)` line, hooks and JEI included; its JSON and that of its Compressed version is one `g.machine(...)` call (`genlib`); other machines start from `WorkshopMachines.register`. See `python3 tools/guide_section.py architecture "Machine kit"` before copying a sibling; don't port old machines.
 
 **New generators** import `tools/genlib.py` (its docstring is the manual: recipes, loot, blockstates, tags, lang, advancements, art) instead of copying helpers from older scripts; don't port old scripts to it. **Plain foods and food ingredients:** never write their JSON, texture or registration; add one line each to `FOODS` in `tools/culinary/foods_table.py` and run `tools/culinary/gen_foods.py` (a food with its own behaviour, container or effect stays hand-registered).
+
+**Java without imports:** write a new class with no import block and run `python3 tools/fix_imports.py` (fills every new or changed file; check its `guess` lines, then compile).
+
+**A block with a block entity** is one `BlockKit.block(id, block, properties).entity(...).stress(..).items(..).fluids(..).tab()` chain (`util/BlockKit`), never a hand-written `BlockEntityType.Builder` with separate stress, capability and tab lines. **JEI info page of an item:** only the lang key `createevenmorerecipes.info.item.<id>` (`g.info`), no Java. A block that faces the player extends `util/HorizontalFacingBlock`.
 
 **Batch calls:** every request re-sends the whole context (100k+ tokens). Before each call ask "what will I need next?" and send it in the same message: independent Reads, Edits and Writes together, related shell steps chained in one Bash call. `python3 tools/grep_ctx.py REGEX PATH [-C N]` replaces `grep -n` then `sed -n`; `python3 tools/ctx.py <names> [--head <guide>] [--section guide=Title,Title] [--class X]` does the lookups at task start; `python3 tools/precommit.py --check --boot` runs before a commit; `check_boot.py --grep REGEX` reads the test log. **Print only the methods you need**, never whole Java files: new output costs about 40x a cached re-read. A hook (`guide/testing.md` "Batching hooks") denies wasteful calls; `#single` skips the lone-call rules once.
 
