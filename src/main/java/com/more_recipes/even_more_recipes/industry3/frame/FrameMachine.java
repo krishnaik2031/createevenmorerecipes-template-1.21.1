@@ -87,6 +87,9 @@ public record FrameMachine(String id, String name, FrameShape shape, String body
             "Draws Nylon, Polyester and Molten Glass through a spinneret into continuous filaments."),
         new FrameMachine("dye_vat", "Dye Vat", FrameShape.HALL, "Dye Vessel", "Mordant Rack",
             "Rows of vessels that dye wool and carpet in bulk with Mordant and dye or with Paint."),
+        // Written by tools/tables/gen_frames.py from tools/tables/frames_table.py.
+        // <table>
+        // </table>
         new FrameMachine("composite_press", "Composite Press", FrameShape.LINE, "Press Platen", "Autoclave Bay",
             "Presses Fiberglass Sheets and cloth with Epoxy Resin into Composite Panels."));
 

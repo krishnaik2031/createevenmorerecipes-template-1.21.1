@@ -26,6 +26,9 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import com.more_recipes.even_more_recipes.util.DisplayKit;
+import java.util.ArrayList;
+import net.minecraft.network.chat.MutableComponent;
 
 /** Burns what its {@link GeneratorSpec} says and turns the shaft. Fuel is taken in units: one item, or one second of fluid. */
 public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implements HeatDemander {
@@ -78,6 +81,19 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
 
     public @Nullable IFluidHandler fluidHandler() {
         return spec.tank() > 0 ? fluidHandler : null;
+    }
+
+    /** The tank, the item fuel left and the burn time, for a Display Link. */
+    List<MutableComponent> fuelLines() {
+        List<MutableComponent> lines = new ArrayList<>();
+        if (spec.tank() > 0)
+            lines.add(DisplayKit.tank(tank));
+        ItemStack stack = fuel.getStackInSlot(0);
+        if (spec.takesItems())
+            lines.add(stack.isEmpty() ? DisplayKit.empty() : Component.translatable("%s x%s", stack.getHoverName(), stack.getCount()));
+        if (burnTime > 0)
+            lines.add(DisplayKit.timeLeft(burnTime));
+        return lines;
     }
 
     public boolean isRunning() {

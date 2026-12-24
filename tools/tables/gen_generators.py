@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from generators_table import GENERATORS  # noqa: E402
-from tables_common import Owned, check_keys, g, names, one, shown, title, write_text  # noqa: E402
+from tables_common import Owned, check_fluid, check_keys, g, names, one, shown, title, write_text  # noqa: E402
 import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/workshop/generator/GeneratedGenerators.java"
@@ -122,6 +122,10 @@ def main():
         uid, key = e["id"], "block.%s.%s" % (g.MOD, e["id"])
         if e["look"][0] not in METALS:
             sys.exit("%s: metals are %s" % (uid, " ".join(METALS)))
+        fuels = e["fuel"] if isinstance(e["fuel"], list) else [e["fuel"]]
+        for fuel in fuels:
+            if fuel[0] == "fluid":
+                check_fluid(e["id"], ref(fuel[1]))
         owned.new(uid, e, key)
         for name, factor in ((uid, 1), ("compressed_" + uid, FACTOR)):
             assets(owned, e, name, factor > 1)

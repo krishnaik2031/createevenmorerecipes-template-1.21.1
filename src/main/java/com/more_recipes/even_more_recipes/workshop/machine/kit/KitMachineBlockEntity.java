@@ -88,6 +88,11 @@ public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitR
         return state == State.RUNNING && level != null && !level.isClientSide && !heatOk() ? State.NEEDS_HEAT : state;
     }
 
+    /** Whether it is cold it waits for, not heat (for the Display Link). */
+    public boolean needsCold() {
+        return needsCold != ColdLevel.NONE;
+    }
+
     @Override
     protected MutableComponent needsHeatText() {
         if (needsCold != ColdLevel.NONE)

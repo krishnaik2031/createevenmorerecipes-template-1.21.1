@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.more_recipes.even_more_recipes.workshop.Workshop;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 /**
  * A whole plain processing machine (shaft from below, items and fluids in, items and fluids out, own recipe type) and its
@@ -105,6 +107,8 @@ public final class MachineKit {
             WorkshopMachines.stress(tiers.plain().block(), tiers.stress(), false);
             WorkshopMachines.stress(tiers.compressed().block(), tiers.stress(), true);
             WorkshopMachines.stressSuper(tiers.supercompressed().block(), tiers.stress());
+            for (var machine : List.of(tiers.plain(), tiers.compressed(), tiers.supercompressed()))
+                DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         }
     }
 

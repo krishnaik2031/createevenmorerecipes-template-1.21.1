@@ -217,6 +217,8 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.tacz.arsenal.TaczArsenalClient.registerRenderers(event);
+        event.registerEntityRenderer(com.more_recipes.even_more_recipes.gear.GearKit.THROWN.get(),
+            net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(com.more_recipes.even_more_recipes.tacz.rockets.Rockets.BOMBLET.get(),
             net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         com.more_recipes.even_more_recipes.traps.client.TrapsClient.registerRenderers(event);

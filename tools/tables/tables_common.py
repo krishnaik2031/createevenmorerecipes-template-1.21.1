@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -110,6 +111,21 @@ def fill_marks(path, *blocks):
     if n != len(blocks):
         sys.exit("%s needs %d pairs of // <table> ... // </table> marks" % (path.name, len(blocks)))
     write_text(path, text)
+
+
+def check_fluid(uid, spec):
+    """Stops on a fluid tag nothing fills: the game does not mind one, the block or item would just never take a fluid. Knows our own
+    tags and those in the NeoForge and Create jars (no jars yet: no check). `spec`: "ns:id" or "#ns:tag"."""
+    if not spec.startswith("#"):
+        return
+    ns, path = spec[1:].split(":")
+    if (g.RES_DATA / ns / "tags/fluid" / (path + ".json")).exists():
+        return
+    home = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")) / "caches/modules-2/files-2.1"
+    jars = [j for d in ("net.neoforged/neoforge", "com.simibubi.create") for j in home.glob(d + "/**/*.jar") if "sources" not in j.name]
+    name = "data/%s/tags/fluid/%s.json" % (ns, path)
+    if jars and not any(name in zipfile.ZipFile(j).namelist() for j in jars):
+        sys.exit("%s: no fluid is in the tag %s; name the fluid, or a tag that exists (tools/tag_find.py)" % (uid, spec))
 
 
 def colours(ramp):

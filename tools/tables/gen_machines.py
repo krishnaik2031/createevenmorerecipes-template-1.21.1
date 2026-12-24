@@ -121,6 +121,9 @@ def check(m):
             sys.exit("%s/%s: a recipe with cold needs .withCold() in the layout" % (uid, name))
         if extra.get("heat") and not heated(m):
             sys.exit("%s/%s: a recipe with heat needs .withHeat() in the layout" % (uid, name))
+        solid = sum(not isinstance(o, tuple) for o in outs)
+        if solid > 4 or len(outs) > 6 or solid > int(re.match(r"items\(\d+, (\d+)", m["layout"]).group(1)):
+            sys.exit("%s/%s: at most 4 item results (and no more than output slots), 6 with the fluids" % (uid, name))
         if sum(isinstance(i, tuple) for i in ins) > fluids:
             sys.exit("%s/%s: more fluids than input tanks (.withInputTank(mb), .withSecondTank(mb))" % (uid, name))
     if not m["recipes"]:

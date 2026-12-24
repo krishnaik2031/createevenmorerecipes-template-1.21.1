@@ -7,7 +7,7 @@ An entry is a dict:
                 Gas Engine: 32, 96)
   fuel          one or a list of: ("#minecraft:coals", 400)      item or tag, ticks one lasts
                                   ("any", 4)                     every furnace fuel, its burn time divided by 4
-                                  ("fluid", "#c:diesel", 20)     fluid or tag, mB a second
+                                  ("fluid", "diesel", 20)        fluid or tag, mB a second
                                   "heat"                         the block below: heated 1x speed, superheated 2x
   look          (metal, accent RGB); metals: cast_iron bronze steel
   craft         (pattern, key) of the plain block. Keep the gates: guide/rules.md

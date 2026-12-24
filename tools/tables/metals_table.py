@@ -18,8 +18,8 @@ Optional:
               also "biomes": "#minecraft:is_overworld" (default), "tool": "stone" | "iron" (default) | "diamond"
 
 Example:
-  {"id": "monel", "ramp": ("2E3A34", "5C7266", "A9C2B4"), "info": "Nickel alloyed with copper. For pipes that hold any acid.",
-   "recipes": [("mixing", "monel_ingot", ["2x #c:ingots/nickel", "#c:ingots/copper"], "2x monel_ingot", {"heat": "superheated"})]},
+  {"id": "monel", "ramp": ("2E3A34", "5C7266", "A9C2B4"), "info": "Iron alloyed with copper. For pipes that hold any acid.",
+   "recipes": [("mixing", "monel_ingot", ["2x #c:ingots/iron", "#c:ingots/copper"], "2x monel_ingot", {"heat": "superheated"})]},
 
 Add new entries at the end and never reorder them. By hand: Ore Refining (the 10x line, guide/systems/ore-refining.md), tools and armour,
 casings, a metal only a special machine may make (tools/gates.json).
