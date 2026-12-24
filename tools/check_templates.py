@@ -13,6 +13,7 @@ be converted. Findings (guide/adding_blocks.md has the table of templates):
   tpl-machine       a machine block entity with nothing but its recipe type: tools/tables/machines_table.py or `MachineKit.machine`
   tpl-item          `registerSimpleItem("...")`: a line in tools/tables/items_table.py (foods: tools/culinary/foods_table.py)
   tpl-jei-info      an info page added in Java: the lang key `createevenmorerecipes.info.item.<id>` is enough (`g.info`)
+  tpl-display       a `DisplaySource` subclass: `DisplayKit.source(id, X.class, DisplayKit.mode(..))` needs no class
   tpl-genlib        a generator with its own copy of a genlib function (write_json, shaped, loot, rect, ...): use `g.<name>`
 
 A new warning fails check_all (tools/check_warnings.json). When the template really does not fit, allow that file in
@@ -37,6 +38,7 @@ ADVICE = {
     "tpl-machine": "is a machine with only a recipe type: use tools/tables/machines_table.py or MachineKit.machine",
     "tpl-item": "registers a plain item by hand: add a line to tools/tables/items_table.py (a food: tools/culinary/foods_table.py)",
     "tpl-jei-info": "adds a JEI info page in Java: the lang key createevenmorerecipes.info.item.<id> is enough",
+    "tpl-display": "writes a DisplaySource class: DisplayKit.source(id, X.class, DisplayKit.mode(..)) needs none",
     "tpl-genlib": "defines its own %s: genlib has it (g.<name>)",
 }
 METHOD = re.compile(r"^    (?:(?:public|protected|private|static|final|abstract) )*[\w<>\[\], ?.]+ (\w+)\([^;{=]*\)[^;{=]*\{", re.M)
@@ -45,7 +47,7 @@ LIMITS = {"getMaxInputCount", "getMaxOutputCount", "getMaxFluidInputCount", "get
           "matches"}
 FRONT = re.compile(r"defaultBlockState\(\)\s*\.setValue\(\w*FACING, context\.getHorizontalDirection\(\)\.getOpposite\(\)\);")
 # Where the templates themselves live
-OWN = ("util/BlockKit.java", "util/HorizontalFacingBlock.java", "workshop/machine/WorkshopMachines.java", "workshop/machine/LimitedRecipe.java",
+OWN = ("util/BlockKit.java", "util/DisplayKit.java", "util/HorizontalFacingBlock.java", "workshop/machine/WorkshopMachines.java", "workshop/machine/LimitedRecipe.java",
        "workshop/machine/kit/KitRecipe.java", "workshop/machine/kit/KitMachineBlockEntity.java", "compat/jei/AutoInfoJEI.java",
        "compat/jei/MachineKitJEI.java")
 
@@ -58,6 +60,7 @@ def java_counts(path, text):
     code = strip(text)
     yield "tpl-block-entity", code.count("BlockEntityType.Builder.of(")
     yield "tpl-item", len(re.findall(r"\bregisterSimpleItem\(", code))
+    yield "tpl-display", len(re.findall(r"\bextends (?:NumericSingleLine|PercentOrProgressBar|SingleLine)?DisplaySource\b", code))
     if "/jei/" in path:
         yield "tpl-jei-info", len(re.findall(r"\binfo\(registration\b|\.add(?:Ingredient|ItemStack)Info\(", code))
     head = CLASS.search(code)

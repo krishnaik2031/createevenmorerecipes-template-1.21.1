@@ -2,7 +2,7 @@
 
 A line is (id, art, recipes[, options]):
   art      (shape, base[, accent]) with RGB colours; shapes: plate sheet rod tube ring gear coil bolt ingot brick board chip lump
-           powder pellets bottle can drum roll fibre crystal
+           powder pellets bottle can drum roll fibre crystal pistol nozzle handle bomb mask vest boots
            or "minecraft:item/x@#rrggbb" / "create:item/x@#rrggbb": a recoloured copy of a vanilla or Create texture
   recipes  one or a list of: (kind, inputs, count[, extra])   kind: a processing type of ours ("turning") or Create's ("create:pressing")
                              ("shapeless", inputs, count)

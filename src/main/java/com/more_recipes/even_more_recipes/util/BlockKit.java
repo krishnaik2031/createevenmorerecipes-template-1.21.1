@@ -5,12 +5,15 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.BlockEntityFactory;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
+
+import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
@@ -36,6 +39,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *         .stress(4)                                 // SU per RPM (kinetic blocks)
  *         .items(TurnstileBlockEntity::itemHandler)  // hoppers, funnels, chutes; or (be, side) -> ...
  *         .fluids(TurnstileBlockEntity::fluidHandler)
+ *         .display(SOURCE)                          // a Display Link reads it: DisplayKit.source(...)
  *         .tab();                                    // the mod's items in Create's creative tab, and so JEI
  * }</pre>
  * Block, item and block entity type share the id. Every step after {@code entity} is optional; add no line for them to a
@@ -107,6 +111,12 @@ public final class BlockKit<B extends Block, BE extends BlockEntity> {
     /** Lists the item in the creative tab. */
     public BlockKit<B, BE> tab() {
         inTab = true;
+        return this;
+    }
+
+    /** What a Display Link on the block can show: a source made with {@link DisplayKit#source}. */
+    public BlockKit<B, BE> display(Supplier<? extends DisplaySource> source) {
+        DisplayKit.attach(source, parts.block());
         return this;
     }
 

@@ -240,7 +240,7 @@ class Ctx:
                 for m in re.finditer(r'MachineKit\s*\.machine\(\s*"([a-z0-9_]+)"\s*,\s*"([a-z0-9_]+)"\s*,([^;]*);', code):
                     items = re.match(r"\s*MachineLayout\s*\.items\(\s*(\d+)", m.group(3))
                     tanks = re.search(r"\.withOutputTanks\(\s*(\d+)", m.group(3))
-                    limits = items and (9 if int(items.group(1)) else 0, 2, (".withInputTank(" in m.group(3)) + (".withSecondTank(" in m.group(3)),
+                    limits = items and (9 if int(items.group(1)) else 0, 4, (".withInputTank(" in m.group(3)) + (".withSecondTank(" in m.group(3)),
                                         int(tanks.group(1)) if tanks else 0, ".withHeat()" in m.group(3))
                     out.append((m.group(1), m.group(2), limits or None, path))
             return out
