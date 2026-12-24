@@ -12,23 +12,28 @@ import net.minecraft.network.chat.Component;
 
 /**
  * JEI of every {@link MachineKit} machine: a {@link GridCategory} (title {@code createevenmorerecipes.recipe.<recipe type>})
- * with both tiers as catalysts, and one info page for both ({@code createevenmorerecipes.info.machine.<id>}).
+ * with all tiers as catalysts, one info page for the plain and Compressed machine
+ * ({@code createevenmorerecipes.info.machine.<id>}) and the Supercompressed one's own, which its generator writes.
  */
 final class MachineKitJEI {
 
     private static final String INFO = "createevenmorerecipes.info.machine.";
+    private static final String SUPER_INFO = "createevenmorerecipes.info.supercompressed.";
 
     private MachineKitJEI() {}
 
     static void addCategories(List<CreateRecipeCategory<?>> categories) {
         for (MachineKit.Tiers tiers : MachineKit.all())
             categories.add(GridCategory.create(KitRecipe.class, tiers.recipeType(), tiers.plain().block(), tiers.recipeName(),
-                tiers.compressed().block()));
+                tiers.compressed().block(), tiers.supercompressed().block()));
     }
 
     static void registerRecipes(IRecipeRegistration registration) {
-        for (MachineKit.Tiers tiers : MachineKit.all())
-            for (var machine : tiers.machines())
-                registration.addItemStackInfo(machine.stack(), Component.translatable(INFO + tiers.id()));
+        for (MachineKit.Tiers tiers : MachineKit.all()) {
+            registration.addItemStackInfo(tiers.plain().stack(), Component.translatable(INFO + tiers.id()));
+            registration.addItemStackInfo(tiers.compressed().stack(), Component.translatable(INFO + tiers.id()));
+            registration.addItemStackInfo(tiers.supercompressed().stack(),
+                Component.translatable(SUPER_INFO + "supercompressed_" + tiers.id()));
+        }
     }
 }

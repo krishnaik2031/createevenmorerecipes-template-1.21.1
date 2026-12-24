@@ -9,7 +9,7 @@ Errors:
   jei-tooltip-ref a `<kind>.createevenmorerecipes.<id>.tooltip.summary` lang key refers to an item/block
                   that does not exist
   jei-kit         a `MachineKit.machine(...)` lacks its recipe title, info page or block names in `en_us.json`,
-                  or a blockstate / item model (of either tier)
+                  or a blockstate / item model (of any of the three tiers)
 Warnings:
   jei-catalyst    a JEI category class has no visible catalyst registration
   jei-tooltip     a registered block-entity machine block has no `.tooltip.summary` lang entry
@@ -76,12 +76,14 @@ def run(ctx):
     kit_types = {kind for _id, kind, _limits, _path in ctx.kit_machines()}
     for ident, kind, _limits, path in ctx.kit_machines():
         for key in ("%s.recipe.%s" % (MOD, kind), "%s.info.machine.%s" % (MOD, ident),
-                    "block.%s.%s" % (MOD, ident), "block.%s.compressed_%s" % (MOD, ident)):
+                    "block.%s.%s" % (MOD, ident), "block.%s.compressed_%s" % (MOD, ident),
+                    "block.%s.supercompressed_%s" % (MOD, ident), "%s.info.supercompressed.supercompressed_%s" % (MOD, ident)):
             if key not in lang:
                 ctx.error("jei-kit", "MachineKit machine '%s' has no lang key '%s'" % (ident, key), file=path, key=key)
-        for block in (ident, "compressed_" + ident):
+        for block in (ident, "compressed_" + ident, "supercompressed_" + ident):
             if block not in ctx.blockstates() or block not in ctx.item_models():
-                ctx.error("jei-kit", "MachineKit machine '%s' has no blockstate or item model" % block, file=path, key=block)
+                ctx.error("jei-kit", "MachineKit machine '%s' has no blockstate or item model%s" % (block,
+                          " (run tools/supercompressed/gen_supercompressed.py)" if block.startswith("super") else ""), file=path, key=block)
 
     # Find registered category recipe-type tokens in JEI java
     for rtype in sorted(used_types):
