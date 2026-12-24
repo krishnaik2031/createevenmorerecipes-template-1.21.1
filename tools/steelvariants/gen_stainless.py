@@ -139,7 +139,8 @@ def machines() -> None:
         frame = [plinth, *legs, *inside, *rim]
         keys = lambda els: tuple(dict.fromkeys(["casing", *(f["texture"].lstrip("#") for e in els for f in e["faces"].values())]))
         _, _, part_name, centre, *_ = MACHINES[block_id]
-        tan.machine(block_id, tex, frame, keys(frame), part_name, part, keys(part))
+        tan.machine(block_id, tex, frame, keys(frame), part_name, part, keys(part),
+                    clear="lye" if block_id == "cip_washer" else None)
         tan.loot_table(block_id)
         write_json(REC / f"crafting/steel_variants/{block_id}.json", shaped(
             ["PMP", "SRS", "PCP"], {"P": PLATE, "M": MECHANISM, "S": item("create:shaft"), "R": centre,
