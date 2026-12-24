@@ -20,11 +20,13 @@ def builder(scene):
             if heat:
                 s.put(x, 1, z, "create:andesite_casing")
         if heat:
-            burner(s, 1, 1, 2)
+            burner(s, 1, 1, 2, ultra=heat == "ultra")
             motor(s, 1, 3, 2, "down")
         else:
             motor(s, 1, 0, 2, "up")
         s.put(1, y, 2, ours(scene["id"]))
+        if scene.get("cold"):
+            s.put(0, y, 2, ours("cold_plate"), cold="frozen")
         if scene["fluid"]:
             pipe(s, 1, y, 3, "north", "south")
             supply(1, 4)

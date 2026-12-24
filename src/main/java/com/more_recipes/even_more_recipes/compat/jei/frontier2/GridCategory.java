@@ -13,7 +13,7 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
-import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 import com.simibubi.create.foundation.utility.CreateLang;
@@ -33,6 +33,10 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
+import com.more_recipes.even_more_recipes.workshop.machine.kit.KitRecipe;
+import net.minecraft.client.gui.Font;
+import net.minecraft.network.chat.Component;
 
 /**
  * JEI page of a Workshop-base machine of the Frontier + Workshop expansion (Retting Tank, Spinning Wheel): the ingredients in a
@@ -40,7 +44,7 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
  * item results and the fluid result.
  */
 @ParametersAreNonnullByDefault
-public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>> extends CreateRecipeCategory<R> {
+public class GridCategory<R extends ProcessingRecipe<SingleRecipeInput, ?>> extends CreateRecipeCategory<R> {
 
     private final Supplier<? extends Block> machine;
 
@@ -54,7 +58,7 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
      * {@code twins} are further catalysts (the Compressed machine).
      */
     @SafeVarargs
-    public static <R extends StandardProcessingRecipe<SingleRecipeInput>> CreateRecipeCategory<R> create(
+    public static <R extends ProcessingRecipe<SingleRecipeInput, ?>> CreateRecipeCategory<R> create(
         Class<R> recipeClass, IRecipeTypeInfo type, Supplier<? extends Block> machine, String name, Supplier<? extends Block>... twins) {
         CreateRecipeCategory.Builder<R> builder = new CreateRecipeCategory.Builder<R>(recipeClass)
             .addTypedRecipes(type)
@@ -68,7 +72,7 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
     }
 
     /** The recipe's ingredients with equal ones merged: one stack list per distinct ingredient, sized to its count. */
-    private static List<List<ItemStack>> grouped(StandardProcessingRecipe<?> recipe) {
+    private static List<List<ItemStack>> grouped(ProcessingRecipe<?, ?> recipe) {
         Map<List<Item>, List<ItemStack>> groups = new LinkedHashMap<>();
         Map<List<Item>, Integer> counts = new LinkedHashMap<>();
         for (Ingredient ingredient : recipe.getIngredients()) {
@@ -118,9 +122,15 @@ public class GridCategory<R extends StandardProcessingRecipe<SingleRecipeInput>>
             .scale(1.6)
             .at(90, 6)
             .render(graphics);
+        Font font = Minecraft.getInstance().font;
         HeatCondition heat = recipe.getRequiredHeat();
-        if (heat != HeatCondition.NONE)
-            graphics.drawCenteredString(Minecraft.getInstance().font, CreateLang.translateDirect(heat.getTranslationKey()), 103, 60,
-                heat.getColor());
+        KitRecipe kit = recipe instanceof KitRecipe own ? own : null;
+        if (kit != null && kit.ultra())
+            graphics.drawCenteredString(font, Component.translatable("createevenmorerecipes.machine_kit.jei_ultra"), 103, 50, 0xFF8A3C);
+        else if (heat != HeatCondition.NONE)
+            graphics.drawCenteredString(font, CreateLang.translateDirect(heat.getTranslationKey()), 103, 50, heat.getColor());
+        if (kit != null && kit.cold() != ColdLevel.NONE)
+            graphics.drawCenteredString(font, Component.translatable("createevenmorerecipes.machine_kit.cold",
+                Component.translatable("createevenmorerecipes.cold." + kit.cold().key())), 103, 62, 0x9CD8F0);
     }
 }

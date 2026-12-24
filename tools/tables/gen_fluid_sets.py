@@ -2,7 +2,6 @@
 """Writes the pipe, pump and tank sets of fluid_sets_table.py (format there): FluidTier constants, GeneratedFluidSets.java, assets, data, lang.
 The assets are copies of the Titanium set (the newest plain design) with Steel's textures recoloured."""
 
-import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -10,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from fluid_sets_table import SETS  # noqa: E402
-from tables_common import Owned, g, names, title, write_text  # noqa: E402
+from tables_common import Owned, check_keys, fill_marks, g, load, names, stops, title, write_text  # noqa: E402
 
 PACKAGE = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/tiered_fluids"
 PARTS = ("fluid_tank", "steam_engine", "fluid_pipe", "encased_fluid_pipe", "glass_fluid_pipe", "mechanical_pump", "smart_fluid_pipe",
@@ -18,9 +17,7 @@ PARTS = ("fluid_tank", "steam_engine", "fluid_pipe", "encased_fluid_pipe", "glas
 NEEDED = {"id", "grade", "ramp", "from", "metal"}
 OPTIONAL = {"name", "mechanism", "corrosion", "max_temp", "ultra", "engine", "compressed"}
 
-_spec = importlib.util.spec_from_file_location("galv", g.TOOLS / "frontier/gen_galvanized_fluid_textures.py")
-galv = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(galv)
+galv = load("frontier/gen_galvanized_fluid_textures.py")
 
 
 def tiers(s):
@@ -41,8 +38,7 @@ def copy(owned, s, src, dst):
 
 
 def textures(owned, s):
-    colours = [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in s["ramp"]]
-    galv.RAMP = [(n / (len(colours) - 1), c) for n, c in enumerate(colours)]
+    galv.RAMP = stops(s["ramp"])
     tex = g.ASSETS / "textures/block"
     for pre in tiers(s):
         pairs = [(src, tex / ("%s%s_%s" % (pre, s["id"], folder)) / src.name)
@@ -139,13 +135,7 @@ def java():
             tier_rows.append('    %s("%s%s_", Material.%s, %s%s),' % (tier, pre, s["id"], const, "true" if pre else "false",
                                                                       "" if s.get("engine", True) else ", false"))
             sets.append("    public static final FluidSet %s = create(FluidTier.%s);" % (tier, tier))
-    file = PACKAGE / "FluidTier.java"
-    text, blocks = file.read_text(encoding="utf-8"), iter((tier_rows, material_rows))
-    text, n = re.subn(r"( *// <table>\n).*?( *// </table>\n)", lambda m: m.group(1) + "".join(r + "\n" for r in next(blocks)) + m.group(2),
-                      text, flags=re.S)
-    if n != 2:
-        sys.exit("FluidTier.java needs its two // <table> ... // </table> marks")
-    write_text(file, text)
+    fill_marks(PACKAGE / "FluidTier.java", tier_rows, material_rows)
     write_text(PACKAGE / "GeneratedFluidSets.java", """package com.more_recipes.even_more_recipes.tiered_fluids;
 
 import java.util.ArrayList;
@@ -181,10 +171,9 @@ public final class GeneratedFluidSets {
 
 def check(s):
     uid = s.get("id")
-    if NEEDED - set(s) or set(s) - NEEDED - OPTIONAL:
-        sys.exit("%s: missing %s, unknown %s" % (uid, sorted(NEEDED - set(s)), sorted(set(s) - NEEDED - OPTIONAL)))
-    if len(s["ramp"]) < 2 or s.get("corrosion", 2) not in (0, 2, 3):
-        sys.exit("%s: the ramp has 2 or more colours, and corrosion is 0, 2 or 3" % uid)
+    check_keys(s, NEEDED, OPTIONAL)
+    if s.get("corrosion", 2) not in (0, 2, 3):
+        sys.exit("%s: corrosion is 0, 2 or 3" % uid)
     for part in ("fluid_tank", "smart_mechanical_pump") + (("steam_engine",) if s.get("engine", True) else ()):
         if s["from"] != uid and not (g.ASSETS / ("blockstates/%s_%s.json" % (s["from"], part))).exists():
             sys.exit("%s: there is no %s_%s to upgrade from (another \"from\", or \"engine\": False)" % (uid, s["from"], part))
