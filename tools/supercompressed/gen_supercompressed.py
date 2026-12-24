@@ -5,7 +5,7 @@ Usage (repo root, needs Pillow):
 
     python3 tools/supercompressed/gen_supercompressed.py
 
-A Supercompressed machine is the upgrade of a Compressed one (Java: `supercompressed/`). For every entry of MACHINES this
+A Supercompressed machine is the upgrade of a Compressed one (Java: `supercompressed/`). For every entry of MACHINES (and AUTO, and every MachineKit machine) this
 derives everything from the Compressed machine's hand-written files, so the two never drift:
   * blockstate, block and item models: copies of the Compressed ones with every `createevenmorerecipes:block/compressed_*`
     model reference renamed and every texture swapped for a recoloured copy;
@@ -29,6 +29,9 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from _check_common import Ctx  # noqa: E402
+
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
 DATA = ROOT / "src/main/resources/data"
 MOD = "createevenmorerecipes"
@@ -287,15 +290,27 @@ def lang_names():
     return json.loads((ASSETS / "lang/en_us.json").read_text(encoding="utf-8"))
 
 
+def kit_machines():
+    """AUTO rows of the MachineKit machines, read from their Java line: a new one needs no entry here."""
+    rows = []
+    for ident, _type, limits, path in Ctx().kit_machines():
+        if limits is None:
+            raise SystemExit("%s: write the MachineLayout of '%s' inside its MachineKit.machine(...) call" % (path, ident))
+        rows.append(("compressed_" + ident, limits[2] + limits[3] > 0))
+    return sorted(rows)
+
+
 def auto_machines():
-    """MACHINES entries of the AUTO list: the line, name and summary come from the Compressed machine's own files."""
+    """MACHINES entries of the AUTO list and the MachineKit machines: the line, name and summary come from the Compressed machine's own files."""
     names = lang_names()
     out = []
-    for entry in AUTO:
+    for entry in AUTO + kit_machines():
         src, tanks = entry[0], entry[1]
         stress = entry[2] if len(entry) > 2 else True
         recipe = load(find_recipe(src)[0])
         sheets = {v.get("item", "") for v in (recipe["key"].values() if "key" in recipe else recipe["ingredients"])}
+        if not sheets & set(OLD_SHEETS):
+            raise SystemExit("%s: its recipe needs a Bronze, Steel or Cast Iron Sheet Block, which picks the upgrade metal" % src)
         if MOD + ":cast_iron_sheet_block" in sheets:
             line = "fortified_steel"
         else:

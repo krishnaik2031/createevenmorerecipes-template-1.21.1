@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Plain decor (cube, pillar, stairs, slab, wall) | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it |
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
-| Processing machine with its own recipe type, plus its Compressed version | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
+| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
 | Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
 | Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
