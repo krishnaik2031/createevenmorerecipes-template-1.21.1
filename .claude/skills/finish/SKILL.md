@@ -25,6 +25,16 @@ Local only: the last section (`main checkout`) is the main checkout's state: if 
 - **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, settles conflicts about the version number, and merges `en_us.json` and the tag files by key). **Local:** `git merge main` in the worktree. Resolve conflicts yourself, here on the branch (ask the user only if you have no idea how); regenerate generated files instead of hand-merging them (`en_us.json` still in conflict means both sides changed the same key: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 4 must run again.
 - **Version:** cloud: never touch `mod_version`; `tools/cloud_finish.sh` gives the next free number when it publishes, and the check stamp ignores that value. For a new minor or major version (or a number passed as the argument) commit it yourself: a number above `main`'s is kept. **Local:** set it to the next patch above the larger of `main`'s and the branch's, after the merge, committed with the work (`chore: bump to X (Y took ...)` when the planned number was taken).
 
+## Cloud: steps 2, 4 and 5A in one call
+
+Do step 3 first, and `check_client.py` when step 4 asks for it. Then `python3 tools/token_audit.py record`, commit everything, write the PR text (5A) and run this **with `run_in_background` and `timeout: 7200000`**:
+
+```bash
+tools/finish_all.sh "<system>: <features>" <body file>
+```
+
+It syncs with `main`, builds the jar, runs the full `check_all` and the boot test, and hands over to `tools/cloud_finish.sh`. Mixins touched: put `--sable` before the title. When it stops, fix the cause it prints (exit codes: 5A; `1` = build or checks failed), commit, run it again; the single steps are below. Local: follow the steps below.
+
 ## 3. Record (before the checks)
 
 The check pass is stamped for the exact tree, so an edit after it means a second full run: write these first.
