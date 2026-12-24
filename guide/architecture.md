@@ -1,6 +1,6 @@
 # Architecture (full text)
 
-Moved verbatim from CLAUDE.md (GEMINI.md points here too), which keep the extension pattern and the mixin warnings. Read it before touching registration, client setup, renderers, mixins or JEI.
+Moved verbatim from CLAUDE.md, which keeps the extension pattern and the mixin warnings. Read it before touching registration, client setup, renderers, mixins or JEI.
 
 ## Registration
 Plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: blocks, items, block entity types, creative tab entries (Create's base tab). Things Create does through Registrate `onRegister` hooks must be done by hand in `commonSetup` inside `enqueueWork`: `BlockStressValues.IMPACTS/CAPACITIES/RPM`, `BoilerHeater.REGISTRY`, `MountedFluidStorageType.REGISTRY`, `MovementBehaviour.REGISTRY`, `DisplaySource.BY_BLOCK`, `EncasingRegistry.addVariant`, and `TooltipModifier.REGISTRY` (registered for every item, as Create's Registrate does: Create's "Hold [Shift]" item description, read from `<description id>.tooltip.summary` / `.conditionN` / `.behaviourN` lang keys, then the kinetic stats). Capabilities are registered via `RegisterCapabilitiesEvent`.
@@ -14,6 +14,20 @@ Plain `DeferredRegister` (not Registrate) in `CreateEvenMoreRecipes.java`: block
 
 ## Pattern for extending Create blocks
 Subclass Create's block, give it **its own `BlockEntityType`** (often reusing Create's BE class, e.g. `FluidPipeBlockEntity`, `SmartFluidPipeBlockEntity`). The distinct type is what keeps behaviour separate: Create's `ConnectivityHandler` only merges tanks of the same BE type, renderers are per type, and mixins test `instanceof` on our subclasses. Override Create methods that hard-code `AllBlocks.X` / `AllBlockEntityTypes.X` where they are overridable. Where they aren't, use a mixin.
+
+## Machine kit
+Three levels; take the first that fits a new machine (existing machines are not converted):
+
+1. **`workshop/machine/kit/MachineKit.machine(id, recipeType, layout, stressPerRpm, colour)`**: a plain processing machine with its own recipe type **and** its Compressed version from one line in a holder:
+   ```java
+   public static final MachineKit.Tiers BLOW_MOULDER =
+       MachineKit.machine("blow_moulder", "blow_moulding", MachineLayout.items(3, 9), 8, MapColor.COLOR_LIGHT_BLUE);
+   ```
+   - The holder needs only an `init()` called from the mod constructor. Stress (8x when Compressed), capabilities, arm points, creative tab, bottom shaft, JEI category, catalysts and info pages come from the shared hooks: add no line for them, and do not list the machine in a `tabItems()` (duplicate).
+   - Layout: `MachineLayout.items(in, out)`, then `.withInputTank(mb)`, `.withOutputTanks(n, mb)`, `.withMinRpm(rpm)`. Write it inline, `check_limits` reads it. Recipe limits (`KitRecipe`): 9 item entries, 1 fluid in with an input tank, 1 fluid out per output tank, 2 item results, no heat.
+   - Still yours, from a `genlib` generator: models, textures, blockstates, loot and pickaxe tag of `<id>` and `compressed_<id>`, crafting, and lang: both block names, `createevenmorerecipes.recipe.<recipeType>` (JEI title), `createevenmorerecipes.info.machine.<id>` (one info page for both). `check_jei` (`jei-kit`) fails on a missing one. No Supercompressed version: list the Compressed one in `check_supercompressed.py` or build the sibling.
+2. **`workshop/machine/WorkshopMachines.register(id, block, blockEntity, properties)`**: block, item and block entity type of a machine with its own classes, usually extending `WorkshopMachineBlock` / `WorkshopMachineBlockEntity` (slots, tanks, batching, capabilities, goggles, upgrades). Also `registerSuper` / `registerTwin` (more tiers), `stress`, `armPoint`, `properties`. Its recipe type is `WorkshopRecipeType.create(name, X::new)` with a recipe class (`trades/TradeRecipe` is the short base), its JEI page `GridCategory.create(...)`.
+3. Create's own classes subclassed by hand (the pattern above).
 
 ## Shared bases and kits (from `/optimize efficiency`, `tools/dup_find.py`)
 Copy-pasted families were folded into helpers; each machine still keeps **its own `BlockEntityType`** (see above). Reach for these before copying a sibling:

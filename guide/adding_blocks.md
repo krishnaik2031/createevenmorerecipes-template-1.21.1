@@ -1,5 +1,16 @@
 # Adding Blocks Guide (NeoForge 1.21.1)
 
+**First: does a shortcut already make it?** Most blocks need none of the steps below.
+
+| You want | Do this |
+| :--- | :--- |
+| Plain decor (cube, pillar, stairs, slab, wall) | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it |
+| Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
+| Processing machine with its own recipe type, plus its Compressed version | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
+| Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
+| Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
+| Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
+
 Uses `colorful_block` as the example throughout. Replace it with your block's name
 everywhere. Names must be lowercase, with underscores instead of spaces.
 
@@ -19,13 +30,13 @@ All paths start at `src/main/resources/` unless they're Java files.
 | Block class *(only for custom shapes/behaviour)* | `java/.../ColorfulBlock.java`            | Create |
 | Creative tab | `java/.../CreateEvenMoreRecipes.java` → `addCreative()`                      | Modify |
 | Textures | `assets/createevenmorerecipes/textures/block/<name>.png`                         | Create |
-| Block model | `assets/createevenmorerecipes/models/block/colorful_block.json`               | Create |
+| Block model | `assets/createevenmorerecipes/models/block/colorful_block/block.json`               | Create |
 | Blockstate | `assets/createevenmorerecipes/blockstates/colorful_block.json`                 | Create |
 | Item model | `assets/createevenmorerecipes/models/item/colorful_block.json`                 | Create |
 | Display name | `assets/createevenmorerecipes/lang/en_us.json`                               | Modify |
 | Loot table (drops) | `data/createevenmorerecipes/loot_table/blocks/colorful_block.json`     | Create |
 | Tool tag *(if it needs a pickaxe etc.)* | `data/minecraft/tags/block/mineable/pickaxe.json` | Modify |
-| Render type *(see-through textures only)* | `assets/createevenmorerecipes/models/block/colorful_block.json` → `"render_type"` | Modify |
+| Render type *(see-through textures only)* | `assets/createevenmorerecipes/models/block/colorful_block/block.json` → `"render_type"` | Modify |
 | Glass-like properties *(see-through blocks only)* | `java/.../CreateEvenMoreRecipes.java` → block properties | Modify |
 | Let light through *(see-through blocks only)* | `TransparentBlock::new` in registration, or `propagatesSkylightDown` in your block class | Modify |
 | Connected textures *(Create-style casings only)* | `<name>_connected.png` sheet + `java/.../CreateEvenMoreRecipesClient.java` | Create + Modify |
@@ -85,7 +96,7 @@ Draw them in Piskel at **16×16**. Save to `assets/createevenmorerecipes/texture
 1. Save each texture: right-click it in the Textures panel → **Save As**, into
    `assets/createevenmorerecipes/textures/block/`.
 2. **File → Export → Export Block/Item Model**, save as
-   `assets/createevenmorerecipes/models/block/colorful_block.json`.
+   `assets/createevenmorerecipes/models/block/colorful_block/block.json`.
 3. **Open the exported JSON and check it:**
 
 ```json
@@ -203,89 +214,33 @@ For a different top/bottom and sides, use `minecraft:block/cube_column` with
 
 ---
 
-# Step 3: Blockstate
+# Steps 3-7: Blockstate, Item Model, Name, Drops, Tool Tag
 
-`assets/createevenmorerecipes/blockstates/colorful_block.json`
+Don't write these by hand: a generator script in `tools/<system>/gen_<name>.py` does it with `tools/genlib.py` (its docstring
+is the manual). For a block with one model:
 
-Tells Minecraft which model to use. For a block with no states (no facing direction etc.):
+```python
+import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import genlib as g
 
-```json
-{
-  "variants": {
-    "": { "model": "createevenmorerecipes:block/colorful_block" }
-  }
-}
+g.cube_blockstate("colorful_block")   # expects the model at models/block/colorful_block/block.json; g.facing_blockstate for a front
+g.block_item("colorful_block")        # the item looks like that model; pass model="ns:block/path" for another one
+g.loot("colorful_block")              # without it, breaking the block drops nothing
+g.tag("minecraft:block/mineable/pickaxe", ["colorful_block"])
+g.lang({"block.createevenmorerecipes.colorful_block": "Colorful Block"})
 ```
 
----
-
-# Step 4: Item Model
-
-`assets/createevenmorerecipes/models/item/colorful_block.json`
-
-Makes the item in your inventory and hand look like the block:
-
-```json
-{ "parent": "createevenmorerecipes:block/colorful_block" }
-```
-
----
-
-# Step 5: Display Name
-
-Add a line to `assets/createevenmorerecipes/lang/en_us.json`:
-
-```json
-"block.createevenmorerecipes.colorful_block": "Colorful Block",
-```
-
-The key is always `block.<modid>.<block_name>`. Remember the comma between lines, and
-no comma after the last line.
-
----
-
-# Step 6: Loot Table (Drops)
-
-`data/createevenmorerecipes/loot_table/blocks/colorful_block.json`
-
-Without this, breaking the block drops nothing.
-
-```json
-{
-  "type": "minecraft:block",
-  "pools": [{
-    "rolls": 1,
-    "entries": [{ "type": "minecraft:item", "name": "createevenmorerecipes:colorful_block" }],
-    "conditions": [{ "condition": "minecraft:survives_explosion" }]
-  }]
-}
-```
-
----
-
-# Step 7: Tool Tag (Optional)
-
-If the block uses `.requiresCorrectToolForDrops()`, it only drops when mined with the
-right tool, and a tag says which tool that is.
-
-`data/minecraft/tags/block/mineable/pickaxe.json` (one file for all your pickaxe blocks):
-
-```json
-{ "values": ["createevenmorerecipes:colorful_block", "createevenmorerecipes:another_block"] }
-```
-
-Other tools: `mineable/axe.json`, `mineable/shovel.json`, `mineable/hoe.json`.
-
-For a tool **tier** (e.g. needs iron or better), also add the block to
-`data/minecraft/tags/block/needs_iron_tool.json` (or `needs_stone_tool`, `needs_diamond_tool`).
+- The tool tag is needed when the block uses `.requiresCorrectToolForDrops()`: it says which tool counts. Others:
+  `mineable/axe`, `mineable/shovel`, `mineable/hoe`. For a tool tier also add `needs_iron_tool` (or `needs_stone_tool`,
+  `needs_diamond_tool`).
+- `en_us.json` is too big to open: a single name goes in with `python3 tools/lang_add.py KEY=VALUE`.
+- Advancements: `g.advancement(...)`. List the new script in `guide/generated-files.md`.
 
 ---
 
 # Step 8: Java Registration
 
 In `CreateEvenMoreRecipes.java`, next to the other blocks.
-
-**Plain decor (cube, pillar, stairs, slab, wall):** skip these steps. Add one line to `BLOCKS` in `tools/decor/gen_decor.py` and run it (format in its docstring).
 
 ## Full cube, no special behaviour
 

@@ -228,6 +228,24 @@ class Ctx:
         """Every double-quoted string literal in the Java sources (a rough registry of dynamic names)."""
         return self._memo("java_literals", lambda: set(re.findall(r'"([A-Za-z0-9_./:\-]*)"', self.java_text())))
 
+    def kit_machines(self):
+        """[(id, recipe type, limits or None, file)] of every `MachineKit.machine("id", "type", MachineLayout.items(..)..., ...)`.
+        limits = (item in, item out, fluid in, fluid out), as KitRecipe derives them; None when the layout is not inline."""
+        def go():
+            out = []
+            for path, text in self.java_files().items():
+                if "MachineKit.machine(" not in text:
+                    continue
+                code = re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)", "", text, flags=re.S)
+                for m in re.finditer(r'MachineKit\s*\.machine\(\s*"([a-z0-9_]+)"\s*,\s*"([a-z0-9_]+)"\s*,([^;]*);', code):
+                    items = re.match(r"\s*MachineLayout\s*\.items\(\s*(\d+)", m.group(3))
+                    tanks = re.search(r"\.withOutputTanks\(\s*(\d+)", m.group(3))
+                    limits = items and (9 if int(items.group(1)) else 0, 2, int(".withInputTank(" in m.group(3)),
+                                        int(tanks.group(1)) if tanks else 0)
+                    out.append((m.group(1), m.group(2), limits or None, path))
+            return out
+        return self._memo("kit_machines", go)
+
     def fluids(self):
         """Own fluid ids: `fluid_type.<mod>.<id>` lang keys (every registered fluid has one)."""
         prefix = "fluid_type.%s." % MOD

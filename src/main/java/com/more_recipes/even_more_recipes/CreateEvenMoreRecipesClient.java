@@ -78,6 +78,7 @@ public class CreateEvenMoreRecipesClient {
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
+        com.more_recipes.even_more_recipes.gametest.WorldShots.init();
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerRenderers);
         modEventBus.addListener(CreateEvenMoreRecipesClient::registerVisuals);
         modEventBus.addListener(NozzlesClient::registerParticles);
@@ -118,6 +119,7 @@ public class CreateEvenMoreRecipesClient {
         CentrifugeClient.init();
         // Workshop update: fluids, partials, renderers and visuals of its machines
         WorkshopClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.workshop.client.MachineKitClient.init(modEventBus); // every MachineKit machine
         // Industry update: fluids (and later its machines' partials, renderers and visuals)
         IndustryClient.init(modEventBus);
         // Fabrication update: partials, renderers and visuals of its machines

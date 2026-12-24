@@ -21,6 +21,7 @@ import com.more_recipes.even_more_recipes.workshop.honey.HoneyExtractors;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopRecipeType;
+import com.more_recipes.even_more_recipes.workshop.machine.kit.MachineKit;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
 import com.more_recipes.even_more_recipes.workshop.gravel.GravelSupply;
 import com.more_recipes.even_more_recipes.workshop.gravel.Gravels;
@@ -120,6 +121,7 @@ public final class Workshop {
         DisplaySource.BY_BLOCK.add(ItemVacuums.ANDESITE.block().get(), VACUUM_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(ItemVacuums.BRASS.block().get(), VACUUM_DISPLAY_SOURCE.get());
         HammerTiers.commonSetup();
+        MachineKit.commonSetup();
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -137,6 +139,7 @@ public final class Workshop {
         Fishers.registerCapabilities(event);
         CokeOvens.registerCapabilities(event);
         HammerTiers.registerCapabilities(event);
+        MachineKit.registerCapabilities(event);
     }
 
     /** Creative tab entries (Create's base tab), in order. */

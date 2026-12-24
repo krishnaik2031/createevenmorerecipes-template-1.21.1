@@ -78,7 +78,7 @@ def run(ctx):
         if k.endswith("_version_range") and not RANGE_RE.fullmatch(v):
             ctx.error("ver-props", "%s=%r is not a valid Maven/NeoForge version range" % (k, v), file=gp)
 
-    # Enforce Create version cap [...,6.1) per GEMINI.md
+    # Enforce Create version cap [...,6.1) per CLAUDE.md
     cr = props.get("create_version_range", "")
     m_cr = re.fullmatch(r"[\[(][^,]*,([^)\]]+)[\])]", cr)
     if not m_cr:
