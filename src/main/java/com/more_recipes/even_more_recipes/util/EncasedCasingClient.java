@@ -25,6 +25,8 @@ import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -84,6 +86,9 @@ public final class EncasedCasingClient {
                 .apply();
 
             event.enqueueWork(() -> {
+                // The slot in the side texture, through which the cog shows (Create does the same for its own).
+                for (var cog : List.of(cogwheelBlock, largeCogwheelBlock))
+                    ItemBlockRenderTypes.setRenderLayer(cog.get(), RenderType.cutoutMipped());
                 var connectivity = CreateClient.CASING_CONNECTIVITY;
                 connectivity.makeCasing(casingBlock.get(), casing);
                 connectivity.make(shaftBlock.get(), casing,
