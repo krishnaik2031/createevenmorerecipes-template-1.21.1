@@ -3,7 +3,7 @@ name: ask
 description: Interview the user about a new feature or change to this mod before building it, until both share the exact same understanding (gates, tiers, numbers, recipes, JEI/Ponder, Sable). Use when the user types /ask or asks to be questioned first. For a whole multi-chat update use /plan-update.
 ---
 
-The user wants to be on the exact same page before anything is built. Do not build until they confirm a written playback. (Project version of the global `/question`, which is aimed at Roblox games.)
+The user wants to be on the exact same page before anything is built. Do not build until they confirm a written playback.
 
 ## 1. Read first, so you ask less
 

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Planning, models and finishing
-- **Planning an update** (not bug fixes or one-line edits): the user loves extra content, so suggest extras (tiers, a compressed version, ...) and favour 15 features over 5; big ones are split into sequential chats of about 5-6 features with model + effort named for each. Use `/plan-update`; later chats start with `/chat <plan>`; a single feature is scoped with `/ask`. Full rules: `guide/workflow.md`. Optimize performance.
+- **Planning an update** (not bug fixes or one-line edits): the user loves extra content, so suggest extras (tiers, a compressed version, ...) and favour 15 features over 5; big ones are split into sequential chats of about 7-8 features with model + effort named for each. Use `/plan-update`; later chats start with `/chat <plan>`; a single feature is scoped with `/ask`. Full rules: `guide/workflow.md`. Optimize performance.
 - **Naming chats:** on the first prompt of an update chat (new features or systems; never other chats) rename it (cloud: `mcp__claude-code-remote__set_session_title`; local: `mcp__claude-vscode__renameSession`, `isAskedFor: true`; load it with ToolSearch if needed) to `<TwoWordTopic><Plan|Execute>`, PascalCase: `MoreTreesPlan`, `MoreTreesExecute`; the topic is the plan file's `chat_topic`.
 - **Models:** planning on Sonnet; building on Sonnet low (medium for a new framework); Opus high only for large cross-system updates, mixins against Create internals and final review of large merges. Main agent by default; 2-4 subagents only for large updates, never one per block or for generated files, balance or mixins. Briefing rules: `guide/workflow.md`.
 - **Plans live in the repo** (`guide/plans/<name>-plan.md`, finished ones in `archive/`; public, so no personal details), not in Claude's memory, so local and cloud sessions share them.
@@ -63,7 +63,7 @@ These hold everywhere, whether or not you read a guide (full text, with the long
 - **Hand-copied numbers.** JEI info pages and lang text quote numbers from the code (yields, speeds, odds, capacities). When you change a number, update the lang text and the guide too.
 - **Sable.** A check that mixes a block position with a global one (players, entities, distances) goes through `SableCompat`. When adding or changing a mixin, also run with `-Pwith_sable=true` and make the target class load. See `guide/systems/sable.md`.
 - **Validation & assets.** After adding blocks, items, recipes, lang or mixins run `python3 tools/check_all.py`. While iterating use `--fast --changed --no-warn` (about 10 s) or `--checks recipes,lang`; the full check must pass on the exact code you merge: `python3 tools/precommit.py --check`, judged by its last line (the pass stamp: `/finish`). After asset, renderer or client changes run `check_client.py` (cloud) or `check_log.py` after a client run (local); after Java, registry or mixin changes also run `python3 tools/check_boot.py` (`--sable` for the Sable run). The advancement item tags (`ore_dusts`, `crystals`, ...) are hand-listed: update them when adding a metal, alloy or gem. Details: `guide/testing.md`.
-- **Game tests.** The permanent smoke tests are `gametest/SmokeGameTests`; any other game test is temporary. Rules in `guide/testing.md`.
+- **Game tests.** The permanent tests are `gametest/SmokeGameTests` and `gametest/MachineGameTests` (runs every recipe of every Workshop-based machine; never add to its `KNOWN_BROKEN` lists); any other game test is temporary. Rules in `guide/testing.md`.
 
 ## Data / assets
 

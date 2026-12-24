@@ -1,6 +1,6 @@
 ---
 name: plan-update
-description: Plan a new update for this mod - brainstorm extras, aim for 15 features, split into sequential 5-6 feature chats with model and effort per chat, and save the plan to guide/plans. Use when the user types /plan-update, or asks to plan, brainstorm or scope a new update or system (not for bug fixes or one-line edits).
+description: Plan a new update for this mod - brainstorm extras, aim for 15 features, split into sequential 7-8 feature chats with model and effort per chat, and save the plan to guide/plans. Use when the user types /plan-update, or asks to plan, brainstorm or scope a new update or system (not for bug fixes or one-line edits).
 ---
 
 Plan only; build nothing. Planning stays on Sonnet (Opus only for a large cross-system update). Output: a plan the user approves and a plan file in `guide/plans/` the later chats can follow (in git, so local and cloud sessions both see it).
@@ -21,7 +21,7 @@ If a design choice is genuinely the user's (headline feature, single vs multipla
 
 ## 3. Split
 
-- Big (many features, several systems, more than one session): sequential chats of about 5-6 features each (15 features is about 3 chats, e.g. 5 + 5 + 5; every extra chat pays startup and finishing again): foundation blocks and gates first, then content and tiers, Ponder/JEI/lang/guide polish spread over the others. Each chat is merged into `main` before the next starts (`/finish` does that). Say why if it cannot be split (shared core, same shared files). Don't cut the feature count to fit; add chats.
+- Big (many features, several systems, more than one session): sequential chats of about 7-8 features each (15 features is 2 chats, e.g. 8 + 7; every extra chat pays startup and finishing again): foundation blocks and gates first, then content and tiers, Ponder/JEI/lang/guide polish spread over the others. Each chat is merged into `main` before the next starts (`/finish` does that). Say why if it cannot be split (shared core, same shared files). Don't cut the feature count to fit; add chats.
 - Per chat name the model and effort and why in a few words: Sonnet low for recipe/lang/Ponder passes, single machines and several machines on an existing base; Sonnet medium for a new framework; Opus high for mixins into Create or cross-system work (see `guide/model-choice.md`, "Effort trial").
 - Mark things to VERIFY before building (a hook point in Create: `python3 tools/create_src.py <Class> -g <regex>`), and stretch goals that can be dropped.
 - Small update (one chat): skip the split, still list the extras.

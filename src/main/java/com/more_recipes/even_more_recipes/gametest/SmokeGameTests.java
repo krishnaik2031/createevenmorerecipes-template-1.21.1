@@ -88,7 +88,7 @@ public class SmokeGameTests {
     }
 
     /** Collects problems; {@link #finish} fails the test when there are any. */
-    private static final class Problems {
+    static final class Problems {
         final String test;
         final List<String> list = new ArrayList<>();
 
