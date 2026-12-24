@@ -16,6 +16,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "frontier"))
 from trades_common import MOD, MODID_DATA, append_tag, build_advancements, mod, write_json, write_lang  # noqa: E402
 import gen_andesite_decor as dec  # noqa: E402
+from workshop_common import box as uv_box  # noqa: E402
 
 TEX = MOD + ":block/trades/"
 MC = dec.MC_TAGS
@@ -85,11 +86,21 @@ def box(frm, to, tex):
     return {"from": frm, "to": to, "faces": {f: {"texture": tex} for f in ("north", "south", "east", "west", "up", "down")}}
 
 
+def candle(x):
+    """One candle standing on the arm at `x`: the vanilla texture only draws a 2 px strip (side 8..14, top 6..8, wick 5..6)."""
+    side, top = [0, 8, 2, 11.5], [0, 6, 2, 8]
+    body = uv_box([x - 1, 10.5, 7], [x + 1, 14, 9], "#candle", uv={
+        **{f: side for f in ("north", "east", "south", "west")}, "up": top, "down": top})
+    wick = [uv_box([x - 0.5, 14, 8], [x + 0.5, 15, 8], "#candle", faces=("north", "south"), uv=[0, 5, 1, 6])
+            | {"rotation": {"angle": angle, "axis": "y", "origin": [x, 14, 8]}} for angle in (45, -45)]
+    return [body, *wick]
+
+
 def candelabrum(cid, metal_tex, ingot):
     elements = [box([5, 0, 6], [11, 2, 10], "#metal"), box([7.25, 2, 7.25], [8.75, 10, 8.75], "#metal"),
                 box([3, 9, 7.25], [13, 10.5, 8.75], "#metal"),
-                box([3, 10.5, 7], [5, 14, 9], "#candle"), box([7, 10.5, 7], [9, 14, 9], "#candle"), box([11, 10.5, 7], [13, 14, 9], "#candle")]
-    dec.model("block/" + cid, {"textures": {"metal": metal_tex, "candle": "minecraft:block/candle", "particle": metal_tex},
+                *(e for x in (4, 8, 12) for e in candle(x))]
+    dec.model("block/" + cid, {"parent": "minecraft:block/block", "textures": {"metal": metal_tex, "candle": "minecraft:block/candle_lit", "particle": metal_tex},
                                "elements": elements})
     dec.blockstate(cid, {"variants": {"": {"model": dec.mdl(cid)}}})
     dec.item_model(cid, dec.mdl(cid))

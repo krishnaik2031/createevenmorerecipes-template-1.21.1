@@ -250,11 +250,14 @@ def item_models():
         asset("models/item/%s.json" % i, {"parent": "minecraft:item/generated", "textures": {"layer0": mod("item/trades/" + i)}})
 
 
-def box_block(bid, elements, textures, cutout=False):
-    """A decor block drawn from boxes: model, blockstate, item model and loot table. `textures` maps keys to ids; needs "particle"."""
+def box_block(bid, elements, textures, cutout=False, clear=False):
+    """A decor block drawn from boxes: model, blockstate, item model and loot table. `textures` maps keys to ids; needs "particle".
+    `clear`: it shows stained glass (translucent layer; put those boxes last)."""
     data = {"parent": "minecraft:block/block", "textures": textures, "elements": elements}
     if cutout:
         data["render_type"] = "minecraft:cutout"
+    if clear:
+        data["render_type"] = "minecraft:translucent"
     dec.model("block/" + bid, data)
     dec.blockstate(bid, {"variants": {"": {"model": dec.mdl(bid)}}})
     dec.item_model(bid, dec.mdl(bid))
