@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from gen_ponder_structures import Structure, burner, motor, ours, pipe, shaft, tank
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tables")]
-from ponder_scenes import all_engines, all_scenes  # noqa: E402
+from ponder_scenes import all_engines, all_scenes, all_steps  # noqa: E402
 import ponder_power  # noqa: E402
 
 
@@ -63,5 +63,15 @@ def engine_builder(e):
     return build
 
 
-STRUCTURES = [builder(scene) for scene in all_scenes()] + [engine_builder(e) for e in all_engines()]
+def steps_builder(e):
+    def build():
+        s = Structure(e["id"], e["size"], max(y for _, y, _ in e["build"]) + 2, e["size"])
+        for (x, y, z), what in e["build"].items():
+            name, props = what if isinstance(what, tuple) else (what, {})
+            s.put(x, y, z, name if ":" in name else ours(name), **props)
+        return s
+    return build
+
+
+STRUCTURES = [builder(scene) for scene in all_scenes()] + [engine_builder(e) for e in all_engines()] + [steps_builder(e) for e in all_steps()]
 STRUCTURES += ponder_power.structures(SimpleNamespace(Structure=Structure, burner=burner, motor=motor, ours=ours, tank=tank))

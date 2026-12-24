@@ -145,6 +145,43 @@ def check_fluid(uid, spec):
         sys.exit("%s: no fluid is in the tag %s; name the fluid, or a tag that exists (tools/tag_find.py)" % (uid, spec))
 
 
+DOES = {"damage": 1, "heal": 1, "burn": 1, "push": 1, "pull": 1, "douse": 0, "effect": 3}  # a GearAction and how many numbers it takes
+
+
+def check_actions(uid, does):
+    """The "does" list of a gear item or area device as tuples."""
+    does = [d if isinstance(d, tuple) else (d,) for d in does]
+    for name, *args in does:
+        if DOES.get(name) != len(args):
+            sys.exit('%s: bad entry %r in "does" (tools/tables/gear_table.py lists them)' % (uid, (name, *args)))
+    return does
+
+
+def action_code(does):
+    code = ""
+    for name, *args in does:
+        if name == "effect":
+            args = ['"%s"' % args[0], str(args[1]), str(args[2] - 1)]
+        elif name in ("damage", "heal"):
+            args = ["%sf" % args[0]]
+        code += "\n                .does(GearAction.%s(%s))" % (name, ", ".join(map(str, args)))
+    return code
+
+
+def action_words(does, known):
+    def one_of(name, *args):
+        if name == "effect":
+            what = known.get("effect.%s" % fluid_id(args[0]).replace(":", "."), title(args[0].split(":")[-1]))
+            return "gives %s%s for %d seconds" % (what, " " + "I" * args[2] if 1 < args[2] < 4 else "", args[1])
+        return {"damage": "deals %s damage", "heal": "heals %s health", "burn": "sets on fire for %s seconds", "push": "pushes away",
+                "pull": "pulls closer", "douse": "puts out fires"}[name] % (tuple(args) if name in ("damage", "heal", "burn") else ())
+    return listed([one_of(*d) for d in does])
+
+
+def listed(parts):
+    return ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else "".join(parts)
+
+
 def colours(ramp):
     """("2E3A34", ...) as RGB tuples."""
     if len(ramp) < 2 or not all(re.fullmatch("[0-9A-Fa-f]{6}", c) for c in ramp):

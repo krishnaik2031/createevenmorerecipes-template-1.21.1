@@ -746,6 +746,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.gear.GearKit.init(modEventBus); // tools/tables/gen_gear.py
         com.more_recipes.even_more_recipes.pipekit.PipeDeviceKit.init(); // tools/tables/gen_pipe_devices.py
         com.more_recipes.even_more_recipes.linkkit.LinkKit.init(); // tools/tables/gen_links.py
+        com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
+        com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.init();
         com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();

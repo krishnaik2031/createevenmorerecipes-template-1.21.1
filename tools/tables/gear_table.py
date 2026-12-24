@@ -10,7 +10,7 @@ An entry is a dict:
             ("wear", "head")  head chest legs feet: works on the wearer once a second ("does")
   changes   [("minecraft:stone", "minecraft:cobblestone"), ("#minecraft:logs", "minecraft:oak_log")]   block or tag -> block. No metal or
             other value out of nothing: the world pays for each change
-  does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds, and lights the ground  "douse" puts out fires  ("push", 1.0)
+  does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds, and lights the ground  "douse" puts out fires  ("push", 1.0)  ("pull", 0.5)
                        ("effect", "minecraft:slowness", 10, 1)   seconds, level from 1. Worn: 15 seconds or more, else it flickers
   runs      ("uses", 250)                   durability; worn gear takes one a second
             ("fluid", "diesel", 2000, 25)   fluid or tag, tank mB, mB a use; filled by a Spout or by clicking a tank

@@ -95,6 +95,17 @@ public interface GearAction {
         };
     }
 
+    /** Pulls entities towards where it comes from. */
+    static GearAction pull(double strength) {
+        return new GearAction() {
+            @Override
+            public void entity(ServerLevel level, @Nullable LivingEntity user, LivingEntity target, Vec3 from) {
+                target.addDeltaMovement(from.subtract(target.position()).normalize().scale(strength));
+                target.hurtMarked = true;
+            }
+        };
+    }
+
     private static boolean mayChange(ServerLevel level, @Nullable LivingEntity user, BlockPos pos) {
         return user instanceof Player player ? player.mayInteract(level, pos) && player.getAbilities().mayBuild
             : level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
