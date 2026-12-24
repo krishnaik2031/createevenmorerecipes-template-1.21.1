@@ -17,9 +17,6 @@
   "compressed_cryosteel_fluid_tank": 1,
   "compressed_cryosteel_fluid_valve": 1,
   "compressed_cryosteel_mechanical_pump": 1,
-  "compressed_cryosteel_steam_engine": 1,
-  "compressed_hydrotreater": 1,
-  "compressed_prilling_tower": 1,
-  "compressed_steam_cracker": 1
+  "compressed_cryosteel_steam_engine": 1
  }
 }
