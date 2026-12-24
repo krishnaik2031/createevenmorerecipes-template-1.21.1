@@ -22,7 +22,7 @@ Local only: the last section (`main checkout`) is the main checkout's state: if 
 
 ## 2. Sync
 
-- **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, settles a conflict about the version number by itself). **Local:** `git merge main` in the worktree. Resolve conflicts yourself, here on the branch (ask the user only if you have no idea how); regenerate generated files instead of hand-merging them (`en_us.json`: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 3 must run again.
+- **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, settles conflicts about the version number, and merges `en_us.json` and the tag files by key). **Local:** `git merge main` in the worktree. Resolve conflicts yourself, here on the branch (ask the user only if you have no idea how); regenerate generated files instead of hand-merging them (`en_us.json` still in conflict means both sides changed the same key: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 3 must run again.
 - **Version:** cloud: never touch `mod_version`; `tools/cloud_finish.sh` gives the next free number when it publishes, and the check stamp ignores that value. For a new minor or major version (or a number passed as the argument) commit it yourself: a number above `main`'s is kept. **Local:** set it to the next patch above the larger of `main`'s and the branch's, after the merge, committed with the work (`chore: bump to X (Y took ...)` when the planned number was taken).
 
 ## 3. Verify and build (one Bash call, never two requests)

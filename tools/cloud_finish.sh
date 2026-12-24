@@ -76,6 +76,7 @@ if [ "${1:-}" = "--sync" ]; then
   [ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch -q --unshallow origin
   git fetch -q origin main || exit 7
   echo "mod_version: branch $(version_of HEAD), main $(version_of origin/main)"
+  git config merge.cemr-json.driver "python3 tools/merge_json.py %O %A %B"
   git merge --no-edit origin/main || resolve_version || { echo "CONFLICTS (exit 6): resolve them on this branch, never on main; ask the user only if you have no idea how"; exit 6; }
   exit 0
 fi
