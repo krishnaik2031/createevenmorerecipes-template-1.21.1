@@ -27,6 +27,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
+import com.more_recipes.even_more_recipes.util.DisplayKit;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Runs one factory's measurement and its payout. The rules that keep it honest (guide {@code away-factory}): recipes decide what is
@@ -34,6 +42,12 @@ import org.jetbrains.annotations.Nullable;
  * the time comes from {@link AwayClock} and each dock keeps up to when it was paid.
  */
 public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+    static final int MAX_UPGRADES = 2;
+    static final double EFFICIENCY_BONUS = 0.05;
+    static final TagKey<Item> TIME_UPGRADE = ItemTags.create(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "away_time_upgrades"));
+    static final TagKey<Item> EFFICIENCY_UPGRADE =
+        ItemTags.create(ResourceLocation.fromNamespaceAndPath("createevenmorerecipes", "away_efficiency_upgrades"));
+
 
     /** Ticks of one measuring window. */
     public static final int WINDOW = 1800;
@@ -51,7 +65,7 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
     /** Why the Ledger does not measure or pay; NONE when all is well. */
     public enum Problem {
         NONE, NO_FUEL, NO_OWNER, MOVING, NO_AREA, NO_DOCKS, DOCK_LOST, NO_STORAGE, OUTSIDE, SHARED, OVERLAP, NO_MACHINES, NOT_LOADED,
-        MACHINES_CHANGED, NO_INPUT, NO_OUTPUT, IRREGULAR, NO_RECIPE, OUT_OF_INPUT, OUTPUT_FULL;
+        MACHINES_CHANGED, NO_INPUT, NO_OUTPUT, IRREGULAR, NO_RECIPE, OUT_OF_INPUT, OUTPUT_FULL, DISABLED;
 
         MutableComponent text() {
             return AwayFactory.text("problem." + name().toLowerCase(Locale.ROOT));
@@ -85,6 +99,61 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+
+    /** Upgrades installed, at most {@link #MAX_UPGRADES} of each. */
+    private int timeUpgrades;
+    private int efficiencyUpgrades;
+
+    /** Share of the measured speed that is paid: tier plus upgrades, never above the server's cap (75% at most). */
+    public double speed() {
+        return Math.min(tier().speed() + EFFICIENCY_BONUS * efficiencyUpgrades, AwayConfig.speedCap());
+    }
+
+    /** Longest trip that is paid, in ticks. */
+    public int maxTicks() {
+        return Math.min(tier().maxTicks() + 72000 * timeUpgrades, AwayConfig.maxHours() * 72000);
+    }
+
+    /** Puts one upgrade item in. Null when it went in, else why not. */
+    Component install(ItemStack stack) {
+        boolean time = stack.is(TIME_UPGRADE);
+        if ((time ? timeUpgrades : efficiencyUpgrades) >= MAX_UPGRADES)
+            return AwayFactory.text("upgrade.full");
+        if (time ? maxTicks() >= AwayConfig.maxHours() * 72000 : speed() >= AwayConfig.speedCap() - 0.001)
+            return AwayFactory.text("upgrade.capped");
+        if (time)
+            timeUpgrades++;
+        else
+            efficiencyUpgrades++;
+        notifyUpdate();
+        return null;
+    }
+
+    private void dropUpgrades() {
+        upgradeStacks(TIME_UPGRADE, timeUpgrades);
+        upgradeStacks(EFFICIENCY_UPGRADE, efficiencyUpgrades);
+        timeUpgrades = 0;
+        efficiencyUpgrades = 0;
+    }
+
+    private void upgradeStacks(TagKey<Item> tag, int count) {
+        if (count > 0)
+            BuiltInRegistries.ITEM.getTag(tag).flatMap(items -> items.stream().findFirst())
+                .ifPresent(item -> Block.popResource(level, worldPosition, new ItemStack(item, count)));
+    }
+
+    /** 0 not measured, 1 a problem, 2-14 measuring, 15 ready to pay. */
+    int comparatorLevel() {
+        if (running != null)
+            return 2 + 12 * progressPercent() / 100;
+        if (problem != Problem.NONE)
+            return 1;
+        return measured != null ? 15 : 0;
+    }
+
+    private int progressPercent() {
+        return running == null ? -1 : 100 * (running.windows.size() * windowLength + windowTicks) / (Measurement.WINDOWS * windowLength);
+    }
 
     public LedgerTier tier() {
         return getBlockState().getBlock() instanceof FactoryLedgerBlock block ? block.tier : LedgerTier.BRASS;
@@ -183,6 +252,7 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
 
     /** The Ledger was broken: its docks are free again. */
     void dismantle() {
+        dropUpgrades();
         if (!(level instanceof ServerLevel))
             return;
         clock().forget(id);
@@ -251,6 +321,8 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
     /** Starts a new measurement and returns what to tell the player. */
     Component startMeasuring() {
         ServerLevel server = (ServerLevel) level;
+        if (!AwayConfig.enabled())
+            return Problem.DISABLED.text().withStyle(ChatFormatting.RED);
         Problem found = checkSetup(server);
         Map<String, Integer> machines = Map.of();
         if (found == Problem.NONE) {
@@ -372,6 +444,12 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
         long away = due();
         if (away < MIN_AWAY)
             return;
+        if (!AwayConfig.enabled()) { // switched off: the time is used up, so nothing piles up for later
+            stamp(clock().away(id));
+            problem = Problem.DISABLED;
+            notifyUpdate();
+            return;
+        }
         Problem found = checkSetup(server);
         FactoryMachines.Scan scan = FactoryMachines.scan(server, area);
         if (found == Problem.NONE && !scan.signature().equals(measured.machines)) {
@@ -384,17 +462,56 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
             problem = found;
             stamp(clock().away(id));
             notifyUpdate();
+            report(server, Map.of(), 0);
             return;
         }
-        int ticks = (int) Math.min(away, tier().maxTicks());
+        int ticks = (int) Math.min(away, maxTicks());
         // stamped before anything moves: an error in between costs the player this trip, never pays it twice
         stamp(clock().away(id));
-        Payout.Result result = Payout.pay(loadedDocks(), measured, RecipeSolver.solve(server, scan, measured), ticks * tier().speed(),
+        Payout.Result result = Payout.pay(loadedDocks(), measured, RecipeSolver.solve(server, scan, measured), ticks * speed(),
             ticks, clock());
         problem = result.stop();
         lastItems = result.items();
         lastTicks = ticks;
         notifyUpdate();
+        report(server, result.made(), ticks);
+    }
+
+    /** Tells the owner what the trip made; a trip that paid nothing names the reason. */
+    private void report(ServerLevel server, Map<Object, Long> made, int ticks) {
+        ServerPlayer player = owner == null ? null : server.getServer().getPlayerList().getPlayer(owner);
+        if (player == null || !AwayConfig.report())
+            return;
+        player.sendSystemMessage(AwayFactory.text("report.title", worldPosition.toShortString()).withStyle(ChatFormatting.GOLD));
+        if (ticks > 0)
+            player.sendSystemMessage(AwayFactory.text("goggles.last", lastItems, ticks / 1200).withStyle(ChatFormatting.GRAY));
+        made.entrySet().stream().sorted(Map.Entry.<Object, Long>comparingByValue().reversed()).limit(LINES)
+            .forEach(e -> player.sendSystemMessage(Component.literal(" ").append((e.getKey() instanceof Item item
+                ? AwayFactory.text("goggles.rate", e.getValue(), item.getDescription())
+                : AwayFactory.text("goggles.fluid_rate", e.getValue(), ((Fluid) e.getKey()).getFluidType().getDescription()))
+                .withStyle(ChatFormatting.AQUA))));
+        if (problem != Problem.NONE)
+            player.sendSystemMessage(problem.text().withStyle(ChatFormatting.RED));
+    }
+
+    // Display Link lines
+
+    static List<MutableComponent> statusLines(FactoryLedgerBlockEntity be) {
+        MutableComponent state = be.running != null ? AwayFactory.text("goggles.measuring", be.progressPercent())
+            : be.problem != Problem.NONE ? be.problem.text()
+            : be.measured != null ? AwayFactory.text("goggles.ready", (int) Math.round(be.speed() * 100), be.maxTicks() / 72000)
+            : AwayFactory.text("goggles.not_measured");
+        return List.of(state);
+    }
+
+    static List<MutableComponent> lastLines(FactoryLedgerBlockEntity be) {
+        return be.lastTicks > 0 ? List.of(AwayFactory.text("goggles.last", be.lastItems, be.lastTicks / 1200))
+            : List.of(DisplayKit.empty());
+    }
+
+    static List<MutableComponent> ratesLines(FactoryLedgerBlockEntity be) {
+        return be.measured == null ? List.of(DisplayKit.empty())
+            : rateLines(be.measured).stream().map(Component::copy).toList();
     }
 
     // ---- saving, goggles ----
@@ -413,9 +530,10 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
         tag.putInt("Problem", problem.ordinal());
         tag.putInt("LastItems", lastItems);
         tag.putInt("LastTicks", lastTicks);
+        tag.putInt("TimeUpgrades", timeUpgrades);
+        tag.putInt("EfficiencyUpgrades", efficiencyUpgrades);
         if (clientPacket) {
-            tag.putInt("Progress", running == null ? -1
-                : 100 * (running.windows.size() * windowLength + windowTicks) / (Measurement.WINDOWS * windowLength));
+            tag.putInt("Progress", progressPercent());
             if (measured != null)
                 tag.put("Rates", measured.save());
             return;
@@ -436,6 +554,8 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
             owner = null;
             ownerName = "";
             area = null;
+            timeUpgrades = 0;
+            efficiencyUpgrades = 0;
             paidUpTo = 0;
             return;
         }
@@ -448,6 +568,8 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
         problem = Problem.values()[Math.floorMod(tag.getInt("Problem"), Problem.values().length)];
         lastItems = tag.getInt("LastItems");
         lastTicks = tag.getInt("LastTicks");
+        timeUpgrades = tag.getInt("TimeUpgrades");
+        efficiencyUpgrades = tag.getInt("EfficiencyUpgrades");
         if (clientPacket) {
             progress = tag.getInt("Progress");
             lines = tag.contains("Rates") ? rateLines(Measurement.load(tag.getCompound("Rates"))) : List.of();
@@ -468,7 +590,7 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
         Map<Object, Long> harvested = new HashMap<>();
         m.harvest.values().forEach(dock -> dock.forEach((item, count) -> harvested.merge(item, count, Long::sum)));
         if (!harvested.isEmpty()) {
-            found.add(AwayFactory.text("goggles.harvest", Payout.HARVEST_PER_HOUR).withStyle(ChatFormatting.GRAY));
+            found.add(AwayFactory.text("goggles.harvest", AwayConfig.harvestPerHour()).withStyle(ChatFormatting.GRAY));
             addRates(found, harvested, perHour);
         }
         return found;
@@ -492,12 +614,14 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
         if (progress >= 0)
             all.add(AwayFactory.text("goggles.measuring", progress).withStyle(ChatFormatting.GOLD));
         else if (!lines.isEmpty())
-            all.add(AwayFactory.text("goggles.ready", (int) Math.round(tier().speed() * 100), tier().maxTicks() / 72000)
+            all.add(AwayFactory.text("goggles.ready", (int) Math.round(speed() * 100), maxTicks() / 72000)
                 .withStyle(ChatFormatting.GREEN));
         else if (problem == Problem.NONE)
             all.add(AwayFactory.text(area == null ? "goggles.no_area" : "goggles.not_measured").withStyle(ChatFormatting.YELLOW));
         if (problem != Problem.NONE)
             all.add(problem.text().withStyle(ChatFormatting.RED));
+        if (timeUpgrades + efficiencyUpgrades > 0)
+            all.add(AwayFactory.text("goggles.upgrades", timeUpgrades, efficiencyUpgrades).withStyle(ChatFormatting.GRAY));
         all.addAll(lines);
         if (lastTicks > 0)
             all.add(AwayFactory.text("goggles.last", lastItems, lastTicks / 1200).withStyle(ChatFormatting.GRAY));

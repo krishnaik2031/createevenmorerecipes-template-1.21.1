@@ -20,12 +20,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 public final class Payout {
 
     /** Items per hour away that all Harvest Docks of a Ledger give at most: measuring cannot raise it. */
-    public static final int HARVEST_PER_HOUR = 256;
-    private static final int SEARCH_STEPS = 24;
+        private static final int SEARCH_STEPS = 24;
     private static final double EPSILON = 1e-6;
 
     /** What a payout did: items put out, and what ended it early (NONE if the whole time was paid). */
-    public record Result(int items, FactoryLedgerBlockEntity.Problem stop) {}
+    public record Result(int items, FactoryLedgerBlockEntity.Problem stop, Map<Object, Long> made) {}
 
     private record Out(@Nullable IItemHandler storage, @Nullable IFluidHandler tank, @Nullable UUID channel, Map<Object, Long> made) {}
 
@@ -36,17 +35,18 @@ public final class Payout {
     static Result pay(List<FactoryDockBlockEntity> docks, Measurement measured, RecipeSolver.Plan plan, double ticks, int awayTicks,
                       AwayClock clock) {
         if (measured.ticks <= 0)
-            return new Result(0, FactoryLedgerBlockEntity.Problem.NO_RECIPE);
+            return new Result(0, FactoryLedgerBlockEntity.Problem.NO_RECIPE, Map.of());
         for (FactoryDockBlockEntity dock : docks)
             if (!dock.hasStorage())
-                return new Result(0, FactoryLedgerBlockEntity.Problem.NO_STORAGE);
-        int harvested = harvest(docks, measured, ticks / measured.ticks * measured.steadiness(), awayTicks);
+                return new Result(0, FactoryLedgerBlockEntity.Problem.NO_STORAGE, Map.of());
+        Map<Object, Long> paidOut = new HashMap<>();
+        int harvested = harvest(docks, measured, ticks / measured.ticks * measured.steadiness(), awayTicks, paidOut);
         if (measured.outputs.isEmpty())
-            return new Result(harvested, FactoryLedgerBlockEntity.Problem.NONE);
+            return new Result(harvested, FactoryLedgerBlockEntity.Problem.NONE, paidOut);
         if (plan.noFuel())
-            return new Result(harvested, FactoryLedgerBlockEntity.Problem.NO_FUEL);
+            return new Result(harvested, FactoryLedgerBlockEntity.Problem.NO_FUEL, paidOut);
         if (plan.paid().isEmpty())
-            return new Result(harvested, FactoryLedgerBlockEntity.Problem.NO_RECIPE);
+            return new Result(harvested, FactoryLedgerBlockEntity.Problem.NO_RECIPE, paidOut);
         FactoryLedgerBlockEntity.Problem stop = FactoryLedgerBlockEntity.Problem.NONE;
         double times = ticks / measured.ticks * measured.steadiness() * plan.speedLimit();
         List<FactoryDockBlockEntity> inputs = new ArrayList<>();
@@ -89,7 +89,7 @@ public final class Payout {
             for (Map.Entry<Object, Long> made : out.made.entrySet())
                 items += made.getKey() instanceof Fluid ? whole(made.getValue(), times) / 1000 : whole(made.getValue(), times);
         if (items == 0)
-            return new Result(harvested, stop);
+            return new Result(harvested, stop, paidOut);
         for (Map.Entry<Object, Double> cost : plan.costs().entrySet()) {
             long need = (long) Math.ceil(cost.getValue() * times - EPSILON);
             for (FactoryDockBlockEntity dock : inputs) {
@@ -100,13 +100,14 @@ public final class Payout {
                         IFluidHandler.FluidAction.EXECUTE).getAmount();
             }
             if (need > 0) // a storage that shows items it does not give: nothing is paid for them
-                return new Result(harvested, FactoryLedgerBlockEntity.Problem.OUT_OF_INPUT);
+                return new Result(harvested, FactoryLedgerBlockEntity.Problem.OUT_OF_INPUT, paidOut);
         }
         for (Out out : outputs)
             for (Map.Entry<Object, Long> made : out.made.entrySet()) {
                 long left = whole(made.getValue(), times);
                 if (left <= 0)
                     continue;
+                paidOut.merge(made.getKey(), left, Long::sum);
                 if (made.getKey() instanceof Fluid fluid)
                     out.tank.fill(new FluidStack(fluid, (int) Math.min(left, Integer.MAX_VALUE)), IFluidHandler.FluidAction.EXECUTE);
                 else if (out.channel != null)
@@ -114,18 +115,19 @@ public final class Payout {
                 else
                     insert(out.storage, (Item) made.getKey(), left);
             }
-        return new Result((int) Math.min(Integer.MAX_VALUE, items + harvested), stop);
+        return new Result((int) Math.min(Integer.MAX_VALUE, items + harvested), stop, paidOut);
     }
 
     /** Renewables need no inputs; what does not fit is not made. */
-    private static int harvest(List<FactoryDockBlockEntity> docks, Measurement measured, double times, int awayTicks) {
+    private static int harvest(List<FactoryDockBlockEntity> docks, Measurement measured, double times, int awayTicks,
+                               Map<Object, Long> paidOut) {
         long total = 0;
         for (Map<Object, Long> dock : measured.harvest.values())
             for (long count : dock.values())
                 total += count;
         if (total == 0)
             return 0;
-        double capped = Math.min(times, HARVEST_PER_HOUR * (awayTicks / 72000.0) / total);
+        double capped = Math.min(times, AwayConfig.harvestPerHour() * (awayTicks / 72000.0) / total);
         int paid = 0;
         for (FactoryDockBlockEntity dock : docks) {
             if (dock.kind() != FactoryDockBlock.Kind.HARVEST)
@@ -135,7 +137,10 @@ public final class Payout {
                     || !item.builtInRegistryHolder().is(DockStorage.RENEWABLES))
                     continue;
                 long count = whole(made.getValue(), capped);
-                paid += (int) (count - insert(dock.storage(), item, count));
+                long added = count - insert(dock.storage(), item, count);
+                paid += (int) added;
+                if (added > 0)
+                    paidOut.merge(item, added, Long::sum);
             }
         }
         return paid;

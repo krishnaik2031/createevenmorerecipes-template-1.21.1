@@ -14,6 +14,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 
 /** The Factory Ledger: measures a factory while it is loaded and pays its work out of real inputs after its chunks were away. */
 public class FactoryLedgerBlock extends HorizontalFacingBlock implements IBE<FactoryLedgerBlockEntity>, IWrenchable {
@@ -33,6 +37,32 @@ public class FactoryLedgerBlock extends HorizontalFacingBlock implements IBE<Fac
     }
 
     /** An empty hand starts (or restarts) the measurement. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(FactoryLedgerBlockEntity.TIME_UPGRADE) && !stack.is(FactoryLedgerBlockEntity.EFFICIENCY_UPGRADE))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!level.isClientSide)
+            withBlockEntityDo(level, pos, be -> {
+                Component refused = be.install(stack);
+                if (refused != null)
+                    player.displayClientMessage(refused.copy().withStyle(ChatFormatting.RED), true);
+                else if (!player.getAbilities().instabuild)
+                    stack.shrink(1);
+            });
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return getBlockEntityOptional(level, pos).map(FactoryLedgerBlockEntity::comparatorLevel).orElse(0);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty())

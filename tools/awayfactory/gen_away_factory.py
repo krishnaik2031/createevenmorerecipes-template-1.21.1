@@ -114,6 +114,14 @@ RENEWABLES = ["minecraft:cobblestone", "minecraft:cobbled_deepslate", "minecraft
               "minecraft:sweet_berries", "minecraft:kelp", "minecraft:cocoa_beans"]
 
 
+ADVANCEMENTS = [
+    ("ledger", "factory_ledger", "createevenmorerecipes:logext/root", "Open the Books", "Get a Factory Ledger"),
+    ("steel", "steel_factory_ledger", "createevenmorerecipes:away_factory/ledger", "Longer Trips", "Get a Steel Factory Ledger"),
+    ("titanium", "titanium_factory_ledger", "createevenmorerecipes:away_factory/steel", "Absentee Owner",
+     "Get a Titanium Factory Ledger"),
+]
+
+
 def lang():
     away = "createevenmorerecipes.away."
     block = "block.createevenmorerecipes."
@@ -230,7 +238,22 @@ def lang():
         "problem.out_of_input": "Ran out of inputs while you were away",
         "problem.output_full": "The outputs were full while you were away",
     }
+    for kind, more in (("time", "lets trips last one hour longer"), ("efficiency", "adds 5 %% of the measured speed")):
+        keys.update(g.info("factory_%s_upgrade" % kind, "Right-click a Factory Ledger with it: it " + more + ". A Ledger takes two of each "
+                           "and drops them when broken. No Ledger goes past 75 %% or 8 hours, so the Titanium Ledger has no use for them."))
+    texts.update({
+        "problem.disabled": "The Away Factory is switched off on this server",
+        "upgrade.full": "Already has two of these upgrades",
+        "upgrade.capped": "Already at the highest value",
+        "goggles.upgrades": "Upgrades: %s time, %s efficiency",
+        "report.title": "While you were away: Factory Ledger at %s",
+    })
     keys.update({away + key: text for key, text in texts.items()})
+    source = "createevenmorerecipes.display_source.away_factory"
+    keys.update({source: "Factory Ledger", source + ".mode": "Show", source + ".mode.status": "State",
+                 source + ".mode.last": "Last payout", source + ".mode.rates": "Measured rates"})
+    for path, icon, parent, title, text in ADVANCEMENTS:
+        keys.update(g.advancement("away_factory/" + path, g.ref(icon), parent, title, text))
     g.lang(keys)
 
 
