@@ -82,7 +82,10 @@ def dock(name, colour, inward):
         "elements": [box([1, 1, 0], [15, 15, 3], "#front"), box([3, 3, 3], [13, 13, 5], "#front")]})
     g.write_json(g.ASSETS / ("blockstates/%s.json" % name), {"variants": {
         "facing=%s" % side: dict({"model": g.ref("block/%s/block" % name)}, **turn) for side, turn in ROTATIONS.items()}})
-    g.block_item(name)
+    g.write_json(g.ASSETS / ("models/item/%s.json" % name), {          # turned round: the default view shows the plain back
+        "parent": g.ref("block/%s/block" % name),
+        "display": {"gui": {"rotation": [30, 45, 0], "translation": [2, 0, 0], "scale": [0.75, 0.75, 0.75]},
+                    "fixed": {"rotation": [0, 180, 0], "scale": [0.75, 0.75, 0.75]}}})
     g.loot(name)
 
 
