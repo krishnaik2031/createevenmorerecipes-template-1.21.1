@@ -103,6 +103,11 @@ AUTO = [
     ("compressed_catalytic_reformer", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
     ("compressed_polymerizer", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (36) and holds _4x_ "
      "the fluid"),
+    ("compressed_steam_cracker", "works _1.5x faster_ again (_3x_ the plain speed), has _2x_ the output slots (36) and holds _4x_ "
+     "the fluid", False),
+    ("compressed_hydrotreater", "works _1.5x faster_ again (_3x_ the plain speed) and holds _4x_ the fluid"),
+    ("compressed_prilling_tower", "works _1.5x faster_ again (_3x_ the plain speed), has _2x_ the output slots (36) and holds _4x_ "
+     "the fluid", False),
     ("compressed_fluid_catalytic_cracker", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (12) and "
      "holds _4x_ the fluid"),
     ("compressed_fuel_blending_tank", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
@@ -402,7 +407,8 @@ def recolour(img, ramp, metal=True):
 
 # Textures that get a 1-pixel frame in the line's metal on top of the recolour: the controllers of the multiblocks, whose other
 # five faces are the shared Compressed shell, so the frame is the only thing that tells a Supercompressed controller apart.
-FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_")
+# The Prilling Tower's accents are grey, so the recolour alone would leave it looking like the Compressed one.
+FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_", "compressed_fluids/compressed_prilling_tower/")
 
 
 # Parts of a Cast Iron machine that keep their look: see-through glass, the liquid, the coil
