@@ -26,6 +26,9 @@ Example:
    "craft": (["P", "C", "P"], {"P": "#gated/plates/bronze", "C": "minecraft:comparator"}), "info": "Warns before a tank runs over."},
 
 "signal" with pulse or hold makes delay and timer blocks. By hand: links, screens and settings, several inputs, a memory.
+
+Every entry gets a Ponder scene (ponder_power.py: the watched block, the reading, the signal on a lamp). "ponder": {"title": "...",
+"extra": ["More text."]} adds to it, "ponder": False leaves it out.
 """
 
 SENSORS = [
