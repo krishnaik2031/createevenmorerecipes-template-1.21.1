@@ -165,7 +165,10 @@ public enum MultiblockDef {
     // Fluid and Industry chat 2: the Bronze water works (Cast Iron tier: there is no Bronze tier)
     FOUNTAIN_WORKS("fountain_works", "Fountain Works", GrandTier.CAST_IRON,
         5, 3, 5, "fountain_casing", 36, 160, 32, false, true, false, false,
-        "Shaft-driven Bronze water works: strains Silt Water and spins Bronze rings and sleeves in bulk.");
+        "Shaft-driven Bronze water works: strains Silt Water and spins Bronze rings and sleeves in bulk."),
+    // <table> written by tools/multiblocks/gen_multiblocks.py from multiblocks_table.py
+    // </table>
+    ;
 
     public final String id;
     public final String displayName;

@@ -77,3 +77,5 @@ Five scenes in `multiblocks/ponder/scenes/GrandScenes` (registered by `GrandPond
 
 ## Generator
 `python3 tools/multiblocks/gen_multiblocks.py` writes all 84 blocks' textures, blockstates, models, loot tables, mineable tags, crafting recipes, `grand_multiblock` recipes, advancements, and lang keys (via `tools/lang_add.py`). Never hand-edit those files.
+
+**A new structure** is one entry in `tools/multiblocks/multiblocks_table.py` (format in its docstring), then the same command. It also writes the `MultiblockDef` constant and wall id between the `// <table>` marks in the Java and removes everything when the entry goes (`multiblocks_manifest.json`). Still by hand: a sun requirement, a glass wall, behaviour of its own.

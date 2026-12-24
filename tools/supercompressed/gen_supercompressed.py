@@ -30,6 +30,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools/workshop"))
+from workshop_common import save_png  # noqa: E402
 from _check_common import Ctx  # noqa: E402
 
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
@@ -376,7 +378,7 @@ GOLD_FRAME = {(0xF2, 0xCC, 0x6A): 0.85, (0x8E, 0x62, 0x18): 0.25, (0xFF, 0xEE, 0
 
 # Textures whose copper-red-looking pixels are the machine's own colours (bricks, terracotta, tea green): only the gold frame turns
 # into the line's metal. Culinary chat 5's Compressed kitchen twins.
-FRAME_ONLY = ("culinary/compressed_", "frontier2/tiers/compressed_", "gemworks/tiers/compressed_", "trades/tiers/compressed_")
+FRAME_ONLY = ("machines/compressed_", "culinary/compressed_", "frontier2/tiers/compressed_", "gemworks/tiers/compressed_", "trades/tiers/compressed_")
 
 
 def recolour(img, ramp, metal=True):
@@ -452,8 +454,7 @@ def texture_for(rest, line):
             written_textures[key] = None
         else:
             out = ASSETS / "textures/block" / (out_rel + ".png")
-            out.parent.mkdir(parents=True, exist_ok=True)
-            changed.save(out, optimize=True)
+            save_png(out, changed, optimize=True)
             mcmeta = Path(str(src) + ".mcmeta")
             if mcmeta.exists():
                 (ASSETS / "textures/block" / (out_rel + ".png.mcmeta")).write_text(mcmeta.read_text())
@@ -673,7 +674,7 @@ def write_glue():
             if a and sat >= 0.3 and 0.6 <= h <= 0.9:  # the purple glue
                 nr, ng, nb = colorsys.hsv_to_rgb(h - 0.15, sat, v)
                 dst[x, y] = (round(nr * 255), round(ng * 255), round(nb * 255), a)
-    out.save(ASSETS / "textures/item/supercompressed_ultra_glue.png", optimize=True)
+    save_png(ASSETS / "textures/item/supercompressed_ultra_glue.png", out, optimize=True)
     write_json(ASSETS / "models/item/supercompressed_ultra_glue.json", {
         "parent": "minecraft:item/generated", "textures": {"layer0": MOD + ":item/supercompressed_ultra_glue"}})
     write_json(DATA / MOD / "recipe/crafting/supercompressed_ultra_glue.json", {

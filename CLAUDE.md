@@ -28,7 +28,9 @@
 
 **Plain decor blocks** (cube, pillar, stairs, slab, wall): never write their JSON, registration or a new generator; add one line each to `BLOCKS` in `tools/decor/gen_decor.py` (format in its docstring) and run it.
 
-**New machines:** a plain processing machine plus its Compressed and Supercompressed versions is one `MachineKit.machine(...)` line, hooks and JEI included; other machines start from `WorkshopMachines.register`. See `python3 tools/guide_section.py architecture "Machine kit"` before copying a sibling; don't port old machines.
+**Plain items and parts, plain machines, machine Ponder scenes, Grand Multiblocks:** also one table entry each, everything else is written for you; never hand-write their JSON, art, registration, lang or scene. Tables (format in their docstrings) and generators: `tools/tables/items_table.py` + `gen_items.py`, `machines_table.py` + `gen_machines.py` (all three tiers, JEI and Ponder included), `ponder_table.py` + `gen_machine_ponder.py` (existing single-block Workshop machines), `tools/multiblocks/multiblocks_table.py` + `gen_multiblocks.py`. For new content only: don't port old content.
+
+**New machines:** what the machine table cannot do (own art, a layout of its own) may use a `MachineKit.machine(...)` line, hooks and JEI included; other machines start from `WorkshopMachines.register`. See `python3 tools/guide_section.py architecture "Machine kit"` before copying a sibling; don't port old machines.
 
 **New generators** import `tools/genlib.py` (its docstring is the manual: recipes, loot, blockstates, tags, lang, advancements, art) instead of copying helpers from older scripts; don't port old scripts to it. **Plain foods and food ingredients:** never write their JSON, texture or registration; add one line each to `FOODS` in `tools/culinary/foods_table.py` and run `tools/culinary/gen_foods.py` (a food with its own behaviour, container or effect stays hand-registered).
 

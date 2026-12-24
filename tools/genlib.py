@@ -19,7 +19,7 @@ Tags     g.tag(path, ids) appends to tags, path like "minecraft:block/mineable/p
 Lang     g.lang({key: text}) once per run, g.tooltip(key, summary, (condition, behaviour), ...) -> dict for it
 Advance  g.advancement("oil_expansion/tyred_out", icon, parent, title, description, items=None, every=False, frame="task")
            -> dict for g.lang(). Done on holding any of `items` (every=True: all of them; default: the icon)
-Art      g.box, g.write_model, g.child_model, g.create_texture, g.minecraft_texture, g.recolour, g.save_texture
+Art      g.box, g.write_model, g.child_model, g.create_texture, g.minecraft_texture, g.recolour, g.save_texture, g.save_png
            (all from tools/workshop/workshop_common.py)
 """
 
@@ -34,7 +34,7 @@ sys.path[:0] = [str(TOOLS), str(TOOLS / "workshop")]
 import lang_add  # noqa: E402
 import tag_add  # noqa: E402
 from workshop_common import (ASSETS, MOD, ROOT, box, child_model, create_texture, minecraft_texture, recolour,  # noqa: E402,F401
-                             save_texture, write_model)
+                             save_png, save_texture, write_model)
 
 RES_DATA = ROOT / "src/main/resources/data"
 DATA = RES_DATA / MOD
