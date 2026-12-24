@@ -36,6 +36,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -273,6 +274,87 @@ public class SmokeGameTests {
             }
         }
         p.finish(helper, checked);
+    }
+
+    /** From this hardness (stone) a block is a chore to break by hand. */
+    private static final float HARD = 1.5F;
+
+    /**
+     * A hard block that no tool digs faster: it is in no {@code minecraft:mineable/*} tag. Soft blocks (cakes, rugs,
+     * plants, wool) need no tag.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_dig_speed")
+    public static void everyHardBlockHasAFasterTool(GameTestHelper helper) {
+        ItemStack[] tools = { new ItemStack(Items.NETHERITE_PICKAXE), new ItemStack(Items.NETHERITE_AXE),
+            new ItemStack(Items.NETHERITE_SHOVEL), new ItemStack(Items.NETHERITE_HOE), new ItemStack(Items.SHEARS) };
+        Problems p = new Problems("dig_speed");
+        int checked = 0;
+        for (var entry : ownBlocks()) {
+            BlockState state = entry.getValue().defaultBlockState();
+            float hardness = entry.getValue().defaultDestroyTime();
+            if (hardness < HARD || entry.getValue() instanceof LiquidBlock) {
+                continue;
+            }
+            checked++;
+            if (Stream.of(tools).noneMatch(tool -> tool.getDestroySpeed(state) > 1)) {
+                p.add(entry.getKey().toString(), "hardness " + hardness + " but in no minecraft:mineable/* tag, so no tool digs it faster");
+            }
+        }
+        p.finish(helper, checked);
+    }
+
+    /**
+     * Every blockstate file belongs to a registered block and every item model to an item (or to another item model that
+     * names it as an override or parent): anything else is left over from a rename. The item model of a block without an
+     * item (a belt funnel, a wall torch) is unused but harmless.
+     */
+    @GameTest(template = TEMPLATE, batch = "smoke_stale_assets")
+    public static void everyAssetHasItsBlockOrItem(GameTestHelper helper) {
+        Problems p = new Problems("stale_assets");
+        Path assets = ModList.get().getModFileById(CreateEvenMoreRecipes.MODID).getFile().findResource("assets", CreateEvenMoreRecipes.MODID);
+        Set<String> states = fileNames(assets.resolve("blockstates"));
+        for (String name : states) {
+            if (!BuiltInRegistries.BLOCK.containsKey(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name))) {
+                p.add("blockstates/" + name, "no such block is registered");
+            }
+        }
+        Set<String> models = fileNames(assets.resolve("models/item"));
+        Set<String> unknown = new HashSet<>(models);
+        unknown.removeIf(name -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name);
+            return BuiltInRegistries.ITEM.containsKey(id) || BuiltInRegistries.BLOCK.containsKey(id);
+        });
+        if (!unknown.isEmpty()) {
+            String prefix = CreateEvenMoreRecipes.MODID + ":item/";
+            for (String name : models) {
+                p.attempt("models/item/" + name, () -> {
+                    try (Reader reader = Files.newBufferedReader(assets.resolve("models/item/" + name + ".json"))) {
+                        JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+                        if (json.has("parent")) {
+                            unknown.remove(json.get("parent").getAsString().replace(prefix, ""));
+                        }
+                        if (json.has("overrides")) {
+                            json.getAsJsonArray("overrides").forEach(override ->
+                                unknown.remove(override.getAsJsonObject().get("model").getAsString().replace(prefix, "")));
+                        }
+                    } catch (java.io.IOException e) {
+                        throw new java.io.UncheckedIOException(e);
+                    }
+                });
+            }
+        }
+        unknown.forEach(name -> p.add("models/item/" + name, "no such item is registered and no item model uses it"));
+        p.finish(helper, states.size() + models.size());
+    }
+
+    /** The names, without {@code .json}, of the files directly in a folder. */
+    private static Set<String> fileNames(Path folder) {
+        try (Stream<Path> files = Files.list(folder)) {
+            return files.map(file -> file.getFileName().toString()).filter(name -> name.endsWith(".json"))
+                .map(name -> name.substring(0, name.length() - 5)).collect(java.util.stream.Collectors.toSet());
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     /**

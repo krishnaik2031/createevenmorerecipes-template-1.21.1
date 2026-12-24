@@ -110,6 +110,12 @@ def run(ctx):
             continue
         if name.startswith(("trims/", "gui/")):
             continue
+        armor = re.fullmatch(r"models/armor/(.+)_layer_[12]", name)  # ArmorMaterial.Layer names only the material
+        if armor and armor.group(1) in literals:
+            continue
+        sheet = re.fullmatch(r"(.+)_(?:medium|large)", name)  # TierVaultCT builds the connected sheets from the small one
+        if sheet and sheet.group(1) + "_small" in refs:
+            continue
         ctx.warn("tex-orphan", "%s is named by no model, JSON file or Java string" % name, file=p)
 
 
