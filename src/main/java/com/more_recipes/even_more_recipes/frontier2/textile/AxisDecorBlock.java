@@ -1,10 +1,12 @@
 package com.more_recipes.even_more_recipes.frontier2.textile;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -30,6 +32,11 @@ public class AxisDecorBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AXIS);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.axis(state, AXIS, rotation);
     }
 
     @Override

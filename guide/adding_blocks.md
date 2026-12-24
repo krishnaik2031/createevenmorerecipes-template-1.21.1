@@ -298,6 +298,10 @@ public static final DeferredItem<BlockItem> COLORFUL_BLOCK_ITEM = ITEMS.register
 | `.lightLevel(state -> 15)` | Makes the block glow (0–15) |
 | `.noCollission()` | Walk through it (spelled with two s's in Minecraft's code) |
 
+**A block with a `facing` or `axis` needs `rotate` and `mirror`**, or it faces the wrong way in a rotated schematic. Vanilla's
+`HorizontalDirectionalBlock` has them; `DirectionalBlock` and plain `Block` do not. Use `util/Rotations` (`facing`, `axis`, `lane`,
+`connections`); a smoke test checks it.
+
 > Shortcut: `BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)` copies all of a
 > vanilla block's properties. Works with Create blocks too, e.g. `AllBlocks.BRASS_CASING.get()`.
 

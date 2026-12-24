@@ -16,6 +16,10 @@ on:
       - '.github/workflows/nightly.yml'
       - '!tools/token_history.jsonl'
 
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   generated-and-boot:
     runs-on: ubuntu-latest

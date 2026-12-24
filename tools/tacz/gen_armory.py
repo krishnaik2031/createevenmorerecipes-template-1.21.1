@@ -545,12 +545,21 @@ def jei_lang(lang):
 def advancements(lang):
     """tacz_armory/: root, one per machine-part milestone, masterwork, grenade and the worn-tool award (given by Java)."""
     def item_adv(adv, icon, title, desc, items, parent="root", frame="goal"):
+        # A TaCZ gun is no item of its own: it is tacz:modern_kinetic_gun with the gun's id in custom_data.
+        guns = {g[0] for g in AD.GUNS}
+        gun = lambda i: {"GunId": f"{MOD}:{i}"}
+        shown = {"id": "tacz:modern_kinetic_gun", "components": {"minecraft:custom_data": gun(icon)}} if icon in guns else {"id": f"{MOD}:{icon}"}
+        if items[0] in guns:  # any one of the guns: one criterion each
+            criteria = {i: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [
+                {"items": "tacz:modern_kinetic_gun", "predicates": {"minecraft:custom_data": gun(i)}}]}} for i in items}
+        else:
+            criteria = {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [f"{MOD}:{i}" for i in items]}]}}}
         write_json(DATA / "advancement" / "tacz_armory" / f"{adv}.json", {
             "parent": f"{MOD}:tacz_armory/{parent}",
-            "display": {"icon": {"id": f"{MOD}:{icon}"}, "frame": frame, "show_toast": True, "announce_to_chat": True,
+            "display": {"icon": shown, "frame": frame, "show_toast": True, "announce_to_chat": True,
                         "title": {"translate": f"advancements.{MOD}.tacz_armory.{adv}.title"},
                         "description": {"translate": f"advancements.{MOD}.tacz_armory.{adv}.description"}},
-            "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [f"{MOD}:{i}" for i in items]}]}}}})
+            "criteria": criteria, **({"requirements": [list(criteria)]} if len(criteria) > 1 else {})})
         lang[f"advancements.{MOD}.tacz_armory.{adv}.title"] = title
         lang[f"advancements.{MOD}.tacz_armory.{adv}.description"] = desc
 
