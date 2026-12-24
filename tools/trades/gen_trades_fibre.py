@@ -443,7 +443,7 @@ def machines():
     tan.machine("sailmakers_bench", tex("oak_planks", "stripped_oak_log"), sail_frame(), ("casing", "wood", "log", "wool"),
                 "reel", sail_reel(), ("axis", "axis_top", "iron", "log"))
     tan.machine("net_maker", tex("jungle_planks", "stripped_jungle_log", {"net": n}), net_frame(), ("casing", "wood", "log", "net"),
-                "shuttle", net_shuttle(), ("axis", "axis_top", "iron", "log"))
+                "shuttle", net_shuttle(), ("axis", "axis_top", "iron", "log"), render_type="minecraft:cutout")
     append_tag(DATA / "minecraft/tags/block/mineable/pickaxe.json", [mod(m) for m in MACHINES])
     append_tag(DATA / "minecraft/tags/block/climbable.json", [mod("cargo_net")])
     append_tag(DATA / "minecraft/tags/item/freeze_immune_wearables.json", [mod(i) for i in ("knit_cap", "scarf", "knit_socks")])

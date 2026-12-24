@@ -38,7 +38,7 @@ def assets():
                            g.recolour(g.minecraft_texture("block/" + vanilla + on), [(0.0, dark), (1.0, light)]))
             for suffix, parent in MODELS.items():
                 g.write_json(g.ASSETS / ("models/block/%s%s%s.json" % (name, on, suffix)),
-                             {"parent": parent, "textures": {"rail": lg(name + on)}})
+                             {"parent": parent, "render_type": "minecraft:cutout", "textures": {"rail": lg(name + on)}})
         variants = {}
         for powered, on in (("false", ""), ("true", "_on")):
             for shape, (suffix, y) in SHAPES.items():
