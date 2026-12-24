@@ -15,7 +15,7 @@ The user plays; you write the checklist and fix what fails. Never mark an item p
 
 ## 2. Write the checklist
 
-Only things a person has to see or do in game. Leave out what `check_all.py`, `check_boot.py` and `check_client.py` already cover (recipes parse, tags, loot, lang keys, server boot, the client starting, missing models). In a cloud session run `check_client.py` first and fix what it finds in the changed blocks, so the user does not play to find it.
+Only things a person has to see or do in game. Leave out what `check_all.py`, `check_boot.py` and `check_client.py` already cover (recipes parse, tags, loot, lang keys, server boot, the client starting, missing models). In a cloud session run `check_client.py --world changed` first (or `--world '<ids>'`), look at the pictures and fix what is wrong, so the user does not play to find it. A good picture is not a passed item, but still blocks that look right need no line of their own.
 
 - Group by system, riskiest first: new renderers and Flywheel visuals, mixins, moving or connected blocks, screens, then JEI and Ponder, then plain items.
 - One line per item: **what to do -> what should happen**, with the exact block names (`lang_find.py`) and the numbers from the guide.
@@ -39,5 +39,5 @@ If the work to test is not merged yet, give the commands to fetch and check out 
 
 - For each failure: ask for a screenshot or `run/logs/latest.log` lines only if the report is not enough to find the cause. Screenshots are never committed.
 - Fix the root cause, then look for the same fault in sibling blocks and tiers. A visual fix stays "not seen in game" until the user confirms it: put it first on the next checklist.
-- Update `guide/playtested.md`: the tested commit and version, then one line per item still open (failed, fixed but unconfirmed, or skipped). Remove items once confirmed. The repo is public: no personal details or local paths.
+- Update `guide/playtested.md`, also when everything passed: the line `Last tested: v<version> (<commit>)` exactly like that (`tools/cloud_finish.sh` counts the versions since it), then one line per item still open (failed, fixed but unconfirmed, or skipped). Remove items once confirmed. The repo is public: no personal details or local paths.
 - Close with `/finish`.

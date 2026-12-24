@@ -21,7 +21,7 @@ forked workers sharing one read of the tree (`--serial` turns that off): in a ch
 `ctx.has_file` instead of reading or globbing resources again. `check_mixins` keeps parsed `javap` output in `build/check_mixins_javap.json`.
 
 **Iterate cheap, finish full.** The full run is about 30 s on an idle machine, a minute on a busy one (the `generated` check reruns every generator in a throwaway copy)
-and prints every long-standing warning. A full run (no `--fast`, `--changed`, `--checks`, `--only`) ends with a `CHECK_ALL: PASS/FAIL` line and, on a pass, writes a stamp (`tools/tree_stamp.py`) that `tools/finish_merge.sh` requires for the exact code it merges (exit 8 without it). While working use `check_all.py --fast --changed --no-warn` (about 10 s) or `--checks recipes,lang`;
+and prints every long-standing warning. A full run (no `--fast`, `--changed`, `--checks`, `--only`) ends with a `CHECK_ALL: PASS/FAIL` line and, on a pass, writes a stamp (`tools/tree_stamp.py`) that `tools/cloud_finish.sh` and `tools/finish_merge.sh` require for the exact code they merge, `mod_version` aside (exit 8 without it). While working use `check_all.py --fast --changed --no-warn` (about 10 s) or `--checks recipes,lang`;
 run the full check once before you finish or commit. Compile with `python3 tools/build_quiet.py` (prints `OK` or only the javac errors,
 full log in `build/quiet-build.log`). `tools/lang_find.py` and `tools/lang_add.py` search and edit `en_us.json` without reading it;
 `tools/guide_find.py` and `tools/guide_section.py` (several section titles per call) do the same for the guides. `tools/plan_section.py <plan> [N] [--built M ...]` prints a saved update plan from memory with only chat N in full (and only the named as-built notes). `tools/ctx.py <names>` runs `guide_find`, `reg_find`, `which_gen`, `lang_find` and `java_outline` in one call (plus `--head GUIDE`, `--section GUIDE=Title,Title`, `--class X`): the first call of a task. `tools/java_outline.py <Class> [-g REGEX]` lists a Java
@@ -115,8 +115,14 @@ block entities. The template is the empty `data/createevenmorerecipes/structure/
 
 `python3 tools/check_client.py [--sable]` starts the real client on a virtual screen (Xvfb, software OpenGL; Linux, made for cloud
 sessions), waits for the title screen, saves `build/client.png`, stops the game and greps the log with `check_log`. It catches what a
-server never loads: client setup and client mixins, blockstates, models, atlases, shaders. 1-2 minutes. It enters no world, so the
-checklist below still needs a person. Not part of `check_all.py`.
+server never loads: client setup and client mixins, blockstates, models, atlases, shaders. 1-2 minutes. Not part of `check_all.py`.
+
+**Pictures from a world:** `--world changed` (blocks and items whose blockstate, model or texture differs from `origin/main`) or `--world '<regex over ids>'`
+(use it after a change that is only in Java). `gametest/WorldShots` opens a new flat world, places the blocks in their default state, 12 per
+picture, and saves `build/shots/blocks-NN.png` and `icons-NN.png` (item icons); the output says which block is where. `--flywheel-off` takes the
+blocks again with Flywheel off, so renderer and visual can be compared; `--max N` raises the limit of 48. It does nothing in a normal game (system
+property `emr.worldshots`). Running machines, multiblocks, other states, GUIs, JEI and Ponder are not in the pictures: the
+checklist below still needs a person.
 
 ### Client-side manual checklist
 

@@ -21,7 +21,7 @@ Go through the request line by line and check each area that applies:
 - **Behaviour:** edge cases, who can use it (multiplayer, owner-bound), what happens when full or unpowered, persistence across unload, performance on big setups.
 - **Content around it:** JEI info page, advancement, Ponder scene, Display Source, textures and models (generator or hand-made), item names and tooltips.
 - **Compat:** Sable (block position vs entity checks), TaCZ, optional deps, Create version cap `[6.0.10,6.1)`, mixin needed or not.
-- **Scope and intent:** why they want it, what "done" looks like, what must not be touched, what can wait; whether the version number is contested by a parallel plan.
+- **Scope and intent:** why they want it, what "done" looks like, what must not be touched, what can wait.
 - **Interpretation:** any phrase readable two ways.
 
 ## 3. Ask in rounds
