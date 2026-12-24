@@ -14,7 +14,7 @@ Usage (repo root):
               and the trend of that size, chat by chat
     files     biggest tracked text files, and whether a tool (lang_find, java_outline, deny rule, ...) already covers them
     guides    guide files by size, with the ones that are big and not split / have no contents block
-    sessions  cadence of all transcripts (sessions per day and per week: multiply a per-session saving by these), then the
+    sessions  cadence of all saved and local chats (sessions per day and per week: multiply a per-session saving by these), then the
               last K transcripts (default 12): turns per session, model mix and cache-read volume, the tool results that cost
               the most in USD (one cache write by the next request + a cache read by each later one), whole-file reads of big
               files (Read, and cat / sed -n in Bash; with --full also files read 3+ times and noisy commands); failed calls (why,
@@ -552,40 +552,21 @@ def find_batchable(seq):
     return runs
 
 
-def audit_cadence():
-    """How often chats happen (what turns a per-session saving into a per-day / per-week one): the day of every chat's first
-    request, over all transcripts. Tool results (most of the bytes) are never parsed."""
-    days, seen_chats, seen_ids = Counter(), set(), set()
-    for f in transcripts():
-        clear = ""
-        with open(f, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                if '"assistant"' not in line and "/clear<" not in line:
-                    continue
-                try:
-                    o = json.loads(line)
-                except ValueError:
-                    continue
-                if is_clear(o):
-                    clear = o.get("timestamp") or o.get("uuid") or ""
-                msg = o.get("message") or {}
-                if o.get("type") != "assistant" or not str(msg.get("model", "")).startswith("claude"):
-                    continue
-                key, mid = (o.get("sessionId") or f, clear), msg.get("id")
-                if key not in seen_chats and mid not in seen_ids and o.get("timestamp"):
-                    days[o["timestamp"][:10]] += 1
-                    seen_chats.add(key)
-                seen_ids.add(mid)
-    if not days:
+def audit_cadence(with_self=False):
+    """How often chats happen (what turns a per-session saving into a per-day / per-week one): the start day of every chat in
+    the saved history or on this machine. Chats about this tool are left out, as in the rest of the report."""
+    rows = [r for r in all_rows() if with_self or not r.get("self")]
+    if not rows:
         return
+    days = Counter(r["start"][:10] for r in rows)
     ordered = sorted(days)
     d0, d1 = date.fromisoformat(ordered[0]), date.fromisoformat(ordered[-1])
-    span = (d1 - d0).days + 1
-    n = sum(days.values())
+    span, n = (d1 - d0).days + 1, len(rows)
     last7 = sum(v for k, v in days.items() if (d1 - date.fromisoformat(k)).days < 7)
+    week = f"~{round(7 * n / span)} per week (last 7 days: {last7})" if span >= 7 else f"per week: TOO EARLY, under 7 days of data ({last7} so far)"
     print(f"  Cadence: {n} sessions over {span} days ({d0} to {d1}, {len(days)} active days)")
-    print(f"    {n / span:.1f} per calendar day, {n / len(days):.1f} per active day, ~{round(7 * n / span)} per week (last 7 days: {last7})")
-    print("    use these to turn a per-session saving into a per-day and per-week one\n")
+    print(f"    {n / span:.1f} per calendar day, {n / len(days):.1f} per active day, {week}")
+    print("    use these to turn a per-session saving into a per-day and per-week one (too early: give the per-session saving only)\n")
 
 
 def audit_batchable(runs_all, turns_total, reads_total, n):
@@ -841,15 +822,26 @@ def record():
     print(f"token history: {len(rows)} chats ({len(rows) - len(before)} new, {changed} updated) in {HISTORY_FILE.relative_to(ROOT)}")
 
 
+def same_rate_usd(r, prices):
+    """USD of a history row at one fixed rate card (the first in the price file), so chats on different models compare. Input is
+    priced as 1-hour cache writes, which nearly all of it is. Subagents are not in it."""
+    p = next(iter(prices.values()))
+    return (r["cached"] * p["cache_read"] + r["input"] * p["cache_write_1h"] + r["output"] * p["output"]) / 1e6
+
+
 def audit_history(n):
-    rows = all_rows()
+    rows, prices = all_rows(), load_prices()[1]
     section(f"HISTORY ({len(rows)} chats: {len(saved_rows())} saved in {HISTORY_FILE.relative_to(ROOT)}, the rest only on this machine)")
-    print(f"  {'start (UTC)':17}{'requests':>9}{'start ctx':>11}{'peak ctx':>10}{'cached':>9}{'input':>9}{'output':>9}{'USD':>8}{'multi %':>9}{'failed':>8}{'agents':>8}{'their USD':>11}")
+    print(f"  {'start (UTC)':17}{'about':>6}{'requests':>9}{'start ctx':>11}{'peak ctx':>10}{'cached':>9}{'input':>9}{'output':>9}{'USD':>8}{'same rate':>11}{'multi %':>9}{'failed':>8}{'agents':>8}{'their USD':>11}")
     for r in rows[-n:]:
-        print(f"  {r['start'][:16]:17}{r['requests']:>9}{fmt(r['start_ctx']):>11}{fmt(r['peak_ctx']):>10}{fmt(r['cached']):>9}{fmt(r['input']):>9}"
-              f"{fmt(r['output']):>9}{usd(r['usd']):>8}{pct(r['multi'], r['tool_requests']):>9.0f}{r['failed_calls']:>8}{r['agents']:>8}{usd(r['agent_usd']):>11}")
+        about = {True: "audit", False: ""}.get(r.get("self"), "?")
+        same = usd(same_rate_usd(r, prices)) if prices else "?"
+        print(f"  {r['start'][:16]:17}{about:>6}{r['requests']:>9}{fmt(r['start_ctx']):>11}{fmt(r['peak_ctx']):>10}{fmt(r['cached']):>9}{fmt(r['input']):>9}"
+              f"{fmt(r['output']):>9}{usd(r['usd']):>8}{same:>11}{pct(r['multi'], r['tool_requests']):>9.0f}{r['failed_calls']:>8}{r['agents']:>8}{usd(r['agent_usd']):>11}")
     if len(rows) > n:
         print(f"  ({len(rows) - n} older chats not shown: -n)")
+    print("  about: audit = a chat about this tool, left out of sessions, batching and cost; ? = saved before that was recorded")
+    print("  same rate: every chat priced at one rate card, so a change is token use and not a different model (USD is the real price)")
 
 
 def requests_of(chats):
@@ -1052,7 +1044,7 @@ def audit_sessions(n, k, full=False, with_self=False):
     if not chats:
         print("  no chats to report from", project_memory_dir())
         return
-    audit_cadence()
+    audit_cadence(with_self)
     models = defaultdict(lambda: [0, 0])  # turns, cache-read tokens
     batch = Counter()  # tool calls in one request: 1, or 2 and more
     by_tool = Counter()
