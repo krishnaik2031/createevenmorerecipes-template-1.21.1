@@ -19,4 +19,12 @@ Example:
 """
 
 ITEMS = [
+    ("factory_time_upgrade", ("board", (176, 141, 66), (90, 170, 220)),
+     ("shaped", [" P ", "BCB", " P "], {"P": "create:precision_mechanism", "B": "#c:plates/brass", "C": "minecraft:clock"}, 1),
+     {"name": "Factory Time Upgrade", "tip": "Right-click a Factory Ledger: trips may last _1 hour_ longer. Two at most, never over 8 hours.", "stack": 16,
+      "tags": ["createevenmorerecipes:away_time_upgrades"]}),
+    ("factory_efficiency_upgrade", ("board", (176, 141, 66), (230, 180, 70)),
+     ("shaped", [" P ", "BCB", " P "], {"P": "create:precision_mechanism", "B": "#c:plates/brass", "C": "create:electron_tube"}, 1),
+     {"name": "Factory Efficiency Upgrade", "tip": "Right-click a Factory Ledger: _5%%_ more of the measured speed. Two at most, never over 75%%.", "stack": 16,
+      "tags": ["createevenmorerecipes:away_efficiency_upgrades"]}),
 ]

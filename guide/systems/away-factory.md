@@ -1,7 +1,7 @@
 # Away Factory
 
 <!-- tldr -->
-**TL;DR** A Factory Ledger measures a factory while it is loaded and pays its work out of the real docked inputs after its chunks were away (plan `away-factory`, 18 features, 3 chats). Chat 1 built the core, chat 2 the upper tiers, fluids, renewables and freight links.
+**TL;DR** A Factory Ledger measures a factory while it is loaded and pays its work out of the real docked inputs after its chunks were away (plan `away-factory`, 18 features, 3 chats). All three chats are built.
 - **Code**: `awayfactory/` (holder `AwayFactory`), client outline `awayfactory/client/SurveyToolClient`, generator `tools/awayfactory/gen_away_factory.py` (assets, two block tags, all lang), recipes in `tools/tables/recipes_table.py`.
 - **Recipes decide what, measuring only how fast**: `RecipeSolver` runs again at every payout; `FactoryMachines` says which recipes the machines present can run and how fast at most; `Payout` is one calculation.
 - **Clock**: `AwayClock` counts per Ledger, only while the owner is online and no chunk of the area ticks.
@@ -41,4 +41,11 @@
 - **Harvest Dock**: item tag `away_renewables` (generator `RENEWABLES`; no metals, gems, gravel or sand). No inputs needed, all Harvest Docks of a Ledger together give at most `Payout.HARVEST_PER_HOUR` (256) an hour of away time. Items that also left an Input Dock are not harvested.
 - **Freight links**: sneak with the Survey Tool on an Output Dock, then on an Input Dock of another Ledger (shared `channel` id in both docks). The source's away pay goes into `AwayClock` (at most `FREIGHT_CAP` 3456 items a link) and the receiving dock moves it into its storage while loaded. Nothing is simulated between them, so a receiver that is paid before its supplier only uses what it already has.
 - Tested (temporary game test, deleted, also with Sable): tank sampling and draining, save/load, harvest cap and metal refusal, freight send, save and delivery. Not tested: a real trip, a heated factory's fuel charge, the sneak-clicks by a player, multiblock tanks.
+
+## Chat 3: polish
+- **Upgrades** (`items_table.py`, tags `away_time_upgrades` / `away_efficiency_upgrades`): right-click a Ledger; +1 h per trip or +5% speed, two of each, `FactoryLedgerBlockEntity.speed()` / `maxTicks()` cut them at 75% and 8 h (so none fits a Titanium Ledger). Dropped when the Ledger is broken; installing keeps the measurement.
+- **Server config** (`AwayConfig`, `createevenmorerecipes-away.toml`): on/off, speed cap, trip hours, harvest per hour, report. It can only lower. Switched off, away time is used up, not saved.
+- **Report**: chat message to the owner after a payout (`Payout.Result.made`), or when the trip was thrown out. Nothing is sent if the owner is offline at that moment.
+- **Comparator**: 0 not measured, 1 problem, 2-14 measuring, 15 ready. **Display Link**: state, last payout, measured rates.
+- **Ponder** `away_factory/ledger` (`logext/ponder/scenes/AwayScenes`, structure `tools/ponder/away_factory.py`), advancements `away_factory/` (generator `ADVANCEMENTS`).
 
