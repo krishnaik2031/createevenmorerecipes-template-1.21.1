@@ -24,6 +24,10 @@
 | Ponder scene of anything else, step by step | One entry in `SCENES` in `tools/tables/scenes_table.py`, run `tools/tables/gen_machine_ponder.py` |
 | Stackable framework multiblock (Industry III): Controller, body and special segments in all six tiers | One entry in `FRAMES` in `tools/tables/frames_table.py`, run `tools/tables/gen_frames.py` |
 | Tool that changes blocks, sprayer, throwable, worn gear with effects | One entry in `GEAR` in `tools/tables/gear_table.py`, run `tools/tables/gen_gear.py` |
+| Armour set with a set bonus | One entry in `ARMOR_SETS` in `tools/tables/armor_sets_table.py`, run `tools/tables/gen_armor_sets.py` |
+| Machine upgrade (speed, stress, minimum speed, by-products, loading) | One entry in `UPGRADES` in `tools/tables/upgrades_table.py`, run `tools/tables/gen_upgrades.py` |
+| Crop, berry bush or herb, wild plants and trades with it | One entry in `CROPS` in `tools/tables/crops_table.py`, run `tools/tables/gen_crops.py` |
+| Fossil, relic, coin: found in chests, digs, blocks, mobs or a sifter, traded | One entry in `TREASURE` in `tools/tables/treasure_table.py`, run `tools/tables/gen_treasure.py` |
 | Display Link source | `DisplayKit.source(id, X.class, DisplayKit.mode(...))` (`util/DisplayKit`) and `.display(SOURCE)` on the `BlockKit` chain; table machines and engines have one |
 | Ponder scene of an existing single-block Workshop machine | One entry in `SCENES` in `tools/tables/ponder_table.py`, run `tools/tables/gen_machine_ponder.py` |
 | Grand Multiblock | One entry in `NEW_MULTIBLOCKS` in `tools/multiblocks/multiblocks_table.py`, run `tools/multiblocks/gen_multiblocks.py` |

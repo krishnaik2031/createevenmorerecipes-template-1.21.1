@@ -46,6 +46,7 @@ public final class MachineUpgradeState {
     /** Servo Kits: multiplier on the machine's minimum RPM; Governor Kits: speed (RPM) progress is capped at, 0 = none. */
     private float minRpmFactor = 1;
     private float speedCap;
+    private float yieldFactor = 1;
     /** Bit {@code 1 << effect.ordinal()} per {@link CrystalEffect} some fitted crystal gives (Prismatic counted); see {@link #recompute}. */
     private int effectMask;
     /** A Seal Kit is fitted (see {@link #recompute}). */
@@ -87,6 +88,11 @@ public final class MachineUpgradeState {
     /** The speed in RPM a fitted Governor Kit caps progress at, 0 if none. */
     public float speedCap() {
         return speedCap;
+    }
+
+    /** Multiplier on the chance of by-products of all fitted upgrades (never used on a recipe that gives metal). */
+    public float yieldFactor() {
+        return yieldFactor;
     }
 
     /** Slots for the non-crystal kinds. */
@@ -191,7 +197,7 @@ public final class MachineUpgradeState {
     }
 
     private void recompute() {
-        float speed = 1, stress = 1, minRpm = 1, cap = 0;
+        float speed = 1, stress = 1, minRpm = 1, cap = 0, yield = 1;
         int mask = 0;
         boolean seal = false;
         for (Entry entry : entries) {
@@ -199,6 +205,7 @@ public final class MachineUpgradeState {
             speed *= entry.item.speedFactor();
             stress *= entry.item.stressFactor();
             minRpm *= entry.item.minRpmFactor();
+            yield *= entry.item.yieldFactor();
             if (entry.item.speedCap() > 0)
                 cap = cap == 0 ? entry.item.speedCap() : Math.min(cap, entry.item.speedCap());
             if (entry.item instanceof TuningCrystalItem crystal)
@@ -209,6 +216,7 @@ public final class MachineUpgradeState {
         speedFactor = speed;
         stressFactor = stress;
         minRpmFactor = minRpm;
+        yieldFactor = yield;
         speedCap = cap;
         effectMask = mask;
         sealed = seal;
@@ -396,6 +404,9 @@ public final class MachineUpgradeState {
             Component effect = switch (item.kind()) {
                 case BEARING -> Component.translatable("createevenmorerecipes.upgrade.goggles.bearing",
                     percent(item.stressFactor()));
+                case SPECIAL -> item.minRpmFactor() == 1 ? Component.translatable("createevenmorerecipes.upgrade.goggles.gearset",
+                    percent(item.speedFactor()), percent(item.stressFactor())) : Component.translatable("createevenmorerecipes.upgrade.goggles.motor",
+                    percent(item.speedFactor()), percent(item.stressFactor()), Math.round(item.minRpmFactor() * 100));
                 case GEARSET, LENS -> Component.translatable("createevenmorerecipes.upgrade.goggles.gearset",
                     percent(item.speedFactor()), percent(item.stressFactor()));
                 case LOADER -> Component.translatable(item.pulls() ? "createevenmorerecipes.upgrade.goggles.loader_pull"
@@ -416,6 +427,9 @@ public final class MachineUpgradeState {
             tooltip.add(Component.literal("    ").append(item.getDescription().copy().withStyle(ChatFormatting.AQUA))
                 .append(Component.literal(": ").withStyle(ChatFormatting.DARK_GRAY))
                 .append(effect.copy().withStyle(ChatFormatting.GRAY)));
+            if (item.yieldFactor() != 1)
+                tooltip.add(Component.literal("      ").append(Component.translatable("createevenmorerecipes.upgrade.goggles.yield",
+                    percent(item.yieldFactor())).withStyle(ChatFormatting.GRAY)));
         }
     }
 

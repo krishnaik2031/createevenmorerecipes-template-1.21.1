@@ -52,6 +52,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import com.more_recipes.even_more_recipes.hardware.upgrade.GeneratedUpgrades;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Runs the recipes of every machine built on {@link WorkshopMachineBlockEntity} (all tiers) in a real world: puts the inputs in through
@@ -93,6 +95,19 @@ public class MachineGameTests {
     /** Known bugs of whole machines: some of their recipes cannot be chosen. Same rules. */
     private static final Map<String, String> KNOWN_BROKEN_MACHINES = Map.of(
         "cast_iron_trip_hammer", "no filter slot, so of several recipes for one input only the first can be made");
+
+    /** What an upgrade of tools/tables/upgrades_table.py is "only" for takes upgrades at all: a block of a Workshop machine. */
+    @GameTest(template = "smoke", batch = "machine_upgrades")
+    public static void everyUpgradeFitsItsMachines(GameTestHelper helper) {
+        for (var upgrade : GeneratedUpgrades.ITEMS)
+            for (String machine : upgrade.get().machines()) {
+                Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, machine));
+                helper.assertTrue(block instanceof EntityBlock entity
+                    && entity.newBlockEntity(helper.absolutePos(REL), block.defaultBlockState()) instanceof WorkshopMachineBlockEntity<?>,
+                    upgrade.getId() + " is only for " + machine + ", which takes no upgrades");
+            }
+        helper.succeed();
+    }
 
     /** What stands around the machine: heat on every side, cold on every side, heat below and cold elsewhere, nothing. */
     private enum Around { HOT, COLD, MIXED, AIR }

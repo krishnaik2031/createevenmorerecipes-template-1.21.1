@@ -8,6 +8,7 @@ An entry is a dict:
             ("spray", 6)      right-click: hits everything in a line of 6 blocks ("does")
             ("throw", 3)      thrown, one item each: hits everything within 3 blocks ("does")
             ("wear", "head")  head chest legs feet: works on the wearer once a second ("does")
+            ("tank", "chest") worn: fills held gear that runs on the same fluid; its "runs" is ("fluid", id, tank, mB moved a second)
   changes   [("minecraft:stone", "minecraft:cobblestone"), ("#minecraft:logs", "minecraft:oak_log")]   block or tag -> block. No metal or
             other value out of nothing: the world pays for each change
   does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds, and lights the ground  "douse" puts out fires  ("push", 1.0)  ("pull", 0.5)

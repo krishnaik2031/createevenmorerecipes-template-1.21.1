@@ -42,7 +42,7 @@ public final class HardwareJEI {
         MachineUpgrades.tabItems().forEach(upgrade -> registration.addItemStackInfo(upgrade, Component.translatable(
             "createevenmorerecipes.info.hardware.upgrade." + switch (((MachineUpgradeItem) upgrade.getItem()).kind()) {
                 case BEARING -> "bearing";
-                case GEARSET -> "gearset";
+                case GEARSET, SPECIAL -> "gearset";
                 case LOADER -> "loader";
                 case FLYWHEEL -> "flywheel";
                 case SEAL -> "seal";
