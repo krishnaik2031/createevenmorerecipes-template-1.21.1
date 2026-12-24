@@ -164,6 +164,8 @@ a deny prints JSON, an allow prints nothing). A new hook only loads after `/hook
 
 **Denied tools (`permissions.deny` in `.claude/settings.json`, 2026-12-24):** the first request of a chat carried ~108k tokens, mostly definitions of tools no chat used. Denied: 10 built-in tools, the artifacts, Docs and `ccd_*` servers, and the unused `claude-code-remote` tools (scheduled tasks, other sessions, environments). Delete a line to get that tool back; `python3 tools/token_audit.py context` shows the measured start and what is unused. Off as a result: `/loop`, workflows, scheduled tasks, artifacts, the `/code-review` findings list, changing the cloud environment from chat.
 
+**Hidden connectors and skills (2026-12-24):** the same deny list hides Gmail, Google Drive, Slack and vidIQ in this repo only (they stay connected to the account). `skillOverrides` hides skills no chat used: `off` for the claude.ai and vidIQ ones, `user-invocable-only` for bundled ones (typing `/init` and the like still works). Delete a line to get one back. Tested in a fresh session: all 16 claude.ai skills went. Not tested: the vidIQ plugin skills (the docs say `skillOverrides` does not affect plugin skills); check the skill list size with `python3 tools/token_audit.py context`.
+
 **Tried and left out (2026-12-21):** a check that denied Agent briefs without the batching block (v1.0.223, removed in the next version: the
 block has little left to save on Sonnet 5.6, `guide/workflow.md`), and a `PostToolBatch` reminder in long chats (from request 20, after 4 lone calls in a row). Two runs each
 on the Millwright brief (Sonnet 5.6 low): 23 and 22 requests with it, 19 and 23 without. The task was too short to judge it (it fired
