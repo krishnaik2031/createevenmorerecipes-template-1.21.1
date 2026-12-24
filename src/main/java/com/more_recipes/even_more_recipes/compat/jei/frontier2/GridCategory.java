@@ -100,16 +100,17 @@ public class GridCategory<R extends ProcessingRecipe<SingleRecipeInput, ?>> exte
         }
 
         List<ProcessingOutput> items = recipe.getRollableResults();
+        int top = items.size() + recipe.getFluidResults().size() > 4 ? 10 : 20; // three rows start higher
         int out = 0;
         for (ProcessingOutput output : items) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 148 + (out % 2) * 19, 20 + (out / 2) * 19)
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 148 + (out % 2) * 19, top + (out / 2) * 19)
                 .setBackground(getRenderedSlot(output), -1, -1)
                 .addItemStack(output.getStack())
                 .addRichTooltipCallback(addStochasticTooltip(output));
             out++;
         }
         for (FluidStack fluid : recipe.getFluidResults()) {
-            addFluidSlot(builder, 148 + (out % 2) * 19, 20 + (out / 2) * 19, fluid);
+            addFluidSlot(builder, 148 + (out % 2) * 19, top + (out / 2) * 19, fluid);
             out++;
         }
     }

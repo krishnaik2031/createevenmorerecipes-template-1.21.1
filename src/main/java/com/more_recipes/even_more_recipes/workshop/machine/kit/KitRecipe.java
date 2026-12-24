@@ -21,6 +21,8 @@ import net.minecraft.world.level.Level;
 public final class KitRecipe extends ProcessingRecipe<SingleRecipeInput, KitParams> {
 
     public static final int MAX_ITEMS = 9;
+    /** Item results; with the output tanks at most 6, the cells of the JEI page. */
+    public static final int MAX_RESULTS = 4;
 
     private final MachineLayout layout;
 
@@ -83,7 +85,7 @@ public final class KitRecipe extends ProcessingRecipe<SingleRecipeInput, KitPara
 
     @Override
     protected int getMaxOutputCount() {
-        return 2;
+        return MAX_RESULTS;
     }
 
     @Override

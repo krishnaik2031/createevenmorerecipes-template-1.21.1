@@ -1,6 +1,6 @@
 {
  "shaped_compressed_steam_cracker": {
-  "hash": "b022835635c0",
+  "hash": "6b83a07a4f0f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_steam_cracker.json"
   ],
@@ -8,7 +8,7 @@
   "lang": []
  },
  "shaped_compressed_hydrotreater": {
-  "hash": "016743bf9e37",
+  "hash": "8e29e01e3dc8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_hydrotreater.json"
   ],
@@ -16,7 +16,7 @@
   "lang": []
  },
  "shaped_compressed_prilling_tower": {
-  "hash": "fa8255437f3d",
+  "hash": "5a85285d36a1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_prilling_tower.json"
   ],
