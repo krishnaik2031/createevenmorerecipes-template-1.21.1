@@ -8,13 +8,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "fluids")]
 import gen_fluid_textures as art  # noqa: E402
-from fluids_table import FLUIDS  # noqa: E402
+from fluids_table import FLUIDS as LINES  # noqa: E402
+from gen_metals import fluid_lines  # noqa: E402
 from recipe_lines import expand, write  # noqa: E402
 from tables_common import Owned, g, title, write_text  # noqa: E402
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/fluids/GeneratedFluids.java"
 KINDS = ("WATERY", "OILY", "GAS", "MOLTEN", "CRYO")
 FLAG = re.compile(r"P|F|H|T|C[123]|[VKL]\d+")
+FLUIDS = LINES + fluid_lines()  # + the molten metals of metals_table.py
 EXTRA = {"made", "used", "name", "tags", "bottle", "recipes"}
 
 

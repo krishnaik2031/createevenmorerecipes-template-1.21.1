@@ -10,6 +10,7 @@ gen_supercompressed.py (the Supercompressed machine) and gen_machine_ponder.py (
 everything it wrote (machines_manifest.json).
 """
 
+import json
 import re
 import subprocess
 import sys
@@ -60,9 +61,15 @@ def heated(m):
     return ".withHeat()" in m["layout"]
 
 
+def cooled(m):
+    return ".withCold()" in m["layout"]
+
+
 def info(m, known):
     """The JEI text: numbers and recipes come from the entry, so they cannot drift from the code."""
     text = "%s Kinetic (%g SU/RPM, shaft %s)." % (m["info"], m["stress"], "on top, heat from the block below" if heated(m) else "below")
+    if cooled(m):
+        text = text[:-2] + ", cold from a Cold Plate on any side)."
     if len(m["recipes"]) <= 6:
         text += " Recipes: %s." % "; ".join("%s into %s" % (" and ".join(shown(i, known) for i in line[1]),
                                                              " and ".join(shown(r, known) for r in line[2]))
@@ -107,8 +114,11 @@ def check(m):
         sys.exit("%s: .withSecondTank() comes after .withInputTank()" % uid)
     for name, ins, outs, *extra in m["recipes"]:
         extra = extra[0] if extra else {}
-        if set(extra) - {"time", "heat"} or extra.get("heat") not in (None, "heated", "superheated"):
-            sys.exit("%s/%s: extra has \"time\" and \"heat\" (heated or superheated)" % (uid, name))
+        if set(extra) - {"time", "heat", "cold"} or extra.get("heat") not in (None, "heated", "superheated", "ultra") \
+                or extra.get("cold") not in (None, "chilled", "frozen", "cryogenic", "absolute"):
+            sys.exit("%s/%s: extra has \"time\", \"heat\" (heated superheated ultra) and \"cold\" (chilled frozen cryogenic absolute)" % (uid, name))
+        if extra.get("cold") and not cooled(m):
+            sys.exit("%s/%s: a recipe with cold needs .withCold() in the layout" % (uid, name))
         if extra.get("heat") and not heated(m):
             sys.exit("%s/%s: a recipe with heat needs .withHeat() in the layout" % (uid, name))
         if sum(isinstance(i, tuple) for i in ins) > fluids:
@@ -140,7 +150,11 @@ def main():
         for name, ins, outs, *extra in m["recipes"]:
             path = "%s/machines/%s" % (kind, name)
             extra = extra[0] if extra else {}
-            g.processing(kind, path, inputs(ins), results(outs), time=extra.get("time", 100), heat=extra.get("heat"))
+            g.processing(kind, path, inputs(ins), results(outs), time=extra.get("time", 100), heat=None if extra.get("heat") == "ultra" else extra.get("heat"))
+            more = {**({"ultra": True} if extra.get("heat") == "ultra" else {}), **({"cold": extra["cold"]} if extra.get("cold") else {})}
+            if more:
+                file = g.RECIPES / (path + ".json")
+                g.write_json(file, {**json.loads(file.read_text()), **more})
             owned.file(g.RECIPES / (path + ".json"))
         owned.lang({key: labels[key], "block.%s.compressed_%s" % (g.MOD, uid): "Compressed " + labels[key],
                     "%s.recipe.%s" % (g.MOD, kind): kind_title, "%s.info.machine.%s" % (g.MOD, uid): info(m, known)})

@@ -20,13 +20,15 @@ public final class KitMachineBlock extends WorkshopMachineBlock<KitMachineBlockE
     private final Supplier<BlockEntityType<KitMachineBlockEntity>> type;
     private final WorkshopRecipeType recipes;
     private final boolean heated;
+    private final boolean cooled;
 
     KitMachineBlock(Properties properties, boolean compressed, Supplier<BlockEntityType<KitMachineBlockEntity>> type,
-                    WorkshopRecipeType recipes, boolean heated) {
+                    WorkshopRecipeType recipes, boolean heated, boolean cooled) {
         super(properties, compressed);
         this.type = type;
         this.recipes = recipes;
         this.heated = heated;
+        this.cooled = cooled;
     }
 
     /** A heated machine has its burner below, so it takes its shaft from above. */
@@ -38,7 +40,7 @@ public final class KitMachineBlock extends WorkshopMachineBlock<KitMachineBlockE
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
-        if (heated && !level.isClientSide)
+        if ((heated || cooled) && !level.isClientSide)
             withBlockEntityDo(level, pos, KitMachineBlockEntity::requestHeatScan);
     }
 

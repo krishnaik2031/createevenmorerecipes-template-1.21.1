@@ -34,7 +34,11 @@ public enum UtilityMetal {
     WEATHERING_STEEL("weathering_steel", "Weathering Steel", 0xFFA45A36, 5.5f, 8.0f, MapColor.TERRACOTTA_ORANGE),
     ARMOUR_STEEL("armour_steel", "Armour Steel", 0xFF56604A, 7.0f, 12.0f, MapColor.TERRACOTTA_GREEN),
     WHITE_IRON("white_iron", "White Iron", 0xFFC8CCC8, 6.5f, 7.0f, MapColor.QUARTZ),
-    SILAL("silal", "Silal", 0xFF7A5E58, 6.0f, 8.0f, MapColor.TERRACOTTA_BROWN);
+    SILAL("silal", "Silal", 0xFF7A5E58, 6.0f, 8.0f, MapColor.TERRACOTTA_BROWN),
+    // Appended by tools/tables/gen_metals.py from metals_table.py: never edit between the marks.
+    // <table>
+    // </table>
+    ;
 
     public final String id;
     public final String displayName;

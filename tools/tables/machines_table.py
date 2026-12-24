@@ -5,14 +5,15 @@ An entry is a dict:
   id, type          "parts_washer", ("parts_washing", "Parts Washing")   the recipe type (its folder) and its JEI title
   layout            "items(3, 9).withInputTank(4000)"    MachineLayout: items(in, out), .withInputTank(mb),
                     .withSecondTank(mb) after it (recipes with two fluids), .withOutputTanks(n, mb), .withMinRpm(rpm),
-                    .withHeat() (recipes may need a burner below; the shaft is then on top). Limits: 9 item entries and 1 fluid
+                    .withHeat() (recipes may need a burner below; the shaft is then on top),
+                    .withCold() (recipes may need a Cold Plate on any side: chilled frozen cryogenic absolute). Limits: 9 item entries and 1 fluid
                     in (2 with the second tank), 2 item results
   stress            SU per RPM (8x Compressed, 32x Supercompressed)
   look              (shape, accent RGB); shapes: press drum hood hopper tank tower bed
   metal             cast_iron | bronze | steel: plates, gears, sheet block, casing colour, and the Supercompressed upgrade metal
   craft             (top, centre) of the plain recipe CTC/PMP/CKC (C plate, P centre, M mechanism, K shaft), or
                     (pattern, key) for your own. Keep the gates: guide/rules.md
-  recipes           [(name, inputs, results[, {"time": ticks, "heat": "heated" | "superheated"}])]   specs: tables_common.py; 100 ticks
+  recipes           [(name, inputs, results[, {"time": ticks, "heat": "heated" | "superheated" | "ultra", "cold": "frozen"}])]   specs: tables_common.py; 100 ticks
                     by default
   info              what it does, in a sentence. Stress and a recipe list are added to the JEI text by the generator
 Optional:
