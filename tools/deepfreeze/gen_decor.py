@@ -427,7 +427,7 @@ def tags() -> None:
         subprocess.run(["python3", str(ROOT / "tools/tag_add.py"), tag, *ids], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
 
     blocks = all_blocks()
-    add("mineable/pickaxe", [b for b in blocks if b not in ("insulated_glass_pane", "mirror_glass_pane", "rime_lantern")])
+    add("mineable/pickaxe", [b for b in blocks if b not in ("insulated_glass_pane", "mirror_glass_pane")])
     add(str(dc.MC_TAGS / "slabs.json"), [f"{v}_slab" for _, v, *_ in SETS])
     add(str(dc.MC_TAGS / "stairs.json"), [f"{v}_stairs" for _, v, *_ in SETS])
     add(str(dc.MC_TAGS / "walls.json"), [f"{v}_wall" for _, v, *_ in SETS])

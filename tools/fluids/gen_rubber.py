@@ -135,7 +135,7 @@ def assets():
     g.cube_blockstate("dock_bumper")
     g.block_item("dock_bumper")
     g.loot("dock_bumper")
-    g.tag("minecraft:block/mineable/pickaxe", ["dock_bumper"])
+    g.tag("minecraft:block/mineable/pickaxe", ["dock_bumper", "small_tyre", "medium_tyre", "large_tyre"])
     g.tag("minecraft:item/foot_armor", ["waders"])
     g.tag("minecraft:item/dyeable", ["waders"])
     items = g.ASSETS / "textures/item/oil_expansion"

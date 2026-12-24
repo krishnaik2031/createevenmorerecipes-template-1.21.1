@@ -227,8 +227,14 @@ def run(ctx):
 
     # Lang: every item model should have a name.
     block_names = set(blocks)
+    variants = set()  # models another item model switches to (compass needles): no items of their own
+    for model in ctx.files(ASSETS / "models/item", ".json", deep=False):
+        if '"overrides"' in ctx.json_text(model):
+            variants.update(re.findall(r'"model":\s*"%s:item/([a-z0-9_/]+)"' % MOD, ctx.json_text(model)))
     for model in ctx.files(ASSETS / "models/item", ".json", deep=False):
         name = model.stem
+        if name in variants:
+            continue
         kind = "block" if name in block_names else "item"
         key = "%s.%s.%s" % (kind, MOD, name)
         if key not in lang:
