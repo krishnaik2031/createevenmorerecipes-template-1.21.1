@@ -13,7 +13,7 @@ Per-session cost is what matters most (CLAUDE.md, MEMORY.md index, skill descrip
 5. **Noisy commands** in the sessions sample with no quiet wrapper (`build_quiet.py`, `check_all.py --fast --changed --no-warn`, `git log -n`, `git diff --stat`, `-q` on `git worktree add`). Confirm a flag exists with `<cmd> -h`.
 6. **Guides**: contents blocks (`gen_guide_toc.py`), splits past ~20k tokens, finished one-off plans to `guide/archive/`.
 7. **Habits** in transcripts: whole-file Reads where `java_outline.py` / `py_outline.py` + a range would do, subagents for small work, reading generated output instead of the generator, full check where `--fast --changed` was enough.
-8. **Model/effort**: compare the `Models:` line with `guide/model-choice.md`; only suggest what the guide already allows.
+8. **Model/effort**: compare the `Models:` line with `guide/model-choice.md`; only suggest what the guide already allows. `token_audit.py history` shows the effort and thinking tokens of each chat.
 9. **Auto-compact window** (`token_audit.py window`): per model, peak context percentiles vs the `autoCompactWindow` in settings (per-model entries in `~/.claude/settings.json` `modelSettings`, top-level key, or the ~400k auto default). Report the numbers and the script's verdict (it replays the sessions with smaller windows and prints net USD); say the trade-off (a lower window cuts cache reads, but compacting mid-feature loses exact file contents). The saving is a best case (files read again are not counted): label it. Apply only if the user picks it, by editing that model's `autoCompactWindow` (or `/autocompact <n>`); never edit settings unasked.
 10. **Skills**: count real use (`grep -oh '<command-name>/[a-z-]*' ~/.claude/projects/<slug>/*.jsonl | sort | uniq -c | sort -rn`, and the `"name":"Skill"` calls). Add a skill only for a repeated sequence whose body would exceed ~500 tokens and run in several sessions; remove or shorten one with no use in ~20 transcripts (rare audits excepted) or a description over ~80 tokens.
 
@@ -35,7 +35,7 @@ The Token part of the report also has:
      - One-offs (moving a finished plan, a one-time rewrite): input only, unless the text is re-read each session.
    - **Price with the script, not by hand**: one call with one `--saved` entry per column, e.g. `python3 tools/token_audit.py cost --saved rec-session:cached=2.4M,input=60k,output=0 rec-week:... all-session:... all-week:...` (`k` / `M` suffixes; rows print tokens and USD per family plus the total).
    - **Print two tables, Recommended and All items**: rows Cached input, Input, Output, **Total**; for each of 1 session and 1 week (the `Cadence:` line turns session into week, as in item 1) the columns `tokens saved | $ saved`; the Total row's dollars are the **total cost saved**. Under them: the effective rates used, the price date, and the saving as a % of an average session's cost (the script's "$X in all" per session).
-   - Label it an estimate (`~` on rough token counts); say so if the script lists a model as NOT PRICED or the price date is over 90 days old (refresh `tools/token_prices.json` from the current pricing page before quoting dollars).
+   - Label it an estimate (`~` on rough token counts); say so if the script lists a model as NOT PRICED says `DRIFT` in its check against Claude Code's own cost record, or the price date is over 90 days old (refresh `tools/token_prices.json` from the current pricing page before quoting dollars).
 
 ## Apply
 
