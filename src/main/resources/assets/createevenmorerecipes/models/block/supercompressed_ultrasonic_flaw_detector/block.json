@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "casing": "createevenmorerecipes:block/compressed_ultrasonic_flaw_detector/casing",
-    "panel": "createevenmorerecipes:block/compressed_ultrasonic_flaw_detector/panel",
+    "casing": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_ultrasonic_flaw_detector_casing",
+    "panel": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_ultrasonic_flaw_detector_panel",
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top",
-    "particle": "createevenmorerecipes:block/compressed_ultrasonic_flaw_detector/casing"
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_ultrasonic_flaw_detector_casing"
   },
   "elements": [
     {

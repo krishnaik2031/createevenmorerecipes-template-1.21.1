@@ -4,7 +4,7 @@
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top",
     "blade": "createevenmorerecipes:block/supercompressed/titanium/fluid_expansion_uses_blade_solvent",
-    "particle": "createevenmorerecipes:block/fluid_expansion/uses/comp_extractor_side"
+    "particle": "createevenmorerecipes:block/supercompressed/titanium/framed_fluid_expansion_uses_comp_extractor_side"
   },
   "elements": [
     {

@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "vessel": "createevenmorerecipes:block/compressed_fluids/compressed_chemical_reactor/vessel_reactor_vessel",
-    "band": "createevenmorerecipes:block/compressed_fluids/compressed_chemical_reactor/band_reactor_band",
-    "top": "createevenmorerecipes:block/compressed_fluids/compressed_chemical_reactor/top_reactor_top",
-    "particle": "createevenmorerecipes:block/compressed_fluids/compressed_chemical_reactor/band_reactor_band"
+    "vessel": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_chemical_reactor_vessel_reactor_vessel",
+    "band": "createevenmorerecipes:block/blazesteel_sheet_block",
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_chemical_reactor_top_reactor_top",
+    "particle": "createevenmorerecipes:block/blazesteel_sheet_block"
   },
   "elements": [
     {

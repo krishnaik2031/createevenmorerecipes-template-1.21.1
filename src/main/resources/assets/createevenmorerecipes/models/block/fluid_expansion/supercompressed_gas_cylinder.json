@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "body": "createevenmorerecipes:block/fluid_expansion/compressed_cylinder_body",
-    "cap": "createevenmorerecipes:block/fluid_expansion/cylinder_cap",
-    "particle": "createevenmorerecipes:block/fluid_expansion/cylinder_cap"
+    "body": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluid_expansion_compressed_cylinder_body",
+    "cap": "createevenmorerecipes:block/blazesteel_sheet_block",
+    "particle": "createevenmorerecipes:block/blazesteel_sheet_block"
   },
   "elements": [
     {
