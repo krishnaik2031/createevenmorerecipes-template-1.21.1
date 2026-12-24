@@ -12,4 +12,6 @@ package com.more_recipes.even_more_recipes.awayfactory;
 public record LedgerTier(String id, double speed, int maxTicks, int maxEdge, int maxDocks) {
 
     public static final LedgerTier BRASS = new LedgerTier("factory_ledger", 0.5, 2 * 72000, 32, 8);
+    public static final LedgerTier STEEL = new LedgerTier("steel_factory_ledger", 0.6, 4 * 72000, 48, 12);
+    public static final LedgerTier TITANIUM = new LedgerTier("titanium_factory_ledger", 0.75, 8 * 72000, 64, 16);
 }

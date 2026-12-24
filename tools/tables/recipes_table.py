@@ -41,6 +41,18 @@ RECIPES = [
         "E": "create:electron_tube", "S": "#c:plates/brass", "H": "minecraft:hopper"}), "2x factory_input_dock"),
     ("shaped", "factory_output_dock", (["SHS", " E "], {
         "E": "create:electron_tube", "S": "#c:plates/brass", "H": "minecraft:hopper"}), "2x factory_output_dock"),
+    ("shaped", "steel_factory_ledger", (["SPS", "TLT", "SCS"], {
+        "P": "create:precision_mechanism", "T": "thermal_mechanism", "S": "#gated/plates/steel", "C": "steel_casing",
+        "L": "factory_ledger"}), "steel_factory_ledger"),
+    ("shaped", "titanium_factory_ledger", (["SPS", "TLT", "SCS"], {
+        "P": "create:precision_mechanism", "T": "thermal_mechanism", "S": "#gated/plates/titanium", "C": "titanium_casing",
+        "L": "steel_factory_ledger"}), "titanium_factory_ledger"),
+    ("shaped", "factory_fluid_input_dock", ([" E ", "SHS"], {
+        "E": "create:electron_tube", "S": "#c:plates/brass", "H": "create:fluid_pipe"}), "2x factory_fluid_input_dock"),
+    ("shaped", "factory_fluid_output_dock", (["SHS", " E "], {
+        "E": "create:electron_tube", "S": "#c:plates/brass", "H": "create:fluid_pipe"}), "2x factory_fluid_output_dock"),
+    ("shaped", "factory_harvest_dock", (["SHS", " E "], {
+        "E": "create:electron_tube", "S": "#c:plates/brass", "H": "minecraft:composter"}), "2x factory_harvest_dock"),
     ("shaped", "factory_survey_tool", ([" GE", " SG", "S  "], {
         "E": "create:electron_tube", "G": "#c:plates/brass", "S": "minecraft:stick"}), "factory_survey_tool"),
 ]

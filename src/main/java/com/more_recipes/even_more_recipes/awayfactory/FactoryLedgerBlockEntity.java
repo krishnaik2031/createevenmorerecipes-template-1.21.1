@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.awayfactory;
 
+import net.minecraft.world.level.material.Fluid;
+import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -48,7 +50,7 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
 
     /** Why the Ledger does not measure or pay; NONE when all is well. */
     public enum Problem {
-        NONE, NO_OWNER, MOVING, NO_AREA, NO_DOCKS, DOCK_LOST, NO_STORAGE, OUTSIDE, SHARED, OVERLAP, NO_MACHINES, NOT_LOADED,
+        NONE, NO_FUEL, NO_OWNER, MOVING, NO_AREA, NO_DOCKS, DOCK_LOST, NO_STORAGE, OUTSIDE, SHARED, OVERLAP, NO_MACHINES, NOT_LOADED,
         MACHINES_CHANGED, NO_INPUT, NO_OUTPUT, IRREGULAR, NO_RECIPE, OUT_OF_INPUT, OUTPUT_FULL;
 
         MutableComponent text() {
@@ -143,7 +145,7 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
             return AwayFactory.text("tool.dock_taken");
         if (docks.size() >= tier().maxDocks())
             return AwayFactory.text("tool.docks_full", tier().maxDocks());
-        if (dock.storage() == null)
+        if (!dock.hasStorage())
             return Problem.NO_STORAGE.text();
         if (DockStorage.otherDock(level, DockStorage.blocks(level, dock.storagePos()), dock.getBlockPos()) != null)
             return Problem.SHARED.text();
@@ -206,12 +208,13 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
             return Problem.NOT_LOADED;
         boolean in = false;
         boolean out = false;
+        boolean harvest = false;
         for (BlockPos pos : docks) {
             if (!area.isInside(pos))
                 return Problem.OUTSIDE;
             if (!(server.getBlockEntity(pos) instanceof FactoryDockBlockEntity dock) || !id.equals(dock.ledgerId()))
                 return Problem.DOCK_LOST;
-            if (dock.storage() == null)
+            if (!dock.hasStorage())
                 return Problem.NO_STORAGE;
             Set<BlockPos> storage = DockStorage.blocks(server, dock.storagePos());
             for (BlockPos block : storage)
@@ -220,9 +223,10 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
             if (DockStorage.otherDock(server, storage, pos) != null)
                 return Problem.SHARED;
             in |= dock.isInput();
-            out |= !dock.isInput();
+            out |= !dock.isInput() && dock.kind() != FactoryDockBlock.Kind.HARVEST;
+            harvest |= dock.kind() == FactoryDockBlock.Kind.HARVEST;
         }
-        if (!in || !out)
+        if (!harvest && (!in || !out))
             return Problem.NO_DOCKS;
         Map.Entry<UUID, AwayClock.Factory> other = clock().overlapping(id, server.dimension(), area);
         if (other != null && !ledgerStands(other.getValue().ledger, other.getKey())) {
@@ -291,12 +295,10 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
             return;
         }
         for (FactoryDockBlockEntity dock : loadedDocks()) {
-            IItemHandler storage = dock.storage();
-            if (storage == null) {
+            if (!dock.sample(running)) {
                 stopMeasuring(Problem.NO_STORAGE);
                 return;
             }
-            dock.sample(storage, running);
         }
         if (windowTicks % 100 == 0)
             sendData();
@@ -323,13 +325,18 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
     }
 
     private Problem judge(ServerLevel server, FactoryMachines.Scan scan, Measurement m) {
-        if (m.outputs.isEmpty())
+        if (m.outputs.isEmpty() && m.harvest.isEmpty())
             return Problem.NO_OUTPUT;
-        if (m.inputs.isEmpty())
+        if (m.outputs.isEmpty())
+            return m.steadiness() == 0 ? Problem.IRREGULAR : Problem.NONE;
+        if (m.inputs.isEmpty() && m.harvest.isEmpty())
             return Problem.NO_INPUT;
         if (m.steadiness() == 0)
             return Problem.IRREGULAR;
-        return RecipeSolver.solve(server, scan, m).paid().isEmpty() ? Problem.NO_RECIPE : Problem.NONE;
+        RecipeSolver.Plan plan = RecipeSolver.solve(server, scan, m);
+        if (plan.noFuel())
+            return Problem.NO_FUEL;
+        return plan.paid().isEmpty() && m.harvest.isEmpty() ? Problem.NO_RECIPE : Problem.NONE;
     }
 
     private void stopMeasuring(Problem why) {
@@ -382,7 +389,8 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
         int ticks = (int) Math.min(away, tier().maxTicks());
         // stamped before anything moves: an error in between costs the player this trip, never pays it twice
         stamp(clock().away(id));
-        Payout.Result result = Payout.pay(loadedDocks(), measured, RecipeSolver.solve(server, scan, measured), ticks * tier().speed());
+        Payout.Result result = Payout.pay(loadedDocks(), measured, RecipeSolver.solve(server, scan, measured), ticks * tier().speed(),
+            ticks, clock());
         problem = result.stop();
         lastItems = result.items();
         lastTicks = ticks;
@@ -457,13 +465,21 @@ public class FactoryLedgerBlockEntity extends SmartBlockEntity implements IHaveG
         addRates(found, m.inputs, perHour);
         found.add(AwayFactory.text("goggles.makes").withStyle(ChatFormatting.GRAY));
         addRates(found, m.outputTotals(), perHour);
+        Map<Object, Long> harvested = new HashMap<>();
+        m.harvest.values().forEach(dock -> dock.forEach((item, count) -> harvested.merge(item, count, Long::sum)));
+        if (!harvested.isEmpty()) {
+            found.add(AwayFactory.text("goggles.harvest", Payout.HARVEST_PER_HOUR).withStyle(ChatFormatting.GRAY));
+            addRates(found, harvested, perHour);
+        }
         return found;
     }
 
-    private static void addRates(List<Component> found, Map<Item, Long> items, double perHour) {
-        items.entrySet().stream().sorted(Map.Entry.<Item, Long>comparingByValue().reversed()).limit(LINES)
-            .forEach(e -> found.add(Component.literal(" ").append(AwayFactory.text("goggles.rate",
-                (long) (e.getValue() * perHour), e.getKey().getDescription()).withStyle(ChatFormatting.AQUA))));
+    private static void addRates(List<Component> found, Map<Object, Long> items, double perHour) {
+        items.entrySet().stream().sorted(Map.Entry.<Object, Long>comparingByValue().reversed()).limit(LINES)
+            .forEach(e -> found.add(Component.literal(" ").append((e.getKey() instanceof Item item
+                ? AwayFactory.text("goggles.rate", (long) (e.getValue() * perHour), item.getDescription())
+                : AwayFactory.text("goggles.fluid_rate", (long) (e.getValue() * perHour),
+                    ((Fluid) e.getKey()).getFluidType().getDescription())).withStyle(ChatFormatting.AQUA))));
     }
 
     @Override

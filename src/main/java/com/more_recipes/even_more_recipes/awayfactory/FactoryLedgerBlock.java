@@ -56,6 +56,6 @@ public class FactoryLedgerBlock extends HorizontalFacingBlock implements IBE<Fac
 
     @Override
     public BlockEntityType<? extends FactoryLedgerBlockEntity> getBlockEntityType() {
-        return AwayFactory.LEDGER.type();
+        return AwayFactory.ledgerType(tier);
     }
 }
