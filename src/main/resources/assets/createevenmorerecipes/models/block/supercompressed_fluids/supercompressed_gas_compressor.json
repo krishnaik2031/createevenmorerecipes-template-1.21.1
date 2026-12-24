@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "body": "createevenmorerecipes:block/compressed_fluids/compressed_gas_compressor/body_compressor_body",
-    "top": "createevenmorerecipes:block/compressed_fluids/compressed_gas_compressor/top_compressor_top",
-    "particle": "createevenmorerecipes:block/compressed_fluids/compressed_gas_compressor/body_compressor_body"
+    "body": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_gas_compressor_body_compressor_body",
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_gas_compressor_top_compressor_top",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_fluids_compressed_gas_compressor_body_compressor_body"
   },
   "elements": [
     {

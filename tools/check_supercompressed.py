@@ -15,10 +15,13 @@ Errors:
                   the line's metal (Bronze-graded -> Titanium, Steel-graded -> Blazesteel, Cast Iron-graded -> Fortified Steel) and the mechanism(s) of the
                   Compressed machine's own recipe (so the Thermal gate is kept)
   super-asset     a Supercompressed block without a loot table, item model or lang name (controllers excepted)
+  super-look      a Supercompressed block whose models use exactly the textures of its Compressed version, so nobody can tell
+                  them apart (gen_supercompressed.py frames or swaps them: looks_the_same, SHEET_SWAP)
 Tiered fluid blocks (pipes, tanks, valves, pumps, steam engines of every metal) are no candidates: they have their own tier
 sets and no Supercompressed version.
 """
 
+import json
 import re
 import sys
 
@@ -91,6 +94,20 @@ def result_id(data):
     if isinstance(r, dict):
         return r.get("id") or r.get("item")
     return None
+
+
+def block_textures(path):
+    """Every texture the models of a blockstate file use, parents of our own included."""
+    textures, seen, todo = set(), set(), [path]
+    while todo:
+        text = todo.pop().read_text(encoding="utf-8")
+        textures.update(v for v in (json.loads(text).get("textures") or {}).values() if isinstance(v, str) and v[0] != "#")
+        for ref in re.findall(r'"(?:model|parent)":\s*"%s:([^"]+)"' % MOD, text):
+            model = ASSETS / "models" / (ref + ".json")
+            if ref not in seen and model.exists():
+                seen.add(ref)
+                todo.append(model)
+    return textures
 
 
 def run(ctx):
@@ -179,6 +196,9 @@ def run(ctx):
             ctx.error("super-asset", "%s has no item model" % state)
         if "block.%s.%s" % (MOD, state) not in lang:
             ctx.error("super-asset", "%s has no lang name" % state)
+        twin = ASSETS / "blockstates" / (state[len("super"):] + ".json")
+        if twin.exists() and block_textures(ASSETS / "blockstates" / (state + ".json")) == block_textures(twin):
+            ctx.error("super-look", "%s has the same textures as %s" % (state, twin.stem), file="tools/supercompressed/gen_supercompressed.py")
 
 
 if __name__ == "__main__":

@@ -2,11 +2,11 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "casing": "createevenmorerecipes:block/compressed_crystal_growth_chamber/casing",
+    "casing": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_crystal_growth_chamber_casing",
     "glass": "minecraft:block/glass",
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top",
-    "particle": "createevenmorerecipes:block/compressed_crystal_growth_chamber/casing"
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_crystal_growth_chamber_casing"
   },
   "elements": [
     {

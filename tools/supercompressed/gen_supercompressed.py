@@ -416,6 +416,19 @@ FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controll
 NO_FRAME = ("glass", "quicksilver", "coil")
 
 
+# Textures that become the line's sheet block on the Supercompressed machine. First the machines whose art is vanilla or Create's.
+SHEET_SWAP = {
+    "compressed_horse_gin": ("create:block/andesite_casing",),
+    "compressed_irrigation_sprinkler": ("create:block/copper_casing", "minecraft:block/copper_block"),
+    "compressed_copper_kettle": ("create:block/copper_casing",),
+    # their shapes hide most of a frame, so a part of them turns into the metal
+    "compressed_injection_molder": (MOD + ":block/steel_sheet_block",),
+    "compressed_solvent_extractor": (MOD + ":block/fluid_expansion/uses/comp_top",),
+    "compressed_gas_cylinder": (MOD + ":block/fluid_expansion/cylinder_cap",),
+    "compressed_chemical_reactor": (MOD + ":block/compressed_fluids/compressed_chemical_reactor/band_reactor_band",),
+}
+
+
 def frame(img, ramp):
     """A 1-pixel bevelled frame: light metal on the top and left edge, dark on the bottom and right (first frame of an animation)."""
     img = img.convert("RGBA")
@@ -439,6 +452,8 @@ def frame(img, ramp):
 TEX_PREFIX = MOD + ":block/"
 written_textures = {}
 written_models = set()
+force_frame = False  # the machine being written would look like its Compressed twin: frame its own textures (looks_the_same)
+swap = ()  # the SHEET_SWAP textures of the machine being written
 
 
 def texture_for(rest, line):
@@ -447,13 +462,16 @@ def texture_for(rest, line):
     if not src.exists():
         return None
     out_rel = "supercompressed/%s/%s" % (line, rest.replace("/", "_"))
-    key = (rest, line)
+    forced = force_frame and any(seg.startswith(("compressed_", "comp_")) for seg in rest.split("/"))
+    if forced:  # its own file: the plain copy of a shared texture may belong to a machine that needs no frame
+        out_rel = "supercompressed/%s/framed_%s" % (line, rest.replace("/", "_"))
+    key = (rest, line, forced)
     if key not in written_textures:
         original = Image.open(src).convert("RGBA")
         changed = recolour(original, LINES[line]["ramp"], not rest.startswith(FRAME_ONLY))
         # The Cast Iron-graded machines' textures are flat greys with no copper-red metal to recolour: their own square textures
         # (a `compressed_*` file or folder) get the frame instead, which is then the visual tell of a Fortified Steel machine
-        framed = rest.startswith(FRAMED) or (line == "fortified_steel" and any(seg.startswith("compressed_") for seg in rest.split("/"))
+        framed = forced or rest.startswith(FRAMED) or (line == "fortified_steel" and any(seg.startswith("compressed_") for seg in rest.split("/"))
                                              and not any(w in rest for w in NO_FRAME))
         if framed and original.height == original.width:
             changed = frame(changed, LINES[line]["ramp"])
@@ -474,6 +492,24 @@ def rename_path(path):
     return "/".join(("super" + seg) if seg.startswith("compressed_") else seg for seg in path.split("/"))
 
 
+def inherited_textures(model):
+    """The textures a model gets from its own mod's parents (the nearest parent wins)."""
+    out = {}
+    while str(model.get("parent", "")).startswith(MOD + ":"):
+        model = load(ASSETS / "models" / (model["parent"].split(":", 1)[1] + ".json"))
+        out = {**model.get("textures", {}), **out}
+    return out
+
+
+def converted_model(path, line):
+    """The Supercompressed copy of a model file; SHEET_SWAP textures it only inherits are written into it."""
+    model = load(path)
+    textures = {k: v for k, v in inherited_textures(model).items() if v in swap}
+    if textures:
+        model["textures"] = {**textures, **model.get("textures", {})}
+    return convert(model, line)
+
+
 def model_ref(ref, line):
     """A model reference: our own models whose path has a compressed_ segment are copied under the renamed path (and
     converted in turn); everything else (vanilla, other mods, shared models) stays."""
@@ -489,7 +525,7 @@ def model_ref(ref, line):
     if (folder, path) not in written_models:
         written_models.add((folder, path))
         src = ASSETS / "models" / folder / (path + ".json")
-        write_json(ASSETS / "models" / folder / (renamed + ".json"), convert(load(src), line))
+        write_json(ASSETS / "models" / folder / (renamed + ".json"), converted_model(src, line))
     return "%s%s/%s" % (prefix, folder, renamed)
 
 
@@ -503,6 +539,8 @@ def convert(node, line, key=None):
     if isinstance(node, str):
         if key in ("model", "parent"):
             return model_ref(node, line)
+        if key == "textures_entry" and node in swap:
+            return "%s:block/%s_sheet_block" % (MOD, line)
         if key == "textures_entry" and node.startswith(TEX_PREFIX):
             tex = texture_for(node[len(TEX_PREFIX):], line)
             return TEX_PREFIX + tex if tex else node
@@ -513,20 +551,44 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def looks_the_same(src, line):
+    """Whether the recolour changes no texture of the block (its blockstate's models): then only a frame tells the two tiers apart."""
+    seen, todo = set(), [load(ASSETS / "blockstates" / (src + ".json"))]
+    while todo:
+        node = todo.pop()
+        for value in node.values() if isinstance(node, dict) else node:
+            if isinstance(value, (dict, list)):
+                todo.append(value)
+            elif isinstance(value, str) and value.startswith(TEX_PREFIX) and value not in seen:
+                seen.add(value)
+                rest = value[len(TEX_PREFIX):]
+                if texture_for(rest, line):
+                    return False
+                model = ASSETS / "models/block" / (rest + ".json")
+                if model.exists() and rename_path(rest) != rest:  # a shared model is not copied, so its textures stay
+                    todo.append(load(model))
+    return True
+
+
 def write_assets(machine):
+    global force_frame, swap
     src, new, line = machine["src"], sid(machine["src"]), machine["line"]
+    force_frame, swap = False, ()
+    force_frame, swap = looks_the_same(src, line), SHEET_SWAP.get(src, ())
     write_json(ASSETS / "blockstates" / (new + ".json"), convert(load(ASSETS / "blockstates" / (src + ".json")), line))
-    write_json(ASSETS / "models/item" / (new + ".json"), convert(load(ASSETS / "models/item" / (src + ".json")), line))
+    write_json(ASSETS / "models/item" / (new + ".json"), converted_model(ASSETS / "models/item" / (src + ".json"), line))
     # Whole directories and single files that Java refers to (partial models): copied even when no blockstate reaches them.
     for d in machine["dirs"]:
         for f in sorted((ASSETS / "models/block" / d).glob("*.json")):
-            write_json(ASSETS / "models/block" / sid(d) / f.name, convert(load(f), line))
+            write_json(ASSETS / "models/block" / sid(d) / f.name, converted_model(f, line))
     for f in machine["files"]:
         write_json(ASSETS / "models/block" / (sid(f) + ".json"),
-                   convert(load(ASSETS / "models/block" / (f + ".json")), line))
+                   converted_model(ASSETS / "models/block" / (f + ".json"), line))
 
 
 def write_controller(c):
+    global force_frame, swap
+    force_frame, swap = False, ()
     write_json(ASSETS / "blockstates" / (sid(c["src"]) + ".json"),
                convert(load(ASSETS / "blockstates" / (c["src"] + ".json")), "titanium"))
 

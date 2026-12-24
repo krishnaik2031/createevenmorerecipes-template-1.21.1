@@ -1,9 +1,9 @@
 {
   "textures": {
-    "side": "createevenmorerecipes:block/millworks/compressed_water_tower_side",
-    "top": "createevenmorerecipes:block/millworks/compressed_water_tower_top",
-    "leg": "createevenmorerecipes:block/millworks/compressed_water_tower_leg",
-    "particle": "createevenmorerecipes:block/millworks/compressed_water_tower_side"
+    "side": "createevenmorerecipes:block/supercompressed/blazesteel/framed_millworks_compressed_water_tower_side",
+    "top": "createevenmorerecipes:block/supercompressed/blazesteel/framed_millworks_compressed_water_tower_top",
+    "leg": "createevenmorerecipes:block/supercompressed/blazesteel/framed_millworks_compressed_water_tower_leg",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_millworks_compressed_water_tower_side"
   },
   "elements": [
     {

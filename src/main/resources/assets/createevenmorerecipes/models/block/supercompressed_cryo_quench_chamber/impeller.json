@@ -4,7 +4,7 @@
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top",
     "blade": "createevenmorerecipes:block/fluid_expansion/uses/blade_cryo",
-    "particle": "createevenmorerecipes:block/fluid_expansion/uses/comp_cryo_quench_side"
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_fluid_expansion_uses_comp_cryo_quench_side"
   },
   "elements": [
     {
