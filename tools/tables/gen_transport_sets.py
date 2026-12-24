@@ -16,6 +16,7 @@ STATS = ("chuteMotion", "chuteExtract", "funnelCooldown", "funnelAmount", "tunne
 FLOATS = {"chuteMotion", "beltSpeed", "depotSpeed"}
 PARTS = ("chute", "filtered_chute", "funnel", "belt_funnel", "tunnel", "vault", "depot", "belt_connector")
 BLOCKS = PARTS[:-1]
+FILES = "|".join([*PARTS, "andesite_casing", "filtered_funnel"])  # names after "<id>_" of the files gen_transport.py writes
 
 
 def name_of(s):
@@ -89,7 +90,7 @@ def main():
             getattr(old, make)()
     for s in SETS:
         owned.new(s["id"], s, "block.%s.%s_vault" % (g.MOD, s["id"]))
-        owned.file(*files_named(r"%s_(?:%s)(?:_.*)?" % (s["id"], "|".join(PARTS))))
+        owned.file(*files_named(r"%s_(?:%s)(?:_.*)?" % (s["id"], FILES)))
         for part in BLOCKS:
             owned.tag("minecraft:block/mineable/pickaxe", "%s_%s" % (s["id"], part))
             owned.tag("minecraft:block/needs_iron_tool", "%s_%s" % (s["id"], part))
