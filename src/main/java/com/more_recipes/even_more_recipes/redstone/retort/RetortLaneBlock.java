@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.redstone.retort;
 
 import java.util.function.Supplier;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.more_recipes.even_more_recipes.parallel.LaneBasins;
 import com.more_recipes.even_more_recipes.parallel.routing.RoutedMachines;
 
@@ -78,12 +79,12 @@ public class RetortLaneBlock extends CinnabarRetortBlock {
 
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state;
+        return Rotations.lane(super.rotate(state, rotation), ROW, POSITIVE, rotation);
     }
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state;
+        return Rotations.lane(super.mirror(state, mirror), state.getValue(ROW), POSITIVE, mirror);
     }
 
     /** Routed tiers: this lane's route screen. */

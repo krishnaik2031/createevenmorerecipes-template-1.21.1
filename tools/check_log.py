@@ -35,7 +35,7 @@ NAME = "check_log"
 PREFIXES = ("log-",)  # finding ids this check emits (stale-allowlist detection)
 BAD = re.compile(r"/ERROR\]|InvalidInjection|MixinApplyError|Mixin apply failed|Missing textures in model|Unable to|"
                  r"Failed to (?:load|parse)|Parsing error loading recipe|Couldn't parse|Unbound values in registry|"
-                 r"Exception loading blockstate definition")
+                 r"Exception loading blockstate definition|Could not decode GlobalLootModifier")
 EXPECTED = re.compile(
     r"minecraft:placeable|smoketest/\]|LogTestReporter"  # TaCZ's tag error, harmless; game test failures (check_boot reports them)
     r"|Failed to load properties from file: server\.properties"  # the first server run in a new clone: it then writes the file
@@ -86,7 +86,8 @@ def grep_log(argv=None):
         print("[%d more: raise -m or narrow the regex]" % (len(hits) - limit))
 
 
-def run(ctx):
+def run(ctx, all_common=False):
+    """all_common: the run loaded every class (everyCommonMixinApplies), so each common mixin must have been applied."""
     argv = sys.argv[1:]
     latest = Path(argv[argv.index("--log") + 1]) if "--log" in argv else ROOT / "run/logs/latest.log"
     if not latest.is_absolute():
@@ -115,6 +116,13 @@ def run(ctx):
     elif len(applied) < listed:
         ctx.warn("log-mixin", "%d of %d listed mixins applied (the rest target classes this run never loaded; a mixin that "
                  "should have loaded would show as InvalidInjection above)" % (len(applied), listed), file=source)
+
+    if applied and all_common:
+        names = {a.rsplit(".mixin.", 1)[-1] for a in applied}
+        for name in cfg.get("mixins", []):
+            if name not in names:
+                ctx.error("log-mixin", "common mixin %s was never applied, although the smoke tests loaded every target" % name,
+                          file=source, key=name)
 
     newest = max((p.stat().st_mtime for sub in ("src",) for p in (ROOT / sub).rglob("*")
                   if p.is_file() and "__pycache__" not in p.parts), default=0)

@@ -8,10 +8,16 @@
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
 | Plain item or part | One line in `ITEMS` in `tools/tables/items_table.py`, run `tools/tables/gen_items.py` |
 | Processing machine with its own recipe type, plus its Compressed and Supercompressed versions, JEI and Ponder | One entry in `MACHINES` in `tools/tables/machines_table.py`, run `tools/tables/gen_machines.py` |
-| The same with a model or art of its own | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
+| The same with a model or art of its own | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from one `g.machine(...)` call in a `genlib` generator |
 | Ponder scene of an existing single-block Workshop machine | One entry in `SCENES` in `tools/tables/ponder_table.py`, run `tools/tables/gen_machine_ponder.py` |
 | Grand Multiblock | One entry in `NEW_MULTIBLOCKS` in `tools/multiblocks/multiblocks_table.py`, run `tools/multiblocks/gen_multiblocks.py` |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
+| Any other block with a block entity | One `BlockKit.block(...).entity(...)` chain (`util/BlockKit`): stress, item / fluid access and creative tab included |
+| Block whose front faces the player | Extend `util/HorizontalFacingBlock` (combines with `IBE`) |
+| Facing pillar, row or custom-shape decor block | Look at `infrastructure/decor/classic/DecorShapes` and `fluids/plastics/ShapedDecorBlock` (one `VoxelShape`) first |
+| JEI info page | Lang key `createevenmorerecipes.info.item.<id>` only (`g.info(id, text)`); Compressed versions share it |
+| Food class with its own behaviour | `util/FoodSet`; Encased Fan processing type: `util/FanProcessingKit` |
+| The import block of any new class | Leave it out, run `python3 tools/fix_imports.py` |
 | Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
 | Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
 
@@ -295,6 +301,10 @@ public static final DeferredItem<BlockItem> COLORFUL_BLOCK_ITEM = ITEMS.register
 | `.requiresCorrectToolForDrops()` | Only drops with the right tool (needs Step 7) |
 | `.lightLevel(state -> 15)` | Makes the block glow (0–15) |
 | `.noCollission()` | Walk through it (spelled with two s's in Minecraft's code) |
+
+**A block with a `facing` or `axis` needs `rotate` and `mirror`**, or it faces the wrong way in a rotated schematic. Vanilla's
+`HorizontalDirectionalBlock` has them; `DirectionalBlock` and plain `Block` do not. Use `util/Rotations` (`facing`, `axis`, `lane`,
+`connections`); a smoke test checks it.
 
 > Shortcut: `BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)` copies all of a
 > vanilla block's properties. Works with Create blocks too, e.g. `AllBlocks.BRASS_CASING.get()`.

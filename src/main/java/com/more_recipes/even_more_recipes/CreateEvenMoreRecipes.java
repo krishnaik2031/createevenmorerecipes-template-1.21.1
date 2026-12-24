@@ -12,6 +12,7 @@ import com.more_recipes.even_more_recipes.fabrication.Fabrication;
 import com.more_recipes.even_more_recipes.hardware.Hardware;
 import com.more_recipes.even_more_recipes.lubrication.Lubrication;
 import com.more_recipes.even_more_recipes.industry.Industry;
+import com.more_recipes.even_more_recipes.util.BlockKit;
 import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
@@ -814,6 +815,7 @@ public class CreateEvenMoreRecipes {
 
         // Hook our blocks into the Create systems Create's own blocks join through Registrate (which we don't use).
         event.enqueueWork(() -> {
+            BlockKit.commonSetup();
             ParallelMachines.commonSetup();
             // Tiered fluid blocks: contraption storage, Display Links, stress values, encasing.
             for (FluidSet set : FluidSet.all())
@@ -941,6 +943,7 @@ public class CreateEvenMoreRecipes {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        BlockKit.registerCapabilities(event);
         for (FluidSet set : FluidSet.all())
             set.registerCapabilities(event);
         com.more_recipes.even_more_recipes.trolley.Trolleys.registerCapabilities(event);
@@ -1199,6 +1202,7 @@ public class CreateEvenMoreRecipes {
             out.accept(CANDIED_MELON);
             out.accept(SWEET_COCOA);
             com.more_recipes.even_more_recipes.workshop.machine.kit.MachineKit.tabItems().forEach(out); // every MachineKit machine
+            BlockKit.tabItems().forEach(out); // every BlockKit block
         }
     }
     

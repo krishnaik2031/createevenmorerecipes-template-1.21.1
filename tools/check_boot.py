@@ -32,12 +32,24 @@ import time
 from _check_common import ROOT, cli, rel
 
 NAME = "check_boot"
+OPTIONS = {"--boot-only": 0, "--sable": 0, "--offline": 0, "--timeout": 1, "--no-log": 0, "--no-warn": 0, "--grep": 1, "-m": 1,
+           "-C": 1, "--log": 1, "--only": 1, "--changed": 0, "--allow-report": 0}  # option: how many values follow it
 PREFIXES = ("boot-", "log-")  # finding ids this check emits (stale-allowlist detection)
 TEST_LINE = re.compile(r"smoketest/\]: \[(\w+)\] (.*)")
 
 
 def _arg(argv, flag, default):
     return argv[argv.index(flag) + 1] if flag in argv else default
+
+
+def bad_option(argv):
+    """The first argument this script does not know (a typo such as --sabel must not run a different test), or None."""
+    i = 0
+    while i < len(argv):
+        if argv[i] not in OPTIONS:
+            return argv[i]
+        i += 1 + OPTIONS[argv[i]]
+    return None
 
 
 def run(ctx):
@@ -123,10 +135,17 @@ def run(ctx):
 
     if "--no-log" not in argv and not timed_out:
         import check_log
-        check_log.run(ctx)
+        check_log.run(ctx, all_common=not boot_only)
 
 
 if __name__ == "__main__":
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        sys.exit(0)
+    unknown = bad_option(sys.argv[1:])
+    if unknown:
+        print("unknown option %s (known: %s)" % (unknown, " ".join(OPTIONS)))
+        sys.exit(2)
     code = cli(NAME, run)
     if "--grep" in sys.argv:
         import check_log

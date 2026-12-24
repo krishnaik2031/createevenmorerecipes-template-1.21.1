@@ -42,6 +42,6 @@ public class HorizontalFacingBlock extends Block {
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        return Rotations.facing(state, FACING, mirror); // not through rotate(): a subclass may turn more there
     }
 }

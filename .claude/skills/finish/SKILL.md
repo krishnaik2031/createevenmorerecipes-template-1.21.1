@@ -25,6 +25,16 @@ Local only: the last section (`main checkout`) is the main checkout's state: if 
 - **Cloud:** commit what you have, then `tools/cloud_finish.sh --sync` (fetches the full history, merges `origin/main`, settles conflicts about the version number, and merges `en_us.json` and the tag files by key). **Local:** `git merge main` in the worktree. Resolve conflicts yourself, here on the branch (ask the user only if you have no idea how); regenerate generated files instead of hand-merging them (`en_us.json` still in conflict means both sides changed the same key: take main's, then rerun the system's lang generators). If anything non-trivial merged, the checks in step 4 must run again.
 - **Version:** cloud: never touch `mod_version`; `tools/cloud_finish.sh` gives the next free number when it publishes, and the check stamp ignores that value. For a new minor or major version (or a number passed as the argument) commit it yourself: a number above `main`'s is kept. **Local:** set it to the next patch above the larger of `main`'s and the branch's, after the merge, committed with the work (`chore: bump to X (Y took ...)` when the planned number was taken).
 
+## Cloud: steps 2, 4 and 5A in one call
+
+Do step 3 first, and `check_client.py` when step 4 asks for it. Then `python3 tools/token_audit.py record`, commit everything, write the PR text (5A) and run this **with `run_in_background` and `timeout: 7200000`**:
+
+```bash
+tools/finish_all.sh "<system>: <features>" <body file>
+```
+
+It syncs with `main`, builds the jar, runs the full `check_all` and the boot test, and hands over to `tools/cloud_finish.sh`. Mixins touched: put `--sable` before the title. When it stops, fix the cause it prints (exit codes: 5A; `1` = build or checks failed), commit, run it again; the single steps are below. Local: follow the steps below.
+
 ## 3. Record (before the checks)
 
 The check pass is stamped for the exact tree, so an edit after it means a second full run: write these first.
@@ -53,13 +63,13 @@ python3 tools/token_audit.py record; python3 tools/build_quiet.py build; python3
 
 ### 5A. Cloud: push, open the PR and merge it
 
-The stamp of step 4 is for exact code, so commit everything (guide and plan too) and make sure the full check ran on that code. Write the PR text to a file in the scratchpad (what changed, checks with results, what was NOT verified, then the attribution lines from the system reminder), and run this **with `run_in_background` and `timeout: 7200000`** (CI takes 2-5 minutes, and each time another session merges first the script merges `main`, reruns the full check and waits for CI again, by itself; you are called back when it ends):
+The stamp of step 4 is for exact code, so commit everything (guide and plan too) and make sure the full check ran on that code. Write the PR text to a file in the scratchpad (what changed, checks with results, what was NOT verified, then the attribution lines from the system reminder), and run this **with `run_in_background` and `timeout: 7200000`** (CI takes 2-5 minutes, sessions that finish together wait in a line, about 5-8 minutes for each one ahead, and the script merges a moved `main` and reruns the full check by itself; you are called back when it ends):
 
 ```bash
 tools/cloud_finish.sh "<system>: <features>" <body file>
 ```
 
-It refuses dirty or unchecked code, commits the next free version number, pushes the branch, creates the PR (title + version) or updates the one that is open, waits until every CI check has passed, and merges it into `main`. Exit codes: `0` merged; `4` uncommitted changes or on `main`; `5` `main` kept moving for 90 minutes: run it again; `6` merging `main` hit a real conflict: resolve it on the branch, commit, full check, again; `8` no full `check_all` pass for this exact code, or the build or check failed after merging `main` (the output says which; fix the cause): run `python3 tools/precommit.py --check`, fix, again; `9` conflict markers; `10` the version could not be raised; `7` push or PR failed: report it, never force-push; `11` GitHub refused the merge: fix the cause it prints (a conflict: `--sync` and resolve it) and run the script again; `12` CI failed or did not finish: the PR stays open; read the failed job's log (`gh api repos/{owner}/{repo}/actions/jobs/<id>/logs`), fix the cause, full check, commit, run the script again. Never merge past a red check.
+It refuses dirty or unchecked code, commits the next free version number, pushes the branch, creates the PR (title + version) or updates the one that is open, waits for its turn, then until every CI check has passed, and merges it into `main`. Exit codes: `0` merged; `4` uncommitted changes or on `main`; `5` `main` kept moving for 90 minutes: run it again; `13` its turn did not come in 90 minutes: run it again later; `6` merging `main` hit a real conflict: resolve it on the branch, commit, full check, again; `8` no full `check_all` pass for this exact code, or the build or check failed after merging `main` (the output says which; fix the cause): run `python3 tools/precommit.py --check`, fix, again; `9` conflict markers; `10` the version could not be raised; `7` push or PR failed: report it, never force-push; `11` GitHub refused the merge: fix the cause it prints (a conflict: `--sync` and resolve it) and run the script again; `12` CI failed or did not finish: the PR stays open; read the failed job's log (`gh api repos/{owner}/{repo}/actions/jobs/<id>/logs`), fix the cause, full check, commit, run the script again. Never merge past a red check.
 
 Do not ask the user before merging. Say in the report that the PR was merged, with the version and the `PLAYTEST:` line the script printed.
 
