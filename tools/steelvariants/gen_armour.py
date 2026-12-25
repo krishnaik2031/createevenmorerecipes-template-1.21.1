@@ -29,7 +29,7 @@ def texture(name, draw):
     return "%s:%s%s" % (M, TEX, name)
 
 
-def plate(d):
+def armour_face(d):
     d.rectangle([0, 0, 15, 15], outline=DARK)
     d.rectangle([1, 1, 14, 14], outline=LIGHT)
     for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
@@ -37,7 +37,7 @@ def plate(d):
 
 
 def hazard(d):
-    plate(d)
+    armour_face(d)
     for i in range(-16, 16, 6):
         d.line([i, 9, i + 4, 5], fill=WARN, width=2)
 
@@ -61,8 +61,8 @@ def model(name, textures, elements):
 
 
 def assets():
-    door, warn = texture("bulkhead_door", plate), texture("bulkhead_door_hazard", hazard)
-    side, top = texture("catcher_side", plate), texture("catcher_top", cushion)
+    door, warn = texture("bulkhead_door", armour_face), texture("bulkhead_door_hazard", hazard)
+    side, top = texture("catcher_side", armour_face), texture("catcher_top", cushion)
     closed = model("bulkhead_door", {"particle": door, "a": door, "w": warn},
                    [box([0, 0, 6], [16, 6, 10], "a"), box([0, 6, 5.5], [16, 10, 10.5], "w"), box([0, 10, 6], [16, 16, 10], "a")])
     opened = model("bulkhead_door_open", {"particle": door, "w": warn}, [box([0, 14, 5.5], [16, 16, 10.5], "w")])
@@ -91,6 +91,11 @@ def data():
     g.tag("minecraft:block/needs_iron_tool", BLOCKS)
 
 
+def advancements():
+    return g.advancement("steel_variants/package_catcher", M + ":impact_package_catcher", "steel_variants/root", "Safe Landing",
+                  "Build an Impact Package Catcher", items=[M + ":impact_package_catcher"])
+
+
 def lang():
     entries = {"block.%s.bulkhead_door" % M: "Bulkhead Door", "block.%s.impact_package_catcher" % M: "Impact Package Catcher",
                "%s.device.part.caught" % M: "Caught"}
@@ -100,6 +105,7 @@ def lang():
     entries.update(g.tooltip("block.%s.impact_package_catcher" % M, "A cushion that catches flying _Packages_ into nine slots.",
                              ("When a package lands", "It is stored; _funnels_, _arms_ and hoppers take it out."),
                              ("When you fall on it", "No fall damage.")))
+    entries.update(advancements())
     g.lang(entries)
     g.info("bulkhead_door", "Bulkhead Doors facing the same way and touching open together when any of them gets a Redstone signal. "
                          "Explosions cannot break them.")

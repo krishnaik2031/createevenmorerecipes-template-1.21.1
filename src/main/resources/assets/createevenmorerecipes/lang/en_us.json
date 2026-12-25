@@ -26481,6 +26481,8 @@
   "createevenmorerecipes.info.machine.drop_press": "A heavy press that stamps Ballistic Plates and Blast Hinges. Kinetic (16 SU/RPM, shaft below). Recipes: 2 Armour Plate into Ballistic Plate; Armour Steel Ingot and 2 Armour Steel Bolts into Blast Hinge.",
   "advancements.createevenmorerecipes.steel_variants.drop_press.title": "Stamp of Approval",
   "advancements.createevenmorerecipes.steel_variants.drop_press.description": "Build a Drop Press",
+  "advancements.createevenmorerecipes.steel_variants.package_catcher.title": "Safe Landing",
+  "advancements.createevenmorerecipes.steel_variants.package_catcher.description": "Build an Impact Package Catcher",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",
