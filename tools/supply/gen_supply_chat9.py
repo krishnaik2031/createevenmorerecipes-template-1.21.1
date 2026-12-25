@@ -92,9 +92,9 @@ def lang():
         "compressed_delivery_dock": ("Compressed Delivery Dock", "Fills three contracts at once",
                                      "A Delivery Dock that holds three contract clipboards."),
         "steel_freight_office": ("Steel Freight Office", "More offers, more contracts, better pay",
-                                 "Shows 6 offers, lets you hold one more contract and pays 15% more vouchers."),
+                                 "Shows 6 offers, lets you hold one more contract and pays 15%% more vouchers."),
         "titanium_freight_office": ("Titanium Freight Office", "The most offers, contracts and pay",
-                                    "Shows 8 offers, lets you hold two more contracts and pays 30% more vouchers."),
+                                    "Shows 8 offers, lets you hold two more contracts and pays 30%% more vouchers."),
     }
     entries = {}
     for name, (title, summary, info) in blocks.items():
