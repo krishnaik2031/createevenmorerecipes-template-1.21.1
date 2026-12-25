@@ -201,6 +201,8 @@
     "createevenmorerecipes:blown_bitumen",
     "createevenmorerecipes:flowing_blown_bitumen",
     "createevenmorerecipes:flowing_heavy_marine_diesel",
-    "createevenmorerecipes:heavy_marine_diesel"
+    "createevenmorerecipes:heavy_marine_diesel",
+    "createevenmorerecipes:blended_crude",
+    "createevenmorerecipes:flowing_blended_crude"
   ]
 }

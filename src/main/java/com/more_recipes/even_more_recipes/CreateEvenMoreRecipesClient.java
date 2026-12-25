@@ -205,6 +205,7 @@ public class CreateEvenMoreRecipesClient {
         event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.tacz.armory.Armory.WEAPON_RACK_BE.get(),
             com.more_recipes.even_more_recipes.tacz.armory.client.WeaponRackRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.PACKAGER_DRIVE_BE.get(), PackagerDriveRenderer::new);
+        registerRoofRenderer(event);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         event.registerBlockEntityRenderer(CreateEvenMoreRecipes.COMPRESSED_MECHANICAL_GUNSMITH_BE.get(), BottomShaftRenderer::new);
         // Hatch, tray and the package inside (PackagerRendererMixin picks the packager's tray, not the re-packager's).
@@ -351,5 +352,13 @@ public class CreateEvenMoreRecipesClient {
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
         CreateEvenMoreRecipes.LOGGER.info("HELLO FROM CLIENT SETUP");        CreateEvenMoreRecipes.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+    }
+
+    @SuppressWarnings("unchecked") // the tank table registers its own type, looked up by id
+    private static void registerRoofRenderer(EntityRenderersEvent.RegisterRenderers event) {
+        var type = (net.minecraft.world.level.block.entity.BlockEntityType<com.more_recipes.even_more_recipes.util.tower.FluidTowerBlockEntity>)
+            net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation
+                .fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "floating_roof_tank"));
+        event.registerBlockEntityRenderer(type, com.more_recipes.even_more_recipes.fluids.scale.client.FloatingRoofRenderer::new);
     }
 }
