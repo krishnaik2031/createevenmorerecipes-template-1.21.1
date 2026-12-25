@@ -121,7 +121,7 @@ public class SifterBlockEntity extends WorkshopMachineBlockEntity<SiftingRecipe>
         List<ItemStack> results;
         if (MeshCoatings.has(inputInv.getStackInSlot(MESH_SLOT), MeshCoatings.GILDED)) {
             List<ProcessingOutput> outputs = recipe.getRollableResults();
-            float factor = MachineBuffs.hasMetalOutput(outputs) ? 1 : MachineBuffs.chanceFactor(this);
+            float factor = MachineBuffs.hasMetalOutput(outputs) ? 1 : chanceFactor();
             if (factor > 1)
                 outputs = MachineBuffs.boostChances(outputs, factor);
             results = new ArrayList<>(recipe.rollResults(MeshCoatings.gild(outputs), level.random));

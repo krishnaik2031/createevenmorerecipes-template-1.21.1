@@ -26247,6 +26247,8 @@
   "createevenmorerecipes.display_source.area_kit.mode": "Shows",
   "createevenmorerecipes.display_source.area_kit.mode.status": "Status",
   "createevenmorerecipes.display_source.area_kit.mode.tank": "Contents",
+  "createevenmorerecipes.upgrade.other_machine": "This upgrade does not fit this machine",
+  "createevenmorerecipes.upgrade.goggles.yield": "by-products %s",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",

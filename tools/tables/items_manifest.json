@@ -1,6 +1,6 @@
 {
  "factory_time_upgrade": {
-  "hash": "da8851d58e04",
+  "hash": "9a3c52b2e121",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/factory_time_upgrade.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/factory_time_upgrade.json",
@@ -18,7 +18,7 @@
   ]
  },
  "factory_efficiency_upgrade": {
-  "hash": "dd00c064e2e1",
+  "hash": "5c6d5ddf7759",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/factory_efficiency_upgrade.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/factory_efficiency_upgrade.json",

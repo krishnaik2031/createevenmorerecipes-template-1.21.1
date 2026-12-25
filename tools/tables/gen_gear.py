@@ -18,9 +18,11 @@ def check(e):
     uid = e["id"]
     check_keys(e, {"id", "kind", "look", "craft", "info"}, {"changes", "does", "runs", "name", "cooldown"})
     kind, *arg = e["kind"] if isinstance(e["kind"], tuple) else (e["kind"],)
-    if kind not in ("tool", "spray", "throw", "wear") or len(arg) != (kind != "tool") or kind == "wear" and arg[0] not in SLOTS:
-        sys.exit('%s: kinds are "tool", ("spray", blocks), ("throw", blocks), ("wear", "%s")' % (uid, '" | "'.join(SLOTS)))
-    if kind == "tool" and (not e.get("changes") or "does" in e) or kind != "tool" and (not e.get("does") or "changes" in e):
+    if kind not in ("tool", "spray", "throw", "wear", "tank") or len(arg) != (kind != "tool") or kind in ("wear", "tank") and arg[0] not in SLOTS:
+        sys.exit('%s: kinds are "tool", ("spray", blocks), ("throw", blocks), ("wear" or "tank", "%s")' % (uid, '" | "'.join(SLOTS)))
+    if kind == "tank" and ("does" in e or "changes" in e or e.get("runs", ("",))[0] != "fluid"):
+        sys.exit('%s: a tank only has "runs": ("fluid", id, tank, mB a second)' % uid)
+    if kind == "tool" and (not e.get("changes") or "does" in e) or kind not in ("tool", "tank") and (not e.get("does") or "changes" in e):
         sys.exit('%s: a tool has "changes", the other kinds have "does"' % uid)
     if kind == "throw" and "runs" in e:
         sys.exit("%s: a thrown item is used up, it has no \"runs\"" % uid)
@@ -52,7 +54,7 @@ public final class GeneratedGear {
 
 def spec(e, kind, arg, does, runs):
     start = {"tool": "tool()", "spray": "spray(%s)" % arg, "throw": "thrown(%s)" % arg,
-             "wear": "worn(EquipmentSlot.%s)" % str(arg).upper()}[kind]
+             "wear": "worn(EquipmentSlot.%s)" % str(arg).upper(), "tank": "tank(EquipmentSlot.%s)" % str(arg).upper()}[kind]
     code = "GearSpec." + start
     if runs:
         code += ".uses(%d)" % runs[1] if runs[0] == "uses" else '.fluid("%s", %d, %d)' % (fluid_id(runs[1]), runs[2], runs[3])
@@ -73,6 +75,9 @@ def words(e, kind, arg, does, runs, known):
         when, what = "Right-clicked", "sprays %s blocks far: %s" % (arg, what)
     elif kind == "throw":
         when, what = "Thrown", "%s, within %s blocks" % (what, arg)
+    elif kind == "tank":
+        when, what = "Worn (%s)" % arg, "fills the gear in your hands that runs on %s, %d mB a second" % (said(runs[1], known), runs[3])
+        return when, what[0].upper() + what[1:] + ".", "It holds %d mB; fill it with a Spout or by clicking a tank." % runs[2]
     else:
         when, what = "Worn (%s)" % arg, "once a second " + what
     each = "a second" if kind == "wear" else "a use"

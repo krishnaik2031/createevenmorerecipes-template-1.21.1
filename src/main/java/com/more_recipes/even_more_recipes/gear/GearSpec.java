@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /** What a gear item does. Start with {@link #tool()}, {@link #spray}, {@link #thrown} or {@link #worn}, then add to it. */
 public final class GearSpec {
 
-    public enum Use { TOOL, SPRAY, THROW, WEAR }
+    public enum Use { TOOL, SPRAY, THROW, WEAR, TANK }
 
     /** A block (or "#tag") a tool turns into another. */
     public record Change(String from, String to) {
@@ -67,6 +67,11 @@ public final class GearSpec {
     /** Worn; its actions work on the wearer once a second and take one use each time. */
     public static GearSpec worn(EquipmentSlot slot) {
         return new GearSpec(Use.WEAR, 0, slot);
+    }
+
+    /** Worn; once a second it fills held gear that runs on its fluid, up to {@code perUse} mB. Use with {@link #fluid}. */
+    public static GearSpec tank(EquipmentSlot slot) {
+        return new GearSpec(Use.TANK, 0, slot);
     }
 
     /** Durability. Without this and {@link #fluid} it never wears out. */

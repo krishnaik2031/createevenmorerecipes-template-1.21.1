@@ -1,6 +1,6 @@
 {
  "shaped_compressed_steam_cracker": {
-  "hash": "6b83a07a4f0f",
+  "hash": "8700b836c5e4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_steam_cracker.json"
   ],
@@ -8,7 +8,7 @@
   "lang": []
  },
  "shaped_compressed_hydrotreater": {
-  "hash": "8e29e01e3dc8",
+  "hash": "14c92aeb887f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_hydrotreater.json"
   ],
@@ -16,7 +16,7 @@
   "lang": []
  },
  "shaped_compressed_prilling_tower": {
-  "hash": "5a85285d36a1",
+  "hash": "6b860ba12d28",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_prilling_tower.json"
   ],
@@ -24,7 +24,7 @@
   "lang": []
  },
  "shaped_factory_ledger": {
-  "hash": "fef8ff3d9597",
+  "hash": "449133b9113f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_ledger.json"
   ],
@@ -32,7 +32,7 @@
   "lang": []
  },
  "shaped_factory_input_dock": {
-  "hash": "4dd59a362a73",
+  "hash": "0ba0d318040e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_input_dock.json"
   ],
@@ -40,7 +40,7 @@
   "lang": []
  },
  "shaped_factory_output_dock": {
-  "hash": "b4075ba1381c",
+  "hash": "766d70409cb2",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_output_dock.json"
   ],
@@ -48,7 +48,7 @@
   "lang": []
  },
  "shaped_steel_factory_ledger": {
-  "hash": "74d0118ca857",
+  "hash": "457930cd0991",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/steel_factory_ledger.json"
   ],
@@ -56,7 +56,7 @@
   "lang": []
  },
  "shaped_titanium_factory_ledger": {
-  "hash": "11fc56fa7c3f",
+  "hash": "d7543d092b30",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/titanium_factory_ledger.json"
   ],
@@ -64,7 +64,7 @@
   "lang": []
  },
  "shaped_factory_fluid_input_dock": {
-  "hash": "6c15add9bbf6",
+  "hash": "4912dae3e48d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_fluid_input_dock.json"
   ],
@@ -72,7 +72,7 @@
   "lang": []
  },
  "shaped_factory_fluid_output_dock": {
-  "hash": "644aac9809ad",
+  "hash": "7edc53893a1d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_fluid_output_dock.json"
   ],
@@ -80,7 +80,7 @@
   "lang": []
  },
  "shaped_factory_harvest_dock": {
-  "hash": "dd95a5b5c7e2",
+  "hash": "bf85ec71aa8a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_harvest_dock.json"
   ],
@@ -88,7 +88,7 @@
   "lang": []
  },
  "shaped_factory_survey_tool": {
-  "hash": "ff944f62e910",
+  "hash": "49e11127ceba",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_survey_tool.json"
   ],

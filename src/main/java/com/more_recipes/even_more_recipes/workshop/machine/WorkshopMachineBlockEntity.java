@@ -273,13 +273,18 @@ public abstract class WorkshopMachineBlockEntity<R extends ProcessingRecipe<Sing
 
     /** The item results of one run (chances rolled). */
     protected List<ItemStack> rollItemResults(R recipe) {
-        // Verdant Tuning Crystal (organic machines) and Byproduct Recovery multiply, capped together at x1.5;
-        // neither ever touches a recipe with a metal output.
-        float factor = (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) ? VERDANT_FACTOR : 1)
-            * MachineBuffs.chanceFactor(this);
+        float factor = chanceFactor();
         if (factor > 1 && !hasMetalOutput(recipe))
             return recipe.rollResults(MachineBuffs.boostChances(recipe.getRollableResults(), factor), level.random);
         return recipe.rollResults(level.random);
+    }
+
+    /** How much likelier by-products are, for recipes without a metal output. */
+    protected final float chanceFactor() {
+        // Verdant Tuning Crystal (organic machines), yield upgrades and Byproduct Recovery multiply, capped together at x1.5;
+        // neither ever touches a recipe with a metal output.
+        return Math.min(1.5f, (organic() && upgrades.hasEffect(CrystalEffect.VERDANT) ? VERDANT_FACTOR : 1)
+            * upgrades.yieldFactor() * MachineBuffs.chanceFactor(this));
     }
 
     /** True if {@code stack} is an ingot, nugget, raw material, dust or plate (Verdant / Byproduct Recovery rule). */
