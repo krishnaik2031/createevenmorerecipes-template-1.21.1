@@ -115,6 +115,25 @@ public final class GeneratedDecor {
         add("canopy_roof_slab", SlabBlock::new, Blocks.ANDESITE);
         add("canopy_roof_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
         add("canopy_roof_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("tea_house_lantern", BoxDecorBlock::new, Blocks.BAMBOO_PLANKS, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("tea_house_wall_lantern", BoxDecorBlock.Facing::new, Blocks.BAMBOO_PLANKS, 14, false,
+            new double[] {5, 3, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {7, 9, 12, 9, 11, 14},
+            new double[] {6, 4, 14, 10, 13, 16});
+        add("tatami_mat", Block::new, Blocks.BAMBOO_PLANKS);
+        add("tatami_mat_slab", SlabBlock::new, Blocks.BAMBOO_PLANKS);
+        add("tatami_mat_stairs", p -> new StairBlock(Blocks.BAMBOO_PLANKS.defaultBlockState(), p), Blocks.BAMBOO_PLANKS);
+        add("tatami_mat_wall", WallBlock::new, Blocks.BAMBOO_PLANKS);
+        add("shoji_screen", IronBarsBlock::new, Blocks.BAMBOO_PLANKS);
+        shaped("tea_house_table", BoxDecorBlock::new, Blocks.BAMBOO_PLANKS, 0, false,
+            new double[] {0, 13, 0, 16, 16, 16},
+            new double[] {6, 2, 6, 10, 13, 10},
+            new double[] {3, 0, 3, 13, 2, 13});
         add("dark_steel_plating", Block::new, Blocks.ANDESITE);
         add("dark_steel_plating_slab", SlabBlock::new, Blocks.ANDESITE);
         add("dark_steel_plating_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);

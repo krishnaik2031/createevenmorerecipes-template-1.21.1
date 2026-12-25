@@ -110,6 +110,15 @@ BLOCKS = [
     ("tower_footing", "boxes", "minecraft:stone", "minecraft:block/smooth_stone@#8d9197|minecraft:block/iron_block@#4a6f63", "Tower Footing",
      {"boxes": [((0, 0, 0), (16, 6, 16), 0), ((3, 6, 3), (13, 10, 13), 0), ((5, 10, 5), (11, 16, 11), 1)]}),
     ("canopy_roof", "set", "minecraft:smooth_stone", "minecraft:block/iron_block@#5f8a7c", "Canopy Roof"),
+    # Dessert Expansion chat 8: the tea house
+    ("tea_house_lantern", "lamp", "minecraft:bamboo", "minecraft:block/ochre_froglight_side|minecraft:block/stripped_bamboo_block", "Tea House Lantern",
+     {"light": 15, "like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("tea_house_wall_lantern", "wall_lamp", "minecraft:bamboo", "minecraft:block/ochre_froglight_side|minecraft:block/stripped_bamboo_block",
+     "Tea House Wall Lantern", {"light": 14, "like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("tatami_mat", "set", "minecraft:hay_block", "minecraft:block/bamboo_mosaic@#a9b56a", "Tatami Mat", {"like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("shoji_screen", "bars", "minecraft:bamboo_planks", "minecraft:block/birch_trapdoor", "Shoji Screen", {"like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("tea_house_table", "table", "minecraft:bamboo_planks", "minecraft:block/bamboo_planks|minecraft:block/stripped_bamboo_block", "Tea House Table",
+     {"like": "BAMBOO_PLANKS", "tool": "axe"}),
     # Industry V: dark steel finishes and sheet metal work
     ("dark_steel_plating", "set", None, "minecraft:block/iron_block@#3b3f47", "Dark Steel Plating", {"craft": (["PP", "PP"], {"P": "createevenmorerecipes:phosphated_steel_plate"}, 4)}),
     ("dark_steel_bars", "bars", "createevenmorerecipes:dark_steel_plating", "minecraft:block/iron_block@#3b3f47", "Dark Steel Bars"),

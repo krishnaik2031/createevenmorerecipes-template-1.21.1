@@ -116,7 +116,7 @@ def main():
             if kind == "shapeless":
                 g.shapeless(path, parts, made, count)
             else:
-                g.processing(kind, path, parts, [(made, count)], extra.get("time", 100), extra.get("heat"))
+                g.processing(kind, path, parts, [(made, count)], extra.get("time", None if kind == "create:pressing" else 100), extra.get("heat"))
             files.append(g.RECIPES / (path + ".json"))
         keys = {"item.%s.%s" % (g.MOD, name): opts.get("name", title(name))}
         if "tip" in opts:

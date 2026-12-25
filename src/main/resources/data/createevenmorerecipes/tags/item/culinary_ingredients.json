@@ -110,6 +110,14 @@
     "createevenmorerecipes:cream_dollop",
     "createevenmorerecipes:candied_cherry",
     "createevenmorerecipes:meringue_mix",
-    "createevenmorerecipes:sweet_bean_paste"
+    "createevenmorerecipes:sweet_bean_paste",
+    "createevenmorerecipes:tapioca_starch",
+    "createevenmorerecipes:tapioca_pearls",
+    "createevenmorerecipes:berry_popping_pearls",
+    "createevenmorerecipes:melon_popping_pearls",
+    "createevenmorerecipes:honey_popping_pearls",
+    "createevenmorerecipes:tea_cup",
+    "createevenmorerecipes:cup_lid",
+    "createevenmorerecipes:taro_paste"
   ]
 }
