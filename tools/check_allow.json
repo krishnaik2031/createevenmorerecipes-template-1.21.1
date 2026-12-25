@@ -1,7 +1,8 @@
 {
   "_comment": "Deliberate exceptions for tools/check_*.py: {\"<finding id>\": [\"glob matched against the finding key (default: its file, else its message)\"]}. Prefer fixing over allowing; check_all.py warns about entries that match nothing. check_bus keys are Class.field (bus-unattached) and Class.method (bus-uncalled), e.g. \"HomesteadTraversal.register\".",
   "tpl-block-entity": [
-    "*/workshop/machine/kit/RowKit.java"
+    "*/workshop/machine/kit/RowKit.java",
+    "*/kinetic/KineticTier.java"
   ],
   "bus-hook-uncalled": [
     "IronWorksJEI.registerCategories",
@@ -34,6 +35,7 @@
     "createevenmorerecipes.hud.well_fed"
   ],
   "_small_reasons": {
+    "*/kinetic/KineticTier.java": "Pumped Storage is a fourth accumulator kind: registered like its three siblings, with their own block item and a block that picks the type by kind",
     "rope_bridge": "a Rope Bridge is laid with Rope and has no item of its own",
     "createevenmorerecipes.hud.*": "two spaces set the timer apart from the name on the HUD",
     "*WormBinBlockEntity.java": "not a device: worms are capped at 16, a hand takes back every slot, automation takes only the compost"

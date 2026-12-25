@@ -97,6 +97,8 @@ def main():
     entries.update(g.info("pumped_storage", "Stores spare rotation as water raised to a reservoir: a fluid tank with water up to 24 "
                           "blocks above. More water and more height store more, up to 5,120 su·min. It charges and pays back like a "
                           "Flywheel Accumulator at up to 1,024 su, but only 70%% of what it takes comes back. The water is not used up."))
+    entries.update(g.tooltip("block.createevenmorerecipes.chain_pump", "Lifts liquid from far _below_ without pipes.",
+                             ("With a shaft turning", "Takes a bucket at a time from a source up to _32 blocks_ straight down.")))
     entries.update(g.tooltip("block.createevenmorerecipes.pumped_storage", "Stores spare _stress_ as raised water, at a _loss_.",
                              ("With a tank above", "Water up to 24 blocks above sets the capacity: _more_ and _higher_ holds more."),
                              ("When the power goes out", "Keeps the shaft turning. Only _70%%_ of the charge comes back.")))
