@@ -16,9 +16,14 @@ Facts from the docs (2026-12-25): tool hooks inside a subagent carry `agent_id` 
 
 **This repo is public:** no dashboard URL, token or account details in it. They come from environment variables (local: user settings; cloud: environment variables, readable by anyone using the environment, or a network secret).
 
-**Features and chats** (sequential, each merged first):
-1. DONE. Chat 1, Sonnet medium (new framework) - see agents live: (1) collector that receives and stores events, token-protected; (2) async hook sender; (3) privacy filter: tool name and a short redacted summary only, no prompts or file contents; (4) live page, session -> agent tree; (5) "doing now" with elapsed time, plus thinking / waiting for you / idle; (6) one-command local setup (user-level hooks); (7) cloud setup: allowed domain, secret, repo hooks; (8) replay test with fake events.
+## Chats
+
+Sequential, each merged first.
+
+1. DONE 2026-12-25. Chat 1, Sonnet medium (new framework) - see agents live: (1) collector that receives and stores events, token-protected; (2) async hook sender; (3) privacy filter: tool name and a short redacted summary only, no prompts or file contents; (4) live page, session -> agent tree; (5) "doing now" with elapsed time, plus thinking / waiting for you / idle; (6) one-command local setup (user-level hooks); (7) cloud setup: allowed domain, secret, repo hooks; (8) replay test with fake events.
 2. Chat 2, Sonnet medium (second data input) - extras: (9) browser notifications for finished / error / waiting (tab open); (10) stuck detection: repeated calls, repeated failures, long silence; (11) history timeline per session; (12) tokens and cost per agent; (13) daily and weekly totals, by agent type; (14) filters by repo and status, compact view; (15) each finished agent's final report, shortened.
+
+## Notes
 
 **VERIFY before building (chat 1):**
 - Cloudflare free tier (Workers, SQLite Durable Objects, limits, whether a card is needed). `developers.cloudflare.com` was blocked when planning: ask the user to allow it, do not rely on memory.
