@@ -26,4 +26,8 @@ A tank on the back, goggles, boots that push: gear_table.py. By hand: a set with
 """
 
 ARMOR_SETS = [
+    {"id": "armour_steel", "points": (3, 8, 6, 3), "durability": 34, "look": ("22261E", "4C5644", "87937A", "C4CDB6"), "tough": 2.5, "knockback": 0.1,
+     "repair": "#createevenmorerecipes:gated/plates/armour_steel", "craft": {"P": "armour_plate", "C": "ballistic_plate"},
+     "resists": [("#minecraft:is_explosion", 0.6), ("#minecraft:is_projectile", 0.3)], "name": "Armour Steel",
+     "info": "Heavy plate that shrugs off blasts and shot."},
 ]

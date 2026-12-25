@@ -1,7 +1,7 @@
 # Steel Variants
 
 <!-- tldr -->
-**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-7 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor; Weathering Steel patina sheeting, facades, girder, truss, canopy, Rail Freight Buffer, garden pieces; White Iron ball mills, jaw crusher, shot blaster, bulk chute, cobbled and ribbed decor; Silal Forge Hearths, Ember Oven, Heat Recovery Grate, Hot Item Conveyor, stoves and panels).
+**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-8 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor; Weathering Steel patina sheeting, facades, girder, truss, canopy, Rail Freight Buffer, garden pieces; White Iron ball mills, jaw crusher, shot blaster, bulk chute, cobbled and ribbed decor; Silal Forge Hearths, Ember Oven, Heat Recovery Grate, Hot Item Conveyor, stoves and panels; Armour Steel Drop Press, Armoured Vault, Bulkhead Door, package catcher, armour set).
 - **Code**: `steelvariants/` (`SteelVariants`, `AlloyAnnealerBlockEntity`, `AnnealingRecipe`, `AlloyEncased*Block`), client `steelvariants/client/SteelVariantsClient`, JEI `compat/jei/SteelVariantsJEI`.
 - **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3), `gen_electrical.py` (chat 4), `gen_weathering.py` (chat 5), `gen_white_iron.py` (chat 6, then `tools/decor/gen_decor.py`), `gen_silal.py` (chat 7, then `gen_decor.py`).
 - **Rules**: never more ingots out than in; inputs use `gated/` tags; all Thermal gated; no part turns back into metal.
@@ -107,6 +107,18 @@ Java `Silal` (registration), generator `gen_silal.py`. The mod already had an In
 | Pot-Belly Stove, Range Stove | decor, empty hand toggles `lit` |
 
 A brick costs 600 ticks of heat and returns 400, so Hearth -> Oven -> Grate -> Hearth always loses; keep it that way. Decor: Silal Stovework and Silal Grille Panel + slab / stairs / wall (`gen_decor.py`, stonecut from Silal plating). Tested by a temporary game test (deleted): oven, grate, no idle drain, charging, conveyor into a barrel.
+
+## Armour Steel (chat 8)
+Java `Armour` (with `BulkheadDoorBlock`, `PackageCatcherBlock(Entity)`), generator `gen_armour.py`; the rest is table entries.
+
+| Block / item | What it is | Made by |
+|---|---|---|
+| Drop Press (+ Compressed, Supercompressed) | `drop_pressing`, 16 SU/RPM: 2 Armour Plates -> Ballistic Plate; Armour ingot + 2 Armour bolts -> Blast Hinge | `machines_table.py` |
+| Armoured Vault | connected store, 27 slots a block, up to 3x3x6, blast resistance 1200 (`resistance` option of `towers_table.py`) | `towers_table.py` |
+| Bulkhead Door | redstone plate door; touching doors with one facing open together (max 64); blast proof. The older Blast Door (`HeavySteel`) is a different block | `Armour` |
+| Impact Package Catcher | cushion; flying or falling `PackageEntity`s go into 9 take-out slots (`SmartDevice`), no fall damage | `Armour` |
+| Riveted Armour Plate, Blast Tile | decor sets from Armour plating | `gen_decor.py` |
+| Armour Steel armour | 3/8/6/3, toughness 2.5, 60% less explosion and 30% less projectile damage with all four | `armor_sets_table.py` |
 
 ## Not done
 No Ponder (chat 10), no Compressed machines besides the Forge Hearth (chat 9). Never seen in a client; Sable not run (no mixins).

@@ -21,9 +21,15 @@ public final class Towers {
     }
 
     public static void items(TowerSpec spec, MapColor colour) {
+        items(spec, colour, -1);
+    }
+
+    /** As {@link #items(TowerSpec, MapColor)} with its own blast resistance (negative: the default). */
+    public static void items(TowerSpec spec, MapColor colour, float resistance) {
         AtomicReference<BlockKit<TowerBlock<ItemTowerBlockEntity>, ItemTowerBlockEntity>> kit = new AtomicReference<>();
         kit.set(BlockKit.block(spec.id(), p -> new TowerBlock<>(p, spec, ItemTowerBlockEntity.class, () -> kit.get().type()),
-                WorkshopMachines.properties(colour))
+                resistance < 0 ? WorkshopMachines.properties(colour)
+                : WorkshopMachines.properties(colour).explosionResistance(resistance))
             .entity(ItemTowerBlockEntity::new)
             .items(be -> be.itemHandler())
             .tab());

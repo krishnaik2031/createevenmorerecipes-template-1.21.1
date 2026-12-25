@@ -136,6 +136,7 @@ public final class SteelVariants {
         WeatheringSteel.init();
         WhiteIron.init();
         Silal.init();
+        Armour.init();
     }
 
     /** In {@code commonSetup}'s {@code enqueueWork}: stress, Display Source and the encasing variants. */
@@ -174,6 +175,7 @@ public final class SteelVariants {
         items.addAll(WeatheringSteel.tabItems());
         items.addAll(WhiteIron.tabItems());
         items.addAll(Silal.tabItems());
+        items.addAll(Armour.tabItems());
         return items;
     }
 }

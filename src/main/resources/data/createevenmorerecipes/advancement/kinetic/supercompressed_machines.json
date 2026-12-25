@@ -746,6 +746,16 @@
         ]
       }
     },
+    "supercompressed_drop_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_drop_press"
+          }
+        ]
+      }
+    },
     "supercompressed_egg_collector": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2192,6 +2202,7 @@
       "supercompressed_dip_tank",
       "supercompressed_drill_press",
       "supercompressed_drip_oiler",
+      "supercompressed_drop_press",
       "supercompressed_egg_collector",
       "supercompressed_electrolyzer",
       "supercompressed_enrober",

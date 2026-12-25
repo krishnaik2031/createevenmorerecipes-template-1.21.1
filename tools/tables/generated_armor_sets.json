@@ -1,0 +1,61 @@
+{
+ "armour_steel": {
+  "hash": "7c0fdc9b27af",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/armour_steel_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armour_steel_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/armour_steel_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/armour_steel_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armour_steel_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/armour_steel_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/armour_steel_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armour_steel_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/armour_steel_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/armour_steel_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armour_steel_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/armour_steel_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:armour_steel_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:armour_steel_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:armour_steel_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:armour_steel_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.armour_steel_helmet",
+   "item.createevenmorerecipes.armour_steel_helmet.tooltip.summary",
+   "item.createevenmorerecipes.armour_steel_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.armour_steel_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.armour_steel_helmet",
+   "item.createevenmorerecipes.armour_steel_chestplate",
+   "item.createevenmorerecipes.armour_steel_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.armour_steel_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.armour_steel_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.armour_steel_chestplate",
+   "item.createevenmorerecipes.armour_steel_leggings",
+   "item.createevenmorerecipes.armour_steel_leggings.tooltip.summary",
+   "item.createevenmorerecipes.armour_steel_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.armour_steel_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.armour_steel_leggings",
+   "item.createevenmorerecipes.armour_steel_boots",
+   "item.createevenmorerecipes.armour_steel_boots.tooltip.summary",
+   "item.createevenmorerecipes.armour_steel_boots.tooltip.condition1",
+   "item.createevenmorerecipes.armour_steel_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.armour_steel_boots"
+  ]
+ }
+}

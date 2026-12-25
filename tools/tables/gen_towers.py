@@ -17,7 +17,7 @@ PARTS = ("single", "bottom", "middle", "top")
 
 
 def check(e):
-    check_keys(e, {"id", "kind", "holds", "per_block", "size", "look", "craft", "info"}, {"name", "colour", "ponder"})
+    check_keys(e, {"id", "kind", "holds", "per_block", "size", "look", "craft", "info"}, {"name", "colour", "ponder", "resistance"})
     uid = e["id"]
     if e["kind"] not in ("fluid", "items"):
         sys.exit("%s: kind is fluid or items" % uid)
@@ -75,8 +75,8 @@ def assets(owned, e):
 
 
 def java():
-    rows = "".join('        Towers.%s(new TowerSpec("%s", %d, %d, %d, "%s"), MapColor.%s);\n' % (
-        e["kind"], e["id"], *e["size"], e["per_block"], e["holds"], e.get("colour", "METAL")) for e in TOWERS)
+    rows = "".join('        Towers.%s(new TowerSpec("%s", %d, %d, %d, "%s"), MapColor.%s%s);\n' % (
+        e["kind"], e["id"], *e["size"], e["per_block"], e["holds"], e.get("colour", "METAL"), ", %df" % e["resistance"] if "resistance" in e else "") for e in TOWERS)
     imports = "import net.minecraft.world.level.material.MapColor;\n\n" if rows else ""
     return """package com.more_recipes.even_more_recipes.util.tower;
 

@@ -50,6 +50,8 @@ public final class GeneratedItems {
         add("brass_scrap_bale", new Item.Properties());
         add("cast_iron_scrap_bale", new Item.Properties());
         add("titanium_scrap_bale", new Item.Properties());
+        add("ballistic_plate", new Item.Properties());
+        add("blast_hinge", new Item.Properties());
     }
 
     private GeneratedItems() {}
