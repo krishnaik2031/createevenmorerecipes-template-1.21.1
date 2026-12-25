@@ -55,6 +55,9 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers DROP_PRESS =
         MachineKit.machine("drop_press", "drop_pressing", MachineLayout.items(2, 1), 16, MapColor.METAL);
 
+    public static final MachineKit.Tiers HOSE_CRIMPER =
+        MachineKit.machine("hose_crimper", "hose_crimping", MachineLayout.items(3, 3), 8, MapColor.METAL);
+
     public static final RowKit.Rows ALLIGATOR_SHEAR_ROWS = RowKit.rows(ALLIGATOR_SHEAR, MapColor.METAL);
 
     public static final RowKit.Rows PRESS_BRAKE_ROWS = RowKit.rows(PRESS_BRAKE, MapColor.METAL);

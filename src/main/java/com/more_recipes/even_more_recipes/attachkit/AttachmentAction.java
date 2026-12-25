@@ -4,6 +4,6 @@ package com.more_recipes.even_more_recipes.attachkit;
 public record AttachmentAction(Kind kind, int amount) {
 
     public enum Kind {
-        SIGNAL, COLLECT, EJECT, VOID, PULL, PUSH
+        SIGNAL, COLLECT, EJECT, VOID, LOW, OVERFLOW, PULL, PUSH
     }
 }

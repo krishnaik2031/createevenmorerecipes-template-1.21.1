@@ -100,8 +100,9 @@ def row(e):
         return 'NetKit.heat("%s", "%s", %d, %d, %s);' % (e["id"], e["port"], e["reach"], superheat(e), colour)
     if e["carries"] == "cold":
         return 'NetKit.cold("%s", %d, %s);' % (e["id"], e["reach"], colour)
-    return 'NetKit.network("%s", "%s", new NetSpec(NetSpec.Carries.%s, %d, %d), %s);' % (
-        e["id"], e["port"], *carries(e)[:2], e["reach"], colour)
+    only = ', "%s"' % e["only"] if "only" in e else ""
+    return 'NetKit.network("%s", "%s", new NetSpec(NetSpec.Carries.%s, %d, %d%s), %s);' % (
+        e["id"], e["port"], *carries(e)[:2], e["reach"], only, colour)
 
 
 def superheat(e):
@@ -149,7 +150,8 @@ def main():
         cold = e.get("carries") == "cold"
         ends = set() if cold else {"port", "port_craft"}
         check_keys(e, {"id", "carries", "reach", "look", "craft", "info"} | ends, {"name", "map", "ponder"}
-                   | (set() if cold else {"port_name"}) | ({"superheat"} if e.get("carries") == "heat" else set()))
+                   | (set() if cold else {"port_name"}) | ({"superheat"} if e.get("carries") == "heat" else set())
+                   | ({"only"} if isinstance(e.get("carries"), tuple) and e["carries"][0] == "fluid" else set()))
         uid, port = e["id"], e.get("port")
         most = {"heat": 64, "cold": 32}.get(e["carries"], 256) if isinstance(e["carries"], str) else 256
         if e["look"][0] not in METALS or not 1 <= e["reach"] <= most or uid == port:

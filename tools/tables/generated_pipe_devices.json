@@ -84,5 +84,48 @@
    "block.createevenmorerecipes.compressed_uv_steriliser.tooltip.behaviour1",
    "createevenmorerecipes.info.item.compressed_uv_steriliser"
   ]
+ },
+ "dosing_valve": {
+  "hash": "cccdf461e5c2",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/dosing_valve.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/dosing_valve_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/dosing_valve_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/dosing_valve_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/dosing_valve/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/dosing_valve.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_dosing_valve_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_dosing_valve_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/pipe_devices/compressed_dosing_valve_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_dosing_valve/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_dosing_valve.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_dosing_valve.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_dosing_valve.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:dosing_valve"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_dosing_valve"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.dosing_valve",
+   "block.createevenmorerecipes.dosing_valve.tooltip.summary",
+   "block.createevenmorerecipes.dosing_valve.tooltip.condition1",
+   "block.createevenmorerecipes.dosing_valve.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.dosing_valve",
+   "block.createevenmorerecipes.compressed_dosing_valve",
+   "block.createevenmorerecipes.compressed_dosing_valve.tooltip.summary",
+   "block.createevenmorerecipes.compressed_dosing_valve.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_dosing_valve.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_dosing_valve"
+  ]
  }
 }
