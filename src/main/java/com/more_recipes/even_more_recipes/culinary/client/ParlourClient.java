@@ -2,7 +2,9 @@ package com.more_recipes.even_more_recipes.culinary.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.more_recipes.even_more_recipes.culinary.boba.Boba;
 import com.more_recipes.even_more_recipes.culinary.parlour.Parlour;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.more_recipes.even_more_recipes.culinary.parlour.ShelfBlockEntity;
 import com.more_recipes.even_more_recipes.culinary.parlour.SundaeCounterBlock;
 import com.more_recipes.even_more_recipes.culinary.parlour.VendingMachineBlock;
@@ -30,6 +32,7 @@ public final class ParlourClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Parlour.SHELF_BE.get(), context -> new ShelfRenderer());
         event.registerBlockEntityRenderer(Parlour.VENDING_BE.get(), context -> new VendingRenderer());
+        event.registerBlockEntityRenderer(Boba.CUP_SEALER.type(), ShaftRenderer::new);
     }
 
     /** One item centred at x, y, z (block units), turned {@code yaw} degrees; {@code flat} lays it down. */
@@ -51,7 +54,8 @@ public final class ParlourClient {
         @Override
         public void render(ShelfBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
             IItemHandler inv = be.handler();
-            if (be.getBlockState().is(Parlour.SUNDAE_COUNTER.get()))
+            if (be.getBlockState().is(Parlour.SUNDAE_COUNTER.get())
+                || be.getBlockState().is(Boba.MILK_TEA_BAR.get()))
                 counter(be, inv, pose, buffer, light, overlay);
             else if (be.getBlockState().is(Parlour.CANDY_JAR.get()))
                 jar(be, inv, pose, buffer, light, overlay);

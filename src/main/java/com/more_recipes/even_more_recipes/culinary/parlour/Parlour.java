@@ -63,7 +63,8 @@ public final class Parlour {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShelfBlockEntity>> SHELF_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("parlour_shelf", () -> BlockEntityType.Builder.of(ShelfBlockEntity::new,
-            SUNDAE_COUNTER.get(), DESSERT_DISPLAY_CASE.get(), CANDY_JAR.get()).build(null));
+            SUNDAE_COUNTER.get(), DESSERT_DISPLAY_CASE.get(), CANDY_JAR.get(),
+            com.more_recipes.even_more_recipes.culinary.boba.Boba.MILK_TEA_BAR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VendingMachineBlockEntity>> VENDING_BE =
         CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("dessert_vending_machine", () -> BlockEntityType.Builder.of(
             VendingMachineBlockEntity::new, VENDING_MACHINE.get()).build(null));
@@ -117,7 +118,8 @@ public final class Parlour {
     /** The Sundae Counter is built by hand only, so it offers pipes nothing. */
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SHELF_BE.get(),
-            (be, side) -> be.getBlockState().getBlock() instanceof SundaeCounterBlock ? null : be.handler());
+            (be, side) -> be.getBlockState().getBlock() instanceof SundaeCounterBlock
+                || be.getBlockState().getBlock() instanceof com.more_recipes.even_more_recipes.culinary.boba.MilkTeaBarBlock ? null : be.handler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VENDING_BE.get(), (be, side) -> be.restockHandler());
     }
 

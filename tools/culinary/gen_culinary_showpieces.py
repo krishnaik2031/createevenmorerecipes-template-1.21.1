@@ -32,6 +32,7 @@ from culinary_chocolate_table import CHOCOLATIER_DESSERTS  # noqa: E402
 from culinary_frozen_table import FROZEN_DESSERTS  # noqa: E402
 from culinary_candy_table import CANDY_DESSERTS  # noqa: E402
 from culinary_custard_table import CUSTARD_DESSERTS  # noqa: E402
+from culinary_boba_table import BOBA_DESSERTS  # noqa: E402
 from culinary_bakery_table import (BAKERY_DISHES, CAKES, CHOC_DESSERTS, FROSTED_CUPCAKES, OLD_DESSERTS, PASTRY_DISHES, SHOWPIECE_CAKES,  # noqa: E402
                                    SHOWPIECE_DISHES, SHOWPIECE_INGREDIENTS)
 from culinary_common import DATA, MOD, ROOT, append_tag, asset, item_tag, mod, write_json, write_lang  # noqa: E402
@@ -288,6 +289,7 @@ def desserts():
     ids += FROZEN_DESSERTS  # Dessert Expansion chat 3
     ids += CANDY_DESSERTS  # chat 5
     ids += CUSTARD_DESSERTS  # chat 6
+    ids += [i for i in BOBA_DESSERTS if i not in ids]  # chat 8
     ids += ["sundae", "banana_split"] + [f + "_float_bottle" for f in ("cola", "cream_soda", "berry", "apple")]  # chat 4
     return ids
 

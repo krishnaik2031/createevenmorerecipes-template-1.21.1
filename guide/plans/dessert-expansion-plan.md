@@ -1,6 +1,6 @@
 ---
 name: dessert-expansion-plan
-description: Dessert Expansion (desserts only) - 48 features in 8 build chats + polish + audit; chats 1-7 done, next chat 8 (Boba and matcha), Sonnet low
+description: Dessert Expansion (desserts only) - 48 features in 8 build chats + polish + audit; chats 1-8 done, next chat 9 (Polish), Sonnet medium
 metadata:
   type: project
 chat_topic: DessertExpansion
@@ -22,7 +22,7 @@ chat_topic: DessertExpansion
 5. Candy works (Sonnet low): 25 Cotton Candy Spinner; 26 Taffy Puller; 27 candy canes; 28 rock candy crystallizer; 29 jawbreaker drum; 30 gummy and jelly moulds. DONE 2026-12-22, merged as v1.0.244.
 6. Custards and meringue (Sonnet low): 31 Custard Pot; 32 flan, pudding, panna cotta (wobble when placed); 33 creme brulee with torching step; 34 mousse, tiramisu; 35 meringue, macarons; 36 souffle, trifle. DONE 2026-12-22, v1.0.253
 7. World desserts (Sonnet low): 37 Waffle Iron; 38 Crepe Griddle; 39 Mochi Mortar + mochi; 40 dorayaki, dango; 41 gulab jamun, kulfi; 42 churro and fried variants. DONE 2026-12-22, v1.0.259
-8. Boba and matcha (Sonnet low): 43 cassava and taro crops; 44 tapioca + popping pearls; 45 Milk Tea Bar (tea, milk, pearls, sweetness); 46 Cup Sealer; 47 matcha desserts; 48 tea house decor.
+8. Boba and matcha (Sonnet low): 43 cassava and taro crops; 44 tapioca + popping pearls; 45 Milk Tea Bar (tea, milk, pearls, sweetness); 46 Cup Sealer; 47 matcha desserts; 48 tea house decor. DONE 2026-12-25.
 9. Polish (Sonnet low): Ponder, JEI info, advancements, lang, balance.
 10. Audit (Opus high): all build chats, food loops, performance, Sable.
 
