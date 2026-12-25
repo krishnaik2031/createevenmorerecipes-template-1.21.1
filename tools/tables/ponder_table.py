@@ -9,7 +9,7 @@ An entry is a dict:
   id, title   the machine's block id; the scene title ("Washing parts with the Parts Washer")
   intro       the first text: what it does
   stress      SU per RPM
-  item        what goes in, "8x minecraft:sand" (no tags), or None
+  item        what goes in, "8x minecraft:sand" or "#c:ingots/iron", or None
   result      what comes out, "slag", or None
 Optional:
   heat          True (or "ultra"): the machine stands on a burner, its shaft is on top
