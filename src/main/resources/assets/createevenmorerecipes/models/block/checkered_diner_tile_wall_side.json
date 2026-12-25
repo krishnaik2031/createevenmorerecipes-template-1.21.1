@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_wall_side",
   "textures": {
-    "wall": "createevenmorerecipes:block/decor/checkered_diner_tile"
+    "wall": "createevenmorerecipes:block/culinary/checkered_diner_tile"
   }
 }

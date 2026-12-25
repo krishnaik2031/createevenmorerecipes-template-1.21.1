@@ -183,7 +183,7 @@ BLOCKS = [
     ("copper_kitchen_lamp", "wall_lamp", "minecraft:copper_block", "minecraft:block/ochre_froglight_side|minecraft:block/copper_block", "Copper Kitchen Lamp", {"light": 14}),
     ("extractor_duct", "flanged_pipe", "create:andesite_casing", "minecraft:block/iron_block@#9aa0a8|minecraft:block/iron_block@#6c727a", "Extractor Duct"),
     # Culinary III chat 2: diner decor
-    ("checkered_diner_tile", "set", "minecraft:quartz_block", "minecraft:block/quartz_block_bottom@#e8e4dc", "Checkered Diner Tile"),
+    ("checkered_diner_tile", "set", "minecraft:quartz_block", "createevenmorerecipes:block/culinary/checkered_diner_tile", "Checkered Diner Tile"),
     ("chrome_diner_counter", "cube", "minecraft:iron_ingot", "minecraft:block/iron_block@#d6dce4", "Chrome Diner Counter"),
     ("noodle_bar_lantern", "wall_lamp", "minecraft:red_wool", "minecraft:block/shroomlight|minecraft:block/red_wool", "Noodle Bar Lantern", {"light": 14}),
     # Industry V chat 2: boiler shop and steelwork
