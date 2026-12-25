@@ -24,12 +24,4 @@ Example:
 """
 
 FARMS = [
-    {"id": "zz_comber", "works": ("animals", ["minecraft:sheep"], ["minecraft:string"]), "feed": "minecraft:wheat", "look": ("hopper", (210, 200, 170)),
-     "metal": "steel", "craft": ("minecraft:iron_bars", "create:brass_ingot"), "info": "Combs sheep."},
-    {"id": "zz_reaper", "works": ("harvest", "#minecraft:crops"), "look": ("press", (200, 120, 60)), "metal": "bronze",
-     "craft": ("minecraft:iron_hoe", "create:mechanical_harvester"), "info": "Reaps."},
-    {"id": "zz_cutter", "works": ("stalks", "minecraft:sugar_cane"), "look": ("drum", (90, 160, 90)), "metal": "cast_iron",
-     "craft": ("minecraft:shears", "create:mechanical_saw"), "info": "Cuts."},
-    {"id": "zz_sower", "works": ("plant", "minecraft:farmland"), "look": ("bed", (90, 120, 190)), "metal": "steel",
-     "craft": ("minecraft:dispenser", "create:deployer"), "info": "Sows."},
 ]

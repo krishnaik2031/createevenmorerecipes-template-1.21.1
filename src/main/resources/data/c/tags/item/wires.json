@@ -26,7 +26,6 @@
     "#c:wires/weathering_steel",
     "#c:wires/armour_steel",
     "#c:wires/white_iron",
-    "#c:wires/silal",
-    "#c:wires/zz_alloy"
+    "#c:wires/silal"
   ]
 }

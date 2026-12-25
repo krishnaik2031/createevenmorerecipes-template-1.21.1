@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "createevenmorerecipes:block/hardware_storage/zz_alloy_bolt_keg_top",
-    "bottom": "createevenmorerecipes:block/hardware_storage/zz_alloy_bolt_keg_bottom",
-    "side": "createevenmorerecipes:block/hardware_storage/zz_alloy_bolt_keg_side"
-  }
-}

@@ -234,7 +234,6 @@
     "createevenmorerecipes:lagged_tank_cladding_slab",
     "createevenmorerecipes:station_tile_slab",
     "createevenmorerecipes:hazard_tile_slab",
-    "createevenmorerecipes:station_brick_slab",
-    "createevenmorerecipes:zz_alloy_plating_slab"
+    "createevenmorerecipes:station_brick_slab"
   ]
 }
