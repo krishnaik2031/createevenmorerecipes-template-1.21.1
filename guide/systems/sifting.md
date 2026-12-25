@@ -1,7 +1,7 @@
 # Sifting Industry update
 
 <!-- tldr -->
-**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm; chat 4, gravel supply; chat 5, screening machines.
+**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm; chat 4, gravel supply; chat 5, screening machines; chat 6, big screening.
 - **Ladder** (`MESHES` in `tools/workshop/gen_sifter_recipes.py`): string, netting, iron, bronze, cast_iron, steel, titanium, blazesteel, cryosteel.
 - **Side-grades** (`SPECIALTY`, same file): coarse, fine, magnetic, silk. Not rungs: each reads one ladder column and keeps part of it.
 - **Rules**: nuggets only, at most 4 per item (veridium gravel, washed, on Cryosteel is exactly 4.0); lava hot wash only on `LAVA_MESHES`.
@@ -67,9 +67,16 @@ Holder `GravelSupply`, client `client/GravelSupplyClient`, JEI `WeavingCategory.
 
 Holder `workshop/screening/Screening` (client `ScreeningClient`), generator `tools/sifting/gen_screening.py`.
 
-- **Deck Sifter** (`deck_sifter`, 8 SU/RPM): `DeckSifterBlockEntity extends SifterBlockEntity`, decks in slots 1, 3, 4 (`decks()`, `meshFor(recipe)`). The topmost deck whose mesh takes the material wins; speed x number of decks holding that same mesh, wear to the freshest. One mesh per item, so the nugget cap holds. Renderer and visual are the Sifter's (only the top tray moves). No Compressed version yet (chat 6).
+- **Deck Sifter** (`deck_sifter`, 8 SU/RPM): `DeckSifterBlockEntity extends SifterBlockEntity`, decks in slots 1, 3, 4 (`decks()`, `meshFor(recipe)`). The topmost deck whose mesh takes the material wins; speed x number of decks holding that same mesh, wear to the freshest. One mesh per item, so the nugget cap holds. Renderer and visual are the Sifter's (only the top tray moves). Compressed (16 runs) and Supercompressed versions since chat 6.
 - **Mesh Changer** (`mesh_changer`, extends the Mesh Rack): every 10 ticks, for each touching Sifter, `changeMeshes` swaps a mesh at 10% or less for a fresher one of its kind, and fits a mesh that sifts the waiting material when none does.
 - **Yield**: `YieldMeter` counts items and nuggets over the last minute (goggles, Display Link line). **Yield Monitor** (`yield_monitor`, sensors table, reading `yield`): signal = nuggets per minute, max 15.
 - **Mixed Spoil** (`mixed_spoil`, decor table; group in `gen_sifter_recipes.py`): dirt, gravel, sand, clay ball -> 4. Sifts on every mesh for less than its parts.
 - **Rotary Screen** (`screening`) and **Shaker Table** (`table_washing`): `machines_table.py` entries, so both have Compressed and Supercompressed versions already. No metal results.
 - Not seen in a client.
+
+## Big screening (chat 6)
+
+- **Grand Screening Plant** (`grand_screening_plant`, multiblocks table, Titanium, 5x4x5, 32 SU/RPM, `screening_plant_casing`): bulk breaking, spoil mixing and screening, washing. No mesh and no metal: a sifting gravel may only be an input under `recipe/sifting/` (checked by `gen_sifter_recipes.py`).
+- **Parts**: `titanium_screen_panel` (casing), `titanium_eccentric` (items table).
+- **Twins**: `compressed_deck_sifter` (`gen_screening.py`), `supercompressed_deck_sifter` (`gen_supercompressed.py` AUTO). Rotary Screen twins come from `machines_table.py`.
+- **Vibration Motor** (`vibration_motor`, upgrades table, motor slot): x1.5 speed and stress; Sifters, Deck Sifters, Rotary Screen, Shaker Table.

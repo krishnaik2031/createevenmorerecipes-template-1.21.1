@@ -17,6 +17,7 @@ public final class GeneratedUpgrades {
     /** Registers everything; called once by the mod constructor. */
     public static void init() {
         // <table>
+        upgrade("vibration_motor", MachineUpgradeItem.Kind.MOTOR, 1.5f, 1.5f, 0, false, 1f, 0f, 1f, "kinetic_sifter", "deck_sifter", "rotary_screen", "shaker_table");
         // </table>
     }
 
