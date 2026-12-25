@@ -127,6 +127,13 @@ public enum SensorReading {
             return count(level, self, range, ItemEntity.class, item -> true);
         }
     },
+    /** The time of day in sixteenths: 0 at sunrise, 4 at noon, 8 at sunset, 12 at midnight (24000 ticks a day). */
+    TIME {
+        @Override
+        int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
+            return (int) (level.getDayTime() % 24000 * 16 / 24000);
+        }
+    },
     /** 7 in rain, 15 in a thunderstorm. */
     WEATHER {
         @Override

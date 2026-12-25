@@ -101,6 +101,7 @@ WATCH = {
     "monsters": "It counts the monsters within %d blocks.",
     "dropped_items": "It counts the dropped items within %d blocks.",
     "weather": "It reads the weather: 7 rain, 15 thunderstorm.",
+    "time": "It reads the time of day: 0 at sunrise, 4 at noon, 8 at sunset, 12 at midnight.",
 }
 
 
@@ -134,6 +135,8 @@ def gives(e, h):
     how = e["gives"]
     if how == "analog":
         return "It passes the reading on as a signal of the same strength, 0 to 15."
+    if how[0] == "window":
+        return "From %d to %d of 15, it gives a full signal." % how[1:]
     if how[0] == "switch":
         return "From %d of 15 on, it gives a full signal." % how[1]
     if how[0] == "pulse":

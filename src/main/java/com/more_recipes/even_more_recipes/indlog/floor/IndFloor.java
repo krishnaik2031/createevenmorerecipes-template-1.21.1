@@ -45,13 +45,13 @@ public final class IndFloor {
     public static final Machine<FreightLiftBlock, FreightLiftBlockEntity> FREIGHT_LIFT = WorkshopMachines.register("freight_lift",
         FreightLiftBlock::new, FreightLiftBlockEntity::new, metal(MapColor.COLOR_ORANGE));
 
-    public static final Machine<RackingBayBlock, RackingBayBlockEntity> RACKING_BAY = WorkshopMachines.register(Tier.STEEL.id,
+    public static final Machine<RackingBayBlock, RackingBayBlockEntity> RACKING_BAY = WorkshopMachines.register(Tier.STEEL.id(),
         p -> new RackingBayBlock(p, Tier.STEEL, () -> IndFloor.RACKING_BAY.type().get()),
         (type, pos, state) -> new RackingBayBlockEntity(type, pos, state, Tier.STEEL), metal(MapColor.COLOR_GRAY));
-    public static final Machine<RackingBayBlock, RackingBayBlockEntity> HEAVY_RACKING_BAY = WorkshopMachines.register(Tier.HEAVY.id,
+    public static final Machine<RackingBayBlock, RackingBayBlockEntity> HEAVY_RACKING_BAY = WorkshopMachines.register(Tier.HEAVY.id(),
         p -> new RackingBayBlock(p, Tier.HEAVY, () -> IndFloor.HEAVY_RACKING_BAY.type().get()),
         (type, pos, state) -> new RackingBayBlockEntity(type, pos, state, Tier.HEAVY), metal(MapColor.COLOR_LIGHT_GRAY));
-    public static final Machine<RackingBayBlock, RackingBayBlockEntity> COMPRESSED_RACKING_BAY = WorkshopMachines.register(Tier.COMPRESSED.id,
+    public static final Machine<RackingBayBlock, RackingBayBlockEntity> COMPRESSED_RACKING_BAY = WorkshopMachines.register(Tier.COMPRESSED.id(),
         p -> new RackingBayBlock(p, Tier.COMPRESSED, () -> IndFloor.COMPRESSED_RACKING_BAY.type().get()),
         (type, pos, state) -> new RackingBayBlockEntity(type, pos, state, Tier.COMPRESSED), metal(MapColor.COLOR_ORANGE));
 
@@ -73,8 +73,26 @@ public final class IndFloor {
             DisplaySource.BY_BLOCK.add(bay.block().get(), racking);
     }
 
+    private static final List<Machine<RackingBayBlock, RackingBayBlockEntity>> TABLE_RACKS = new java.util.ArrayList<>();
+
+    /** A rack of tools/tables/storage_table.py; called from StorageKit's generated lines. */
+    public static void rack(String id, int lanes, int depth, MapColor colour) {
+        RackingBayBlockEntity.Tier tier = new RackingBayBlockEntity.Tier(id, lanes, depth);
+        var self = new java.util.concurrent.atomic.AtomicReference<Machine<RackingBayBlock, RackingBayBlockEntity>>();
+        self.set(WorkshopMachines.register(id, p -> new RackingBayBlock(p, tier, () -> self.get().type().get()),
+            (type, pos, state) -> new RackingBayBlockEntity(type, pos, state, tier), metal(colour)));
+        TABLE_RACKS.add(self.get());
+    }
+
+    /** The racks of the table, for their Ponder scene. */
+    public static List<Machine<RackingBayBlock, RackingBayBlockEntity>> tableRacks() {
+        return TABLE_RACKS;
+    }
+
     public static List<Machine<RackingBayBlock, RackingBayBlockEntity>> racks() {
-        return List.of(RACKING_BAY, HEAVY_RACKING_BAY, COMPRESSED_RACKING_BAY);
+        var all = new java.util.ArrayList<>(List.of(RACKING_BAY, HEAVY_RACKING_BAY, COMPRESSED_RACKING_BAY));
+        all.addAll(TABLE_RACKS);
+        return all;
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -85,7 +103,10 @@ public final class IndFloor {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(GRAVITY_ROLLER_ITEM, STEEL_GRAVITY_ROLLER_ITEM, BLAZESTEEL_GRAVITY_ROLLER_ITEM, FREIGHT_LIFT.item(),
-            RACKING_BAY.item(), HEAVY_RACKING_BAY.item(), COMPRESSED_RACKING_BAY.item(), PICKING_DISPLAY.item(), CROSS_DOCK_GATE.item());
+        var items = new java.util.ArrayList<DeferredItem<? extends Item>>(List.of(GRAVITY_ROLLER_ITEM, STEEL_GRAVITY_ROLLER_ITEM,
+            BLAZESTEEL_GRAVITY_ROLLER_ITEM, FREIGHT_LIFT.item(), RACKING_BAY.item(), HEAVY_RACKING_BAY.item(), COMPRESSED_RACKING_BAY.item(),
+            PICKING_DISPLAY.item(), CROSS_DOCK_GATE.item()));
+        TABLE_RACKS.forEach(rack -> items.add(rack.item()));
+        return items;
     }
 }

@@ -8,6 +8,7 @@ An entry is a dict:
   kind    ("speed_rail", top speed, speed added a tick)     powered rail; vanilla top speed is 0.4 blocks a tick
           ("brake_rail", crawl speed)                       holds carts to a crawl while unpowered
           ("station_rail", s1, s2, s3, s4)                  stops a cart for one of four times, in seconds
+          ("roller", blocks a tick)                                  gravity roller, an unpowered downhill conveyor
           "dispenser_rail"  "catcher_rail"                  same work as the Cart Dispenser and Catcher Rails
           ("walkway", speed: rpm a block a tick, top speed, stress per rpm)      ("escalator", the same three)
           ("cannon", range, top speed, stress per rpm)      throws riders at a Launch Marker
