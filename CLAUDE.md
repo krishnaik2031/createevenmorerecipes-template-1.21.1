@@ -7,6 +7,7 @@
 - **Plans live in the repo** (`guide/plans/<name>-plan.md`, finished ones in `archive/`; public, so no personal details), not in Claude's memory, so local and cloud sessions share them.
 - **Cloud sessions are the normal case** (`CLAUDE_CODE_REMOTE=true`): work on the session branch, no worktree; never push `main` directly: it changes only through PRs. When a task is finished (build and checks pass) run `/finish` yourself: `tools/finish_all.sh` syncs, builds, runs every check, gives the version number (never bump `mod_version` yourself), opens a PR and merges it once CI passes. Push at natural stops too: an unpushed VM is lost. Differences, timings, download problems: `guide/cloud.md`.
 - **Merging:** merge your PRs into `main` yourself without asking the user, and resolve conflicts yourself (on the branch, then rerun the full check); ask only about one you have no idea how to resolve.
+- **Other sessions may be running:** assume other chats are changing this repo at the same time. Sync with `main` before starting and before finishing, don't touch branches, worktrees or PRs you didn't create, and treat unexpected changes on `main` as another session's work, never something to revert.
 - **Local sessions:** every task that changes files, however small, gets its own worktree, never `main` or the current branch (tell the user): `git worktree add -q ../<name> -b <name>`. When it is finished (build and checks pass) run `/finish` yourself. Only remove worktrees and branches you created.
 
 ## What this is
