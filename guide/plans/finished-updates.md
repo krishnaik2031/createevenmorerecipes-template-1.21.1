@@ -72,3 +72,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Oil Expansion (60 features + polish, 2026-12-22 to 2026-12-25):** `guide/systems/oil-expansion.md`, plan in `archive/oil-expansion-plan.md`: drilling and wells, heavy crude, tar, lube, rubber, plastics, fuel and power, refinery scale and control. Left out: Supercompressed twins of its Workshop machines (listed as pending in `check_supercompressed.py`).
 
 **Sifting Industry (2026-12-22 to 2026-12-25, 10 chats):** `workshop/meshes/`, `workshop/screening/`, `workshop/soil/` (`guide/systems/sifting.md`): specialty and tier meshes, mesh upkeep, gravel supply, screening machines and the Grand Screening Plant, treasure and museum, worms and graded soils, shells and pearls. Leftovers: nothing played in game. Plan in `archive/sifting-industry-plan.md`.
+
+**Steel Variants (10 chats, last merged 2026-12-25):** side-grade alloys of Steel and Cast Iron with machines, decor, logistics and armour (`guide/systems/steel-variants.md`, plan in `archive/steel-variants-plan.md`).
