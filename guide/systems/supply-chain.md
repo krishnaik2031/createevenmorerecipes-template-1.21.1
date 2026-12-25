@@ -137,6 +137,17 @@ Code `supply/contracts/` (holder `Contracts`), screen `supply/client/ContractScr
 - **Tested** (temporary game test, deleted): all contracts and exchange offers load; a dock filled one by items and packages (a box with a stray stick refused) and one by fluid across a reload, paid vouchers and reputation; a dropped clipboard refused; the board counts.
 - Not seen in a client: the office screen and its buttons, the three models, goggles, Display Links, the Order Scheduler taking a clipboard.
 
+## Advanced and multiplayer contracts (chat 7)
+
+Generator `tools/supply/gen_supply_chat7.py`; the new contracts are lines in `tools/tables/contracts_table.py`.
+
+- **Terms** (`ContractRef.Terms`; contract JSON keys `time`, `standing`, `courier`): rush contracts vanish at their deadline (the ledger drops them on every `get`); standing ones restart with `round + 1` and pay each round; courier ones add a Sealed Crate line.
+- **Sealed Crate**: handed out with a courier contract, stores instance, the taker's position and dimension. The dock takes it only `courier` blocks away (`SableCompat.distanceSqr`), same dimension.
+- **Standing contracts from the network**: a standing clipboard used on an Order Scheduler makes it follow the contract: the whole round's missing items are ordered once (never partial), again after the round is filled. Loading a slip ends it.
+- **Player Order Board**: owner clicks with items, upper part asks (6 lines, 999 each), lower part (the tray, below 6/16) holds payment (9 stacks). One courier takes the job (sneak, empty hand); deliveries by hand, funnel or package. Filled: owner collects the goods (or pipes them out), courier the payment. Only the owner can break it; comparator = progress, 15 when filled.
+- **Company Ledger**: every player with a filled contract, best reputation first (goggles, chat, Display Source, comparator = leader's level x 3).
+- **Tested** (temporary game test, deleted): order board from payment to payout across a reload; standing restart; crate refused near and taken far; rush expiry; the new contracts load. Not seen in a client: models, tooltips, tag texts in the office screen, Display Link.
+
 ## Shared screens, ledger and tables (travel templates chat 2)
 - **`util/screen/`**: a block entity implements `ScreenHost` (`screenId`, `screenData`, `mayUse`, `press`); `ScreenPackets.open` sends the data, the one `Press` packet comes back with the reach check (12 blocks, `SableCompat`). `client/ControlScreen` gives the frame, a scrolling searchable list of the compounds in "Rows", number columns (scroll; Ctrl 10, Shift 64) and cycle columns (click), the remove x and a footer. A new screen is a subclass plus a line in `client/ClientScreens`.
 - **`util/data/Ledger`**: `Ledger.of(name, codec).get(server)` is a saved string-keyed map (`put`, `remove`, `edit`). Nothing in the mod uses it yet.

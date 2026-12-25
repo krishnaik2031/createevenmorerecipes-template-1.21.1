@@ -6,6 +6,7 @@ import com.more_recipes.even_more_recipes.supply.control.RulesBlockEntity;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -19,7 +20,30 @@ import java.util.UUID;
  * the client needs no datapack.
  */
 public record ContractRef(UUID owner, UUID instance, ResourceLocation contract, List<Line> lines, int vouchers,
-                          int reputation, boolean closed) {
+                          int reputation, boolean closed, Terms terms) {
+    /** Rush time in seconds and its end (game time), standing (restarts when filled), courier distance, completed rounds. */
+    public record Terms(int time, long deadline, boolean standing, int courier, int round) {
+        public static final Terms NONE = new Terms(0, 0, false, 0, 0);
+        static final Codec<Terms> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Codec.INT.optionalFieldOf("time", 0).forGetter(Terms::time),
+            Codec.LONG.optionalFieldOf("deadline", 0L).forGetter(Terms::deadline),
+            Codec.BOOL.optionalFieldOf("standing", false).forGetter(Terms::standing),
+            Codec.INT.optionalFieldOf("courier", 0).forGetter(Terms::courier),
+            Codec.INT.optionalFieldOf("round", 0).forGetter(Terms::round)
+        ).apply(i, Terms::new));
+
+        public Component tag() {
+            MutableComponent tag = Component.empty();
+            if (time > 0)
+                tag.append(" ").append(Component.translatable("createevenmorerecipes.contract.tag.rush", time / 60));
+            if (standing)
+                tag.append(" ").append(Component.translatable("createevenmorerecipes.contract.tag.standing"));
+            if (courier > 0)
+                tag.append(" ").append(Component.translatable("createevenmorerecipes.contract.tag.courier", courier));
+            return tag;
+        }
+    }
+
 
     /** A wanted stack (a fluid stand-in for a fluid, amounts in mB), how much and how much has arrived. */
     public record Line(ItemStack icon, int need, int have) {
@@ -57,7 +81,8 @@ public record ContractRef(UUID owner, UUID instance, ResourceLocation contract, 
         Line.CODEC.listOf().fieldOf("lines").forGetter(ContractRef::lines),
         Codec.INT.fieldOf("vouchers").forGetter(ContractRef::vouchers),
         Codec.INT.fieldOf("reputation").forGetter(ContractRef::reputation),
-        Codec.BOOL.optionalFieldOf("closed", false).forGetter(ContractRef::closed)
+        Codec.BOOL.optionalFieldOf("closed", false).forGetter(ContractRef::closed),
+        Terms.CODEC.optionalFieldOf("terms", Terms.NONE).forGetter(ContractRef::terms)
     ).apply(i, ContractRef::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ContractRef> STREAM_CODEC =
@@ -72,7 +97,18 @@ public record ContractRef(UUID owner, UUID instance, ResourceLocation contract, 
     }
 
     public ContractRef closedCopy() {
-        return new ContractRef(owner, instance, contract, lines, vouchers, reputation, true);
+        return new ContractRef(owner, instance, contract, lines, vouchers, reputation, true, terms);
+    }
+
+    public ContractRef withLines(List<Line> next) {
+        return new ContractRef(owner, instance, contract, next, vouchers, reputation, false, terms);
+    }
+
+    /** A standing contract after it was filled: nothing delivered, one round more. */
+    public ContractRef restarted() {
+        return new ContractRef(owner, instance, contract,
+            lines.stream().map(line -> new Line(line.icon(), line.need(), 0)).toList(), vouchers, reputation, false,
+            new Terms(terms.time(), terms.deadline(), terms.standing(), terms.courier(), terms.round() + 1));
     }
 
     /** Delivered share of everything asked, 0 to 100. */
