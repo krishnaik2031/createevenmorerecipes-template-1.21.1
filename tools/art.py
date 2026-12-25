@@ -8,7 +8,7 @@ plate(colour, seed=0)                the same with a bevelled edge and four rive
 item_shape(shape, base, accent)      a drawn item; shapes: ITEM_SHAPES (`gen_items.py --art OUT` shows them)
 casing(metal, accent, compressed)    a machine's bolted side with a coloured band; `compressed` gives it the gold frame
 ribbed(metal, accent, compressed)    a machine's inner body
-MACHINE_SHAPES, METALS               stock machine models (boxes with "#side" and "#drum") and casing colours (`gen_machines.py --art OUT`)
+MACHINE_SHAPES, METALS, SUPER_LINE   stock machine models (boxes with "#side" and "#drum") and casing colours (`gen_machines.py --art OUT`)
 """
 
 import random
@@ -16,7 +16,21 @@ import sys
 
 from PIL import Image, ImageDraw
 
-METALS = {"cast_iron": (92, 95, 102), "bronze": (176, 122, 62), "steel": (128, 138, 150)}
+METALS = {
+    "cast_iron": (92, 95, 102),
+    "bronze": (176, 122, 62),
+    "steel": (128, 138, 150),
+    "titanium": (150, 156, 180),
+    "carbon_steel": (66, 76, 100),
+}
+# The metal whose Sheet Blocks upgrade a Compressed block of each metal to Supercompressed (gen_supercompressed.py LINES)
+SUPER_LINE = {
+    "cast_iron": "fortified_steel",
+    "bronze": "titanium",
+    "steel": "blazesteel",
+    "titanium": "blazesteel",
+    "carbon_steel": "blazesteel",
+}
 # The frame gen_supercompressed.py recognises by its exact colours and recasts in the upgrade metal (its GOLD_FRAME)
 GOLD_LIGHT, GOLD_DARK, GOLD_RIVET = (0xF2, 0xCC, 0x6A), (0x8E, 0x62, 0x18), (0xFF, 0xEE, 0xA0)
 MACHINE_SHAPES = {

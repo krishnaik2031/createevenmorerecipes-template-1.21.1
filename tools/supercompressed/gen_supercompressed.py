@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools/workshop"))
 from workshop_common import save_png  # noqa: E402
+from art import SUPER_LINE  # noqa: E402
 from _check_common import Ctx  # noqa: E402
 
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
@@ -275,7 +276,7 @@ AUTO = [
     ("compressed_flour_bolter", False), ("compressed_sap_boiler", True), ("compressed_wax_press", False),
     ("compressed_candle_dipper", False),
 ]
-OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in ("bronze", "steel", "cast_iron"))
+OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in SUPER_LINE)
 METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel"}
 
 # Invisible block (no item, no loot, no model) that belongs to a machine.
@@ -330,12 +331,8 @@ def auto_machines():
         recipe = load(find_recipe(src)[0])
         sheets = {v.get("item", "") for v in (recipe["key"].values() if "key" in recipe else recipe["ingredients"])}
         if not sheets & set(OLD_SHEETS):
-            raise SystemExit("%s: its recipe needs a Bronze, Steel or Cast Iron Sheet Block, which picks the upgrade metal" % src)
-        if MOD + ":cast_iron_sheet_block" in sheets:
-            line = "fortified_steel"
-        else:
-            line = "titanium" if MOD + ":bronze_sheet_block" in sheets else "blazesteel"
-            assert line == "blazesteel" and MOD + ":steel_sheet_block" in sheets or line == "titanium", src
+            raise SystemExit("%s: its recipe needs a Sheet Block of %s, which picks the upgrade metal" % (src, " ".join(SUPER_LINE)))
+        line = next(line for metal, line in SUPER_LINE.items() if "%s:%s_sheet_block" % (MOD, metal) in sheets)
         compressed_name = names["block.%s.%s" % (MOD, src)]
         base = compressed_name.replace("Compressed ", "", 1)
         if isinstance(tanks, str):

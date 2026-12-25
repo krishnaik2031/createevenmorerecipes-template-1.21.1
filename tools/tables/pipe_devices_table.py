@@ -6,7 +6,7 @@ goggles, comparator (15 at full rate) and Display Link show its flow.
 An entry is a dict:
   id        "chlorinator"
   rate      the most that goes through, mB a tick (a Mechanical Pump at 256 RPM moves 128)
-  look      (metal, accent RGB); metals: cast_iron bronze steel
+  look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel
   craft     (pattern, key) of the plain block. Keep the gates: guide/rules.md
   info      what it is for, in a sentence. What it does is added to the tooltip and JEI page
 Optional:

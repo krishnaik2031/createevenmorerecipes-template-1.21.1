@@ -11,7 +11,7 @@ An entry is a dict:
             "plinth"   items on top
             "rack"     a Racking Bay: lanes of one item type each, far more than 54 stacks. Takes only id, shape, craft, info,
                        name, map and: lanes (1-16), depth (stacks a lane, 1-64), colour (RGB)
-  look      (material, accent RGB); materials: cast_iron bronze steel, or an RGB of your own (wood, stone)
+  look      (material, accent RGB); materials: cast_iron bronze steel titanium carbon_steel, or an RGB of your own (wood, stone)
   craft     (pattern, key[, count]). Keep the gates: guide/rules.md
   info      what it is for, in a sentence. The rest is added to the tooltip and JEI page
 Optional:

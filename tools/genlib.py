@@ -39,7 +39,7 @@ TOOLS = Path(__file__).resolve().parent
 sys.path[:0] = [str(TOOLS), str(TOOLS / "workshop")]
 import lang_add  # noqa: E402
 import tag_add  # noqa: E402
-from art import (ITEM_SHAPES, MACHINE_SHAPES, METALS, casing, item_shape, noise, pixels, plate, rect, ribbed, shade)  # noqa: E402,F401
+from art import (ITEM_SHAPES, MACHINE_SHAPES, METALS, SUPER_LINE, casing, item_shape, noise, pixels, plate, rect, ribbed, shade)  # noqa: E402,F401
 from workshop_common import (ASSETS, MOD, ROOT, box, child_model, create_texture, minecraft_texture, recolour,  # noqa: E402,F401
                              save_png, save_texture, write_model)
 
@@ -203,14 +203,14 @@ def machine(name, title, elements, textures, compressed_textures, pattern, key, 
     compressed_textures  the keys that differ, or a recolour() ramp: recoloured copies go to block/compressed_<name>/<key>.
                          None: no Compressed version, only the plain block (any BlockKit block)
     pattern, key         crafting of the plain machine (recipe/<path>/<name>.json)
-    sheet                cast_iron | bronze | steel: the Compressed recipe is GMG / SBS / GSG with that metal's gears (G) and Sheet
+    sheet                a metal of METALS (cast_iron bronze steel titanium carbon_steel): the Compressed recipe is GMG / SBS / GSG with that metal's gears (G) and Sheet
                          Blocks (S), a Thermal Mechanism (M) and the plain machine (B). compressed_key overrides letters
     recipe               (recipe type, "JEI Title") of a MachineKit machine; its page is then info.machine.<name>
     tips                 (condition, behaviour) pairs of both tooltips; facing=True for a block with horizontal `facing`
 
     A MachineKit machine still needs `python3 tools/supercompressed/gen_supercompressed.py` afterwards."""
-    if sheet not in ("cast_iron", "bronze", "steel"):
-        raise ValueError("%s: sheet must be cast_iron, bronze or steel (it picks the Supercompressed metal)" % name)
+    if sheet not in METALS:
+        raise ValueError("%s: sheet must be one of %s (it picks the Supercompressed metal)" % (name, " ".join(METALS)))
     twin = "compressed_" + name
     tiers = [name] if compressed_textures is None else [name, twin]
     if compressed_textures is None:
