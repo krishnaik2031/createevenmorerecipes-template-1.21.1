@@ -8,7 +8,7 @@
   ],
   "key": {
     "P": {
-      "tag": "gated/plates/steel"
+      "tag": "createevenmorerecipes:gated/plates/steel"
     },
     "C": {
       "item": "create:content_observer"

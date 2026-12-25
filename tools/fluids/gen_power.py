@@ -29,12 +29,12 @@ BLOCKS = {  # id: (title, stripe colour, elements, facing)
 }
 
 CRAFT = {
-    "drum_filling_line": (["PSP", "FMF", "PKP"], {"P": "#gated/plates/cast_iron", "S": "create:spout",
+    "drum_filling_line": (["PSP", "FMF", "PKP"], {"P": "#createevenmorerecipes:gated/plates/cast_iron", "S": "create:spout",
                                                    "F": "create:fluid_pipe", "M": "thermal_mechanism",
                                                    "K": "create:shaft"}),
-    "filling_station": (["PCP", "PFP", "PMP"], {"P": "#gated/plates/steel", "C": "create:content_observer",
+    "filling_station": (["PCP", "PFP", "PMP"], {"P": "#createevenmorerecipes:gated/plates/steel", "C": "create:content_observer",
                                                 "F": "fuel_pump", "M": "create:precision_mechanism"}),
-    "engine_sump": (["P P", "PMP", "PPP"], {"P": "#gated/plates/steel", "M": "thermal_mechanism"}),
+    "engine_sump": (["P P", "PMP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/steel", "M": "thermal_mechanism"}),
 }
 
 TOOLTIPS = {
