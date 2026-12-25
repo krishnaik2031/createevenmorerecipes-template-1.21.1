@@ -9,6 +9,8 @@ An entry is a dict:
   info        how it is made and what it is for: the JEI page of the ingot and sheet
   recipes     what makes the ingot (or an ore below): lines as in recipes_table.py. Keep the gates and "no infinite metal" (guide/rules.md)
 Optional:
+  blocks      True: its building blocks too: casing, encased shaft and cogwheels, plating (slab, stairs, wall), grating, catwalk,
+              bars, door and lamp, with recipes, tags, names and connected textures
   name        shown name (default: the id in words)
   hardness, resistance   of its blocks (default 5.5, 7)
   map         MapColor constant (default METAL)

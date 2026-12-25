@@ -11,6 +11,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
+import metal_blocks  # noqa: E402
 from metals_table import METALS  # noqa: E402
 from recipe_lines import expand, write  # noqa: E402
 from tables_common import Owned, check_keys, colours, files_named, fill_marks, g, load, names, stops, title, write_text  # noqa: E402
@@ -19,7 +20,7 @@ PACKAGE = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/utility_all
 CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
 C_TAGS = g.RES_DATA / "c/tags/item"
 NEEDED = {"id", "ramp", "info", "recipes"}
-OPTIONAL = {"name", "hardness", "resistance", "map", "molten", "ore"}
+OPTIONAL = {"name", "hardness", "resistance", "map", "molten", "ore", "blocks"}
 ORE_KEYS = {"size", "per_chunk", "y", "biomes", "tool"}
 ITEMS = {"ingot": "ingots", "nugget": "nuggets", "sheet": "plates", "rod": "rods", "gear": "gears", "bolts": "bolts", "spring": "springs",
          "wire": "wires", "bushing": "bushings", "offcuts": None}
@@ -171,7 +172,7 @@ public final class GeneratedOres {
 
 
 def main():
-    owned = Owned(HERE / "generated_metals.json", __file__, HERE / "recipe_lines.py")
+    owned = Owned(HERE / "generated_metals.json", __file__, HERE / "recipe_lines.py", HERE / "metal_blocks.py")
     art, parts = (load("alloys/gen_alloy_assets.py"), load("alloys/gen_alloy_recipes.py")) if METALS else (None, None)
     for m in METALS:
         check_keys(m, NEEDED, OPTIONAL)
@@ -202,10 +203,13 @@ def main():
             write(owned, line, "table_metals")
         if "ore" in m:
             ore(owned, m)
+        if m.get("blocks"):
+            metal_blocks.blocks(owned, m, name)
         owned.lang({"item.%s.%s_%s" % (g.MOD, uid, part): "%s %s" % (name, title(part)) for part in ITEMS})
         owned.lang({"block.%s.%s_%s" % (g.MOD, uid, block): text % name for block, text in BLOCKS.items()})
         owned.lang({"%s.info.utility_alloys.metal.%s" % (g.MOD, uid): m["info"]})
     java()
+    metal_blocks.java(METALS)
     changed = owned.changed()
     print("%d metals, %d removed" % (len(METALS), owned.finish()))
     if changed:

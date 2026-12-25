@@ -10,6 +10,9 @@ A line is (id, food, art, recipe[, options]):
            ("create:mixing"), or "shapeless". inputs: genlib specs ("flour" is ours, "minecraft:sugar", "#c:eggs") and
            ("fluid id or #tag", mb). extra: {"time": ticks, "heat": "heated"}
   options  {"name": "Shown Name", "tip": "Tooltip summary."}  (an ingredient should have a tip saying how it is made)
+           Placeable food: {"servings": "cake" | "bar" | "feast", "block": "berry_pie", "block_name": "Berry Pie"}. The line is then
+           one serving (a slice, a square, a bowl) and the recipe makes the whole block: a cake or bar gives 7 servings (by hand,
+           or with a Cake Knife), a feast 6 (by hand, or onto a Dinner Plate). The block is drawn from the line's colours.
 
 Example:
   ("waffle", (6, 0.6), ("square", (214, 160, 82), (240, 204, 128), (150, 98, 40)),
@@ -104,3 +107,5 @@ FOODS = [
 
 FOOD_DISHES = [(line[0], *line[1]) for line in FOODS if line[1]]
 FOOD_INGREDIENTS = [(line[0],) for line in FOODS if not line[1]]
+# Lines whose recipe makes a placed block: the block gives them, no recipe does (check_food.py)
+FOOD_SERVINGS = [line[0] for line in FOODS if len(line) > 4 and "servings" in line[4]]
