@@ -20,4 +20,7 @@ and fluids with their own behaviour, stay hand-written (guide/systems/fluids-and
 """
 
 FLUIDS = [
+    ("flocculant", "WATERY", "C9C08A", "", {
+        "made": "Mixing Alum into water.", "used": "The Flocculator, to clear silt water, greywater, sewage and brackish water.",
+        "recipes": [("mixing", "flocculant", ["alum", ("minecraft:water", 250)], ("flocculant", 250))]}),
 ]

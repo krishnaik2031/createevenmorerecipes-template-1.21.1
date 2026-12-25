@@ -1,0 +1,62 @@
+{
+ "low_tank_alarm": {
+  "hash": "f99b14ca816f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/low_tank_alarm/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/low_tank_alarm/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/low_tank_alarm.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/low_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/low_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/low_tank_alarm.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:low_tank_alarm"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.low_tank_alarm",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.summary",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.condition1",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.behaviour1",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.condition2",
+   "block.createevenmorerecipes.low_tank_alarm.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.low_tank_alarm"
+  ]
+ },
+ "full_tank_alarm": {
+  "hash": "5760c128e9d1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/full_tank_alarm/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/full_tank_alarm/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/full_tank_alarm.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/full_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/full_tank_alarm.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/full_tank_alarm.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:full_tank_alarm"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.full_tank_alarm",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.summary",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.condition1",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.behaviour1",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.condition2",
+   "block.createevenmorerecipes.full_tank_alarm.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.full_tank_alarm"
+  ]
+ }
+}

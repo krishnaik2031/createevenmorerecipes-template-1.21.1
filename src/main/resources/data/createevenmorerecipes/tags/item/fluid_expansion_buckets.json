@@ -314,6 +314,7 @@
     "createevenmorerecipes:silt_water_bucket",
     "createevenmorerecipes:thermal_oil_bucket",
     "createevenmorerecipes:hot_thermal_oil_bucket",
-    "createevenmorerecipes:scalding_thermal_oil_bucket"
+    "createevenmorerecipes:scalding_thermal_oil_bucket",
+    "createevenmorerecipes:flocculant_bucket"
   ]
 }

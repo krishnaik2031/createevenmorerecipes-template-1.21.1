@@ -19,6 +19,15 @@ Example:
 """
 
 ITEMS = [
+    # Fluid Expansion V: clean water
+    ("ion_exchange_resin", ("pellets", (214, 168, 66)), ("create:mixing", ["2x pvc_resin", "sulfur", ("minecraft:water", 250)], 4, {"heat": "heated"}),
+     {"tip": "Beads for the _Ion Exchange Column_. Come out spent; salt water regenerates them."}),
+    ("spent_resin", ("pellets", (128, 112, 90)), [], {"name": "Spent Resin", "tip": "Full of hardness. An _Ion Exchange Column_ regenerates it with salt."}),
+    ("alum", ("crystal", (226, 232, 240)), ("create:mixing", ["minecraft:clay_ball", "sulfur", ("minecraft:water", 250)], 2, {"heat": "heated"}),
+     {"tip": "Mix it into water to make _Flocculant_."}),
+    ("halite_crystal", ("crystal", (222, 228, 236)), [], {"name": "Halite Crystal", "tip": "Grown in a _Salt Crystallizer_. For decoration."}),
+    ("rose_salt_crystal", ("crystal", (232, 146, 138)), [], {"name": "Rose Salt Crystal", "tip": "Grown from Nether Brine in a _Salt Crystallizer_."}),
+    ("epsom_salt", ("powder", (236, 236, 230)), [], {"name": "Epsom Salt", "tip": "Crystallized from Deep Brine. For decoration."}),
     ("factory_time_upgrade", ("board", (176, 141, 66), (90, 170, 220)),
      ("shaped", [" P ", "BCB", " P "], {"P": "create:precision_mechanism", "B": "#c:plates/brass", "C": "minecraft:clock"}, 1),
      {"name": "Factory Time Upgrade", "tip": "Right-click a Factory Ledger: trips may last _1 hour_ longer. Two at most, never over 8 hours.", "stack": 16,

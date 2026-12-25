@@ -15,6 +15,12 @@ public final class GeneratedItems {
     private static final List<DeferredItem<Item>> ITEMS = new ArrayList<>();
 
     static {
+        add("ion_exchange_resin", new Item.Properties());
+        add("spent_resin", new Item.Properties());
+        add("alum", new Item.Properties());
+        add("halite_crystal", new Item.Properties());
+        add("rose_salt_crystal", new Item.Properties());
+        add("epsom_salt", new Item.Properties());
         add("factory_time_upgrade", new Item.Properties().stacksTo(16));
         add("factory_efficiency_upgrade", new Item.Properties().stacksTo(16));
     }

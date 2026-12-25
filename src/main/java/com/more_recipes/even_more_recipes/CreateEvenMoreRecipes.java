@@ -807,6 +807,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.indlog.IndLog.register(modEventBus); // Industrial Logistics
         com.more_recipes.even_more_recipes.postal.Postal.register(modEventBus); // Vanilla+ Logistics (Postal)
         com.more_recipes.even_more_recipes.awayfactory.AwayFactory.init(); // Away Factory
+        com.more_recipes.even_more_recipes.water.Water5.init(); // Fluid Expansion V chat 1
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         com.more_recipes.even_more_recipes.measuring.Measuring.register(modEventBus);

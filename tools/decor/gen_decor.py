@@ -44,6 +44,12 @@ from tables_common import g, one  # noqa: E402
 from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, write_json  # noqa: E402
 
 BLOCKS = [
+    # Fluid Expansion V: crystals
+    ("halite_block", "set", None, "minecraft:block/quartz_block_side@#dfe6ee", "Halite Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:halite_crystal"})}),
+    ("rose_salt_block", "set", None, "minecraft:block/quartz_block_side@#e8948c", "Rose Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:rose_salt_crystal"})}),
+    ("epsom_salt_block", "set", None, "minecraft:block/snow@#e9e9e0", "Epsom Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:epsom_salt"})}),
+    ("halite_lamp", "lamp", None, "minecraft:block/quartz_block_side@#f4f8ff|minecraft:block/iron_block@#8a9099", "Halite Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:halite_crystal", "T": "minecraft:torch"}), "light": 15}),
+    ("rose_salt_lamp", "lamp", None, "minecraft:block/quartz_block_side@#ffb0a0|minecraft:block/iron_block@#8a9099", "Rose Salt Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:rose_salt_crystal", "T": "minecraft:torch"}), "light": 14}),
     ("tatami_mat_block", "cube", "minecraft:hay_block", "minecraft:block/hay_block_top@#b9c27a", "Tatami Mat", {"tool": "hoe", "like": "HAY_BLOCK"}),
     ("brushed_stainless_panel", "cube", "createevenmorerecipes:stainless_steel_plating", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel"),
     ("brushed_stainless_panel_slab", "slab", "brushed_stainless_panel", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel Slab"),

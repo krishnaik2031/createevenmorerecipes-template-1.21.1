@@ -31,4 +31,12 @@ By hand: two fluids mixed, items added, several outlets.
 """
 
 DEVICES = [
+    {"id": "chlorinator", "rate": 64, "look": ("steel", (150, 200, 110)), "compressed": True, "redstone": "stops",
+     "only": "createevenmorerecipes:soft_water", "into": ("potable_water", 1, 1),
+     "craft": (["PRP", "FMF", "PRP"], {"P": "#gated/plates/steel", "R": "salt", "F": "create:fluid_pipe", "M": "chemical_mechanism"}),
+     "info": "Doses soft water so it is safe to drink. Stops on a redstone signal."},
+    {"id": "uv_steriliser", "name": "UV Steriliser", "rate": 48, "look": ("bronze", (140, 110, 230)), "compressed": True, "redstone": "opens",
+     "only": "createevenmorerecipes:rain_water", "into": ("potable_water", 2, 1),
+     "craft": (["PGP", "FMF", "PGP"], {"P": "#gated/plates/bronze", "G": "minecraft:glowstone_dust", "F": "create:fluid_pipe", "M": "thermal_mechanism"}),
+     "info": "A lamp that kills what lives in rain water. Runs while it has a redstone signal."},
 ]
