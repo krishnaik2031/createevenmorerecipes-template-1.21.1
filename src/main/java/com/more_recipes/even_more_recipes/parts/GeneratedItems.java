@@ -17,6 +17,12 @@ public final class GeneratedItems {
     static {
         add("ballistic_plate", new Item.Properties());
         add("blast_hinge", new Item.Properties());
+        add("ion_exchange_resin", new Item.Properties());
+        add("spent_resin", new Item.Properties());
+        add("alum", new Item.Properties());
+        add("halite_crystal", new Item.Properties());
+        add("rose_salt_crystal", new Item.Properties());
+        add("epsom_salt", new Item.Properties());
         add("spent_catalyst", new Item.Properties());
         add("titanium_screen_panel", new Item.Properties());
         add("titanium_eccentric", new Item.Properties());

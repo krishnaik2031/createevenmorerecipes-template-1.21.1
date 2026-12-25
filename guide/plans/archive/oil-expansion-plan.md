@@ -1,6 +1,6 @@
 ---
 name: oil-expansion-plan
-description: "Oil Expansion plan, 2026-12-22: 60 features, 10 chats of 6 + polish/audit chat 11; production lines from drilling to rubber, plastics, fuel and refinery control; chats 4-6 moved here from Gas Expansion; chats 1-10 built, next chat 11"
+description: "Oil Expansion plan, 2026-12-22: 60 features, 10 chats of 6 + polish/audit chat 11; production lines from drilling to rubber, plastics, fuel and refinery control; chats 4-6 moved here from Gas Expansion; all 11 chats built"
 metadata:
   node_type: memory
   type: project
@@ -34,7 +34,7 @@ Planned 2026-12-22 (`/plan-update Expansion on oil industry`). Approved as prese
 8. **Plastics (Sonnet low) - DONE 2026-12-23, v1.0.312:** (43) Blow Moulder (bottles, drums, cans); (44) Film Blower; (45) film goods: greenhouse sheeting, wrapped bales; (46) Thermoformer (Acrylic Sheet -> domes, curved windows, trays); (47) foam boards (Polystyrene Pellets + Butane / Isobutane); (48) Plastics Recycler (regrind, at a loss).
 9. **Fuel and power (Sonnet medium, long-distance links) - DONE 2026-12-25:** (49) Drum Filling Line for the Steel Drum and Jerrycan; (50) buried trunk pipeline between two stations; (51) Filling Station with item prices (extends the Fuel Pump); (52) Heavy Marine Diesel on Bunker Fuel; (53) Turbocharger for the Combustion Engine; (54) Motor Oil, gives Spent Oil back.
 10. **Refinery scale and control (Opus high, touches ChemCore, Column, frame and Grand controllers) - DONE 2026-12-25:** (55) Petroleum Complex grand multiblock, several cuts at once; (56) Catalyst Regenerator; (57) Sulfur Recovery Unit; (58) Floating-Roof Tank (roof shows the level); (59) Control Room showing which step of a line is starved or blocked; (60) Crude Assay Lab, matched crude blends yield more.
-11. **Polish + audit (Sonnet low; optional Opus high final review):** Ponder, JEI pages, advancements, performance, Sable run, balance, guide.
+11. **Polish + audit (Sonnet low; optional Opus high final review) - DONE 2026-12-25:** Ponder, JEI pages, advancements, performance, Sable run, balance, guide.
 
 ## Extras to fold in per chat
 - Compressed twins of the main machines; Parallel / Routed Hydrocracker (chat 4) and Tar Still (chat 5), taken over from Gas Expansion feature 52; JEI info page and advancement per system; a comparator or Display Source where a level matters; Ponder for anything not obvious.

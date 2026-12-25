@@ -24,6 +24,15 @@ ITEMS = [
      {"tip": "Stamped from two _Armour Plates_ by the _Drop Press_. Goes into _Armour Steel_ armour."}),
     ("blast_hinge", ("gear", (96, 108, 92)), [],
      {"tip": "Stamped by the _Drop Press_. Hangs a _Bulkhead Door_."}),
+    # Fluid Expansion V: clean water
+    ("ion_exchange_resin", ("pellets", (214, 168, 66)), ("create:mixing", ["2x pvc_resin", "sulfur", ("minecraft:water", 250)], 4, {"heat": "heated"}),
+     {"tip": "Beads for the _Ion Exchange Column_. Come out spent; salt water regenerates them."}),
+    ("spent_resin", ("pellets", (128, 112, 90)), [], {"name": "Spent Resin", "tip": "Full of hardness. An _Ion Exchange Column_ regenerates it with salt."}),
+    ("alum", ("crystal", (226, 232, 240)), ("create:mixing", ["minecraft:clay_ball", "sulfur", ("minecraft:water", 250)], 2, {"heat": "heated"}),
+     {"tip": "Mix it into water to make _Flocculant_."}),
+    ("halite_crystal", ("crystal", (222, 228, 236)), [], {"name": "Halite Crystal", "tip": "Grown in a _Salt Crystallizer_. For decoration."}),
+    ("rose_salt_crystal", ("crystal", (232, 146, 138)), [], {"name": "Rose Salt Crystal", "tip": "Grown from Nether Brine in a _Salt Crystallizer_."}),
+    ("epsom_salt", ("powder", (236, 236, 230)), [], {"name": "Epsom Salt", "tip": "Crystallized from Deep Brine. For decoration."}),
     # ---- Oil Expansion chat 10 ----
     ("spent_catalyst", ("powder", (74, 70, 66)), [],
      {"tip": "Coked catalyst fines out of the Catalytic Cracker. Burn them clean in a Catalyst Regenerator."}),
