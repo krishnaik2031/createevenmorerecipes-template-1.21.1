@@ -110,6 +110,7 @@ public final class MachineKit {
             for (var machine : List.of(tiers.plain(), tiers.compressed(), tiers.supercompressed()))
                 DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         }
+        RowKit.commonSetup();
     }
 
     @SuppressWarnings("unchecked")
@@ -118,6 +119,7 @@ public final class MachineKit {
             for (Machine<KitMachineBlock, KitMachineBlockEntity> machine : tiers.machines())
                 WorkshopMachineBlockEntity.registerCapabilities(event,
                     (BlockEntityType<WorkshopMachineBlockEntity<?>>) (Object) machine.type().get());
+        RowKit.registerCapabilities(event);
     }
 
     /** Every kit machine is listed here; a holder must not list its own again. */
@@ -125,6 +127,7 @@ public final class MachineKit {
         List<ItemStack> items = new ArrayList<>();
         for (Tiers tiers : ALL)
             tiers.machines().forEach(machine -> items.add(machine.stack()));
+        items.addAll(RowKit.tabItems());
         return items;
     }
 }

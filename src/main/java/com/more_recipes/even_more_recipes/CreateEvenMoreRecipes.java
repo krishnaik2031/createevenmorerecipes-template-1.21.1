@@ -762,6 +762,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.measuring.kit.InstrumentKit.init(); // tools/tables/gen_instruments.py
         com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
         com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
+        com.more_recipes.even_more_recipes.containerkit.ContainerKit.init(); // tools/tables/gen_containers.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.init();
         com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();
@@ -1197,6 +1198,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.ITEMS.forEach(out);
             com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.ITEMS.forEach(out);
             com.more_recipes.even_more_recipes.gear.GearKit.tabItems().forEach(out); // tools/tables/gear_table.py
+            com.more_recipes.even_more_recipes.containerkit.ContainerKit.tabItems().forEach(out); // tools/tables/containers_table.py
             com.more_recipes.even_more_recipes.gear.ArmorSetKit.tabItems().forEach(out); // tools/tables/armor_sets_table.py
             com.more_recipes.even_more_recipes.util.GeneratedTreasure.ITEMS.forEach(item -> out.accept(item.toStack())); // tools/tables/treasure_table.py
             com.more_recipes.even_more_recipes.trolley.kit.TrolleyKit.trolleys().forEach(item -> out.accept(item.toStack()));

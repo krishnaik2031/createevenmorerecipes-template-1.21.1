@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.more_recipes.even_more_recipes.fluids.cold.ColdLevel;
 
 /** The block entity of every {@link MachineKit} machine. */
-public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitRecipe> implements HeatDemander {
+public class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitRecipe> implements HeatDemander {
 
     /** The heat below, for machines with {@link MachineLayout#withHeat}; always NONE for the others. */
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
@@ -52,9 +52,14 @@ public final class KitMachineBlockEntity extends WorkshopMachineBlockEntity<KitR
         heatScanRequested = true;
     }
 
+    /** Whether the heat and cold here are enough for the recipe (row machines also ask for packaged goods). */
+    boolean satisfied(KitRecipe recipe) {
+        return recipe.heatSatisfied(heat) && cold.satisfies(recipe.cold());
+    }
+
     private boolean heatOk() {
         return currentRecipe == null || !layout.heated() && !layout.cooled()
-            || currentRecipe.heatSatisfied(heat) && cold.satisfies(currentRecipe.cold());
+            || satisfied(currentRecipe);
     }
 
     @Override

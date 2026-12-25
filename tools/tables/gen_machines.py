@@ -57,6 +57,45 @@ def crafting(owned, m):
     owned.file(*(g.RECIPES / ("crafting/machines/%s%s.json" % (p, uid)) for p in ("", "compressed_")))
 
 
+# Row versions ("rows": True): id prefix, shown prefix, casing accent (None: the machine's own), Compressed look
+ROWS = (("parallel_", "Parallel ", (190, 60, 50), False), ("routed_", "Routed ", (185, 60, 160), False),
+        ("compressed_parallel_", "Compressed Parallel ", (120, 30, 50), True))
+UP_METAL = {"cast_iron": "fortified_steel", "bronze": "titanium", "steel": "blazesteel"}
+
+
+def row_machines(owned, m, label):
+    """The Parallel, Routed and Compressed Parallel versions: art, lane blocks, crafting, lang (RowKit registers them)."""
+    uid, metal = m["id"], m["metal"]
+    shape = m["look"][0]
+    for prefix, shown_prefix, accent, compressed in ROWS:
+        name, lane = prefix + uid, prefix + uid + "_lane"
+        block(owned, name, shape, metal, accent, compressed)
+        g.write_json(g.ASSETS / ("blockstates/%s.json" % lane), {"variants": {"": {"model": "%s:block/%s/block" % (g.MOD, name)}}})
+        owned.file(g.ASSETS / ("blockstates/%s.json" % lane))
+        owned.tag("minecraft:block/mineable/pickaxe", lane)
+        owned.tag("create:block/non_movable", name)
+        owned.tag("create:block/non_movable", lane)
+        text = shown_prefix + label
+        summary = "Three _%ss_ in one row: each lane has its _own inventory_, and the middle block takes the shaft." % label
+        if prefix != "parallel_":
+            summary += " Wrench a lane to give it a package route."
+        owned.lang({"block.%s.%s" % (g.MOD, name): text, "block.%s.%s" % (g.MOD, lane): text,
+                    "block.%s.%s.tooltip.summary" % (g.MOD, name): summary,
+                    "%s.info.machine.%s" % (g.MOD, name): "%s works three lanes side by side at %g SU/RPM. Each lane is a whole %s with its "
+                    "own slots and tanks%s.%s" % (text, m["stress"] * 3 * {"parallel_": 1, "routed_": 1.5, "compressed_parallel_": 8}[prefix],
+                                                  label, ", heated from below" if heated(m) else "",
+                                                  "" if prefix == "parallel_" else " A package addressed by a lane's route is opened, "
+                                                  "worked and packed again; only recipes without fluids are used for packages.")})
+    plate = "#%s:gated/plates/%s" % (g.MOD, metal)
+    g.shaped("crafting/machines/parallel_" + uid, ["HHH", "SMS", " C "],
+             {"H": uid, "S": plate, "M": "parallel_mechanism", "C": "create:andesite_casing"}, "parallel_" + uid)
+    g.shapeless("crafting/machines/routed_" + uid,
+                inputs(["parallel_" + uid, "logistics_node", "logistics_mechanism"]), "routed_" + uid)
+    g.shaped("crafting/machines/compressed_parallel_" + uid, [" C ", "SXS", " S "],
+             {"C": "compressed_" + uid, "S": UP_METAL[metal] + "_sheet_block", "X": "routed_" + uid}, "compressed_parallel_" + uid)
+    owned.file(*(g.RECIPES / ("crafting/machines/%s%s.json" % (row[0], uid)) for row in ROWS))
+
+
 def heated(m):
     return ".withHeat()" in m["layout"]
 
@@ -80,6 +119,8 @@ def info(m, known):
 def java(machines):
     rows = ['    public static final MachineKit.Tiers %s =\n        MachineKit.machine("%s", "%s", MachineLayout.%s, %s, MapColor.%s);'
             % (m["id"].upper(), m["id"], m["type"][0], m["layout"], m["stress"], m.get("map", "METAL")) for m in machines]
+    rows += ['    public static final RowKit.Rows %s_ROWS = RowKit.rows(%s, MapColor.%s);'
+             % (m["id"].upper(), m["id"].upper(), m.get("map", "METAL")) for m in machines if m.get("rows")]
     imports = """import com.more_recipes.even_more_recipes.workshop.machine.MachineLayout;
 
 import net.minecraft.world.level.material.MapColor;
@@ -102,7 +143,7 @@ def check(m):
     uid = m["id"]
     missing = {"type", "layout", "stress", "look", "metal", "craft", "recipes", "info"} - set(m)
     extra = set(m) - {"id", "type", "layout", "stress", "look", "metal", "craft", "recipes", "info", "name", "mechanism", "map",
-                      "advancement", "ponder"}
+                      "advancement", "ponder", "rows"}
     if missing or extra:
         sys.exit("%s: missing %s, unknown %s" % (uid, sorted(missing), sorted(extra)))
     if m["look"][0] not in g.MACHINE_SHAPES or m["metal"] not in g.METALS:
@@ -150,6 +191,8 @@ def main():
         for name, compressed in ((uid, False), ("compressed_" + uid, True)):
             block(owned, name, shape, m["metal"], accent, compressed)
         crafting(owned, m)
+        if m.get("rows"):
+            row_machines(owned, m, labels[key])
         for name, ins, outs, *extra in m["recipes"]:
             path = "%s/machines/%s" % (kind, name)
             extra = extra[0] if extra else {}
