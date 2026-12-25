@@ -65,3 +65,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Template kits (2 chats, 15 features):** tooling only, no new content (plan in `archive/template-kits-plan.md`): `util/device/` base for devices with tanks or slots, `util/tower/` connected tanks and stores (`towers_table.py`), a `FrameHook` for frame machines, box fills, wide plates and layer / highlight steps in table Ponder scenes.
 
 **Travel templates (3 chats, 21 templates planned):** tooling only, no new content (plan in `archive/travel-templates-plan.md`): travel, board, contract and freight tables, gear kinds, shared control screen and ledger, racks, gravity rollers and shift timers in existing tables.
+
+**Dessert Expansion (10 chats, 48 features):** `culinary/` (`guide/systems/dessert.md`, plan in `archive/dessert-expansion-plan.md`): bean to bar, chocolatier, frozen parlour, parlour and shop, candy works, custards, world desserts, boba and matcha, Ponder. Never played.
