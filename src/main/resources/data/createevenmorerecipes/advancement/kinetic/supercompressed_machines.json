@@ -246,6 +246,16 @@
         ]
       }
     },
+    "supercompressed_catalyst_regenerator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_catalyst_regenerator"
+          }
+        ]
+      }
+    },
     "supercompressed_catalytic_reformer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -532,6 +542,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_cross_breeder"
+          }
+        ]
+      }
+    },
+    "supercompressed_crude_assay_lab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_crude_assay_lab"
           }
         ]
       }
@@ -1826,6 +1846,16 @@
         ]
       }
     },
+    "supercompressed_sulfur_recovery_unit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sulfur_recovery_unit"
+          }
+        ]
+      }
+    },
     "supercompressed_sushi_counter": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2062,6 +2092,7 @@
       "supercompressed_cane_crusher",
       "supercompressed_cane_cutter",
       "supercompressed_casting_conveyor",
+      "supercompressed_catalyst_regenerator",
       "supercompressed_catalytic_reformer",
       "supercompressed_centrifuge",
       "supercompressed_chaff_cutter",
@@ -2091,6 +2122,7 @@
       "supercompressed_crop_harvester",
       "supercompressed_crop_planter",
       "supercompressed_cross_breeder",
+      "supercompressed_crude_assay_lab",
       "supercompressed_crushing_wheel",
       "supercompressed_cryo_chiller",
       "supercompressed_cryo_dewar",
@@ -2220,6 +2252,7 @@
       "supercompressed_steamer",
       "supercompressed_stone_carver",
       "supercompressed_stone_dresser",
+      "supercompressed_sulfur_recovery_unit",
       "supercompressed_sushi_counter",
       "supercompressed_syrup_vat",
       "supercompressed_taffy_puller",

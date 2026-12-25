@@ -10,6 +10,15 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers DROP_PRESS =
         MachineKit.machine("drop_press", "drop_pressing", MachineLayout.items(2, 1), 16, MapColor.METAL);
 
+    public static final MachineKit.Tiers CATALYST_REGENERATOR =
+        MachineKit.machine("catalyst_regenerator", "catalyst_regeneration", MachineLayout.items(4, 1).withInputTank(4000).withOutputTanks(1, 4000).withHeat(), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers SULFUR_RECOVERY_UNIT =
+        MachineKit.machine("sulfur_recovery_unit", "sulfur_recovery", MachineLayout.items(1, 1).withInputTank(4000).withSecondTank(4000).withOutputTanks(2, 4000).withHeat(), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers CRUDE_ASSAY_LAB =
+        MachineKit.machine("crude_assay_lab", "crude_assaying", MachineLayout.items(1, 1).withInputTank(4000).withSecondTank(4000).withOutputTanks(1, 4000), 8, MapColor.METAL);
+
     public static final MachineKit.Tiers ROTARY_SCREEN =
         MachineKit.machine("rotary_screen", "screening", MachineLayout.items(1, 4), 8, MapColor.METAL);
 

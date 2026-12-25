@@ -24,6 +24,9 @@ ITEMS = [
      {"tip": "Stamped from two _Armour Plates_ by the _Drop Press_. Goes into _Armour Steel_ armour."}),
     ("blast_hinge", ("gear", (96, 108, 92)), [],
      {"tip": "Stamped by the _Drop Press_. Hangs a _Bulkhead Door_."}),
+    # ---- Oil Expansion chat 10 ----
+    ("spent_catalyst", ("powder", (74, 70, 66)), [],
+     {"tip": "Coked catalyst fines out of the Catalytic Cracker. Burn them clean in a Catalyst Regenerator."}),
     # ---- Sifting Industry chat 6: big screening ----
     ("titanium_screen_panel", ("plate", (188, 190, 200)),
      ("shaped", ["RWR", "WWW", "RWR"], {"R": "#createevenmorerecipes:gated/rods/titanium", "W": "steel_wire"}, 2),

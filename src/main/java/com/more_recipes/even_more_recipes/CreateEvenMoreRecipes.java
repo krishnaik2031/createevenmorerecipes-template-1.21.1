@@ -761,6 +761,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.drivekit.DriveKit.init(); // tools/tables/gen_drives.py
         com.more_recipes.even_more_recipes.measuring.kit.InstrumentKit.init(); // tools/tables/gen_instruments.py
         com.more_recipes.even_more_recipes.fluids.power.FuelPower.init(); // Oil Expansion chat 9
+        com.more_recipes.even_more_recipes.fluids.scale.RefineryControl.init(); // Oil Expansion chat 10
         com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
         com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
         com.more_recipes.even_more_recipes.containerkit.ContainerKit.init(); // tools/tables/gen_containers.py
@@ -1252,6 +1253,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.nature.farm.FarmKit.tabItems().forEach(out); // tools/tables/farm_table.py
             com.more_recipes.even_more_recipes.util.MetalBlocks.tabItems().forEach(out); // new metals with "blocks": True
             BlockKit.tabItems().forEach(out); // every BlockKit block
+            out.accept(com.more_recipes.even_more_recipes.fluids.scale.RefineryControl.CONTROL_ROOM.stack());
         }
     }
     

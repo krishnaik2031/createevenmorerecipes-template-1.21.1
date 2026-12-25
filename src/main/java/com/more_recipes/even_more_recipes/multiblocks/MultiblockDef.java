@@ -167,6 +167,9 @@ public enum MultiblockDef {
         5, 3, 5, "fountain_casing", 36, 160, 32, false, true, false, false,
         "Shaft-driven Bronze water works: strains Silt Water and spins Bronze rings and sleeves in bulk."),
     // <table> written by tools/multiblocks/gen_multiblocks.py from multiblocks_table.py
+    PETROLEUM_COMPLEX("petroleum_complex", "Petroleum Complex", GrandTier.STEEL,
+        5, 6, 5, "petroleum_complex_casing", 56, 200, 32, true, true, false, false,
+        "Takes four cuts out of crude oil at once. Blended Crude from a Crude Assay Lab yields more."),
     GRAND_SCREENING_PLANT("grand_screening_plant", "Grand Screening Plant", GrandTier.TITANIUM,
         5, 4, 5, "screening_plant_casing", 40, 160, 32, false, true, false, false,
         "Breaks, screens and washes aggregate eight at a time. No mesh, and no metal."),

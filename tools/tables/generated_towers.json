@@ -29,5 +29,36 @@
    "block.createevenmorerecipes.armoured_vault.tooltip.behaviour1",
    "createevenmorerecipes.info.item.armoured_vault"
   ]
+ },
+ "floating_roof_tank": {
+  "hash": "09e26fa44571",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/floating_roof_tank_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/floating_roof_tank/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/floating_roof_tank.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/floating_roof_tank.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/floating_roof_tank.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/floating_roof_tank.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:floating_roof_tank"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.floating_roof_tank",
+   "block.createevenmorerecipes.floating_roof_tank.tooltip.summary",
+   "block.createevenmorerecipes.floating_roof_tank.tooltip.condition1",
+   "block.createevenmorerecipes.floating_roof_tank.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.floating_roof_tank"
+  ]
  }
 }

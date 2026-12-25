@@ -1,4 +1,30 @@
 {
+ "blended_crude": {
+  "hash": "ab3bf473d2fb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/blended_crude_bucket.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/blended_crude_bucket.json"
+  ],
+  "tags": [
+   [
+    "item/fluid_expansion_buckets",
+    "createevenmorerecipes:blended_crude_bucket"
+   ],
+   [
+    "createevenmorerecipes:fluid/viscous",
+    "createevenmorerecipes:blended_crude"
+   ],
+   [
+    "createevenmorerecipes:fluid/viscous",
+    "createevenmorerecipes:flowing_blended_crude"
+   ]
+  ],
+  "lang": [
+   "fluid_type.createevenmorerecipes.blended_crude",
+   "createevenmorerecipes.info.fluids.blended_crude",
+   "item.createevenmorerecipes.blended_crude_bucket"
+  ]
+ },
  "heavy_marine_diesel": {
   "hash": "4b3a6cc4eff8",
   "files": [
