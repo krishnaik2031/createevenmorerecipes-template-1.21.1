@@ -1,162 +1,112 @@
 {
- "catalyst_regenerator": {
-  "hash": "2dc6065958e7",
+ "rotary_screen": {
+  "hash": "dc3f06fbf20f",
   "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/catalyst_regenerator_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/catalyst_regenerator_drum.png",
-   "src/main/resources/assets/createevenmorerecipes/models/block/catalyst_regenerator/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/catalyst_regenerator.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/catalyst_regenerator.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/catalyst_regenerator.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_catalyst_regenerator_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_catalyst_regenerator_drum.png",
-   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_catalyst_regenerator/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_catalyst_regenerator.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_catalyst_regenerator.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_catalyst_regenerator.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/catalyst_regenerator.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_catalyst_regenerator.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/catalyst_regeneration/machines/regenerate.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/oil_expansion/clean_burn_off.json",
-   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_catalyst_regenerator/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_catalyst_regenerator.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_catalyst_regenerator.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_catalyst_regenerator.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_catalyst_regenerator.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_catalyst_regenerator_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_catalyst_regenerator_drum.png"
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/rotary_screen/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_rotary_screen_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_rotary_screen_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_rotary_screen/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_spoil.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_coarse_dirt.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_silt.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/workshop/rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_rotary_screen/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_rotary_screen_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_rotary_screen_drum.png"
   ],
   "tags": [
    [
     "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:catalyst_regenerator"
+    "createevenmorerecipes:rotary_screen"
    ],
    [
     "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:compressed_catalyst_regenerator"
+    "createevenmorerecipes:compressed_rotary_screen"
    ],
    [
     "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:supercompressed_catalyst_regenerator"
+    "createevenmorerecipes:supercompressed_rotary_screen"
    ]
   ],
   "lang": [
-   "block.createevenmorerecipes.catalyst_regenerator",
-   "block.createevenmorerecipes.compressed_catalyst_regenerator",
-   "createevenmorerecipes.recipe.catalyst_regeneration",
-   "createevenmorerecipes.info.machine.catalyst_regenerator",
-   "advancements.createevenmorerecipes.oil_expansion.clean_burn_off.title",
-   "advancements.createevenmorerecipes.oil_expansion.clean_burn_off.description",
-   "block.createevenmorerecipes.supercompressed_catalyst_regenerator",
-   "block.createevenmorerecipes.supercompressed_catalyst_regenerator.tooltip.summary",
-   "createevenmorerecipes.info.supercompressed.supercompressed_catalyst_regenerator"
+   "block.createevenmorerecipes.rotary_screen",
+   "block.createevenmorerecipes.compressed_rotary_screen",
+   "createevenmorerecipes.recipe.screening",
+   "createevenmorerecipes.info.machine.rotary_screen",
+   "advancements.createevenmorerecipes.workshop.rotary_screen.title",
+   "advancements.createevenmorerecipes.workshop.rotary_screen.description",
+   "block.createevenmorerecipes.supercompressed_rotary_screen",
+   "block.createevenmorerecipes.supercompressed_rotary_screen.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_rotary_screen"
   ]
  },
- "sulfur_recovery_unit": {
-  "hash": "4b230c240fc4",
+ "shaker_table": {
+  "hash": "b218f3fe7ee8",
   "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sulfur_recovery_unit_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sulfur_recovery_unit_drum.png",
-   "src/main/resources/assets/createevenmorerecipes/models/block/sulfur_recovery_unit/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/sulfur_recovery_unit.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/sulfur_recovery_unit.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sulfur_recovery_unit.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_sulfur_recovery_unit_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_sulfur_recovery_unit_drum.png",
-   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_sulfur_recovery_unit/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_sulfur_recovery_unit.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_sulfur_recovery_unit.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_sulfur_recovery_unit.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/sulfur_recovery_unit.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_sulfur_recovery_unit.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/sulfur_recovery/machines/claus.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/oil_expansion/sweet_victory.json",
-   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_sulfur_recovery_unit/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_sulfur_recovery_unit.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_sulfur_recovery_unit.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_sulfur_recovery_unit.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_sulfur_recovery_unit.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_sulfur_recovery_unit_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_sulfur_recovery_unit_drum.png"
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/shaker_table_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/shaker_table_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/shaker_table/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_shaker_table_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_shaker_table_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_shaker_table/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/table_washing/machines/shake_sand.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/table_washing/machines/shake_tailings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/table_washing/machines/shake_gravel.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/workshop/shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_shaker_table/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_shaker_table_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_shaker_table_drum.png"
   ],
   "tags": [
    [
     "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:sulfur_recovery_unit"
+    "createevenmorerecipes:shaker_table"
    ],
    [
     "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:compressed_sulfur_recovery_unit"
+    "createevenmorerecipes:compressed_shaker_table"
    ],
    [
     "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:supercompressed_sulfur_recovery_unit"
+    "createevenmorerecipes:supercompressed_shaker_table"
    ]
   ],
   "lang": [
-   "block.createevenmorerecipes.sulfur_recovery_unit",
-   "block.createevenmorerecipes.compressed_sulfur_recovery_unit",
-   "createevenmorerecipes.recipe.sulfur_recovery",
-   "createevenmorerecipes.info.machine.sulfur_recovery_unit",
-   "advancements.createevenmorerecipes.oil_expansion.sweet_victory.title",
-   "advancements.createevenmorerecipes.oil_expansion.sweet_victory.description",
-   "block.createevenmorerecipes.supercompressed_sulfur_recovery_unit",
-   "block.createevenmorerecipes.supercompressed_sulfur_recovery_unit.tooltip.summary",
-   "createevenmorerecipes.info.supercompressed.supercompressed_sulfur_recovery_unit"
-  ]
- },
- "crude_assay_lab": {
-  "hash": "f208a9c45ab4",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/crude_assay_lab_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/crude_assay_lab_drum.png",
-   "src/main/resources/assets/createevenmorerecipes/models/block/crude_assay_lab/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/crude_assay_lab.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/crude_assay_lab.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/crude_assay_lab.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_crude_assay_lab_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_crude_assay_lab_drum.png",
-   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_crude_assay_lab/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_crude_assay_lab.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_crude_assay_lab.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_crude_assay_lab.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/crude_assay_lab.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_crude_assay_lab.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crude_assaying/machines/light_sweet_blend.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crude_assaying/machines/desalted_heavy_blend.json",
-   "src/main/resources/data/createevenmorerecipes/advancement/oil_expansion/house_blend.json",
-   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_crude_assay_lab/block.json",
-   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_crude_assay_lab.json",
-   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_crude_assay_lab.json",
-   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_crude_assay_lab.json",
-   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_crude_assay_lab.json",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_crude_assay_lab_side.png",
-   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_crude_assay_lab_drum.png"
-  ],
-  "tags": [
-   [
-    "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:crude_assay_lab"
-   ],
-   [
-    "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:compressed_crude_assay_lab"
-   ],
-   [
-    "minecraft:block/mineable/pickaxe",
-    "createevenmorerecipes:supercompressed_crude_assay_lab"
-   ]
-  ],
-  "lang": [
-   "block.createevenmorerecipes.crude_assay_lab",
-   "block.createevenmorerecipes.compressed_crude_assay_lab",
-   "createevenmorerecipes.recipe.crude_assaying",
-   "createevenmorerecipes.info.machine.crude_assay_lab",
-   "advancements.createevenmorerecipes.oil_expansion.house_blend.title",
-   "advancements.createevenmorerecipes.oil_expansion.house_blend.description",
-   "block.createevenmorerecipes.supercompressed_crude_assay_lab",
-   "block.createevenmorerecipes.supercompressed_crude_assay_lab.tooltip.summary",
-   "createevenmorerecipes.info.supercompressed.supercompressed_crude_assay_lab"
+   "block.createevenmorerecipes.shaker_table",
+   "block.createevenmorerecipes.compressed_shaker_table",
+   "createevenmorerecipes.recipe.table_washing",
+   "createevenmorerecipes.info.machine.shaker_table",
+   "advancements.createevenmorerecipes.workshop.shaker_table.title",
+   "advancements.createevenmorerecipes.workshop.shaker_table.description",
+   "block.createevenmorerecipes.supercompressed_shaker_table",
+   "block.createevenmorerecipes.supercompressed_shaker_table.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_shaker_table"
   ]
  },
  "log_splitter": {

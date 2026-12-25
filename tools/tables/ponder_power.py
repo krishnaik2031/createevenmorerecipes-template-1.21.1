@@ -101,6 +101,7 @@ WATCH = {
     "monsters": "It counts the monsters within %d blocks.",
     "dropped_items": "It counts the dropped items within %d blocks.",
     "weather": "It reads the weather: 7 rain, 15 thunderstorm.",
+    "yield": "It reads the Sifter it is placed against: the nuggets found in the last minute.",
     "time": "It reads the time of day: 0 at sunrise, 4 at noon, 8 at sunset, 12 at midnight.",
 }
 

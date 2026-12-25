@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /** The Mesh Rack's six hooks: meshes only, one each; synced for the renderer. */
 public class MeshRackBlockEntity extends SmartBlockEntity {
@@ -46,7 +47,11 @@ public class MeshRackBlockEntity extends SmartBlockEntity {
     };
 
     public MeshRackBlockEntity(BlockPos pos, BlockState state) {
-        super(MeshUpkeep.RACK_BE.get(), pos, state);
+        this(MeshUpkeep.RACK_BE.get(), pos, state);
+    }
+
+    protected MeshRackBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     @Override

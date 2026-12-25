@@ -22,6 +22,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.more_recipes.even_more_recipes.workshop.sifter.SifterBlockEntity;
 
 /** What a table sensor ({@code tools/tables/sensors_table.py}) reads from the block in front of it or its surroundings, as 0 to 15. */
 public enum SensorReading {
@@ -135,6 +136,12 @@ public enum SensorReading {
         }
     },
     /** 7 in rain, 15 in a thunderstorm. */
+    YIELD {
+        @Override
+        int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
+            return level.getBlockEntity(at) instanceof SifterBlockEntity sifter ? Math.min(15, sifter.nuggetsPerMinute()) : 0;
+        }
+    },
     WEATHER {
         @Override
         int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
