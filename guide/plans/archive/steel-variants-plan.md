@@ -32,8 +32,8 @@ Planned 2026-12-21 (`/plan-update expansion on cast-iron and steel variants, lik
 6. **DONE 2026-12-22, merged as v1.0.254** White Iron (mills and jaw crusher subclass the Cast Iron / Frontier machines; bulk chute is Steel tier; guide has the numbers): (31) Ball Mill; (32) Compressed Ball Mill; (33) Jaw Crusher; (34) Shot Blaster; (35) wear-proof bulk chute; (36) cobbled + ribbed decor.
 7. **DONE 2026-12-22, merged as v1.0.260** Silal (VERIFY false: Industry IV already has `soaking_pit`, so (38) is the Ember Oven; heat bricks carry heat from it to a Heat Recovery Grate, always at a loss; no Ponder): (37) Forge Hearth; (38) Soaking Pit; (39) Hot Item Conveyor; (40) Heat Recovery Grate; (41) stoves + grates decor; (42) Compressed Forge Hearth.
 8. **DONE 2026-12-25** (Blast Door already existed in infrastructure, so it is the Bulkhead Door) **Armour (Sonnet low):** (43) Drop Press; (44) Armoured Vault; (45) Blast Door; (46) Impact Package Catcher; (47) plating decor; (48) armour set.
-9. **Cross-alloy (Opus high, Create hooks):** (49) alloy upgrade kits; (50) filtered funnels per alloy; (51) frogports + packagers; (52) Metallurgy Monitor display source; (53) Compressed twins; (54) Grand Alloy Works multiblock.
-10. **Polish + audit (Sonnet low):** (55) Ponder steel alloys; (56) Ponder iron alloys; (57) advancements; (58) JEI + tooltips; (59) performance + Sable check; (60) in-game test pass + guide.
+9. **DONE 2026-12-25** **Cross-alloy (Opus high, Create hooks):** (49) alloy upgrade kits; (50) filtered funnels per alloy; (51) frogports + packagers; (52) Metallurgy Monitor display source; (53) Compressed twins; (54) Grand Alloy Works multiblock.
+10. **DONE 2026-12-25** **Polish + audit (Sonnet low):** (55) Ponder steel alloys; (56) Ponder iron alloys; (57) advancements; (58) JEI + tooltips; (59) performance + Sable check; (60) in-game test pass + guide.
 
 ## Extras to fold in per chat
 - Every new processing recipe: unused machine/input (`check_recipe_conflicts.py`); gates into `tools/gates.json`, `guide/rules.md`, `thermal.md`; alloy tags into advancement item tags.

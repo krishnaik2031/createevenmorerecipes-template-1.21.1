@@ -18,6 +18,12 @@ public final class GeneratedUpgrades {
     public static void init() {
         // <table>
         upgrade("vibration_motor", MachineUpgradeItem.Kind.MOTOR, 1.5f, 1.5f, 0, false, 1f, 0f, 1f, "kinetic_sifter", "deck_sifter", "rotary_screen", "shaker_table");
+        upgrade("stainless_kit", MachineUpgradeItem.Kind.SPECIAL, 1f, 1f, 0, false, 1f, 0f, 1.15f);
+        upgrade("electrical_lens_kit", MachineUpgradeItem.Kind.LENS, 1f, 1f, 0, false, 0.5f, 0f, 1f);
+        upgrade("weathering_seal_kit", MachineUpgradeItem.Kind.SEAL, 1f, 0.95f, 0, false, 1f, 0f, 1f);
+        upgrade("armour_flywheel_kit", MachineUpgradeItem.Kind.FLYWHEEL, 1f, 1.05f, 0, false, 1f, 0f, 1f);
+        upgrade("white_iron_gear_kit", MachineUpgradeItem.Kind.GEARSET, 1.3f, 1.2f, 0, false, 1f, 0f, 1f);
+        upgrade("silal_bearing_kit", MachineUpgradeItem.Kind.BEARING, 1f, 0.8f, 0, false, 1f, 0f, 1f);
         // </table>
     }
 

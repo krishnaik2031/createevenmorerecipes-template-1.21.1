@@ -38,6 +38,7 @@ TIERS = {
     "bronze_long_tongue_frogport": ((70, 36, 14), (236, 166, 92)),
     "steel_long_tongue_frogport": ((36, 40, 46), (206, 214, 224)),
     "titanium_long_tongue_frogport": ((46, 52, 74), (226, 232, 252)),
+    "stainless_long_tongue_frogport": ((60, 70, 80), (236, 242, 246)),
 }
 RELAY = {"relay_frogport": ((34, 16, 58), (206, 156, 255))}
 # Vanilla DyeColor texture diffuse colours.
@@ -202,6 +203,7 @@ RECIPES = {
     # Upper tiers: gated sheets and a Thermal Mechanism, each on top of the tier below.
     "bronze_long_tongue_frogport": tier("bronze", lg("compressed_frogport"), "bronze_long_tongue_frogport"),
     "steel_long_tongue_frogport": tier("steel", lg("bronze_long_tongue_frogport"), "steel_long_tongue_frogport"),
+    "stainless_long_tongue_frogport": tier("stainless_steel", lg("steel_long_tongue_frogport"), "stainless_long_tongue_frogport"),
     "titanium_long_tongue_frogport": tier("titanium", lg("steel_long_tongue_frogport"), "titanium_long_tongue_frogport"),
     # Mid block: the Logistics Mechanism.
     "relay_frogport": shaped(["E", "X", "M"], {"E": item("minecraft:ender_pearl"), "X": item(lg("compressed_frogport")),

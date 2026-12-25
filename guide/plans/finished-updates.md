@@ -70,3 +70,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Fast Travel (13 chats, finished 2026-12-25):** rider seats on the overhead rails, ziplines, ropeways, minecart lines, launch cannons, gliders and jetpacks, walkways, lifts and tubes, water routes and locks, travel wearables, stations and tickets, Ponder and decor (`travel/`, `guide/systems/fast-travel.md`). Never played in a client; no Sable sub-level test with real riders. Plan in `archive/`.
 
 **Oil Expansion (60 features + polish, 2026-12-22 to 2026-12-25):** `guide/systems/oil-expansion.md`, plan in `archive/oil-expansion-plan.md`: drilling and wells, heavy crude, tar, lube, rubber, plastics, fuel and power, refinery scale and control. Left out: Supercompressed twins of its Workshop machines (listed as pending in `check_supercompressed.py`).
+
+**Steel Variants (10 chats, last merged 2026-12-25):** side-grade alloys of Steel and Cast Iron with machines, decor, logistics and armour (`guide/systems/steel-variants.md`, plan in `archive/steel-variants-plan.md`).

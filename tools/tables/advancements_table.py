@@ -20,4 +20,12 @@ By hand: triggers of our own (guide/adding_blocks.md).
 """
 
 ADVANCEMENTS = [
+    # Steel Variants chat 10
+    ('steel_variants/cip_washer', 'cip_washer', 'steel_variants/hygienic_mixer', 'Squeaky Clean', 'Build a CIP Washer'),
+    ('steel_variants/pickling_bath', 'pickling_bath', 'steel_variants/cip_washer', 'In a Pickle', 'Build a Pickling Bath'),
+    ('steel_variants/billet_heater', 'induction_billet_heater', 'steel_variants/electrical_steel', 'Red Hot Billet', 'Build an Induction Billet Heater'),
+    ('steel_variants/jaw_crusher', 'white_iron_jaw_crusher', 'steel_variants/white_iron', 'Jaws of Iron', 'Build a White Iron Jaw Crusher'),
+    ('steel_variants/alloy_tools', 'armour_flywheel_kit', 'steel_variants/armour_steel', 'Kitted Out', 'Get an alloy upgrade kit', {'get': ['createevenmorerecipes:stainless_kit', 'createevenmorerecipes:electrical_lens_kit', 'createevenmorerecipes:weathering_seal_kit', 'createevenmorerecipes:armour_flywheel_kit', 'createevenmorerecipes:white_iron_gear_kit', 'createevenmorerecipes:silal_bearing_kit']}),
+    ('steel_variants/armoured_crate', 'armoured_crate_packager', 'steel_variants/armour_steel', 'Special Delivery', 'Build an Armoured Crate Packager'),
+    ('steel_variants/full_armour', 'armour_steel_chestplate', 'steel_variants/armour_steel', 'Walking Tank', 'Wear a full set of Armour Steel', {'get': ['createevenmorerecipes:armour_steel_helmet', 'createevenmorerecipes:armour_steel_chestplate', 'createevenmorerecipes:armour_steel_leggings', 'createevenmorerecipes:armour_steel_boots'], 'every': True, 'frame': 'goal'}),
 ]

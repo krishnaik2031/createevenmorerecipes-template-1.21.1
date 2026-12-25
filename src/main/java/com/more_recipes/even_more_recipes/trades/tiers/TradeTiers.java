@@ -23,6 +23,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.more_recipes.even_more_recipes.steelvariants.AlloyAnnealerBlockEntity;
+import com.more_recipes.even_more_recipes.steelvariants.CipWasherBlockEntity;
+import com.more_recipes.even_more_recipes.steelvariants.HygienicMixerBlockEntity;
+import com.more_recipes.even_more_recipes.steelvariants.MagneticSeparatorBlockEntity;
+import com.more_recipes.even_more_recipes.steelvariants.PasteuriserBlockEntity;
+import com.more_recipes.even_more_recipes.steelvariants.PicklingBathBlockEntity;
 
 /**
  * Trades chat 11: Compressed + Supercompressed twins of 20 Andesite benches (6 of them also Calloy). A twin is the plain bench's
@@ -65,6 +71,13 @@ public final class TradeTiers {
         // crafts
         family("wax_press", 6, "screw", "wax_pressing", false, Handicrafts.WaxPressingBE::new);
         family("candle_dipper", 4, "rack", "candle_dipping", false, Handicrafts.CandleDippingBE::new);
+        // Steel Variants chat 9 (their plain benches are registered in steelvariants/SteelVariants)
+        family("alloy_annealer", 6, "drum", "annealing", false, AlloyAnnealerBlockEntity::new);
+        family("pasteuriser", 6, "drum", "pasteurising", false, PasteuriserBlockEntity::new);
+        family("hygienic_mixer", 8, "paddle", "hygienic_mixing", false, HygienicMixerBlockEntity::new);
+        family("cip_washer", 6, "rotor", "cip_washing", false, CipWasherBlockEntity::new);
+        family("pickling_bath", 4, "rack", "acid_pickling", false, PicklingBathBlockEntity::new);
+        family("magnetic_separator", 8, "drum", "magnetic_separating", false, MagneticSeparatorBlockEntity::new);
     }
 
     private TradeTiers() {}
