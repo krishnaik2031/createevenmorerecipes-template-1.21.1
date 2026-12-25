@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.workshop.client;
 
 import com.more_recipes.even_more_recipes.util.BottomShaftRenderer;
 import com.more_recipes.even_more_recipes.workshop.machine.kit.MachineKit;
+import com.more_recipes.even_more_recipes.workshop.machine.kit.RowKit;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.neoforged.bus.api.IEventBus;
@@ -47,6 +48,10 @@ public final class MachineKitClient {
                 event.registerBlockEntityRenderer(machine.type().get(),
                     context -> custom == null ? new BottomShaftRenderer<>(context, side) : custom.create(context, side));
         }
+        for (RowKit.Rows rows : RowKit.all())
+            for (var row : rows.machines())
+                event.registerBlockEntityRenderer(row.master().type().get(),
+                    context -> new BottomShaftRenderer<>(context, shaftSide(rows.tiers())));
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
@@ -59,6 +64,12 @@ public final class MachineKitClient {
                         .skipVanillaRender(be -> !custom)
                         .apply();
             }
+            for (RowKit.Rows rows : RowKit.all())
+                for (var row : rows.machines())
+                    SimpleBlockEntityVisualizer.builder(row.master().type().get())
+                        .factory(BottomShaftRenderer.visual(shaftSide(rows.tiers())))
+                        .skipVanillaRender(be -> true)
+                        .apply();
         });
     }
 }

@@ -26283,6 +26283,8 @@
   "createevenmorerecipes.drive.active.governor": "Holding the speed down",
   "createevenmorerecipes.drive.idle.clutch": "Closed",
   "createevenmorerecipes.drive.active.clutch": "Open",
+  "createevenmorerecipes.recipe_view.seconds": "%s s at 16 RPM",
+  "createevenmorerecipes.container.contents": "%s of %s slots used",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",
