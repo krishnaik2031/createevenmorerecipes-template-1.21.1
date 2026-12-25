@@ -37,6 +37,7 @@ import com.more_recipes.even_more_recipes.supply.tracking.ScanPostBlockEntity;
 import com.more_recipes.even_more_recipes.supply.tracking.TrackingDisplaySources;
 import com.more_recipes.even_more_recipes.supply.tracking.TrackingPackets;
 import com.more_recipes.even_more_recipes.supply.tracking.TrackingTabletItem;
+import com.simibubi.create.AllBlocks;
 
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
@@ -69,6 +70,15 @@ public final class SupplyChain {
         BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.COPPER_BLOCK).noOcclusion()
             .mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.COPPER));
 
+    /** Rank -1, like the Priority Stock Link: its tank is drawn from first. */
+    public static final DeferredBlock<RankedLinkBlock> COMPRESSED_FLUID_STOCK_LINK = BLOCKS.registerBlock(
+        "compressed_fluid_stock_link",
+        props -> new RankedLinkBlock(props, -1, () -> SupplyChain.FLUID_STOCK_LINK_BE.get()),
+        BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.COPPER_BLOCK).noOcclusion()
+            .mapColor(MapColor.COLOR_PURPLE).sound(SoundType.COPPER));
+    public static final DeferredItem<LogisticallyLinkedBlockItem> COMPRESSED_FLUID_STOCK_LINK_ITEM = ITEMS.registerItem(
+        "compressed_fluid_stock_link",
+        props -> new LogisticallyLinkedBlockItem(COMPRESSED_FLUID_STOCK_LINK.get(), props));
     public static final DeferredItem<LogisticallyLinkedBlockItem> FLUID_STOCK_LINK_ITEM = ITEMS.registerItem(
         "fluid_stock_link", props -> new LogisticallyLinkedBlockItem(FLUID_STOCK_LINK.get(), props));
 
@@ -76,13 +86,19 @@ public final class SupplyChain {
         BLOCK_ENTITY_TYPES.register("fluid_stock_link",
             () -> BlockEntityType.Builder.<PackagerLinkBlockEntity>of(
                 (pos, state) -> new FluidStockLinkBlockEntity(SupplyChain.FLUID_STOCK_LINK_BE.get(), pos, state),
-                FLUID_STOCK_LINK.get()).build(null));
+                FLUID_STOCK_LINK.get(), COMPRESSED_FLUID_STOCK_LINK.get()).build(null));
 
     public static final DeferredBlock<DispensingTapBlock> DISPENSING_TAP = BLOCKS.registerBlock(
         "dispensing_tap", DispensingTapBlock::new,
         BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.COPPER_BLOCK).noOcclusion()
             .mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER));
 
+    public static final DeferredBlock<DispensingTapBlock> COMPRESSED_DISPENSING_TAP = BLOCKS.registerBlock(
+        "compressed_dispensing_tap", DispensingTapBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.COPPER_BLOCK).noOcclusion());
+    public static final DeferredItem<LogisticallyLinkedBlockItem> COMPRESSED_DISPENSING_TAP_ITEM = ITEMS.registerItem(
+        "compressed_dispensing_tap",
+        props -> new LogisticallyLinkedBlockItem(COMPRESSED_DISPENSING_TAP.get(), props));
     public static final DeferredItem<LogisticallyLinkedBlockItem> DISPENSING_TAP_ITEM = ITEMS.registerItem(
         "dispensing_tap", props -> new LogisticallyLinkedBlockItem(DISPENSING_TAP.get(), props));
 
@@ -90,7 +106,7 @@ public final class SupplyChain {
         BLOCK_ENTITY_TYPES.register("dispensing_tap",
             () -> BlockEntityType.Builder.of(
                 (pos, state) -> new DispensingTapBlockEntity(SupplyChain.DISPENSING_TAP_BE.get(), pos, state),
-                DISPENSING_TAP.get()).build(null));
+                DISPENSING_TAP.get(), COMPRESSED_DISPENSING_TAP.get()).build(null));
 
     public static final DeferredBlock<TankFarmBoardBlock> TANK_FARM_BOARD = BLOCKS.registerBlock(
         "tank_farm_board", TankFarmBoardBlock::new,
@@ -185,7 +201,7 @@ public final class SupplyChain {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return Stream.concat(Stream.of(FLUID_STOCK_LINK_ITEM, FLUID_MARKER, DISPENSING_TAP_ITEM, TANK_FARM_BOARD_ITEM,
+        return Stream.concat(Stream.of(COMPRESSED_FLUID_STOCK_LINK_ITEM, COMPRESSED_DISPENSING_TAP_ITEM, FLUID_STOCK_LINK_ITEM, FLUID_MARKER, DISPENSING_TAP_ITEM, TANK_FARM_BOARD_ITEM,
             TRACKING_TABLET, SCAN_POST_ITEM, LOST_OFFICE_ITEM), Stream.of(ControlCentre.tabItems(), Contracts.tabItems(),
             com.more_recipes.even_more_recipes.util.board.Boards.tabItems()).flatMap(java.util.List::stream))
             .<DeferredItem<? extends Item>>map(item -> item).toList();

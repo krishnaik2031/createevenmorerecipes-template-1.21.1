@@ -44,6 +44,18 @@ from tables_common import g, one  # noqa: E402
 from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, write_json  # noqa: E402
 
 BLOCKS = [
+    ("depot_floor", "set", "minecraft:andesite", "minecraft:block/smooth_stone@#8a8f7c", "Depot Floor"),
+    ("hazard_paving", "set", "minecraft:andesite", "minecraft:block/yellow_concrete_powder@#d8b02c", "Hazard Paving"),
+    ("loading_dock_railing", "railing", "create:andesite_alloy", "minecraft:block/iron_block@#6a6f78|minecraft:block/iron_block@#d8b02c", "Loading Dock Railing"),
+    ("depot_lamp", "lamp", "create:andesite_alloy", "minecraft:block/glowstone@#f4e2a0|minecraft:block/iron_block@#4a5058", "Depot Lamp", {"light": 15}),
+    ("parcel_stack", "barrels", "minecraft:oak_planks", "minecraft:block/barrel_side@#c49a64|minecraft:block/barrel_top@#c49a64", "Parcel Stack", {"tool": "axe", "like": "OAK_PLANKS"}),
+    ("shipping_crate_decor", "cube", "minecraft:oak_planks", "minecraft:block/barrel_top@#a8743c", "Shipping Crate", {"tool": "axe", "like": "OAK_PLANKS"}),
+    ("voucher_coin_stacks", "cylinders", None, "minecraft:block/gold_block@#f0d070|minecraft:block/gold_block@#c09040", "Voucher Coin Stacks",
+     {"craft": (["V", "S"], {"V": "createevenmorerecipes:freight_voucher", "S": "minecraft:smooth_stone_slab"})}),
+    ("voucher_trophy", "statue", None, "minecraft:block/gold_block|minecraft:block/polished_blackstone", "Voucher Trophy",
+     {"craft": (["VVV", "VSV", "PPP"], {"V": "createevenmorerecipes:freight_voucher", "S": "minecraft:gold_block", "P": "minecraft:polished_blackstone"})}),
+    ("company_plaque", "plinth", None, "minecraft:block/gold_block@#d8b060|minecraft:block/polished_andesite", "Company Plaque",
+     {"craft": (["V", "P"], {"V": "createevenmorerecipes:freight_voucher", "P": "minecraft:polished_andesite"})}),
     ("mixed_spoil", "cube", None, "minecraft:block/coarse_dirt@#8a7c66", "Mixed Spoil",
      {"craft": (["DG", "SC"], {"D": "minecraft:dirt", "G": "minecraft:gravel", "S": "minecraft:sand", "C": "minecraft:clay_ball"}, 4),
       "tool": "shovel", "like": "GRAVEL"}),
