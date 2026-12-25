@@ -20,4 +20,10 @@ and fluids with their own behaviour, stay hand-written (guide/systems/fluids-and
 """
 
 FLUIDS = [
+    ("heavy_marine_diesel", "OILY", "1E2A18", "F,V3", {
+        "made": "Mixing 750 mB Bunker Fuel with 250 mB Diesel, heated.",
+        "used": "The richest fuel of the Combustion Engine, also carried in a Jerrycan and sold at a Filling Station.",
+        "tags": ["jerrycan_fuels", "c:fuels"],
+        "recipes": [("mixing", "heavy_marine_diesel",
+                     [("bunker_fuel", 750), ("diesel", 250)], ("heavy_marine_diesel", 1000), {"heat": "heated"})]}),
 ]
