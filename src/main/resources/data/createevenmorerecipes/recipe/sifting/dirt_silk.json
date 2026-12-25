@@ -42,6 +42,10 @@
       "chance": 0.12
     },
     {
+      "id": "createevenmorerecipes:earthworm",
+      "chance": 0.24
+    },
+    {
       "id": "minecraft:string",
       "chance": 0.27
     },

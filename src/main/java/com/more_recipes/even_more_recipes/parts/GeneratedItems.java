@@ -15,6 +15,9 @@ public final class GeneratedItems {
     private static final List<DeferredItem<Item>> ITEMS = new ArrayList<>();
 
     static {
+        add("earthworm", new Item.Properties());
+        add("grub", new Item.Properties());
+        add("leaf_mould", new Item.Properties());
         add("spent_catalyst", new Item.Properties());
         add("titanium_screen_panel", new Item.Properties());
         add("titanium_eccentric", new Item.Properties());

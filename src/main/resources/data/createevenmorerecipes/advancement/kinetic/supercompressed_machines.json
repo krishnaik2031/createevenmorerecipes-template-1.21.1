@@ -1726,6 +1726,16 @@
         ]
       }
     },
+    "supercompressed_soil_grader": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_soil_grader"
+          }
+        ]
+      }
+    },
     "supercompressed_solar_pan": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2240,6 +2250,7 @@
       "supercompressed_sluice_box",
       "supercompressed_smokehouse",
       "supercompressed_soft_serve_machine",
+      "supercompressed_soil_grader",
       "supercompressed_solar_pan",
       "supercompressed_solvent_extractor",
       "supercompressed_soul_still",

@@ -1,4 +1,59 @@
 {
+ "earthworm": {
+  "hash": "44d7c704b066",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/earthworm.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/earthworm.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/worms",
+    "createevenmorerecipes:earthworm"
+   ],
+   [
+    "createevenmorerecipes:item/fishing_bait/worms",
+    "createevenmorerecipes:earthworm"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.earthworm",
+   "item.createevenmorerecipes.earthworm.tooltip.summary"
+  ]
+ },
+ "grub": {
+  "hash": "18708c8ee751",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/grub.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/grub.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/worms",
+    "createevenmorerecipes:grub"
+   ],
+   [
+    "createevenmorerecipes:item/fishing_bait/worms",
+    "createevenmorerecipes:grub"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.grub",
+   "item.createevenmorerecipes.grub.tooltip.summary"
+  ]
+ },
+ "leaf_mould": {
+  "hash": "cf8f7f287fac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/leaf_mould.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/leaf_mould.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/parts/leaf_mould.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.leaf_mould",
+   "item.createevenmorerecipes.leaf_mould.tooltip.summary"
+  ]
+ },
  "spent_catalyst": {
   "hash": "e7d75ff20532",
   "files": [

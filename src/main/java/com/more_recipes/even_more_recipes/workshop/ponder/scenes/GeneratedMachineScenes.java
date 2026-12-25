@@ -31,6 +31,8 @@ public final class GeneratedMachineScenes {
         "compressed_bell_casting_pit",
         "centrifugal_caster",
         "compressed_centrifugal_caster",
+        "soil_grader",
+        "compressed_soil_grader",
         "appraisal_bench",
         "compressed_appraisal_bench",
         "catalyst_regenerator",
@@ -128,6 +130,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("bell_casting_pit", GeneratedMachineScenes::bellCastingPit, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("centrifugal_caster"), id("compressed_centrifugal_caster"))
             .addStoryBoard("centrifugal_caster", GeneratedMachineScenes::centrifugalCaster, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("soil_grader"), id("compressed_soil_grader"))
+            .addStoryBoard("soil_grader", GeneratedMachineScenes::soilGrader, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("appraisal_bench"), id("compressed_appraisal_bench"))
             .addStoryBoard("appraisal_bench", GeneratedMachineScenes::appraisalBench, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("catalyst_regenerator"), id("compressed_catalyst_regenerator"))
@@ -446,6 +450,68 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Centrifugal Caster works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(102);
+        scene.markAsFinished();
+    }
+
+    public static void soilGrader(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("soil_grader", "Soil Grading with the Soil Grader");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(136)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Soil Grader: Grades dirt into Graded Loam, and works that, Leaf Mould and Rich Compost into Black Earth. It is powered by a shaft from below.");
+        scene.idle(146);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:dirt", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:dirt", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:graded_loam", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:graded_loam", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_soil_grader").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Soil Grader works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
         scene.markAsFinished();
     }
 

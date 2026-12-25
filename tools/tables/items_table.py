@@ -19,6 +19,13 @@ Example:
 """
 
 ITEMS = [
+    # ---- Sifting Industry chat 8: soil and life ----
+    ("earthworm", ("tube", (188, 116, 112)), [], {"tip": "Sifted from dirt, mud and podzol. Lives in a _Worm Bin_ and makes good bait.",
+     "tags": ["createevenmorerecipes:worms", "createevenmorerecipes:fishing_bait/worms"]}),
+    ("grub", ("lump", (224, 208, 160)), [], {"tip": "Sifted from podzol and mycelium. Lives in a _Worm Bin_ and makes good bait.",
+     "tags": ["createevenmorerecipes:worms", "createevenmorerecipes:fishing_bait/worms"]}),
+    ("leaf_mould", ("powder", (112, 84, 52)), ("create:compacting", ["9x #minecraft:leaves"], 2),
+     {"tip": "Rotted leaves. Goes into _graded soils_."}),
     # ---- Oil Expansion chat 10 ----
     ("spent_catalyst", ("powder", (74, 70, 66)), [],
      {"tip": "Coked catalyst fines out of the Catalytic Cracker. Burn them clean in a Catalyst Regenerator."}),
