@@ -256,8 +256,10 @@ def own_super(owned, uid, metal, textures):
                g.RECIPES / ("crafting/%s.json" % sup),
                *(g.ASSETS / ("textures/block/supercompressed/%s/%s.png" % (line, t)) for t in textures))
     owned.tag("minecraft:block/mineable/pickaxe", sup)
-    owned.current["lang"] += ["block.%s.%s" % (g.MOD, sup), "block.%s.%s.tooltip.summary" % (g.MOD, sup),
-                              "%s.info.supercompressed.%s" % (g.MOD, sup)]
+    keys = ["block.%s.%s" % (g.MOD, sup), "block.%s.%s.tooltip.summary" % (g.MOD, sup), "%s.info.supercompressed.%s" % (g.MOD, sup)]
+    owned.current["lang"] += keys
+    known = names()
+    owned.lang_entries.update({k: known[k] for k in keys if k in known})  # an unchanged run keeps what that generator wrote
 
 
 class Owned:

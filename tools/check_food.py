@@ -66,7 +66,9 @@ from culinary_custard_table import CUSTARD_RANKS  # noqa: E402
 from culinary_worldsweets_table import WORLD_SWEETS_RANKS  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
 
-NOT_CRAFTED2 = set(NOT_CRAFTED2) | {"banana"}  # only jungle leaves give it (gen_culinary_parlour.py)
+from foods_table import FOOD_SERVINGS  # noqa: E402
+# only jungle leaves give a banana (gen_culinary_parlour.py); a placed food gives its servings (servings.py)
+NOT_CRAFTED2 = set(NOT_CRAFTED2) | {"banana"} | set(FOOD_SERVINGS)
 STATIONS2_IDS = {s[0] for s in STATIONS2}  # Culinary II stations keep their recipes in culinary2/
 from culinary_table import (ALL_DISHES, ALL_INGREDIENTS, ALL_STATIONS, CROPS, PERENNIALS, SPICES, STATION_RECIPE_TYPES,  # noqa: E402
                             edible_ids, seed_ids)

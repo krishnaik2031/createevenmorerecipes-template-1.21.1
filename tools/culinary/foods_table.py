@@ -107,3 +107,5 @@ FOODS = [
 
 FOOD_DISHES = [(line[0], *line[1]) for line in FOODS if line[1]]
 FOOD_INGREDIENTS = [(line[0],) for line in FOODS if not line[1]]
+# Lines whose recipe makes a placed block: the block gives them, no recipe does (check_food.py)
+FOOD_SERVINGS = [line[0] for line in FOODS if len(line) > 4 and "servings" in line[4]]

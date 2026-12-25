@@ -308,11 +308,16 @@ def kit_machines():
 
 
 def table_machines():
-    """AUTO rows of the table-made Compressed blocks: tools/tables/twins_table.py and farm_table.py."""
+    """AUTO rows of the table-made Compressed blocks (twins_table.py and farm_table.py), once their generator has written them."""
     sys.path.insert(0, str(ROOT / "tools/tables"))
-    from farm_table import FARMS
     from twins_table import TWINS
-    return [("compressed_" + t["id"], bool(t.get("tanks"))) for t in TWINS] + [("compressed_" + f["id"], False) for f in FARMS]
+    tanks = {t["id"] for t in TWINS if t.get("tanks")}
+    rows = []
+    for name in ("twins_manifest.json", "farm_manifest.json"):
+        manifest = ROOT / "tools/tables" / name
+        if manifest.exists():
+            rows += [("compressed_" + i, i in tanks) for i in load(manifest)]
+    return rows
 
 
 def auto_machines():
