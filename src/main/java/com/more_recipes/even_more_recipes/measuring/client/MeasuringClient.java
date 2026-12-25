@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import com.more_recipes.even_more_recipes.measuring.kit.InstrumentKit;
 
 /** Client side of the kinetic instruments: needle partials, the shared renderer, shaft visuals and Ponder. */
 public final class MeasuringClient {
@@ -38,11 +39,20 @@ public final class MeasuringClient {
             event.registerBlockEntityRenderer(instrument.type().get(), InstrumentRenderer::new);
         for (var panel : Panels.all())
             event.registerBlockEntityRenderer(panel.type().get(), PanelRenderer::new);
+        for (var type : InstrumentKit.gaugeTypes())
+            event.registerBlockEntityRenderer(type, InstrumentRenderer::new);
+        for (var type : InstrumentKit.panelTypes())
+            event.registerBlockEntityRenderer(type, PanelRenderer::new);
         for (var gate : FlowGates.all())
             event.registerBlockEntityRenderer(gate.type().get(), FlowGateRenderer::new);
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
+        for (var type : InstrumentKit.gaugeTypes())
+            SimpleBlockEntityVisualizer.builder(type)
+                .factory(SingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(be -> false)
+                .apply();
         for (var instrument : Measuring.all())
             SimpleBlockEntityVisualizer.builder(instrument.type().get())
                 .factory(SingleAxisRotatingVisual::shaft)

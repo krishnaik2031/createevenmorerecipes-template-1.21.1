@@ -17,11 +17,11 @@ public class TierStationBlockEntity extends LoadingStationBlockEntity {
 
     @Override
     protected int interval() {
-        return tier().interval;
+        return tier().interval();
     }
 
     @Override
     protected int stacksPerRound() {
-        return tier().stacks;
+        return tier().stacks();
     }
 }

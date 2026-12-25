@@ -18,6 +18,10 @@
 | Redstone device that reads a block or its surroundings | One entry in `SENSORS` in `tools/tables/sensors_table.py`, run `tools/tables/gen_sensors.py` (Ponder scene included) |
 | Inline pipe device: meter, valve, limiter, dosing pump, one-fluid filter, converter, heater | One entry in `DEVICES` in `tools/tables/pipe_devices_table.py`, run `tools/tables/gen_pipe_devices.py` |
 | Two ends joined by a line: hose, buried pipe, item tube, signal cable | One entry in `LINKS` in `tools/tables/links_table.py`, run `tools/tables/gen_links.py` |
+| Trolley loading station, junction, rail control part or new trolley | One entry in `TROLLEYS` in `tools/tables/trolleys_table.py`, run `tools/tables/gen_trolleys.py` |
+| Plate on a host block (vault, link, gauge, inventory, tank, machine) | One entry in `ATTACHMENTS` in `tools/tables/attachments_table.py`, run `tools/tables/gen_attachments.py` |
+| Pipe-like network: conduit and ports (items, fluid, redstone) | One entry in `NETWORKS` in `tools/tables/networks_table.py`, run `tools/tables/gen_networks.py` |
+| Wall panel or shaft instrument with a dial | One entry in `INSTRUMENTS` in `tools/tables/instruments_table.py`, run `tools/tables/gen_instruments.py` |
 | Trap, jet, fan, sprayer, healing post: works on what is in front of it or round it | One entry in `DEVICES` in `tools/tables/area_devices_table.py`, run `tools/tables/gen_area_devices.py` |
 | Crate, cabinet, museum case, rack or plinth: keeps items and may show them | One entry in `STORAGE` in `tools/tables/storage_table.py`, run `tools/tables/gen_storage.py` |
 | Tank or item store whose equal blocks join into one (up to 3x3, 16 high) | One entry in `TOWERS` in `tools/tables/towers_table.py`, run `tools/tables/gen_towers.py` |

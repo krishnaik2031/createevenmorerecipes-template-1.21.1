@@ -143,6 +143,11 @@ public enum SensorReading {
     };
 
     /** {@code at} is the block in front, {@code towards} the direction the sensor looks in, {@code range} in blocks. */
+    /** For the wall panels of {@code measuring/kit}. */
+    public final int value(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range) {
+        return read(level, self, at, towards, range);
+    }
+
     abstract int read(ServerLevel level, BlockPos self, BlockPos at, Direction towards, int range);
 
     private static int scale(long value, long most) {

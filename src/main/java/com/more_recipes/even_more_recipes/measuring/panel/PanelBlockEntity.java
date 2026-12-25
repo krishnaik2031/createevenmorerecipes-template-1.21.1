@@ -73,6 +73,11 @@ public abstract class PanelBlockEntity extends SmartBlockEntity implements Instr
         return false;
     }
 
+    /** A panel with linked slots that still draws its own reading instead of slot 0. */
+    public boolean showsOwn() {
+        return links.length == 0;
+    }
+
     public int slots() {
         return links.length;
     }

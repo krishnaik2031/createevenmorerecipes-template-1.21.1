@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.util.device;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import java.util.Locale;
 import java.util.function.BooleanSupplier;
 
@@ -158,7 +159,8 @@ public final class DeviceCycle {
         if (state == State.IDLE) {
             progress = 0;
         } else if (state == State.RUNNING) {
-            progress += perRpm > 0 && owner instanceof KineticBlockEntity kinetic ? Math.abs(kinetic.getSpeed()) / perRpm : 1;
+            float tier = WorkshopMachines.twinTier(owner.getBlockState().getBlock()).speedFactor();
+            progress += tier * (perRpm > 0 && owner instanceof KineticBlockEntity kinetic ? Math.abs(kinetic.getSpeed()) / perRpm : 1);
             if (progress >= ticks) {
                 progress = 0;
                 done.run();
