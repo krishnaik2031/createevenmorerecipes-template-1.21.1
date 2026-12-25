@@ -12,7 +12,7 @@ chat_topic: CulinaryThree
 - Focus on new cooking stations and dishes.
 - Stations come from the templates (stock machine shapes, free tiers, JEI and Ponder); only the Rotisserie and the Skewer Grill get custom turning parts.
 - 15 features in 2 chats, Sonnet medium.
-- Build after Dessert Expansion chats 8 to 10 (`dessert-expansion-plan.md`): both edit the food tables and `en_us.json`.
+- Build after Dessert Expansion chats 8 to 10 (`archive/dessert-expansion-plan.md`): both edit the food tables and `en_us.json`.
 
 ## Features and chats
 1. Chat 1, hands-on stations (Sonnet medium): 1 Marinating Tub (cold; marinated meats, ceviche, gravlax); 2 Rotisserie (heated, Brass; roast chicken, doner, shawarma, porchetta); 3 Skewer Grill (heated; yakitori, satay, souvlaki, street corn); 4 Sauce Mill (pesto, salsa, guacamole, hummus, curry pastes); 5 Breading Station (schnitzel, katsu, tempura, finished in the Deep Fryer); 6 Dumpling Folder (ravioli, gyoza, pierogi, empanadas, wontons); 7 Rice Cooker (heated, Brass; congee, risotto, donburi, jollof); 8 Braising Pot (heated; bourguignon, tagine, carnitas, short ribs).

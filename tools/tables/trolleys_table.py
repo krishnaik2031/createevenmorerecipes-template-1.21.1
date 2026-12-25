@@ -8,6 +8,7 @@ An entry is a dict:
           "control"  a piece of rail with a "rule" and what it "does" to those trolleys:
                        "pulse" a redstone pulse   "hold" keeps them until a redstone signal
                        "brake" slows them         "boost" speeds them up (a redstone signal switches both off)
+                       "scan" adds a tracking event for every package in them
           "trolley"  a new trolley item: "slots", "tier" (the slowest rail it runs on: frontier bronze steel titanium blazesteel
                      cryosteel), "speed" (1.0 is a plain Trolley); optional "only": "#c:ores" or "minecraft:coal", the only cargo
   rule    any  powered (the part has a redstone signal)  empty  full  fluid (a tanker)  packages  painted  priority  addressed
@@ -28,4 +29,7 @@ By hand: a station with its own behaviour (Demand, Gauge, Batch), a part with a 
 """
 
 TROLLEYS = [
+    {"id": "tracking_checkpoint", "kind": "control", "rule": "packages", "does": "scan", "look": ("brass", (96, 208, 232)),
+     "craft": (["E", "R"], {"E": "create:electron_tube", "R": "overhead_rail"}),
+     "info": "Put it in a line to follow packages as they ride past."},
 ]

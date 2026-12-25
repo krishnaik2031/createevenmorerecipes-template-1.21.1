@@ -21,7 +21,7 @@ def amount(spec):
 
 
 def contract(e):
-    check_keys(e, {"id", "title", "level", "vouchers", "reputation"}, {"items", "fluids", "weight", "time", "standing", "courier"})
+    check_keys(e, {"id", "title", "level", "vouchers", "reputation"}, {"items", "fluids", "weight", "time", "standing", "courier", "freight"})
     uid = e["id"]
     if not 1 <= e["level"] <= 5 or e["vouchers"] < 1 or e["reputation"] < 1:
         sys.exit("%s: level is 1 to 5, vouchers and reputation at least 1" % uid)
@@ -32,7 +32,7 @@ def contract(e):
     data = {"level": e["level"], "vouchers": e["vouchers"], "reputation": e["reputation"]}
     if "weight" in e:
         data["weight"] = e["weight"]
-    for key in ("time", "standing", "courier"):
+    for key in ("time", "standing", "courier", "freight"):
         if key in e:
             data[key] = e[key]
     if e.get("items"):
