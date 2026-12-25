@@ -1,0 +1,57 @@
+{
+ "fluid5_braided_coupling": {
+  "hash": "7da3d7d8edd9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/braided_coupling.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.braided_coupling.title",
+   "advancements.createevenmorerecipes.fluid5.braided_coupling.description"
+  ]
+ },
+ "fluid5_reinforced_coupling": {
+  "hash": "b97d9c3af794",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/reinforced_coupling.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.reinforced_coupling.title",
+   "advancements.createevenmorerecipes.fluid5.reinforced_coupling.description"
+  ]
+ },
+ "fluid5_water_main": {
+  "hash": "4c455f83088a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_main.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.water_main.title",
+   "advancements.createevenmorerecipes.fluid5.water_main.description"
+  ]
+ },
+ "fluid5_dosing_valve": {
+  "hash": "478dfe1c8471",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/dosing_valve.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.dosing_valve.title",
+   "advancements.createevenmorerecipes.fluid5.dosing_valve.description"
+  ]
+ },
+ "fluid5_gas_holder": {
+  "hash": "9425e3caabbf",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/gas_holder.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.gas_holder.title",
+   "advancements.createevenmorerecipes.fluid5.gas_holder.description"
+  ]
+ }
+}

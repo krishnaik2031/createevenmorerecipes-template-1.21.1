@@ -16,7 +16,7 @@ public final class AttachmentKit {
 
     public static void attachment(String id, LogExtKind host, MapColor colour, AttachmentAction... actions) {
         List<AttachmentAction> does = List.of(actions);
-        boolean signals = does.stream().anyMatch(a -> a.kind() == AttachmentAction.Kind.SIGNAL);
+        boolean signals = does.stream().anyMatch(a -> a.kind() == AttachmentAction.Kind.SIGNAL || a.kind() == AttachmentAction.Kind.LOW);
         List<BlockKit<AttachmentBlock, AttachmentBlockEntity>> self = new ArrayList<>(1);
         self.add(BlockKit.block(id, props -> new AttachmentBlock(props, host, signals, () -> self.get(0).type()),
             WorkshopMachines.properties(colour).strength(1.5f, 6f))

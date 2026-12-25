@@ -17,6 +17,8 @@ HOSTS = {"vault": "an Item Vault", "link": "a Stock Link", "gauge": "a Factory G
          "tank": "a tank", "machine": "a Workshop machine"}
 DOES = {"signal": "gives a redstone signal while the host is at least %d%% full", "collect": "gathers dropped items within %d blocks",
         "eject": "throws one stack out on a redstone pulse", "void": "destroys what is over %d%% full",
+        "low": "gives a redstone signal while the host is at most %d%% full",
+        "overflow": "moves what is over %d%% full into the block behind it",
         "pull": "pulls up to %d items or mB from behind it into the host", "push": "pushes up to %d items or mB from the host behind it"}
 
 
