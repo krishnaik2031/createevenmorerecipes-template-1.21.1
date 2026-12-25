@@ -19,11 +19,6 @@ Example:
 """
 
 ITEMS = [
-    # ---- Steel Variants chat 8: armour ----
-    ("ballistic_plate", ("plate", (86, 96, 82), (150, 160, 140)), [],
-     {"tip": "Stamped from two _Armour Plates_ by the _Drop Press_. Goes into _Armour Steel_ armour."}),
-    ("blast_hinge", ("gear", (96, 108, 92)), [],
-     {"tip": "Stamped by the _Drop Press_. Hangs a _Bulkhead Door_."}),
     # Fluid Expansion V: clean water
     ("ion_exchange_resin", ("pellets", (214, 168, 66)), ("create:mixing", ["2x pvc_resin", "sulfur", ("minecraft:water", 250)], 4, {"heat": "heated"}),
      {"tip": "Beads for the _Ion Exchange Column_. Come out spent; salt water regenerates them."}),
@@ -86,4 +81,9 @@ ITEMS = [
      {"tip": "Nine _Cast Iron Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
     ("titanium_scrap_bale", ("brick", (196, 188, 176)), [],
      {"tip": "Nine _Titanium Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
+    # ---- Steel Variants chat 8: armour ----
+    ("ballistic_plate", ("plate", (86, 96, 82), (150, 160, 140)), [],
+     {"tip": "Stamped from two _Armour Plates_ by the _Drop Press_. Goes into _Armour Steel_ armour."}),
+    ("blast_hinge", ("gear", (96, 108, 92)), [],
+     {"tip": "Stamped by the _Drop Press_. Hangs a _Bulkhead Door_."}),
 ]

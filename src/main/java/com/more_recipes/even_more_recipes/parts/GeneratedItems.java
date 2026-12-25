@@ -15,8 +15,6 @@ public final class GeneratedItems {
     private static final List<DeferredItem<Item>> ITEMS = new ArrayList<>();
 
     static {
-        add("ballistic_plate", new Item.Properties());
-        add("blast_hinge", new Item.Properties());
         add("ion_exchange_resin", new Item.Properties());
         add("spent_resin", new Item.Properties());
         add("alum", new Item.Properties());
@@ -45,6 +43,8 @@ public final class GeneratedItems {
         add("brass_scrap_bale", new Item.Properties());
         add("cast_iron_scrap_bale", new Item.Properties());
         add("titanium_scrap_bale", new Item.Properties());
+        add("ballistic_plate", new Item.Properties());
+        add("blast_hinge", new Item.Properties());
     }
 
     private GeneratedItems() {}

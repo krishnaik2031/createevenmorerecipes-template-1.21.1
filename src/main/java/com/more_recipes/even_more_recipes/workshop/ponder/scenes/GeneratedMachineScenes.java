@@ -189,8 +189,8 @@ public final class GeneratedMachineScenes {
         "dewaxing_unit",
         "compressed_dewaxing_unit",
         "crude_assay_lab",
-        "armoured_vault",
         "floating_roof_tank",
+        "armoured_vault",
         "tracking_checkpoint",
         "water_level_dial",
         "low_tank_alarm",
@@ -337,10 +337,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("lube_dewaxing", GeneratedMachineScenes::lubeDewaxing, tag);
         helper.forComponents(id("crude_assay_lab"))
             .addStoryBoard("assay_blending", GeneratedMachineScenes::assayBlending, tag);
-        helper.forComponents(id("armoured_vault"))
-            .addStoryBoard("armoured_vault", GeneratedMachineScenes::armouredVault, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
+        helper.forComponents(id("armoured_vault"))
+            .addStoryBoard("armoured_vault", GeneratedMachineScenes::armouredVault, tag);
         helper.forComponents(id("tracking_checkpoint"))
             .addStoryBoard("tracking_checkpoint", GeneratedMachineScenes::trackingCheckpoint, tag);
         helper.forComponents(id("water_level_dial"))
@@ -3947,38 +3947,6 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
-    public static void armouredVault(SceneBuilder builder, SceneBuildingUtil util) {
-        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("armoured_vault", "Building a Armoured Vault");
-        scene.configureBasePlate(0, 0, 5);
-        scene.world().showSection(util.select().layer(0), Direction.UP);
-        scene.idle(10);
-        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
-        scene.idle(8);
-        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
-        scene.idle(8);
-        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
-        scene.idle(8);
-        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
-        scene.idle(8);
-        scene.idle(10);
-        scene.overlay().showText(71)
-            .attachKeyFrame()
-            .placeNearTarget()
-            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
-            .text("Equal Armoured Vault blocks join into one, up to 3x3 and 6 high.");
-        scene.idle(81);
-        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
-        scene.overlay().showText(84)
-            .attachKeyFrame()
-            .placeNearTarget()
-            .colored(PonderPalette.GREEN)
-            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
-            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
-        scene.idle(94);
-        scene.markAsFinished();
-    }
-
     public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("floating_roof_tank", "Building a Floating Roof Tank");
@@ -4000,6 +3968,38 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
             .text("Equal Floating Roof Tank blocks join into one, up to 3x3 and 6 high.");
         scene.idle(84);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void armouredVault(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("armoured_vault", "Building a Armoured Vault");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.idle(10);
+        scene.overlay().showText(71)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Equal Armoured Vault blocks join into one, up to 3x3 and 6 high.");
+        scene.idle(81);
         scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
         scene.overlay().showText(84)
             .attachKeyFrame()

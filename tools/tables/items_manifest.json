@@ -1,28 +1,4 @@
 {
- "ballistic_plate": {
-  "hash": "7475658a30a0",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ballistic_plate.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/ballistic_plate.json"
-  ],
-  "tags": [],
-  "lang": [
-   "item.createevenmorerecipes.ballistic_plate",
-   "item.createevenmorerecipes.ballistic_plate.tooltip.summary"
-  ]
- },
- "blast_hinge": {
-  "hash": "df4f37fbca59",
-  "files": [
-   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/blast_hinge.png",
-   "src/main/resources/assets/createevenmorerecipes/models/item/blast_hinge.json"
-  ],
-  "tags": [],
-  "lang": [
-   "item.createevenmorerecipes.blast_hinge",
-   "item.createevenmorerecipes.blast_hinge.tooltip.summary"
-  ]
- },
  "ion_exchange_resin": {
   "hash": "38aa2b2f4d89",
   "files": [
@@ -482,6 +458,30 @@
   "lang": [
    "item.createevenmorerecipes.titanium_scrap_bale",
    "item.createevenmorerecipes.titanium_scrap_bale.tooltip.summary"
+  ]
+ },
+ "ballistic_plate": {
+  "hash": "7475658a30a0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ballistic_plate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ballistic_plate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ballistic_plate",
+   "item.createevenmorerecipes.ballistic_plate.tooltip.summary"
+  ]
+ },
+ "blast_hinge": {
+  "hash": "df4f37fbca59",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/blast_hinge.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/blast_hinge.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.blast_hinge",
+   "item.createevenmorerecipes.blast_hinge.tooltip.summary"
   ]
  }
 }

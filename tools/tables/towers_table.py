@@ -28,10 +28,6 @@ square column, ports on certain faces only, or processing (frames_table.py tower
 """
 
 TOWERS = [
-    {"id": "armoured_vault", "kind": "items", "holds": "any", "per_block": 27, "size": (3, 6), "look": ("steel", "87937A"), "resistance": 1200,
-     "craft": (["PTP", "PVP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/armour_steel", "T": "createevenmorerecipes:thermal_mechanism",
-               "V": "create:item_vault"}, 2),
-     "info": "A vault that no blast can open."},
     {"id": "floating_roof_tank", "kind": "fluid", "per_block": 16000, "size": (3, 6), "look": ("steel", "D8D8D0"),
      "holds": " ".join("createevenmorerecipes:" + f for f in
                        ("crude_oil", "heavy_crude", "desalted_crude", "sour_crude", "synthetic_crude", "blended_crude",
@@ -39,4 +35,8 @@ TOWERS = [
               + " #createevenmorerecipes:jerrycan_fuels",
      "craft": (["P P", "PTP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/steel", "T": "create:fluid_tank"}, 2),
      "info": "A wide tank farm tank for crude and fuel. A yellow band rides its walls at the level of the floating roof."},
+    {"id": "armoured_vault", "kind": "items", "holds": "any", "per_block": 27, "size": (3, 6), "look": ("steel", "87937A"), "resistance": 1200,
+     "craft": (["PTP", "PVP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/armour_steel", "T": "createevenmorerecipes:thermal_mechanism",
+               "V": "create:item_vault"}, 2),
+     "info": "A vault that no blast can open."},
 ]
