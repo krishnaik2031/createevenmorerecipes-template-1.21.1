@@ -755,6 +755,10 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.util.TradeKit.init(); // what the crop and treasure tables trade
         com.more_recipes.even_more_recipes.pipekit.PipeDeviceKit.init(); // tools/tables/gen_pipe_devices.py
         com.more_recipes.even_more_recipes.linkkit.LinkKit.init(); // tools/tables/gen_links.py
+        com.more_recipes.even_more_recipes.trolley.kit.TrolleyKit.init(); // tools/tables/gen_trolleys.py
+        com.more_recipes.even_more_recipes.attachkit.AttachmentKit.init(); // tools/tables/gen_attachments.py
+        com.more_recipes.even_more_recipes.netkit.NetKit.init(); // tools/tables/gen_networks.py
+        com.more_recipes.even_more_recipes.measuring.kit.InstrumentKit.init(); // tools/tables/gen_instruments.py
         com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
         com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
@@ -1193,6 +1197,8 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.gear.GearKit.tabItems().forEach(out); // tools/tables/gear_table.py
             com.more_recipes.even_more_recipes.gear.ArmorSetKit.tabItems().forEach(out); // tools/tables/armor_sets_table.py
             com.more_recipes.even_more_recipes.util.GeneratedTreasure.ITEMS.forEach(item -> out.accept(item.toStack())); // tools/tables/treasure_table.py
+            com.more_recipes.even_more_recipes.trolley.kit.TrolleyKit.trolleys().forEach(item -> out.accept(item.toStack()));
+            com.more_recipes.even_more_recipes.netkit.NetKit.tabItems().forEach(out); // the conduits; the ports are BlockKit blocks
             com.more_recipes.even_more_recipes.linkkit.LinkKit.tabItems().forEach(out); // the lines; the ends are BlockKit blocks
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(out); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(out);

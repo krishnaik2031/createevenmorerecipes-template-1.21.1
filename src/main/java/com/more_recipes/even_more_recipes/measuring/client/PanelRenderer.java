@@ -57,7 +57,7 @@ public class PanelRenderer extends SafeBlockEntityRenderer<PanelBlockEntity> {
             digits(display, ms, buffer, light);
         else {
             var reading = be.reading();
-            boolean own = be.slots() == 0; // shows its own reading, not a linked one
+            boolean own = be.showsOwn(); // shows its own reading, not a linked one
             var cell = own ? null : be.cell(0);
             if (own || cell.linked())
                 gauge(ms, buffer, state, light, reading.dial(), reading.readout(), own ? "" : cell.label(), be.markers());
