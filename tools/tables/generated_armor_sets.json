@@ -57,5 +57,139 @@
    "item.createevenmorerecipes.armour_steel_boots.tooltip.behaviour1",
    "createevenmorerecipes.info.item.armour_steel_boots"
   ]
+ },
+ "welder": {
+  "hash": "196cefaf46d1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/welder_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/welder_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/welder_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/welder_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/welder_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/welder_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/welder_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/welder_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/welder_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/welder_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/welder_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/welder_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:welder_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:welder_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:welder_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:welder_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.welder_helmet",
+   "item.createevenmorerecipes.welder_helmet.tooltip.summary",
+   "item.createevenmorerecipes.welder_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.welder_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.welder_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.welder_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.welder_helmet",
+   "item.createevenmorerecipes.welder_chestplate",
+   "item.createevenmorerecipes.welder_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.welder_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.welder_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.welder_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.welder_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.welder_chestplate",
+   "item.createevenmorerecipes.welder_leggings",
+   "item.createevenmorerecipes.welder_leggings.tooltip.summary",
+   "item.createevenmorerecipes.welder_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.welder_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.welder_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.welder_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.welder_leggings",
+   "item.createevenmorerecipes.welder_boots",
+   "item.createevenmorerecipes.welder_boots.tooltip.summary",
+   "item.createevenmorerecipes.welder_boots.tooltip.condition1",
+   "item.createevenmorerecipes.welder_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.welder_boots.tooltip.condition2",
+   "item.createevenmorerecipes.welder_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.welder_boots"
+  ]
+ },
+ "rigger": {
+  "hash": "57e25a016e5b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rigger_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rigger_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rigger_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rigger_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rigger_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rigger_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rigger_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rigger_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rigger_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/rigger_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rigger_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/rigger_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:rigger_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:rigger_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:rigger_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:rigger_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.rigger_helmet",
+   "item.createevenmorerecipes.rigger_helmet.tooltip.summary",
+   "item.createevenmorerecipes.rigger_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.rigger_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.rigger_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.rigger_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rigger_helmet",
+   "item.createevenmorerecipes.rigger_chestplate",
+   "item.createevenmorerecipes.rigger_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.rigger_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.rigger_chestplate.tooltip.behaviour1",
+   "item.createevenmorerecipes.rigger_chestplate.tooltip.condition2",
+   "item.createevenmorerecipes.rigger_chestplate.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rigger_chestplate",
+   "item.createevenmorerecipes.rigger_leggings",
+   "item.createevenmorerecipes.rigger_leggings.tooltip.summary",
+   "item.createevenmorerecipes.rigger_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.rigger_leggings.tooltip.behaviour1",
+   "item.createevenmorerecipes.rigger_leggings.tooltip.condition2",
+   "item.createevenmorerecipes.rigger_leggings.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rigger_leggings",
+   "item.createevenmorerecipes.rigger_boots",
+   "item.createevenmorerecipes.rigger_boots.tooltip.summary",
+   "item.createevenmorerecipes.rigger_boots.tooltip.condition1",
+   "item.createevenmorerecipes.rigger_boots.tooltip.behaviour1",
+   "item.createevenmorerecipes.rigger_boots.tooltip.condition2",
+   "item.createevenmorerecipes.rigger_boots.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.rigger_boots"
+  ]
  }
 }

@@ -1869,5 +1869,104 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/extractor_duct.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/extractor_duct.json"
     ]
+  },
+  "riveted_steel_plate": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_steel_plate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_steel_plate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_steel_plate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_steel_plate.json"
+    ]
+  },
+  "riveted_steel_plate_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_steel_plate_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_steel_plate_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_steel_plate_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_steel_plate_slab.json"
+    ]
+  },
+  "riveted_steel_plate_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_steel_plate_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_steel_plate_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_steel_plate_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_steel_plate_stairs.json"
+    ]
+  },
+  "riveted_steel_plate_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_plate_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_steel_plate_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_steel_plate_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_steel_plate_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_steel_plate_wall.json"
+    ]
+  },
+  "riveted_steel_column": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_column.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_steel_column_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_steel_column.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_steel_column.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_steel_column.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_steel_column.json"
+    ]
+  },
+  "riveted_box_beam": {
+    "shape": "pillar",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_box_beam.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_box_beam_horizontal.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_box_beam.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_box_beam.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_box_beam.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_box_beam.json"
+    ]
+  },
+  "work_light": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/work_light_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/work_light.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/work_light.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/work_light.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/work_light.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/work_light.json"
+    ]
+  },
+  "wall_work_light": {
+    "shape": "wall_lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/wall_work_light_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/wall_work_light.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/wall_work_light.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/wall_work_light.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wall_work_light.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/wall_work_light.json"
+    ]
   }
 }

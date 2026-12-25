@@ -259,4 +259,13 @@ MACHINES = [
                  ('coq_au_vin', ['minecraft:chicken', 'grapes', 'minecraft:brown_mushroom', 'thyme', ('bone_stock', 250)], ['coq_au_vin'], {'time': 300, 'heat': 'heated'})],
      "info": "Slowly braises tough cuts in stock until they fall apart.",
      "advancement": ("culinary3/braising_pot", "culinary/root", "Low and Slow", "Build a Braising Pot")},
+    # Industry V chat 2: boiler shop
+    {"id": "riveting_press", "type": ("press_riveting", "Press Riveting"), "layout": "items(3, 1)", "stress": 8, "look": ("press", (150, 90, 60)), "metal": "steel",
+     "craft": ("minecraft:anvil", "create:mechanical_press"),
+     "recipes": [("steel_rivets", ["#gated/rods/steel"], ["4x steel_rivets"]),
+                 ("boiler_shell", ["2x steel_curved_plate", "4x steel_rivets"], ["boiler_shell"], {"time": 160}),
+                 ("dished_end", ["2x #gated/plates/steel"], ["steel_dished_end"]),
+                 ("boiler_drum", ["boiler_shell", "2x steel_dished_end", "6x steel_rivets"], ["boiler_drum"], {"time": 240})],
+     "ponder": {"item": "createevenmorerecipes:steel_rod"}, "info": "Sets rivets and dishes plate: rivets, boiler shells, dished ends and whole drums.",
+     "advancement": ("industry5/riveting_press", "fluid_industry/root", "Hot Rivets", "Build a Riveting Press")},
 ]

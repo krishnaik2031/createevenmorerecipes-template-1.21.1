@@ -39,4 +39,12 @@ Worn gear shows on the body only in the head slot. By hand: armour points, a mod
 """
 
 GEAR = [
+    # Industry V chat 2
+    {"id": "riveting_hammer", "kind": "tool",
+     "changes": [("createevenmorerecipes:steel_plating", "createevenmorerecipes:riveted_steel_plate"),
+                 ("createevenmorerecipes:armour_steel_plating", "createevenmorerecipes:riveted_armour_plate"),
+                 ("createevenmorerecipes:weathering_steel_plating", "createevenmorerecipes:riveted_weathering_facade")],
+     "runs": ("uses", 500), "cooldown": 4, "look": ("handle", (110, 116, 128), (210, 160, 60)),
+     "craft": ([" PP", " RP", "R  "], {"P": "#gated/plates/steel", "R": "#gated/rods/steel"}),
+     "info": "Rivets steel, armour and weathering plating in place with a click."},
 ]

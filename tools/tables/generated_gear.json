@@ -1,0 +1,20 @@
+{
+ "riveting_hammer": {
+  "hash": "9499aa66db27",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/riveting_hammer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/riveting_hammer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/riveting_hammer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.riveting_hammer",
+   "item.createevenmorerecipes.riveting_hammer.tooltip.summary",
+   "item.createevenmorerecipes.riveting_hammer.tooltip.condition1",
+   "item.createevenmorerecipes.riveting_hammer.tooltip.behaviour1",
+   "item.createevenmorerecipes.riveting_hammer.tooltip.condition2",
+   "item.createevenmorerecipes.riveting_hammer.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.riveting_hammer"
+  ]
+ }
+}

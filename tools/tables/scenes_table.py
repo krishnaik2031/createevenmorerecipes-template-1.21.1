@@ -160,4 +160,13 @@ SCENES = [
                ("show", (2, 4, 2)), ("tank", (2, 4, 2), ("minecraft:water", 8000)),
                ("text", (2, 4, 2), "Water in a tank above sets the capacity. Higher and fuller holds more.", "blue"),
                ("text", (2, 1, 2), "Only 70 percent comes back when the other sources stop.", "red")]},
+    # Industry V chat 2
+    {"id": "line_shaft_drop", "title": "Dropping power from a line shaft", "for": ["line_shaft", "drop_pulley"],
+     "build": {((0, 4, 2), (1, 4, 2)): ("line_shaft", {"axis": "x"}), (2, 4, 2): ("drop_pulley", {"axis": "x"}),
+               ((3, 4, 2), (4, 4, 2)): ("line_shaft", {"axis": "x"}), (2, 1, 2): ("drop_pulley", {"axis": "x"})},
+     "steps": [("show", ((0, 4, 2), (4, 4, 2))), ("spin", ((0, 4, 2), (4, 4, 2)), 32),
+               ("text", (1, 4, 2), "A Line Shaft carries rotation overhead."),
+               ("show", (2, 1, 2)), ("spin", (2, 1, 2), 32),
+               ("text", (2, 1, 2), "A Drop Pulley 2 to 6 blocks straight below one on the line belts itself to it and turns alike.", "green"),
+               ("text", (2, 4, 2), "Keep the space between open, or the belt comes off.", "red")]},
 ]

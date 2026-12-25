@@ -126,5 +126,46 @@
    "createevenmorerecipes.info.gm.grand_alloy_works",
    "block.createevenmorerecipes.alloy_works_casing"
   ]
+ },
+ "boiler_shop": {
+  "hash": "d5c6b7e936f8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/boiler_shop_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/boiler_shop_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/boiler_shop_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boiler_shop_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boiler_shop_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/boiler_shop_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/boiler_shop_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/boiler_shop_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/boiler_shop_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/boiler_shop_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_drums_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_ends_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_rivets_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_shells_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/boiler_shop/boiler_tanks_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:boiler_shop_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:boiler_shop_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.boiler_shop_controller",
+   "createevenmorerecipes.info.gm.boiler_shop",
+   "block.createevenmorerecipes.boiler_shop_casing"
+  ]
  }
 }

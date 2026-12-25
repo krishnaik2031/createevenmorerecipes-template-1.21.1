@@ -1,5 +1,7 @@
 {
   "values": [
-    "createevenmorerecipes:armour_steel_chestplate"
+    "createevenmorerecipes:armour_steel_chestplate",
+    "createevenmorerecipes:rigger_chestplate",
+    "createevenmorerecipes:welder_chestplate"
   ]
 }

@@ -70,4 +70,13 @@ NEW_MULTIBLOCKS = [
         ("copy", "alloying/white_iron_ingot", "white_iron_bulk", 2),
         ("copy", "alloying/silal_ingot", "silal_bulk", 2),
      ]},
+    {"id": "boiler_shop", "name": "Boiler Shop", "tier": "steel", "size": (5, 4, 5), "time": 160, "stress": 24,
+     "wall": {"id": "boiler_shop_casing", "base": (120, 124, 130), "dark": (70, 74, 80), "style": "rivet",
+              "craft": (["SB", "BS"], {"S": "#gated/plates/steel", "B": "minecraft:bricks"})},
+     "summary": "Rolls and rivets boiler work in bulk, and builds Steel Fluid Tanks with one Thermal Mechanism for seven.",
+     "recipes": [("boiler_rivets_bulk", ["4x #gated/rods/steel"], ["20x steel_rivets"]),
+                 ("boiler_shells_bulk", ["4x steel_curved_plate", "4x steel_rivets"], ["2x boiler_shell"]),
+                 ("boiler_ends_bulk", ["8x #gated/plates/steel"], ["5x steel_dished_end"]),
+                 ("boiler_drums_bulk", ["2x boiler_shell", "4x steel_dished_end", "3x steel_rivets"], ["2x boiler_drum"]),
+                 ("boiler_tanks_bulk", ["7x cast_iron_fluid_tank", "boiler_drum", "thermal_mechanism"], ["7x steel_fluid_tank"])]},
 ]

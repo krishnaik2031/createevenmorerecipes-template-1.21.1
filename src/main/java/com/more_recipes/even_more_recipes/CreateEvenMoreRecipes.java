@@ -735,6 +735,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.Quartz.init();
         com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
         com.more_recipes.even_more_recipes.decor.GeneratedDecor.init(); // tools/decor/gen_decor.py
+        com.more_recipes.even_more_recipes.industry5.Industry5.init();
         com.more_recipes.even_more_recipes.culinary.FoodTable.init(); // tools/culinary/gen_foods.py
         com.more_recipes.even_more_recipes.parts.GeneratedItems.init(); // tools/tables/gen_items.py
         com.more_recipes.even_more_recipes.util.tower.GeneratedTowers.init(); // tools/tables/gen_towers.py
@@ -1112,6 +1113,9 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.fortified.Fortified.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.steelvariants.SteelVariants.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.industry4.Industry4.tabItems().forEach(out);
+            List<ItemStack> industry5 = new java.util.ArrayList<>();
+            com.more_recipes.even_more_recipes.industry5.Industry5.tabItems(industry5);
+            industry5.forEach(out);
             com.more_recipes.even_more_recipes.multiblocks.GrandMultiblocks.tabItems().forEach(out);
             Blazesteel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.cryosteel.Cryosteel.tabItems().forEach(out);

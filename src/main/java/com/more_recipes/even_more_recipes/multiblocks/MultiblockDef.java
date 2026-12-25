@@ -176,6 +176,9 @@ public enum MultiblockDef {
     GRAND_ALLOY_WORKS("grand_alloy_works", "Grand Alloy Works", GrandTier.STEEL,
         5, 4, 5, "alloy_works_casing", 40, 240, 32, true, true, false, false,
         "Alloys and anneals the side-grade steels and irons in bulk, at the same ratios."),
+    BOILER_SHOP("boiler_shop", "Boiler Shop", GrandTier.STEEL,
+        5, 4, 5, "boiler_shop_casing", 40, 160, 24, false, true, false, false,
+        "Rolls and rivets boiler work in bulk, and builds Steel Fluid Tanks with one Thermal Mechanism for seven."),
     // </table>
     ;
 
