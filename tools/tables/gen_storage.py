@@ -7,6 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from storage_table import STORAGE  # noqa: E402
+from travel_art import clone  # noqa: E402
 from tables_common import METALS, TURN, Owned, check_keys, g, names, one, said, title, write_text  # noqa: E402
 import art  # noqa: E402
 
@@ -14,6 +15,22 @@ JAVA = g.JAVA / "storagekit/GeneratedStorage.java"
 TEX = "block/storage/"
 SHAPES = ("crate", "case", "shelf", "plinth")
 HOW = {"crate": "on its front", "case": "behind glass", "shelf": "on its boards", "plinth": "on top"}
+
+
+def rack(owned, e):
+    """A Racking Bay of its own size: lanes of one item type each, `depth` stacks a lane."""
+    uid, key = e["id"], "block.%s.%s" % (g.MOD, e["id"])
+    check_keys(e, {"id", "shape", "lanes", "depth", "colour", "craft", "info"}, {"name", "map"})
+    if not 1 <= e["lanes"] <= 16 or not 1 <= e["depth"] <= 64:
+        sys.exit("%s: 1 to 16 lanes of 1 to 64 stacks" % uid)
+    owned.new(uid, e, key)
+    clone(owned, "racking_bay", uid, e["colour"], True)
+    pattern, keys, *count = e["craft"]
+    g.shaped("crafting/storage/" + uid, pattern, {k: one(v) for k, v in keys.items()}, uid, *count)
+    owned.file(g.RECIPES / ("crafting/storage/%s.json" % uid))
+    holds = "%d lanes of one item type, %d stacks each." % (e["lanes"], e["depth"])
+    owned.lang({key: e.get("name", title(uid)), **g.tooltip(key, e["info"], ("When placed", holds)),
+                **g.info(uid, "%s %s" % (e["info"], holds))})
 
 
 def shows(e):
@@ -64,9 +81,18 @@ def elements(e):
     return [((1, 0, 1), (15, 3, 15), "#side"), ((3, 3, 3), (13, 13, 13), "#front"), ((1, 13, 1), (15, 16, 15), "#side")]
 
 
+def imports(rows):
+    wanted = ["com.more_recipes.even_more_recipes.indlog.floor.IndFloor"] * ("IndFloor." in rows) \
+        + ["net.minecraft.world.level.material.MapColor"] * bool(rows)
+    return "".join("\nimport %s;" % name for name in wanted) + "\n" * bool(wanted)
+
+
 def java():
     rows = ""
     for e in STORAGE:
+        if e["shape"] == "rack":
+            rows += '        IndFloor.rack("%s", %d, %d, MapColor.%s);\n' % (e["id"], e["lanes"], e["depth"], e.get("map", "COLOR_GRAY"))
+            continue
         only = '"%s"' % one(e["only"]) if "only" in e else "null"
         if only != "null" and ":" not in only:
             only = '"%s"' % g.ref(e["only"])
@@ -83,12 +109,15 @@ public final class GeneratedStorage {
     static void init() {
 %s    }
 }
-""" % ("\nimport net.minecraft.world.level.material.MapColor;\n" if rows else "", rows)
+""" % (imports(rows), rows)
 
 
 def main():
     owned, known = Owned(HERE / "generated_storage.json", __file__, g.TOOLS / "art.py"), names()
     for e in STORAGE:
+        if e["shape"] == "rack":
+            rack(owned, e)
+            continue
         check(e)
         uid, label, key = e["id"], e.get("name", title(e["id"])), "block.%s.%s" % (g.MOD, e["id"])
         owned.new(uid, e, key)

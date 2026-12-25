@@ -26,6 +26,7 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import com.more_recipes.even_more_recipes.indlog.freight.FreightKit;
 
 /** Client registration for Industrial Logistics, called from CreateEvenMoreRecipesClient. */
 public final class IndLogClient {
@@ -33,7 +34,9 @@ public final class IndLogClient {
     /** Client mod construction, before models load: Create draws packages by item id, so add the freight boxes. */
     public static void init() {
         PartialModel rigging = AllPartialModels.PACKAGE_RIGGING.get(Create.asResource("cardboard_package_12x12"));
-        for (String name : new String[] {"freight_container", "pallet"}) {
+        List<String> boxes = new java.util.ArrayList<>(List.of("freight_container", "pallet"));
+        boxes.addAll(FreightKit.boxes());
+        for (String name : boxes) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, name);
             AllPartialModels.PACKAGES.put(id,
                 PartialModel.of(ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, "item/" + name)));
@@ -42,6 +45,7 @@ public final class IndLogClient {
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        FreightKit.packagers().forEach(m -> event.registerBlockEntityRenderer(m.type().get(), PackagerRenderer::new));
         // Also draw the product filter and value boxes (a SmartBlockEntityRenderer).
         event.registerBlockEntityRenderer(IndLog.LINE_FEEDER_BE.get(), PackagerRenderer::new);
         event.registerBlockEntityRenderer(IndLog.FLUID_PRODUCTION_PORT_BE.get(), PackagerRenderer::new);
@@ -67,6 +71,8 @@ public final class IndLogClient {
     }
 
     public static void registerVisuals() {
+        for (var packager : FreightKit.packagers())
+            SimpleBlockEntityVisualizer.builder(packager.type().get()).factory(PackagerVisual::new).skipVanillaRender(be -> false).apply();
         SimpleBlockEntityVisualizer.builder(IndLog.LINE_FEEDER_BE.get())
             .factory(PackagerVisual::new)
             .skipVanillaRender(be -> false)

@@ -21,7 +21,8 @@ READS = {"signal": "the redstone signal of the block it is placed against", "flu
          "stress": "how much stress of the network it is placed against is in use", "heat": "the heat of the burner it is placed against",
          "cold": "the cold of the Cold Plate it is placed against", "running": "whether the machine it is placed against runs",
          "light": "the light in front of it", "players": "players within %d blocks", "monsters": "monsters within %d blocks",
-         "dropped_items": "items on the ground within %d blocks", "weather": "rain and thunder"}
+         "dropped_items": "items on the ground within %d blocks", "weather": "rain and thunder",
+         "time": "the time of day (0 sunrise, 4 noon, 8 sunset, 12 midnight)"}
 BODY = [((3, 3, 0), (13, 13, 3), "#side"), ((4, 4, 3), (12, 12, 12), "#drum"), ((6, 6, 12), (10, 10, 14), "#lamp")]
 
 
@@ -29,6 +30,10 @@ def output(e):
     """(OUTPUT, threshold, ticks)"""
     gives = e["gives"]
     kind, *numbers = (gives,) if isinstance(gives, str) else gives
+    if kind == "window":
+        if len(numbers) != 2 or not all(0 <= n <= 15 for n in numbers):
+            sys.exit('%s: ("window", first reading, last reading), 0-15; a first above the last goes over midnight' % e["id"])
+        return "WINDOW", numbers[0], numbers[1]
     if {"analog": 0, "switch": 1, "pulse": 2, "hold": 2}.get(kind) != len(numbers) or numbers and not 1 <= numbers[0] <= 15:
         sys.exit('%s: gives is "analog", ("switch", 1-15), ("pulse", 1-15, ticks) or ("hold", 1-15, ticks)' % e["id"])
     return kind.upper(), (numbers + [1])[0] if numbers else 1, max(2, numbers[1]) if len(numbers) > 1 else 2
@@ -38,6 +43,8 @@ def words(e):
     reads = READS[e["reads"]]
     reads = reads % e.get("range", 8) if "%d" in reads else reads
     kind, threshold, ticks = output(e)
+    if kind == "WINDOW":
+        return reads, "a full signal from %d to %d of 15" % (threshold, ticks)
     gives = {"ANALOG": "a signal of the same strength, 0 to 15", "SWITCH": "a full signal from %d of 15 on" % threshold,
              "PULSE": "one pulse of %g seconds each time it reaches %d of 15" % (ticks / 20, threshold),
              "HOLD": "a full signal from %d of 15 on and for %g seconds after" % (threshold, ticks / 20)}[kind]

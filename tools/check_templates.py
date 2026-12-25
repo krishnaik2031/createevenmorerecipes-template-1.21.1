@@ -15,6 +15,8 @@ be converted. Findings (guide/adding_blocks.md has the table of templates):
   tpl-item          `registerSimpleItem("...")`: a line in tools/tables/items_table.py (foods: tools/culinary/foods_table.py)
   tpl-jei-info      an info page added in Java: the lang key `createevenmorerecipes.info.item.<id>` is enough (`g.info`)
   tpl-display       a `DisplaySource` subclass: `DisplayKit.source(id, X.class, DisplayKit.mode(..))` needs no class
+  tpl-freight       a heavy package or packager class by hand: a line in tools/tables/freight_table.py
+  tpl-table         a travel part, board or rack registered by hand: a line in travel_table.py, boards_table.py or storage_table.py
   tpl-genlib        a generator with its own copy of a genlib function (write_json, shaped, loot, rect, ...): use `g.<name>`
 
 A new warning fails check_all (tools/check_warnings.json). When the template really does not fit, allow that file in
@@ -41,8 +43,14 @@ ADVICE = {
     "tpl-item": "registers a plain item by hand: add a line to tools/tables/items_table.py (a food: tools/culinary/foods_table.py)",
     "tpl-jei-info": "adds a JEI info page in Java: the lang key createevenmorerecipes.info.item.<id> is enough",
     "tpl-display": "writes a DisplaySource class: DisplayKit.source(id, X.class, DisplayKit.mode(..)) needs none",
+    "tpl-freight": "writes a heavy package or packager by hand: add a line to tools/tables/freight_table.py",
+    "tpl-table": "registers a part that has a table: add a line to tools/tables/travel_table.py, boards_table.py or storage_table.py (rack)",
     "tpl-genlib": "defines its own %s: genlib has it (g.<name>)",
 }
+FREIGHT = re.compile(r"\bclass \w+ extends (?:CargoCrateItem|(?:Cargo|Container)Packager(?:Block|BlockEntity))\b")
+TABLED = re.compile(r"\bnew (?:SpeedRailBlock|BrakeRailBlock|TimedStationRailBlock|WalkwayBlock|EscalatorBlock|LaunchCannonBlock|"
+                    r"AngledLaunchPadBlock|GravityRollerBlock|RiderSeatItem|CarrierItem|GliderItem|JetpackItem|SkatesItem|ClimbingBootsItem|"
+                    r"BoardBlock|RackingBayBlock)\(")
 METHOD = re.compile(r"^    (?:(?:public|protected|private|static|final|abstract) )*[\w<>\[\], ?.]+ (\w+)\([^;{=]*\)[^;{=]*\{", re.M)
 CLASS = re.compile(r"\bclass (\w+)(?:<[^{]*?>)? extends (\w+)")
 LIMITS = {"getMaxInputCount", "getMaxOutputCount", "getMaxFluidInputCount", "getMaxFluidOutputCount", "canRequireHeat", "canSpecifyDuration",
@@ -52,7 +60,8 @@ FRONT = re.compile(r"defaultBlockState\(\)\s*\.setValue\(\w*FACING, context\.get
 # Where the templates themselves live
 OWN = ("util/BlockKit.java", "util/DisplayKit.java", "util/HorizontalFacingBlock.java", "workshop/machine/WorkshopMachines.java", "workshop/machine/LimitedRecipe.java",
        "workshop/machine/kit/KitRecipe.java", "workshop/machine/kit/KitMachineBlockEntity.java", "compat/jei/AutoInfoJEI.java",
-       "compat/jei/MachineKitJEI.java")
+       "compat/jei/MachineKitJEI.java", "travel/TravelKit.java", "util/board/Boards.java", "indlog/freight/FreightPackageItem.java",
+       "indlog/freight/KitPackagerBlock.java", "indlog/freight/KitPackagerBlockEntity.java")
 
 
 def strip(text):
@@ -66,6 +75,8 @@ def java_counts(path, text):
     yield "tpl-display", len(re.findall(r"\bextends (?:NumericSingleLine|PercentOrProgressBar|SingleLine)?DisplaySource\b", code))
     if "/jei/" in path:
         yield "tpl-jei-info", len(re.findall(r"\binfo\(registration\b|\.add(?:Ingredient|ItemStack)Info\(", code))
+    yield "tpl-freight", len(FREIGHT.findall(code))
+    yield "tpl-table", len(TABLED.findall(code))
     head = CLASS.search(code)
     if not head:
         return
