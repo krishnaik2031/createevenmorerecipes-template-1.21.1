@@ -12,6 +12,7 @@ An entry is a dict:
                                   "wind"                         open sky; still at Y 64, faster up high, x1.5 in rain, x2 in a storm. "rpm"
                                                                  is its best (as the Anemometer: 48 there)
                                   "water"                        the block below: flowing water full speed, still water half
+                "submerged"                    under water: flowing, ocean or river full speed, else half
                 heat, wind and water stand alone or beside burned fuels, never two of them
   look          (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel
   craft         (pattern, key) of the plain block. Keep the gates: guide/rules.md
@@ -35,4 +36,12 @@ By hand: engines of several blocks, turning sails and wheels, output that change
 """
 
 GENERATORS = [
+  {"id": "current_turbine", "rpm": 32, "su": 24, "fuel": "submerged", "look": ("bronze", (60, 160, 190)),
+   "craft": (["PSP", "BTB", "PMP"], {"P": "#gated/plates/bronze", "S": "create:propeller", "B": "#gated/plates/bronze", "T": "create:shaft",
+                                     "M": "thermal_mechanism"}),
+   "info": "A bladed wheel that sits in a current."},
+  {"id": "tesla_turbine", "rpm": 128, "su": 8, "fuel": [("fluid", "steam", 100), ("fluid", "superheated_steam", 50)],
+   "look": ("steel", (200, 200, 210)),
+   "craft": (["PDP", "DSD", "PMP"], {"P": "#gated/plates/steel", "D": "#gated/plates/bronze", "S": "create:shaft", "M": "thermal_mechanism"}),
+   "info": "Smooth discs with no blades, dragged round by steam. Fast and light."},
 ]

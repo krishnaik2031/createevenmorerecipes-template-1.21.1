@@ -22,7 +22,7 @@ def fuels(e):
     return e["fuel"] if isinstance(e["fuel"], list) else [e["fuel"]]
 
 
-FREE = {"heat": "runsOnHeat", "wind": "runsOnWind", "water": "runsOnWater"}
+FREE = {"heat": "runsOnHeat", "wind": "runsOnWind", "water": "runsOnWater", "submerged": "runsSubmerged"}
 
 
 def rotor(metal, accent, lit):
@@ -51,7 +51,7 @@ def front(metal, accent, lit):
 
 def assets(owned, e, name, compressed):
     metal, accent = METALS[e["look"][0]], e["look"][1]
-    face = rotor if {"wind", "water"} & set(f for f in fuels(e) if isinstance(f, str)) else front
+    face = rotor if {"wind", "water", "submerged"} & set(f for f in fuels(e) if isinstance(f, str)) else front
     images = {"side": art.casing(metal, accent, compressed), "drum": art.ribbed(metal, accent, compressed),
               "front": face(metal, accent, False), "front_lit": face(metal, accent, True)}
     for part, img in images.items():
@@ -111,6 +111,8 @@ def info(e, factor, known):
             said.append("the heat of a burner below (superheated: twice the speed)")
         elif fuel == "wind":
             said.append("wind under open sky (nothing below Y 64, faster up high, in rain and in storms)")
+        elif fuel == "submerged":
+            said.append("being under water, on at least four of its five other sides (flowing water, oceans and rivers: full speed, else half)")
         elif fuel == "water":
             said.append("water below it (flowing: full speed, still: half)")
         elif fuel[0] == "any":

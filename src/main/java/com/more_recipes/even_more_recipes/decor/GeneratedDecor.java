@@ -276,6 +276,19 @@ public final class GeneratedDecor {
             new double[] {0, 6, 13, 16, 8, 15},
             new double[] {0, 10, 13, 16, 12, 15},
             new double[] {0, 14, 13, 16, 16, 15});
+        add("pressure_hull", Block::new, Blocks.ANDESITE);
+        add("pressure_hull_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("pressure_hull_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("pressure_hull_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("pressure_porthole", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 0, 16, 4, 16},
+            new double[] {0, 12, 0, 16, 16, 16},
+            new double[] {0, 4, 0, 4, 12, 16},
+            new double[] {12, 4, 0, 16, 12, 16},
+            new double[] {4, 4, 7, 12, 12, 9});
+        shaped("hull_drainpipe", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {5, 0, 10, 11, 16, 16},
+            new double[] {4, 7, 9, 12, 9, 16});
     }
 
     private GeneratedDecor() {}

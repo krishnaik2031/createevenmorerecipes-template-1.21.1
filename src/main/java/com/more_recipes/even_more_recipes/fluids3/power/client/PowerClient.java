@@ -38,6 +38,8 @@ public final class PowerClient {
         // Deep Freeze chat 5: the Boil-Off Turbine pair is a TankGenerator too
         event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.deepfreeze.BoilOff.TURBINE.type().get(), GeneratorRenderer::new);
         event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.deepfreeze.BoilOff.COMPRESSED_TURBINE.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.water.WaterPower5.SALINITY_UNIT.type().get(), GeneratorRenderer::new);
+        event.registerBlockEntityRenderer(com.more_recipes.even_more_recipes.water.WaterPower5.COMPRESSED_SALINITY_UNIT.type().get(), GeneratorRenderer::new);
         event.registerBlockEntityRenderer(Power.COMPRESSED_BINARY_TURBINE.type().get(), GeneratorRenderer::new);
         event.registerBlockEntityRenderer(Power.COMPRESSED_REDOX_DISCHARGER.type().get(), GeneratorRenderer::new);
         event.registerBlockEntityRenderer(Power.COMPRESSED_REDOX_CHARGER.type().get(), ShaftRenderer::new);
@@ -55,6 +57,7 @@ public final class PowerClient {
                 Power.HYDRO_TURBINE.type().get(), Power.BINARY_TURBINE.type().get(), Power.REDOX_DISCHARGER.type().get(),
                 Power.COMPRESSED_HYDRO_TURBINE.type().get(), Power.COMPRESSED_BINARY_TURBINE.type().get(),
                 Power.COMPRESSED_REDOX_DISCHARGER.type().get(),
+                com.more_recipes.even_more_recipes.water.WaterPower5.SALINITY_UNIT.type().get(), com.more_recipes.even_more_recipes.water.WaterPower5.COMPRESSED_SALINITY_UNIT.type().get(),
                 com.more_recipes.even_more_recipes.deepfreeze.BoilOff.TURBINE.type().get(),
                 com.more_recipes.even_more_recipes.deepfreeze.BoilOff.COMPRESSED_TURBINE.type().get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.HYDRO_TURBINE.type().get(),
                 com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.BINARY_CYCLE_TURBINE.type().get(), com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines4b.REDOX_DISCHARGER.type().get()))

@@ -186,7 +186,8 @@ def engine_scene(e):
 """ % (e["rpm"], e["rpm"])
     words = {"heat": "It runs on the heat of the burner below. Superheated, it turns twice as fast.",
              "wind": "It needs open sky. The higher it stands, the faster it turns, and rain and storms help.",
-             "water": "It runs on the water below: flowing water gives full speed, still water half."}.get(e["free"])
+             "water": "It runs on the water below: flowing water gives full speed, still water half.",
+             "submerged": "Sink it: water on four of its five other sides. A current, a river or the ocean gives full speed."}.get(e["free"])
     if words:
         out += text(top if y == 1 else "util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.WEST)", words)
     out += "\n" + text("util.vector().centerOf(2, %d, 2)" % y, "The shaft at its back gives %g stress units per RPM at up to %d RPM."

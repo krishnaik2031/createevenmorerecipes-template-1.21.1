@@ -172,6 +172,10 @@ BLOCKS = [
     ("duct_flange", "flanged_pipe", "createevenmorerecipes:galvanized_bracket", "minecraft:block/iron_block@#b0b8be|minecraft:block/iron_block@#80868f", "Duct Flange"),
     ("louvred_vent", "boxes", "createevenmorerecipes:galvanized_strip", "minecraft:block/iron_block@#b0b8be|minecraft:block/iron_block@#4a5058", "Louvred Vent",
      {"boxes": [((0, 0, 15), (16, 16, 16), 1), ((0, 2, 13), (16, 4, 15), 0), ((0, 6, 13), (16, 8, 15), 0), ((0, 10, 13), (16, 12, 15), 0), ((0, 14, 13), (16, 16, 15), 0)], "turns": "facing"}),
+    ("pressure_hull", "set", "steel_plating", "minecraft:block/iron_block@#5c7480", "Pressure Hull"),
+    ("pressure_porthole", "porthole", "steel_plating", "minecraft:block/iron_block@#5c7480|minecraft:block/blue_ice@#3a7090", "Hull Porthole",
+     {"render": "translucent"}),
+    ("hull_drainpipe", "drainpipe", "steel_plating", "minecraft:block/iron_block@#5c7480|minecraft:block/iron_block@#88a4ae", "Hull Drainpipe"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

@@ -97,6 +97,10 @@ public final class GeneratedMachineScenes {
         "compressed_drop_press",
         "hose_crimper",
         "compressed_hose_crimper",
+        "current_turbine",
+        "compressed_current_turbine",
+        "tesla_turbine",
+        "compressed_tesla_turbine",
         "fluid_stock_link",
         "compressed_fluid_stock_link",
         "tank_farm_board",
@@ -244,6 +248,11 @@ public final class GeneratedMachineScenes {
         "reinforced_hose",
         "quick_hose",
         "dosing_valve",
+        "salinity_power_unit",
+        "compressed_salinity_power_unit",
+        "chain_pump",
+        "compressed_chain_pump",
+        "pumped_storage",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -335,6 +344,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("drop_press", GeneratedMachineScenes::dropPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("hose_crimper"), id("compressed_hose_crimper"))
             .addStoryBoard("hose_crimper", GeneratedMachineScenes::hoseCrimper, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("current_turbine"), id("compressed_current_turbine"))
+            .addStoryBoard("current_turbine", GeneratedMachineScenes::currentTurbine, AllCreatePonderTags.KINETIC_SOURCES, tag);
+        helper.forComponents(id("tesla_turbine"), id("compressed_tesla_turbine"))
+            .addStoryBoard("tesla_turbine", GeneratedMachineScenes::teslaTurbine, AllCreatePonderTags.KINETIC_SOURCES, tag);
         helper.forComponents(id("fluid_stock_link"), id("compressed_fluid_stock_link"), id("tank_farm_board"))
             .addStoryBoard("supply_fluid_stock", GeneratedMachineScenes::supplyFluidStock, tag);
         helper.forComponents(id("dispensing_tap"), id("compressed_dispensing_tap"), id("fluid_marker"))
@@ -433,6 +446,12 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("hose_couplings", GeneratedMachineScenes::hoseCouplings, tag);
         helper.forComponents(id("dosing_valve"))
             .addStoryBoard("dosing_a_recipe", GeneratedMachineScenes::dosingARecipe, tag);
+        helper.forComponents(id("salinity_power_unit"), id("compressed_salinity_power_unit"))
+            .addStoryBoard("fluid5_salinity", GeneratedMachineScenes::fluid5Salinity, tag);
+        helper.forComponents(id("chain_pump"), id("compressed_chain_pump"))
+            .addStoryBoard("fluid5_chain_pump", GeneratedMachineScenes::fluid5ChainPump, tag);
+        helper.forComponents(id("pumped_storage"))
+            .addStoryBoard("fluid5_pumped_storage", GeneratedMachineScenes::fluid5PumpedStorage, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -3136,6 +3155,142 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void currentTurbine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("current_turbine", "Making power with the Current Turbine");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos enginePos = util.grid().at(2, 2, 1);
+        Selection engine = util.select().position(enginePos);
+        Selection shafts = util.select().fromTo(2, 2, 2, 2, 2, 3);
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 1), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(engine, Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(shafts, Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(enginePos))
+            .text("The Current Turbine: A bladed wheel that sits in a current.");
+        scene.idle(77);
+
+        scene.world().modifyBlock(enginePos, state -> state.setValue(BlockStateProperties.LIT, true), false);
+        scene.world().setKineticSpeed(engine, 32);
+        scene.world().setKineticSpeed(shafts, 32);
+        scene.overlay().showText(97)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.WEST))
+            .text("Sink it: water on four of its five other sides. A current, a river or the ocean gives full speed.");
+        scene.idle(107);
+
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().centerOf(2, 2, 2))
+            .text("The shaft at its back gives 24 stress units per RPM at up to 32 RPM.");
+        scene.idle(84);
+
+        scene.world().modifyBlock(enginePos, state -> state.setValue(BlockStateProperties.LIT, false), false);
+        scene.world().setKineticSpeed(engine, 0);
+        scene.world().setKineticSpeed(shafts, 0);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(enginePos))
+            .text("A redstone signal stops it.");
+        scene.idle(70);
+
+        scene.world().setBlock(enginePos, block("createevenmorerecipes:compressed_current_turbine").defaultBlockState().setValue(BlockStateProperties.LIT, true), true);
+        scene.world().setKineticSpeed(engine, 32);
+        scene.world().setKineticSpeed(shafts, 32);
+        scene.idle(10);
+        scene.overlay().showText(65)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(enginePos))
+            .text("The Compressed Current Turbine gives 4x the stress units.");
+        scene.idle(75);
+        scene.markAsFinished();
+    }
+
+    public static void teslaTurbine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tesla_turbine", "Making power with the Tesla Turbine");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos enginePos = util.grid().at(2, 1, 1);
+        Selection engine = util.select().position(enginePos);
+        Selection shafts = util.select().fromTo(2, 1, 2, 2, 1, 3);
+
+        scene.idle(10);
+        scene.world().showSection(engine, Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(shafts, Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(89)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(enginePos))
+            .text("The Tesla Turbine: Smooth discs with no blades, dragged round by steam. Fast and light.");
+        scene.idle(99);
+
+        BlockPos supplyPos = util.grid().at(0, 1, 1);
+        scene.world().showSection(util.select().fromTo(0, 1, 1, 0, 1, 1), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:steam", 4000));
+        scene.world().showSection(util.select().position(1, 1, 1), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 1))
+            .text("Pipe its fuel in from any side.");
+        scene.idle(70);
+
+        scene.world().modifyBlock(enginePos, state -> state.setValue(BlockStateProperties.LIT, true), false);
+        scene.world().setKineticSpeed(engine, 128);
+        scene.world().setKineticSpeed(shafts, 128);
+
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().centerOf(2, 1, 2))
+            .text("The shaft at its back gives 8 stress units per RPM at up to 128 RPM.");
+        scene.idle(84);
+
+        scene.world().modifyBlock(enginePos, state -> state.setValue(BlockStateProperties.LIT, false), false);
+        scene.world().setKineticSpeed(engine, 0);
+        scene.world().setKineticSpeed(shafts, 0);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().topOf(enginePos))
+            .text("A redstone signal stops it and keeps the fuel.");
+        scene.idle(70);
+
+        scene.world().setBlock(enginePos, block("createevenmorerecipes:compressed_tesla_turbine").defaultBlockState().setValue(BlockStateProperties.LIT, true), true);
+        scene.world().setKineticSpeed(engine, 128);
+        scene.world().setKineticSpeed(shafts, 128);
+        scene.idle(10);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(enginePos))
+            .text("The Compressed Tesla Turbine gives 4x the stress units for 4x the fuel.");
+        scene.idle(86);
+        scene.markAsFinished();
+    }
+
     public static void supplyFluidStock(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("supply_fluid_stock", "Fluids as network stock");
@@ -4757,6 +4912,110 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Pulse two valves together to mix fluids in an exact ratio.");
         scene.idle(76);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5Salinity(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_salinity", "Power from salt and fresh water");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(0, 1, 2), fluid("createevenmorerecipes:brine", 4000));
+        WorkshopSceneKit.tank(scene, util.grid().at(4, 1, 2), fluid("minecraft:water", 4000));
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pipe in Brine and fresh water. The shaft at the back turns.");
+        scene.idle(77);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "lit", "true");
+        scene.idle(5);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 16);
+        scene.overlay().showText(66)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Both leave as Brackish Water. Drain it, or the unit stops.");
+        scene.idle(76);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5ChainPump(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_chain_pump", "Lifting water without pipes");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(62)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("The Chain Pump reaches up to 32 blocks straight down.");
+        scene.idle(72);
+        scene.world().setKineticSpeed(util.select().position(2, 3, 2), 64);
+        scene.world().showSection(util.select().position(2, 4, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 4, 2)))
+            .text("It lifts a bucket at a time into its tank, and into a tank on top.");
+        scene.idle(82);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Water beside two other sources never runs out.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5PumpedStorage(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_pumped_storage", "Storing power as raised water");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(65)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pumped Storage charges from spare stress like a flywheel.");
+        scene.idle(75);
+        scene.world().showSection(util.select().position(2, 4, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(2, 4, 2), fluid("minecraft:water", 8000));
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 4, 2)))
+            .text("Water in a tank above sets the capacity. Higher and fuller holds more.");
+        scene.idle(86);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Only 70 percent comes back when the other sources stop.");
+        scene.idle(74);
         scene.markAsFinished();
     }
 

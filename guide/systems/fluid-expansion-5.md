@@ -1,7 +1,7 @@
 # Fluid Expansion V
 
 <!-- tldr -->
-**TL;DR** Plan `guide/plans/fluid-expansion-5-plan.md`. Chat 1 (Clean water) built: four table machines, flocculant, two pipe devices, water dial and tank alarms, Drinking Fountain and Water Cooler, crystal decor. Chat 2 (Lines and storage) built: three hose tiers and couplings, Hose Crimper, Dosing Valve, Water Main, three tank plates, Cistern, Brine Tank, Gas Holder. Water reuses FE III's `hard_water`, `soft_water`, `potable_water`; no new drinking or softened fluid.
+**TL;DR** Plan `guide/plans/fluid-expansion-5-plan.md`. Chat 1 (Clean water) built: four table machines, flocculant, two pipe devices, water dial and tank alarms, Drinking Fountain and Water Cooler, crystal decor. Chat 2 (Lines and storage) built: three hose tiers and couplings, Hose Crimper, Dosing Valve, Water Main, three tank plates, Cistern, Brine Tank, Gas Holder. Chat 3 (Water power) built: Salinity Power Unit, Current and Tesla Turbine, Pumped Storage, Chain Pump, two Desalination Plant recipes, pressure hull decor. Water reuses FE III's `hard_water`, `soft_water`, `potable_water`; no new drinking or softened fluid.
 <!-- /tldr -->
 
 ## Chat 1: Clean water
@@ -21,6 +21,15 @@ All from tables (`links`, `machines`, `pipe_devices`, `networks`, `attachments`,
 - **Water Main**: 200 mB a tick, 256 pieces, only `#water_main` fluids. New optional `"only"` key in `networks_table.py` (`NetSpec.only`).
 - **Plates** (on tanks): Overflow (over 90% goes into the tank behind), Void (over 90% destroyed), Low Level (signal at 10% or less). New kinds `overflow` and `low` in `attachments_table.py`.
 - **Tanks**: Cistern (32000 mB a block, `#water_main`), Brine Tank (16000, `#brines`), Gas Holder (16000, gases).
+
+## Chat 3: Water power
+- **Salinity Power Unit** (+ Compressed; `water/SalinityUnitBlockEntity` on `TankGeneratorBlockEntity`, new `needsBoost()` hook: the boost tank is a second ingredient): 250 mB Brine + 250 mB fresh water a second -> 500 mB Brackish Water, 16 RPM, 1024 SU. Desalting that back costs far more than it gives. No Supercompressed.
+- **Current Turbine** (`generators_table.py`, new fuel `"submerged"`: water on 4 of the 5 non-shaft sides; flowing, ocean or river 32 RPM, else 16; 768 SU). **Tesla Turbine**: steam 100 mB/s or superheated 50 mB/s, 128 RPM, 1024 SU.
+- **Pumped Storage** (`AccumulatorKind.PUMPED` in the flywheel accumulator classes, registered in `KineticTier`): capacity = water mB x height x 16 SU·ticks of the first water tank up to 24 above, at most 6,144,000; 1024 SU in and out; 70% of the charge is kept; water is not used up; no water empties it.
+- **Chain Pump** (+ Compressed; `water/ChainPumpBlockEntity`, `KineticDevice`, 8 SU/RPM, min 16 RPM): 1000 mB per 40 ticks at 64 RPM from a source block up to 32 below; water with 2 source neighbours is kept, other sources are consumed; pushes into a tank above.
+- **Desalination Plant**: brackish osmosis (4000 -> 3200 water + 800 brine) and brine crystallizing (2000 -> 12 salt + Halite, heated).
+- **Decor**: Pressure Hull set, Hull Porthole, Hull Drainpipe.
+- Assets: `tools/fluids5/gen_power.py`.
 
 ## Not done / not seen
 - Running machines, Ponder scenes, JEI pages and the drink effects have not been seen in game.
