@@ -419,6 +419,8 @@
     "createevenmorerecipes:heat_recovery_grate",
     "createevenmorerecipes:hot_item_conveyor",
     "createevenmorerecipes:silal_pot_belly_stove",
-    "createevenmorerecipes:silal_range_stove"
+    "createevenmorerecipes:silal_range_stove",
+    "createevenmorerecipes:impact_package_catcher",
+    "createevenmorerecipes:bulkhead_door"
   ]
 }

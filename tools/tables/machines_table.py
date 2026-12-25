@@ -142,4 +142,12 @@ MACHINES = [
      "recipes": [("phosphate_plate", ["#gated/plates/steel", ("phosphoric_acid", 100)], ["phosphated_steel_plate"])],
      "ponder": {"item": "createevenmorerecipes:steel_sheet"}, "info": "Dips steel plates in Phosphoric Acid for a dark, rust-proof coat.",
      "advancement": ("industry5/phosphating_bath", "fluid_industry/root", "Dark Finish", "Build a Phosphating Bath")},
+    # ---- Steel Variants chat 8: armour ----
+    {"id": "drop_press", "type": ("drop_pressing", "Drop Pressing"), "layout": "items(2, 1)", "stress": 16, "look": ("press", (96, 108, 92)), "metal": "steel",
+     "craft": (["ATA", "SPS", "AKA"], {"A": "#createevenmorerecipes:gated/plates/armour_steel", "T": "createevenmorerecipes:thermal_mechanism",
+               "S": "create:shaft", "P": "create:mechanical_press", "K": "createevenmorerecipes:armour_steel_casing"}),
+     "recipes": [("ballistic_plate", ["2x armour_plate"], ["ballistic_plate"], {"time": 200}),
+                 ("blast_hinge", ["#createevenmorerecipes:gated/ingots/armour_steel", "2x armour_steel_bolts"], ["blast_hinge"])],
+     "ponder": {"item": "2x createevenmorerecipes:armour_plate"}, "info": "A heavy press that stamps Ballistic Plates and Blast Hinges.",
+     "advancement": ("steel_variants/drop_press", "steel_variants/root", "Stamp of Approval", "Build a Drop Press")},
 ]
