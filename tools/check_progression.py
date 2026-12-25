@@ -103,6 +103,12 @@ from f2_table import FIBRE_CROPS  # noqa: E402
 for _c in FIBRE_CROPS:
     OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c[1], _c[2]))
 
+# Crops of tools/tables/crops_table.py: grass drops their seeds (tag culinary_seeds), trades sell them, the plants give the produce.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tables"))
+from crops_table import CROPS as TABLE_CROPS  # noqa: E402
+for _c in TABLE_CROPS:
+    OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c["seed"], _c["gives"]))
+
 for _m in TABLE_METALS:  # ores of tools/tables/metals_table.py
     if "ore" in _m:
         OWN_NATURAL_SOURCES.update(MOD + ":" + _i % _m["id"] for _i in ("%s_ore", "deepslate_%s_ore", "raw_%s"))

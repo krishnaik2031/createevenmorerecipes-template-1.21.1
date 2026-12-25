@@ -32,6 +32,8 @@
     "createevenmorerecipes:mint_bush",
     "createevenmorerecipes:rosemary_bush",
     "createevenmorerecipes:thyme_bush",
-    "createevenmorerecipes:cardamom_bush"
+    "createevenmorerecipes:cardamom_bush",
+    "createevenmorerecipes:cassava_plant",
+    "createevenmorerecipes:taro_plant"
   ]
 }
