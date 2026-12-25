@@ -34,6 +34,7 @@ from PIL import Image  # noqa: E402
 from culinary_common import ASSETS, DATA, MOD, MODID_DATA, ROOT, append_tag, asset, mod, write_json, write_lang  # noqa: E402
 from culinary2_table import (DISHWASHING, FEAST_DISHES, FEASTS, KITCHEN_DECOR2, KITCHEN_DECOR_RECIPES2, KITCHEN_STATIONS,  # noqa: E402
                              REFRIGERATOR_SLOTS)
+from foods_table import FOODS  # noqa: E402
 from culinary_art import dots, line, metal, rect, shade  # noqa: E402
 from gen_culinary2_pressing import faces, processing  # noqa: E402
 from gen_culinary_kitchen import station_model, water  # noqa: E402
@@ -229,14 +230,16 @@ def models():
 
 def plated_meals():
     """Every result of a Plating Station recipe (the Feast blocks excluded: they are placed, not eaten) plus the Feast portions."""
-    feast_blocks = {f[0] for f in FEASTS}
+    # Placeable feasts of foods_table.py: the block is not eaten, its serving is (and hands the plate back)
+    placed = [line for line in FOODS if len(line) > 4 and line[4].get("servings") == "feast"]
+    feast_blocks = {f[0] for f in FEASTS} | {line[4]["block"] for line in placed}
     found = set()
     for path in sorted((RECIPES / "dish_plating").rglob("*.json")):
         for res in json.loads(path.read_text(encoding="utf-8")).get("results", []):
             name = res["id"].split(":")[1]
             if name not in feast_blocks:
                 found.add(name)
-    found |= {d[0] for d in FEAST_DISHES}
+    found |= {d[0] for d in FEAST_DISHES} | {line[0] for line in placed}
     return sorted(found)
 
 

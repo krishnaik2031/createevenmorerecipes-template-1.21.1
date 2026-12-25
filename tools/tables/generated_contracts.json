@@ -288,5 +288,75 @@
   "lang": [
    "contract.createevenmorerecipes.harbour_water"
   ]
+ },
+ "diner_lunch": {
+  "hash": "6cc0899aa391",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/diner_lunch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.diner_lunch"
+  ]
+ },
+ "diner_brunch": {
+  "hash": "7497cd1358ef",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/diner_brunch.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.diner_brunch"
+  ]
+ },
+ "diner_noodle": {
+  "hash": "aed0fa644094",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/diner_noodle.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.diner_noodle"
+  ]
+ },
+ "diner_melts": {
+  "hash": "6734ad3ab23d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/diner_melts.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.diner_melts"
+  ]
+ },
+ "diner_supper": {
+  "hash": "12e38e658cee",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/diner_supper.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.diner_supper"
+  ]
+ },
+ "diner_banquet": {
+  "hash": "1f82238a6380",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/diner_banquet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.diner_banquet"
+  ]
+ },
+ "diner_catering": {
+  "hash": "96bd2c5222e6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/diner_catering.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.diner_catering"
+  ]
  }
 }

@@ -41,4 +41,9 @@ ADVANCEMENTS = [
     ("culinary3/world_tour", "lamb_tagine", "culinary3/spit_and_skewer", "Around the World in Eight Pots",
      "Own a dish from every hands-on station: ceviche, doner, satay, hummus, schnitzel, pierogi, risotto and tagine",
      {"get": ["ceviche", "doner_kebab", "satay", "hummus", "schnitzel", "pierogi", "risotto", "lamb_tagine"], "every": True, "frame": "challenge", "xp": 100}),
+    # Culinary III chat 2
+    ("culinary3/full_house", "mixed_grill_platter", "culinary/root", "Full House", "Own a Mixed Grill Platter and a Bistro Platter",
+     {"get": ["mixed_grill_platter", "bistro_platter"], "every": True}),
+    ("culinary3/grand_feast", "whole_roast", "culinary3/full_house", "Invite Everyone", "Own all six Culinary III feasts",
+     {"get": ["whole_roast", "taco_platter", "charcuterie_board", "lasagna_tray", "seafood_tower", "barbecue_spread"], "every": True, "frame": "challenge", "xp": 100}),
 ]

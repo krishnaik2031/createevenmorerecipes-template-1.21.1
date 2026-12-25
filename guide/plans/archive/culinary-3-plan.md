@@ -16,7 +16,7 @@ chat_topic: CulinaryThree
 
 ## Features and chats
 1. DONE 2026-12-25. Chat 1, hands-on stations (Sonnet medium): 1 Marinating Tub (cold; marinated meats, ceviche, gravlax); 2 Rotisserie (heated, Brass; roast chicken, doner, shawarma, porchetta); 3 Skewer Grill (heated; yakitori, satay, souvlaki, street corn); 4 Sauce Mill (pesto, salsa, guacamole, hummus, curry pastes); 5 Breading Station (schnitzel, katsu, tempura, finished in the Deep Fryer); 6 Dumpling Folder (ravioli, gyoza, pierogi, empanadas, wontons); 7 Rice Cooker (heated, Brass; congee, risotto, donburi, jollof); 8 Braising Pot (heated; bourguignon, tagine, carnitas, short ribs).
-2. Chat 2, finishers and the restaurant (Sonnet medium): 9 Salamander Broiler (heated, Brass; lasagna, gratins, French onion soup, melts); 10 Noodle Bar (Brass; ramen, pho, udon, laksa); 11 Sous Vide Bath (water and heat, Brass; steaks, confit, soft eggs); 12 six placeable feasts (whole roast, taco platter and others); 13 combo platters on the Plating Station; 14 diner orders at the Freight Office, paying vouchers; 15 Restaurant Kitchen Grand Multiblock for bulk cooking.
+2. DONE 2026-12-25. Chat 2, finishers and the restaurant (Sonnet medium): 9 Salamander Broiler (heated, Brass; lasagna, gratins, French onion soup, melts); 10 Noodle Bar (Brass; ramen, pho, udon, laksa); 11 Sous Vide Bath (water and heat, Brass; steaks, confit, soft eggs); 12 six placeable feasts (whole roast, taco platter and others); 13 combo platters on the Plating Station; 14 diner orders at the Freight Office, paying vouchers; 15 Restaurant Kitchen Grand Multiblock for bulk cooking.
 
 Gates: Andesite Mechanism unless marked Brass (Create's Precision Mechanism). Twins are Thermal gated.
 
