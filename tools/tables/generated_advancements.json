@@ -1,4 +1,81 @@
 {
+ "steel_variants_cip_washer": {
+  "hash": "18b383660b32",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/cip_washer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.cip_washer.title",
+   "advancements.createevenmorerecipes.steel_variants.cip_washer.description"
+  ]
+ },
+ "steel_variants_pickling_bath": {
+  "hash": "206ae63ad3ff",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/pickling_bath.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.pickling_bath.title",
+   "advancements.createevenmorerecipes.steel_variants.pickling_bath.description"
+  ]
+ },
+ "steel_variants_billet_heater": {
+  "hash": "4f045f11eb9f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/billet_heater.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.billet_heater.title",
+   "advancements.createevenmorerecipes.steel_variants.billet_heater.description"
+  ]
+ },
+ "steel_variants_jaw_crusher": {
+  "hash": "dd78e21f202d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/jaw_crusher.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.jaw_crusher.title",
+   "advancements.createevenmorerecipes.steel_variants.jaw_crusher.description"
+  ]
+ },
+ "steel_variants_alloy_tools": {
+  "hash": "740ef626d0d4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/alloy_tools.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.alloy_tools.title",
+   "advancements.createevenmorerecipes.steel_variants.alloy_tools.description"
+  ]
+ },
+ "steel_variants_armoured_crate": {
+  "hash": "dbfcef3b116f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/armoured_crate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.armoured_crate.title",
+   "advancements.createevenmorerecipes.steel_variants.armoured_crate.description"
+  ]
+ },
+ "steel_variants_full_armour": {
+  "hash": "bd38a96cc948",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/full_armour.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.steel_variants.full_armour.title",
+   "advancements.createevenmorerecipes.steel_variants.full_armour.description"
+  ]
+ },
  "fluid5_braided_coupling": {
   "hash": "7da3d7d8edd9",
   "files": [
