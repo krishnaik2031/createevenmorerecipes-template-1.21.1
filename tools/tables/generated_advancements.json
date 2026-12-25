@@ -1,79 +1,57 @@
 {
- "steel_variants_cip_washer": {
-  "hash": "18b383660b32",
+ "fluid5_braided_coupling": {
+  "hash": "7da3d7d8edd9",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/cip_washer.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/braided_coupling.json"
   ],
   "tags": [],
   "lang": [
-   "advancements.createevenmorerecipes.steel_variants.cip_washer.title",
-   "advancements.createevenmorerecipes.steel_variants.cip_washer.description"
+   "advancements.createevenmorerecipes.fluid5.braided_coupling.title",
+   "advancements.createevenmorerecipes.fluid5.braided_coupling.description"
   ]
  },
- "steel_variants_pickling_bath": {
-  "hash": "206ae63ad3ff",
+ "fluid5_reinforced_coupling": {
+  "hash": "b97d9c3af794",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/pickling_bath.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/reinforced_coupling.json"
   ],
   "tags": [],
   "lang": [
-   "advancements.createevenmorerecipes.steel_variants.pickling_bath.title",
-   "advancements.createevenmorerecipes.steel_variants.pickling_bath.description"
+   "advancements.createevenmorerecipes.fluid5.reinforced_coupling.title",
+   "advancements.createevenmorerecipes.fluid5.reinforced_coupling.description"
   ]
  },
- "steel_variants_billet_heater": {
-  "hash": "4f045f11eb9f",
+ "fluid5_water_main": {
+  "hash": "4c455f83088a",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/billet_heater.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_main.json"
   ],
   "tags": [],
   "lang": [
-   "advancements.createevenmorerecipes.steel_variants.billet_heater.title",
-   "advancements.createevenmorerecipes.steel_variants.billet_heater.description"
+   "advancements.createevenmorerecipes.fluid5.water_main.title",
+   "advancements.createevenmorerecipes.fluid5.water_main.description"
   ]
  },
- "steel_variants_jaw_crusher": {
-  "hash": "dd78e21f202d",
+ "fluid5_dosing_valve": {
+  "hash": "478dfe1c8471",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/jaw_crusher.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/dosing_valve.json"
   ],
   "tags": [],
   "lang": [
-   "advancements.createevenmorerecipes.steel_variants.jaw_crusher.title",
-   "advancements.createevenmorerecipes.steel_variants.jaw_crusher.description"
+   "advancements.createevenmorerecipes.fluid5.dosing_valve.title",
+   "advancements.createevenmorerecipes.fluid5.dosing_valve.description"
   ]
  },
- "steel_variants_alloy_tools": {
-  "hash": "740ef626d0d4",
+ "fluid5_gas_holder": {
+  "hash": "9425e3caabbf",
   "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/alloy_tools.json"
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/gas_holder.json"
   ],
   "tags": [],
   "lang": [
-   "advancements.createevenmorerecipes.steel_variants.alloy_tools.title",
-   "advancements.createevenmorerecipes.steel_variants.alloy_tools.description"
-  ]
- },
- "steel_variants_armoured_crate": {
-  "hash": "dbfcef3b116f",
-  "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/armoured_crate.json"
-  ],
-  "tags": [],
-  "lang": [
-   "advancements.createevenmorerecipes.steel_variants.armoured_crate.title",
-   "advancements.createevenmorerecipes.steel_variants.armoured_crate.description"
-  ]
- },
- "steel_variants_full_armour": {
-  "hash": "bd38a96cc948",
-  "files": [
-   "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/full_armour.json"
-  ],
-  "tags": [],
-  "lang": [
-   "advancements.createevenmorerecipes.steel_variants.full_armour.title",
-   "advancements.createevenmorerecipes.steel_variants.full_armour.description"
+   "advancements.createevenmorerecipes.fluid5.gas_holder.title",
+   "advancements.createevenmorerecipes.fluid5.gas_holder.description"
   ]
  }
 }

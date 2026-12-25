@@ -11,5 +11,6 @@ public final class GeneratedPipeDevices {
     static void init() {
         PipeDeviceKit.device("chlorinator", PipeDeviceSpec.of(64).redstone(PipeDeviceSpec.Redstone.STOPS).only("createevenmorerecipes:soft_water").turnsInto("createevenmorerecipes:potable_water", 1, 1), true, MapColor.METAL);
         PipeDeviceKit.device("uv_steriliser", PipeDeviceSpec.of(48).redstone(PipeDeviceSpec.Redstone.OPENS).only("createevenmorerecipes:rain_water").turnsInto("createevenmorerecipes:potable_water", 2, 1), true, MapColor.METAL);
+        PipeDeviceKit.device("dosing_valve", PipeDeviceSpec.of(128).doses(1000), true, MapColor.METAL);
     }
 }

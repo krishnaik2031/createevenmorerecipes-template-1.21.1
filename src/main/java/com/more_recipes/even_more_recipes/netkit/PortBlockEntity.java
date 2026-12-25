@@ -125,7 +125,7 @@ public class PortBlockEntity extends SmartBlockEntity {
         Direction towards = getBlockState().getValue(PortBlock.FACING);
         IFluidHandler source = level.getCapability(Capabilities.FluidHandler.BLOCK, faced(), towards.getOpposite());
         List<BlockPos> giving = ports(true);
-        if (source == null || giving.isEmpty())
+        if (source == null || giving.isEmpty() || !port().spec().accepts(source.drain(amount, IFluidHandler.FluidAction.SIMULATE)))
             return;
         int left = amount;
         for (int i = 0; i < giving.size() && left > 0; i++) {

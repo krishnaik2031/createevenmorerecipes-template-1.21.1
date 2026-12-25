@@ -1056,6 +1056,16 @@
         ]
       }
     },
+    "supercompressed_hose_crimper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hose_crimper"
+          }
+        ]
+      }
+    },
     "supercompressed_hpht_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2293,6 +2303,7 @@
       "supercompressed_hide_scraper",
       "supercompressed_honey_extractor",
       "supercompressed_horse_gin",
+      "supercompressed_hose_crimper",
       "supercompressed_hpht_press",
       "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",

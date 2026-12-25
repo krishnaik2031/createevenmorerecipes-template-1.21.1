@@ -28,4 +28,11 @@ ADVANCEMENTS = [
     ('steel_variants/alloy_tools', 'armour_flywheel_kit', 'steel_variants/armour_steel', 'Kitted Out', 'Get an alloy upgrade kit', {'get': ['createevenmorerecipes:stainless_kit', 'createevenmorerecipes:electrical_lens_kit', 'createevenmorerecipes:weathering_seal_kit', 'createevenmorerecipes:armour_flywheel_kit', 'createevenmorerecipes:white_iron_gear_kit', 'createevenmorerecipes:silal_bearing_kit']}),
     ('steel_variants/armoured_crate', 'armoured_crate_packager', 'steel_variants/armour_steel', 'Special Delivery', 'Build an Armoured Crate Packager'),
     ('steel_variants/full_armour', 'armour_steel_chestplate', 'steel_variants/armour_steel', 'Walking Tank', 'Wear a full set of Armour Steel', {'get': ['createevenmorerecipes:armour_steel_helmet', 'createevenmorerecipes:armour_steel_chestplate', 'createevenmorerecipes:armour_steel_leggings', 'createevenmorerecipes:armour_steel_boots'], 'every': True, 'frame': 'goal'}),
+  # Fluid Expansion V chat 2
+  ("fluid5/braided_coupling", "braided_coupling", "fluid5/hose_crimper", "Long Reach", "Place a Braided Coupling", {"place": "braided_coupling"}),
+  ("fluid5/reinforced_coupling", "reinforced_coupling", "fluid5/braided_coupling", "Under Pressure", "Place a Reinforced Coupling",
+   {"place": "reinforced_coupling"}),
+  ("fluid5/water_main", "water_main", "fluid5/membrane_press", "Mains Supply", "Lay a Water Main", {"place": "water_main"}),
+  ("fluid5/dosing_valve", "dosing_valve", "fluid5/membrane_press", "By the Spoonful", "Place a Dosing Valve", {"place": "dosing_valve"}),
+  ("fluid5/gas_holder", "gas_holder", "fluid5/membrane_press", "Hold Your Breath", "Place a Gas Holder", {"place": "gas_holder"}),
 ]
