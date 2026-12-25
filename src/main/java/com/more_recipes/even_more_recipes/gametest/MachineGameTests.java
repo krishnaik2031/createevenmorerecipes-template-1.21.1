@@ -83,14 +83,7 @@ public class MachineGameTests {
         Map.entry("crystal_growing/quartz/flawless_rose_quartz_from_lattice", "2 different items, the chamber has 1 slot"),
         Map.entry("cake_decorating/culinary/yule_log", "same inputs as chocolate_cake"),
         Map.entry("confectionery/culinary/candied_berry", "same inputs as berry_jam"),
-        Map.entry("glassblowing/molten_glass_to_pane", "the Glassworks counts items only, so the glass_pane recipe always wins"),
-        Map.entry("plating/culinary/banana_crepe", "its type is the Plating Barrel's (plating), not the Plating Station's (dish_plating)"),
-        Map.entry("plating/culinary/berry_crepe", "its type is the Plating Barrel's (plating), not the Plating Station's (dish_plating)"),
-        Map.entry("plating/culinary/berry_daifuku", "its type is the Plating Barrel's (plating), not the Plating Station's (dish_plating)"),
-        Map.entry("plating/culinary/hanami_dango", "its type is the Plating Barrel's (plating), not the Plating Station's (dish_plating)"),
-        Map.entry("plating/culinary/tiramisu", "its type is the Plating Barrel's (plating), not the Plating Station's (dish_plating)"),
-        Map.entry("plating/culinary/trifle", "its type is the Plating Barrel's (plating), not the Plating Station's (dish_plating)"),
-        Map.entry("plating/culinary/berry_waffle", "its type is the Plating Barrel's (plating), not the Plating Station's (dish_plating)"));
+        Map.entry("glassblowing/molten_glass_to_pane", "the Glassworks counts items only, so the glass_pane recipe always wins"));
 
     /** Known bugs of whole machines: some of their recipes cannot be chosen. Same rules. */
     private static final Map<String, String> KNOWN_BROKEN_MACHINES = Map.of(

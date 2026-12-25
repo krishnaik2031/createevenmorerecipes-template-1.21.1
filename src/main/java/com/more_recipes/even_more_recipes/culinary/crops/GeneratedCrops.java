@@ -14,6 +14,12 @@ public final class GeneratedCrops {
     /** Registers everything; called once by the mod constructor. */
     public static void init() {
         // <table>
+        wild("wild_cassava_plant", CulinaryCrops.crop("cassava", "cassava_cuttings", "cassava", 0, 0f, 2, 15, null));
+        TradeKit.buys("minecraft:farmer", 1, "createevenmorerecipes:cassava", 20, 1);
+        TradeKit.sells("wanderer", 1, "createevenmorerecipes:cassava_cuttings", 2, 1);
+        wild("wild_taro_plant", CulinaryCrops.crop("taro", "taro", "taro", 0, 0f, 1, 12, null));
+        TradeKit.buys("minecraft:farmer", 2, "createevenmorerecipes:taro", 20, 1);
+        TradeKit.sells("wanderer", 1, "createevenmorerecipes:taro", 2, 1);
         // </table>
     }
 

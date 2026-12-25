@@ -98,6 +98,15 @@ BLOCKS = [
     ("station_brick_stairs", "stairs", "station_brick", "createevenmorerecipes:block/decor/station_brick", "Station Brick Stairs"),
     ("station_brick_wall", "wall", "station_brick", "createevenmorerecipes:block/decor/station_brick", "Station Brick Wall"),
     ("platform_pillar", "pillar", "minecraft:smooth_stone", "minecraft:block/quartz_pillar@#4a6f63|minecraft:block/quartz_pillar_top@#4a6f63", "Platform Pillar"),
+    # Dessert Expansion chat 8: the tea house
+    ("tea_house_lantern", "lamp", "minecraft:bamboo", "minecraft:block/ochre_froglight_side|minecraft:block/stripped_bamboo_block", "Tea House Lantern",
+     {"light": 15, "like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("tea_house_wall_lantern", "wall_lamp", "minecraft:bamboo", "minecraft:block/ochre_froglight_side|minecraft:block/stripped_bamboo_block",
+     "Tea House Wall Lantern", {"light": 14, "like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("tatami_mat", "set", "minecraft:hay_block", "minecraft:block/bamboo_mosaic@#a9b56a", "Tatami Mat", {"like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("shoji_screen", "bars", "minecraft:bamboo_planks", "minecraft:block/birch_trapdoor", "Shoji Screen", {"like": "BAMBOO_PLANKS", "tool": "axe"}),
+    ("tea_house_table", "table", "minecraft:bamboo_planks", "minecraft:block/bamboo_planks|minecraft:block/stripped_bamboo_block", "Tea House Table",
+     {"like": "BAMBOO_PLANKS", "tool": "axe"}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",
