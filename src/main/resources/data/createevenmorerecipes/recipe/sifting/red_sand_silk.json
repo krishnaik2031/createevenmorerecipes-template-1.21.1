@@ -30,6 +30,10 @@
       "chance": 0.27
     },
     {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.008
+    },
+    {
       "id": "minecraft:burn_pottery_sherd",
       "chance": 0.006
     },

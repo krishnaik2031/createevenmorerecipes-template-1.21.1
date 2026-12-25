@@ -10,6 +10,14 @@
   },
   "results": [
     {
+      "id": "createevenmorerecipes:trilobite_fossil",
+      "chance": 0.005
+    },
+    {
+      "id": "createevenmorerecipes:rune_tablet",
+      "chance": 0.001
+    },
+    {
       "id": "createevenmorerecipes:gravel_tailings",
       "chance": 0.2
     }

@@ -19,6 +19,12 @@ The contracts and offers that shipped with Supply Chain are written by tools/sup
 """
 
 CONTRACTS = [
+    {"id": "pearl_merchant", "title": "Pearl Merchant", "level": 3, "items": ["4x pearl", "black_pearl"], "vouchers": 22, "reputation": 9},
+    {"id": "coin_collector", "title": "Coin Collector", "level": 1, "items": ["8x old_coin"], "vouchers": 6, "reputation": 3},
+    {"id": "silver_collector", "title": "Silver Cabinet", "level": 2, "items": ["4x silver_coin"], "vouchers": 8, "reputation": 4},
+    {"id": "natural_history", "title": "Natural History Society", "level": 2, "items": ["ammonite_fossil", "trilobite_fossil", "2x fern_fossil"], "vouchers": 10, "reputation": 5},
+    {"id": "antiquarian", "title": "The Antiquarian", "level": 3, "items": ["2x clay_idol", "crown_coin"], "vouchers": 18, "reputation": 8},
+    {"id": "royal_museum", "title": "Royal Museum", "level": 4, "items": ["rune_tablet", "2x raptor_bone"], "vouchers": 40, "reputation": 14},
     # Rail freight: bulk loads that only an Intermodal Terminal takes (fill it by train, funnels, trolleys or pipes).
     {"id": "rail_timber", "title": "Timber Trainload", "level": 3, "items": ["512x #minecraft:logs"], "vouchers": 32, "reputation": 55, "freight": True},
     {"id": "rail_stone", "title": "Ballast Trainload", "level": 3, "items": ["1024x minecraft:cobblestone", "512x minecraft:gravel"], "vouchers": 36, "reputation": 60, "freight": True},

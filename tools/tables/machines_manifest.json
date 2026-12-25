@@ -1,4 +1,111 @@
 {
+ "soil_grader": {
+  "hash": "1320c748bac9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/soil_grader_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/soil_grader_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/soil_grader/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/soil_grader.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/soil_grader.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/soil_grader.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_soil_grader_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_soil_grader_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_soil_grader/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_soil_grader.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_soil_grader.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_soil_grader.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/soil_grader.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_soil_grader.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/soil_grading/machines/grade_dirt.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/soil_grading/machines/enrich_loam.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/workshop/soil_grader.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_soil_grader/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_soil_grader.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_soil_grader.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_soil_grader.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_soil_grader.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_soil_grader_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_soil_grader_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:soil_grader"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_soil_grader"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_soil_grader"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.soil_grader",
+   "block.createevenmorerecipes.compressed_soil_grader",
+   "createevenmorerecipes.recipe.soil_grading",
+   "createevenmorerecipes.info.machine.soil_grader",
+   "advancements.createevenmorerecipes.workshop.soil_grader.title",
+   "advancements.createevenmorerecipes.workshop.soil_grader.description",
+   "block.createevenmorerecipes.supercompressed_soil_grader",
+   "block.createevenmorerecipes.supercompressed_soil_grader.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_soil_grader"
+  ]
+ },
+ "appraisal_bench": {
+  "hash": "cfe26aa52577",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/appraisal_bench_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/appraisal_bench_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/appraisal_bench/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/appraisal_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/appraisal_bench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/appraisal_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_appraisal_bench_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_appraisal_bench_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_appraisal_bench/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_appraisal_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_appraisal_bench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_appraisal_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/appraisal_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_appraisal_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/appraising/machines/clean_relic.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/workshop/appraisal_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_appraisal_bench/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_appraisal_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_appraisal_bench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_appraisal_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_appraisal_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_appraisal_bench_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_appraisal_bench_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:appraisal_bench"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_appraisal_bench"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_appraisal_bench"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.appraisal_bench",
+   "block.createevenmorerecipes.compressed_appraisal_bench",
+   "createevenmorerecipes.recipe.appraising",
+   "createevenmorerecipes.info.machine.appraisal_bench",
+   "advancements.createevenmorerecipes.workshop.appraisal_bench.title",
+   "advancements.createevenmorerecipes.workshop.appraisal_bench.description",
+   "block.createevenmorerecipes.supercompressed_appraisal_bench",
+   "block.createevenmorerecipes.supercompressed_appraisal_bench.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_appraisal_bench"
+  ]
+ },
  "membrane_press": {
   "hash": "0e81b86c1441",
   "files": [
@@ -381,7 +488,7 @@
   ]
  },
  "rotary_screen": {
-  "hash": "dc3f06fbf20f",
+  "hash": "de6962135091",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_drum.png",
@@ -400,6 +507,7 @@
    "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_spoil.json",
    "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_coarse_dirt.json",
    "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_silt.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_slag.json",
    "src/main/resources/data/createevenmorerecipes/advancement/workshop/rotary_screen.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_rotary_screen/block.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_rotary_screen.json",
