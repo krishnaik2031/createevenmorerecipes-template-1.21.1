@@ -43,7 +43,8 @@ def block(owned, name, shape, metal, accent, compressed):
 
 
 def crafting(owned, m):
-    uid, metal, mechanism = m["id"], m["metal"], m.get("mechanism", g.mechanism(metal))
+    uid, metal = m["id"], m["metal"]
+    mechanism = m.get("mechanism", g.mechanism(metal))
     plate, gear = "#%s:gated/plates/%s" % (g.MOD, metal), g.gear(metal)
     first, second = m["craft"]
     if isinstance(first, list):
