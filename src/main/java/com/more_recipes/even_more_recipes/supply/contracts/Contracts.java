@@ -66,11 +66,21 @@ public final class Contracts {
     public static final BlockKit<HatchFeedBlock, HatchFeedBlockEntity> HATCH_FEED = BlockKit
         .block("hatch_feed_station", HatchFeedBlock::new, props(MapColor.COLOR_LIGHT_BLUE))
         .entity(HatchFeedBlockEntity::new).tab();
+    public static final BlockKit<CompressedDockBlock, CompressedDockBlockEntity> COMPRESSED_DOCK = BlockKit
+        .block("compressed_delivery_dock", CompressedDockBlock::new, props(MapColor.COLOR_RED))
+        .entity(CompressedDockBlockEntity::new)
+        .items(be -> be.bay().items).fluids(be -> be.bay().fluids).tab();
     public static final DeferredHolder<DisplaySource, ContractDisplaySources.Company> COMPANY_SOURCE =
         DISPLAY_SOURCES.register("company_ledger", ContractDisplaySources.Company::new);
 
     public static final DeferredBlock<FreightOfficeBlock> OFFICE = BLOCKS.registerBlock(
-        "freight_office", FreightOfficeBlock::new, props(MapColor.COLOR_BROWN));
+        "freight_office", p -> new FreightOfficeBlock(p, 0), props(MapColor.COLOR_BROWN));
+    public static final DeferredBlock<FreightOfficeBlock> STEEL_OFFICE = BLOCKS.registerBlock(
+        "steel_freight_office", p -> new FreightOfficeBlock(p, 1), props(MapColor.COLOR_GRAY));
+    public static final DeferredItem<BlockItem> STEEL_OFFICE_ITEM = ITEMS.registerSimpleBlockItem(STEEL_OFFICE);
+    public static final DeferredBlock<FreightOfficeBlock> TITANIUM_OFFICE = BLOCKS.registerBlock(
+        "titanium_freight_office", p -> new FreightOfficeBlock(p, 2), props(MapColor.COLOR_LIGHT_GRAY));
+    public static final DeferredItem<BlockItem> TITANIUM_OFFICE_ITEM = ITEMS.registerSimpleBlockItem(TITANIUM_OFFICE);
     public static final DeferredItem<BlockItem> OFFICE_ITEM = ITEMS.registerSimpleBlockItem(OFFICE);
 
     public static final DeferredBlock<DeliveryDockBlock> DOCK = BLOCKS.registerBlock(
@@ -114,10 +124,11 @@ public final class Contracts {
         DisplaySource.BY_BLOCK.add(BOARD.get(), BOARD_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPANY.block().get(), COMPANY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(TERMINAL.block().get(), DOCK_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(COMPRESSED_DOCK.block().get(), DOCK_SOURCE.get());
         DisplaySource.BY_BLOCK.add(DOCK.get(), DOCK_SOURCE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(OFFICE_ITEM, DOCK_ITEM, BOARD_ITEM, VOUCHER);
+        return List.of(OFFICE_ITEM, STEEL_OFFICE_ITEM, TITANIUM_OFFICE_ITEM, DOCK_ITEM, BOARD_ITEM, VOUCHER);
     }
 }
