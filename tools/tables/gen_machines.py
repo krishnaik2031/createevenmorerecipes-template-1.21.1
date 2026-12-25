@@ -43,8 +43,9 @@ def block(owned, name, shape, metal, accent, compressed):
 
 
 def crafting(owned, m):
-    uid, metal, mechanism = m["id"], m["metal"], m.get("mechanism", "thermal_mechanism")
-    plate, gear = "#%s:gated/plates/%s" % (g.MOD, metal), "#%s:gated/gears/%s" % (g.MOD, metal)
+    uid, metal = m["id"], m["metal"]
+    mechanism = m.get("mechanism", g.metal_mechanism(metal))
+    plate, gear = "#%s:gated/plates/%s" % (g.MOD, metal), g.metal_gear(metal)
     first, second = m["craft"]
     if isinstance(first, list):
         pattern, key = first, {k: one(v) for k, v in second.items()}
@@ -60,7 +61,6 @@ def crafting(owned, m):
 # Row versions ("rows": True): id prefix, shown prefix, casing accent (None: the machine's own), Compressed look
 ROWS = (("parallel_", "Parallel ", (190, 60, 50), False), ("routed_", "Routed ", (185, 60, 160), False),
         ("compressed_parallel_", "Compressed Parallel ", (120, 30, 50), True))
-UP_METAL = {"cast_iron": "fortified_steel", "bronze": "titanium", "steel": "blazesteel"}
 
 
 def row_machines(owned, m, label):
@@ -92,7 +92,7 @@ def row_machines(owned, m, label):
     g.shapeless("crafting/machines/routed_" + uid,
                 inputs(["parallel_" + uid, "logistics_node", "logistics_mechanism"]), "routed_" + uid)
     g.shaped("crafting/machines/compressed_parallel_" + uid, [" C ", "SXS", " S "],
-             {"C": "compressed_" + uid, "S": UP_METAL[metal] + "_sheet_block", "X": "routed_" + uid}, "compressed_parallel_" + uid)
+             {"C": "compressed_" + uid, "S": g.SUPER_LINE[metal] + "_sheet_block", "X": "routed_" + uid}, "compressed_parallel_" + uid)
     owned.file(*(g.RECIPES / ("crafting/machines/%s%s.json" % (row[0], uid)) for row in ROWS))
 
 

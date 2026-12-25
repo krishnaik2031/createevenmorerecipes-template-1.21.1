@@ -10,7 +10,7 @@ An entry is a dict:
             ("stalks", "minecraft:sugar_cane")  cuts what stands on its own kind, the lowest block stays
             ("plant", "minecraft:farmland")     plants the seeds put into it on free spots above this soil
   look    (shape, accent RGB); shapes: press drum hood hopper tank tower bed
-  metal   cast_iron | bronze | steel | titanium | carbon_steel: plates, gears, sheet block, casing colour (the
+  metal   cast_iron | bronze | steel | titanium | carbon_steel | blazesteel | cryosteel: plates, gears, sheet block, casing colour (the
                     Supercompressed upgrade metal is art.SUPER_LINE)
   craft   (top, centre) of the plain recipe CTC/PMP/CKC (C plate, P centre, M mechanism, K shaft), or (pattern, key)
   info    what it does, in a sentence

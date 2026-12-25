@@ -10,7 +10,7 @@ An entry is a dict:
                        "powered"  "!powered"   with / without a redstone signal
                        ("faster", 128)  ("slower", 32)   while the input runs above / below that many RPM
                        ("overloaded", 90)   once the network's stress reaches 90 %; a redstone pulse closes it again
-  look    (metal, accent RGB); metals: cast_iron bronze steel brass
+  look    (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel brass
   craft   (pattern, key[, count]). Keep the gates: guide/rules.md
   info    what it is for, in a sentence. What it does is added to the tooltip and JEI page
 Optional:

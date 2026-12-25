@@ -15,7 +15,7 @@ An entry is a dict:
             ("pulse", 12, 10)   one pulse of 10 ticks each time the reading gets there
             ("hold", 12, 40)    15 while it is there and 40 ticks after
             ("window", 0, 7)    15 from the first reading to the second (a shift timer; ("window", 9, 2) goes over the wrap)
-  look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel brass
+  look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel brass
   craft     (pattern, key[, count])
   info      what it is for, in a sentence. What it reads and gives is added to the tooltip and JEI page
 Optional:
