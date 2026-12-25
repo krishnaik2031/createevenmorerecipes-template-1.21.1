@@ -112,6 +112,22 @@ public final class GeneratedMachineScenes {
         "compressed_drop_press",
         "hose_crimper",
         "compressed_hose_crimper",
+        "marinating_tub",
+        "compressed_marinating_tub",
+        "rotisserie",
+        "compressed_rotisserie",
+        "skewer_grill",
+        "compressed_skewer_grill",
+        "sauce_mill",
+        "compressed_sauce_mill",
+        "breading_station",
+        "compressed_breading_station",
+        "dumpling_folder",
+        "compressed_dumpling_folder",
+        "rice_cooker",
+        "compressed_rice_cooker",
+        "braising_pot",
+        "compressed_braising_pot",
         "fluid_stock_link",
         "compressed_fluid_stock_link",
         "tank_farm_board",
@@ -381,6 +397,22 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("drop_press", GeneratedMachineScenes::dropPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("hose_crimper"), id("compressed_hose_crimper"))
             .addStoryBoard("hose_crimper", GeneratedMachineScenes::hoseCrimper, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("marinating_tub"), id("compressed_marinating_tub"))
+            .addStoryBoard("marinating_tub", GeneratedMachineScenes::marinatingTub, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("rotisserie"), id("compressed_rotisserie"))
+            .addStoryBoard("rotisserie", GeneratedMachineScenes::rotisserie, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("skewer_grill"), id("compressed_skewer_grill"))
+            .addStoryBoard("skewer_grill", GeneratedMachineScenes::skewerGrill, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("sauce_mill"), id("compressed_sauce_mill"))
+            .addStoryBoard("sauce_mill", GeneratedMachineScenes::sauceMill, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("breading_station"), id("compressed_breading_station"))
+            .addStoryBoard("breading_station", GeneratedMachineScenes::breadingStation, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("dumpling_folder"), id("compressed_dumpling_folder"))
+            .addStoryBoard("dumpling_folder", GeneratedMachineScenes::dumplingFolder, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("rice_cooker"), id("compressed_rice_cooker"))
+            .addStoryBoard("rice_cooker", GeneratedMachineScenes::riceCooker, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("braising_pot"), id("compressed_braising_pot"))
+            .addStoryBoard("braising_pot", GeneratedMachineScenes::braisingPot, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("fluid_stock_link"), id("compressed_fluid_stock_link"), id("tank_farm_board"))
             .addStoryBoard("supply_fluid_stock", GeneratedMachineScenes::supplyFluidStock, tag);
         helper.forComponents(id("dispensing_tap"), id("compressed_dispensing_tap"), id("fluid_marker"))
@@ -3697,6 +3729,583 @@ public final class GeneratedMachineScenes {
             .placeNearTarget()
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Hose Crimper works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(98);
+        scene.markAsFinished();
+    }
+
+    public static void marinatingTub(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("marinating_tub", "Marinating with the Marinating Tub");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Marinating Tub: Soaks meat and fish in flavour. It works cold: put a Cold Plate against any side. It is powered by a shaft from below.");
+        scene.idle(140);
+
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(78)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(0, 1, 2))
+            .text("A Cold Plate on any side gives the cold. Recipes say how cold it must be.");
+        scene.idle(88);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:chicken", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:chicken", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:marinated_chicken", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:marinated_chicken", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_marinating_tub").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(89)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Marinating Tub works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(99);
+        scene.markAsFinished();
+    }
+
+    public static void rotisserie(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rotisserie", "Rotisserie Roasting with the Rotisserie");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(105)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Rotisserie: Turns meat on a spit over a burner until it is golden. It is powered by a shaft from above.");
+        scene.idle(115);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:marinated_chicken", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:marinated_chicken", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:rotisserie_chicken", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:rotisserie_chicken", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_rotisserie").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(86)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Rotisserie works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(96);
+        scene.markAsFinished();
+    }
+
+    public static void skewerGrill(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("skewer_grill", "Skewer Grilling with the Skewer Grill");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(92)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Skewer Grill: Grills food on sticks over a burner. It is powered by a shaft from above.");
+        scene.idle(102);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:chicken_strips", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:chicken_strips", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:yakitori", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:yakitori", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_skewer_grill").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(88)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Skewer Grill works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(98);
+        scene.markAsFinished();
+    }
+
+    public static void sauceMill(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("sauce_mill", "Sauce Milling with the Sauce Mill");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(109)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Sauce Mill: Grinds herbs, spices and vegetables into sauces and pastes. It is powered by a shaft from below.");
+        scene.idle(119);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:bread", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:bread", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:pesto", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:pesto", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_sauce_mill").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(86)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Sauce Mill works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(96);
+        scene.markAsFinished();
+    }
+
+    public static void breadingStation(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("breading_station", "Breading with the Breading Station");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(116)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Breading Station: Coats food in egg, flour and crumbs, ready for the Deep Fryer. It is powered by a shaft from below.");
+        scene.idle(126);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:porkchop", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:porkchop", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:breaded_pork_cutlet", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:breaded_pork_cutlet", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_breading_station").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(91)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Breading Station works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(101);
+        scene.markAsFinished();
+    }
+
+    public static void dumplingFolder(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dumpling_folder", "Dumpling Folding with the Dumpling Folder");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(103)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Dumpling Folder: Folds fillings into dough, ready to be cooked. It is powered by a shaft from below.");
+        scene.idle(113);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:raw_pasta", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:raw_pasta", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:raw_ravioli", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:raw_ravioli", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_dumpling_folder").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Dumpling Folder works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(100);
+        scene.markAsFinished();
+    }
+
+    public static void riceCooker(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rice_cooker", "Rice Cooking with the Rice Cooker");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(88)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Rice Cooker: Simmers rice into whole dishes. It is powered by a shaft from above.");
+        scene.idle(98);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        BlockPos supplyPos = util.grid().at(1, 2, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 2, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 500));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 2, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 500));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 2, 3))
+            .text("Pipe the fluid in from any side but the top.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:rice", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:rice", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:congee", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:congee", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_rice_cooker").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Rice Cooker works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
+        scene.markAsFinished();
+    }
+
+    public static void braisingPot(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("braising_pot", "Braising with the Braising Pot");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(109)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Braising Pot: Slowly braises tough cuts in stock until they fall apart. It is powered by a shaft from above.");
+        scene.idle(119);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        BlockPos supplyPos = util.grid().at(1, 2, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 2, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:bone_stock", 250));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 2, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:bone_stock", 250));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 2, 3))
+            .text("Pipe the fluid in from any side but the top.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:beef", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:beef", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:boeuf_bourguignon", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:boeuf_bourguignon", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_braising_pot").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(88)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Braising Pot works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(98);
         scene.markAsFinished();
     }

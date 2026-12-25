@@ -276,6 +276,20 @@ public final class GeneratedDecor {
             new double[] {0, 6, 13, 16, 8, 15},
             new double[] {0, 10, 13, 16, 12, 15},
             new double[] {0, 14, 13, 16, 16, 15});
+        add("terracotta_kitchen_tile", Block::new, Blocks.ANDESITE);
+        add("terracotta_kitchen_tile_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("terracotta_kitchen_tile_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("terracotta_kitchen_tile_wall", WallBlock::new, Blocks.ANDESITE);
+        add("butcher_block_counter", Block::new, Blocks.OAK_PLANKS);
+        shaped("copper_kitchen_lamp", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 14, false,
+            new double[] {5, 3, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {7, 9, 12, 9, 11, 14},
+            new double[] {6, 4, 14, 10, 13, 16});
+        shaped("extractor_duct", BoxDecorBlock.Pillar::new, Blocks.ANDESITE, 0, false,
+            new double[] {4, 2, 4, 12, 14, 12},
+            new double[] {2, 0, 2, 14, 2, 14},
+            new double[] {2, 14, 2, 14, 16, 14});
     }
 
     private GeneratedDecor() {}

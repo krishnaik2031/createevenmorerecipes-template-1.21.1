@@ -64,6 +64,30 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers HOSE_CRIMPER =
         MachineKit.machine("hose_crimper", "hose_crimping", MachineLayout.items(3, 3), 8, MapColor.METAL);
 
+    public static final MachineKit.Tiers MARINATING_TUB =
+        MachineKit.machine("marinating_tub", "marinating", MachineLayout.items(4, 2).withInputTank(2000).withCold(), 4, MapColor.METAL);
+
+    public static final MachineKit.Tiers ROTISSERIE =
+        MachineKit.machine("rotisserie", "rotisserie_roasting", MachineLayout.items(3, 2).withHeat(), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers SKEWER_GRILL =
+        MachineKit.machine("skewer_grill", "skewer_grilling", MachineLayout.items(4, 2).withHeat(), 4, MapColor.METAL);
+
+    public static final MachineKit.Tiers SAUCE_MILL =
+        MachineKit.machine("sauce_mill", "sauce_milling", MachineLayout.items(5, 1).withInputTank(2000), 4, MapColor.METAL);
+
+    public static final MachineKit.Tiers BREADING_STATION =
+        MachineKit.machine("breading_station", "breading", MachineLayout.items(4, 2).withInputTank(2000), 4, MapColor.METAL);
+
+    public static final MachineKit.Tiers DUMPLING_FOLDER =
+        MachineKit.machine("dumpling_folder", "dumpling_folding", MachineLayout.items(3, 2), 4, MapColor.METAL);
+
+    public static final MachineKit.Tiers RICE_COOKER =
+        MachineKit.machine("rice_cooker", "rice_cooking", MachineLayout.items(4, 1).withInputTank(2000).withHeat(), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers BRAISING_POT =
+        MachineKit.machine("braising_pot", "braising", MachineLayout.items(5, 1).withInputTank(2000).withHeat(), 4, MapColor.METAL);
+
     public static final RowKit.Rows ALLIGATOR_SHEAR_ROWS = RowKit.rows(ALLIGATOR_SHEAR, MapColor.METAL);
 
     public static final RowKit.Rows PRESS_BRAKE_ROWS = RowKit.rows(PRESS_BRAKE, MapColor.METAL);

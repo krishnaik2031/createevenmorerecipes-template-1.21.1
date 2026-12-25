@@ -35,4 +35,10 @@ ADVANCEMENTS = [
   ("fluid5/water_main", "water_main", "fluid5/membrane_press", "Mains Supply", "Lay a Water Main", {"place": "water_main"}),
   ("fluid5/dosing_valve", "dosing_valve", "fluid5/membrane_press", "By the Spoonful", "Place a Dosing Valve", {"place": "dosing_valve"}),
   ("fluid5/gas_holder", "gas_holder", "fluid5/membrane_press", "Hold Your Breath", "Place a Gas Holder", {"place": "gas_holder"}),
+    # Culinary III chat 1
+    ("culinary3/spit_and_skewer", "rotisserie_chicken", "culinary/root", "Over the Coals", "Own a Rotisserie Chicken and a Souvlaki",
+     {"get": ["rotisserie_chicken", "souvlaki"], "every": True}),
+    ("culinary3/world_tour", "lamb_tagine", "culinary3/spit_and_skewer", "Around the World in Eight Pots",
+     "Own a dish from every hands-on station: ceviche, doner, satay, hummus, schnitzel, pierogi, risotto and tagine",
+     {"get": ["ceviche", "doner_kebab", "satay", "hummus", "schnitzel", "pierogi", "risotto", "lamb_tagine"], "every": True, "frame": "challenge", "xp": 100}),
 ]

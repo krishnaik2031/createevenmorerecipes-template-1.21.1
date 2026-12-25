@@ -130,5 +130,27 @@
    "advancements.createevenmorerecipes.fluid5.gas_holder.title",
    "advancements.createevenmorerecipes.fluid5.gas_holder.description"
   ]
+ },
+ "culinary3_spit_and_skewer": {
+  "hash": "e05103ea75df",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/spit_and_skewer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.spit_and_skewer.title",
+   "advancements.createevenmorerecipes.culinary3.spit_and_skewer.description"
+  ]
+ },
+ "culinary3_world_tour": {
+  "hash": "4cfc594baa87",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/world_tour.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.world_tour.title",
+   "advancements.createevenmorerecipes.culinary3.world_tour.description"
+  ]
  }
 }
