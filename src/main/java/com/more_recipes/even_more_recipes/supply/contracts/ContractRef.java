@@ -22,14 +22,15 @@ import java.util.UUID;
 public record ContractRef(UUID owner, UUID instance, ResourceLocation contract, List<Line> lines, int vouchers,
                           int reputation, boolean closed, Terms terms) {
     /** Rush time in seconds and its end (game time), standing (restarts when filled), courier distance, completed rounds. */
-    public record Terms(int time, long deadline, boolean standing, int courier, int round) {
-        public static final Terms NONE = new Terms(0, 0, false, 0, 0);
+    public record Terms(int time, long deadline, boolean standing, int courier, int round, boolean freight) {
+        public static final Terms NONE = new Terms(0, 0, false, 0, 0, false);
         static final Codec<Terms> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("time", 0).forGetter(Terms::time),
             Codec.LONG.optionalFieldOf("deadline", 0L).forGetter(Terms::deadline),
             Codec.BOOL.optionalFieldOf("standing", false).forGetter(Terms::standing),
             Codec.INT.optionalFieldOf("courier", 0).forGetter(Terms::courier),
-            Codec.INT.optionalFieldOf("round", 0).forGetter(Terms::round)
+            Codec.INT.optionalFieldOf("round", 0).forGetter(Terms::round),
+            Codec.BOOL.optionalFieldOf("freight", false).forGetter(Terms::freight)
         ).apply(i, Terms::new));
 
         public Component tag() {
@@ -40,6 +41,8 @@ public record ContractRef(UUID owner, UUID instance, ResourceLocation contract, 
                 tag.append(" ").append(Component.translatable("createevenmorerecipes.contract.tag.standing"));
             if (courier > 0)
                 tag.append(" ").append(Component.translatable("createevenmorerecipes.contract.tag.courier", courier));
+            if (freight)
+                tag.append(" ").append(Component.translatable("createevenmorerecipes.contract.tag.freight"));
             return tag;
         }
     }
@@ -108,7 +111,7 @@ public record ContractRef(UUID owner, UUID instance, ResourceLocation contract, 
     public ContractRef restarted() {
         return new ContractRef(owner, instance, contract,
             lines.stream().map(line -> new Line(line.icon(), line.need(), 0)).toList(), vouchers, reputation, false,
-            new Terms(terms.time(), terms.deadline(), terms.standing(), terms.courier(), terms.round() + 1));
+            new Terms(terms.time(), terms.deadline(), terms.standing(), terms.courier(), terms.round() + 1, terms.freight()));
     }
 
     /** Delivered share of everything asked, 0 to 100. */

@@ -66,4 +66,7 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 
 **Travel templates (3 chats, 21 templates planned):** tooling only, no new content (plan in `archive/travel-templates-plan.md`): travel, board, contract and freight tables, gear kinds, shared control screen and ledger, racks, gravity rollers and shift timers in existing tables.
 
+**Dessert Expansion (10 chats, 48 features):** `culinary/` (`guide/systems/dessert.md`, plan in `archive/dessert-expansion-plan.md`): bean to bar, chocolatier, frozen parlour, parlour and shop, candy works, custards, world desserts, boba and matcha, Ponder. Never played.
 **Fast Travel (13 chats, finished 2026-12-25):** rider seats on the overhead rails, ziplines, ropeways, minecart lines, launch cannons, gliders and jetpacks, walkways, lifts and tubes, water routes and locks, travel wearables, stations and tickets, Ponder and decor (`travel/`, `guide/systems/fast-travel.md`). Never played in a client; no Sable sub-level test with real riders. Plan in `archive/`.
+
+**Oil Expansion (60 features + polish, 2026-12-22 to 2026-12-25):** `guide/systems/oil-expansion.md`, plan in `archive/oil-expansion-plan.md`: drilling and wells, heavy crude, tar, lube, rubber, plastics, fuel and power, refinery scale and control. Left out: Supercompressed twins of its Workshop machines (listed as pending in `check_supercompressed.py`).

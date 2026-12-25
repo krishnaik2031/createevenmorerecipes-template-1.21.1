@@ -9,7 +9,8 @@ A CONTRACTS entry is a dict:
   fluids      [("minecraft:water", 8000)]                              (items, fluids or both)
   vouchers, reputation
 Optional: weight (default 1: how often it is offered), time (rush: seconds to fill it once taken), standing (True: restarts when
-filled, one reward per round), courier (blocks: a Sealed Crate to carry that far to a Delivery Dock; no items needed)
+filled, one reward per round), courier (blocks: a Sealed Crate to carry that far to a Delivery Dock; no items needed), freight (True: only an Intermodal
+Terminal takes the clipboard)
 
 An EXCHANGE entry: {"id": "clock", "item": "minecraft:clock", "count": 1, "cost": 5, "level": 2}. Vanilla comforts and decoration
 only: no metal and nothing gated (checked).
@@ -23,6 +24,12 @@ CONTRACTS = [
     {"id": "natural_history", "title": "Natural History Society", "level": 2, "items": ["ammonite_fossil", "trilobite_fossil", "2x fern_fossil"], "vouchers": 10, "reputation": 5},
     {"id": "antiquarian", "title": "The Antiquarian", "level": 3, "items": ["2x clay_idol", "crown_coin"], "vouchers": 18, "reputation": 8},
     {"id": "royal_museum", "title": "Royal Museum", "level": 4, "items": ["rune_tablet", "2x raptor_bone"], "vouchers": 40, "reputation": 14},
+    # Rail freight: bulk loads that only an Intermodal Terminal takes (fill it by train, funnels, trolleys or pipes).
+    {"id": "rail_timber", "title": "Timber Trainload", "level": 3, "items": ["512x #minecraft:logs"], "vouchers": 32, "reputation": 55, "freight": True},
+    {"id": "rail_stone", "title": "Ballast Trainload", "level": 3, "items": ["1024x minecraft:cobblestone", "512x minecraft:gravel"], "vouchers": 36, "reputation": 60, "freight": True},
+    {"id": "rail_harvest", "title": "Harvest Trainload", "level": 4, "items": ["768x minecraft:wheat", "256x minecraft:potato", "256x minecraft:carrot"], "vouchers": 48, "reputation": 90, "freight": True},
+    {"id": "rail_tankers", "title": "Tank Wagons", "level": 4, "fluids": [("minecraft:water", 128000), ("minecraft:lava", 32000)], "vouchers": 50, "reputation": 90, "freight": True},
+    {"id": "rail_industry", "title": "Industry Trainload", "level": 5, "items": ["128x create:brass_casing", "256x create:iron_sheet", "512x minecraft:coal"], "vouchers": 80, "reputation": 150, "freight": True},
     # Courier runs: carry a Sealed Crate.
     {"id": "parcel_run", "title": "Parcel Run", "level": 1, "vouchers": 4, "reputation": 10, "courier": 300},
     {"id": "county_courier", "title": "County Courier", "level": 2, "vouchers": 10, "reputation": 20, "courier": 1000},
