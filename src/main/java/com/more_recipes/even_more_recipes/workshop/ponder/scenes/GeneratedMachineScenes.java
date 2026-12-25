@@ -31,8 +31,8 @@ public final class GeneratedMachineScenes {
         "compressed_bell_casting_pit",
         "centrifugal_caster",
         "compressed_centrifugal_caster",
-        "appraisal_bench",
-        "compressed_appraisal_bench",
+        "catalyst_regenerator",
+        "compressed_catalyst_regenerator",
         "rotary_screen",
         "compressed_rotary_screen",
         "shaker_table",
@@ -113,6 +113,7 @@ public final class GeneratedMachineScenes {
         "station_announcer",
         "waypoint_signpost",
         "route_map_table",
+        "floating_roof_tank",
         "yield_monitor",
     };
 
@@ -125,8 +126,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("bell_casting_pit", GeneratedMachineScenes::bellCastingPit, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("centrifugal_caster"), id("compressed_centrifugal_caster"))
             .addStoryBoard("centrifugal_caster", GeneratedMachineScenes::centrifugalCaster, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
-        helper.forComponents(id("appraisal_bench"), id("compressed_appraisal_bench"))
-            .addStoryBoard("appraisal_bench", GeneratedMachineScenes::appraisalBench, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("catalyst_regenerator"), id("compressed_catalyst_regenerator"))
+            .addStoryBoard("catalyst_regenerator", GeneratedMachineScenes::catalystRegenerator, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("rotary_screen"), id("compressed_rotary_screen"))
             .addStoryBoard("rotary_screen", GeneratedMachineScenes::rotaryScreen, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("shaker_table"), id("compressed_shaker_table"))
@@ -173,6 +174,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("boat_lock", GeneratedMachineScenes::boatLock, tag);
         helper.forComponents(id("turnstile"), id("ticket"), id("season_pass"), id("ticket_punch"), id("station_announcer"), id("waypoint_signpost"), id("route_map_table"))
             .addStoryBoard("fare_gates", GeneratedMachineScenes::fareGates, tag);
+        helper.forComponents(id("floating_roof_tank"))
+            .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("yield_monitor"))
             .addStoryBoard("yield_monitor", GeneratedMachineScenes::yieldMonitor, AllCreatePonderTags.REDSTONE, tag);
     }
@@ -442,53 +445,64 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
-    public static void appraisalBench(SceneBuilder builder, SceneBuildingUtil util) {
+    public static void catalystRegenerator(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("appraisal_bench", "Appraising with the Appraisal Bench");
+        scene.title("catalyst_regenerator", "Catalyst Regeneration with the Catalyst Regenerator");
         scene.configureBasePlate(0, 0, 5);
         scene.world().showSection(util.select().layer(0), Direction.UP);
 
-        BlockPos machinePos = util.grid().at(1, 1, 2);
-        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
 
         scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
         scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
         scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
         scene.world().setKineticSpeed(kinetics, 32);
-        scene.overlay().showText(119)
+        scene.overlay().showText(171)
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(machinePos))
-            .text("The Appraisal Bench: Brushes the crust off old finds to see what they are. Needs water. It is powered by a shaft from below.");
-        scene.idle(129);
+            .text("The Catalyst Regenerator: Burns the coke off Spent Catalyst: four make one fresh Zeolite Catalyst, and the Carbon Dioxide can go down an Injection Well. It is powered by a shaft from above.");
+        scene.idle(181);
 
-        BlockPos supplyPos = util.grid().at(1, 1, 4);
-        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
-        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 100));
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        BlockPos supplyPos = util.grid().at(1, 2, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 2, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:oxygen", 500));
         scene.idle(5);
-        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.world().showSection(util.select().position(1, 2, 3), Direction.NORTH);
         scene.idle(10);
-        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 100));
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:oxygen", 500));
         scene.overlay().showText(60)
             .attachKeyFrame()
             .placeNearTarget()
-            .pointAt(util.vector().centerOf(1, 1, 3))
-            .text("Pipe the fluid in from any side but the bottom.");
+            .pointAt(util.vector().centerOf(1, 2, 3))
+            .text("Pipe the fluid in from any side but the top.");
         scene.idle(70);
 
-        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:crusted_relic", 4));
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:spent_catalyst", 4));
         scene.idle(10);
-        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:crusted_relic", 4));
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:spent_catalyst", 4));
         WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
-        scene.overlay().showText(83)
+        scene.overlay().showText(68)
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(machinePos))
-            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
-        scene.idle(93);
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
 
-        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:old_coin", 1));
-        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:old_coin", 1));
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:zeolite_catalyst", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:zeolite_catalyst", 1));
         scene.idle(10);
         scene.overlay().showText(80)
             .attachKeyFrame()
@@ -497,24 +511,37 @@ public final class GeneratedMachineScenes {
             .text("Take the results with an empty hand, or pull them out with funnels and arms.");
         scene.idle(90);
 
+        BlockPos drainPos = util.grid().at(3, 2, 2);
+        scene.world().showSection(util.select().position(2, 2, 2), Direction.WEST);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, drainPos, fluid("createevenmorerecipes:carbon_dioxide", 500));
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(2, 2, 2))
+            .text("The fluid it makes waits in a tank inside: pipe it out.");
+        scene.idle(74);
+
         scene.overlay().showText(96)
             .attachKeyFrame()
             .placeNearTarget()
             .colored(PonderPalette.FAST)
             .pointAt(util.vector().topOf(machinePos))
-            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
         scene.idle(106);
 
-        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_appraisal_bench").defaultBlockState(), true);
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_catalyst_regenerator").defaultBlockState(), true);
         scene.world().setKineticSpeed(kinetics, 32);
         WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
         scene.idle(10);
-        scene.overlay().showText(90)
+        scene.overlay().showText(94)
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(machinePos))
-            .text("The Compressed Appraisal Bench works twice as fast on bigger batches, for 8x the stress.");
-        scene.idle(100);
+            .text("The Compressed Catalyst Regenerator works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(104);
         scene.markAsFinished();
     }
 
@@ -1650,6 +1677,38 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(4, 1, 0)))
             .text("The Route Map Table draws the lines from the nearest station.");
         scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("floating_roof_tank", "Building a Floating Roof Tank");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.idle(10);
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Equal Floating Roof Tank blocks join into one, up to 3x3 and 6 high.");
+        scene.idle(84);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
+        scene.idle(94);
         scene.markAsFinished();
     }
 

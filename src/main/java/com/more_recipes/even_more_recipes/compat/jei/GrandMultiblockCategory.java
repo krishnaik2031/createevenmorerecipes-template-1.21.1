@@ -80,7 +80,7 @@ public class GrandMultiblockCategory extends CreateRecipeCategory<GrandMultibloc
         }
         List<FluidStack> fOuts = recipe.getFluidResults();
         for (int f = 0; f < fOuts.size(); f++)
-            addFluidSlot(builder, 160, 17 + f * 19, fOuts.get(f));
+            addFluidSlot(builder, 160, (fOuts.size() > 2 ? 8 : 17) + f * 19, fOuts.get(f));
 
         HeatCondition heat = recipe.heat();
         if (!heat.testBlazeBurner(HeatLevel.NONE))

@@ -1,4 +1,42 @@
 {
+ "petroleum_complex": {
+  "hash": "88b5a8a897a2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/petroleum_complex_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/petroleum_complex_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/petroleum_complex_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/petroleum_complex_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/petroleum_complex_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/petroleum_complex_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/petroleum_complex_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/petroleum_complex_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/petroleum_complex_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/petroleum_complex_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/petroleum_complex/blended_cuts.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/petroleum_complex/crude_cuts.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:petroleum_complex_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:petroleum_complex_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.petroleum_complex_controller",
+   "createevenmorerecipes.info.gm.petroleum_complex",
+   "block.createevenmorerecipes.petroleum_complex_casing"
+  ]
+ },
  "grand_screening_plant": {
   "hash": "c5cc19ef93d3",
   "files": [
