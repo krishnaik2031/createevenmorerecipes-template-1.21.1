@@ -165,3 +165,18 @@ Filling, piping, selling and burning fuel. Assets: `tools/fluids/gen_power.py`.
   Compressed engine), fuel lasts a third longer.
 - **Turbocharger** (the Pyro block) also boosts a Combustion Engine that has an oiled sump: 1.5x capacity, the engine
   burns fuel twice as fast (of the oiled rate) and uses twice the oil.
+
+## Chat 10: refinery scale and control (`fluids/scale/`)
+
+- **Petroleum Complex** (`multiblocks_table.py`, Steel, 5x6x5, shaft port and heat): Crude Oil to Gasoline, Kerosene,
+  Diesel and Fuel Oil at once; Blended Crude gives 15% more. For it the Grand Controller got four output tanks
+  (`fluidOutA`-`D`, `fillOutputs` gives each result its own tank) and `GrandMultiblockRecipe` takes 4 fluid results.
+- **Spent Catalyst / Catalyst Regenerator** (`machines_table.py`): the Catalytic Cracker drops fines at 10%; 4 + Oxygen
+  make 1 Zeolite Catalyst and Carbon Dioxide. Catalysts themselves are still never used up.
+- **Sulfur Recovery Unit** (`machines_table.py`): 1000 mB H2S + 500 mB Oxygen to 500 mB Molten Sulfur and Water.
+- **Crude Assay Lab** (`machines_table.py`): two unlike crudes to Blended Crude (`fluids_table.py`); the Column's
+  `distilling/oil_expansion/blended_crude` is written by `tools/fluids/gen_scale.py`.
+- **Floating-Roof Tank** (`towers_table.py`): `FloatingRoofRenderer` draws a yellow band at the fill height.
+- **Control Room** (`ControlRoomBlockEntity`, `LineStatus`): item used on up to 16 machines, then placed within 64
+  blocks. Reads Workshop, Chem, Column, Grand and `util/device` machines every 40 ticks; goggles, Display Link,
+  comparator = machines needing attention. Basins, Create machines and Frame machines are not read.

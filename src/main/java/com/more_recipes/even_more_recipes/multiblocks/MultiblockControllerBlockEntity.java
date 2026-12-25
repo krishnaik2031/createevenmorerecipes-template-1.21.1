@@ -136,6 +136,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     public final FluidTank fluidInB;
     public final FluidTank fluidOutA;
     public final FluidTank fluidOutB;
+    public final FluidTank fluidOutC;
+    public final FluidTank fluidOutD;
     public final FluidTank maintenanceTank;
     public final ItemStackHandler catalystInv;
     public final FluidTank wasteTank;
@@ -220,6 +222,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         fluidInB = tank(cap, true);
         fluidOutA = tank(cap, false);
         fluidOutB = tank(cap, false);
+        fluidOutC = tank(cap, false);
+        fluidOutD = tank(cap, false);
         maintenanceTank = tank(MAINTENANCE_TANK, false);
         catalystInv = new ItemStackHandler(1) {
             @Override
@@ -246,7 +250,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
         sunny = !def.requiresSun();
 
         fluidInHandler = new CombinedFluidHandler(new FluidTank[]{fluidInA, fluidInB}, true, false);
-        fluidOutHandler = new CombinedFluidHandler(new FluidTank[]{fluidOutA, fluidOutB}, false, true);
+        fluidOutHandler = new CombinedFluidHandler(outputTanks(), false, true);
     }
 
     private FluidTank tank(int capacity, boolean isInput) {
@@ -553,6 +557,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             fluidInB.setCapacity(cap);
             fluidOutA.setCapacity(cap);
             fluidOutB.setCapacity(cap);
+            fluidOutC.setCapacity(cap);
+            fluidOutD.setCapacity(cap);
             wasteTank.setCapacity(WASTE_TANK * hatchMultiplier);
         }
 
@@ -721,7 +727,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                 itemBudget -= moved.getCount();
             }
             int fluidBudget = LINK_FLUID_PER_TIER * mult;
-            for (FluidTank t : new FluidTank[]{fluidOutA, fluidOutB}) {
+            for (FluidTank t : outputTanks()) {
                 if (t.getFluid().isEmpty() || fluidBudget <= 0)
                     continue;
                 FluidStack offer = t.drain(Math.min(fluidBudget, t.getFluidAmount()), IFluidHandler.FluidAction.SIMULATE);
@@ -988,7 +994,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
     }
 
     private void ventGases() {
-        for (FluidTank t : new FluidTank[]{fluidOutA, fluidOutB}) {
+        for (FluidTank t : outputTanks()) {
             if (!t.getFluid().isEmpty() && t.getFluid().getFluid().is(GASES))
                 t.setFluid(FluidStack.EMPTY);
         }
@@ -1040,11 +1046,32 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             if (!stack.isEmpty() && !ItemHandlerHelper.insertItemStacked(outputInv, stack, true).isEmpty())
                 return false;
         }
-        for (FluidStack f : recipe.getFluidResults()) {
-            if (!f.isEmpty()
-                    && fluidOutA.fill(f, IFluidHandler.FluidAction.SIMULATE) < f.getAmount()
-                    && fluidOutB.fill(f, IFluidHandler.FluidAction.SIMULATE) < f.getAmount())
+        return fillOutputs(recipe.getFluidResults(), IFluidHandler.FluidAction.SIMULATE);
+    }
+
+    private FluidTank[] outputTanks() {
+        return new FluidTank[]{fluidOutA, fluidOutB, fluidOutC, fluidOutD};
+    }
+
+    /** Puts each result in the tank holding its fluid, else an empty one; false if any would not fit whole. */
+    private boolean fillOutputs(List<FluidStack> results, IFluidHandler.FluidAction action) {
+        FluidTank[] tanks = outputTanks();
+        boolean[] taken = new boolean[tanks.length];
+        for (FluidStack f : results) {
+            if (f.isEmpty())
+                continue;
+            int slot = -1;
+            for (int i = 0; i < tanks.length && slot < 0; i++)
+                if (!taken[i] && FluidStack.isSameFluidSameComponents(tanks[i].getFluid(), f))
+                    slot = i;
+            for (int i = 0; i < tanks.length && slot < 0; i++)
+                if (!taken[i] && tanks[i].isEmpty())
+                    slot = i;
+            if (slot < 0 || tanks[slot].fill(f, IFluidHandler.FluidAction.SIMULATE) < f.getAmount())
                 return false;
+            taken[slot] = true;
+            if (action.execute())
+                tanks[slot].fill(f.copy(), action);
         }
         return true;
     }
@@ -1066,16 +1093,7 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
                 if (!rolled.isEmpty())
                     ItemHandlerHelper.insertItemStacked(outputInv, rolled, false);
             }
-            for (FluidStack f : recipe.getFluidResults()) {
-                if (!f.isEmpty()) {
-                    int filled = fluidOutA.fill(f, IFluidHandler.FluidAction.EXECUTE);
-                    if (filled < f.getAmount()) {
-                        FluidStack rem = f.copy();
-                        rem.shrink(filled);
-                        fluidOutB.fill(rem, IFluidHandler.FluidAction.EXECUTE);
-                    }
-                }
-            }
+            fillOutputs(recipe.getFluidResults(), IFluidHandler.FluidAction.EXECUTE);
             if (economizer && def.needsHeat) {
                 var steam = BuiltInRegistries.FLUID.get(STEAM_ID);
                 if (steam != Fluids.EMPTY)
@@ -1247,6 +1265,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             tag.put("FluidInB", fluidInB.writeToNBT(registries, new CompoundTag()));
             tag.put("FluidOutA", fluidOutA.writeToNBT(registries, new CompoundTag()));
             tag.put("FluidOutB", fluidOutB.writeToNBT(registries, new CompoundTag()));
+            tag.put("FluidOutC", fluidOutC.writeToNBT(registries, new CompoundTag()));
+            tag.put("FluidOutD", fluidOutD.writeToNBT(registries, new CompoundTag()));
             tag.put("MaintTank", maintenanceTank.writeToNBT(registries, new CompoundTag()));
             ListTag hList = new ListTag();
             for (BlockPos p : linkedHatches)
@@ -1308,6 +1328,8 @@ public class MultiblockControllerBlockEntity extends SmartBlockEntity
             fluidInB.readFromNBT(registries, tag.getCompound("FluidInB"));
             fluidOutA.readFromNBT(registries, tag.getCompound("FluidOutA"));
             fluidOutB.readFromNBT(registries, tag.getCompound("FluidOutB"));
+            fluidOutC.readFromNBT(registries, tag.getCompound("FluidOutC"));
+            fluidOutD.readFromNBT(registries, tag.getCompound("FluidOutD"));
             maintenanceTank.readFromNBT(registries, tag.getCompound("MaintTank"));
             linkedHatches.clear();
             for (Tag t : tag.getList("Hatches", Tag.TAG_COMPOUND))

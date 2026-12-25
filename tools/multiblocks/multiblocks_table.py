@@ -30,6 +30,18 @@ Example:
 """
 
 NEW_MULTIBLOCKS = [
+    {"id": "petroleum_complex", "name": "Petroleum Complex", "tier": "steel", "size": (5, 6, 5), "time": 200, "stress": 32,
+     "heat": True,
+     "wall": {"id": "petroleum_complex_casing", "base": (108, 112, 104), "dark": (58, 60, 54), "style": "rib",
+              "craft": (["SP", "PS"], {"S": "#gated/plates/steel", "P": "create:fluid_pipe"})},
+     "mechanism": "chemical_mechanism",
+     "summary": "Takes four cuts out of crude oil at once. Blended Crude from a Crude Assay Lab yields more.",
+     "recipes": [("crude_cuts", [("crude_oil", 1000)],
+                  [("gasoline", 250), ("kerosene", 200), ("diesel", 350), ("fuel_oil", 200), "25% paraffin_wax"],
+                  {"heat": "heated"}),
+                 ("blended_cuts", [("blended_crude", 1000)],
+                  [("gasoline", 300), ("kerosene", 230), ("diesel", 400), ("fuel_oil", 220), "25% paraffin_wax"],
+                  {"heat": "heated"})]},
     {"id": "grand_screening_plant", "name": "Grand Screening Plant", "tier": "titanium", "size": (5, 4, 5), "time": 160, "stress": 32,
      "wall": {"id": "screening_plant_casing", "base": (150, 154, 168), "dark": (86, 90, 104), "style": "slat",
               "craft": (["SB", "BS"], {"S": "titanium_screen_panel", "B": "#gated/plates/titanium"})},

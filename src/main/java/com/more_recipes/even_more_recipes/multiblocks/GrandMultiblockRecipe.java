@@ -119,7 +119,7 @@ public class GrandMultiblockRecipe extends ProcessingRecipe<SingleRecipeInput, G
 
     @Override
     protected int getMaxFluidOutputCount() {
-        return 2;
+        return 4;
     }
 
     @Override
