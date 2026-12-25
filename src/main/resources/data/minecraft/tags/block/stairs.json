@@ -246,6 +246,8 @@
     "createevenmorerecipes:station_brick_stairs",
     "createevenmorerecipes:dark_steel_plating_stairs",
     "createevenmorerecipes:tatami_mat_stairs",
-    "createevenmorerecipes:canopy_roof_stairs"
+    "createevenmorerecipes:canopy_roof_stairs",
+    "createevenmorerecipes:shell_bricks_stairs",
+    "createevenmorerecipes:mother_of_pearl_stairs"
   ]
 }

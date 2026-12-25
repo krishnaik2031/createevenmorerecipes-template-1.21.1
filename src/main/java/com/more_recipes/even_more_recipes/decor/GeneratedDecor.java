@@ -25,6 +25,20 @@ public final class GeneratedDecor {
     private static final List<DeferredItem<BlockItem>> ITEMS = new ArrayList<>();
 
     static {
+        add("ocean_sand", Block::new, Blocks.SAND);
+        add("shell_bricks", Block::new, Blocks.ANDESITE);
+        add("mother_of_pearl", Block::new, Blocks.ANDESITE);
+        add("shell_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("shell_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("shell_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("mother_of_pearl_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("mother_of_pearl_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("mother_of_pearl_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("pearl_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
         shaped("fish_skeleton_display", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
             new double[] {1, 0, 4, 15, 2, 12},
             new double[] {3, 2, 7, 4, 6, 9},

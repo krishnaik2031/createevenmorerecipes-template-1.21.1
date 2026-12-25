@@ -18,6 +18,7 @@ The contracts and offers that shipped with Supply Chain are written by tools/sup
 """
 
 CONTRACTS = [
+    {"id": "pearl_merchant", "title": "Pearl Merchant", "level": 3, "items": ["4x pearl", "black_pearl"], "vouchers": 22, "reputation": 9},
     {"id": "coin_collector", "title": "Coin Collector", "level": 1, "items": ["8x old_coin"], "vouchers": 6, "reputation": 3},
     {"id": "silver_collector", "title": "Silver Cabinet", "level": 2, "items": ["4x silver_coin"], "vouchers": 8, "reputation": 4},
     {"id": "natural_history", "title": "Natural History Society", "level": 2, "items": ["ammonite_fossil", "trilobite_fossil", "2x fern_fossil"], "vouchers": 10, "reputation": 5},

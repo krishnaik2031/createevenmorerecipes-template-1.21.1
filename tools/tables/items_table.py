@@ -19,6 +19,12 @@ Example:
 """
 
 ITEMS = [
+    # ---- Sifting Industry chat 9: the sea ----
+    ("scallop_shell", ("plate", (232, 190, 160)), [], {"tip": "Sifted from _Ocean Sand_. Makes _Shell Bricks_."}),
+    ("conch_shell", ("coil", (236, 214, 190)), [], {"tip": "Sifted from _Ocean Sand_. Makes _Mother of Pearl_."}),
+    ("pearl", ("pellets", (236, 232, 240)), [], {"tip": "A lucky find in _Ocean Sand_.",
+     "advancement": ("workshop/pearl", "workshop/sifter", "Pearl of Great Price", "Sift out a Pearl", "goal")}),
+    ("black_pearl", ("pellets", (60, 58, 76)), [], {"tip": "Very rare. Collectors pay well for it."}),
     # ---- Sifting Industry chat 8: soil and life ----
     ("earthworm", ("tube", (188, 116, 112)), [], {"tip": "Sifted from dirt, mud and podzol. Lives in a _Worm Bin_ and makes good bait.",
      "tags": ["createevenmorerecipes:worms", "createevenmorerecipes:fishing_bait/worms"]}),

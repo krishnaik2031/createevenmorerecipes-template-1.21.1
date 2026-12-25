@@ -1,4 +1,55 @@
 {
+ "scallop_shell": {
+  "hash": "bddf72c2e5f2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/scallop_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/scallop_shell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.scallop_shell",
+   "item.createevenmorerecipes.scallop_shell.tooltip.summary"
+  ]
+ },
+ "conch_shell": {
+  "hash": "c5ef6ec0b65a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/conch_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/conch_shell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.conch_shell",
+   "item.createevenmorerecipes.conch_shell.tooltip.summary"
+  ]
+ },
+ "pearl": {
+  "hash": "48a85cb81fe0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/pearl.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pearl.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/workshop/pearl.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.pearl",
+   "item.createevenmorerecipes.pearl.tooltip.summary",
+   "advancements.createevenmorerecipes.workshop.pearl.title",
+   "advancements.createevenmorerecipes.workshop.pearl.description"
+  ]
+ },
+ "black_pearl": {
+  "hash": "2c5e6c1e13ac",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/black_pearl.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/black_pearl.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.black_pearl",
+   "item.createevenmorerecipes.black_pearl.tooltip.summary"
+  ]
+ },
  "earthworm": {
   "hash": "44d7c704b066",
   "files": [

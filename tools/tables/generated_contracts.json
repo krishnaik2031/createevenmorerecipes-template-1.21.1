@@ -1,4 +1,14 @@
 {
+ "pearl_merchant": {
+  "hash": "5210c62a4650",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/pearl_merchant.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.pearl_merchant"
+  ]
+ },
  "coin_collector": {
   "hash": "b7d9e340e6a8",
   "files": [

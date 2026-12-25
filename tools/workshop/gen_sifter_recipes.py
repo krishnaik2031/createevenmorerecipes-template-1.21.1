@@ -322,6 +322,38 @@ organic_group("warped_nylium", {"tag": TAG + "warped_nylium"}, 100, [
     ("minecraft:twisting_vines", 3, 4, 6, 8),
     ("minecraft:shroomlight", 0, 0, 0, 1)])
 
+# Sifting Industry chat 9: snow and ice, ash and sawdust, ocean sand. No metal.
+organic_group("snow", {"item": "minecraft:snow_block"}, 60, [
+    ("minecraft:snowball", (2, 45), (2, 55), (2, 65), (2, 75)),
+    ("minecraft:sweet_berries", 3, 4, 6, 8),
+    ("minecraft:fern", 2, 3, 4, 6),
+    ("minecraft:spruce_sapling", 1, 1.5, 2, 3),
+    ("minecraft:ice", 2, 3, 4, 6)])
+organic_group("ice", {"item": "minecraft:ice"}, 100, [
+    ("minecraft:snowball", 30, 40, 55, 70),
+    ("minecraft:cod", 3, 4, 6, 8),
+    ("minecraft:salmon", 2, 3, 4, 6),
+    ("minecraft:prismarine_shard", 0, 0.5, 1, 1.5),
+    ("minecraft:packed_ice", 2, 3, 4, 6)])
+organic_group("wood_ash", {"item": "%s:wood_ash" % MOD}, 60, [
+    ("minecraft:bone_meal", 15, 22, 30, 40),
+    ("%s:brimstone" % MOD, 2, 3, 5, 7),
+    ("minecraft:charcoal", 4, 6, 8, 11)])
+organic_group("sawdust", {"item": "%s:sawdust" % MOD}, 60, [
+    ("minecraft:stick", 30, 40, 55, 70),
+    ("%s:bark" % MOD, 8, 11, 15, 20),
+    ("minecraft:oak_sapling", 1, 1.5, 2, 3),
+    ("%s:earthworm" % MOD, 2, 3, 4, 6)])
+organic_group("ocean_sand", {"item": "%s:ocean_sand" % MOD}, 100, [
+    ("%s:scallop_shell" % MOD, 8, 11, 15, 20),
+    ("%s:conch_shell" % MOD, 4, 6, 8, 11),
+    ("minecraft:seagrass", 8, 11, 15, 20),
+    ("minecraft:kelp", 6, 8, 11, 15),
+    ("minecraft:sea_pickle", 1, 1.5, 2, 3),
+    ("minecraft:prismarine_shard", 1, 1.5, 2, 3),
+    ("%s:pearl" % MOD, 0, 0.3, 0.8, 1.5),
+    ("%s:black_pearl" % MOD, 0, 0, 0.1, 0.3)])
+
 # Leaves: sticks, the matching sapling and a signature drop.
 LEAF_SAPLING = {"azalea": "minecraft:azalea", "flowering_azalea": "minecraft:flowering_azalea",
                 "mangrove": "minecraft:mangrove_propagule"}

@@ -267,7 +267,7 @@
   ]
  },
  "rotary_screen": {
-  "hash": "dc3f06fbf20f",
+  "hash": "de6962135091",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_drum.png",
@@ -286,6 +286,7 @@
    "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_spoil.json",
    "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_coarse_dirt.json",
    "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_silt.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_slag.json",
    "src/main/resources/data/createevenmorerecipes/advancement/workshop/rotary_screen.json",
    "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_rotary_screen/block.json",
    "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_rotary_screen.json",

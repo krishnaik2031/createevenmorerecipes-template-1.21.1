@@ -15,6 +15,10 @@ public final class GeneratedItems {
     private static final List<DeferredItem<Item>> ITEMS = new ArrayList<>();
 
     static {
+        add("scallop_shell", new Item.Properties());
+        add("conch_shell", new Item.Properties());
+        add("pearl", new Item.Properties());
+        add("black_pearl", new Item.Properties());
         add("earthworm", new Item.Properties());
         add("grub", new Item.Properties());
         add("leaf_mould", new Item.Properties());
