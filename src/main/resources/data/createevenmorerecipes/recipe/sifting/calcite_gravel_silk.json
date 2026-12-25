@@ -10,6 +10,10 @@
   },
   "results": [
     {
+      "id": "createevenmorerecipes:silver_coin",
+      "chance": 0.008
+    },
+    {
       "id": "createevenmorerecipes:gravel_tailings",
       "chance": 0.2
     }

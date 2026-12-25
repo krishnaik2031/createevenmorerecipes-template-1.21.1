@@ -55,6 +55,10 @@
       "chance": 0.1
     },
     {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.008
+    },
+    {
       "id": "minecraft:iron_nugget",
       "chance": 0.1
     },

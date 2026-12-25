@@ -10,6 +10,10 @@
   },
   "results": [
     {
+      "id": "createevenmorerecipes:fern_fossil",
+      "chance": 0.006
+    },
+    {
       "id": "createevenmorerecipes:gravel_tailings",
       "chance": 0.2
     }

@@ -1,6 +1,6 @@
 ---
 name: sifting-industry-plan
-description: "Sifting Industry plan, 2026-12-22: 54 features, 9 build chats of 6 + polish/audit chat 10; specialty meshes, two mesh upkeep chats, gravel supply, screening machines, treasure, soil, new materials; chats 1-4 DONE, next chat 5 Sonnet medium"
+description: "Sifting Industry plan, 2026-12-22: 54 features, 9 build chats of 6 + polish/audit chat 10; specialty meshes, two mesh upkeep chats, gravel supply, screening machines, treasure, soil, new materials; all 10 chats DONE 2026-12-25"
 metadata:
   node_type: memory
   type: project
@@ -23,10 +23,10 @@ Planned 2026-12-22 (`/plan-update More on the sifting industry`). Approved after
 4. DONE 2026-12-22, v1.0.261 **Gravel supply (Sonnet medium, filter machine):** (19) Rock Breaker (stone to filtered gravel); (20) Gravel Bin; (21) tailings byproduct; (22) tailings bricks/concrete/path blocks; (23) River Silt uses (clay, fertiliser, glaze); (24) Settling Tank recovers wash water. As built: the Settling Tank is the existing bronze one (a wet Sifter beside it sends it Silt Water); Ochrum, Veridium, Asurine and Crimsite gravel are not Rock Breaker outputs.
 5. DONE 2026-12-25 **Screening machines (Sonnet medium):** (25) Deck Sifter (3 meshes); (26) Mixed Spoil; (27) Rotary Screen; (28) Shaker Table (belt-fed); (29) Mesh Changer; (30) Yield Monitor. Built: Rotary Screen and Shaker Table are machine-table entries, so (34) and their Supercompressed versions already exist; chat 6 still needs the Deck Sifter twins.
 6. DONE 2026-12-25 **Big screening (Sonnet medium, multiblock):** (31) Grand Screening Plant; (32) its Titanium parts; (33) Compressed Deck Sifter; (34) Compressed Rotary Screen; (35) Supercompressed twins; (36) Vibration Motor upgrade.
-7. **Treasure (Sonnet medium):** (37) fossils + skeleton displays; (38) relics and coins; (39) Appraisal Bench; (40) museum cases; (41) collector trades; (42) treasure maps.
-8. **Soil and life (Sonnet low):** (43) worms and grubs; (44) Worm Bin; (45) bait for the Mechanical Fisher; (46) Soil Grader; (47) graded soils (faster crops); (48) leaf mould.
-9. **New materials (Sonnet low):** (49) snow and ice; (50) ash and sawdust; (51) ocean sand and shells; (52) pearls; (53) shell and pearl decor (gen_decor); (54) Slag Gravel screening (aggregate only).
-10. **Polish + audit (Sonnet low; optional Opus high final review):** Ponder, advancements, JEI pages, performance, Sable run, balance, guide.
+7. DONE 2026-12-25 **Treasure (Sonnet medium):** (37) fossils + skeleton displays; (38) relics and coins; (39) Appraisal Bench; (40) museum cases; (41) collector trades; (42) treasure maps.
+8. DONE 2026-12-25 **Soil and life (Sonnet low):** (43) worms and grubs; (44) Worm Bin; (45) bait for the Mechanical Fisher; (46) Soil Grader; (47) graded soils (faster crops); (48) leaf mould.
+9. DONE 2026-12-25 **New materials (Sonnet low):** (49) snow and ice; (50) ash and sawdust; (51) ocean sand and shells; (52) pearls; (53) shell and pearl decor (gen_decor); (54) Slag Gravel screening (aggregate only).
+10. DONE 2026-12-25 **Polish + audit (Sonnet low; optional Opus high final review):** Ponder, advancements, JEI pages, performance, Sable run, balance, guide.
 
 ## Extras to fold in per chat
 - Each chat does its own lang, JEI and advancements. Bronze-and-up machines take a Thermal Mechanism; gated/ metal tags; screening is Bronze up, hand sieve pre-Bronze.
