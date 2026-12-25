@@ -1,5 +1,8 @@
 package com.more_recipes.even_more_recipes.workshop.generator;
 
+import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.BiomeTags;
 import com.more_recipes.even_more_recipes.industry.exchanger.HeatDemander;
 import com.more_recipes.even_more_recipes.util.InsertOnlyItemHandler;
 import com.more_recipes.even_more_recipes.util.OneTankFluidHandler;
@@ -187,6 +190,8 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
             FluidState water = level.getFluidState(worldPosition.below());
             return water.is(Fluids.FLOWING_WATER) ? spec.rpm() : water.is(Fluids.WATER) ? spec.rpm() / 2 : 0;
         }
+        if (spec.source() == GeneratorSpec.Source.SUBMERGED)
+            return readSubmerged();
         if (spec.source() == GeneratorSpec.Source.WIND) {
             BlockPos above = worldPosition.above();
             boolean rain = level.isRaining() && level.getBiome(above).value().hasPrecipitation();
@@ -200,6 +205,24 @@ public class GeneratorBlockEntity extends GeneratingKineticBlockEntity implement
     }
 
     /** Takes the next unit of fuel and returns the ticks it lasts, 0 without fuel. */
+    /** Water above, below, in front and on both sides (4 of those 5; the back has the shaft). */
+    private int readSubmerged() {
+        Direction front = getBlockState().getValue(GeneratorBlock.HORIZONTAL_FACING);
+        int wet = 0;
+        boolean current = false;
+        for (Direction side : new Direction[] {Direction.UP, Direction.DOWN, front, front.getClockWise(), front.getCounterClockWise()}) {
+            FluidState water = level.getFluidState(worldPosition.relative(side));
+            if (water.is(FluidTags.WATER)) {
+                wet++;
+                current |= !water.isSource();
+            }
+        }
+        if (wet < 4)
+            return 0;
+        var biome = level.getBiome(BlockPos.containing(SableCompat.toGlobal(level, worldPosition, worldPosition.getCenter())));
+        return current || biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) ? spec.rpm() : spec.rpm() / 2;
+    }
+
     private int takeUnit() {
         ItemStack stack = fuel.getStackInSlot(0);
         int ticks = spec.itemTicks(stack) / factor;

@@ -1704,6 +1704,84 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/louvred_vent.json"
     ]
   },
+  "pressure_hull": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/pressure_hull.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/pressure_hull.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pressure_hull.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pressure_hull.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/pressure_hull.json"
+    ]
+  },
+  "pressure_hull_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/pressure_hull_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pressure_hull_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pressure_hull_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/pressure_hull_slab.json"
+    ]
+  },
+  "pressure_hull_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/pressure_hull_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pressure_hull_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pressure_hull_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/pressure_hull_stairs.json"
+    ]
+  },
+  "pressure_hull_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_hull_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/pressure_hull_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pressure_hull_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pressure_hull_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/pressure_hull_wall.json"
+    ]
+  },
+  "pressure_porthole": {
+    "shape": "porthole",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/pressure_porthole.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/pressure_porthole_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pressure_porthole.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/pressure_porthole.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pressure_porthole.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pressure_porthole.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/pressure_porthole.json"
+    ]
+  },
+  "hull_drainpipe": {
+    "shape": "drainpipe",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hull_drainpipe.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hull_drainpipe_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hull_drainpipe.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hull_drainpipe.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hull_drainpipe.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hull_drainpipe.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hull_drainpipe.json"
+    ]
+  },
   "terracotta_kitchen_tile": {
     "shape": "cube",
     "tool": "pickaxe",

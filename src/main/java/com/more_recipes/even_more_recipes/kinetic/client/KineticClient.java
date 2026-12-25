@@ -126,6 +126,7 @@ public final class KineticClient {
         event.registerBlockEntityRenderer(KineticTier.COMPRESSED_FLYWHEEL_ACCUMULATOR_BE.get(),
             c -> new AxisPartialRenderer<>(c, COMPRESSED_ACCUMULATOR_WHEEL));
         event.registerBlockEntityRenderer(KineticTier.CLOCKWORK_SPRING_BE.get(), c -> new AxisPartialRenderer<>(c, SPRING_DRUM));
+        event.registerBlockEntityRenderer(KineticTier.PUMPED_STORAGE_BE.get(), c -> new AxisPartialRenderer<>(c, ACCUMULATOR_WHEEL));
         event.registerBlockEntityRenderer(KineticTier.LUBRICATOR_BE.get(), ShaftRenderer::new);
         event.registerBlockEntityRenderer(KineticTier.KINETIC_MONITOR_BE.get(), ShaftRenderer::new);
         KineticHeatClient.registerRenderers(event);
@@ -222,6 +223,7 @@ public final class KineticClient {
         storageVisual(KineticTier.FLYWHEEL_ACCUMULATOR_BE.get(), ACCUMULATOR_WHEEL);
         storageVisual(KineticTier.COMPRESSED_FLYWHEEL_ACCUMULATOR_BE.get(), COMPRESSED_ACCUMULATOR_WHEEL);
         storageVisual(KineticTier.CLOCKWORK_SPRING_BE.get(), SPRING_DRUM);
+        storageVisual(KineticTier.PUMPED_STORAGE_BE.get(), ACCUMULATOR_WHEEL);
         // Lubricator and Kinetic Monitor: Create's shaft through an encased-shaft casing.
         for (var type : java.util.List.of(KineticTier.LUBRICATOR_BE, KineticTier.KINETIC_MONITOR_BE))
             SimpleBlockEntityVisualizer.builder(type.get())

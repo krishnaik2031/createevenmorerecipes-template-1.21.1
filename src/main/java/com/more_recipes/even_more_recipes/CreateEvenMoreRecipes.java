@@ -811,6 +811,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.postal.Postal.register(modEventBus); // Vanilla+ Logistics (Postal)
         com.more_recipes.even_more_recipes.awayfactory.AwayFactory.init(); // Away Factory
         com.more_recipes.even_more_recipes.water.Water5.init(); // Fluid Expansion V chat 1
+        com.more_recipes.even_more_recipes.water.WaterPower5.init(); // Fluid Expansion V chat 3
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         com.more_recipes.even_more_recipes.measuring.Measuring.register(modEventBus);
@@ -905,6 +906,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.redstone.RedstoneSynthesis.commonSetup();
             com.more_recipes.even_more_recipes.fluids.FluidExpansion.commonSetup();
             com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.commonSetup();
+            com.more_recipes.even_more_recipes.water.WaterPower5.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorks.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorksB.commonSetup();
             com.more_recipes.even_more_recipes.ironworks.IronWorksC.commonSetup();
@@ -1054,6 +1056,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.ender.Ender.registerCapabilities(event); // Q9 Ender
         com.more_recipes.even_more_recipes.fluids.FluidExpansion.registerCapabilities(event);
         com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.water.WaterPower5.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorks.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorksB.registerCapabilities(event);
         com.more_recipes.even_more_recipes.ironworks.IronWorksC.registerCapabilities(event);
@@ -1117,6 +1120,7 @@ public class CreateEvenMoreRecipes {
             Blazesteel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.cryosteel.Cryosteel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.water.WaterPower5.tabItems().forEach(out);
             Canisters.all().forEach(out);
             OreProcessing.tabItems().forEach(out);
             Refinery.tabItems().forEach(out);

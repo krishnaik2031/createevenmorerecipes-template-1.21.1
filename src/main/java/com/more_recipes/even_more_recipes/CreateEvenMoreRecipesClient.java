@@ -91,6 +91,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.supply.client.SupplyClient.register(modEventBus);
         // Logistics Node: its screen and its model drawn on chain conveyor links
         LogisticsNodeClient.register(modEventBus);
+        com.more_recipes.even_more_recipes.water.client.WaterPower5Client.init(modEventBus); // Fluid Expansion V chat 3
         com.more_recipes.even_more_recipes.culinary.client.PantryClient.init(modEventBus); // Culinary: Pantry Cabinet screen, Display Case renderer
         com.more_recipes.even_more_recipes.culinary.client.ParlourClient.init(modEventBus); // Dessert Expansion: parlour and shop
         com.more_recipes.even_more_recipes.culinary.client.CulinaryStationClient.init(); // Culinary III: turning spit and skewers

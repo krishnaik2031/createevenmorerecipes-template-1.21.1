@@ -19,7 +19,7 @@ public record GeneratorSpec(int rpm, double capacity, List<ItemFuel> items, int 
                             Source source, @Nullable FluidFuel exhaust, @Nullable Ash ash) {
 
     /** What turns it without fuel. */
-    public enum Source { NONE, HEAT, WIND, WATER }
+    public enum Source { NONE, HEAT, WIND, WATER, SUBMERGED }
 
     /** An item left over in {@code chance} of the item units it burns. */
     public record Ash(String item, float chance) {}
@@ -71,6 +71,11 @@ public record GeneratorSpec(int rpm, double capacity, List<ItemFuel> items, int 
     /** Turns with the water below: flowing water full speed, still water half. */
     public GeneratorSpec runsOnWater() {
         return from(Source.WATER);
+    }
+
+    /** Turns only under water: full speed in flowing water, oceans and rivers, else half. */
+    public GeneratorSpec runsSubmerged() {
+        return from(Source.SUBMERGED);
     }
 
     private GeneratorSpec from(Source source) {

@@ -287,4 +287,5 @@ Every file listed here is written by a script: never hand-edit it. Edit the scri
 - `tools/culinary/gen_culinary_stations.py`: the Rotisserie spit and Skewer Grill skewer partial models and their textures (Culinary III chat 1); run it alone.
 - Sifting Industry treasure extras: `python3 tools/sifting/gen_treasure_extras.py` writes the Treasure Map art, model, recipe, `loot_table/treasure/map_cache`, `tags/item/museum_pieces`, two advancements and lang.
 - Sifting Industry soil: `python3 tools/sifting/gen_soil.py` writes the `worm_bin` / `graded_loam` / `black_earth` models, blockstates, textures, loot, tags, the Worm Bin recipe, two advancements and lang.
+- `tools/fluids5/gen_fountains.py` (Drinking Fountain, Water Cooler) and `tools/fluids5/gen_power.py` (Salinity Power Unit, Chain Pump, Pumped Storage; run after `tables/gen_generators.py` and before `tables/gen_twins.py`): models, textures, recipes, loot, tags, lang, advancements.
 - `tools/industry5/gen_industry5.py`: Line Shaft, Drop Pulley, Warning Beacons (models, blockstates, loot, recipes, lang, advancement) and the riveted textures used by `gen_decor.py`; run it before `gen_decor.py`.

@@ -326,6 +326,16 @@
         ]
       }
     },
+    "supercompressed_chain_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_chain_pump"
+          }
+        ]
+      }
+    },
     "supercompressed_charge_infuser": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2320,6 +2330,7 @@
       "supercompressed_catalytic_reformer",
       "supercompressed_centrifuge",
       "supercompressed_chaff_cutter",
+      "supercompressed_chain_pump",
       "supercompressed_charge_infuser",
       "supercompressed_chemical_reactor",
       "supercompressed_chocolate_fountain",

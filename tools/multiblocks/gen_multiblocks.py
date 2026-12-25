@@ -766,6 +766,13 @@ def gen_processing_recipes():
               items=[{"item": f"{MOD}:membrane"}] * 4,
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:seawater", "amount": 4000}],
               fluid_out=[{"id": "minecraft:water", "amount": 2400}, {"id": f"{MOD}:brine", "amount": 1600}], time=300)
+    gm_recipe("desalination_plant", "osmosis_brackish",
+              items=[{"item": f"{MOD}:membrane"}] * 4,
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:brackish_water", "amount": 4000}],
+              fluid_out=[{"id": "minecraft:water", "amount": 3200}, {"id": f"{MOD}:brine", "amount": 800}], time=300)
+    gm_recipe("desalination_plant", "crystallize_brine",
+              fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:brine", "amount": 2000}],
+              results=[{"id": f"{MOD}:salt", "count": 12}, {"id": f"{MOD}:halite_crystal", "count": 1}], time=400, heat="heated")
     gm_recipe("desalination_plant", "flash_seawater",
               fluid_in=[{"type": "fluid_stack", "fluid": f"{MOD}:seawater", "amount": 4000}],
               results=[{"id": f"{MOD}:salt", "count": 4}],

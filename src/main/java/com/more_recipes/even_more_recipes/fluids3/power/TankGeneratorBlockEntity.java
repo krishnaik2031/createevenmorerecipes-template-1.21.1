@@ -100,6 +100,11 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         return 1f;
     }
 
+    /** True: the boost tank is a second ingredient, without {@link #boostUse} of it the generator stops. */
+    protected boolean needsBoost() {
+        return false;
+    }
+
     protected int boostUse() {
         return 0;
     }
@@ -210,6 +215,8 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         int intake = draw == null ? 0 : draw.intake * scale;
         if (draw == null || input.getFluidAmount() < intake)
             return Status.IDLE;
+        if (needsBoost() && boost.getFluidAmount() < boostUse() * scale)
+            return Status.IDLE;
         FluidStack back = new FluidStack(draw.returned, draw.returnedAmount * scale);
         if (output.fill(back, IFluidHandler.FluidAction.SIMULATE) < back.getAmount())
             return Status.OUTPUT_FULL;
@@ -217,7 +224,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         output.fill(back, IFluidHandler.FluidAction.EXECUTE);
         if (boost != null && boostUse() > 0 && boost.getFluidAmount() >= boostUse() * scale) {
             boost.drain(boostUse() * scale, IFluidHandler.FluidAction.EXECUTE);
-            boosted = true;
+            boosted = !needsBoost();
         }
         running = true;
         factor = draw.factor;
