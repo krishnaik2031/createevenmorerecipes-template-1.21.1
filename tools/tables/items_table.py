@@ -19,6 +19,9 @@ Example:
 """
 
 ITEMS = [
+    # ---- Oil Expansion chat 10 ----
+    ("spent_catalyst", ("powder", (74, 70, 66)), [],
+     {"tip": "Coked catalyst fines out of the Catalytic Cracker. Burn them clean in a Catalyst Regenerator."}),
     ("factory_time_upgrade", ("board", (176, 141, 66), (90, 170, 220)),
      ("shaped", [" P ", "BCB", " P "], {"P": "create:precision_mechanism", "B": "#c:plates/brass", "C": "minecraft:clock"}, 1),
      {"name": "Factory Time Upgrade", "tip": "Right-click a Factory Ledger: trips may last _1 hour_ longer. Two at most, never over 8 hours.", "stack": 16,
