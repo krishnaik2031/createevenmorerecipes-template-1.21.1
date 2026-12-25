@@ -14,9 +14,9 @@ import net.neoforged.neoforge.fluids.FluidStack;
 /** A jetpack worn as a chestplate. Numbers in {@link Tier} are copied into the lang text and JEI. */
 public class JetpackItem extends ArmorItem implements FlightTank.Holder {
 
-    public enum Tier {
-        STANDARD("jetpack", 2000, 0.13, 0.4, 0.02, 0.6, false),
-        TITANIUM("titanium_jetpack", 6000, 0.16, 0.6, 0.035, 1.0, true);
+    public static final class Tier {
+        public static final Tier STANDARD = new Tier("jetpack", 2000, 0.13, 0.4, 0.02, 0.6, false);
+        public static final Tier TITANIUM = new Tier("titanium_jetpack", 6000, 0.16, 0.6, 0.035, 1.0, true);
 
         public final String id;
         public final int capacity;
@@ -27,7 +27,7 @@ public class JetpackItem extends ArmorItem implements FlightTank.Holder {
         public final double maxSpeed;
         public final boolean hovers;
 
-        Tier(String id, int capacity, double lift, double maxClimb, double push, double maxSpeed, boolean hovers) {
+        public Tier(String id, int capacity, double lift, double maxClimb, double push, double maxSpeed, boolean hovers) {
             this.id = id;
             this.capacity = capacity;
             this.lift = lift;

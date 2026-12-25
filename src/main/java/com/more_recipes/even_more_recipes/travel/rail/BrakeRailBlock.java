@@ -15,8 +15,15 @@ public class BrakeRailBlock extends StraightRailBlock {
     public static final MapCodec<BrakeRailBlock> CODEC = simpleCodec(BrakeRailBlock::new);
     public static final double CRAWL = 0.15;
 
+    private final double crawl;
+
     public BrakeRailBlock(Properties properties) {
+        this(properties, CRAWL);
+    }
+
+    public BrakeRailBlock(Properties properties, double crawl) {
         super(properties);
+        this.crawl = crawl;
     }
 
     @Override
@@ -30,7 +37,7 @@ public class BrakeRailBlock extends StraightRailBlock {
             return;
         Vec3 motion = cart.getDeltaMovement();
         double speed = motion.horizontalDistance();
-        if (speed > CRAWL)
-            cart.setDeltaMovement(motion.x * CRAWL / speed, motion.y, motion.z * CRAWL / speed);
+        if (speed > crawl)
+            cart.setDeltaMovement(motion.x * crawl / speed, motion.y, motion.z * crawl / speed);
     }
 }

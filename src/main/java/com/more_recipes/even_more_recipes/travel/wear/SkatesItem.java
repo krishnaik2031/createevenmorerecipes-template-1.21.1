@@ -7,15 +7,15 @@ import net.minecraft.world.item.ArmorMaterials;
 public class SkatesItem extends ArmorItem {
 
     /** Speed bonuses (share of walking speed) and extra step height in blocks. */
-    public enum Tier {
-        ROLLER(0.6, 0.1, 0.0),
-        STEEL(0.9, 0.2, 0.5);
+    public static final class Tier {
+        public static final Tier ROLLER = new Tier(0.6, 0.1, 0.0);
+        public static final Tier STEEL = new Tier(0.9, 0.2, 0.5);
 
         final double roadBonus;
         final double groundBonus;
         final double step;
 
-        Tier(double roadBonus, double groundBonus, double step) {
+        public Tier(double roadBonus, double groundBonus, double step) {
             this.roadBonus = roadBonus;
             this.groundBonus = groundBonus;
             this.step = step;
@@ -24,7 +24,7 @@ public class SkatesItem extends ArmorItem {
 
     final Tier tier;
 
-    SkatesItem(Tier tier, Properties properties) {
+    public SkatesItem(Tier tier, Properties properties) {
         super(ArmorMaterials.IRON, Type.BOOTS, properties);
         this.tier = tier;
     }
