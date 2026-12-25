@@ -128,6 +128,8 @@ public final class GeneratedMachineScenes {
         "compressed_rice_cooker",
         "braising_pot",
         "compressed_braising_pot",
+        "riveting_press",
+        "compressed_riveting_press",
         "fluid_stock_link",
         "compressed_fluid_stock_link",
         "tank_farm_board",
@@ -286,6 +288,8 @@ public final class GeneratedMachineScenes {
         "reinforced_hose",
         "quick_hose",
         "dosing_valve",
+        "line_shaft",
+        "drop_pulley",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -413,6 +417,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("rice_cooker", GeneratedMachineScenes::riceCooker, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("braising_pot"), id("compressed_braising_pot"))
             .addStoryBoard("braising_pot", GeneratedMachineScenes::braisingPot, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("riveting_press"), id("compressed_riveting_press"))
+            .addStoryBoard("riveting_press", GeneratedMachineScenes::rivetingPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("fluid_stock_link"), id("compressed_fluid_stock_link"), id("tank_farm_board"))
             .addStoryBoard("supply_fluid_stock", GeneratedMachineScenes::supplyFluidStock, tag);
         helper.forComponents(id("dispensing_tap"), id("compressed_dispensing_tap"), id("fluid_marker"))
@@ -527,6 +533,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("hose_couplings", GeneratedMachineScenes::hoseCouplings, tag);
         helper.forComponents(id("dosing_valve"))
             .addStoryBoard("dosing_a_recipe", GeneratedMachineScenes::dosingARecipe, tag);
+        helper.forComponents(id("line_shaft"), id("drop_pulley"))
+            .addStoryBoard("line_shaft_drop", GeneratedMachineScenes::lineShaftDrop, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -4310,6 +4318,68 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void rivetingPress(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("riveting_press", "Press Riveting with the Riveting Press");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(130)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Riveting Press: Sets rivets and dishes plate: rivets, boiler shells, dished ends and whole drums. It is powered by a shaft from below.");
+        scene.idle(140);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:steel_rod", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:steel_rod", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:steel_rivets", 4));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:steel_rivets", 4));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_riveting_press").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(89)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Riveting Press works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(99);
+        scene.markAsFinished();
+    }
+
     public static void supplyFluidStock(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("supply_fluid_stock", "Fluids as network stock");
@@ -6169,6 +6239,41 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Pulse two valves together to mix fluids in an exact ratio.");
         scene.idle(76);
+        scene.markAsFinished();
+    }
+
+    public static void lineShaftDrop(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("line_shaft_drop", "Dropping power from a line shaft");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 4, 2, 4, 4, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(0, 4, 2, 4, 4, 2), 32);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 4, 2)))
+            .text("A Line Shaft carries rotation overhead.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 32);
+        scene.overlay().showText(95)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A Drop Pulley 2 to 6 blocks straight below one on the line belts itself to it and turns alike.");
+        scene.idle(105);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 4, 2)))
+            .text("Keep the space between open, or the belt comes off.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

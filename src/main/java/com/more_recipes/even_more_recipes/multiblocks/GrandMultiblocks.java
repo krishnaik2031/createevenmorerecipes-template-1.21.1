@@ -112,6 +112,7 @@ public final class GrandMultiblocks {
         "petroleum_complex_casing",
         "screening_plant_casing",
         "alloy_works_casing",
+        "boiler_shop_casing",
         // </table>
     };
 

@@ -88,6 +88,9 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers BRAISING_POT =
         MachineKit.machine("braising_pot", "braising", MachineLayout.items(5, 1).withInputTank(2000).withHeat(), 4, MapColor.METAL);
 
+    public static final MachineKit.Tiers RIVETING_PRESS =
+        MachineKit.machine("riveting_press", "press_riveting", MachineLayout.items(3, 1), 8, MapColor.METAL);
+
     public static final RowKit.Rows ALLIGATOR_SHEAR_ROWS = RowKit.rows(ALLIGATOR_SHEAR, MapColor.METAL);
 
     public static final RowKit.Rows PRESS_BRAKE_ROWS = RowKit.rows(PRESS_BRAKE, MapColor.METAL);

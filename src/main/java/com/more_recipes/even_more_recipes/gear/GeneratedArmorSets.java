@@ -11,6 +11,13 @@ public final class GeneratedArmorSets {
         ArmorSetKit.set("armour_steel", ArmorSetSpec.of(3, 8, 6, 3, 34, "#createevenmorerecipes:gated/plates/armour_steel").tough(2.5f, 0.1f)
             .resists("#minecraft:is_explosion", 0.6f)
             .resists("#minecraft:is_projectile", 0.3f));
+        ArmorSetKit.set("welder", ArmorSetSpec.of(2, 6, 5, 2, 26, "#createevenmorerecipes:gated/plates/steel").tough(1.0f, 0f)
+            .resists("#minecraft:is_fire", 0.6f)
+            .blocks("minecraft:blindness")
+            .blocks("minecraft:darkness"));
+        ArmorSetKit.set("rigger", ArmorSetSpec.of(2, 5, 4, 3, 24, "#createevenmorerecipes:gated/plates/steel").tough(0f, 0.15f)
+            .resists("#minecraft:is_fall", 0.8f)
+                .does(GearAction.effect("minecraft:jump_boost", 15, 0)));
         // </table>
     }
 }
