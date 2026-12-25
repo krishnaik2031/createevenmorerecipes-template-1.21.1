@@ -1148,5 +1148,60 @@
    "block.createevenmorerecipes.supercompressed_drop_press.tooltip.summary",
    "createevenmorerecipes.info.supercompressed.supercompressed_drop_press"
   ]
+ },
+ "hose_crimper": {
+  "hash": "69cf8a79851a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/hose_crimper_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/hose_crimper_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/hose_crimper/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/hose_crimper.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/hose_crimper.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hose_crimper.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_hose_crimper_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_hose_crimper_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_hose_crimper/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_hose_crimper.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_hose_crimper.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_hose_crimper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/hose_crimper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_hose_crimper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/hose_crimping/machines/braided_hose.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/hose_crimping/machines/reinforced_hose.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/hose_crimping/machines/quick_hose.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/hose_crimper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_hose_crimper/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_hose_crimper.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_hose_crimper.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_hose_crimper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_hose_crimper.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_hose_crimper_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_hose_crimper_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:hose_crimper"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_hose_crimper"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_hose_crimper"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.hose_crimper",
+   "block.createevenmorerecipes.compressed_hose_crimper",
+   "createevenmorerecipes.recipe.hose_crimping",
+   "createevenmorerecipes.info.machine.hose_crimper",
+   "advancements.createevenmorerecipes.fluid5.hose_crimper.title",
+   "advancements.createevenmorerecipes.fluid5.hose_crimper.description",
+   "block.createevenmorerecipes.supercompressed_hose_crimper",
+   "block.createevenmorerecipes.supercompressed_hose_crimper.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_hose_crimper"
+  ]
  }
 }
