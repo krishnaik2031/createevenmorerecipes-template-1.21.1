@@ -29,7 +29,7 @@ Planned 2026-12-22. An expansion of Create's logistics that ties in Overhead Tro
 7. **DONE 2026-12-25. Advanced and multiplayer contracts (Sonnet medium):** (31) Player Order Board with held payment; (32) sealed-crate courier runs (distance through `SableCompat`); (33) rush orders; (34) standing contracts filled from the network; (35) industrial and bulk fluid contracts; (36) company ledger and leaderboard.
 8. **DONE 2026-12-25. Transport links (Sonnet medium):** (37) Trolley Delivery Dock; (38) trolley tracking checkpoints; (39) Tanker Trolley fluid deliveries; (40) train freight contracts; (41) Intermodal Terminal multiblock; (42) trolley-fed supply hatches. Check `plan_section.py trolley-automation` first and build on what is merged.
 9. **DONE 2026-12-25. Tiers and decor (Sonnet low):** (43) Compressed Fluid Stock Link; (44) Compressed Dispensing Tap; (45) Compressed Supply and Dispatch Hatches; (46) Compressed Delivery Dock; (47) Steel and Titanium Freight Office upgrades; (48) logistics decor and voucher cosmetics.
-10. **Polish + audit (Sonnet low):** Ponder, JEI pages, advancements, guide, Sable run, performance check.
+10. **DONE 2026-12-25. Polish + audit (Sonnet low):** Ponder, JEI pages, advancements, guide, Sable run, performance check.
 
 ## Extras to fold in per chat
 - Recipes, JEI info, lang, guide notes, goggles, comparator output; a Display Source wherever there is a reading; Ponder waits for chat 10.
