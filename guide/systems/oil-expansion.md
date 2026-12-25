@@ -150,3 +150,18 @@ Pellets and sheets to packaging, film and thermoformed goods, and back to pellet
 - **Recycling:** 8 bottles (2 pellets) give 1 Regrind, 4 Regrind give 1 Polyethylene Pellets, so it always loses.
 - No Supercompressed twins yet (polish chat). Assets, recipes, lang, advancements: `tools/fluids/gen_plastics.py`.
   No Ponder.
+
+## Chat 9: fuel and power (`fluids/power/`)
+
+Filling, piping, selling and burning fuel. Assets: `tools/fluids/gen_power.py`.
+
+- **Drum Filling Line** (`KineticDevice`, 4 SU/RPM): 8000 mB tank, any fluid; fills one Jerrycan, Steel Drum or bucket
+  full per cycle (20 ticks at 32 RPM). A Steel Drum item is written through `Canisters.FLUID_CONTENT`.
+- **Trunk Station + Trunk Pipe** (`links_table.py`): buried fluid link, 500 mB/t, 192 blocks, both ends loaded.
+- **Filling Station** (`SmartDevice`, 8000 mB of Jerrycan fuels): the owner (placer) names a price by using an item on
+  it; others pay that item count per started 1000 mB from their inventory into the till (4 slots).
+- **Heavy Marine Diesel** (`fluids_table.py`): heated mixing of 750 mB Bunker Fuel + 250 mB Diesel; 56 burn per mB.
+- **Engine Sump** (`SmartDevice`) beside a Combustion Engine: Motor Oil in, Spent Oil out (half), 1 mB a second (8x for a
+  Compressed engine), fuel lasts a third longer.
+- **Turbocharger** (the Pyro block) also boosts a Combustion Engine that has an oiled sump: 1.5x capacity, the engine
+  burns fuel twice as fast (of the oiled rate) and uses twice the oil.

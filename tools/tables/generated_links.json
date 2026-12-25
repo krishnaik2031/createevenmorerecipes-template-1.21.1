@@ -1,0 +1,37 @@
+{
+ "trunk_station": {
+  "hash": "49a9550b053d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/trunk_station_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/links/trunk_station_drum.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/trunk_station.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/trunk_station.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/links/trunk_pipe.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/trunk_pipe.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/trunk_station/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/trunk_station.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/trunk_station.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/links/trunk_pipe.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:trunk_station"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.trunk_station",
+   "item.createevenmorerecipes.trunk_pipe",
+   "block.createevenmorerecipes.trunk_station.tooltip.summary",
+   "block.createevenmorerecipes.trunk_station.tooltip.condition1",
+   "block.createevenmorerecipes.trunk_station.tooltip.behaviour1",
+   "block.createevenmorerecipes.trunk_station.tooltip.condition2",
+   "block.createevenmorerecipes.trunk_station.tooltip.behaviour2",
+   "item.createevenmorerecipes.trunk_pipe.tooltip.summary",
+   "item.createevenmorerecipes.trunk_pipe.tooltip.condition1",
+   "item.createevenmorerecipes.trunk_pipe.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.trunk_station",
+   "createevenmorerecipes.info.item.trunk_pipe"
+  ]
+ }
+}

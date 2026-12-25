@@ -199,6 +199,8 @@
     "createevenmorerecipes:deasphalted_oil",
     "createevenmorerecipes:flowing_deasphalted_oil",
     "createevenmorerecipes:blown_bitumen",
-    "createevenmorerecipes:flowing_blown_bitumen"
+    "createevenmorerecipes:flowing_blown_bitumen",
+    "createevenmorerecipes:flowing_heavy_marine_diesel",
+    "createevenmorerecipes:heavy_marine_diesel"
   ]
 }
