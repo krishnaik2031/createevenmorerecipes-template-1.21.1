@@ -28,6 +28,9 @@ ITEMS = [
     ("halite_crystal", ("crystal", (222, 228, 236)), [], {"name": "Halite Crystal", "tip": "Grown in a _Salt Crystallizer_. For decoration."}),
     ("rose_salt_crystal", ("crystal", (232, 146, 138)), [], {"name": "Rose Salt Crystal", "tip": "Grown from Nether Brine in a _Salt Crystallizer_."}),
     ("epsom_salt", ("powder", (236, 236, 230)), [], {"name": "Epsom Salt", "tip": "Crystallized from Deep Brine. For decoration."}),
+    # ---- Oil Expansion chat 10 ----
+    ("spent_catalyst", ("powder", (74, 70, 66)), [],
+     {"tip": "Coked catalyst fines out of the Catalytic Cracker. Burn them clean in a Catalyst Regenerator."}),
     # ---- Sifting Industry chat 6: big screening ----
     ("titanium_screen_panel", ("plate", (188, 190, 200)),
      ("shaped", ["RWR", "WWW", "RWR"], {"R": "#createevenmorerecipes:gated/rods/titanium", "W": "steel_wire"}, 2),

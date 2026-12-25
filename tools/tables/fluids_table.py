@@ -23,6 +23,9 @@ FLUIDS = [
     ("flocculant", "WATERY", "C9C08A", "", {
         "made": "Mixing Alum into water.", "used": "The Flocculator, to clear silt water, greywater, sewage and brackish water.",
         "recipes": [("mixing", "flocculant", ["alum", ("minecraft:water", 250)], ("flocculant", 250))]}),
+    ("blended_crude", "OILY", "3A2410", "F,V4", {
+        "made": "Mixing matched crudes in a Crude Assay Lab.",
+        "used": "Feeds the Petroleum Complex or a Distillation Column, which get more out of it than out of plain crude."}),
     ("heavy_marine_diesel", "OILY", "1E2A18", "F,V3", {
         "made": "Mixing 750 mB Bunker Fuel with 250 mB Diesel, heated.",
         "used": "The richest fuel of the Combustion Engine, also carried in a Jerrycan and sold at a Filling Station.",

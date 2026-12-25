@@ -73,6 +73,18 @@
    "item.createevenmorerecipes.epsom_salt.tooltip.summary"
   ]
  },
+ "spent_catalyst": {
+  "hash": "e7d75ff20532",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/spent_catalyst.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/spent_catalyst.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.spent_catalyst",
+   "item.createevenmorerecipes.spent_catalyst.tooltip.summary"
+  ]
+ },
  "titanium_screen_panel": {
   "hash": "f9495fa9f9be",
   "files": [
