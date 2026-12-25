@@ -16,6 +16,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
+import net.neoforged.neoforge.capabilities.BlockCapability;
+import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
  * What a Logistics Extension bolts onto (guide: {@code guide/systems/logistics-extensions.md}). Chat 1 builds the vault
@@ -31,7 +34,11 @@ public enum LogExtKind {
     /** A Factory Gauge (and the Advanced / Parallel gauges). */
     GAUGE,
     /** Any of the three (the Extension Readout Gauge). */
-    ANY;
+    ANY,
+    /** Hosts of the plates of {@code attachkit}: anything that holds items, fluid, or any Workshop machine. */
+    INVENTORY,
+    TANK,
+    MACHINE;
 
     /** Lang segment: {@code vault}, {@code link}, {@code gauge}. */
     public String key() {
@@ -45,6 +52,7 @@ public enum LogExtKind {
             case LINK -> state.getBlock() instanceof PackagerLinkBlock;
             case GAUGE -> state.getBlock() instanceof FactoryPanelBlock;
             case ANY -> VAULT.isHostBlock(state) || LINK.isHostBlock(state) || GAUGE.isHostBlock(state);
+            case INVENTORY, TANK, MACHINE -> state.hasBlockEntity();
         };
     }
 
@@ -54,6 +62,9 @@ public enum LogExtKind {
             case LINK -> be instanceof PackagerLinkBlockEntity;
             case GAUGE -> be instanceof FactoryPanelBlockEntity;
             case ANY -> VAULT.isHost(be) || LINK.isHost(be) || GAUGE.isHost(be);
+            case INVENTORY -> holds(be, Capabilities.ItemHandler.BLOCK);
+            case TANK -> holds(be, Capabilities.FluidHandler.BLOCK);
+            case MACHINE -> be instanceof WorkshopMachineBlockEntity<?>;
         };
     }
 
@@ -79,7 +90,14 @@ public enum LogExtKind {
     /** Placement helper: is there a host on the {@code towards} side of {@code pos}? */
     public boolean hasHost(LevelReader level, BlockPos pos, Direction towards) {
         BlockPos hostPos = pos.relative(towards);
+        if (this == INVENTORY || this == TANK || this == MACHINE)
+            return hostAt(level, pos, towards) != null;
         return level.hasChunkAt(hostPos) && isHostBlock(level.getBlockState(hostPos))
             && acceptsFace(level, hostPos, level.getBlockState(hostPos), towards.getOpposite());
+    }
+
+    private static boolean holds(@Nullable BlockEntity be, BlockCapability<?, Direction> capability) {
+        return be != null && be.getLevel() != null && !(be instanceof LogExtBlockEntity)
+            && be.getLevel().getCapability(capability, be.getBlockPos(), null) != null;
     }
 }

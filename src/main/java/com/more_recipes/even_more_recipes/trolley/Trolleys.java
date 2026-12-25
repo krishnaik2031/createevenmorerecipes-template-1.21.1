@@ -738,9 +738,16 @@ public final class Trolleys {
 
     /** Every trolley kind (the client tints them with the trolley's paint). */
     public static List<DeferredItem<? extends TrolleyItem>> trolleyItems() {
-        return List.of(TROLLEY, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
+        return plusKit(List.of(TROLLEY, EXPRESS_TROLLEY, CRATE_TROLLEY, COMPRESSED_TROLLEY, CRYOSTEEL_TROLLEY, HYPER_TROLLEY,
             TANKER_TROLLEY, COMPRESSED_TANKER_TROLLEY, INSULATED_TANKER_TROLLEY, FREIGHT_TROLLEY, HOPPER_TROLLEY,
-            TRACTOR_TROLLEY);
+            TRACTOR_TROLLEY));
+    }
+
+    /** The mod's own trolleys and those of tools/tables/trolleys_table.py. */
+    private static List<DeferredItem<? extends TrolleyItem>> plusKit(List<DeferredItem<? extends TrolleyItem>> own) {
+        List<DeferredItem<? extends TrolleyItem>> all = new java.util.ArrayList<>(own);
+        all.addAll(com.more_recipes.even_more_recipes.trolley.kit.TrolleyKit.trolleys());
+        return all;
     }
 
     /** The Tanker Trolleys are fluid-handler items (Create's spouts, drains and pipes can fill and empty them). */
