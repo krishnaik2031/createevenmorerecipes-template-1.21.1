@@ -1,0 +1,33 @@
+{
+ "armoured_vault": {
+  "hash": "293066521c18",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_single.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_bottom.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_middle.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_side_top.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/towers/armoured_vault_top.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/single.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/bottom.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/middle.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/armoured_vault/top.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/armoured_vault.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/armoured_vault.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/armoured_vault.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/towers/armoured_vault.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:armoured_vault"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.armoured_vault",
+   "block.createevenmorerecipes.armoured_vault.tooltip.summary",
+   "block.createevenmorerecipes.armoured_vault.tooltip.condition1",
+   "block.createevenmorerecipes.armoured_vault.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.armoured_vault"
+  ]
+ }
+}

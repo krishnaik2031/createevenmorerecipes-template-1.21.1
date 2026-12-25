@@ -19,6 +19,11 @@ Example:
 """
 
 ITEMS = [
+    # ---- Steel Variants chat 8: armour ----
+    ("ballistic_plate", ("plate", (86, 96, 82), (150, 160, 140)), [],
+     {"tip": "Stamped from two _Armour Plates_ by the _Drop Press_. Goes into _Armour Steel_ armour."}),
+    ("blast_hinge", ("gear", (96, 108, 92)), [],
+     {"tip": "Stamped by the _Drop Press_. Hangs a _Bulkhead Door_."}),
     ("factory_time_upgrade", ("board", (176, 141, 66), (90, 170, 220)),
      ("shaped", [" P ", "BCB", " P "], {"P": "create:precision_mechanism", "B": "#c:plates/brass", "C": "minecraft:clock"}, 1),
      {"name": "Factory Time Upgrade", "tip": "Right-click a Factory Ledger: trips may last _1 hour_ longer. Two at most, never over 8 hours.", "stack": 16,

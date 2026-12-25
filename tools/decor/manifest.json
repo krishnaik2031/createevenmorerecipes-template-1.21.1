@@ -11,6 +11,110 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tatami_mat_block.json"
     ]
   },
+  "riveted_armour_plate": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/riveted_armour_plate.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_armour_plate.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_armour_plate.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_armour_plate.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_armour_plate.json"
+    ]
+  },
+  "riveted_armour_plate_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_armour_plate_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_armour_plate_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_armour_plate_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_armour_plate_slab.json"
+    ]
+  },
+  "riveted_armour_plate_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_armour_plate_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_armour_plate_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_armour_plate_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_armour_plate_stairs.json"
+    ]
+  },
+  "riveted_armour_plate_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/riveted_armour_plate_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/riveted_armour_plate_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/riveted_armour_plate_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/riveted_armour_plate_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/riveted_armour_plate_wall.json"
+    ]
+  },
+  "blast_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/blast_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/blast_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/blast_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/blast_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/blast_tile.json"
+    ]
+  },
+  "blast_tile_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/blast_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/blast_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/blast_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/blast_tile_slab.json"
+    ]
+  },
+  "blast_tile_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/blast_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/blast_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/blast_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/blast_tile_stairs.json"
+    ]
+  },
+  "blast_tile_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/blast_tile_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/blast_tile_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/blast_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/blast_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/blast_tile_wall.json"
+    ]
+  },
   "brushed_stainless_panel": {
     "shape": "cube",
     "tool": "pickaxe",

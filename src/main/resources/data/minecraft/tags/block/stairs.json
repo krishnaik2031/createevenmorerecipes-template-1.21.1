@@ -244,6 +244,8 @@
     "createevenmorerecipes:lagged_tank_cladding_stairs",
     "createevenmorerecipes:station_tile_stairs",
     "createevenmorerecipes:station_brick_stairs",
-    "createevenmorerecipes:dark_steel_plating_stairs"
+    "createevenmorerecipes:dark_steel_plating_stairs",
+    "createevenmorerecipes:riveted_armour_plate_stairs",
+    "createevenmorerecipes:blast_tile_stairs"
   ]
 }

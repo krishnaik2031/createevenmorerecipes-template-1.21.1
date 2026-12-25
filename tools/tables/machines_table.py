@@ -34,6 +34,14 @@ Example:
 """
 
 MACHINES = [
+    # ---- Steel Variants chat 8: armour ----
+    {"id": "drop_press", "type": ("drop_pressing", "Drop Pressing"), "layout": "items(2, 1)", "stress": 16, "look": ("press", (96, 108, 92)), "metal": "steel",
+     "craft": (["ATA", "SPS", "AKA"], {"A": "#createevenmorerecipes:gated/plates/armour_steel", "T": "createevenmorerecipes:thermal_mechanism",
+               "S": "create:shaft", "P": "create:mechanical_press", "K": "createevenmorerecipes:armour_steel_casing"}),
+     "recipes": [("ballistic_plate", ["2x armour_plate"], ["ballistic_plate"], {"time": 200}),
+                 ("blast_hinge", ["#createevenmorerecipes:gated/ingots/armour_steel", "2x armour_steel_bolts"], ["blast_hinge"])],
+     "ponder": {"item": "2x createevenmorerecipes:armour_plate"}, "info": "A heavy press that stamps Ballistic Plates and Blast Hinges.",
+     "advancement": ("steel_variants/drop_press", "steel_variants/root", "Stamp of Approval", "Build a Drop Press")},
     # ---- Industry V chat 1: scrapyard and sheet shop ----
     {"id": "log_splitter", "type": ("log_splitting", "Log Splitting"), "layout": "items(1, 3)", "stress": 8, "look": ("press", (140, 96, 52)), "metal": "steel",
      "craft": ("minecraft:iron_axe", "create:mechanical_saw"),
