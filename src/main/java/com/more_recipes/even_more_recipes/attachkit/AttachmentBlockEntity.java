@@ -27,6 +27,8 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 
 public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGoggleInformation {
 
@@ -37,6 +39,9 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
     private boolean wasPowered;
     private int fill;
     private int wait;
+    /** The handlers of the host and of the block behind the plate: the plate never turns, so both positions stay. */
+    private BlockCapabilityCache<IItemHandler, Direction> hostItems, backItems;
+    private BlockCapabilityCache<IFluidHandler, Direction> hostTanks, backTanks;
 
     public AttachmentBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, LogExtKind kind,
                                  List<AttachmentAction> actions) {
@@ -57,8 +62,10 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
         }
         boolean powered = level.hasNeighborSignal(worldPosition);
         BlockPos at = host.getBlockPos();
-        IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, at, facing().getOpposite());
-        IFluidHandler tanks = level.getCapability(Capabilities.FluidHandler.BLOCK, at, facing().getOpposite());
+        if (hostItems == null)
+            cache((ServerLevel) level, at);
+        IItemHandler items = hostItems.getCapability();
+        IFluidHandler tanks = hostTanks.getCapability();
         int now = items != null && items.getSlots() > 0 ? itemFill(items) : tanks != null ? fluidFill(tanks) : 0;
         boolean on = false;
         for (AttachmentAction action : actions) {
@@ -79,8 +86,8 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
                         collect(items, at, action.amount());
                 }
                 case VOID -> voidOver(items, tanks, action.amount());
-                case PULL -> move(behind(), at, facing().getOpposite(), action.amount());
-                case PUSH -> move(at, behind(), facing(), action.amount());
+                case PULL -> move(backItems.getCapability(), items, backTanks.getCapability(), tanks, action.amount());
+                case PUSH -> move(items, backItems.getCapability(), tanks, backTanks.getCapability(), action.amount());
                 default -> {}
             }
         }
@@ -88,9 +95,12 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
         update(now, on);
     }
 
-    /** The block on the other side of the plate from the host. */
-    private BlockPos behind() {
-        return worldPosition.relative(facing().getOpposite());
+    private void cache(ServerLevel server, BlockPos host) {
+        BlockPos behind = worldPosition.relative(facing().getOpposite());
+        hostItems = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, server, host, facing().getOpposite());
+        hostTanks = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, server, host, facing().getOpposite());
+        backItems = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, server, behind, facing());
+        backTanks = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, server, behind, facing());
     }
 
     private void update(int now, boolean on) {
@@ -160,9 +170,7 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
     }
 
     /** Moves up to `amount` items (or mB, for tanks) from one side of the plate to the other. */
-    private void move(BlockPos from, BlockPos to, Direction towards, int amount) {
-        IItemHandler source = level.getCapability(Capabilities.ItemHandler.BLOCK, from, from.equals(behind()) ? facing() : facing().getOpposite());
-        IItemHandler target = level.getCapability(Capabilities.ItemHandler.BLOCK, to, to.equals(behind()) ? facing() : facing().getOpposite());
+    private static void move(IItemHandler source, IItemHandler target, IFluidHandler tank, IFluidHandler into, int amount) {
         if (source != null && target != null) {
             for (int slot = 0; slot < source.getSlots(); slot++) {
                 ItemStack offered = source.extractItem(slot, amount, true);
@@ -174,12 +182,9 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
                 ItemHandlerHelper.insertItem(target, source.extractItem(slot, fits, false), false);
                 return;
             }
-            return;
-        }
-        IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, from, from.equals(behind()) ? facing() : facing().getOpposite());
-        IFluidHandler into = level.getCapability(Capabilities.FluidHandler.BLOCK, to, to.equals(behind()) ? facing() : facing().getOpposite());
-        if (tank != null && into != null)
+        } else if (tank != null && into != null) {
             FluidUtil.tryFluidTransfer(into, tank, amount, true);
+        }
     }
 
     @Override
