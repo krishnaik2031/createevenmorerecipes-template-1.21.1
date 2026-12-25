@@ -8,6 +8,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 from generators_table import GENERATORS  # noqa: E402
 from machines_table import MACHINES  # noqa: E402
 from ponder_table import SCENES  # noqa: E402
+import ponder_tables  # noqa: E402
 from sensors_table import SENSORS  # noqa: E402
 from scenes_table import SCENES as STEPS  # noqa: E402
 from towers_table import TOWERS  # noqa: E402
@@ -83,7 +84,7 @@ def filled(build):
 
 def all_steps():
     """The entries of scenes_table.py, checked."""
-    entries = STEPS + [of_tower(t) for t in TOWERS if t.get("ponder", True)]
+    entries = STEPS + [of_tower(t) for t in TOWERS if t.get("ponder", True)] + ponder_tables.scenes()
     for e in entries:
         uid = e.get("id")
         if not {"id", "title", "for", "build", "steps"} <= set(e) or set(e) - {"id", "title", "for", "build", "steps", "size"}:

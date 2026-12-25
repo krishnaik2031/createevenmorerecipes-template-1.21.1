@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "measuring")]
 from instruments_table import INSTRUMENTS  # noqa: E402
 from tables_common import Owned, check_keys, g, one, title, write_text  # noqa: E402
+from tables_common import ponder  # noqa: E402
 import gen_measuring as m  # noqa: E402  (the faces and models of the Measuring Blocks)
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/measuring/kit/GeneratedInstruments.java"
@@ -92,7 +93,7 @@ def main():
     for e in INSTRUMENTS:
         wall = e.get("mount") == "wall"
         check_keys(e, {"id", "mount", "reads", "look", "craft", "info"} | (set() if wall else {"full"}),
-                   {"name", "alarm"} | ({"digits", "range"} if wall else set()))
+                   {"name", "alarm", "ponder"} | ({"digits", "range"} if wall else set()))
         uid, name = e["id"], e.get("name", title(e["id"]))
         key = "block.%s.%s" % (g.MOD, uid)
         known = {**SENSED, **LINKED} if wall else SHAFT
@@ -111,6 +112,7 @@ def main():
     write_text(JAVA, java())
     gone = owned.finish()
     print("%d instruments, %d removed" % (len(INSTRUMENTS), gone))
+    ponder()
 
 
 if __name__ == "__main__":
