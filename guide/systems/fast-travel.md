@@ -171,3 +171,8 @@ New rails, walkways, escalators, launch cannons and pads, seats and ropeway carr
 - **Ponder:** 15 step scenes in `tools/tables/scenes_table.py` ("# Fast Travel") cover seats, switches, ziplines, parcels, ropeways, minecart lines, launchers, the vent, the jetpack stand, walkways, lifts, tubes, water routes, locks and fare gates. Cables are not drawn in the scenes (they live in block entity data). New parts from `travel_table.py` still need their id added to a scene's `for`.
 - **Decor** (`gen_decor.py`): Station Railing, Station Lamp, Station Bench, Timetable Board, Tower Lattice, Tower Footing, Canopy Roof set.
 - Advancements were already added by each chat. Ponder scenes are not seen in game.
+
+## Audit (chat 13)
+- Read the ride entities, ropeway, cable, rail, water, flight and station code. Fixed: the Cart Catcher Rail holds carts that carry a Create contraption (it used to eject it); Cable Anchors, Junctions, Support Towers and Mid-Stations are in `create:non_movable` (a moved anchor kept its links while the far end was not told, which could refund a cable twice).
+- Left as they are: a Tow Winch queries boats once per span per tick (up to 16); starting a zipline ride can load far chunks once; gates and recipes pass the balance checks. Still nothing was played in a client.
+

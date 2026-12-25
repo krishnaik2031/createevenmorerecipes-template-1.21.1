@@ -65,3 +65,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Template kits (2 chats, 15 features):** tooling only, no new content (plan in `archive/template-kits-plan.md`): `util/device/` base for devices with tanks or slots, `util/tower/` connected tanks and stores (`towers_table.py`), a `FrameHook` for frame machines, box fills, wide plates and layer / highlight steps in table Ponder scenes.
 
 **Travel templates (3 chats, 21 templates planned):** tooling only, no new content (plan in `archive/travel-templates-plan.md`): travel, board, contract and freight tables, gear kinds, shared control screen and ledger, racks, gravity rollers and shift timers in existing tables.
+
+**Fast Travel (13 chats, finished 2026-12-25):** rider seats on the overhead rails, ziplines, ropeways, minecart lines, launch cannons, gliders and jetpacks, walkways, lifts and tubes, water routes and locks, travel wearables, stations and tickets, Ponder and decor (`travel/`, `guide/systems/fast-travel.md`). Never played in a client; no Sable sub-level test with real riders. Plan in `archive/`.
