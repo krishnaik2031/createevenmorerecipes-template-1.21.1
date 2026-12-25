@@ -94,6 +94,7 @@ public final class Travel {
         Ziplines.init(modEventBus);
         Ropeways.init(modEventBus);
         Rails.init();
+        TravelKit.init(modEventBus);
         Launchers.init();
         Walks.init();
         Waterways.init();
@@ -109,6 +110,7 @@ public final class Travel {
         Ropeways.commonSetup();
         Launchers.commonSetup();
         Walks.commonSetup();
+        TravelKit.commonSetup();
         Waterways.commonSetup();
     }
 
@@ -125,6 +127,7 @@ public final class Travel {
         items.addAll(Waterways.tabItems());
         items.addAll(Wearables.tabItems());
         items.addAll(Stations.tabItems());
+        items.addAll(TravelKit.tabItems());
         return items;
     }
 }

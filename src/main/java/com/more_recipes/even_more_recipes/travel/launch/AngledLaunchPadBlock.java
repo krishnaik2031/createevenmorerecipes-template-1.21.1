@@ -32,8 +32,16 @@ public class AngledLaunchPadBlock extends Block {
     /** Forward and upward speed for strength 1, 2, 3 (blocks per tick). */
     private static final double[][] THROW = { { 0.6, 0.8 }, { 1.1, 1.0 }, { 1.8, 1.3 } };
 
+    /** {sideways, up} speed of the three strengths. */
+    private final double[][] throwSpeeds;
+
     public AngledLaunchPadBlock(Properties properties) {
+        this(properties, THROW);
+    }
+
+    public AngledLaunchPadBlock(Properties properties, double[][] throwSpeeds) {
         super(properties);
+        this.throwSpeeds = throwSpeeds;
         registerDefaultState(defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH)
             .setValue(STRENGTH, 2));
     }
@@ -79,7 +87,7 @@ public class AngledLaunchPadBlock extends Block {
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        double[] speed = THROW[state.getValue(STRENGTH) - 1];
+        double[] speed = throwSpeeds[state.getValue(STRENGTH) - 1];
         if (entity.isSuppressingBounce() || entity.getDeltaMovement().y >= speed[1] * 0.5)
             return;
         Vec3 forward = Vec3.atLowerCornerOf(state.getValue(HorizontalDirectionalBlock.FACING).getNormal());

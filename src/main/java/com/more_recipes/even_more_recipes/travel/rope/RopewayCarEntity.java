@@ -164,7 +164,7 @@ public class RopewayCarEntity extends Entity implements IEntityWithComplexSpawn 
         if (line == null)
             return;
         line.write(tag);
-        tag.putInt("Tier", tier.ordinal());
+        tag.putString("TierId", tier.id);
         tag.putLong("Station", station.asLong());
         tag.putInt("Car", car);
         tag.putDouble("Travelled", travelled);
@@ -174,7 +174,7 @@ public class RopewayCarEntity extends Entity implements IEntityWithComplexSpawn 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         line = RopeLine.read(tag);
-        tier = CarrierTier.values()[Math.clamp(tag.getInt("Tier"), 0, CarrierTier.values().length - 1)];
+        tier = CarrierTier.read(tag);
         station = BlockPos.of(tag.getLong("Station"));
         car = tag.getInt("Car");
         travelled = tag.getDouble("Travelled");

@@ -23,6 +23,13 @@ Optional:
   name      shown name (default: the id in words)
   cooldown  ticks between two uses (default 10)
 
+Travel gear (travel/TravelKit) has "colour": (r, g, b) instead of "look" (it looks like its sibling, repainted), no
+"does"/"runs", and these kinds:
+  ("glide", seconds of flight, speed kept a tick (0.985 canvas, 1.0 steel), top speed, repair item)
+  ("flight", tank mB, lift a tick (over 0.08), top climb speed, sideways push, top speed, hovers, armour)   burns fuel
+  ("skates", durability, speed bonus on roads, on other ground, step height added)
+  ("climb", durability, climb speed, "#block tag" it grips or "" for any wall)
+
 Example:
   {"id": "foam_pistol", "kind": ("spray", 6), "does": ["douse", ("push", 0.4)], "runs": ("fluid", "minecraft:water", 1000, 50),
    "look": ("pistol", (150, 60, 50), (220, 220, 220)), "info": "Puts out small fires.",

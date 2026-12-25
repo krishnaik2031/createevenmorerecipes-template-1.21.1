@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraft.world.level.Level;
+import javax.annotation.Nullable;
 
 /**
  * What worn boots do each tick. Players move on their own client, so grinding and climbing run for the local player;
@@ -69,7 +71,12 @@ final class WearableTicks {
         if (!busy && boots == Wearables.MAGNET_BOOTS.get() && touchesMetal(player)) {
             player.resetFallDistance();
             if (player.isLocalPlayer())
-                climb(player);
+                climb(player, CLIMB);
+        }
+        if (!busy && boots instanceof ClimbingBootsItem climbing && touches(player, climbing.surfaces)) {
+            player.resetFallDistance();
+            if (player.isLocalPlayer())
+                climb(player, climbing.speed);
         }
     }
 
@@ -106,20 +113,30 @@ final class WearableTicks {
     }
 
     private static boolean touchesMetal(Player player) {
+        return touches(player, MAGNETIC);
+    }
+
+    /** A block of the tag (null: any block with a collision shape) at the player's sides. */
+    private static boolean touches(Player player, @Nullable TagKey<Block> tag) {
         AABB box = player.getBoundingBox().inflate(0.08, 0, 0.08);
         for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ),
                 BlockPos.containing(box.maxX, box.maxY, box.maxZ)))
-            if (player.level().getBlockState(pos).is(MAGNETIC) && pos.getY() + 1 > box.minY + 0.1)
+            if (pos.getY() + 1 > box.minY + 0.1 && grips(player.level(), pos, tag))
                 return true;
         return false;
     }
 
+    private static boolean grips(Level level, BlockPos pos, @Nullable TagKey<Block> tag) {
+        BlockState state = level.getBlockState(pos);
+        return tag == null ? !state.getCollisionShape(level, pos).isEmpty() : state.is(tag);
+    }
+
     /** Walks up a metal wall: push into it to climb, sneak to hold, else slide slowly. */
-    private static void climb(Player player) {
+    private static void climb(Player player, double speed) {
         Vec3 motion = player.getDeltaMovement();
         double y;
         if (player.horizontalCollision)
-            y = player.isShiftKeyDown() ? 0 : CLIMB;
+            y = player.isShiftKeyDown() ? 0 : speed;
         else if (player.onGround() || motion.y > 0)
             return;
         else

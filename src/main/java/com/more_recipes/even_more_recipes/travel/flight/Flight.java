@@ -66,7 +66,7 @@ public final class Flight {
 
     private Flight() {}
 
-    private static DeferredHolder<ArmorMaterial, ArmorMaterial> material(String id, int chestDefence) {
+    public static DeferredHolder<ArmorMaterial, ArmorMaterial> material(String id, int chestDefence) {
         return MATERIALS.register(id, () -> new ArmorMaterial(
             Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
                 for (ArmorItem.Type type : ArmorItem.Type.values())

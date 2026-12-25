@@ -126,7 +126,7 @@ public class RopewayDriveBlockEntity extends KineticBlockEntity {
                 double before = carPosition(car, 0);
                 if (!occupied(car))
                     board(car, before, speed, loop);
-                if (tier() == CarrierTier.CARGO_BUCKET) {
+                if (tier().cargo) {
                     if (crosses(before, 0, speed, loop))
                         load(car);
                     else if (crosses(before, line.length(), speed, loop))
