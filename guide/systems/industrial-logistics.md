@@ -73,3 +73,10 @@ Holder `indlog/floor/IndFloor` (hooks in `IndLog.register` / `commonSetup(RACKIN
 - **Assets:** `tools/indlog/gen_indlog_chat5.py` (Pillow): the four packager twins via chat 3's `gen_packager` (blue / magenta Feeders, gold / ember Container Packagers), the pump twins from chat 3's `plain` plates, recipes and advancement `kinetic/logistics_twins` (child of `factory_floor`).
 - **Ponder** (`indlog/ponder/`: `IndLogPonderTags` tag "Industrial Logistics", `IndLogPonderScenes`, `scenes/IndLogScenes`; structures `tools/ponder/indlog.py` -> `ponder/indlog/<name>.nbt`; text numbered by `gen_ponder_lang.py`): 8 scenes (line_production, line_monitoring, freight, bulk, gravity_rollers, freight_lift, warehouse, twin_tiers) that show a row of blocks one by one with text; no animation of items (Ponder runs no server logic). Hooked in `KineticPonderTags` / `KineticPonderScenes`.
 - Not verified: the twins' stats in game (no temporary game test written; the smoke tests only place / tick the registered blocks), visuals of the new textures and of every Ponder scene, the Sable run beyond `check_boot --sable`.
+
+## Tables for new parts (travel templates chat 3)
+- **Heavy packages** (`freight_table.py`, `gen_freight.py`, `freight/FreightKit`): one entry gives the package, its packager (a `ContainerPackagerBlock` subclass, optional one-item-type like the Pallet Wrapper) and optional Compressed and Supercompressed packagers. Over 27 slots it is freight. They join the `indlog/freight` Ponder scene.
+- **Racks** (`storage_table.py`, shape `"rack"`): a Racking Bay of its own `lanes` and `depth` (`RackingBayBlockEntity.Tier` is a record; `IndFloor.rack`). Art is the Racking Bay repainted.
+- **Gravity rollers** (`travel_table.py`, kind `("roller", speed)`), and **shift timers** (`sensors_table.py`: reads `"time"`, gives `("window", from, to)`).
+- Skipped on purpose: efficiency meters and status lights (sensors keep no memory; the Line Efficiency Meter and Andon Tower are one-offs).
+

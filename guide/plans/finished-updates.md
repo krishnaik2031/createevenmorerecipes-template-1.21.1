@@ -63,3 +63,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Away Factory (3 chats, 18 features):** `awayfactory/` (`guide/systems/away-factory.md`, plan in `archive/away-factory-plan.md`): Factory Ledgers that pay a measured factory's work out of real inputs after its chunks were unloaded; fluid, fuel and Harvest Docks, freight links, upgrades, server config, report, Ponder. No playtest yet.
 
 **Template kits (2 chats, 15 features):** tooling only, no new content (plan in `archive/template-kits-plan.md`): `util/device/` base for devices with tanks or slots, `util/tower/` connected tanks and stores (`towers_table.py`), a `FrameHook` for frame machines, box fills, wide plates and layer / highlight steps in table Ponder scenes.
+
+**Travel templates (3 chats, 21 templates planned):** tooling only, no new content (plan in `archive/travel-templates-plan.md`): travel, board, contract and freight tables, gear kinds, shared control screen and ledger, racks, gravity rollers and shift timers in existing tables.

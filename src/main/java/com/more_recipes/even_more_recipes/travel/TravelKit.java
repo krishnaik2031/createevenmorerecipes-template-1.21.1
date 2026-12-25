@@ -48,6 +48,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
+import com.more_recipes.even_more_recipes.indlog.floor.GravityRollerBlock;
 
 /**
  * The Fast Travel parts that tables write: rails, moving floors, launch cannons and pads, seats, ropeway carriers and
@@ -102,6 +103,19 @@ public final class TravelKit {
         DeferredBlock<EscalatorBlock> block = block(id, p -> new EscalatorBlock(p, perRpm, cap), machine());
         ESCALATORS.add(block);
         STRESS.put(block, stress);
+    }
+
+    private static final List<String> ROLLERS = new ArrayList<>();
+
+    /** A Gravity Roller of its own speed. */
+    public static void roller(String id, double speed) {
+        block(id, p -> new GravityRollerBlock(p, speed), machine());
+        ROLLERS.add(id);
+    }
+
+    /** Ids of the table rollers, for their Ponder scene. */
+    public static List<String> rollers() {
+        return ROLLERS;
     }
 
     public static void cannon(String id, double range, double maxSpeed, double stress) {

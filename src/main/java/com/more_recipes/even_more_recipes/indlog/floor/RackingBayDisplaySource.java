@@ -26,7 +26,7 @@ public class RackingBayDisplaySource extends DisplaySource {
         if (context.sourceConfig().getInt("Mode") == 1)
             return List.of(Component.translatable(KEY + "fill", bay.comparator() * 100 / 15));
         List<MutableComponent> lines = new ArrayList<>();
-        for (int i = 0; i < bay.tier().lanes; i++) {
+        for (int i = 0; i < bay.tier().lanes(); i++) {
             RackingBayBlockEntity.Lane lane = bay.lane(i);
             if (!lane.proto.isEmpty())
                 lines.add(Component.translatable(KEY + "lane", lane.proto.getHoverName(), lane.count, bay.capacity(lane)));
