@@ -110,6 +110,7 @@ public final class GrandMultiblocks {
         "fountain_casing",
         // <table> written by tools/multiblocks/gen_multiblocks.py from multiblocks_table.py
         "petroleum_complex_casing",
+        "screening_plant_casing",
         // </table>
     };
 

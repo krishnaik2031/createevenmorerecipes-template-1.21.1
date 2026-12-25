@@ -656,6 +656,16 @@
         ]
       }
     },
+    "supercompressed_deck_sifter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_deck_sifter"
+          }
+        ]
+      }
+    },
     "supercompressed_decorating_station": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2113,6 +2123,7 @@
       "supercompressed_cutting_fluid_nozzle",
       "supercompressed_cvd_reactor",
       "supercompressed_dairy_churn",
+      "supercompressed_deck_sifter",
       "supercompressed_decorating_station",
       "supercompressed_deep_fryer",
       "supercompressed_delayed_coker",

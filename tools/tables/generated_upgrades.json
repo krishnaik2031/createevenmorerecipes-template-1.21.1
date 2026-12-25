@@ -1,0 +1,20 @@
+{
+ "vibration_motor": {
+  "hash": "3421b02e99a0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/vibration_motor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/vibration_motor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/vibration_motor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.vibration_motor",
+   "item.createevenmorerecipes.vibration_motor.tooltip.summary",
+   "item.createevenmorerecipes.vibration_motor.tooltip.condition1",
+   "item.createevenmorerecipes.vibration_motor.tooltip.behaviour1",
+   "item.createevenmorerecipes.vibration_motor.tooltip.condition2",
+   "item.createevenmorerecipes.vibration_motor.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.vibration_motor"
+  ]
+ }
+}

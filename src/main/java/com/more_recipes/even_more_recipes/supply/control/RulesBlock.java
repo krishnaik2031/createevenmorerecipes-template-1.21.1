@@ -55,12 +55,15 @@ public abstract class RulesBlock extends HorizontalDirectionalBlock implements I
             var contract = stack.getItem() instanceof ContractClipboardItem ? ContractClipboardItem.ref(stack) : null;
             if (slip != null && be instanceof SchedulerBlockEntity scheduler)
                 scheduler.load(slip);
-            else if (contract != null && be instanceof SchedulerBlockEntity scheduler)
+            else if (contract != null && be instanceof SchedulerBlockEntity scheduler) {
                 // What the contract still lacks, to the address already set.
                 scheduler.load(new OrderSlipData(PackageOrderWithCrafts.simple(contract.lines().stream()
                     .filter(line -> line.have() < line.need() && !line.icon().isEmpty())
                     .map(line -> new BigItemStack(line.icon().copy(), line.need() - line.have())).toList()),
                     scheduler.address()));
+                if (contract.terms().standing())
+                    scheduler.follow(contract);
+            }
             else if (!be.addRow(stack))
                 player.displayClientMessage(Component.translatable("createevenmorerecipes.control.not_added"), true);
         }
