@@ -22,6 +22,12 @@ Example:
 """
 
 FOODS = [
+    ("zz_pie_slice", (4, 0.4), ("slice", (222, 170, 90), (180, 40, 60), (250, 236, 200)),
+     ("shapeless", ["minecraft:sweet_berries", "minecraft:wheat", "minecraft:sugar"], 1), {"servings": "cake", "block": "zz_pie"}),
+    ("zz_nougat_square", (3, 0.3), ("square", (222, 190, 140), (120, 80, 50), (250, 240, 220)),
+     ("shapeless", ["minecraft:honeycomb", "minecraft:sugar"], 1), {"servings": "bar", "block": "zz_nougat"}),
+    ("zz_stew_bowl", (7, 0.6), ("square", (170, 90, 50), (90, 140, 60), (200, 130, 70)),
+     ("shapeless", ["minecraft:beef", "minecraft:carrot", "minecraft:potato"], 1), {"servings": "feast", "block": "zz_stew"}),
     # Dessert Expansion chat 4: the parlour. Bananas only drop from jungle leaves (gen_culinary_parlour.py).
     ("banana", (4, 0.4), ("crescent", (246, 214, 70), (214, 170, 40), (120, 86, 30)), []),
     ("cream_dollop", None, ("dish", (250, 248, 240), (210, 222, 232)),

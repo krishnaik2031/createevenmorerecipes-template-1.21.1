@@ -1,4 +1,81 @@
 {
+  "zz_pie_slice": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/zz_pie_slice.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/zz_pie_slice.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/zz_pie.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_pie/bites0.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_pie/bites1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_pie/bites2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_pie/bites3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_pie/bites4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_pie/bites5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_pie/bites6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_pie_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_pie_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_pie_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/zz_pie.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/zz_pie.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/zz_pie.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.zz_pie",
+      "block.createevenmorerecipes.zz_pie.tooltip.summary",
+      "createevenmorerecipes.info.item.zz_pie",
+      "item.createevenmorerecipes.zz_pie_slice"
+    ]
+  },
+  "zz_nougat_square": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/zz_nougat_square.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/zz_nougat_square.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/zz_nougat.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_nougat/bites0.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_nougat/bites1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_nougat/bites2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_nougat/bites3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_nougat/bites4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_nougat/bites5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_nougat/bites6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_nougat_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_nougat_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_nougat_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/zz_nougat.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/zz_nougat.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/zz_nougat.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.zz_nougat",
+      "block.createevenmorerecipes.zz_nougat.tooltip.summary",
+      "createevenmorerecipes.info.item.zz_nougat",
+      "item.createevenmorerecipes.zz_nougat_square"
+    ]
+  },
+  "zz_stew_bowl": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/zz_stew_bowl.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/zz_stew_bowl.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/culinary/zz_stew.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_stew/servings1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_stew/servings2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_stew/servings3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_stew/servings4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_stew/servings5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/zz_stew/servings6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_stew_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_stew_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/zz_stew_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/zz_stew.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/zz_stew.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/zz_stew.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.zz_stew",
+      "block.createevenmorerecipes.zz_stew.tooltip.summary",
+      "createevenmorerecipes.info.item.zz_stew",
+      "item.createevenmorerecipes.zz_stew_bowl"
+    ]
+  },
   "banana": {
     "files": [
       "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/banana.png",

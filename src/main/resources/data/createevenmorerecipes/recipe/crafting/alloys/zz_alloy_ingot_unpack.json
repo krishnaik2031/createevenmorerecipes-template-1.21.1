@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/zz_alloy"
+    }
+  ],
+  "result": {
+    "id": "createevenmorerecipes:zz_alloy_nugget",
+    "count": 9
+  }
+}

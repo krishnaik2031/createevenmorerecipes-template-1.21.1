@@ -1,0 +1,202 @@
+{
+ "zz_comber": {
+  "hash": "4ebfcec78e84",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_comber_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_comber_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/zz_comber/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/zz_comber.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/zz_comber.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/zz_comber.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_comber_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_comber_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_zz_comber/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_zz_comber.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_zz_comber.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_zz_comber.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/zz_comber.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_zz_comber.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_zz_comber/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_zz_comber.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_zz_comber.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_zz_comber.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_zz_comber.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_zz_comber_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_zz_comber_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:zz_comber"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_zz_comber"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_zz_comber"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.zz_comber",
+   "block.createevenmorerecipes.compressed_zz_comber",
+   "block.createevenmorerecipes.zz_comber.tooltip.summary",
+   "block.createevenmorerecipes.compressed_zz_comber.tooltip.summary",
+   "createevenmorerecipes.info.item.zz_comber",
+   "block.createevenmorerecipes.supercompressed_zz_comber",
+   "block.createevenmorerecipes.supercompressed_zz_comber.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_zz_comber"
+  ]
+ },
+ "zz_reaper": {
+  "hash": "a325e0a4ee08",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_reaper_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_reaper_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/zz_reaper/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/zz_reaper.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/zz_reaper.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/zz_reaper.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_reaper_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_reaper_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_zz_reaper/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_zz_reaper.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_zz_reaper.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_zz_reaper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/zz_reaper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_zz_reaper.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_zz_reaper/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_zz_reaper.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_zz_reaper.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_zz_reaper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_zz_reaper.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_zz_reaper_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_zz_reaper_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:zz_reaper"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_zz_reaper"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_zz_reaper"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.zz_reaper",
+   "block.createevenmorerecipes.compressed_zz_reaper",
+   "block.createevenmorerecipes.zz_reaper.tooltip.summary",
+   "block.createevenmorerecipes.compressed_zz_reaper.tooltip.summary",
+   "createevenmorerecipes.info.item.zz_reaper",
+   "block.createevenmorerecipes.supercompressed_zz_reaper",
+   "block.createevenmorerecipes.supercompressed_zz_reaper.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_zz_reaper"
+  ]
+ },
+ "zz_cutter": {
+  "hash": "deb8dd369780",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_cutter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_cutter_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/zz_cutter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/zz_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/zz_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/zz_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_cutter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_cutter_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_zz_cutter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_zz_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_zz_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_zz_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/zz_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_zz_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_zz_cutter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_zz_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_zz_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_zz_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_zz_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/fortified_steel/machines_compressed_zz_cutter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/fortified_steel/machines_compressed_zz_cutter_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:zz_cutter"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_zz_cutter"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_zz_cutter"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.zz_cutter",
+   "block.createevenmorerecipes.compressed_zz_cutter",
+   "block.createevenmorerecipes.zz_cutter.tooltip.summary",
+   "block.createevenmorerecipes.compressed_zz_cutter.tooltip.summary",
+   "createevenmorerecipes.info.item.zz_cutter",
+   "block.createevenmorerecipes.supercompressed_zz_cutter",
+   "block.createevenmorerecipes.supercompressed_zz_cutter.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_zz_cutter"
+  ]
+ },
+ "zz_sower": {
+  "hash": "5366fe6cd8e6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_sower_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/zz_sower_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/zz_sower/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/zz_sower.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/zz_sower.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/zz_sower.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_sower_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_sower_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_zz_sower/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_zz_sower.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_zz_sower.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_zz_sower.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/zz_sower.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_zz_sower.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_zz_sower/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_zz_sower.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_zz_sower.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_zz_sower.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_zz_sower.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_zz_sower_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_zz_sower_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:zz_sower"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_zz_sower"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_zz_sower"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.zz_sower",
+   "block.createevenmorerecipes.compressed_zz_sower",
+   "block.createevenmorerecipes.zz_sower.tooltip.summary",
+   "block.createevenmorerecipes.compressed_zz_sower.tooltip.summary",
+   "createevenmorerecipes.info.item.zz_sower",
+   "block.createevenmorerecipes.supercompressed_zz_sower",
+   "block.createevenmorerecipes.supercompressed_zz_sower.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_zz_sower"
+  ]
+ }
+}

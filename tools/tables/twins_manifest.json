@@ -1,0 +1,37 @@
+{
+ "zz_device": {
+  "hash": "67befc8e1a45",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_zz_device_0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_zz_device/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_zz_device.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_zz_device.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_zz_device.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/twins/compressed_zz_device.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_zz_device/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_zz_device.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_zz_device.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_zz_device.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_zz_device.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_zz_device_0.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_zz_device/block.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_zz_device"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_zz_device"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.compressed_zz_device",
+   "block.createevenmorerecipes.compressed_zz_device.tooltip.summary",
+   "block.createevenmorerecipes.supercompressed_zz_device",
+   "block.createevenmorerecipes.supercompressed_zz_device.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_zz_device"
+  ]
+ }
+}

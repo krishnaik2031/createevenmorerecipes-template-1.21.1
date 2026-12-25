@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "createevenmorerecipes:gated/ingots/zz_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "createevenmorerecipes:zz_alloy_sheet"
+    }
+  ]
+}

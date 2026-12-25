@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "createevenmorerecipes:block/zz_alloy_catwalk"
+    },
+    "half=top": {
+      "model": "createevenmorerecipes:block/zz_alloy_catwalk_top"
+    }
+  }
+}

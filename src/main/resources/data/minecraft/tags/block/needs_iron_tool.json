@@ -419,6 +419,20 @@
     "createevenmorerecipes:heat_recovery_grate",
     "createevenmorerecipes:hot_item_conveyor",
     "createevenmorerecipes:silal_pot_belly_stove",
-    "createevenmorerecipes:silal_range_stove"
+    "createevenmorerecipes:silal_range_stove",
+    "createevenmorerecipes:zz_alloy_bars",
+    "createevenmorerecipes:zz_alloy_casing",
+    "createevenmorerecipes:zz_alloy_catwalk",
+    "createevenmorerecipes:zz_alloy_catwalk_stairs",
+    "createevenmorerecipes:zz_alloy_door",
+    "createevenmorerecipes:zz_alloy_encased_cogwheel",
+    "createevenmorerecipes:zz_alloy_encased_large_cogwheel",
+    "createevenmorerecipes:zz_alloy_encased_shaft",
+    "createevenmorerecipes:zz_alloy_grating",
+    "createevenmorerecipes:zz_alloy_lamp",
+    "createevenmorerecipes:zz_alloy_plating",
+    "createevenmorerecipes:zz_alloy_plating_slab",
+    "createevenmorerecipes:zz_alloy_plating_stairs",
+    "createevenmorerecipes:zz_alloy_plating_wall"
   ]
 }

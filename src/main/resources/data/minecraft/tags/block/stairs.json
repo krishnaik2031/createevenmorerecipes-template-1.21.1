@@ -243,6 +243,8 @@
     "createevenmorerecipes:tailings_concrete_stairs",
     "createevenmorerecipes:lagged_tank_cladding_stairs",
     "createevenmorerecipes:station_tile_stairs",
-    "createevenmorerecipes:station_brick_stairs"
+    "createevenmorerecipes:station_brick_stairs",
+    "createevenmorerecipes:zz_alloy_catwalk_stairs",
+    "createevenmorerecipes:zz_alloy_plating_stairs"
   ]
 }

@@ -1935,6 +1935,56 @@
           }
         ]
       }
+    },
+    "supercompressed_zz_comber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_zz_comber"
+          }
+        ]
+      }
+    },
+    "supercompressed_zz_cutter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_zz_cutter"
+          }
+        ]
+      }
+    },
+    "supercompressed_zz_device": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_zz_device"
+          }
+        ]
+      }
+    },
+    "supercompressed_zz_reaper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_zz_reaper"
+          }
+        ]
+      }
+    },
+    "supercompressed_zz_sower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_zz_sower"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -2130,7 +2180,12 @@
       "supercompressed_wire_drawing_bench",
       "supercompressed_wok_station",
       "supercompressed_wood_chipper",
-      "supercompressed_wool_carder"
+      "supercompressed_wool_carder",
+      "supercompressed_zz_comber",
+      "supercompressed_zz_cutter",
+      "supercompressed_zz_device",
+      "supercompressed_zz_reaper",
+      "supercompressed_zz_sower"
     ]
   ]
 }

@@ -195,6 +195,13 @@
     "createevenmorerecipes:silal_spring",
     "createevenmorerecipes:silal_wire",
     "createevenmorerecipes:silal_bushing",
-    "createevenmorerecipes:silal_offcuts"
+    "createevenmorerecipes:silal_offcuts",
+    "createevenmorerecipes:zz_alloy_bolts",
+    "createevenmorerecipes:zz_alloy_bushing",
+    "createevenmorerecipes:zz_alloy_gear",
+    "createevenmorerecipes:zz_alloy_offcuts",
+    "createevenmorerecipes:zz_alloy_rod",
+    "createevenmorerecipes:zz_alloy_spring",
+    "createevenmorerecipes:zz_alloy_wire"
   ]
 }

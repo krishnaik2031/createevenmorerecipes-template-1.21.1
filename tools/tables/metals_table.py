@@ -28,4 +28,6 @@ casings, a metal only a special machine may make (tools/gates.json).
 """
 
 METALS = [
+    {"id": "zz_alloy", "ramp": ("2E3A34", "5C7266", "A9C2B4"), "info": "Test.", "blocks": True,
+     "recipes": [("mixing", "zz_alloy_ingot", ["2x #c:ingots/iron", "#c:ingots/copper"], "2x zz_alloy_ingot", {"heat": "superheated"})]},
 ]

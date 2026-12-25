@@ -15,4 +15,5 @@ Example:
 """
 
 TWINS = [
+    {"id": "zz_device", "metal": "steel", "tanks": True},
 ]

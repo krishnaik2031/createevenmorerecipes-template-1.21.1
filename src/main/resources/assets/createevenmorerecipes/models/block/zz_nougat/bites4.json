@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "createevenmorerecipes:block/culinary/zz_nougat_top",
+    "side": "createevenmorerecipes:block/culinary/zz_nougat_side",
+    "inside": "createevenmorerecipes:block/culinary/zz_nougat_inside",
+    "particle": "createevenmorerecipes:block/culinary/zz_nougat_side"
+  },
+  "elements": [
+    {
+      "from": [
+        9,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#inside"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

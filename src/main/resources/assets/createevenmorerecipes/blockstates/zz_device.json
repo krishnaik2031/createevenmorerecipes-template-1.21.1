@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createevenmorerecipes:block/zz_device/block"
+    },
+    "facing=south": {
+      "model": "createevenmorerecipes:block/zz_device/block"
+    },
+    "facing=east": {
+      "model": "createevenmorerecipes:block/zz_device/block"
+    },
+    "facing=west": {
+      "model": "createevenmorerecipes:block/zz_device/block"
+    }
+  }
+}
