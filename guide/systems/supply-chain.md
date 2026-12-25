@@ -159,6 +159,17 @@ Generator `tools/supply/gen_supply_chat8.py` (run after the trolley generators).
 - **Rail freight contracts**: five `freight: true` lines in `contracts_table.py`.
 - **Tested** (temporary game test, deleted): plain dock refuses freight, terminal refuses items until the floor is there, fills and pays; trolley dock takes items and keeps its clipboard across a reload. Not tested: a trolley actually riding into the two stations or past the checkpoint, a train at the terminal, the hatch address match.
 
+## Tiers and decor (chat 9)
+
+Generator `tools/supply/gen_supply_chat9.py` (recoloured copies of the plain models); decor is nine lines in `gen_decor.py`.
+
+- **Compressed Fluid Stock Link**: the plain link's BE type, `LinkRank` -1, so its tank is drawn from first.
+- **Compressed Dispensing Tap**: fills the whole held stack of containers in one click.
+- **Compressed Delivery Dock**: three clipboards. Recipes of the three Compressed blocks contain a Thermal Mechanism.
+- **Steel / Titanium Freight Office**: tier 1 / 2: 6 / 8 offers, +1 / +2 contracts held, +15% / +30% vouchers (fixed when the contract is taken).
+- **Compressed Supply and Dispatch Hatches were not made as blocks**: hatches already have `HatchTier` upgrades, so Supply and Fluid Supply Hatches now keep `1 + multiplier` cycles stocked (Cast Iron unchanged at 2). The Dispatch Hatch is unchanged.
+- **Tested** (temporary game test, deleted): office tiers' offers and bonus, two clipboards in the Compressed Dock. Not tested: tap stack filling, link rank in a real order, hatch stocking.
+
 ## Shared screens, ledger and tables (travel templates chat 2)
 - **`util/screen/`**: a block entity implements `ScreenHost` (`screenId`, `screenData`, `mayUse`, `press`); `ScreenPackets.open` sends the data, the one `Press` packet comes back with the reach check (12 blocks, `SableCompat`). `client/ControlScreen` gives the frame, a scrolling searchable list of the compounds in "Rows", number columns (scroll; Ctrl 10, Shift 64) and cycle columns (click), the remove x and a footer. A new screen is a subclass plus a line in `client/ClientScreens`.
 - **`util/data/Ledger`**: `Ledger.of(name, codec).get(server)` is a saved string-keyed map (`put`, `remove`, `edit`). Nothing in the mod uses it yet.
