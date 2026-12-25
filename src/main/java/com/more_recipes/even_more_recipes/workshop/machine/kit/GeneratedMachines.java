@@ -52,6 +52,9 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers PHOSPHATING_BATH =
         MachineKit.machine("phosphating_bath", "phosphating", MachineLayout.items(1, 1).withInputTank(2000), 4, MapColor.METAL);
 
+    public static final MachineKit.Tiers DROP_PRESS =
+        MachineKit.machine("drop_press", "drop_pressing", MachineLayout.items(2, 1), 16, MapColor.METAL);
+
     public static final RowKit.Rows ALLIGATOR_SHEAR_ROWS = RowKit.rows(ALLIGATOR_SHEAR, MapColor.METAL);
 
     public static final RowKit.Rows PRESS_BRAKE_ROWS = RowKit.rows(PRESS_BRAKE, MapColor.METAL);

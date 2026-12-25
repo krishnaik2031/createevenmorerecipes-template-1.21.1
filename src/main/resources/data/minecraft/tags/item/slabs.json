@@ -196,6 +196,8 @@
     "createevenmorerecipes:canopy_roof_slab",
     "createevenmorerecipes:halite_block_slab",
     "createevenmorerecipes:rose_salt_block_slab",
-    "createevenmorerecipes:epsom_salt_block_slab"
+    "createevenmorerecipes:epsom_salt_block_slab",
+    "createevenmorerecipes:riveted_armour_plate_slab",
+    "createevenmorerecipes:blast_tile_slab"
   ]
 }

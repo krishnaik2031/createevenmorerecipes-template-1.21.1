@@ -54,6 +54,8 @@ BLOCKS = [
      {"craft": (["DG", "SC"], {"D": "minecraft:dirt", "G": "minecraft:gravel", "S": "minecraft:sand", "C": "minecraft:clay_ball"}, 4),
       "tool": "shovel", "like": "GRAVEL"}),
     ("tatami_mat_block", "cube", "minecraft:hay_block", "minecraft:block/hay_block_top@#b9c27a", "Tatami Mat", {"tool": "hoe", "like": "HAY_BLOCK"}),
+    ("riveted_armour_plate", "set", "createevenmorerecipes:armour_steel_plating", "minecraft:block/iron_block@#6f7a64", "Riveted Armour Plate"),
+    ("blast_tile", "set", "createevenmorerecipes:armour_steel_plating", "minecraft:block/deepslate_tiles@#7c8770", "Blast Tile"),
     ("brushed_stainless_panel", "cube", "createevenmorerecipes:stainless_steel_plating", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel"),
     ("brushed_stainless_panel_slab", "slab", "brushed_stainless_panel", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel Slab"),
     ("brushed_stainless_panel_stairs", "stairs", "brushed_stainless_panel", "createevenmorerecipes:block/steel_variants/brushed_stainless", "Brushed Stainless Panel Stairs"),

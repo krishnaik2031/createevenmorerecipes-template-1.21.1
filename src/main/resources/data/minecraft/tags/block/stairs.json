@@ -249,6 +249,8 @@
     "createevenmorerecipes:canopy_roof_stairs",
     "createevenmorerecipes:halite_block_stairs",
     "createevenmorerecipes:rose_salt_block_stairs",
-    "createevenmorerecipes:epsom_salt_block_stairs"
+    "createevenmorerecipes:epsom_salt_block_stairs",
+    "createevenmorerecipes:riveted_armour_plate_stairs",
+    "createevenmorerecipes:blast_tile_stairs"
   ]
 }

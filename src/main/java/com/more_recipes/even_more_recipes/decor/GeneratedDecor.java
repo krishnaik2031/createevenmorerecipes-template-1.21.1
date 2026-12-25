@@ -49,6 +49,14 @@ public final class GeneratedDecor {
             new double[] {7, 11, 7, 9, 16, 9});
         add("mixed_spoil", Block::new, Blocks.GRAVEL);
         add("tatami_mat_block", Block::new, Blocks.HAY_BLOCK);
+        add("riveted_armour_plate", Block::new, Blocks.ANDESITE);
+        add("riveted_armour_plate_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("riveted_armour_plate_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("riveted_armour_plate_wall", WallBlock::new, Blocks.ANDESITE);
+        add("blast_tile", Block::new, Blocks.ANDESITE);
+        add("blast_tile_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("blast_tile_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("blast_tile_wall", WallBlock::new, Blocks.ANDESITE);
         add("brushed_stainless_panel", Block::new, Blocks.ANDESITE);
         add("brushed_stainless_panel_slab", SlabBlock::new, Blocks.ANDESITE);
         add("brushed_stainless_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);

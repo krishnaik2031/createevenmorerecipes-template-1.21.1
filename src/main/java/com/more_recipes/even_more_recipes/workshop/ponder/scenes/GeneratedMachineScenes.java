@@ -89,6 +89,8 @@ public final class GeneratedMachineScenes {
         "compressed_press_brake",
         "phosphating_bath",
         "compressed_phosphating_bath",
+        "drop_press",
+        "compressed_drop_press",
         "chlorinator",
         "uv_steriliser",
         "drinking_fountain",
@@ -188,6 +190,7 @@ public final class GeneratedMachineScenes {
         "compressed_dewaxing_unit",
         "crude_assay_lab",
         "floating_roof_tank",
+        "armoured_vault",
         "tracking_checkpoint",
         "water_level_dial",
         "low_tank_alarm",
@@ -262,6 +265,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("press_brake", GeneratedMachineScenes::pressBrake, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("phosphating_bath"), id("compressed_phosphating_bath"))
             .addStoryBoard("phosphating_bath", GeneratedMachineScenes::phosphatingBath, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("drop_press"), id("compressed_drop_press"))
+            .addStoryBoard("drop_press", GeneratedMachineScenes::dropPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("chlorinator"), id("uv_steriliser"))
             .addStoryBoard("making_drinking_water", GeneratedMachineScenes::makingDrinkingWater, tag);
         helper.forComponents(id("drinking_fountain"), id("water_cooler"))
@@ -334,6 +339,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("assay_blending", GeneratedMachineScenes::assayBlending, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
+        helper.forComponents(id("armoured_vault"))
+            .addStoryBoard("armoured_vault", GeneratedMachineScenes::armouredVault, tag);
         helper.forComponents(id("tracking_checkpoint"))
             .addStoryBoard("tracking_checkpoint", GeneratedMachineScenes::trackingCheckpoint, tag);
         helper.forComponents(id("water_level_dial"))
@@ -2757,6 +2764,68 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void dropPress(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("drop_press", "Drop Pressing with the Drop Press");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(110)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Drop Press: A heavy press that stamps Ballistic Plates and Blast Hinges. It is powered by a shaft from below.");
+        scene.idle(120);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:armour_plate", 2));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:armour_plate", 2));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:ballistic_plate", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:ballistic_plate", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 16 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_drop_press").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(86)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Drop Press works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(96);
+        scene.markAsFinished();
+    }
+
     public static void makingDrinkingWater(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("making_drinking_water", "Making water safe to drink");
@@ -3899,6 +3968,38 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
             .text("Equal Floating Roof Tank blocks join into one, up to 3x3 and 6 high.");
         scene.idle(84);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void armouredVault(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("armoured_vault", "Building a Armoured Vault");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.idle(10);
+        scene.overlay().showText(71)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Equal Armoured Vault blocks join into one, up to 3x3 and 6 high.");
+        scene.idle(81);
         scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
         scene.overlay().showText(84)
             .attachKeyFrame()
