@@ -66,8 +66,8 @@ def assets(owned, s):
 
 
 def recipes(owned, s):
-    uid, metal, mechanism = s["id"], s["metal"], s.get("mechanism", "thermal_mechanism")
-    plate, bolt, block = "#%s:gated/plates/%s" % (g.MOD, metal), "#%s:gated/bolts/%s" % (g.MOD, metal), metal + "_sheet_block"
+    uid, metal, mechanism = s["id"], s["metal"], s.get("mechanism", g.mechanism(s["metal"]))
+    plate, bolt, block = "#%s:gated/plates/%s" % (g.MOD, metal), g.gear(metal, "bolts"), metal + "_sheet_block"
     base = "crafting/fluid_sets/%s/" % uid
 
     def shapeless(name, ins, out, count=1):
@@ -177,7 +177,7 @@ def check(s):
     for part in ("fluid_tank", "smart_mechanical_pump") + (("steam_engine",) if s.get("engine", True) else ()):
         if s["from"] != uid and not (g.ASSETS / ("blockstates/%s_%s.json" % (s["from"], part))).exists():
             sys.exit("%s: there is no %s_%s to upgrade from (another \"from\", or \"engine\": False)" % (uid, s["from"], part))
-    for path in ("data/createevenmorerecipes/tags/item/gated/plates/%s.json", "data/createevenmorerecipes/tags/item/gated/bolts/%s.json",
+    for path in ("data/createevenmorerecipes/tags/item/gated/plates/%s.json", "data/createevenmorerecipes/tags/item/gated/" + g.PARTS.get(s["metal"], "bolts") + "/%s.json",
                  "assets/createevenmorerecipes/blockstates/%s_sheet_block.json"):
         if not (g.ROOT / "src/main/resources" / (path % s["metal"])).exists():
             sys.exit("%s: %s is missing: \"metal\" needs its sheet, bolt and sheet block first" % (uid, path % s["metal"]))
