@@ -53,6 +53,14 @@ CONTRACTS = [
     {"id": "fuel_blend", "title": "Fuel Blend", "level": 4, "fluids": [("createevenmorerecipes:ethanol", 16000), ("createevenmorerecipes:biodiesel", 8000)], "vouchers": 32, "reputation": 60},
     {"id": "refinery_bulk", "title": "Bulk Lubricant", "level": 5, "fluids": [("createevenmorerecipes:synthetic_lubricant", 24000)], "vouchers": 50, "reputation": 100},
     {"id": "harbour_water", "title": "Harbour Water", "level": 3, "fluids": [("minecraft:water", 64000)], "vouchers": 20, "reputation": 36},
+    # Diner orders (Culinary III): dishes for vouchers.
+    {'id': 'diner_lunch', 'title': 'Diner Lunch Order', 'level': 1, 'items': ['4x schnitzel', '4x yakitori', '4x salsa'], 'vouchers': 14, 'reputation': 20},
+    {'id': 'diner_brunch', 'title': 'Sunday Brunch', 'level': 2, 'items': ['8x onsen_egg', '4x french_onion_soup'], 'vouchers': 18, 'reputation': 26},
+    {'id': 'diner_noodle', 'title': 'Noodle Night', 'level': 2, 'items': ['4x tonkotsu_ramen', '4x beef_pho', '4x kitsune_udon'], 'vouchers': 22, 'reputation': 32},
+    {'id': 'diner_melts', 'title': 'Melt Counter', 'level': 2, 'items': ['6x patty_melt', '6x tuna_melt', '6x mac_and_cheese'], 'vouchers': 22, 'reputation': 32},
+    {'id': 'diner_supper', 'title': 'Supper Club', 'level': 3, 'items': ['4x sous_vide_steak', '4x potato_gratin', '4x chicken_confit'], 'vouchers': 28, 'reputation': 44},
+    {'id': 'diner_banquet', 'title': 'Banquet Booking', 'level': 3, 'items': ['2x whole_roast', '2x seafood_tower'], 'vouchers': 36, 'reputation': 56},
+    {'id': 'diner_catering', 'title': 'Catering Van', 'level': 4, 'items': ['8x mixed_grill_platter', '8x bistro_platter'], 'vouchers': 48, 'reputation': 80},
 ]
 
 EXCHANGE = [

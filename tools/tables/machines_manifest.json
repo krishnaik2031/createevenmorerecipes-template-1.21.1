@@ -1719,6 +1719,181 @@
    "createevenmorerecipes.info.supercompressed.supercompressed_riveting_press"
   ]
  },
+ "salamander_broiler": {
+  "hash": "15e83ff46e2b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salamander_broiler_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salamander_broiler_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/salamander_broiler/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salamander_broiler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/salamander_broiler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/salamander_broiler.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_salamander_broiler_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_salamander_broiler_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_salamander_broiler/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_salamander_broiler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_salamander_broiler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_salamander_broiler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/salamander_broiler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_salamander_broiler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/broiling/machines/lasagna.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/broiling/machines/potato_gratin.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/broiling/machines/mac_and_cheese.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/broiling/machines/french_onion_soup.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/broiling/machines/tuna_melt.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/broiling/machines/patty_melt.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/salamander_broiler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_salamander_broiler/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_salamander_broiler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_salamander_broiler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_salamander_broiler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_salamander_broiler.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_salamander_broiler_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_salamander_broiler_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:salamander_broiler"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_salamander_broiler"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_salamander_broiler"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.salamander_broiler",
+   "block.createevenmorerecipes.compressed_salamander_broiler",
+   "createevenmorerecipes.recipe.broiling",
+   "createevenmorerecipes.info.machine.salamander_broiler",
+   "advancements.createevenmorerecipes.culinary3.salamander_broiler.title",
+   "advancements.createevenmorerecipes.culinary3.salamander_broiler.description",
+   "block.createevenmorerecipes.supercompressed_salamander_broiler",
+   "block.createevenmorerecipes.supercompressed_salamander_broiler.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_salamander_broiler"
+  ]
+ },
+ "noodle_bar": {
+  "hash": "fbcb2ffa8f24",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/noodle_bar_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/noodle_bar_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/noodle_bar/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/noodle_bar.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/noodle_bar.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/noodle_bar.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_noodle_bar_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_noodle_bar_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_noodle_bar/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_noodle_bar.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_noodle_bar.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_noodle_bar.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/noodle_bar.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_noodle_bar.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/noodle_serving/machines/tonkotsu_ramen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/noodle_serving/machines/miso_ramen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/noodle_serving/machines/beef_pho.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/noodle_serving/machines/chicken_pho.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/noodle_serving/machines/kitsune_udon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/noodle_serving/machines/beef_udon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/noodle_serving/machines/laksa.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/noodle_bar.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_noodle_bar/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_noodle_bar.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_noodle_bar.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_noodle_bar.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_noodle_bar.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_noodle_bar_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_noodle_bar_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:noodle_bar"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_noodle_bar"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_noodle_bar"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.noodle_bar",
+   "block.createevenmorerecipes.compressed_noodle_bar",
+   "createevenmorerecipes.recipe.noodle_serving",
+   "createevenmorerecipes.info.machine.noodle_bar",
+   "advancements.createevenmorerecipes.culinary3.noodle_bar.title",
+   "advancements.createevenmorerecipes.culinary3.noodle_bar.description",
+   "block.createevenmorerecipes.supercompressed_noodle_bar",
+   "block.createevenmorerecipes.supercompressed_noodle_bar.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_noodle_bar"
+  ]
+ },
+ "sous_vide_bath": {
+  "hash": "ba18344428a3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sous_vide_bath_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/sous_vide_bath_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/sous_vide_bath/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/sous_vide_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/sous_vide_bath.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sous_vide_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_sous_vide_bath_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_sous_vide_bath_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_sous_vide_bath/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_sous_vide_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_sous_vide_bath.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_sous_vide_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/sous_vide_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_sous_vide_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/sous_viding/machines/sous_vide_steak.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/sous_viding/machines/chicken_confit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/sous_viding/machines/onsen_egg.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/sous_viding/machines/sous_vide_salmon.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/sous_viding/machines/pork_tenderloin.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/sous_viding/machines/rack_of_lamb.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/sous_vide_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_sous_vide_bath/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_sous_vide_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_sous_vide_bath.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_sous_vide_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_sous_vide_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_sous_vide_bath_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_sous_vide_bath_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:sous_vide_bath"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_sous_vide_bath"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_sous_vide_bath"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.sous_vide_bath",
+   "block.createevenmorerecipes.compressed_sous_vide_bath",
+   "createevenmorerecipes.recipe.sous_viding",
+   "createevenmorerecipes.info.machine.sous_vide_bath",
+   "advancements.createevenmorerecipes.culinary3.sous_vide_bath.title",
+   "advancements.createevenmorerecipes.culinary3.sous_vide_bath.description",
+   "block.createevenmorerecipes.supercompressed_sous_vide_bath",
+   "block.createevenmorerecipes.supercompressed_sous_vide_bath.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_sous_vide_bath"
+  ]
+ },
  "waterjet_cutter": {
   "hash": "a9a92cff8f58",
   "files": [

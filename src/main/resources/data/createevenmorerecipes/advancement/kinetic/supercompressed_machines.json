@@ -1446,6 +1446,16 @@
         ]
       }
     },
+    "supercompressed_noodle_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_noodle_bar"
+          }
+        ]
+      }
+    },
     "supercompressed_noodle_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1776,6 +1786,16 @@
         ]
       }
     },
+    "supercompressed_salamander_broiler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_salamander_broiler"
+          }
+        ]
+      }
+    },
     "supercompressed_salt_crystallizer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2022,6 +2042,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_sourdough_crock"
+          }
+        ]
+      }
+    },
+    "supercompressed_sous_vide_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sous_vide_bath"
           }
         ]
       }
@@ -2472,6 +2502,7 @@
       "supercompressed_mushroom_cellar",
       "supercompressed_net_maker",
       "supercompressed_noble_gas_adsorber",
+      "supercompressed_noodle_bar",
       "supercompressed_noodle_press",
       "supercompressed_optics_bench",
       "supercompressed_ordnance_filling_station",
@@ -2505,6 +2536,7 @@
       "supercompressed_rope_walk",
       "supercompressed_rotary_screen",
       "supercompressed_rotisserie",
+      "supercompressed_salamander_broiler",
       "supercompressed_salt_crystallizer",
       "supercompressed_sand_reclaimer",
       "supercompressed_sandwich_station",
@@ -2530,6 +2562,7 @@
       "supercompressed_soul_still",
       "supercompressed_soup_pot",
       "supercompressed_sourdough_crock",
+      "supercompressed_sous_vide_bath",
       "supercompressed_spinning_wheel",
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",
