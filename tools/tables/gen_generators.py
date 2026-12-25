@@ -77,7 +77,7 @@ def crafting(owned, e):
     pattern, key = e["craft"]
     g.shaped("crafting/generators/" + uid, pattern, {k: one(v) for k, v in key.items()}, uid)
     g.shaped("crafting/generators/compressed_" + uid, ["GMG", "SBS", "GSG"], {
-        "G": g.gear(metal), "M": one(e.get("mechanism", g.mechanism(metal))), "S": metal + "_sheet_block",
+        "G": g.metal_gear(metal), "M": one(e.get("mechanism", g.metal_mechanism(metal))), "S": metal + "_sheet_block",
         "B": uid}, "compressed_" + uid)
     owned.file(*(g.RECIPES / ("crafting/generators/%s%s.json" % (p, uid)) for p in ("", "compressed_")))
 

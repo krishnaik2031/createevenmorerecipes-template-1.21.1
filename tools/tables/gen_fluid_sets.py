@@ -66,8 +66,8 @@ def assets(owned, s):
 
 
 def recipes(owned, s):
-    uid, metal, mechanism = s["id"], s["metal"], s.get("mechanism", g.mechanism(s["metal"]))
-    plate, bolt, block = "#%s:gated/plates/%s" % (g.MOD, metal), g.gear(metal, "bolts"), metal + "_sheet_block"
+    uid, metal, mechanism = s["id"], s["metal"], s.get("mechanism", g.metal_mechanism(s["metal"]))
+    plate, bolt, block = "#%s:gated/plates/%s" % (g.MOD, metal), g.metal_gear(metal, "bolts"), metal + "_sheet_block"
     base = "crafting/fluid_sets/%s/" % uid
 
     def shapeless(name, ins, out, count=1):

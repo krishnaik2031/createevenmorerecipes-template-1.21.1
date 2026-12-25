@@ -182,12 +182,12 @@ def info(item, text):
     return {"%s.info.item.%s" % (MOD, item): text}
 
 
-def gear(metal, form="gears"):
+def metal_gear(metal, form="gears"):
     """The ingredient of a metal's gears (or "bolts") in a recipe; a metal without them gives its rods (art.PARTS)."""
     return "#%s:gated/%s/%s" % (MOD, PARTS.get(metal, form), metal)
 
 
-def mechanism(metal):
+def metal_mechanism(metal):
     """The mechanism of a metal's table blocks, unless the entry names one."""
     return MECHANISM.get(metal, "thermal_mechanism")
 
@@ -213,8 +213,8 @@ def machine(name, title, elements, textures, compressed_textures, pattern, key, 
     compressed_textures  the keys that differ, or a recolour() ramp: recoloured copies go to block/compressed_<name>/<key>.
                          None: no Compressed version, only the plain block (any BlockKit block)
     pattern, key         crafting of the plain machine (recipe/<path>/<name>.json)
-    sheet                a metal of METALS: the Compressed recipe is GMG / SBS / GSG with that metal's gears (G, gear()) and Sheet
-                         Blocks (S), its mechanism (M, mechanism()) and the plain machine (B). compressed_key overrides letters
+    sheet                a metal of METALS: the Compressed recipe is GMG / SBS / GSG with that metal's gears (G, metal_gear()) and Sheet
+                         Blocks (S), its mechanism (M, metal_mechanism()) and the plain machine (B). compressed_key overrides letters
     recipe               (recipe type, "JEI Title") of a MachineKit machine; its page is then info.machine.<name>
     tips                 (condition, behaviour) pairs of both tooltips; facing=True for a block with horizontal `facing`
 
@@ -249,7 +249,7 @@ def machine(name, title, elements, textures, compressed_textures, pattern, key, 
     shaped("%s/%s" % (path, name), pattern, key, name)
     if twin in tiers:
         shaped("%s/%s" % (path, twin), ["GMG", "SBS", "GSG"], {
-            "G": gear(sheet), "M": mechanism(sheet), "S": sheet + "_sheet_block", "B": name,
+            "G": metal_gear(sheet), "M": metal_mechanism(sheet), "S": sheet + "_sheet_block", "B": name,
             **(compressed_key or {})}, twin)
 
     block = "block.%s." % MOD

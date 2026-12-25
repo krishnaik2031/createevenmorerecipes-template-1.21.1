@@ -130,7 +130,7 @@ def main():
         owned.file(g.RECIPES / ("crafting/area_devices/%s.json" % uid))
         if e.get("compressed"):
             g.shaped("crafting/area_devices/compressed_" + uid, ["GMG", "SBS", "GSG"], {
-                "G": g.gear(metal), "M": one(e.get("mechanism", g.mechanism(metal))), "S": metal + "_sheet_block",
+                "G": g.metal_gear(metal), "M": one(e.get("mechanism", g.metal_mechanism(metal))), "S": metal + "_sheet_block",
                 "B": uid}, "compressed_" + uid)
             owned.file(g.RECIPES / ("crafting/area_devices/compressed_%s.json" % uid))
         for name, factor in [(uid, 1)] + [("compressed_" + uid, 2)] * bool(e.get("compressed")):

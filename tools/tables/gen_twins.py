@@ -102,7 +102,7 @@ def main():
         g.write_json(g.ASSETS / ("models/item/%s.json" % twin), item)
         g.loot(twin)
         g.shaped("crafting/twins/" + twin, ["GMG", "SBS", "GSG"],
-                 {"G": g.gear(metal), "M": one(t.get("mechanism", g.mechanism(metal))),
+                 {"G": g.metal_gear(metal), "M": one(t.get("mechanism", g.metal_mechanism(metal))),
                   "S": metal + "_sheet_block", "B": uid}, twin)
         owned.file(g.ASSETS / ("blockstates/%s.json" % twin), g.ASSETS / ("models/item/%s.json" % twin),
                    g.DATA / ("loot_table/blocks/%s.json" % twin), g.RECIPES / ("crafting/twins/%s.json" % twin))
