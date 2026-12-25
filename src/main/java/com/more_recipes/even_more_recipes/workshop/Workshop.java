@@ -36,6 +36,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.more_recipes.even_more_recipes.workshop.screening.Screening;
 
 /**
  * The Workshop update: early and mid-game Millstone-style machines on a shared base ({@code workshop/machine/}), their
@@ -69,6 +70,7 @@ public final class Workshop {
         Gravels.init();
         GravelSupply.init();
         MeshUpkeep.init();
+        Screening.init();
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
@@ -102,6 +104,7 @@ public final class Workshop {
         OilPresses.commonSetup();
         Sifters.commonSetup();
         MeshUpkeep.commonSetup();
+        Screening.commonSetup();
         GravelSupply.commonSetup();
         Looms.commonSetup();
         Bellows.commonSetup();
@@ -114,7 +117,7 @@ public final class Workshop {
 
         for (Machine<?, ?> machine : List.of(OilPresses.PRESS, OilPresses.COMPRESSED_PRESS, Looms.LOOM, ComposterDrums.DRUM,
             ComposterDrums.COMPRESSED_DRUM, Sifters.SIFTER, Sifters.COMPRESSED_SIFTER, HoneyExtractors.EXTRACTOR,
-            MeshUpkeep.LOOM, GravelSupply.BREAKER))
+            MeshUpkeep.LOOM, GravelSupply.BREAKER, Screening.DECK_SIFTER))
             DisplaySource.BY_BLOCK.add(machine.block().get(), MACHINE_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(Fishers.FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(Fishers.COMPRESSED_FISHER.block().get(), FISHER_DISPLAY_SOURCE.get());
@@ -129,6 +132,7 @@ public final class Workshop {
         OilPresses.registerCapabilities(event);
         Sifters.registerCapabilities(event);
         MeshUpkeep.registerCapabilities(event);
+        Screening.registerCapabilities(event);
         GravelSupply.registerCapabilities(event);
         Looms.registerCapabilities(event);
         Bellows.registerCapabilities(event);
@@ -149,6 +153,7 @@ public final class Workshop {
         items.addAll(Sifters.tabItems());
         items.addAll(Gravels.tabItems());
         items.addAll(MeshUpkeep.tabItems());
+        items.addAll(Screening.tabItems());
         items.addAll(GravelSupply.tabItems());
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());

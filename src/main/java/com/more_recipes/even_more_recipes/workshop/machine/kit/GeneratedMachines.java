@@ -10,6 +10,12 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers DROP_PRESS =
         MachineKit.machine("drop_press", "drop_pressing", MachineLayout.items(2, 1), 16, MapColor.METAL);
 
+    public static final MachineKit.Tiers ROTARY_SCREEN =
+        MachineKit.machine("rotary_screen", "screening", MachineLayout.items(1, 4), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers SHAKER_TABLE =
+        MachineKit.machine("shaker_table", "table_washing", MachineLayout.items(1, 4).withInputTank(4000), 8, MapColor.METAL);
+
     public static final MachineKit.Tiers LOG_SPLITTER =
         MachineKit.machine("log_splitter", "log_splitting", MachineLayout.items(1, 3), 8, MapColor.METAL);
 

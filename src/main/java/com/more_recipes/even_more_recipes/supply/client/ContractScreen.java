@@ -161,7 +161,7 @@ public class ContractScreen extends Screen {
             ContractRef ref = ref(i);
             if (ref == null)
                 continue;
-            graphics.drawString(font, ref.title().copy().append(tab == 1 ? "  " + ref.percent() + "%" : ""),
+            graphics.drawString(font, ref.title().copy().append(ref.terms().tag()).append(tab == 1 ? "  " + ref.percent() + "%" : ""),
                 x + 8, rowY + 3, 0xFFFFFF);
             int iconX = x + 8;
             for (ContractRef.Line line : ref.lines()) {

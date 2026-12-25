@@ -6,6 +6,7 @@
     "minecraft:red_sand",
     "minecraft:dirt",
     "minecraft:soul_sand",
-    "minecraft:soul_soil"
+    "minecraft:soul_soil",
+    "createevenmorerecipes:mixed_spoil"
   ]
 }

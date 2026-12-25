@@ -44,6 +44,9 @@ from tables_common import g, one  # noqa: E402
 from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, write_json  # noqa: E402
 
 BLOCKS = [
+    ("mixed_spoil", "cube", None, "minecraft:block/coarse_dirt@#8a7c66", "Mixed Spoil",
+     {"craft": (["DG", "SC"], {"D": "minecraft:dirt", "G": "minecraft:gravel", "S": "minecraft:sand", "C": "minecraft:clay_ball"}, 4),
+      "tool": "shovel", "like": "GRAVEL"}),
     ("tatami_mat_block", "cube", "minecraft:hay_block", "minecraft:block/hay_block_top@#b9c27a", "Tatami Mat", {"tool": "hoe", "like": "HAY_BLOCK"}),
     ("riveted_armour_plate", "set", "createevenmorerecipes:armour_steel_plating", "minecraft:block/iron_block@#6f7a64", "Riveted Armour Plate"),
     ("blast_tile", "set", "createevenmorerecipes:armour_steel_plating", "minecraft:block/deepslate_tiles@#7c8770", "Blast Tile"),

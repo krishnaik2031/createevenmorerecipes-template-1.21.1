@@ -6,6 +6,7 @@ import net.createmod.catnip.data.IntAttached;
 import net.minecraft.network.chat.MutableComponent;
 
 import java.util.stream.Stream;
+import net.minecraft.network.chat.Component;
 
 /** Display Links: the board lists percent and title, the dock lists what each line has received. */
 public final class ContractDisplaySources {
@@ -29,6 +30,26 @@ public final class ContractDisplaySources {
         @Override
         public int getPassiveRefreshTicks() {
             return 40;
+        }
+    }
+
+    public static class Company extends ValueListDisplaySource {
+        @Override
+        protected Stream<IntAttached<MutableComponent>> provideEntries(DisplayLinkContext context, int maxRows) {
+            if (!(context.getSourceBlockEntity() instanceof CompanyLedgerBlockEntity ledger))
+                return Stream.empty();
+            return ledger.rows().stream().limit(maxRows)
+                .map(row -> IntAttached.with(row.reputation(), Component.literal(row.name())));
+        }
+
+        @Override
+        protected boolean valueFirst() {
+            return false;
+        }
+
+        @Override
+        public int getPassiveRefreshTicks() {
+            return 100;
         }
     }
 

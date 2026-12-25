@@ -25,6 +25,7 @@ public final class GeneratedDecor {
     private static final List<DeferredItem<BlockItem>> ITEMS = new ArrayList<>();
 
     static {
+        add("mixed_spoil", Block::new, Blocks.GRAVEL);
         add("tatami_mat_block", Block::new, Blocks.HAY_BLOCK);
         add("riveted_armour_plate", Block::new, Blocks.ANDESITE);
         add("riveted_armour_plate_slab", SlabBlock::new, Blocks.ANDESITE);

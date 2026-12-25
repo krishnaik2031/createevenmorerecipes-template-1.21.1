@@ -53,6 +53,116 @@
    "createevenmorerecipes.info.supercompressed.supercompressed_drop_press"
   ]
  },
+ "rotary_screen": {
+  "hash": "dc3f06fbf20f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/rotary_screen_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/rotary_screen/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_rotary_screen_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_rotary_screen_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_rotary_screen/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_spoil.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_coarse_dirt.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/screening/machines/screen_silt.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/workshop/rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_rotary_screen/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_rotary_screen.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_rotary_screen.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_rotary_screen_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_rotary_screen_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:rotary_screen"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_rotary_screen"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_rotary_screen"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.rotary_screen",
+   "block.createevenmorerecipes.compressed_rotary_screen",
+   "createevenmorerecipes.recipe.screening",
+   "createevenmorerecipes.info.machine.rotary_screen",
+   "advancements.createevenmorerecipes.workshop.rotary_screen.title",
+   "advancements.createevenmorerecipes.workshop.rotary_screen.description",
+   "block.createevenmorerecipes.supercompressed_rotary_screen",
+   "block.createevenmorerecipes.supercompressed_rotary_screen.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_rotary_screen"
+  ]
+ },
+ "shaker_table": {
+  "hash": "b218f3fe7ee8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/shaker_table_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/shaker_table_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/shaker_table/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_shaker_table_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_shaker_table_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_shaker_table/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/table_washing/machines/shake_sand.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/table_washing/machines/shake_tailings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/table_washing/machines/shake_gravel.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/workshop/shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_shaker_table/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_shaker_table.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_shaker_table.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_shaker_table_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_shaker_table_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:shaker_table"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_shaker_table"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_shaker_table"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.shaker_table",
+   "block.createevenmorerecipes.compressed_shaker_table",
+   "createevenmorerecipes.recipe.table_washing",
+   "createevenmorerecipes.info.machine.shaker_table",
+   "advancements.createevenmorerecipes.workshop.shaker_table.title",
+   "advancements.createevenmorerecipes.workshop.shaker_table.description",
+   "block.createevenmorerecipes.supercompressed_shaker_table",
+   "block.createevenmorerecipes.supercompressed_shaker_table.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_shaker_table"
+  ]
+ },
  "log_splitter": {
   "hash": "cddc8e3329fd",
   "files": [

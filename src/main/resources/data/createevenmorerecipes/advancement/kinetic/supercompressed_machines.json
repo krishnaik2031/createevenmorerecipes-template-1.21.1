@@ -1526,6 +1526,16 @@
         ]
       }
     },
+    "supercompressed_rotary_screen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_rotary_screen"
+          }
+        ]
+      }
+    },
     "supercompressed_sand_reclaimer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1622,6 +1632,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_sewage_digester"
+          }
+        ]
+      }
+    },
+    "supercompressed_shaker_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_shaker_table"
           }
         ]
       }
@@ -2160,6 +2180,7 @@
       "supercompressed_rifling_bench",
       "supercompressed_rock_candy_crystallizer",
       "supercompressed_rope_walk",
+      "supercompressed_rotary_screen",
       "supercompressed_sand_reclaimer",
       "supercompressed_sandwich_station",
       "supercompressed_sap_boiler",
@@ -2170,6 +2191,7 @@
       "supercompressed_seed_sorter",
       "supercompressed_service_bay",
       "supercompressed_sewage_digester",
+      "supercompressed_shaker_table",
       "supercompressed_shearer",
       "supercompressed_shot_peening_cabinet",
       "supercompressed_sluice_box",
