@@ -1129,5 +1129,24 @@
 "src/main/java/com/more_recipes/even_more_recipes/sweetening/SweeteningRecipe.java": 1,
 "src/main/java/com/more_recipes/even_more_recipes/utility_alloys/hearth/AlloyingRecipe.java": 1,
 "src/main/java/com/more_recipes/even_more_recipes/utility_alloys/quench/TemperingRecipe.java": 1
+},
+"tpl-freight": {
+"src/main/java/com/more_recipes/even_more_recipes/indlog/freight/ContainerPackagerBlock.java": 1,
+"src/main/java/com/more_recipes/even_more_recipes/indlog/freight/ContainerPackagerBlockEntity.java": 1,
+"src/main/java/com/more_recipes/even_more_recipes/indlog/freight/FreightContainerItem.java": 1,
+"src/main/java/com/more_recipes/even_more_recipes/indlog/freight/PalletItem.java": 1,
+"src/main/java/com/more_recipes/even_more_recipes/indlog/freight/PalletWrapperBlock.java": 1,
+"src/main/java/com/more_recipes/even_more_recipes/indlog/freight/PalletWrapperBlockEntity.java": 1
+},
+"tpl-table": {
+"src/main/java/com/more_recipes/even_more_recipes/indlog/floor/IndFloor.java": 7,
+"src/main/java/com/more_recipes/even_more_recipes/travel/Travel.java": 1,
+"src/main/java/com/more_recipes/even_more_recipes/travel/flight/Flight.java": 3,
+"src/main/java/com/more_recipes/even_more_recipes/travel/launch/Launchers.java": 2,
+"src/main/java/com/more_recipes/even_more_recipes/travel/rail/Rails.java": 2,
+"src/main/java/com/more_recipes/even_more_recipes/travel/rope/Ropeways.java": 1,
+"src/main/java/com/more_recipes/even_more_recipes/travel/walk/Walks.java": 3,
+"src/main/java/com/more_recipes/even_more_recipes/travel/wear/Wearables.java": 2,
+"src/main/java/com/more_recipes/even_more_recipes/util/board/BoardBlock.java": 1
 }
 }

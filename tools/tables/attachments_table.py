@@ -17,6 +17,7 @@ An entry is a dict:
   craft   (pattern, key[, count]). Keep the gates: guide/rules.md
   info    what it is for, in a sentence. What it does is added to the tooltip and JEI page
 Optional:
+  ponder  False: no Ponder scene (write your own in scenes_table.py); without it one is written
   name    shown name (default: the id in words)
   map     MapColor constant (default METAL)
 

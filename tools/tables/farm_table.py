@@ -15,6 +15,7 @@ An entry is a dict:
   craft   (top, centre) of the plain recipe CTC/PMP/CKC (C plate, P centre, M mechanism, K shaft), or (pattern, key)
   info    what it does, in a sentence
 Optional:
+  ponder  False: no Ponder scene (write your own in scenes_table.py); without it one is written
   every   "animals": ticks before an animal gives again (3000)
   feed    "animals": an item used up each time ("minecraft:wheat")
   name, mechanism (default "thermal_mechanism"), map (MapColor constant, default METAL)

@@ -27,19 +27,11 @@ import net.neoforged.neoforge.items.IItemHandler;
  */
 public class RackingBayBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
 
-    public enum Tier {
-        STEEL("racking_bay", 6, 8), HEAVY("heavy_racking_bay", 9, 16), COMPRESSED("compressed_racking_bay", 12, 32);
-
-        public final String id;
-        public final int lanes;
-        /** Stacks per lane. */
-        public final int depth;
-
-        Tier(String id, int lanes, int depth) {
-            this.id = id;
-            this.lanes = lanes;
-            this.depth = depth;
-        }
+    /** The size of one bay: the three shipped tiers, plus the racks of storage_table.py. {@code depth}: stacks per lane. */
+    public record Tier(String id, int lanes, int depth) {
+        public static final Tier STEEL = new Tier("racking_bay", 6, 8);
+        public static final Tier HEAVY = new Tier("heavy_racking_bay", 9, 16);
+        public static final Tier COMPRESSED = new Tier("compressed_racking_bay", 12, 32);
     }
 
     /** One lane: the item type (count 1), how many are stored and whether the type is pinned. */

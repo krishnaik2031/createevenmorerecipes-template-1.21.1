@@ -10,6 +10,7 @@ from PIL import ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from tables_common import METALS, Owned, check_keys, g, one, title, write_text  # noqa: E402
+from tables_common import ponder  # noqa: E402
 from trolleys_table import TROLLEYS  # noqa: E402
 import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 
@@ -154,7 +155,7 @@ def main():
     for e in TROLLEYS:
         if e.get("kind") not in KEYS:
             sys.exit("%s: kinds are %s" % (e.get("id"), " ".join(KEYS)))
-        check_keys(e, {"id", "kind", "look", "craft", "info"} | KEYS[e["kind"]], {"name", "map"} | ({"only"} if e["kind"] == "trolley" else set()))
+        check_keys(e, {"id", "kind", "look", "craft", "info"} | KEYS[e["kind"]], {"name", "map", "ponder"} | ({"only"} if e["kind"] == "trolley" else set()))
         uid, name = e["id"], e.get("name", title(e["id"]))
         item = e["kind"] == "trolley"
         key = "%s.%s.%s" % ("item" if item else "block", g.MOD, uid)
@@ -174,6 +175,7 @@ def main():
     write_text(JAVA, java())
     gone = owned.finish()
     print("%d trolley parts, %d removed" % (len(TROLLEYS), gone))
+    ponder()
 
 
 if __name__ == "__main__":

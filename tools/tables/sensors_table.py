@@ -9,10 +9,12 @@ An entry is a dict:
             heat      5 heated, 10 superheated, 15 Ultra     cold           4 chilled, 8 frozen, 12 cryogenic, 15 absolute
             running   15 while a Workshop machine runs       light          0 to 15
             players, monsters, dropped_items   how many within "range"      weather   7 rain, 15 thunderstorm
+                              time     0 sunrise, 4 noon, 8 sunset, 12 midnight
   gives     "analog"            the reading itself, 0 to 15
             ("switch", 12)      15 from that reading on, else 0
             ("pulse", 12, 10)   one pulse of 10 ticks each time the reading gets there
             ("hold", 12, 40)    15 while it is there and 40 ticks after
+            ("window", 0, 7)    15 from the first reading to the second (a shift timer; ("window", 9, 2) goes over the wrap)
   look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel brass
   craft     (pattern, key[, count])
   info      what it is for, in a sentence. What it reads and gives is added to the tooltip and JEI page

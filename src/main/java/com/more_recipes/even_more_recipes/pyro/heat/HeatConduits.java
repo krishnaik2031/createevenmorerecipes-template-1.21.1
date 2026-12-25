@@ -47,6 +47,15 @@ public final class HeatConduits {
     }
 
     /** The heater feeding the vent at {@code vent} and how many conduits away it is. */
+    private static int reach(BlockState conduit) {
+        return conduit.getBlock() instanceof HeatConduitBlock block ? block.reach() : 0;
+    }
+
+    /** Most positions one search looks at. */
+    private static int limit(BlockState first) {
+        return Math.max(MAX_VISITED, 4 * reach(first));
+    }
+
     public record Source(BlockPos pos, int conduits) {}
 
     /** The nearest heater under the line that starts right below the vent and that serves this vent ({@link #findVent}), or null. */
@@ -60,13 +69,13 @@ public final class HeatConduits {
         queue.add(start);
         depth.add(1);
         seen.add(start);
-        for (int visited = 0; visited < MAX_VISITED && !queue.isEmpty(); visited++) {
+        for (int visited = 0; visited < limit(level.getBlockState(start)) && !queue.isEmpty(); visited++) {
             BlockPos at = queue.poll();
             int d = depth.poll();
             BlockPos below = at.below();
             if (!below.equals(vent) && isHeater(level.getBlockState(below)) && vent.equals(findVent(level, below)))
                 return new Source(below.immutable(), d);
-            if (d >= MAX_CONDUITS)
+            if (d >= reach(level.getBlockState(at)))
                 continue;
             for (Direction dir : Direction.values()) {
                 BlockPos next = at.relative(dir);
@@ -90,13 +99,13 @@ public final class HeatConduits {
         queue.add(start);
         depth.add(1);
         seen.add(start);
-        for (int visited = 0; visited < MAX_VISITED && !queue.isEmpty(); visited++) {
+        for (int visited = 0; visited < limit(level.getBlockState(start)) && !queue.isEmpty(); visited++) {
             BlockPos at = queue.poll();
             int d = depth.poll();
             BlockPos above = at.above();
             if (level.getBlockState(above).getBlock() instanceof HeatVentBlock)
                 return above.immutable();
-            if (d >= MAX_CONDUITS)
+            if (d >= reach(level.getBlockState(at)))
                 continue;
             for (Direction dir : Direction.values()) {
                 BlockPos next = at.relative(dir);
@@ -110,8 +119,8 @@ public final class HeatConduits {
     }
 
     /** The heat a vent shows for a source: Seething cools to Kindled past the reach, smouldering stays smouldering. */
-    public static HeatLevel carried(HeatLevel source, int conduits) {
-        if (source == HeatLevel.SEETHING && conduits > SEETHING_REACH)
+    public static HeatLevel carried(HeatLevel source, int conduits, int superheatReach) {
+        if (source == HeatLevel.SEETHING && conduits > superheatReach)
             return HeatLevel.KINDLED;
         return source == HeatLevel.FADING ? HeatLevel.SMOULDERING : source;
     }

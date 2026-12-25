@@ -8,11 +8,16 @@ An entry is a dict:
   carries    ("items", 8)     up to 8 items a move, a move every 8 ticks per taking port
              ("fluid", 100)   mB a tick per taking port
              "redstone"       giving ports repeat the strongest signal any taking port reads
-  reach      most conduit pieces a network is followed over (1 to 256)
+             "heat"           a conduit and a vent ("port"): the vent heats like the burner under the other end. "reach" 1 to 64;
+                              optional "superheat": pieces superheat survives (default: half the reach). The Heat Conduit is 16 and 8
+             "cold"           one block that carries a cold source's level along, no "port" or "port_craft". "reach" 1 to 32 blocks
+                              (the Cold Manifold is 8)
+  reach      most conduit pieces a network is followed over (1 to 256; heat and cold: see above)
   look       (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel brass
   craft      (pattern, key[, count]) of the conduit
   port_craft (pattern, key[, count]) of the port. Keep the gates: guide/rules.md
   info       what it is for, in a sentence. Numbers are added to the tooltips and JEI pages
+  ponder     optional: False for no Ponder scene (write your own in scenes_table.py)
 Optional:
   name, port_name   shown names (default: the ids in words)
   map               MapColor constant (default METAL)
@@ -23,7 +28,7 @@ Example:
    "info": "Feeds a row of vats from one tank."},
 
 A network never loads chunks. A redstone signal at a taking item or fluid port stops it. Two ends only, or a free-hanging line:
-links_table.py. By hand: tubes that carry things you can see (trolleys, packages, riders), heat or cold networks, sorting at the ports.
+links_table.py. By hand: tubes that carry things you can see (trolleys, packages, riders), sorting at the ports.
 """
 
 NETWORKS = [

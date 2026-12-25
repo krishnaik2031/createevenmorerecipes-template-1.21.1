@@ -102,7 +102,7 @@ public final class PyroHeat {
     public static void init() {}
 
     /** Kindled 1, Seething 2, smouldering passive, else none: what a boiler reads from our heaters (like a Blaze Burner). */
-    private static float boilerHeat(BlockState state) {
+    public static float boilerHeat(BlockState state) {
         return switch (state.getValue(BlazeBurnerBlock.HEAT_LEVEL)) {
             case SEETHING -> 2;
             case KINDLED -> 1;
