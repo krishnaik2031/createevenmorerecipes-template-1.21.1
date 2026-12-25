@@ -30,4 +30,14 @@ Example:
 """
 
 NEW_MULTIBLOCKS = [
+    {"id": "grand_screening_plant", "name": "Grand Screening Plant", "tier": "titanium", "size": (5, 4, 5), "time": 160, "stress": 32,
+     "wall": {"id": "screening_plant_casing", "base": (150, 154, 168), "dark": (86, 90, 104), "style": "slat",
+              "craft": (["SB", "BS"], {"S": "titanium_screen_panel", "B": "#gated/plates/titanium"})},
+     "summary": "Breaks, screens and washes aggregate eight at a time. No mesh, and no metal.",
+     "recipes": [("break_stone_bulk", ["9x minecraft:cobblestone"], ["9x minecraft:gravel", "minecraft:flint"]),
+                 ("mix_spoil_bulk", ["2x minecraft:dirt", "2x minecraft:gravel", "2x minecraft:sand", "2x minecraft:clay_ball"], ["8x mixed_spoil"]),
+                 ("screen_spoil_bulk", ["8x mixed_spoil"], ["2x minecraft:gravel", "2x minecraft:sand", "2x minecraft:dirt", "2x minecraft:clay_ball"]),
+                 ("wash_sand_bulk", ["8x minecraft:sand", ("minecraft:water", 800)], ["3x river_silt", "2x minecraft:clay_ball"]),
+                 ("wash_gravel_bulk", ["8x minecraft:gravel", ("minecraft:water", 800)], ["3x minecraft:flint", "2x minecraft:sand"]),
+                 ("wash_tailings_bulk", ["9x gravel_tailings", ("minecraft:water", 500)], ["2x river_silt", "minecraft:sand"])]},
 ]

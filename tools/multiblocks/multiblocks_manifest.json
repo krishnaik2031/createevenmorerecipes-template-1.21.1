@@ -1,0 +1,44 @@
+{
+ "grand_screening_plant": {
+  "hash": "c5cc19ef93d3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/grand_screening_plant_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/screening_plant_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_screening_plant_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_screening_plant_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_screening_plant_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/screening_plant_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/grand_screening_plant_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/screening_plant_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_screening_plant_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_screening_plant_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_screening_plant_controller_off.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/screening_plant_casing.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/grand_screening_plant_controller.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/screening_plant_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/grand_screening_plant_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/screening_plant_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/break_stone_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/mix_spoil_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/screen_spoil_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/wash_gravel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/wash_sand_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_screening_plant/wash_tailings_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:grand_screening_plant_controller"
+   ],
+   [
+    "minecraft:block/mineable/axe",
+    "createevenmorerecipes:screening_plant_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.grand_screening_plant_controller",
+   "createevenmorerecipes.info.gm.grand_screening_plant",
+   "block.createevenmorerecipes.screening_plant_casing"
+  ]
+ }
+}
