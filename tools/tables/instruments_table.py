@@ -27,4 +27,7 @@ By hand: settings on the block, history (peak hold, rate, totals), a panel wider
 """
 
 INSTRUMENTS = [
+    {"id": "water_level_dial", "mount": "wall", "reads": "fluid", "alarm": ("upto", 3), "look": (60, 130, 200),
+     "craft": (["G", "C", "P"], {"G": "minecraft:glass_pane", "C": "minecraft:comparator", "P": "andesite_mechanism"}),
+     "info": "Shows the water in the tank behind the wall and warns before it runs dry."},
 ]

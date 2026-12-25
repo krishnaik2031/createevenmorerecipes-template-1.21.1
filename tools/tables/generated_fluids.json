@@ -1,4 +1,23 @@
 {
+ "flocculant": {
+  "hash": "f2ff3042849c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/flocculant_bucket.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/flocculant_bucket.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table_fluids/flocculant.json"
+  ],
+  "tags": [
+   [
+    "item/fluid_expansion_buckets",
+    "createevenmorerecipes:flocculant_bucket"
+   ]
+  ],
+  "lang": [
+   "fluid_type.createevenmorerecipes.flocculant",
+   "createevenmorerecipes.info.fluids.flocculant",
+   "item.createevenmorerecipes.flocculant_bucket"
+  ]
+ },
  "blended_crude": {
   "hash": "ab3bf473d2fb",
   "files": [

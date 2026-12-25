@@ -47,6 +47,28 @@ public final class GeneratedDecor {
             new double[] {0, 9, 7, 2, 10, 9},
             new double[] {6, 5, 6, 7, 7, 10},
             new double[] {8, 5, 6, 9, 7, 10});
+        add("halite_block", Block::new, Blocks.ANDESITE);
+        add("halite_block_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("halite_block_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("halite_block_wall", WallBlock::new, Blocks.ANDESITE);
+        add("rose_salt_block", Block::new, Blocks.ANDESITE);
+        add("rose_salt_block_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("rose_salt_block_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("rose_salt_block_wall", WallBlock::new, Blocks.ANDESITE);
+        add("epsom_salt_block", Block::new, Blocks.ANDESITE);
+        add("epsom_salt_block_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("epsom_salt_block_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("epsom_salt_block_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("halite_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("rose_salt_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 14, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
         add("mixed_spoil", Block::new, Blocks.GRAVEL);
         add("tatami_mat_block", Block::new, Blocks.HAY_BLOCK);
         add("brushed_stainless_panel", Block::new, Blocks.ANDESITE);

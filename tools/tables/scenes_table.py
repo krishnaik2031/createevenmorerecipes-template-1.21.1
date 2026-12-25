@@ -34,6 +34,15 @@ By hand: moving contraptions, trains, camera moves, items on belts.
 """
 
 SCENES = [
+    {"id": "making_drinking_water", "title": "Making water safe to drink", "for": ["chlorinator", "uv_steriliser"],
+     "build": {(1, 1, 2): ("chlorinator", {"facing": "east"}), (3, 1, 2): ("uv_steriliser", {"facing": "east"})},
+     "steps": [("show", (1, 1, 2)), ("text", (1, 1, 2), "The Chlorinator turns Soft Water into Potable Water. A redstone signal stops it.", "input"),
+               ("show", (3, 1, 2)), ("text", (3, 1, 2), "The UV Steriliser turns 2 mB of Rain Water into 1 mB of Potable Water, only while it has a signal.", "green")]},
+    {"id": "drinking_water", "title": "Drinking from a Fountain", "for": ["drinking_fountain", "water_cooler"],
+     "build": {(1, 1, 2): ("drinking_fountain", {}), (3, 1, 2): ("water_cooler", {})},
+     "steps": [("show", (1, 1, 2)), ("text", (1, 1, 2), "Pipe water into a Drinking Fountain, then drink with an empty hand. A sip takes 250 mB.", "input"),
+               ("text", (1, 1, 2), "Potable, Mineral, Soft and Chilled Water each give their own effect."),
+               ("show", (3, 1, 2)), ("text", (3, 1, 2), "A Water Cooler beside a Cold Plate, at Chilled or colder, makes effects last twice as long.", "blue")]},
     # Dessert Expansion chat 9: the blocks worked by hand
     {"id": "sundae_counter_building", "title": "Building a sundae", "for": ["sundae_counter", "sundae_glass"],
      "build": {(2, 1, 2): "sundae_counter"},

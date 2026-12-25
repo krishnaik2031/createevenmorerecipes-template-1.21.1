@@ -1,4 +1,78 @@
 {
+ "ion_exchange_resin": {
+  "hash": "38aa2b2f4d89",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ion_exchange_resin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ion_exchange_resin.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/parts/ion_exchange_resin.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ion_exchange_resin",
+   "item.createevenmorerecipes.ion_exchange_resin.tooltip.summary"
+  ]
+ },
+ "spent_resin": {
+  "hash": "9b72bff9a642",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/spent_resin.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/spent_resin.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.spent_resin",
+   "item.createevenmorerecipes.spent_resin.tooltip.summary"
+  ]
+ },
+ "alum": {
+  "hash": "7d7c30ed3624",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/alum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/alum.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/parts/alum.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.alum",
+   "item.createevenmorerecipes.alum.tooltip.summary"
+  ]
+ },
+ "halite_crystal": {
+  "hash": "8d4eee426cd1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/halite_crystal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/halite_crystal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.halite_crystal",
+   "item.createevenmorerecipes.halite_crystal.tooltip.summary"
+  ]
+ },
+ "rose_salt_crystal": {
+  "hash": "a0cb9f4fa3d6",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/rose_salt_crystal.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/rose_salt_crystal.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.rose_salt_crystal",
+   "item.createevenmorerecipes.rose_salt_crystal.tooltip.summary"
+  ]
+ },
+ "epsom_salt": {
+  "hash": "320db0d5a4b2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/epsom_salt.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/epsom_salt.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.epsom_salt",
+   "item.createevenmorerecipes.epsom_salt.tooltip.summary"
+  ]
+ },
  "spent_catalyst": {
   "hash": "e7d75ff20532",
   "files": [

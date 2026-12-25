@@ -50,6 +50,12 @@ BLOCKS = [
     ("raptor_skeleton_display", "boxes", None, "minecraft:block/bone_block_side@#e0d6bc|minecraft:block/smooth_stone@#8c8880", "Raptor Skeleton Display",
      {"craft": (["F F", " B ", "SSS"], {"F": "raptor_bone", "B": "minecraft:bone_block", "S": "minecraft:smooth_stone_slab"}), "turns": "facing",
       "boxes": [((1, 0, 3), (15, 2, 13), 1), ((5, 2, 6), (7, 7, 8), 0), ((9, 2, 8), (11, 7, 10), 0), ((4, 7, 6), (12, 9, 10), 0), ((10, 9, 7), (12, 12, 9), 0), ((11, 12, 6), (15, 15, 10), 0), ((1, 8, 7), (4, 9, 9), 0), ((0, 9, 7), (2, 10, 9), 0), ((6, 5, 6), (7, 7, 10), 0), ((8, 5, 6), (9, 7, 10), 0)]}),
+    # Fluid Expansion V: crystals
+    ("halite_block", "set", None, "minecraft:block/quartz_block_side@#e6f0fc", "Halite Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:halite_crystal"})}),
+    ("rose_salt_block", "set", None, "minecraft:block/quartz_block_side@#e8948c", "Rose Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:rose_salt_crystal"})}),
+    ("epsom_salt_block", "set", None, "minecraft:block/calcite", "Epsom Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:epsom_salt"})}),
+    ("halite_lamp", "lamp", None, "minecraft:block/quartz_block_side@#f4f8ff|minecraft:block/iron_block@#8a9099", "Halite Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:halite_crystal", "T": "minecraft:torch"}), "light": 15}),
+    ("rose_salt_lamp", "lamp", None, "minecraft:block/quartz_block_side@#ffb0a0|minecraft:block/iron_block@#8a9099", "Rose Salt Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:rose_salt_crystal", "T": "minecraft:torch"}), "light": 14}),
     ("mixed_spoil", "cube", None, "minecraft:block/coarse_dirt@#8a7c66", "Mixed Spoil",
      {"craft": (["DG", "SC"], {"D": "minecraft:dirt", "G": "minecraft:gravel", "S": "minecraft:sand", "C": "minecraft:clay_ball"}, 4),
       "tool": "shovel", "like": "GRAVEL"}),
