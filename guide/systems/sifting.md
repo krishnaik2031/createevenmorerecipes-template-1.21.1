@@ -105,3 +105,9 @@ Holder `workshop/soil/SoilLife`, generator `tools/sifting/gen_soil.py`.
 - **Ocean Sand** (decor table: sand + kelp) gives shells, sea plants, and rarely `pearl` / `black_pearl` (items table; iron mesh and up).
 - **Decor** (`gen_decor.py`): `shell_bricks` and `mother_of_pearl` families, `pearl_lamp`. `pearl_merchant` Freight contract.
 - **Slag Gravel**: a Rotary Screen recipe, aggregate only (10x cap: no metal).
+
+## Polish and audit (chat 10)
+
+- Ponder step scenes in `tools/tables/scenes_table.py`: `deck_sifter_decks`, `worm_farming`, `graded_soils`.
+- The Worm Bin gives automation only its compost (`WormBinBlockEntity.automation`); its `tpl-device` exception is in `tools/check_allow.json`.
+- Checked by build, `check_all`, boot with and without Sable, and `check_client` pictures. Not played in game.
