@@ -5,6 +5,16 @@
     "createevenmorerecipes:apiary_frame",
     "createevenmorerecipes:ember_fittings",
     "createevenmorerecipes:culinary_seeds",
-    "createevenmorerecipes:banana"
+    "createevenmorerecipes:banana",
+    "createevenmorerecipes:find/ammonite_fossil_0",
+    "createevenmorerecipes:find/ammonite_fossil_1",
+    "createevenmorerecipes:find/trilobite_fossil_0",
+    "createevenmorerecipes:find/raptor_bone_0",
+    "createevenmorerecipes:find/clay_idol_0",
+    "createevenmorerecipes:find/old_coin_0",
+    "createevenmorerecipes:find/silver_coin_0",
+    "createevenmorerecipes:find/crown_coin_0",
+    "createevenmorerecipes:find/rune_tablet_0",
+    "createevenmorerecipes:find/map_corner_0"
   ]
 }
