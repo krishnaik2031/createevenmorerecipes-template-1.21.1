@@ -126,8 +126,7 @@ public class DeliveryDockBlockEntity extends SmartBlockEntity implements IHaveGo
             lines.add(new ContractRef.Line(line.icon(), line.need(), have[i]));
             done &= have[i] >= line.need();
         }
-        ContractRef updated = new ContractRef(ref.owner(), ref.instance(), ref.contract(), lines, ref.vouchers(),
-            ref.reputation(), false);
+        ContractRef updated = ref.withLines(lines);
         ContractLedger ledger = ContractLedger.get(level.getServer());
         if (!done) {
             ledger.update(updated);
@@ -137,7 +136,7 @@ public class DeliveryDockBlockEntity extends SmartBlockEntity implements IHaveGo
         }
         boolean levelUp = ledger.complete(updated);
         vouchers += updated.vouchers();
-        clipboard = ItemStack.EMPTY;
+        clipboard = updated.terms().standing() ? ContractClipboardItem.of(updated.restarted()) : ItemStack.EMPTY;
         ServerPlayer owner = level.getServer().getPlayerList().getPlayer(updated.owner());
         if (owner != null) {
             owner.sendSystemMessage(Component.translatable("createevenmorerecipes.contract.done", updated.title(),
@@ -175,6 +174,15 @@ public class DeliveryDockBlockEntity extends SmartBlockEntity implements IHaveGo
             if (contract == null || ref.lines().size() < contract.items().size() + contract.fluids().size())
                 return stack;
             int[] have = have(ref);
+            if (contract.courier() > 0 && stack.is(Contracts.CRATE.get())) {
+                if (!SealedCrateItem.delivers(stack, ref, level, worldPosition) || have[have.length - 1] > 0)
+                    return stack;
+                if (!simulate) {
+                    have[have.length - 1] = 1;
+                    commit(ref, have);
+                }
+                return stack.copyWithCount(stack.getCount() - 1);
+            }
             if (PackageItem.isPackage(stack)) {
                 // A package is taken only when every item in it is wanted.
                 ItemStackHandler contents = PackageItem.getContents(stack);
@@ -283,6 +291,8 @@ public class DeliveryDockBlockEntity extends SmartBlockEntity implements IHaveGo
         else {
             lines.add(ref.title().copy().withStyle(ChatFormatting.GOLD));
             ref.lines().forEach(line -> lines.add(line.text()));
+            if (ref.terms().courier() > 0)
+                lines.add(Component.translatable("createevenmorerecipes.contract.courier_from", ref.terms().courier()));
         }
         if (vouchers > 0)
             lines.add(Component.translatable("createevenmorerecipes.contract.waiting_vouchers", vouchers));
