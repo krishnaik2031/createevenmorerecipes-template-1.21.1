@@ -20,6 +20,7 @@
 | Two ends joined by a line: hose, buried pipe, item tube, signal cable | One entry in `LINKS` in `tools/tables/links_table.py`, run `tools/tables/gen_links.py` |
 | Trap, jet, fan, sprayer, healing post: works on what is in front of it or round it | One entry in `DEVICES` in `tools/tables/area_devices_table.py`, run `tools/tables/gen_area_devices.py` |
 | Crate, cabinet, museum case, rack or plinth: keeps items and may show them | One entry in `STORAGE` in `tools/tables/storage_table.py`, run `tools/tables/gen_storage.py` |
+| Tank or item store whose equal blocks join into one (up to 3x3, 16 high) | One entry in `TOWERS` in `tools/tables/towers_table.py`, run `tools/tables/gen_towers.py` |
 | Advancement (own, place, effect; also a new tab) | One line in `ADVANCEMENTS` in `tools/tables/advancements_table.py`, run `tools/tables/gen_advancements.py` |
 | Ponder scene of anything else, step by step | One entry in `SCENES` in `tools/tables/scenes_table.py`, run `tools/tables/gen_machine_ponder.py` |
 | Stackable framework multiblock (Industry III): Controller, body and special segments in all six tiers | One entry in `FRAMES` in `tools/tables/frames_table.py`, run `tools/tables/gen_frames.py` |

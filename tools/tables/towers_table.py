@@ -1,0 +1,30 @@
+"""
+Connected tanks and stores (equal blocks join into one, like Create's Fluid Tank), one entry each: run tools/tables/gen_towers.py
+after editing. An entry gives the block with its own block entity type, art, crafting recipe, loot, tags, name, tooltip, JEI page,
+goggle lines, comparator signal and a Ponder scene.
+
+An entry is a dict:
+  id         "brine_tank"
+  kind       "fluid" (one shared tank) or "items" (one shared inventory)
+  holds      "any", or a string of ids and #tags separated by spaces; fluids also "gas" or "liquid"
+  per_block  mB (fluid, 1000 to 64000) or slots (items, 1 to 27) each block adds
+  size       (width, height): the largest footprint (1 to 3, square) and height (1 to 16)
+  look       (metal, "RRGGBB" accent); metals: tables_common.METALS
+  craft      (pattern, {letter: item}[, count])
+  info       what it is, in a sentence (no double quotes)
+Optional:
+  name       shown name (default: the id in words)
+  colour     map colour, a MapColor constant (default "METAL")
+  ponder     False: no scene
+
+Example:
+  {"id": "brine_tank", "kind": "fluid", "holds": "minecraft:water #c:brine", "per_block": 8000, "size": (3, 8), "look": ("steel", "4FA3C7"),
+   "craft": (["P P", "PTP", "P P"], {"P": "#createevenmorerecipes:gated/plates/steel", "T": "create:fluid_tank"}, 2),
+   "info": "A tall tank for brine."},
+
+A pipe, pump and single tank set: fluid_sets_table.py. One-block crates and shelves: storage_table.py. By hand: a shape that is not a
+square column, ports on certain faces only, or processing (frames_table.py towers).
+"""
+
+TOWERS = [
+]

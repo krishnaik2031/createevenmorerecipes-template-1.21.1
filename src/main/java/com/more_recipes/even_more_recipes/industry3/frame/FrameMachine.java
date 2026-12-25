@@ -6,7 +6,11 @@ import java.util.List;
  * One expandable multiblock of Industry III: its controller, its two segment kinds (a BODY that adds throughput and a
  * SPECIAL that unlocks the key recipes) and its shape. Every kind has a block per {@link FrameTier} (Steel, Compressed, Cast Iron).
  */
-public record FrameMachine(String id, String name, FrameShape shape, String bodyName, String specialName, String info) {
+public record FrameMachine(String id, String name, FrameShape shape, String bodyName, String specialName, String info, FrameHook hook) {
+
+    public FrameMachine(String id, String name, FrameShape shape, String bodyName, String specialName, String info) {
+        this(id, name, shape, bodyName, specialName, info, FrameHook.NONE);
+    }
 
     /** Most runs of a recipe in one cycle without a Cast Iron segment (see {@link FrameTier#maxRuns()}). */
     public static final int MAX_RUNS = 64;

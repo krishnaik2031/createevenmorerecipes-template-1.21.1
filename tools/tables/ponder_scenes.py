@@ -10,6 +10,7 @@ from machines_table import MACHINES  # noqa: E402
 from ponder_table import SCENES  # noqa: E402
 from sensors_table import SENSORS  # noqa: E402
 from scenes_table import SCENES as STEPS  # noqa: E402
+from towers_table import TOWERS  # noqa: E402
 
 KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed", "second_fluid", "heat", "cold"}
 
@@ -46,18 +47,51 @@ def all_engines():
 
 
 ACTS = {"show": (1, 2), "hide": (1, 2), "text": (2, 3), "wait": (1, 1), "spin": (2, 2), "click": (2, 3), "set": (2, 2), "swap": (2, 3),
-        "tank": (2, 2), "drop": (2, 2), "signal": (1, 1)}
+        "tank": (2, 2), "drop": (2, 2), "signal": (1, 1),
+        "layers": (1, 2), "highlight": (1, 3)}
+
+
+def of_tower(e):
+    """The automatic scene of a tank or store of towers_table.py: it grows layer by layer."""
+    wide, high = min(e["size"][0], 3), min(e["size"][1], 4)
+    low = 1 if wide > 1 else 2
+    build = {}
+    for y in range(1, high + 1):
+        part = "single" if high == 1 else "bottom" if y == 1 else "top" if y == high else "middle"
+        build[((low, y, low), (low + wide - 1, y, low + wide - 1))] = (e["id"], {"part": part})
+    whole = ((low, 1, low), (low + wide - 1, high, low + wide - 1))
+    name = e.get("name", e["id"].replace("_", " ").title())
+    front = (low, 1, low)
+    steps = [("layers", whole), ("wait", 10), ("text", front, "Equal %s blocks join into one, up to %dx%d and %d high." % (
+        name, e["size"][0], e["size"][0], e["size"][1])), ("highlight", whole, "green", "Every block shows the same contents, and pipes or funnels reach them on any face.")]
+    return {"id": e["id"], "title": "Building a " + name, "for": [e["id"]], "build": build, "steps": steps}
+
+
+def filled(build):
+    """`build` with every ((corner), (corner)) key written out as its cells."""
+    out = {}
+    for at, what in build.items():
+        if isinstance(at[0], tuple):
+            for x in range(at[0][0], at[1][0] + 1):
+                for y in range(at[0][1], at[1][1] + 1):
+                    for z in range(at[0][2], at[1][2] + 1):
+                        out[(x, y, z)] = what
+        else:
+            out[at] = what
+    return out
 
 
 def all_steps():
     """The entries of scenes_table.py, checked."""
-    for e in STEPS:
+    entries = STEPS + [of_tower(t) for t in TOWERS if t.get("ponder", True)]
+    for e in entries:
         uid = e.get("id")
         if not {"id", "title", "for", "build", "steps"} <= set(e) or set(e) - {"id", "title", "for", "build", "steps", "size"}:
             sys.exit("%s: a scene has id, title, for, build, steps and maybe size (tools/tables/scenes_table.py)" % uid)
         size = e.setdefault("size", 5)
-        if not 3 <= size <= 9:
-            sys.exit("%s: size is 3 to 9" % uid)
+        if not 3 <= size <= 15:
+            sys.exit("%s: size is 3 to 15" % uid)
+        e["build"] = filled(e["build"])
         for at in e["build"]:
             if not (0 <= at[0] < size and 0 <= at[1] < 12 and 0 <= at[2] < size):
                 sys.exit("%s: %s is outside the plate" % (uid, at))
@@ -66,10 +100,10 @@ def all_steps():
                 sys.exit("%s: bad step %r" % (uid, (kind, *args)))
             if kind in ("click", "set", "swap", "tank") and args[0] not in e["build"]:
                 sys.exit("%s: %r works on %s, where nothing is built" % (uid, kind, args[0]))
-    ids = [e["id"] for e in STEPS] + [s["id"] for s in SCENES] + [m["id"] for m in MACHINES] + [e["id"] for e in GENERATORS] + [e["id"] for e in SENSORS]
+    ids = [e["id"] for e in entries] + [s["id"] for s in SCENES] + [m["id"] for m in MACHINES] + [e["id"] for e in GENERATORS] + [e["id"] for e in SENSORS]
     if len(set(ids)) != len(ids):
         sys.exit("two Ponder scenes with one id: %s" % sorted({i for i in ids if ids.count(i) > 1}))
-    return STEPS
+    return entries
 
 
 def all_scenes():
