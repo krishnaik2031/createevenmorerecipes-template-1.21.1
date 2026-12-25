@@ -22,4 +22,14 @@ Optional:
 """
 
 SCENES = [
+    # the Bronze foundry of Fluid and Industry chat 2, added with Industry V
+    {"id": "lost_wax_bench", "title": "Casting with the Lost-Wax Bench", "intro": "The Lost-Wax Bench presses wax moulds, then pours bronze into them.",
+     "stress": 6, "item": "createevenmorerecipes:wax_mould", "result": "createevenmorerecipes:cast_bronze_fitting",
+     "fluid": ("createevenmorerecipes:molten_bronze", 2000), "extra": ["A filter on its side picks what it makes."]},
+    {"id": "bell_casting_pit", "title": "Casting bells in the Bell Casting Pit", "intro": "The Bell Casting Pit casts Tuned Alarm Bells.",
+     "stress": 8, "item": "createevenmorerecipes:wax_mould", "result": "createevenmorerecipes:tuned_alarm_bell",
+     "fluid": ("createevenmorerecipes:molten_bronze", 2000), "extra": ["A bell also needs clay and a Cast Bronze Fitting."]},
+    {"id": "centrifugal_caster", "title": "Spinning rings in the Centrifugal Caster", "intro": "The Centrifugal Caster spins molten bronze into rings and sleeves.",
+     "stress": 10, "item": "minecraft:sand", "result": "createevenmorerecipes:bronze_ring",
+     "fluid": ("createevenmorerecipes:molten_bronze", 2000), "extra": ["A filter on its side picks what it makes."]},
 ]

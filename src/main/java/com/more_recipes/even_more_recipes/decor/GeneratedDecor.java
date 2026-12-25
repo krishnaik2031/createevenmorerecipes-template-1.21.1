@@ -98,6 +98,35 @@ public final class GeneratedDecor {
             new double[] {0, 13, 0, 16, 16, 16},
             new double[] {6, 2, 6, 10, 13, 10},
             new double[] {3, 0, 3, 13, 2, 13});
+        add("dark_steel_plating", Block::new, Blocks.ANDESITE);
+        add("dark_steel_plating_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("dark_steel_plating_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("dark_steel_plating_wall", WallBlock::new, Blocks.ANDESITE);
+        add("dark_steel_bars", IronBarsBlock::new, Blocks.ANDESITE);
+        shaped("dark_steel_railing", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 14, 2, 16, 16},
+            new double[] {14, 0, 14, 16, 16, 16},
+            new double[] {2, 14, 14, 14, 16, 16},
+            new double[] {2, 7, 14.5, 14, 8.5, 15.5});
+        shaped("dark_steel_catwalk", BoxDecorBlock::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 14, 0, 16, 16, 16},
+            new double[] {0, 12, 0, 16, 14, 2},
+            new double[] {0, 12, 14, 16, 14, 16});
+        shaped("sheet_metal_duct", BoxDecorBlock.Pillar::new, Blocks.ANDESITE, 0, false,
+            new double[] {3, 0, 3, 13, 16, 4},
+            new double[] {3, 0, 12, 13, 16, 13},
+            new double[] {3, 0, 4, 4, 16, 12},
+            new double[] {12, 0, 4, 13, 16, 12});
+        shaped("duct_flange", BoxDecorBlock.Pillar::new, Blocks.ANDESITE, 0, false,
+            new double[] {4, 2, 4, 12, 14, 12},
+            new double[] {2, 0, 2, 14, 2, 14},
+            new double[] {2, 14, 2, 14, 16, 14});
+        shaped("louvred_vent", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 15, 16, 16, 16},
+            new double[] {0, 2, 13, 16, 4, 15},
+            new double[] {0, 6, 13, 16, 8, 15},
+            new double[] {0, 10, 13, 16, 12, 15},
+            new double[] {0, 14, 13, 16, 16, 15});
     }
 
     private GeneratedDecor() {}
