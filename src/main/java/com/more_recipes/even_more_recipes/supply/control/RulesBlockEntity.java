@@ -30,6 +30,8 @@ public abstract class RulesBlockEntity extends NetworkBlockEntity implements IHa
         public final ItemStack stack;
         public int first;
         public int second;
+        /** Priority 0-2, used by boards with priorities. */
+        public int level;
 
         Row(ItemStack stack, int first, int second) {
             this.stack = stack;
@@ -56,7 +58,7 @@ public abstract class RulesBlockEntity extends NetworkBlockEntity implements IHa
                 return false;
             stack = FluidStock.of(FluidStock.fluid(held));
         }
-        if (stack.isEmpty() || rows.size() >= ROWS)
+        if (stack.isEmpty() || rows.size() >= maxRows())
             return false;
         for (Row row : rows)
             if (ItemStack.isSameItemSameComponents(row.stack, stack))
@@ -68,6 +70,17 @@ public abstract class RulesBlockEntity extends NetworkBlockEntity implements IHa
 
     protected Row newRow(ItemStack stack) {
         return new Row(stack, FluidStock.is(stack) ? 1000 : 1, 0);
+    }
+
+    public int maxRows() {
+        return ROWS;
+    }
+
+    public void cycleLevel(int index) {
+        if (index < 0 || index >= rows.size())
+            return;
+        rows.get(index).level = (rows.get(index).level + 1) % 3;
+        changed();
     }
 
     public void removeRow(int index) {
@@ -112,6 +125,8 @@ public abstract class RulesBlockEntity extends NetworkBlockEntity implements IHa
         for (Row row : rows) {
             CompoundTag tag = StackRows.row(row.stack, row.first, registries);
             tag.putInt("Second", row.second);
+            if (row.level > 0)
+                tag.putInt("Level", row.level);
             list.add(tag);
         }
         return list;
@@ -149,8 +164,11 @@ public abstract class RulesBlockEntity extends NetworkBlockEntity implements IHa
         for (Tag each : tag.getList("Rows", Tag.TAG_COMPOUND)) {
             CompoundTag row = (CompoundTag) each;
             ItemStack stack = StackRows.stack(row, registries);
-            if (!stack.isEmpty())
-                rows.add(new Row(stack, row.getInt("Count"), row.getInt("Second")));
+            if (stack.isEmpty())
+                continue;
+            Row read = new Row(stack, row.getInt("Count"), row.getInt("Second"));
+            read.level = row.getInt("Level");
+            rows.add(read);
         }
     }
 
