@@ -59,6 +59,11 @@ LINES = {
         "ramp": [(0.00, "#1a0f12"), (0.20, "#24161a"), (0.40, "#492722"), (0.60, "#6b3224"), (0.80, "#b8581f"),
                  (0.92, "#f48f32"), (1.00, "#ffd070")],
     },
+    # Cryosteel: the sheet block's pale ice blue, over the top tiers of the tables (Blazesteel and Cryosteel graded)
+    "cryosteel": {
+        "sheet": MOD + ":cryosteel_sheet_block",
+        "ramp": [(0.00, "#142a3e"), (0.20, "#1e3a52"), (0.45, "#3f6d8e"), (0.70, "#5e94b5"), (0.90, "#d6f1fa"), (1.00, "#f4fcff")],
+    },
     # Fortified Steel (chat 5c, the Cast Iron-graded machines): the teal nitrided-steel ramp of tools/alloys/gen_alloy_assets.py
     "fortified_steel": {
         "sheet": MOD + ":fortified_steel_sheet_block",
@@ -277,7 +282,8 @@ AUTO = [
     ("compressed_candle_dipper", False),
 ]
 OLD_SHEETS = tuple(MOD + ":%s_sheet_block" % m for m in SUPER_LINE)
-METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel"}
+METAL = {"titanium": "Titanium", "blazesteel": "Blazesteel", "fortified_steel": "Fortified Steel",
+         "cryosteel": "Cryosteel"}
 
 # Invisible block (no item, no loot, no model) that belongs to a machine.
 CONTROLLERS = [

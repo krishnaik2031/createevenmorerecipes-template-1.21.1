@@ -8,7 +8,7 @@ An entry is a dict:
               Compressed 10x that)
   ramp        its colours, dark to light, 2 or more: ("2E3A34", "5C7266", "A9C2B4")
   from        the set it is upgraded from: "steel", "titanium", ... (each block = that block + a sheet + the mechanism + 2 bolts)
-  metal       the metal of its sheets, bolts and sheet block: gated/plates/<metal>, gated/bolts/<metal>, <metal>_sheet_block (these
+  metal       the metal of its sheets, bolts and sheet block: gated/plates/<metal>, gated/bolts/<metal> (blazesteel: its rods), <metal>_sheet_block (these
               must exist: a new metal needs them first)
 Optional:
   name        shown name (default: the id in words)

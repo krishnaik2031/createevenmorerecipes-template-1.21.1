@@ -10,7 +10,7 @@ An entry is a dict:
                     in (2 with the second tank), 4 item results, 6 with the fluids out
   stress            SU per RPM (8x Compressed, 32x Supercompressed)
   look              (shape, accent RGB); shapes: press drum hood hopper tank tower bed
-  metal             cast_iron | bronze | steel | titanium | carbon_steel: plates, gears, sheet block, casing colour (the
+  metal             cast_iron | bronze | steel | titanium | carbon_steel | blazesteel | cryosteel: plates, gears, sheet block, casing colour (the
                     Supercompressed upgrade metal is art.SUPER_LINE)
   craft             (top, centre) of the plain recipe CTC/PMP/CKC (C plate, P centre, M mechanism, K shaft), or
                     (pattern, key) for your own. Keep the gates: guide/rules.md

@@ -13,7 +13,7 @@ An entry is a dict:
             ("void", 90)     destroys what is over 90 % (a stack or a bucket at a time)
             ("pull", 8)      moves items (mB for a tank) from the block behind the plate into the host, up to 8 a time (every 8 ticks)
             ("push", 8)      the other way round
-  look    (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel brass
+  look    (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel brass
   craft   (pattern, key[, count]). Keep the gates: guide/rules.md
   info    what it is for, in a sentence. What it does is added to the tooltip and JEI page
 Optional:

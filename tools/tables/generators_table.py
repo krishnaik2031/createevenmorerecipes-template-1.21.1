@@ -13,7 +13,7 @@ An entry is a dict:
                                                                  is its best (as the Anemometer: 48 there)
                                   "water"                        the block below: flowing water full speed, still water half
                 heat, wind and water stand alone or beside burned fuels, never two of them
-  look          (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel
+  look          (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel
   craft         (pattern, key) of the plain block. Keep the gates: guide/rules.md
   info          what it is, in a sentence. Numbers and fuels are added to the JEI text by the generator
 Optional:
