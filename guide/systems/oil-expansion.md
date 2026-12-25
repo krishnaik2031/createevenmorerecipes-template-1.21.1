@@ -1,6 +1,6 @@
 # Oil Expansion
 
-Plan: `guide/plans/oil-expansion-plan.md`. Builds on the Fluid Expansion wells (`fluid-expansion.md`) and Oil Works.
+Plan: `guide/plans/archive/oil-expansion-plan.md`. Builds on the Fluid Expansion wells (`fluid-expansion.md`) and Oil Works.
 
 ## Chat 1: drilling (`fluids/drilling/`)
 
