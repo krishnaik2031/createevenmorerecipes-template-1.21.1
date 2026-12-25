@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from area_devices_table import DEVICES  # noqa: E402
 from tables_common import (METALS, TURN, Owned, action_code, action_words, check_actions, check_fluid, check_keys, fluid_id, g,  # noqa: E402
-                           listed, names, one, said, title, write_text)
+                           listed, names, one, ponder, said, title, write_text)
 import art  # noqa: E402
 
 JAVA = g.JAVA / "areakit/GeneratedAreaDevices.java"
@@ -22,7 +22,7 @@ BODY = [((0, 0, 4), (16, 16, 16), "#side"), ((2, 2, 1), (14, 14, 4), "#front"), 
 def check(e):
     uid = e["id"]
     check_keys(e, {"id", "area", "does", "look", "craft", "info"},
-               {"when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map"})
+               {"when", "spares", "every", "stress", "fluid", "sets_fire", "particle", "compressed", "name", "mechanism", "map", "ponder"})
     if (e["area"][0], len(e["area"])) not in (("beam", 3), ("around", 2)) or e["area"][1] < 1:
         sys.exit('%s: area is ("beam", reach, width) or ("around", radius)' % uid)
     if e["area"][1] * (2 if e.get("compressed") else 1) > 32:
@@ -141,6 +141,7 @@ def main():
     write_text(JAVA, java(rows))
     print("%d area devices, %d removed" % (len(DEVICES), owned.finish()))
 
+    ponder()  # their Ponder scenes (ponder_tables.py)
 
 if __name__ == "__main__":
     main()

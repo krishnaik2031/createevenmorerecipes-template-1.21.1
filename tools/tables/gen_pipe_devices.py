@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from pipe_devices_table import DEVICES  # noqa: E402
-from tables_common import METALS, TURN, Owned, check_fluid, check_keys, fluid_id, g, names, one, said, title, write_text  # noqa: E402
+from tables_common import METALS, TURN, Owned, check_fluid, check_keys, fluid_id, g, names, one, said, title, ponder, write_text  # noqa: E402
 import art  # noqa: E402
 
 JAVA = g.JAVA / "pipekit/GeneratedPipeDevices.java"
@@ -19,7 +19,7 @@ BODY = [((3, 3, 2), (13, 13, 14), "#drum"), ((2, 2, 0), (14, 14, 2), "#front"), 
 def check(e):
     uid = e["id"]
     check_keys(e, {"id", "rate", "look", "craft", "info"},
-               {"redstone", "dial", "only", "into", "heat", "compressed", "name", "mechanism", "map"})
+               {"redstone", "dial", "only", "into", "heat", "compressed", "name", "mechanism", "map", "ponder"})
     if e["look"][0] not in METALS:
         sys.exit("%s: metals are %s" % (uid, " ".join(METALS)))
     dial = e.get("dial")
@@ -130,6 +130,7 @@ def main():
     write_text(JAVA, java())
     print("%d pipe devices, %d removed" % (len(DEVICES), owned.finish()))
 
+    ponder()  # their Ponder scenes (ponder_tables.py)
 
 if __name__ == "__main__":
     main()
