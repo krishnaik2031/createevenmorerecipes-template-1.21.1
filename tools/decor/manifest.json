@@ -802,6 +802,107 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/platform_pillar.json"
     ]
   },
+  "tea_house_lantern": {
+    "shape": "lamp",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tea_house_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tea_house_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tea_house_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tea_house_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tea_house_lantern.json"
+    ]
+  },
+  "tea_house_wall_lantern": {
+    "shape": "wall_lamp",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tea_house_wall_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tea_house_wall_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tea_house_wall_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tea_house_wall_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tea_house_wall_lantern.json"
+    ]
+  },
+  "tatami_mat": {
+    "shape": "cube",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tatami_mat.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tatami_mat.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tatami_mat.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tatami_mat.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tatami_mat.json"
+    ]
+  },
+  "tatami_mat_slab": {
+    "shape": "slab",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tatami_mat_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tatami_mat_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tatami_mat_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tatami_mat_slab.json"
+    ]
+  },
+  "tatami_mat_stairs": {
+    "shape": "stairs",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tatami_mat_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tatami_mat_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tatami_mat_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tatami_mat_stairs.json"
+    ]
+  },
+  "tatami_mat_wall": {
+    "shape": "wall",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tatami_mat_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tatami_mat_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tatami_mat_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tatami_mat_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tatami_mat_wall.json"
+    ]
+  },
+  "shoji_screen": {
+    "shape": "bars",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoji_screen_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoji_screen_post_ends.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoji_screen_cap.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoji_screen_cap_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoji_screen_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shoji_screen_side_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shoji_screen.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shoji_screen.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shoji_screen.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shoji_screen.json"
+    ]
+  },
+  "tea_house_table": {
+    "shape": "table",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/tea_house_table.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tea_house_table.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tea_house_table.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tea_house_table.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tea_house_table.json"
+    ]
+  },
   "dark_steel_plating": {
     "shape": "cube",
     "tool": "pickaxe",

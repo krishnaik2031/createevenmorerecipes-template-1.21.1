@@ -1,7 +1,7 @@
 # Dessert Expansion
 
 <!-- tldr -->
-**TL;DR** Desserts only, built in chats (plan: memory `dessert-expansion-plan`). Chat 1 (built): bean to bar. Cocoa Conche, Tempering Table and Chocolate Moulder (three `Station` rows with Compressed / Supercompressed twins), cocoa mass / butter / powder, four tempered chocolate fluids, two moulds, Dark and Ruby Chocolate Bars and four giant placeable bars. Chat 2 (built): Chocolatier II (Enrober, pralines, assortment box, surprise eggs, fondue pot, hot chocolates, sculptures, Chocolate Bliss). Chat 3 (built): the frozen parlour (Gelato Freezer, Soft Serve Machine, Cone Iron, Ice Shaver, 20 treats, Refreshed). Chat 4 (built): parlour and shop (Sundae Counter, sundaes and banana splits, four floats, Dessert Display Case, Candy Jar, Dessert Vending Machine, bananas). Chat 5 (built): candy works (Cotton Candy Spinner, Taffy Puller, Rock Candy Crystallizer, Jawbreaker Drum, gummy and jelly moulds, 14 sweets). Chat 6 (built): custards and meringue (Custard Pot, wobbling flan / chocolate pudding / panna cotta, Kitchen Torch and creme brulee, mousse, tiramisu, meringue, macarons, souffle, trifle). Chat 7 (built): world desserts (Waffle Iron, Crepe Griddle, Mochi Mortar, kulfi, mochi, dango, dorayaki, churro and fried variants).
+**TL;DR** Desserts only, built in chats (plan: memory `dessert-expansion-plan`). Chat 1 (built): bean to bar. Cocoa Conche, Tempering Table and Chocolate Moulder (three `Station` rows with Compressed / Supercompressed twins), cocoa mass / butter / powder, four tempered chocolate fluids, two moulds, Dark and Ruby Chocolate Bars and four giant placeable bars. Chat 2 (built): Chocolatier II (Enrober, pralines, assortment box, surprise eggs, fondue pot, hot chocolates, sculptures, Chocolate Bliss). Chat 3 (built): the frozen parlour (Gelato Freezer, Soft Serve Machine, Cone Iron, Ice Shaver, 20 treats, Refreshed). Chat 4 (built): parlour and shop (Sundae Counter, sundaes and banana splits, four floats, Dessert Display Case, Candy Jar, Dessert Vending Machine, bananas). Chat 5 (built): candy works (Cotton Candy Spinner, Taffy Puller, Rock Candy Crystallizer, Jawbreaker Drum, gummy and jelly moulds, 14 sweets). Chat 6 (built): custards and meringue (Custard Pot, wobbling flan / chocolate pudding / panna cotta, Kitchen Torch and creme brulee, mousse, tiramisu, meringue, macarons, souffle, trifle). Chat 7 (built): world desserts (Waffle Iron, Crepe Griddle, Mochi Mortar, kulfi, mochi, dango, dorayaki, churro and fried variants). Chat 8 (built): boba, taro and matcha (Milk Tea Bar, Cup Sealer, cassava, taro, tea house decor).
 - **Code**: `culinary/chocolate/` (`Chocolate` holder, `ChocolateFoods`, `GiantBars`, `GiantBarBlock`, `MoulderBlockEntity`, `ConchingRecipe`, `ChocolateTemperingRecipe`, `MouldingRecipe`). The table is `tools/culinary/culinary_chocolate_table.py`.
 - **Generated (never hand-edit)**: `tools/culinary/gen_culinary_chocolate.py`, then `gen_culinary_kitchen.py` / `gen_culinary_core.py` (tags), `gen_culinary_twins.py`, `gen_culinary_advancements.py`, `tools/culinary2/gen_culinary2_dining.py` (food groups), `gen_culinary_drinks.py`, `gen_culinary_showpieces.py`, `tools/fluids/gen_fluid_textures.py`, `tools/supercompressed/gen_supercompressed.py`.
 - **Rules**: no mixin, no new gate (Tempering Table needs a Precision Mechanism). No food back into ingredients.
@@ -89,7 +89,7 @@ No mixin, no new gate (the Jawbreaker Drum needs a Precision Mechanism). Code `c
 No mixin, no new gate. Code `culinary/custard/`, table `culinary_custard_table.py`, generator `gen_culinary_custard.py`; the plain dishes are lines of `foods_table.py` (then `gen_foods.py`).
 
 - **Custard Pot** (`custard_cooking`, a heated `Station` row, Andesite Mechanism, 2 stress, 2000 mB Milk tank, twins): flan, chocolate pudding, panna cotta, custard, untorched creme brulee, mousse; 250 mB Milk each, about 10 s at 16 RPM.
-- **Elsewhere**: Brick Oven bakes ladyfingers, meringues, three macarons and the chocolate souffle (meringue mix is a Create mixing recipe); the Plating Station makes tiramisu and trifle.
+- **Elsewhere**: Brick Oven bakes ladyfingers, meringues, three macarons and the chocolate souffle (meringue mix is a Create mixing recipe); tiramisu and trifle are pressed (Create compacting).
 - **Wobbling desserts** (`WobbleDessertBlock`, `wobble` 0-5, scheduled ticks only): wobble when placed or sneak-clicked; a click eats the whole dessert (Sugar Rush and food records by hand).
 - **Kitchen Torch** (64 uses): `KitchenTorchItem` stays in the crafting grid one use worn; a Deployer holding it uses `keep_held_item`, so it does not wear there.
 - **Not verified**: all art and models, the wobble, JEI layout, the torch and processing in a world. No Ponder scenes (polish chat).
@@ -99,8 +99,21 @@ No mixin, no new gate. Code `culinary/custard/`, table `culinary_custard_table.p
 No mixin, no new gate. Code `culinary/worldsweets/`, table `culinary_worldsweets_table.py`, generator `gen_culinary_worldsweets.py`; the dishes except Kulfi are lines of `foods_table.py` (then `gen_foods.py`).
 
 - **Stations** (`Station` rows, Andesite Mechanism, twins): Waffle Iron (`waffle_ironing`, heated, 2 stress, no tank), Crepe Griddle (`crepe_griddling`, heated, 2 stress, Milk tank), Mochi Mortar (`mochi_pounding`, 3 stress, Water tank).
-- **Dishes**: waffles (plain, chocolate, cinnamon; berry at the Plating Station), crepes (chocolate on the griddle; berry and banana plated), dorayaki, Sweet Bean Paste (from Soybeans), mochi, dango, mitarashi and hanami dango, matcha mochi, daifuku, berry daifuku, ice cream mochi.
+- **Dishes**: waffles (plain, chocolate, cinnamon; berry pressed with its toppings), crepes (chocolate on the griddle; berry and banana pressed), dorayaki, Sweet Bean Paste (from Soybeans), mochi, dango, mitarashi and hanami dango, matcha mochi, daifuku, berry daifuku, ice cream mochi.
 - **Elsewhere**: Kulfi is a Gelato Freezer recipe (Cardamom); Deep Fryer makes banana fritters, funnel cake and fried ice cream; chocolate and caramel churros are plated from the existing Churro. Gulab jamun already existed.
 - **Extras**: kulfi and ice cream mochi are in the frozen treats (Refreshed); Tatami Mat decor block; "Dessert World Tour" advancement.
 - **Not verified**: all art and models, JEI layout, processing in a world. No Ponder scenes (polish chat; the three stations are in the Ponder tags).
+
+## Chat 8 as built (boba, taro and matcha)
+
+No mixin, no new gate. Code `culinary/boba/`; table `culinary_boba_table.py`, generator `gen_culinary_boba.py`; crops in `tools/tables/crops_table.py`, foods in `foods_table.py`, tea house decor in `gen_decor.py`.
+
+- **Crops**: Cassava (grows half as fast, wild in jungles) and Taro (wild in swamps). First users of the crops template.
+- **Ingredients**: Tapioca Starch (milled), Tapioca Pearls (heated mixing), Berry / Melon / Honey Popping Pearls (mixing), Tea Cup (3 paper -> 4), Cup Lid (pressing), Taro Paste and Taro Balls (Mochi Mortar).
+- **Milk Tea Bar** (`MilkTeaBarBlock extends ShelfBlock`, by hand only): slot 0 Tea Cup, 1 tea or matcha mug (`#milk_tea_teas`), 2 Milk Bucket, 3-4 pearls (`#milk_tea_pearls`), 5 Sugar / Honey Bottle / Caramel. Serving returns the mug and bucket.
+- **Milk Tea** (`MilkTeaItem`): parts in `minecraft:container`, food = tea + 2 milk + 2 per different topping + 1 sweetener, max 16, keeps the tea's effects; two toppings and a sweetener make it a Perfect Blend (saturation 0.8). Stacks to 1.
+- **Cup Sealer** (`cup_sealer`, `KineticDevice`, 2 stress, 2 s per cup at 32 RPM): Milk Tea + Cup Lid -> Sealed Milk Tea (stacks to 16, drinks faster).
+- **Desserts**: tapioca pudding, matcha mousse, macaron, waffle, crepe and tiramisu, taro balls and daifuku. All give Sugar Rush.
+- **Fixed**: the chat 6 and 7 "plated" desserts used recipe type `plating` (the Plating Barrel's), so no one could make them. They are Create compacting now.
+- **Not verified**: all art (never seen in game), the bar and sealer in a world, JEI layout.
 
