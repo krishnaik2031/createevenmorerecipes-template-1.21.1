@@ -93,6 +93,7 @@ public final class ContractPackets {
         ContractLedger ledger = ContractLedger.get(player.server);
         ContractLedger.Account account = ledger.account(player.getUUID());
         long now = player.server.overworld().getGameTime();
+        ledger.name(player.getUUID(), player.getGameProfile().getName());
         ledger.refresh(account, now, player.getRandom(), false);
         var ops = player.registryAccess().createSerializationContext(NbtOps.INSTANCE);
 
@@ -111,7 +112,7 @@ public final class ContractPackets {
             if (c == null)
                 continue;
             ContractRef shown = new ContractRef(player.getUUID(), player.getUUID(), id, c.lines(), c.vouchers(),
-                c.reputation(), false);
+                c.reputation(), false, c.terms(0));
             ContractRef.CODEC.encodeStart(ops, shown).result().ifPresent(offers::add);
         }
         data.put("Offers", offers);
@@ -145,10 +146,14 @@ public final class ContractPackets {
             switch (packet.action()) {
                 case TAKE -> {
                     ResourceLocation id = ResourceLocation.tryParse(packet.id());
-                    ContractRef ref = id == null ? null : ledger.take(player.getUUID(), id);
-                    if (ref != null)
+                    ContractRef ref = id == null ? null : ledger.take(player.getUUID(), id,
+                        player.server.overworld().getGameTime());
+                    if (ref != null) {
+                        ledger.name(player.getUUID(), player.getGameProfile().getName());
                         ItemHandlerHelper.giveItemToPlayer(player, ContractClipboardItem.of(ref));
-                    else
+                        if (ref.terms().courier() > 0)
+                            ItemHandlerHelper.giveItemToPlayer(player, SealedCrateItem.of(ref, player));
+                    } else
                         player.displayClientMessage(
                             Component.translatable("createevenmorerecipes.contract.full"), true);
                 }

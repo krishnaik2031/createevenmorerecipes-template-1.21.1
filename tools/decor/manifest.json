@@ -1,4 +1,16 @@
 {
+  "mixed_spoil": {
+    "shape": "cube",
+    "tool": "shovel",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/mixed_spoil.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mixed_spoil.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mixed_spoil.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mixed_spoil.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mixed_spoil.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/mixed_spoil.json"
+    ]
+  },
   "tatami_mat_block": {
     "shape": "cube",
     "tool": "hoe",

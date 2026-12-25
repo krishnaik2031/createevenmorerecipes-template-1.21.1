@@ -21,17 +21,20 @@ def amount(spec):
 
 
 def contract(e):
-    check_keys(e, {"id", "title", "level", "vouchers", "reputation"}, {"items", "fluids", "weight"})
+    check_keys(e, {"id", "title", "level", "vouchers", "reputation"}, {"items", "fluids", "weight", "time", "standing", "courier"})
     uid = e["id"]
     if not 1 <= e["level"] <= 5 or e["vouchers"] < 1 or e["reputation"] < 1:
         sys.exit("%s: level is 1 to 5, vouchers and reputation at least 1" % uid)
-    if not e.get("items") and not e.get("fluids"):
+    if not e.get("items") and not e.get("fluids") and not e.get("courier"):
         sys.exit("%s: needs items or fluids" % uid)
     if uid in shipped.CONTRACTS:
         sys.exit("%s: gen_supply_chat6.py already has this contract" % uid)
     data = {"level": e["level"], "vouchers": e["vouchers"], "reputation": e["reputation"]}
     if "weight" in e:
         data["weight"] = e["weight"]
+    for key in ("time", "standing", "courier"):
+        if key in e:
+            data[key] = e[key]
     if e.get("items"):
         data["items"] = [amount(s) for s in e["items"]]
     if e.get("fluids"):

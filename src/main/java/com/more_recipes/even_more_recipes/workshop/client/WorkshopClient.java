@@ -22,6 +22,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import com.more_recipes.even_more_recipes.workshop.screening.client.ScreeningClient;
 
 /**
  * Client side of the Workshop update. Each machine adds ONE line per method (its own {@code <machine>/client/}
@@ -40,6 +41,7 @@ public final class WorkshopClient {
         SifterClient.init();
         LoomClient.init();
         MeshUpkeepClient.init();
+        ScreeningClient.init();
         GravelSupplyClient.init();
         BellowsClient.init();
         HoneyClient.init();
@@ -64,6 +66,7 @@ public final class WorkshopClient {
         SifterClient.registerRenderers(event);
         LoomClient.registerRenderers(event);
         MeshUpkeepClient.registerRenderers(event);
+        ScreeningClient.registerRenderers(event);
         GravelSupplyClient.registerRenderers(event);
         BellowsClient.registerRenderers(event);
         HoneyClient.registerRenderers(event);
@@ -81,6 +84,7 @@ public final class WorkshopClient {
         SifterClient.registerVisuals();
         LoomClient.registerVisuals();
         MeshUpkeepClient.registerVisuals();
+        ScreeningClient.registerVisuals();
         GravelSupplyClient.registerVisuals();
         BellowsClient.registerVisuals();
         HoneyClient.registerVisuals();
