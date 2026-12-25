@@ -9,7 +9,7 @@ An entry is a dict:
             "case"     glass on four sides, items inside
             "shelf"    open at the front, items inside, a board under each row
             "plinth"   items on top
-  look      (material, accent RGB); materials: cast_iron bronze steel, or an RGB of your own (wood, stone)
+  look      (material, accent RGB); materials: cast_iron bronze steel titanium carbon_steel, or an RGB of your own (wood, stone)
   craft     (pattern, key[, count]). Keep the gates: guide/rules.md
   info      what it is for, in a sentence. The rest is added to the tooltip and JEI page
 Optional:

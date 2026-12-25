@@ -12,7 +12,7 @@ An entry is a dict:
   line      the item: {"id": "rubber_hose", "covers": blocks one item reaches, "look": (shape, base RGB, accent RGB) as in items_table.py,
                        "craft": (pattern, key[, count])}
   shown     RGB of the hanging line, or None: buried, nobody sees it
-  look      (metal, accent RGB) of the end block; metals: cast_iron bronze steel
+  look      (metal, accent RGB) of the end block; metals: cast_iron bronze steel titanium carbon_steel
   craft     (pattern, key[, count]) of the end block (a link takes two). Keep the gates: guide/rules.md
   info      what it is for, in a sentence. Numbers are added to the tooltips and JEI pages
 Optional:

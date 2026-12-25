@@ -132,7 +132,7 @@ def check(m):
 
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--art":
-        sheet = Image.new("RGBA", (16 * 12, 16))
+        sheet = Image.new("RGBA", (16 * 4 * len(g.METALS), 16))
         for n, (metal, colour) in enumerate(g.METALS.items()):
             for k, img in enumerate(f(colour, (70, 140, 190), c) for c in (False, True) for f in (g.casing, g.ribbed)):
                 sheet.paste(img, (16 * (n * 4 + k), 0))
@@ -167,7 +167,7 @@ def main():
             owned.file(g.DATA / ("advancement/%s.json" % path))
         # gen_supercompressed.py writes these but never deletes: owned here so that they go with the entry
         sup = "supercompressed_" + uid
-        metal = {"cast_iron": "fortified_steel", "bronze": "titanium", "steel": "blazesteel"}[m["metal"]]
+        metal = g.SUPER_LINE[m["metal"]]
         owned.file(g.ASSETS / ("models/block/%s/block.json" % sup), g.ASSETS / ("models/item/%s.json" % sup),
                    g.ASSETS / ("blockstates/%s.json" % sup), g.DATA / ("loot_table/blocks/%s.json" % sup),
                    g.RECIPES / ("crafting/%s.json" % sup),

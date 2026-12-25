@@ -9,7 +9,7 @@ An entry is a dict:
              ("fluid", 100)   mB a tick per taking port
              "redstone"       giving ports repeat the strongest signal any taking port reads
   reach      most conduit pieces a network is followed over (1 to 256)
-  look       (metal, accent RGB); metals: cast_iron bronze steel brass
+  look       (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel brass
   craft      (pattern, key[, count]) of the conduit
   port_craft (pattern, key[, count]) of the port. Keep the gates: guide/rules.md
   info       what it is for, in a sentence. Numbers are added to the tooltips and JEI pages

@@ -114,7 +114,7 @@ def fill_marks(path, *blocks):
 
 
 # Casing colours of the small table blocks, and how a model facing north turns to each side
-METALS = {"cast_iron": (92, 95, 102), "bronze": (176, 122, 62), "steel": (128, 138, 150)}
+METALS = g.METALS
 TURN = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
 
 
@@ -250,7 +250,7 @@ def own_super(owned, uid, metal, textures):
     """gen_supercompressed.py writes the Supercompressed files of `compressed_<uid>` but never deletes: a table line owns them, so
     that they go with it. `textures`: the file names it writes under textures/block/supercompressed/<line>/."""
     sup = "supercompressed_" + uid
-    line = {"cast_iron": "fortified_steel", "bronze": "titanium", "steel": "blazesteel"}[metal]
+    line = g.SUPER_LINE[metal]
     owned.file(g.ASSETS / ("models/block/%s/block.json" % sup), g.ASSETS / ("models/item/%s.json" % sup),
                g.ASSETS / ("blockstates/%s.json" % sup), g.DATA / ("loot_table/blocks/%s.json" % sup),
                g.RECIPES / ("crafting/%s.json" % sup),
