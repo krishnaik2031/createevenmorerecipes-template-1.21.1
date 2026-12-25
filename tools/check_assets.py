@@ -101,6 +101,8 @@ from crops_table import CROP_PLANTS  # noqa: E402
 sys.path.insert(0, str(TOOLS / "frontier2"))
 from f2_table import FIBRE_CROPS  # noqa: E402
 CULINARY_PLANTS = {c[0] + "_plant" for c in CULINARY_CROPS + CULINARY2_CROPS} | {p[0] for p in CULINARY_PERENNIALS + CULINARY2_PERENNIALS} | {c[0] + "_plant" for c in FIBRE_CROPS}  # + Frontier + Workshop fibre crops
+from machines_table import MACHINES as TABLE_MACHINES  # noqa: E402
+LANES += tuple(p + m["id"] + "_lane" for m in TABLE_MACHINES if m.get("rows") for p in ("parallel_", "routed_", "compressed_parallel_"))
 NO_ITEM = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", "coffee_bush", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS, *CULINARY_PLANTS, *CROP_PLANTS}
 NO_LOOT = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
 
