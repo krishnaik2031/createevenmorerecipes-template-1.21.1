@@ -37,12 +37,12 @@ public class SensorBlock extends DirectionalBlock implements IWrenchable {
     /** Whether the condition held at the last look (for {@link Output#PULSE} and {@link Output#HOLD}). */
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
-    /** Shape of the signal: the reading itself, on or off, one pulse when it turns on, or on and a while longer. */
-    public enum Output { ANALOG, SWITCH, PULSE, HOLD }
+    /** Shape of the signal: the reading itself, on or off, one pulse when it turns on, on and a while longer, or on inside a window. */
+    public enum Output { ANALOG, SWITCH, PULSE, HOLD, WINDOW }
 
     /**
-     * @param threshold the reading from which SWITCH, PULSE and HOLD count as on
-     * @param ticks     length of the pulse, or of the time it holds on
+     * @param threshold the reading from which SWITCH, PULSE and HOLD count as on; WINDOW: its first reading
+     * @param ticks     length of the pulse, or of the time it holds on; WINDOW: its last reading (below the first: over the wrap)
      * @param interval  ticks between two looks
      * @param range     blocks, for the readings that look for entities
      */
@@ -98,6 +98,12 @@ public class SensorBlock extends DirectionalBlock implements IWrenchable {
         Direction towards = state.getValue(FACING);
         BlockPos at = pos.relative(towards);
         int reading = level.isLoaded(at) ? spec.reading().read(level, pos, at, towards, spec.range()) : 0;
+        if (spec.output() == Output.WINDOW) {
+            int from = spec.threshold();
+            int to = spec.ticks();
+            boolean inside = from <= to ? reading >= from && reading <= to : reading >= from || reading <= to;
+            reading = inside ? 15 : 0;
+        }
         if (state.getValue(INVERTED))
             reading = spec.output() == Output.ANALOG ? 15 - reading : reading >= spec.threshold() ? 0 : 15;
         boolean on = spec.output() == Output.ANALOG ? reading > 0 : reading >= spec.threshold();
@@ -106,7 +112,7 @@ public class SensorBlock extends DirectionalBlock implements IWrenchable {
         int power = on ? 15 : 0;
         switch (spec.output()) {
             case ANALOG -> power = reading;
-            case SWITCH -> {}
+            case SWITCH, WINDOW -> {}
             case PULSE -> {
                 power = on && !was ? 15 : 0;
                 if (power > 0)

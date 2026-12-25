@@ -45,8 +45,15 @@ public class HeatConduitBlock extends Block {
         }
     }
 
+    private final int reach;
+
     public HeatConduitBlock(Properties properties) {
+        this(properties, HeatConduits.MAX_CONDUITS);
+    }
+
+    public HeatConduitBlock(Properties properties, int reach) {
         super(properties);
+        this.reach = reach;
         BlockState state = stateDefinition.any();
         for (BooleanProperty arm : ARMS.values())
             state = state.setValue(arm, false);
@@ -59,6 +66,11 @@ public class HeatConduitBlock extends Block {
     }
 
     /** Whether a conduit at {@code pos} joins the neighbour on {@code dir}. */
+    /** How many conduit pieces a line of this kind carries heat over. */
+    public int reach() {
+        return reach;
+    }
+
     private static boolean joins(BlockState neighbour, Direction dir) {
         if (HeatConduits.isConduit(neighbour) || neighbour.getBlock() instanceof HeatVentBlock && dir == Direction.UP)
             return true;

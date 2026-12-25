@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from attachments_table import ATTACHMENTS  # noqa: E402
 from tables_common import METALS, TURN, Owned, check_keys, g, one, title, write_text  # noqa: E402
+from tables_common import ponder  # noqa: E402
 import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/attachkit/GeneratedAttachments.java"
@@ -71,7 +72,7 @@ public final class GeneratedAttachments {
 def main():
     owned = Owned(HERE / "generated_attachments.json", __file__, g.TOOLS / "art.py")
     for e in ATTACHMENTS:
-        check_keys(e, {"id", "host", "does", "look", "craft", "info"}, {"name", "map"})
+        check_keys(e, {"id", "host", "does", "look", "craft", "info"}, {"name", "map", "ponder"})
         uid, name = e["id"], e.get("name", title(e["id"]))
         key = "block.%s.%s" % (g.MOD, uid)
         if e["look"][0] not in METALS or e["host"] not in HOSTS or not e["does"]:
@@ -88,6 +89,7 @@ def main():
     write_text(JAVA, java())
     gone = owned.finish()
     print("%d attachments, %d removed" % (len(ATTACHMENTS), gone))
+    ponder()
 
 
 if __name__ == "__main__":

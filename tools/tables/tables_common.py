@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 import re
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -101,6 +102,11 @@ def write_text(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_text(encoding="utf-8") != text:
         path.write_text(text, encoding="utf-8")
+
+
+def ponder():
+    """Rewrites the Ponder scenes: a new, changed or removed table line has its scene at once (ponder_tables.py)."""
+    subprocess.run([sys.executable, str(HERE / "gen_machine_ponder.py")], check=True)
 
 
 def fill_marks(path, *blocks):

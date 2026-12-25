@@ -21,6 +21,7 @@ KINDS = {
     "catcher_rail": (0, "cart_catcher_rail", True, ("When a cart passes", "Takes it into the inventory beside it.")),
     "walkway": (3, "moving_walkway", True, ("When turning", "Carries riders, up to {1} blocks a tick.")),
     "escalator": (3, "escalator", True, ("When turning", "Carries riders up or down, up to {1} blocks a tick.")),
+    "roller": (1, "gravity_roller", True, ("On a stepped ramp", "Moves items and packages downhill at {0} blocks a tick.")),
     "cannon": (3, "launch_cannon", True, ("When powered", "Throws riders at a Launch Marker up to {0} blocks away.")),
     "pad": (3, "angled_launch_pad", True, ("When stepped on", "Throws you the way it faces, at one of three strengths.")),
     "seat": (2, "trolley_seat", False, ("R-Click on a rail", "Ride at up to {0} blocks a tick, {1} rider(s).")),
@@ -49,6 +50,8 @@ def check(e):
 def code(uid, kind, args):
     if kind == "speed_rail":
         call = 'speedRail("%s", %sf, %s)' % (uid, *args)
+    elif kind == "roller":
+        call = 'roller("%s", %s)' % (uid, *args)
     elif kind == "brake_rail":
         call = 'brakeRail("%s", %s)' % (uid, *args)
     elif kind == "station_rail":

@@ -9,6 +9,8 @@ An entry is a dict:
             "case"     glass on four sides, items inside
             "shelf"    open at the front, items inside, a board under each row
             "plinth"   items on top
+            "rack"     a Racking Bay: lanes of one item type each, far more than 54 stacks. Takes only id, shape, craft, info,
+                       name, map and: lanes (1-16), depth (stacks a lane, 1-64), colour (RGB)
   look      (material, accent RGB); materials: cast_iron bronze steel, or an RGB of your own (wood, stone)
   craft     (pattern, key[, count]). Keep the gates: guide/rules.md
   info      what it is for, in a sentence. The rest is added to the tooltip and JEI page
@@ -25,7 +27,7 @@ Example:
   {"id": "relic_case", "slots": 4, "shape": "case", "shows": (2, 2), "limit": 1, "look": ((110, 74, 44), (200, 160, 60)), "tool": "axe",
    "craft": (["GGG", "GSG", "PPP"], {"G": "minecraft:glass", "S": "minecraft:stick", "P": "#minecraft:planks"}), "info": "Shows your finds."},
 
-By hand: more than 54 slots, connected blocks (transport_sets_table.py has vaults), fluids, items that keep their contents when broken.
+By hand: more than 54 slots (other than a rack), connected blocks (transport_sets_table.py has vaults), fluids, items that keep their contents when broken.
 """
 
 STORAGE = [

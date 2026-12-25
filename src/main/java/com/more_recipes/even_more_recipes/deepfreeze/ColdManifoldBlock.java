@@ -31,10 +31,18 @@ public class ColdManifoldBlock extends Block {
     public static final EnumProperty<ColdLevel> COLD = ColdPlateBlock.COLD;
     /** Manifolds between the source and this block (1 = next to the source), 0 = no cold. */
     public static final int MAX_HOPS = 8;
-    public static final IntegerProperty HOPS = IntegerProperty.create("hops", 0, MAX_HOPS);
+    public static final IntegerProperty HOPS = IntegerProperty.create("hops", 0, 32);
+
+    private final int reach;
 
     public ColdManifoldBlock(Properties properties) {
+        this(properties, MAX_HOPS);
+    }
+
+    /** {@code reach}: hops a line of this kind carries cold, at most 32. */
+    public ColdManifoldBlock(Properties properties, int reach) {
         super(properties);
+        this.reach = reach;
         registerDefaultState(defaultBlockState().setValue(COLD, ColdLevel.NONE).setValue(HOPS, 0));
     }
 
@@ -75,7 +83,7 @@ public class ColdManifoldBlock extends Block {
             if (other.getBlock() instanceof ColdManifoldBlock) {
                 int otherHops = other.getValue(HOPS);
                 // only from a block closer to its source than this one (anything, while this one has no cold yet)
-                if (otherHops < 1 || otherHops >= MAX_HOPS || (own > 0 && otherHops >= own))
+                if (otherHops < 1 || otherHops >= reach || (own > 0 && otherHops >= own))
                     continue;
                 found = other.getValue(COLD);
                 foundHops = otherHops + 1;

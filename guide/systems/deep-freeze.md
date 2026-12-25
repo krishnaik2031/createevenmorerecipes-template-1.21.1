@@ -4,13 +4,13 @@
 **Contents** (lines `start-end`, size; Read only the range you need):
 - Chat 1: the cold gate (built): `18-27`, 2.0 KB
 - The cold gate checks: `28-33`, 0.9 KB
-- Chat 2: the cold network (built; generator `tools/deepfreeze/gen_cold_network.py`): `34-41`, 2.3 KB
-- Chat 3: Cryo Works II (built; machines in `tools/industry4/gen_industry4.py`, items and blocks in `tools/deepfreeze/gen_cryo_works2.py`): `47-53`, 1.1 KB
-- Chat 4: Cryo Arsenal and gear (built; generator `tools/deepfreeze/gen_arsenal.py`, plus rows in `gen_rockets.py`, `gen_armory.py` and `gen_upgrade_textures.py`): `61-73`, 4.7 KB
-- Chat 5: Grand structures and power (built; generators `tools/multiblocks/gen_multiblocks.py` rows and `tools/deepfreeze/gen_power.py`): `78-88`, 5.6 KB
-- Ponder: `89-91`, 0.5 KB
-- Chat 6: Decor (built; generator `tools/deepfreeze/gen_decor.py`, Java `deepfreeze/DeepFreezeDecor`): `92-92`, 0.1 KB
-- Chat 7: audit (built): `101-104`, 0.5 KB
+- Chat 2: the cold network (built; generator `tools/deepfreeze/gen_cold_network.py`): `34-42`, 2.4 KB
+- Chat 3: Cryo Works II (built; machines in `tools/industry4/gen_industry4.py`, items and blocks in `tools/deepfreeze/gen_cryo_works2.py`): `48-54`, 1.1 KB
+- Chat 4: Cryo Arsenal and gear (built; generator `tools/deepfreeze/gen_arsenal.py`, plus rows in `gen_rockets.py`, `gen_armory.py` and `gen_upgrade_textures.py`): `62-74`, 4.7 KB
+- Chat 5: Grand structures and power (built; generators `tools/multiblocks/gen_multiblocks.py` rows and `tools/deepfreeze/gen_power.py`): `79-89`, 5.6 KB
+- Ponder: `90-92`, 0.5 KB
+- Chat 6: Decor (built; generator `tools/deepfreeze/gen_decor.py`, Java `deepfreeze/DeepFreezeDecor`): `93-93`, 0.1 KB
+- Chat 7: audit (built): `102-105`, 0.5 KB
 <!-- /contents -->
 
 **TL;DR** More cryo machines, items and blocks around the cold system (Cold Plate, `ColdLevel` NONE/CHILLED/FROZEN/CRYOGENIC/ABSOLUTE, Cryo Works, Cryo Forge; see `cryosteel.md`), gated by three new mechanisms: **Chilled < Frozen < Ice**, with the Cryo Mechanism (Absolute, Cryosteel) staying on top. Package `deepfreeze/` (holder `DeepFreeze`, client `deepfreeze/client/` later), JEI `compat/jei/DeepFreezeJEI`, generator `tools/deepfreeze/gen_deepfreeze.py` (new Cryo Works machines are rows in `tools/industry4/gen_industry4.py`, group CRYO), advancements `advancement/deepfreeze/` (children of `cryosteel/root`). Planned in 7 chats; this file lists what is built.
@@ -36,6 +36,7 @@ All four blocks live in `DeepFreeze` (block + item + creative tab; textures `tex
 | Block | Gate | What it does |
 |---|---|---|
 | Cold Manifold (`ColdManifoldBlock`, crafts 2) | Chilled | `cold` (the Cold Plate's shared property) + `hops` 0-8. A source (Cold Plate, Ice Chest, Cryogenic Trap) next to it makes it hops 1, each manifold after it +1, max **8**. No block entity: `neighborChanged` schedules one tick, which recomputes and only writes when the answer changes. A manifold takes cold from another only if that one has **fewer hops** (anything while it has none), so cutting a line empties it at once (no loop keeps itself warm). Every cold reader (`ColdLevel.around`, the Grand controller, hatches, FanBoosters) sees it as a plate: no machine changed. |
+| Table manifolds (`carries: "cold"` in `tools/tables/networks_table.py`) | per line | `ColdManifoldBlock` with its own reach (`hops` goes to 32 for them). |
 | Compressed Cold Plate (`CompressedColdPlateBlock`) | Frozen | A Cold Plate with **16,000 mB** tanks and its own BE type (`ColdPlateBlockEntity` got a capacity constructor; the 3-arg one keeps 4000). Same fluids, drain 10 mB / 20 t, same Display Source. Recipe `SBS/BPB/SFS`: gated Steel plates, Blue Ice, a Cold Plate, a Frozen Mechanism. |
 | Frost Sensor (`FrostSensorBlock`) | Chilled | Own property `sensed` (never `cold`, so it is not a source). Redstone and comparator by the best level on its 6 sides: none 0, chilled 3, frozen 7, cryogenic 11, absolute 15 (`SIGNAL`). Read on neighbour change (2-tick schedule), no ticker. |
 | Ice Chest (`IceChestBlock` / `IceChestBlockEntity`) | Chilled | Item-fed cold source, shares `cold`. 6 slots; Ice 1200 t, Packed Ice 4800 t, Blue Ice 12000 t (chilled), Dry Ice 3600 t (frozen; `ExpansionItems.DRY_ICE`). Burns one tick per tick **only while a machine asks** (`ColdNetwork.demanded`, cached every 5 t); a started item finishes first, then the best item (highest level, longest) is eaten. Shows the burning item's level, or the best stored one. Click with fuel loads, empty hand takes everything back; hoppers insert only; contents drop on break. Nothing comes out (no water). |

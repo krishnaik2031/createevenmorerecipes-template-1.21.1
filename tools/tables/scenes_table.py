@@ -1,6 +1,7 @@
 """
 Ponder scenes of anything, step by step, one entry each; run tools/tables/gen_machine_ponder.py after editing. A single-block Workshop
-machine has a ready scene in ponder_table.py; machines and engines from the tables have theirs without an entry.
+machine has a ready scene in ponder_table.py; machines, engines, sensors, towers, trolley parts, plates, networks, instruments, farm
+machines and drives from the tables have theirs without an entry ("ponder": False on the table line turns it off).
 
 An entry is a dict:
   id        name of the scene, not used by another
