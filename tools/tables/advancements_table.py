@@ -20,4 +20,10 @@ By hand: triggers of our own (guide/adding_blocks.md).
 """
 
 ADVANCEMENTS = [
+    # Culinary III chat 1
+    ("culinary3/spit_and_skewer", "rotisserie_chicken", "culinary/root", "Over the Coals", "Own a Rotisserie Chicken and a Souvlaki",
+     {"get": ["rotisserie_chicken", "souvlaki"], "every": True}),
+    ("culinary3/world_tour", "lamb_tagine", "culinary3/spit_and_skewer", "Around the World in Eight Pots",
+     "Own a dish from every hands-on station: ceviche, doner, satay, hummus, schnitzel, pierogi, risotto and tagine",
+     {"get": ["ceviche", "doner_kebab", "satay", "hummus", "schnitzel", "pierogi", "risotto", "lamb_tagine"], "every": True, "frame": "challenge", "xp": 100}),
 ]

@@ -118,6 +118,23 @@
     "createevenmorerecipes:honey_popping_pearls",
     "createevenmorerecipes:tea_cup",
     "createevenmorerecipes:cup_lid",
-    "createevenmorerecipes:taro_paste"
+    "createevenmorerecipes:taro_paste",
+    "createevenmorerecipes:marinated_chicken",
+    "createevenmorerecipes:marinated_pork",
+    "createevenmorerecipes:marinated_beef",
+    "createevenmorerecipes:marinated_lamb",
+    "createevenmorerecipes:peanut_sauce",
+    "createevenmorerecipes:red_curry_paste",
+    "createevenmorerecipes:green_curry_paste",
+    "createevenmorerecipes:breadcrumbs",
+    "createevenmorerecipes:breaded_pork_cutlet",
+    "createevenmorerecipes:breaded_chicken_cutlet",
+    "createevenmorerecipes:battered_fish",
+    "createevenmorerecipes:breaded_cheese",
+    "createevenmorerecipes:raw_ravioli",
+    "createevenmorerecipes:raw_gyoza",
+    "createevenmorerecipes:raw_pierogi",
+    "createevenmorerecipes:raw_empanada",
+    "createevenmorerecipes:raw_wonton"
   ]
 }

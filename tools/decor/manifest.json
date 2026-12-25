@@ -1357,5 +1357,93 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/louvred_vent.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/louvred_vent.json"
     ]
+  },
+  "terracotta_kitchen_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/terracotta_kitchen_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/terracotta_kitchen_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/terracotta_kitchen_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/terracotta_kitchen_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/terracotta_kitchen_tile.json"
+    ]
+  },
+  "terracotta_kitchen_tile_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/terracotta_kitchen_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/terracotta_kitchen_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/terracotta_kitchen_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/terracotta_kitchen_tile_slab.json"
+    ]
+  },
+  "terracotta_kitchen_tile_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/terracotta_kitchen_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/terracotta_kitchen_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/terracotta_kitchen_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/terracotta_kitchen_tile_stairs.json"
+    ]
+  },
+  "terracotta_kitchen_tile_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/terracotta_kitchen_tile_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/terracotta_kitchen_tile_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/terracotta_kitchen_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/terracotta_kitchen_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/terracotta_kitchen_tile_wall.json"
+    ]
+  },
+  "butcher_block_counter": {
+    "shape": "cube",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/butcher_block_counter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/butcher_block_counter.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/butcher_block_counter.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/butcher_block_counter.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/butcher_block_counter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/butcher_block_counter.json"
+    ]
+  },
+  "copper_kitchen_lamp": {
+    "shape": "wall_lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/copper_kitchen_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/copper_kitchen_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/copper_kitchen_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/copper_kitchen_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/copper_kitchen_lamp.json"
+    ]
+  },
+  "extractor_duct": {
+    "shape": "flanged_pipe",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/extractor_duct.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/extractor_duct_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/extractor_duct.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/extractor_duct.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/extractor_duct.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/extractor_duct.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/extractor_duct.json"
+    ]
   }
 }
