@@ -231,6 +231,7 @@ public final class IndLog {
         DISPLAY_SOURCES.register(modEventBus);
         IndBulk.init();
         IndFloor.init();
+        com.more_recipes.even_more_recipes.indlog.freight.FreightKit.init();
         com.more_recipes.even_more_recipes.indlog.twins.IndTwins.init();
     }
 
@@ -246,6 +247,7 @@ public final class IndLog {
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        com.more_recipes.even_more_recipes.indlog.freight.FreightKit.registerCapabilities(event);
         ProductionPortBlockEntity.registerPortCapabilities(event, LINE_FEEDER_BE.get());
         ProductionPortBlockEntity.registerPortCapabilities(event, FLUID_PRODUCTION_PORT_BE.get());
         CargoPackagerBlockEntity.registerCargoCapabilities(event, CONTAINER_PACKAGER_BE.get());
@@ -261,6 +263,7 @@ public final class IndLog {
         List<DeferredItem<? extends Item>> items = new java.util.ArrayList<>(List.of(LINE_FEEDER_ITEM, FLUID_PRODUCTION_PORT_ITEM, PRODUCTION_PLANNER_ITEM, LINE_METER_ITEM,
             ANDON_TOWER_ITEM, SHIFT_TIMER_ITEM, CONTAINER_PACKAGER_ITEM, PALLET_WRAPPER_ITEM, FREIGHT_FROGPORT_ITEM,
             FREIGHT_POSTBOX_ITEM));
+        items.addAll(com.more_recipes.even_more_recipes.indlog.freight.FreightKit.tabItems());
         items.addAll(IndBulk.tabItems());
         items.addAll(IndFloor.tabItems());
         items.addAll(com.more_recipes.even_more_recipes.indlog.twins.IndTwins.tabItems());

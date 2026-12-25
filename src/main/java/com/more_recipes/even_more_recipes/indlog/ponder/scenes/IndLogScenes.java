@@ -12,6 +12,11 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import com.more_recipes.even_more_recipes.indlog.floor.IndFloor;
+import com.more_recipes.even_more_recipes.indlog.freight.FreightKit;
+import com.more_recipes.even_more_recipes.travel.TravelKit;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Industrial Logistics: the production line parts, freight, bulk fluid and gas, the factory floor and the Compressed /
@@ -30,16 +35,24 @@ public final class IndLogScenes {
             .addStoryBoard("indlog/line_production", IndLogScenes::lineProduction, AllCreatePonderTags.LOGISTICS, INDLOG);
         helper.forComponents(id("line_efficiency_meter"), id("andon_tower"), id("shift_timer"))
             .addStoryBoard("indlog/line_monitoring", IndLogScenes::lineMonitoring, AllCreatePonderTags.LOGISTICS, INDLOG);
-        helper.forComponents(id("container_packager"), id("pallet_wrapper"), id("freight_frogport"), id("freight_postbox"))
+        List<ResourceLocation> freight = new ArrayList<>(List.of(id("container_packager"), id("pallet_wrapper"), id("freight_frogport"),
+                id("freight_postbox")));
+        FreightKit.packagers().forEach(m -> freight.add(m.block().getId()));
+        helper.forComponents(freight.toArray(ResourceLocation[]::new))
             .addStoryBoard("indlog/freight", IndLogScenes::freight, AllCreatePonderTags.LOGISTICS, INDLOG);
         helper.forComponents(id("canister_rack"), id("cylinder_rack"), id("fluid_router"), id("pumping_station"))
             .addStoryBoard("indlog/bulk", IndLogScenes::bulk, INDLOG);
-        helper.forComponents(id("gravity_roller"), id("steel_gravity_roller"), id("blazesteel_gravity_roller"))
+        List<ResourceLocation> rollers = new ArrayList<>(List.of(id("gravity_roller"), id("steel_gravity_roller"),
+                id("blazesteel_gravity_roller")));
+        TravelKit.rollers().forEach(roller -> rollers.add(id(roller)));
+        helper.forComponents(rollers.toArray(ResourceLocation[]::new))
             .addStoryBoard("indlog/gravity_rollers", IndLogScenes::gravityRollers, INDLOG);
         helper.forComponents(id("freight_lift"))
             .addStoryBoard("indlog/freight_lift", IndLogScenes::freightLift, AllCreatePonderTags.LOGISTICS, INDLOG);
-        helper.forComponents(id("racking_bay"), id("heavy_racking_bay"), id("compressed_racking_bay"), id("picking_display"),
-                id("cross_dock_gate"))
+        List<ResourceLocation> warehouse = new ArrayList<>(List.of(id("racking_bay"), id("heavy_racking_bay"),
+                id("compressed_racking_bay"), id("picking_display"), id("cross_dock_gate")));
+        IndFloor.tableRacks().forEach(m -> warehouse.add(m.block().getId()));
+        helper.forComponents(warehouse.toArray(ResourceLocation[]::new))
             .addStoryBoard("indlog/warehouse", IndLogScenes::warehouse, AllCreatePonderTags.LOGISTICS, INDLOG);
         helper.forComponents(id("compressed_line_feeder"), id("supercompressed_line_feeder"),
                 id("compressed_container_packager"), id("supercompressed_container_packager"),
