@@ -8,7 +8,8 @@ A CONTRACTS entry is a dict:
   items       ["64x minecraft:bricks", "32x #minecraft:stone_bricks"]   (specs: tables_common.py; a bare id is ours)
   fluids      [("minecraft:water", 8000)]                              (items, fluids or both)
   vouchers, reputation
-Optional: weight (default 1: how often it is offered)
+Optional: weight (default 1: how often it is offered), time (rush: seconds to fill it once taken), standing (True: restarts when
+filled, one reward per round), courier (blocks: a Sealed Crate to carry that far to a Delivery Dock; no items needed)
 
 An EXCHANGE entry: {"id": "clock", "item": "minecraft:clock", "count": 1, "cost": 5, "level": 2}. Vanilla comforts and decoration
 only: no metal and nothing gated (checked).
@@ -17,6 +18,28 @@ The contracts and offers that shipped with Supply Chain are written by tools/sup
 """
 
 CONTRACTS = [
+    # Courier runs: carry a Sealed Crate.
+    {"id": "parcel_run", "title": "Parcel Run", "level": 1, "vouchers": 4, "reputation": 10, "courier": 300},
+    {"id": "county_courier", "title": "County Courier", "level": 2, "vouchers": 10, "reputation": 20, "courier": 1000},
+    {"id": "long_haul", "title": "Long Haul", "level": 4, "vouchers": 30, "reputation": 60, "courier": 4000, "time": 2400},
+    # Rush orders: a time limit, better pay.
+    {"id": "rush_breakfast", "title": "Rush Breakfast", "level": 1, "items": ["32x minecraft:bread", "16x minecraft:cooked_chicken"], "vouchers": 8, "reputation": 14, "time": 600},
+    {"id": "rush_repairs", "title": "Rush Repairs", "level": 2, "items": ["64x minecraft:stone_bricks", "32x minecraft:glass"], "vouchers": 18, "reputation": 28, "time": 900},
+    {"id": "rush_gearbox", "title": "Rush Gearbox", "level": 3, "items": ["64x create:cogwheel", "32x create:large_cogwheel"], "vouchers": 30, "reputation": 45, "time": 1200},
+    # Standing contracts: they start over when filled.
+    {"id": "standing_grain", "title": "Standing Grain Order", "level": 2, "items": ["128x minecraft:wheat"], "vouchers": 6, "reputation": 8, "standing": True},
+    {"id": "standing_timber", "title": "Standing Timber Order", "level": 2, "items": ["128x #minecraft:logs"], "vouchers": 6, "reputation": 8, "standing": True},
+    {"id": "standing_stone", "title": "Standing Stone Order", "level": 3, "items": ["256x minecraft:cobblestone"], "vouchers": 8, "reputation": 10, "standing": True},
+    # Industry and bulk fluids.
+    {"id": "boiler_works", "title": "Boiler Works", "level": 3, "items": ["16x createevenmorerecipes:cast_iron_ingot", "64x minecraft:coal"], "vouchers": 24, "reputation": 40},
+    {"id": "bronze_fittings", "title": "Bronze Fittings", "level": 3, "items": ["32x #createevenmorerecipes:gated/ingots/bronze"], "vouchers": 22, "reputation": 40},
+    {"id": "mill_supply", "title": "Mill Supply", "level": 2, "items": ["64x createevenmorerecipes:white_flour"], "vouchers": 10, "reputation": 20},
+    {"id": "gasket_order", "title": "Gasket Order", "level": 3, "items": ["32x createevenmorerecipes:rubber"], "vouchers": 18, "reputation": 32},
+    {"id": "bolted_frames", "title": "Bolted Frames", "level": 4, "items": ["64x createevenmorerecipes:wrought_iron_bolts"], "vouchers": 32, "reputation": 60},
+    {"id": "diesel_depot", "title": "Diesel Depot", "level": 4, "fluids": [("createevenmorerecipes:diesel", 16000)], "vouchers": 30, "reputation": 55},
+    {"id": "fuel_blend", "title": "Fuel Blend", "level": 4, "fluids": [("createevenmorerecipes:ethanol", 16000), ("createevenmorerecipes:biodiesel", 8000)], "vouchers": 32, "reputation": 60},
+    {"id": "refinery_bulk", "title": "Bulk Lubricant", "level": 5, "fluids": [("createevenmorerecipes:synthetic_lubricant", 24000)], "vouchers": 50, "reputation": 100},
+    {"id": "harbour_water", "title": "Harbour Water", "level": 3, "fluids": [("minecraft:water", 64000)], "vouchers": 20, "reputation": 36},
 ]
 
 EXCHANGE = [

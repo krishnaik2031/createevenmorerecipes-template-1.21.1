@@ -19,6 +19,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
+import net.minecraft.network.codec.ByteBufCodecs;
 
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
@@ -40,6 +41,30 @@ public final class Contracts {
         "contract_clipboard", ContractClipboardItem::new, new Item.Properties().stacksTo(1));
 
     public static final DeferredItem<Item> VOUCHER = ITEMS.registerSimpleItem("freight_voucher");
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SealedCrateItem.Crate>> CRATE_DATA =
+        COMPONENTS.registerComponentType("sealed_crate",
+            builder -> builder.persistent(SealedCrateItem.Crate.CODEC)
+                .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(SealedCrateItem.Crate.CODEC)));
+    public static final DeferredItem<SealedCrateItem> CRATE = ITEMS.registerItem(
+        "sealed_crate", SealedCrateItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredBlock<PlayerOrderBoardBlock> ORDERS = BLOCKS.registerBlock(
+        "player_order_board", PlayerOrderBoardBlock::new, props(MapColor.COLOR_BLUE));
+    public static final DeferredItem<BlockItem> ORDERS_ITEM = ITEMS.registerSimpleBlockItem(ORDERS);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlayerOrderBoardBlockEntity>> ORDERS_BE =
+        BLOCK_ENTITY_TYPES.register("player_order_board",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new PlayerOrderBoardBlockEntity(Contracts.ORDERS_BE.get(), pos, state),
+                ORDERS.get()).build(null));
+    public static final DeferredBlock<CompanyLedgerBlock> COMPANY = BLOCKS.registerBlock(
+        "company_ledger", CompanyLedgerBlock::new, props(MapColor.COLOR_PURPLE));
+    public static final DeferredItem<BlockItem> COMPANY_ITEM = ITEMS.registerSimpleBlockItem(COMPANY);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompanyLedgerBlockEntity>> COMPANY_BE =
+        BLOCK_ENTITY_TYPES.register("company_ledger",
+            () -> BlockEntityType.Builder.of(
+                (pos, state) -> new CompanyLedgerBlockEntity(Contracts.COMPANY_BE.get(), pos, state),
+                COMPANY.get()).build(null));
+    public static final DeferredHolder<DisplaySource, ContractDisplaySources.Company> COMPANY_SOURCE =
+        DISPLAY_SOURCES.register("company_ledger", ContractDisplaySources.Company::new);
 
     public static final DeferredBlock<FreightOfficeBlock> OFFICE = BLOCKS.registerBlock(
         "freight_office", FreightOfficeBlock::new, props(MapColor.COLOR_BROWN));
@@ -84,10 +109,11 @@ public final class Contracts {
 
     public static void commonSetup() {
         DisplaySource.BY_BLOCK.add(BOARD.get(), BOARD_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(COMPANY.get(), COMPANY_SOURCE.get());
         DisplaySource.BY_BLOCK.add(DOCK.get(), DOCK_SOURCE.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(OFFICE_ITEM, DOCK_ITEM, BOARD_ITEM, VOUCHER);
+        return List.of(OFFICE_ITEM, DOCK_ITEM, BOARD_ITEM, ORDERS_ITEM, COMPANY_ITEM, VOUCHER);
     }
 }

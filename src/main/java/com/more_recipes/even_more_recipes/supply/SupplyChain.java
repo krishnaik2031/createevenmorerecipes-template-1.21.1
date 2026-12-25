@@ -30,6 +30,13 @@ import java.util.stream.Stream;
 import com.more_recipes.even_more_recipes.supply.control.ControlCentre;
 import com.more_recipes.even_more_recipes.supply.contracts.Contracts;
 import com.more_recipes.even_more_recipes.supply.contracts.DeliveryDockBlockEntity;
+import com.more_recipes.even_more_recipes.supply.tracking.LostOfficeBlock;
+import com.more_recipes.even_more_recipes.supply.tracking.LostOfficeBlockEntity;
+import com.more_recipes.even_more_recipes.supply.tracking.ScanPostBlock;
+import com.more_recipes.even_more_recipes.supply.tracking.ScanPostBlockEntity;
+import com.more_recipes.even_more_recipes.supply.tracking.TrackingDisplaySources;
+import com.more_recipes.even_more_recipes.supply.tracking.TrackingPackets;
+import com.more_recipes.even_more_recipes.supply.tracking.TrackingTabletItem;
 
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCKS;
 import static com.more_recipes.even_more_recipes.CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES;
@@ -165,6 +172,7 @@ public final class SupplyChain {
         InlineBlockEntity.registerCapabilities(event, SCAN_POST_BE.get());
         LostOfficeBlockEntity.registerCapabilities(event, LOST_OFFICE_BE.get());
         DeliveryDockBlockEntity.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.supply.contracts.PlayerOrderBoardBlockEntity.registerCapabilities(event);
     }
 
     /** Called inside commonSetup's enqueueWork. */

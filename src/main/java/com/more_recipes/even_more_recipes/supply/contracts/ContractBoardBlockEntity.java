@@ -56,7 +56,7 @@ public class ContractBoardBlockEntity extends SmartBlockEntity implements IHaveG
             refresh();
     }
 
-    private void refresh() {
+    protected void refresh() {
         if (owner == null)
             return;
         List<ContractRef> now = List.copyOf(ContractLedger.get(level.getServer()).account(owner).active.values());
@@ -67,7 +67,7 @@ public class ContractBoardBlockEntity extends SmartBlockEntity implements IHaveG
         level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
     }
 
-    private List<Component> lines() {
+    protected List<Component> lines() {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("createevenmorerecipes.contract.board_of", ownerName)
             .withStyle(ChatFormatting.GOLD));
