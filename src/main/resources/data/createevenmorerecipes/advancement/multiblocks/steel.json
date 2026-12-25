@@ -32,7 +32,8 @@
               "createevenmorerecipes:float_glass_plant_controller",
               "createevenmorerecipes:food_factory_controller",
               "createevenmorerecipes:dairy_cannery_plant_controller",
-              "createevenmorerecipes:petroleum_complex_controller"
+              "createevenmorerecipes:petroleum_complex_controller",
+              "createevenmorerecipes:grand_alloy_works_controller"
             ]
           }
         ]

@@ -23,6 +23,9 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
+import com.more_recipes.even_more_recipes.util.DisplayKit;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import net.minecraft.network.chat.Component;
 
 /** Steel Variants, chat 7: Silal, the iron that holds heat. */
 public final class Silal {
@@ -100,9 +103,17 @@ public final class Silal {
     }
 
     /** Loading the class registers everything above. */
+    /** The Metallurgy Monitor: a Display Link on a Forge Hearth reads how much heat it has stored. */
+    private static final DeferredHolder<DisplaySource, DisplaySource> MONITOR = DisplayKit.source("metallurgy_monitor",
+        ForgeHearthBlockEntity.class,
+        DisplayKit.mode("heat", be -> List.of(Component.translatable("createevenmorerecipes.metallurgy_monitor.heat", be.heat() / 20))),
+        DisplayKit.mode("superheat", be -> List.of(Component.translatable("createevenmorerecipes.metallurgy_monitor.superheat", be.superHeat() / 20))));
+
     public static void init() {}
 
     public static void commonSetup() {
+        DisplayKit.attach(MONITOR, FORGE_HEARTH);
+        DisplayKit.attach(MONITOR, COMPRESSED_FORGE_HEARTH);
         WorkshopMachines.stress(CONVEYOR, ChainConveyorBlock.STRESS, false);
         for (DeferredBlock<ForgeHearthBlock> hearth : List.of(FORGE_HEARTH, COMPRESSED_FORGE_HEARTH))
             BoilerHeater.REGISTRY.register(hearth.get(), (level, pos, state) -> {

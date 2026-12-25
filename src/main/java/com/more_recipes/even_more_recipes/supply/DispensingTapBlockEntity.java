@@ -64,18 +64,11 @@ public class DispensingTapBlockEntity extends NetworkBlockEntity {
                 return;
             }
         }
-        ItemStack standIn = FluidStock.of(wanted);
-        int limit = Integer.MAX_VALUE;
-        if (Reservations.reserved(network, standIn) > 0)
-            limit = Reservations.free(network, standIn, NetworkTanks.totals(level, network).stream()
-                .filter(entry -> FluidStack.isSameFluidSameComponents(entry.fluid(), FluidStock.fluid(standIn)))
-                .mapToInt(entry -> (int) Math.min(Integer.MAX_VALUE, entry.amount())).sum());
-        IFluidHandler source = new Source(NetworkTanks.handlers(level, network), wanted, limit);
         if (getBlockState().is(SupplyChain.COMPRESSED_DISPENSING_TAP.get()) && stack.getCount() > 1) {
-            fillStack(player, hand, source);
+            fillStack(player, hand, wanted);
             return;
         }
-        FluidActionResult result = FluidUtil.tryFillContainerAndStow(stack, source,
+        FluidActionResult result = FluidUtil.tryFillContainerAndStow(stack, source(wanted),
             new PlayerMainInvWrapper(player.getInventory()), Integer.MAX_VALUE, player, true);
         if (!result.isSuccess()) {
             say(player, "none");
@@ -85,13 +78,25 @@ public class DispensingTapBlockEntity extends NetworkBlockEntity {
         level.playSound(null, worldPosition, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1f, 1f);
     }
 
+    /** The network's tanks of one fluid, less what is reserved. */
+    private IFluidHandler source(FluidStack wanted) {
+        ItemStack standIn = FluidStock.of(wanted);
+        int limit = Integer.MAX_VALUE;
+        if (Reservations.reserved(network, standIn) > 0)
+            limit = Reservations.free(network, standIn, NetworkTanks.totals(level, network).stream()
+                .filter(entry -> FluidStack.isSameFluidSameComponents(entry.fluid(), FluidStock.fluid(standIn)))
+                .mapToInt(entry -> (int) Math.min(Integer.MAX_VALUE, entry.amount())).sum());
+        return new Source(NetworkTanks.handlers(level, network), wanted, limit);
+    }
+
     /** The Compressed tap fills the whole held stack, one container at a time, while the tanks have enough. */
-    private void fillStack(Player player, InteractionHand hand, IFluidHandler source) {
+    private void fillStack(Player player, InteractionHand hand, FluidStack wanted) {
         PlayerMainInvWrapper inventory = new PlayerMainInvWrapper(player.getInventory());
         int filled = 0;
         for (int left = player.getItemInHand(hand).getCount(); left > 0; left--) {
-            FluidActionResult result = FluidUtil.tryFillContainerAndStow(player.getItemInHand(hand), source, inventory,
-                Integer.MAX_VALUE, player, true);
+            // A fresh source each time: the reservation limit counts what was already taken.
+            FluidActionResult result = FluidUtil.tryFillContainerAndStow(player.getItemInHand(hand), source(wanted),
+                inventory, Integer.MAX_VALUE, player, true);
             if (!result.isSuccess())
                 break;
             player.setItemInHand(hand, result.getResult());

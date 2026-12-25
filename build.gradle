@@ -243,6 +243,11 @@ publishing {
     }
 }
 
+// The mod has more than 65535 files, past the limit of a plain zip.
+tasks.withType(Zip).configureEach {
+    zip64 = true
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }

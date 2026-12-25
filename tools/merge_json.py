@@ -2,12 +2,16 @@
 """Git merge driver for the big JSON files parallel chats all add to: en_us.json and the tag files.
 
     git config merge.cemr-json.driver "python3 tools/merge_json.py %O %A %B"      (set by tools/cloud_setup.sh and cloud_finish.sh --sync)
+    git config merge.cemr-manifest.driver "python3 tools/merge_json.py --manifest %O %A %B"
 
 .gitattributes gives these files `merge=cemr-json`. A line merge conflicts whenever two branches add keys at the same spot; this
 merges by key (lang file) and by entry (`values` of a tag): what either branch added, changed or removed since the base is kept, in the
 branch's own order (as the generators and earlier hand merges left it).
 A real conflict (both branches changed the same key to different values), or a file that is not in the canonical 2-space format,
 falls back to git's normal line merge with its conflict markers. Without the git config git also uses the normal line merge.
+
+--manifest is for the generator manifests (what each table line wrote): merged line by line of the table, and never a conflict.
+When both branches changed one entry its lists are joined; the generators rerun afterwards (tools/regen_merged.py) and rewrite it.
 
 %O base, %A ours (the result is written there), %B theirs. Exit 0 merged, 1 conflict (markers in the file). Stdlib only.
 """
@@ -87,7 +91,45 @@ def merge_dict(base, ours, theirs):
     return {k: merged[k] for k in insert_new(list(ours), list(theirs), keep) if k in keep}
 
 
+def joined(ours, theirs):
+    """Two versions of one manifest entry: every file, tag and key either of them lists, so that a stale one is still deleted."""
+    if isinstance(ours, list) and isinstance(theirs, list):
+        return ours + [v for v in theirs if v not in ours]
+    if isinstance(ours, dict) and isinstance(theirs, dict):
+        return {**theirs, **{k: joined(v, theirs[k]) if k in theirs else v for k, v in ours.items()}}
+    return ours
+
+
+def merge_manifest(base, ours, theirs):
+    merged = {}
+    for k in {**ours, **theirs}:
+        b, o, t = (side.get(k, GONE) for side in (base, ours, theirs))
+        if o == t or t == b:
+            merged[k] = o
+        elif o == b:
+            merged[k] = t
+        else:
+            merged[k] = t if o is GONE else o if t is GONE else joined(o, t)
+    keep = {k for k, v in merged.items() if v is not GONE}
+    return {k: merged[k] for k in insert_new(list(ours), list(theirs), keep) if k in keep}
+
+
+def manifest(base, ours, theirs):
+    """The --manifest driver; keeps the indent of ours."""
+    try:
+        text = Path(ours).read_text(encoding="utf-8")
+        o, t = json.loads(text), json.loads(Path(theirs).read_text(encoding="utf-8"))
+        b = json.loads(Path(base).read_text(encoding="utf-8")) if Path(base).stat().st_size else {}
+    except ValueError:
+        return 1 if subprocess.run(["git", "merge-file", ours, base, theirs]).returncode else 0
+    indent = len(text.split("\n")[1]) - len(text.split("\n")[1].lstrip()) if "\n" in text else 1
+    Path(ours).write_text(json.dumps(merge_manifest(b, o, t), indent=indent or 1, ensure_ascii="\\u" in text) + "\n", encoding="utf-8")
+    return 0
+
+
 def main(argv):
+    if argv[:1] == ["--manifest"] and len(argv) == 4:
+        return manifest(*argv[1:])
     if len(argv) != 3 or "-h" in argv:
         print(__doc__)
         return 2

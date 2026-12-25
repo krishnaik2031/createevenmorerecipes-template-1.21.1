@@ -273,6 +273,8 @@ AUTO = [
     ("compressed_hpht_press", False), ("compressed_cvd_reactor", True), ("compressed_verneuil_furnace", False),
     ("compressed_lapidary_bench", False),
     # trades chat 11 (TradeTiers): the Compressed twins of 20 Trades benches (plain textures + gold frame: only the frame is recoloured)
+    ("compressed_alloy_annealer", True), ("compressed_pasteuriser", True), ("compressed_hygienic_mixer", True),
+    ("compressed_cip_washer", True), ("compressed_pickling_bath", True), ("compressed_magnetic_separator", False),
     ("compressed_wool_carder", False), ("compressed_fulling_mill", True), ("compressed_knitting_frame", False),
     ("compressed_net_maker", False), ("compressed_hide_scraper", False), ("compressed_wheelwrights_bench", False),
     ("compressed_potters_wheel", False), ("compressed_glaze_mill", True), ("compressed_brick_press", False),

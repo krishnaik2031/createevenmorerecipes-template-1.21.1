@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from links_table import LINKS  # noqa: E402
-from tables_common import METALS, TURN, Owned, check_keys, g, one, title, write_text  # noqa: E402
+from tables_common import METALS, TURN, Owned, check_keys, g, one, title, ponder, write_text  # noqa: E402
 import art  # noqa: E402
 
 JAVA = g.JAVA / "linkkit/GeneratedLinks.java"
@@ -18,7 +18,7 @@ BODY = [((3, 3, 0), (13, 13, 4), "#side"), ((5, 5, 4), (11, 11, 8), "#drum"), ((
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "carries", "range", "line", "shown", "look", "craft", "info"}, {"name", "map"})
+    check_keys(e, {"id", "carries", "range", "line", "shown", "look", "craft", "info"}, {"name", "map", "ponder"})
     check_keys(e["line"], {"id", "covers", "look", "craft"}, {"name"})
     kind = e["carries"]
     if kind != "redstone" and not (isinstance(kind, tuple) and kind[0] in ("fluid", "items") and kind[1] > 0):
@@ -97,6 +97,7 @@ def main():
     write_text(JAVA, java())
     print("%d links, %d removed" % (len(LINKS), owned.finish()))
 
+    ponder()  # their Ponder scenes (ponder_tables.py)
 
 if __name__ == "__main__":
     main()
