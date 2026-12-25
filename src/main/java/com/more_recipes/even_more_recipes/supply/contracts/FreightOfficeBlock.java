@@ -22,10 +22,13 @@ import net.minecraft.world.phys.BlockHitResult;
 /** Opens the contract offers and the voucher exchange; a clipboard used on it drops that contract. */
 public class FreightOfficeBlock extends HorizontalDirectionalBlock implements IWrenchable {
 
-    public static final MapCodec<FreightOfficeBlock> CODEC = simpleCodec(FreightOfficeBlock::new);
+    public static final MapCodec<FreightOfficeBlock> CODEC = simpleCodec(props -> new FreightOfficeBlock(props, 0));
+    /** 0 plain, 1 Steel, 2 Titanium: two more offers, one more contract and 15 percent more vouchers per step. */
+    public final int tier;
 
-    public FreightOfficeBlock(Properties properties) {
+    public FreightOfficeBlock(Properties properties, int tier) {
         super(properties);
+        this.tier = tier;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 
