@@ -12,3 +12,7 @@
 - **Custom** (`water/`): `Water5`, `FountainBlock`, `FountainBlockEntity` (`SmartDevice`, 2000 mB, 250 mB a sip; Potable = Regeneration 6 s, Soft = Absorption 30 s, Chilled = Fire Resistance 20 s, Mineral = Speed + Haste 30 s, plain water puts out fire; a Cooler beside a Cold Plate at Chilled or colder doubles). Assets: `tools/fluids5/gen_fountains.py`.
 - **Decor**: Halite / Rose Salt / Epsom Salt block sets and two salt lamps (`gen_decor.py`).
 - No metal comes out of any water recipe.
+
+## Not done / not seen
+- Running machines, Ponder scenes, JEI pages and the drink effects have not been seen in game.
+- Compressed twins for the Fountain and Cooler are not made.
