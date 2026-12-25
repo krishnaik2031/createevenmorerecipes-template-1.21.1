@@ -130,6 +130,10 @@ public final class GeneratedMachineScenes {
         "compressed_braising_pot",
         "riveting_press",
         "compressed_riveting_press",
+        "waterjet_cutter",
+        "compressed_waterjet_cutter",
+        "parts_washer",
+        "compressed_parts_washer",
         "salamander_broiler",
         "compressed_salamander_broiler",
         "noodle_bar",
@@ -305,6 +309,10 @@ public final class GeneratedMachineScenes {
         "pumped_storage",
         "line_shaft",
         "drop_pulley",
+        "intensifier_pump",
+        "compressed_intensifier_pump",
+        "supercompressed_intensifier_pump",
+        "hydraulic_jack",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -317,6 +325,8 @@ public final class GeneratedMachineScenes {
         "water_main_port",
         "water_level_dial",
         "trunk_station",
+        "water_monitor",
+        "compressed_water_monitor",
         "museum_case",
         "museum_plinth",
         "offcut_bin",
@@ -434,6 +444,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("braising_pot", GeneratedMachineScenes::braisingPot, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("riveting_press"), id("compressed_riveting_press"))
             .addStoryBoard("riveting_press", GeneratedMachineScenes::rivetingPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("waterjet_cutter"), id("compressed_waterjet_cutter"))
+            .addStoryBoard("waterjet_cutter", GeneratedMachineScenes::waterjetCutter, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("parts_washer"), id("compressed_parts_washer"))
+            .addStoryBoard("parts_washer", GeneratedMachineScenes::partsWasher, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("salamander_broiler"), id("compressed_salamander_broiler"))
             .addStoryBoard("salamander_broiler", GeneratedMachineScenes::salamanderBroiler, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("noodle_bar"), id("compressed_noodle_bar"))
@@ -566,6 +580,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("fluid5_pumped_storage", GeneratedMachineScenes::fluid5PumpedStorage, tag);
         helper.forComponents(id("line_shaft"), id("drop_pulley"))
             .addStoryBoard("line_shaft_drop", GeneratedMachineScenes::lineShaftDrop, tag);
+        helper.forComponents(id("intensifier_pump"), id("compressed_intensifier_pump"), id("supercompressed_intensifier_pump"))
+            .addStoryBoard("fluid5_intensifier", GeneratedMachineScenes::fluid5Intensifier, tag);
+        helper.forComponents(id("hydraulic_jack"))
+            .addStoryBoard("fluid5_jack", GeneratedMachineScenes::fluid5Jack, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -590,6 +608,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("water_level_dial", GeneratedMachineScenes::waterLevelDial, tag);
         helper.forComponents(id("trunk_station"))
             .addStoryBoard("trunk_station", GeneratedMachineScenes::trunkStation, tag);
+        helper.forComponents(id("water_monitor"), id("compressed_water_monitor"))
+            .addStoryBoard("water_monitor", GeneratedMachineScenes::waterMonitor, tag);
         helper.forComponents(id("museum_case"))
             .addStoryBoard("museum_case", GeneratedMachineScenes::museumCase, tag);
         helper.forComponents(id("museum_plinth"))
@@ -4411,6 +4431,158 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void waterjetCutter(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("waterjet_cutter", "Waterjet Cutting with the Waterjet Cutter");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(218)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Waterjet Cutter: Cuts with High-Pressure Water: more panes and gaskets from the material, and blocks of quartz, amethyst, glowstone and prismarine back into their pieces. Hard ones also need Abrasive Slurry. It is powered by a shaft from below.");
+        scene.idle(228);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:high_pressure_water", 100));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:high_pressure_water", 100));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:glass", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:glass", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("minecraft:glass_pane", 3));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("minecraft:glass_pane", 3));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 16 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_waterjet_cutter").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Waterjet Cutter works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(100);
+        scene.markAsFinished();
+    }
+
+    public static void partsWasher(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("parts_washer", "Parts Washing with the Parts Washer");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(148)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Parts Washer: Washes moss off stone, tarnish off copper and dirt off plates, and takes sticky pistons apart. Uses water. It is powered by a shaft from below.");
+        scene.idle(158);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 25));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 25));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:mossy_cobblestone", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:mossy_cobblestone", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:dinner_plate", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:dinner_plate", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_parts_washer").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(88)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Parts Washer works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(98);
+        scene.markAsFinished();
+    }
+
     public static void salamanderBroiler(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("salamander_broiler", "Broiling with the Salamander Broiler");
@@ -6795,6 +6967,80 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void fluid5Intensifier(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_intensifier", "Making High-Pressure Water");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(0, 1, 2), fluid("minecraft:water", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pipe water in and turn the shaft at 64 RPM or more.");
+        scene.idle(70);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 64);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("High-Pressure Water goes into any tank touching the pump, or out through pipes.");
+        scene.idle(93);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5Jack(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_jack", "Jacking a block up");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Fill the jack with High-Pressure Water.");
+        scene.idle(70);
+        scene.world().toggleRedstonePower(util.select().position(1, 1, 2));
+        scene.effects().indicateRedstone(util.grid().at(1, 1, 2));
+        scene.idle(5);
+        scene.world().setBlock(util.grid().at(2, 2, 2), block("createevenmorerecipes:jack_ram").defaultBlockState(), true);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(2, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(79)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("A redstone signal from the side or below pushes the block above up by one.");
+        scene.idle(89);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Without the signal it comes down again. Chests and other machines stay put.");
+        scene.idle(90);
+        scene.markAsFinished();
+    }
+
     public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("floating_roof_tank", "Building a Floating Roof Tank");
@@ -7180,6 +7426,60 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
             .text("A Wrench turns the direction round. Both ends must be loaded.");
         scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void waterMonitor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("water_monitor", "Working an area with the Water Monitor");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(81)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A water cannon on a post: puts out fires and drives back anything in its way.");
+        scene.idle(91);
+        scene.world().showSection(util.select().fromTo(3, 1, 3, 3, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(3, 1, 4), fluid("minecraft:water", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 4)))
+            .text("Pipe its fluid in.");
+        scene.idle(70);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(0, 1, 1, 2, 1, 3), 60);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 1)))
+            .text("It works on what is up to 10 blocks in front of it.");
+        scene.idle(70);
+        WorkshopSceneKit.set(scene, util.grid().at(3, 1, 2), "powered", "true");
+        scene.idle(5);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("It works while it has a redstone signal.");
+        scene.idle(70);
+        scene.world().setBlock(util.grid().at(3, 1, 2), block("createevenmorerecipes:compressed_water_monitor").defaultBlockState(), true);
+        WorkshopSceneKit.set(scene, util.grid().at(3, 1, 2), "facing", "west");
+        scene.idle(5);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("The Compressed Water Monitor reaches twice as far.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

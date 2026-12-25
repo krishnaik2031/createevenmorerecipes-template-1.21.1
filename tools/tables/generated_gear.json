@@ -16,5 +16,41 @@
    "item.createevenmorerecipes.riveting_hammer.tooltip.behaviour2",
    "createevenmorerecipes.info.item.riveting_hammer"
   ]
+ },
+ "pressure_washer": {
+  "hash": "d9016b5fc6aa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/pressure_washer.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/pressure_washer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/pressure_washer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.pressure_washer",
+   "item.createevenmorerecipes.pressure_washer.tooltip.summary",
+   "item.createevenmorerecipes.pressure_washer.tooltip.condition1",
+   "item.createevenmorerecipes.pressure_washer.tooltip.behaviour1",
+   "item.createevenmorerecipes.pressure_washer.tooltip.condition2",
+   "item.createevenmorerecipes.pressure_washer.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.pressure_washer"
+  ]
+ },
+ "washer_backpack": {
+  "hash": "25e7966d45ce",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/washer_backpack.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/washer_backpack.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/washer_backpack.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.washer_backpack",
+   "item.createevenmorerecipes.washer_backpack.tooltip.summary",
+   "item.createevenmorerecipes.washer_backpack.tooltip.condition1",
+   "item.createevenmorerecipes.washer_backpack.tooltip.behaviour1",
+   "item.createevenmorerecipes.washer_backpack.tooltip.condition2",
+   "item.createevenmorerecipes.washer_backpack.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.washer_backpack"
+  ]
  }
 }

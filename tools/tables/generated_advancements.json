@@ -153,6 +153,50 @@
    "advancements.createevenmorerecipes.culinary3.world_tour.description"
   ]
  },
+ "fluid5_intensifier_pump": {
+  "hash": "513107bc52e4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/intensifier_pump.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.intensifier_pump.title",
+   "advancements.createevenmorerecipes.fluid5.intensifier_pump.description"
+  ]
+ },
+ "fluid5_hydraulic_jack": {
+  "hash": "61cd4407d940",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/hydraulic_jack.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.hydraulic_jack.title",
+   "advancements.createevenmorerecipes.fluid5.hydraulic_jack.description"
+  ]
+ },
+ "fluid5_water_monitor": {
+  "hash": "2c07f1d8569d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_monitor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.water_monitor.title",
+   "advancements.createevenmorerecipes.fluid5.water_monitor.description"
+  ]
+ },
+ "fluid5_pressure_washer": {
+  "hash": "d9e8988c60b4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/pressure_washer.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.pressure_washer.title",
+   "advancements.createevenmorerecipes.fluid5.pressure_washer.description"
+  ]
+ },
  "culinary3_full_house": {
   "hash": "99f9dba46894",
   "files": [

@@ -41,6 +41,11 @@ ADVANCEMENTS = [
     ("culinary3/world_tour", "lamb_tagine", "culinary3/spit_and_skewer", "Around the World in Eight Pots",
      "Own a dish from every hands-on station: ceviche, doner, satay, hummus, schnitzel, pierogi, risotto and tagine",
      {"get": ["ceviche", "doner_kebab", "satay", "hummus", "schnitzel", "pierogi", "risotto", "lamb_tagine"], "every": True, "frame": "challenge", "xp": 100}),
+    # Fluid Expansion V: pressure and hydraulics
+    ("fluid5/intensifier_pump", "intensifier_pump", "fluid5/membrane_press", "Squeeze Play", "Build an Intensifier Pump"),
+    ("fluid5/hydraulic_jack", "hydraulic_jack", "fluid5/intensifier_pump", "Jacked Up", "Place a Hydraulic Jack", {"place": "hydraulic_jack"}),
+    ("fluid5/water_monitor", "water_monitor", "fluid5/intensifier_pump", "Crowd Control", "Place a Water Monitor", {"place": "water_monitor"}),
+    ("fluid5/pressure_washer", "pressure_washer", "fluid5/membrane_press", "Good Clean Fun", "Get a Pressure Washer"),
     # Culinary III chat 2
     ("culinary3/full_house", "mixed_grill_platter", "culinary/root", "Full House", "Own a Mixed Grill Platter and a Bistro Platter",
      {"get": ["mixed_grill_platter", "bistro_platter"], "every": True}),

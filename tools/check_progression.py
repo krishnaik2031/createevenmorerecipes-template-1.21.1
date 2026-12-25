@@ -145,6 +145,7 @@ OWN_NATURAL_FLUIDS = {
     MOD + ":charged_electrolyte",  # Redox Charger (no recipe)
     MOD + ":dry_air",  # Fluid Expansion IV: Air Prepurifier BE (no recipe JSON)
     MOD + ":silt_water",  # Fluid and Industry: collected by the River Intake BE (no recipe JSON)
+    MOD + ":high_pressure_water",  # Fluid Expansion V: made by the Intensifier Pump BE (no recipe JSON)
 }
 
 # Suffixes/prefixes for items that don't need a direct recipe or are handled by buckets/block-pouring/assembly.

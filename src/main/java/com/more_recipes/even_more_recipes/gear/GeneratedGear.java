@@ -13,5 +13,12 @@ public final class GeneratedGear {
                 .changes("createevenmorerecipes:steel_plating", "createevenmorerecipes:riveted_steel_plate")
                 .changes("createevenmorerecipes:armour_steel_plating", "createevenmorerecipes:riveted_armour_plate")
                 .changes("createevenmorerecipes:weathering_steel_plating", "createevenmorerecipes:riveted_weathering_facade"));
+        GearKit.gear("pressure_washer", GearSpec.tool().fluid("minecraft:water", 1000, 50).cooldown(4)
+                .changes("minecraft:mossy_cobblestone", "minecraft:cobblestone")
+                .changes("minecraft:mossy_stone_bricks", "minecraft:stone_bricks")
+                .changes("minecraft:exposed_copper", "minecraft:copper_block")
+                .changes("minecraft:weathered_copper", "minecraft:exposed_copper")
+                .changes("minecraft:oxidized_copper", "minecraft:weathered_copper"));
+        GearKit.gear("washer_backpack", GearSpec.tank(EquipmentSlot.CHEST).fluid("minecraft:water", 8000, 100));
     }
 }

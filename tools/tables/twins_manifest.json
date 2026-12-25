@@ -37,5 +37,44 @@
    "block.createevenmorerecipes.supercompressed_chain_pump.tooltip.summary",
    "createevenmorerecipes.info.supercompressed.supercompressed_chain_pump"
   ]
+ },
+ "intensifier_pump": {
+  "hash": "5f396407db0b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_intensifier_pump_0.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_intensifier_pump_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_intensifier_pump_2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_intensifier_pump/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_intensifier_pump.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_intensifier_pump.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_intensifier_pump.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/twins/compressed_intensifier_pump.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_intensifier_pump/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_intensifier_pump.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_intensifier_pump.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_intensifier_pump.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_intensifier_pump.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_intensifier_pump_0.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_intensifier_pump_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_intensifier_pump_2.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_intensifier_pump/block.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_intensifier_pump"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_intensifier_pump"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.compressed_intensifier_pump",
+   "block.createevenmorerecipes.compressed_intensifier_pump.tooltip.summary",
+   "block.createevenmorerecipes.supercompressed_intensifier_pump",
+   "block.createevenmorerecipes.supercompressed_intensifier_pump.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_intensifier_pump"
+  ]
  }
 }

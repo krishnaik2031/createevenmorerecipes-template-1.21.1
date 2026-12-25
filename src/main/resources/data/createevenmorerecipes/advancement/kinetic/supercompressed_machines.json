@@ -1186,6 +1186,16 @@
         ]
       }
     },
+    "supercompressed_intensifier_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_intensifier_pump"
+          }
+        ]
+      }
+    },
     "supercompressed_ion_exchange_column": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1492,6 +1502,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_ozone_generator"
+          }
+        ]
+      }
+    },
+    "supercompressed_parts_washer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_parts_washer"
           }
         ]
       }
@@ -2266,6 +2286,16 @@
         ]
       }
     },
+    "supercompressed_waterjet_cutter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_waterjet_cutter"
+          }
+        ]
+      }
+    },
     "supercompressed_wax_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2446,6 +2476,7 @@
       "supercompressed_ice_cream_churn",
       "supercompressed_ice_shaver",
       "supercompressed_injection_molder",
+      "supercompressed_intensifier_pump",
       "supercompressed_ion_exchange_column",
       "supercompressed_irrigation_pump",
       "supercompressed_irrigation_sprinkler",
@@ -2477,6 +2508,7 @@
       "supercompressed_ordnance_filling_station",
       "supercompressed_oxygen_lance",
       "supercompressed_ozone_generator",
+      "supercompressed_parts_washer",
       "supercompressed_pasteuriser",
       "supercompressed_pastry_sheeter",
       "supercompressed_pattern_shop_bench",
@@ -2554,6 +2586,7 @@
       "supercompressed_verneuil_furnace",
       "supercompressed_waffle_iron",
       "supercompressed_water_tower",
+      "supercompressed_waterjet_cutter",
       "supercompressed_wax_press",
       "supercompressed_wheelwrights_bench",
       "supercompressed_wire_drawing_bench",

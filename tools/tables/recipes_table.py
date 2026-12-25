@@ -60,4 +60,7 @@ RECIPES = [
              {"m": "gold", "ingot": "minecraft:gold_ingot"}, {"m": "brass", "ingot": "create:brass_ingot"},
              {"m": "cast_iron", "ingot": "cast_iron_ingot"}, {"m": "titanium", "ingot": "titanium_ingot"}], "recipes": [
         ("compacting", "{m}_bales", ["4x {m}_scrap_bale"], "3x {ingot}", {"heat": "heated"})]},
+    # Fluid Expansion V: Quench Polymer goes further than the other quench media
+    ("quench_tempering", "carbon_steel_ingot_polymer", ["blister_steel_bar", ("quench_polymer", 25)], "carbon_steel_ingot"),
+    ("cryo_quenching", "hardened_steel_quench_polymer", ["red_hot_steel_sheet", ("quench_polymer", 50)], "hardened_steel_sheet"),
 ]

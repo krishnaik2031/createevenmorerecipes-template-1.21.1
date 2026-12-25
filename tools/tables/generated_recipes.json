@@ -142,5 +142,21 @@
   ],
   "tags": [],
   "lang": []
+ },
+ "quench_tempering_carbon_steel_ingot_polymer": {
+  "hash": "e774265e95b9",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/quench_tempering/table/carbon_steel_ingot_polymer.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "cryo_quenching_hardened_steel_quench_polymer": {
+  "hash": "775c7f3acaf3",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/cryo_quenching/table/hardened_steel_quench_polymer.json"
+  ],
+  "tags": [],
+  "lang": []
  }
 }

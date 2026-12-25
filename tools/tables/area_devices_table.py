@@ -34,4 +34,10 @@ Kills give no player drops or experience. By hand: moving parts, own shots, work
 """
 
 DEVICES = [
+    # Fluid Expansion V: pressure and hydraulics
+    {"id": "water_monitor", "area": ("beam", 10, 1), "does": ["douse", ("push", 1.2)], "when": "signal", "every": 5,
+     "fluid": ("minecraft:water", 4000, 100), "particle": "minecraft:splash", "look": ("steel", (60, 130, 220)), "compressed": True,
+     "info": "A water cannon on a post: puts out fires and drives back anything in its way.",
+     "craft": (["PNP", "PMP", " S "], {"P": "#createevenmorerecipes:gated/plates/steel", "N": "create:nozzle", "S": "create:fluid_pipe",
+                                       "M": "createevenmorerecipes:thermal_mechanism"})},
 ]
