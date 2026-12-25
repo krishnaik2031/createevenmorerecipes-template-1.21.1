@@ -1,7 +1,7 @@
 # Steel Variants
 
 <!-- tldr -->
-**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); chats 1-8 built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor; Weathering Steel patina sheeting, facades, girder, truss, canopy, Rail Freight Buffer, garden pieces; White Iron ball mills, jaw crusher, shot blaster, bulk chute, cobbled and ribbed decor; Silal Forge Hearths, Ember Oven, Heat Recovery Grate, Hot Item Conveyor, stoves and panels; Armour Steel Drop Press, Armoured Vault, Bulkhead Door, package catcher, armour set).
+**TL;DR** Side-grades of Steel and Cast Iron (no new tier): Stainless (older), Electrical, Weathering and Armour Steel, White Iron, Silal. 60 features in 10 chats (plan memory `steel-variants-plan`); all 10 chats built (alloys, Alloy Annealer, signature parts, six casing + decor sets; Stainless fluid set, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath; Stainless transport tier, kitchen blocks, panels; Electrical Steel motor coil, separator, belt puller, crane, billet heater, pylon decor; Weathering Steel patina sheeting, facades, girder, truss, canopy, Rail Freight Buffer, garden pieces; White Iron ball mills, jaw crusher, shot blaster, bulk chute, cobbled and ribbed decor; Silal Forge Hearths, Ember Oven, Heat Recovery Grate, Hot Item Conveyor, stoves and panels; Armour Steel Drop Press, Armoured Vault, Bulkhead Door, package catcher, armour set; six upgrade kits, five belt sets, crate packagers, a Stainless frogport, Compressed benches, the Grand Alloy Works).
 - **Code**: `steelvariants/` (`SteelVariants`, `AlloyAnnealerBlockEntity`, `AnnealingRecipe`, `AlloyEncased*Block`), client `steelvariants/client/SteelVariantsClient`, JEI `compat/jei/SteelVariantsJEI`.
 - **Generated**: alloys by `tools/alloys/gen_alloy_{assets,recipes,polish}.py`; everything else by `tools/steelvariants/gen_steel_variants.py` (run after them), then `gen_stainless.py` (chat 2), `gen_stainless_logistics.py` (chat 3), `gen_electrical.py` (chat 4), `gen_weathering.py` (chat 5), `gen_white_iron.py` (chat 6, then `tools/decor/gen_decor.py`), `gen_silal.py` (chat 7, then `gen_decor.py`).
 - **Rules**: never more ingots out than in; inputs use `gated/` tags; all Thermal gated; no part turns back into metal.
@@ -120,5 +120,16 @@ Java `Armour` (with `BulkheadDoorBlock`, `PackageCatcherBlock(Entity)`), generat
 | Riveted Armour Plate, Blast Tile | decor sets from Armour plating | `gen_decor.py` |
 | Armour Steel armour | 3/8/6/3, toughness 2.5, 60% less explosion and 30% less projectile damage with all four | `armor_sets_table.py` |
 
+## Cross-alloy (chat 9)
+- **Upgrade kits** (`upgrades_table.py`): Stainless (by-products +15%), Electrical lens (half minimum RPM), Weathering seal, Armour flywheel, White Iron gears (speed 1.3, stress 1.2), Silal bearings (stress 0.8).
+- **Belt sets** (`transport_sets_table.py`): Electrical, Weathering, Armour, White Iron, Silal, each with chute, filtered chute, funnel, tunnel, belt, vault, depot; Steel's numbers except Electrical (belt 1.15x, funnel cooldown 6), Armour (40 vault stacks a block), White Iron (80 items a chute pull). Stainless is the hand-built `TransportTier`.
+- **Freight** (`freight_table.py`): Armoured Crate (54 stacks, three packager tiers) and Hygienic Crate (one item type). **Frogport**: Stainless Long-Tongue, reach 56 (`PostalFrogs`, `gen_postal_chat3.py`).
+- **Metallurgy Monitor**: Display Link source on a Forge Hearth (stored heat / superheat), `Silal`.
+- **Compressed benches**: Annealer, Pasteuriser, Hygienic Mixer, CIP Washer, Pickling Bath, Magnetic Separator (+ Supercompressed) through `TradeTiers` and `gen_trades_tiers.py`.
+- **Grand Alloy Works** (`multiblocks_table.py`, 5x4x5, Steel tier): the six alloys (2x batch) and six signature parts (4x batch) at the single machines' ratios.
+
+## Ponder and advancements (chat 10)
+Bench scenes in `ponder_table.py`, the rest in `scenes_table.py`; extra advancements in `advancements_table.py`.
+
 ## Not done
-No Ponder (chat 10), no Compressed machines besides the Forge Hearth (chat 9). Never seen in a client; Sable not run (no mixins).
+No Compressed Jaw Crusher or Shot Blaster; the Stainless belt set stays hand-built. Running machines, multiblock, belts, packagers and Ponder scenes not tried in play; Sable not run (no mixins).

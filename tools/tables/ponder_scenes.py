@@ -84,7 +84,7 @@ def filled(build):
 
 def all_steps():
     """The entries of scenes_table.py, checked."""
-    entries = STEPS + [of_tower(t) for t in TOWERS if t.get("ponder", True)] + ponder_tables.scenes()
+    entries = STEPS + [of_tower(t) for t in TOWERS if t.get("ponder", True)] + ponder_tables.scenes({i for e in STEPS for i in e["for"]})
     for e in entries:
         uid = e.get("id")
         if not {"id", "title", "for", "build", "steps"} <= set(e) or set(e) - {"id", "title", "for", "build", "steps", "size"}:
@@ -114,8 +114,8 @@ def all_scenes():
             sys.exit("%s: a Ponder entry has the keys of tools/tables/ponder_table.py" % s.get("id"))
         for key in ("item", "result", "fluid", "second_fluid", "fluid_result"):
             spec = s.setdefault(key, None)
-            if "#" in str(spec[0] if isinstance(spec, tuple) else spec):
-                sys.exit("%s: the scene cannot show the tag %r: set \"%s\" (\"ponder\": {...} in machines_table.py)" % (s["id"], spec, key))
+            if key.endswith("result") and "#" in str(spec[0] if isinstance(spec, tuple) else spec):
+                sys.exit("%s: a result is no tag (%r): set \"%s\" (\"ponder\": {...} in machines_table.py)" % (s["id"], spec, key))
     ids = [s["id"] for s in scenes]
     if len(set(ids)) != len(ids):
         sys.exit("two Ponder entries for one machine: %s" % sorted(i for i in ids if ids.count(i) > 1))

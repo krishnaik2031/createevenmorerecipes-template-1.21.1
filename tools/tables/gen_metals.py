@@ -196,6 +196,7 @@ def main():
             if form not in (None, "bushings"):
                 owned.tag("c:item/" + form, "#c:%s/%s" % (form, uid))
         owned.tag("item/hardware_parts", uid + "_offcuts")
+        owned.tag("item/scrap", uid + "_offcuts")
         owned.tag("item/fasteners", uid + "_bolts")
         for block in BLOCKS:
             owned.tag("minecraft:block/mineable/" + ("pickaxe" if block in ("sheet_block", "rod_bundle") else "axe"), "%s_%s" % (uid, block))

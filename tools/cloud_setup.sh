@@ -21,7 +21,9 @@ mkdir -p "$gradle_home/init.d" && cp "$root/tools/cloud/mirror.init.gradle" "$gr
   || echo "cloud_setup: could not install the Maven mirror (tools/cloud/mirror.init.gradle)"
 
 # en_us.json and the tag files merge by key (.gitattributes).
-(cd "$root" && git config merge.cemr-json.driver "python3 tools/merge_json.py %O %A %B")
+(cd "$root" && git config merge.cemr-json.driver "python3 tools/merge_json.py %O %A %B" \
+  && git config merge.cemr-manifest.driver "python3 tools/merge_json.py --manifest %O %A %B" \
+  && git config merge.cemr-java.driver "git merge-file -q --theirs %A %O %B")
 
 # Create's sources jar for tools/create_src.py (the build alone does not download it).
 ver=$(prop create_version); mc=$(prop minecraft_version); name="create-$mc-$ver-sources.jar"

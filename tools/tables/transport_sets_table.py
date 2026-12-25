@@ -20,4 +20,9 @@ gauges and any block that works in a new way.
 """
 
 SETS = [
+    {"id": "electrical_steel", "ramp": ("2A3A52", "4E6A8E", "7FA0C4", "C4DAF0"), "like": "steel", "dye": "LIGHT_BLUE", "stats": {"beltSpeed": 1.15, "funnelCooldown": 6}},
+    {"id": "weathering_steel", "ramp": ("3E1E10", "7A3C1C", "A85C30", "D89060"), "like": "steel", "dye": "ORANGE"},
+    {"id": "armour_steel", "ramp": ("22261E", "4C5644", "87937A", "C4CDB6"), "like": "steel", "dye": "GREEN", "stats": {"vaultSlots": 40}},
+    {"id": "white_iron", "ramp": ("6E706A", "A8AAA2", "D2D4CC", "F2F4EC"), "like": "steel", "dye": "WHITE", "stats": {"chuteExtract": 80}},
+    {"id": "silal", "ramp": ("2C1C16", "5A3C2E", "8A6450", "BE9880"), "like": "steel", "dye": "BROWN"},
 ]

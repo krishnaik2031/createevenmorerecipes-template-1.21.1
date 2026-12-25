@@ -45,6 +45,16 @@ public class ForgeHearthBlockEntity extends SmartBlockEntity implements IHaveGog
         this.factor = factor;
     }
 
+    /** Stored ticks of heat. */
+    public int heat() {
+        return heat;
+    }
+
+    /** Stored ticks of superheat. */
+    public int superHeat() {
+        return superHeat;
+    }
+
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 

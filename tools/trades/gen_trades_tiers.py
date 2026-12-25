@@ -44,6 +44,13 @@ BASES = [
     ("sap_boiler", "Sap Boiler", "paddle", True, False),
     ("wax_press", "Wax Press", "screw", False, False),
     ("candle_dipper", "Candle Dipper", "rack", False, False),
+    # Steel Variants chat 9
+    ("alloy_annealer", "Alloy Annealer", "drum", True, False),
+    ("pasteuriser", "Pasteuriser", "drum", True, False),
+    ("hygienic_mixer", "Hygienic Mixer", "paddle", True, False),
+    ("cip_washer", "CIP Washer", "rotor", True, False),
+    ("pickling_bath", "Pickling Bath", "rack", True, False),
+    ("magnetic_separator", "Magnetic Separator", "drum", False, False),
 ]
 
 

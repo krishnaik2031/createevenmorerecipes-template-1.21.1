@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from storage_table import STORAGE  # noqa: E402
 from travel_art import clone  # noqa: E402
-from tables_common import METALS, TURN, Owned, check_keys, g, names, one, said, title, write_text  # noqa: E402
+from tables_common import METALS, TURN, Owned, check_keys, g, names, one, said, title, ponder, write_text  # noqa: E402
 import art  # noqa: E402
 
 JAVA = g.JAVA / "storagekit/GeneratedStorage.java"
@@ -44,7 +44,7 @@ def shows(e):
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "slots", "shape", "look", "craft", "info"}, {"window", "shows", "only", "limit", "tool", "name", "map"})
+    check_keys(e, {"id", "slots", "shape", "look", "craft", "info"}, {"window", "shows", "only", "limit", "tool", "name", "map", "ponder"})
     if e["shape"] not in SHAPES:
         sys.exit("%s: shapes are %s" % (uid, " ".join(SHAPES)))
     if not 1 <= e["slots"] <= 54 or e.get("window") and e["slots"] % 9:
@@ -158,6 +158,7 @@ def main():
     write_text(JAVA, java())
     print("%d storage blocks, %d removed" % (len(STORAGE), owned.finish()))
 
+    ponder()  # their Ponder scenes (ponder_tables.py)
 
 if __name__ == "__main__":
     main()

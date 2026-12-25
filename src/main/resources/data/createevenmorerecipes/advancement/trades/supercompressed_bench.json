@@ -214,6 +214,66 @@
           }
         ]
       }
+    },
+    "supercompressed_alloy_annealer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_alloy_annealer"
+          }
+        ]
+      }
+    },
+    "supercompressed_pasteuriser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pasteuriser"
+          }
+        ]
+      }
+    },
+    "supercompressed_hygienic_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hygienic_mixer"
+          }
+        ]
+      }
+    },
+    "supercompressed_cip_washer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cip_washer"
+          }
+        ]
+      }
+    },
+    "supercompressed_pickling_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pickling_bath"
+          }
+        ]
+      }
+    },
+    "supercompressed_magnetic_separator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_magnetic_separator"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -237,7 +297,13 @@
       "supercompressed_flour_bolter",
       "supercompressed_sap_boiler",
       "supercompressed_wax_press",
-      "supercompressed_candle_dipper"
+      "supercompressed_candle_dipper",
+      "supercompressed_alloy_annealer",
+      "supercompressed_pasteuriser",
+      "supercompressed_hygienic_mixer",
+      "supercompressed_cip_washer",
+      "supercompressed_pickling_bath",
+      "supercompressed_magnetic_separator"
     ]
   ],
   "parent": "createevenmorerecipes:trades/compressed_bench"
