@@ -39,4 +39,14 @@ TOWERS = [
      "craft": (["PTP", "PVP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/armour_steel", "T": "createevenmorerecipes:thermal_mechanism",
                "V": "create:item_vault"}, 2),
      "info": "A vault that no blast can open."},
+    # Fluid Expansion V chat 2
+    {"id": "cistern", "kind": "fluid", "holds": "#createevenmorerecipes:water_main", "per_block": 32000, "size": (3, 4), "look": ("cast_iron", "4A7FA8"),
+     "craft": (["P P", "PTP", "PPP"], {"P": "minecraft:bricks", "T": "create:fluid_tank"}),
+     "info": "A great cheap store for fresh water."},
+    {"id": "brine_tank", "kind": "fluid", "holds": "#createevenmorerecipes:brines", "per_block": 16000, "size": (3, 6), "look": ("bronze", "4FB0A0"),
+     "craft": (["P P", "PTP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/bronze", "T": "create:fluid_tank"}, 2),
+     "info": "A lined tank for brine, seawater and other salt water."},
+    {"id": "gas_holder", "kind": "fluid", "holds": "gas", "per_block": 16000, "size": (3, 6), "look": ("steel", "C9A24A"),
+     "craft": (["P P", "PTP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/steel", "T": "create:fluid_tank"}, 2),
+     "info": "A tall holder for gases only."},
 ]

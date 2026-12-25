@@ -73,6 +73,10 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
                 on = now >= action.amount();
                 continue;
             }
+            if (action.kind() == AttachmentAction.Kind.LOW) {
+                on = now <= action.amount();
+                continue;
+            }
             if (action.kind() == AttachmentAction.Kind.EJECT) {
                 if (powered && !wasPowered && items != null)
                     eject(items);
@@ -86,6 +90,10 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
                         collect(items, at, action.amount());
                 }
                 case VOID -> voidOver(items, tanks, action.amount());
+                case OVERFLOW -> {
+                    if (now > action.amount())
+                        move(items, backItems.getCapability(), tanks, backTanks.getCapability(), items != null && items.getSlots() > 0 ? 8 : 500);
+                }
                 case PULL -> move(backItems.getCapability(), items, backTanks.getCapability(), tanks, action.amount());
                 case PUSH -> move(items, backItems.getCapability(), tanks, backTanks.getCapability(), action.amount());
                 default -> {}

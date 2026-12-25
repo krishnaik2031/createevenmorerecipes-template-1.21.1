@@ -10,5 +10,8 @@ public final class GeneratedLinks {
     /** Registers everything; called once by {@link LinkKit#init}. */
     static void init() {
         LinkKit.link("trunk_station", "trunk_pipe", new LinkSpec(LinkSpec.Carries.FLUID, 500, 192, 16, -1), MapColor.METAL);
+        LinkKit.link("braided_coupling", "braided_hose", new LinkSpec(LinkSpec.Carries.FLUID, 100, 32, 4, 0x966E50), MapColor.METAL);
+        LinkKit.link("reinforced_coupling", "reinforced_hose", new LinkSpec(LinkSpec.Carries.FLUID, 250, 64, 8, 0x6E7378), MapColor.METAL);
+        LinkKit.link("quick_coupling", "quick_hose", new LinkSpec(LinkSpec.Carries.FLUID, 400, 6, 6, 0x3C3C40), MapColor.METAL);
     }
 }
