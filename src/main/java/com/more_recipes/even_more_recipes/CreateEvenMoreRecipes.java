@@ -758,6 +758,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.trolley.kit.TrolleyKit.init(); // tools/tables/gen_trolleys.py
         com.more_recipes.even_more_recipes.attachkit.AttachmentKit.init(); // tools/tables/gen_attachments.py
         com.more_recipes.even_more_recipes.netkit.NetKit.init(); // tools/tables/gen_networks.py
+        com.more_recipes.even_more_recipes.drivekit.DriveKit.init(); // tools/tables/gen_drives.py
         com.more_recipes.even_more_recipes.measuring.kit.InstrumentKit.init(); // tools/tables/gen_instruments.py
         com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
         com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
@@ -842,6 +843,7 @@ public class CreateEvenMoreRecipes {
         // Hook our blocks into the Create systems Create's own blocks join through Registrate (which we don't use).
         event.enqueueWork(() -> {
             BlockKit.commonSetup();
+            com.more_recipes.even_more_recipes.netkit.NetKit.commonSetup();
             com.more_recipes.even_more_recipes.nature.farm.FarmKit.commonSetup();
             com.more_recipes.even_more_recipes.util.MetalBlocks.commonSetup();
             com.more_recipes.even_more_recipes.workshop.generator.GeneratorKit.commonSetup();

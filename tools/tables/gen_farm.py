@@ -11,13 +11,14 @@ import subprocess
 import sys
 
 from tables_common import HERE, Owned, check_keys, g, own_super, title, write_text
+from tables_common import ponder  # noqa: E402
 from farm_table import FARMS
 from gen_machines import block, crafting
 
 MANIFEST = HERE / "farm_manifest.json"
 JAVA = g.JAVA / "nature/farm/GeneratedFarm.java"
 NEEDED = {"id", "works", "look", "metal", "craft", "info"}
-OPTIONAL = {"every", "feed", "name", "mechanism", "map"}
+OPTIONAL = {"every", "feed", "name", "mechanism", "map", "ponder"}
 
 
 def quoted(ids):
@@ -78,6 +79,7 @@ def main():
     print("%d farm machines, %d removed" % (len(FARMS), owned.finish()))
     if changed:
         subprocess.run([sys.executable, str(g.TOOLS / "supercompressed/gen_supercompressed.py")], check=True)
+    ponder()
 
 
 if __name__ == "__main__":
