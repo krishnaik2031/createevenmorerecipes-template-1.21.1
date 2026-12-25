@@ -48,6 +48,7 @@ public class ContractLedger extends SavedData {
     }
 
     private final Map<UUID, Account> accounts = new LinkedHashMap<>();
+    private long lastExpiry = -20;
 
     public static ContractLedger get(MinecraftServer server) {
         ContractLedger ledger = server.overworld().getDataStorage().computeIfAbsent(
@@ -58,6 +59,9 @@ public class ContractLedger extends SavedData {
 
     /** Rush contracts past their deadline are gone. */
     private void expire(long now) {
+        if (now >= lastExpiry && now - lastExpiry < 20)
+            return;
+        lastExpiry = now;
         for (Account account : accounts.values())
             if (account.active.values().removeIf(ref -> ref.terms().deadline() > 0 && now >= ref.terms().deadline()))
                 setDirty();
@@ -89,12 +93,17 @@ public class ContractLedger extends SavedData {
 
     /** New offers when the old ones ran out: distinct contracts of the player's level, by weight. */
     public void refresh(Account account, long now, RandomSource random, boolean force, int slots) {
-        if (!force && now < account.offersUntil && slots <= account.offerSlots)
+        boolean redraw = force || now >= account.offersUntil;
+        if (!redraw && slots <= account.offerSlots)
             return;
         List<Map.Entry<ResourceLocation, ContractDefs.Contract>> pool = new ArrayList<>(
             ContractDefs.contracts().entrySet().stream().filter(e -> e.getValue().level() <= account.level()
                 && e.getValue().weight() > 0).toList());
-        account.offers.clear();
+        if (redraw) {
+            account.offers.clear();
+            account.offersUntil = now + OFFER_TICKS;
+        } else
+            pool.removeIf(e -> account.offers.contains(e.getKey()));
         account.offerSlots = slots;
         while (account.offers.size() < slots && !pool.isEmpty()) {
             int roll = random.nextInt(pool.stream().mapToInt(e -> e.getValue().weight()).sum());
@@ -106,7 +115,6 @@ public class ContractLedger extends SavedData {
                 }
             }
         }
-        account.offersUntil = now + OFFER_TICKS;
         setDirty();
     }
 
