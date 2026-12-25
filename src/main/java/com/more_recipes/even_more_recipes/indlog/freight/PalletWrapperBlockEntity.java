@@ -48,9 +48,9 @@ public class PalletWrapperBlockEntity extends CargoPackagerBlockEntity {
     }
 
     /** Create's target inventory, narrowed to one item type at a time. */
-    private static class SingleTypeInventory extends InvManipulationBehaviour {
+    static class SingleTypeInventory extends InvManipulationBehaviour {
 
-        SingleTypeInventory(PalletWrapperBlockEntity wrapper) {
+        SingleTypeInventory(CargoPackagerBlockEntity wrapper) {
             super(wrapper, InterfaceProvider.oppositeOfBlockFacing());
             withFilter(be -> be != null && !(be instanceof PortableStorageInterfaceBlockEntity));
         }
