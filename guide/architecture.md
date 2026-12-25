@@ -47,6 +47,18 @@ First choice: an entry in `tools/tables/machines_table.py`. `gen_machines.py` wr
 
 ## Shared bases and kits (from `/optimize efficiency`, `tools/dup_find.py`)
 Copy-pasted families were folded into helpers; each machine still keeps **its own `BlockEntityType`** (see above). Reach for these before copying a sibling:
+- `util/device/` is the base of a custom device with tanks or slots (not a recipe machine: that is the machine kit). The block entity extends `SmartDevice` or `KineticDevice` and declares everything once in its constructor on `parts`:
+  ```java
+  FluidTank water = parts.input("water", 4000, fluid -> fluid.is(Fluids.WATER));   // pipes fill; parts.output(name, mb): pipes drain
+  ItemStackHandler out = parts.outputSlots("sand", 1);                              // parts.inputSlots(name, n, valid)
+  parts.cycle(40).when(() -> water.getFluidAmount() >= 250)                         // inputs there
+      .room(() -> out.insertItem(0, SAND.copy(), true).isEmpty())                   // results fit
+      .then(() -> { water.drain(250, FluidAction.EXECUTE); out.insertItem(0, SAND.copy(), false); });
+  ```
+  - `cycle` also takes `.pausedByRedstone()`, `.minRpm(16)`, `.perRpm(32)` (speed scales progress), `.heated(HeatCondition.HEATED)`, `.ultraHeated()`, `.cooled(ColdLevel.FROZEN)`. Without a cycle override `tick` as usual. `parts.comparator(() -> ..)` replaces the default signal (fullest tank or slot group).
+  - Follows by itself: save, load, client sync, outside item and fluid views, goggle lines, comparator, dropped items, the "Device" Display Link source. Register with `BlockKit.block(id, p -> new DeviceBlock<>(p, X.class, () -> Holder.KIT.type()), props).entity(X::new).device()` (`KineticDeviceBlock` plus `.stress(..)` for a shaft). Both blocks take buckets and input items by click and hand out the outputs to an empty hand.
+  - Still yours: blockstate, models, loot, lang of the block, and `createevenmorerecipes.device.part.<name>` for every tank or slot name. Extra fields: override `write` / `read` and call super. Don't reuse a part name, `Progress` or `State` as a key.
+  - `check_templates` (`tpl-device`) warns when a new Smart or Kinetic block entity makes its own tanks or slots. Older ones are not converted.
 - `revolution/ManualMachine` (interface: `insertFromPlayer` / `extractToPlayer`, plus static `insert` / `extract` click bodies) and `ManualMachineBlock<BE>` (horizontal kinetic block: shafts on the facing axis, forwards clicks, takes the BE class and a lazy `BlockEntityType` supplier). The 11 hand-fed Revolution machines extend it; Indexing Table, Optical Scanner and Producer Gasifier call the statics. Rotary Kiln adds its own shaft side and scan hook.
 - `parallel/LaneRules`: master position, master lost, break-with-master and pick-block of a parallel machine's lane block. Each `...LaneBlock` (it must extend its machine's own block) holds one `LANE` built from its `ROW` / `POSITIVE` properties (or a row-axis function) and its master class.
 - `util/ItemStackLists.takeAll(inv, player)`: empty-hand click that hands a handler's stacks to the player (about 30 blocks).
