@@ -739,6 +739,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.parts.GeneratedItems.init(); // tools/tables/gen_items.py
         com.more_recipes.even_more_recipes.util.tower.GeneratedTowers.init(); // tools/tables/gen_towers.py
         com.more_recipes.even_more_recipes.workshop.machine.kit.GeneratedMachines.init(); // tools/tables/gen_machines.py
+        com.more_recipes.even_more_recipes.nature.farm.GeneratedFarm.init(); // tools/tables/gen_farm.py
+        com.more_recipes.even_more_recipes.util.GeneratedMetalSets.init(); // tools/tables/gen_metals.py
         com.more_recipes.even_more_recipes.fluids.GeneratedFluids.init(); // tools/tables/gen_fluids.py
         com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.init(); // tools/tables/gen_fluid_sets.py
         com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.init(); // tools/tables/gen_metals.py
@@ -839,6 +841,8 @@ public class CreateEvenMoreRecipes {
         // Hook our blocks into the Create systems Create's own blocks join through Registrate (which we don't use).
         event.enqueueWork(() -> {
             BlockKit.commonSetup();
+            com.more_recipes.even_more_recipes.nature.farm.FarmKit.commonSetup();
+            com.more_recipes.even_more_recipes.util.MetalBlocks.commonSetup();
             com.more_recipes.even_more_recipes.workshop.generator.GeneratorKit.commonSetup();
             com.more_recipes.even_more_recipes.util.DisplayKit.commonSetup();
             ParallelMachines.commonSetup();
@@ -969,6 +973,7 @@ public class CreateEvenMoreRecipes {
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         BlockKit.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.nature.farm.FarmKit.registerCapabilities(event);
         com.more_recipes.even_more_recipes.gear.GearKit.registerCapabilities(event);
         for (FluidSet set : FluidSet.all())
             set.registerCapabilities(event);
@@ -1238,6 +1243,8 @@ public class CreateEvenMoreRecipes {
             out.accept(CANDIED_MELON);
             out.accept(SWEET_COCOA);
             com.more_recipes.even_more_recipes.workshop.machine.kit.MachineKit.tabItems().forEach(out); // every MachineKit machine
+            com.more_recipes.even_more_recipes.nature.farm.FarmKit.tabItems().forEach(out); // tools/tables/farm_table.py
+            com.more_recipes.even_more_recipes.util.MetalBlocks.tabItems().forEach(out); // new metals with "blocks": True
             BlockKit.tabItems().forEach(out); // every BlockKit block
         }
     }

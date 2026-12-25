@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.culinary;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.more_recipes.even_more_recipes.util.FoodSet;
@@ -58,6 +59,8 @@ public final class FoodTable {
     public static void init() {}
 
     public static List<ItemStack> tabItems() {
-        return FOODS.tabItems();
+        List<ItemStack> items = new ArrayList<>(FOODS.tabItems());
+        items.addAll(Servings.tabItems());
+        return items;
     }
 }

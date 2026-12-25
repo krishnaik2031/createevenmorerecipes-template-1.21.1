@@ -1,5 +1,7 @@
 package com.more_recipes.even_more_recipes.util.device;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntSupplier;
@@ -74,7 +76,8 @@ public final class DeviceParts {
     }
 
     private FluidTank tank(String name, int capacity, Predicate<FluidStack> valid, boolean input) {
-        FluidTank tank = new FluidTank(capacity, valid) {
+        CompressionTier tier = tier(); // a twin holds 4x (Compressed) or 16x (Supercompressed)
+        FluidTank tank = new FluidTank(tier.isCompressed() ? tier.tanks(capacity * 4) : capacity, valid) {
             @Override
             protected void onContentsChanged() {
                 changed();
@@ -228,7 +231,12 @@ public final class DeviceParts {
     }
 
     /** Goggle lines: the state of the cycle, then every tank and the filled slots. */
+    CompressionTier tier() {
+        return WorkshopMachines.twinTier(owner.getBlockState().getBlock());
+    }
+
     public boolean goggles(List<Component> tooltip) {
+        tier().addGoggleLine(tooltip);
         if (cycle != null)
             CreateLang.builder().add(cycle.statusLine().withStyle(cycle.state().colour())).forGoggles(tooltip, 1);
         for (MutableComponent line : contentLines())

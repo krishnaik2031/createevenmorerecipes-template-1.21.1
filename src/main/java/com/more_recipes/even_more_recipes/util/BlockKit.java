@@ -9,6 +9,7 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.more_recipes.even_more_recipes.compressed_kinetics.CompressionTier;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.BlockEntityFactory;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
@@ -48,13 +49,23 @@ import com.more_recipes.even_more_recipes.util.device.DeviceDisplay;
  * Block, item and block entity type share the id. Every step after {@code entity} is optional; add no line for them to a
  * {@code commonSetup}, {@code registerCapabilities} or {@code tabItems()} (a second tab entry is a duplicate). The holder
  * needs an {@code init()} called from the mod constructor. The block's {@code getBlockEntityType()} returns
- * {@code TURNSTILE.type()}. A processing machine with a recipe type is a {@code MachineKit.machine} line instead.
+ * {@code TURNSTILE.type()}.
+ * <p>
+ * {@code .twins()} adds the Compressed and Supercompressed versions ({@code compressed_<id>}, {@code supercompressed_<id>}), each
+ * under its own block entity type with 8x / 32x the stress, and the same capabilities and tab. A {@code util/device} block scales
+ * its tanks and speed by itself; any other block entity asks {@code WorkshopMachines.twinTier(state.getBlock())}, and its block
+ * returns {@code WorkshopMachines.typeOf(this, KIT.type())}. Assets and recipes: one line in {@code tools/tables/twins_table.py}.
+ * A processing machine with a recipe type is a {@code MachineKit.machine} line instead.
  */
 public final class BlockKit<B extends Block, BE extends BlockEntity> {
 
     private static final List<BlockKit<?, ?>> ALL = new CopyOnWriteArrayList<>();
 
     private final Machine<B, BE> parts;
+    private final Start<B> start;
+    private final BlockEntityFactory<BE> factory;
+    private final List<Machine<B, BE>> twins = new ArrayList<>(2);
+    private final List<Supplier<? extends DisplaySource>> displays = new ArrayList<>();
     private double stress;
     private boolean inTab;
     @Nullable
@@ -62,8 +73,10 @@ public final class BlockKit<B extends Block, BE extends BlockEntity> {
     @Nullable
     private ICapabilityProvider<? super BE, Direction, IFluidHandler> fluids;
 
-    private BlockKit(Machine<B, BE> parts) {
-        this.parts = parts;
+    private BlockKit(Start<B> start, BlockEntityFactory<BE> factory) {
+        this.parts = WorkshopMachines.register(start.id(), start.block(), factory, start.properties());
+        this.start = start;
+        this.factory = factory;
     }
 
     /** First half of the chain: nothing is registered until {@link Start#entity}. */
@@ -77,13 +90,30 @@ public final class BlockKit<B extends Block, BE extends BlockEntity> {
 
         /** Registers the block, its item and its block entity type. The constructor takes (type, pos, state). */
         public <BE extends BlockEntity> BlockKit<B, BE> entity(BlockEntityFactory<BE> blockEntity) {
-            BlockKit<B, BE> kit = new BlockKit<>(WorkshopMachines.register(id, block, blockEntity, properties));
+            BlockKit<B, BE> kit = new BlockKit<>(this, blockEntity);
             ALL.add(kit);
             return kit;
         }
     }
 
     /** Stress impact in SU per RPM. */
+    public BlockKit<B, BE> twins() {
+        twins.add(WorkshopMachines.registerTwin(CompressionTier.COMPRESSED, "compressed_" + start.id(), start.block(), factory,
+            start.properties()));
+        twins.add(WorkshopMachines.registerTwin(CompressionTier.SUPER, "supercompressed_" + start.id(), start.block(), factory,
+            start.properties()));
+        displays.forEach(source -> twins.forEach(twin -> DisplayKit.attach(source, twin.block())));
+        return this;
+    }
+
+    /** The plain block and its twins: renderers, visuals and JEI catalysts are registered for each. */
+    public List<Machine<B, BE>> machines() {
+        List<Machine<B, BE>> machines = new ArrayList<>();
+        machines.add(parts);
+        machines.addAll(twins);
+        return machines;
+    }
+
     public BlockKit<B, BE> stress(double impactPerRpm) {
         stress = impactPerRpm;
         return this;
@@ -128,7 +158,8 @@ public final class BlockKit<B extends Block, BE extends BlockEntity> {
 
     /** What a Display Link on the block can show: a source made with {@link DisplayKit#source}. */
     public BlockKit<B, BE> display(Supplier<? extends DisplaySource> source) {
-        DisplayKit.attach(source, parts.block());
+        displays.add(source);
+        machines().forEach(machine -> DisplayKit.attach(source, machine.block()));
         return this;
     }
 
@@ -153,7 +184,8 @@ public final class BlockKit<B extends Block, BE extends BlockEntity> {
     public static void commonSetup() {
         for (BlockKit<?, ?> kit : ALL)
             if (kit.stress > 0)
-                WorkshopMachines.stress(kit.block(), kit.stress, false);
+                for (Machine<?, ?> machine : kit.machines())
+                    WorkshopMachines.stressTwin(machine.block(), kit.stress, WorkshopMachines.twinTier(machine.block().get()));
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -161,17 +193,19 @@ public final class BlockKit<B extends Block, BE extends BlockEntity> {
     }
 
     private void capabilities(RegisterCapabilitiesEvent event) {
-        if (items != null)
-            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type(), items);
-        if (fluids != null)
-            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type(), fluids);
+        for (Machine<B, BE> machine : machines()) {
+            if (items != null)
+                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, machine.type().get(), items);
+            if (fluids != null)
+                event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, machine.type().get(), fluids);
+        }
     }
 
     public static List<ItemStack> tabItems() {
         List<ItemStack> stacks = new ArrayList<>();
         for (BlockKit<?, ?> kit : ALL)
             if (kit.inTab)
-                stacks.add(kit.stack());
+                kit.machines().forEach(machine -> stacks.add(machine.stack()));
         return stacks;
     }
 }
