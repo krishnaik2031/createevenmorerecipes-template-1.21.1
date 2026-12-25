@@ -31,17 +31,24 @@ public final class ContractDefs {
 
     /** What a contract asks for and pays. {@code level}: reputation level needed to be offered it. */
     public record Contract(int level, List<SizedIngredient> items, List<SizedFluidIngredient> fluids, int vouchers,
-                           int reputation, int weight) {
+                           int reputation, int weight, int time, boolean standing, int courier) {
         static final Codec<Contract> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("level", 1).forGetter(Contract::level),
             SizedIngredient.FLAT_CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(Contract::items),
             SizedFluidIngredient.FLAT_CODEC.listOf().optionalFieldOf("fluids", List.of()).forGetter(Contract::fluids),
             Codec.INT.fieldOf("vouchers").forGetter(Contract::vouchers),
             Codec.INT.fieldOf("reputation").forGetter(Contract::reputation),
-            Codec.INT.optionalFieldOf("weight", 1).forGetter(Contract::weight)
+            Codec.INT.optionalFieldOf("weight", 1).forGetter(Contract::weight),
+            Codec.INT.optionalFieldOf("time", 0).forGetter(Contract::time),
+            Codec.BOOL.optionalFieldOf("standing", false).forGetter(Contract::standing),
+            Codec.INT.optionalFieldOf("courier", 0).forGetter(Contract::courier)
         ).apply(i, Contract::new));
 
         /** The requirement lines with nothing delivered: items first, then fluids (amounts in mB). */
+        public ContractRef.Terms terms(long deadline) {
+            return new ContractRef.Terms(time, deadline, standing, courier, 0);
+        }
+
         public List<ContractRef.Line> lines() {
             List<ContractRef.Line> lines = new ArrayList<>();
             for (SizedIngredient need : items) {
@@ -54,6 +61,8 @@ public final class ContractDefs {
                 lines.add(new ContractRef.Line(shown.length == 0 ? ItemStack.EMPTY : FluidStock.of(shown[0]),
                     need.amount(), 0));
             }
+            if (courier > 0)
+                lines.add(new ContractRef.Line(Contracts.CRATE.toStack(), 1, 0));
             return lines;
         }
     }
