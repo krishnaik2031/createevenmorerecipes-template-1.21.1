@@ -26,6 +26,7 @@ public class ContractLedger extends SavedData {
     public static final int OFFER_TICKS = 20 * 60 * 10;
 
     public static class Account {
+        public String name = "";
         public int reputation;
         public int completed;
         public final List<ResourceLocation> offers = new ArrayList<>();
@@ -47,8 +48,31 @@ public class ContractLedger extends SavedData {
     private final Map<UUID, Account> accounts = new LinkedHashMap<>();
 
     public static ContractLedger get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(
+        ContractLedger ledger = server.overworld().getDataStorage().computeIfAbsent(
             new SavedData.Factory<>(ContractLedger::new, ContractLedger::load), NAME);
+        ledger.expire(server.overworld().getGameTime());
+        return ledger;
+    }
+
+    /** Rush contracts past their deadline are gone. */
+    private void expire(long now) {
+        for (Account account : accounts.values())
+            if (account.active.values().removeIf(ref -> ref.terms().deadline() > 0 && now >= ref.terms().deadline()))
+                setDirty();
+    }
+
+    /** Players who filled a contract, best first. */
+    public List<Account> top(int count) {
+        return accounts.values().stream().filter(a -> a.completed > 0)
+            .sorted((a, b) -> Integer.compare(b.reputation, a.reputation)).limit(count).toList();
+    }
+
+    public void name(UUID player, String name) {
+        Account account = account(player);
+        if (!account.name.equals(name)) {
+            account.name = name;
+            setDirty();
+        }
     }
 
     public Account account(UUID player) {
@@ -84,13 +108,13 @@ public class ContractLedger extends SavedData {
     }
 
     /** Takes an offer; null when it is not offered, unknown or the player holds as many as the level allows. */
-    public ContractRef take(UUID owner, ResourceLocation id) {
+    public ContractRef take(UUID owner, ResourceLocation id, long now) {
         Account account = account(owner);
         ContractDefs.Contract contract = ContractDefs.contracts().get(id);
         if (contract == null || account.active.size() >= account.maxActive() || !account.offers.remove(id))
             return null;
         ContractRef ref = new ContractRef(owner, UUID.randomUUID(), id, contract.lines(), contract.vouchers(),
-            contract.reputation(), false);
+            contract.reputation(), false, contract.terms(contract.time() > 0 ? now + contract.time() * 20L : 0));
         account.active.put(ref.instance(), ref);
         setDirty();
         return ref;
@@ -112,8 +136,12 @@ public class ContractLedger extends SavedData {
     public boolean complete(ContractRef ref) {
         Account account = account(ref.owner());
         int before = account.level();
-        if (account.active.remove(ref.instance()) == null)
+        if (!account.active.containsKey(ref.instance()))
             return false;
+        if (ref.terms().standing())
+            account.active.put(ref.instance(), ref.restarted());
+        else
+            account.active.remove(ref.instance());
         account.reputation += ref.reputation();
         account.completed++;
         setDirty();
@@ -126,6 +154,7 @@ public class ContractLedger extends SavedData {
         for (Tag entry : tag.getList("Accounts", Tag.TAG_COMPOUND)) {
             CompoundTag data = (CompoundTag) entry;
             Account account = ledger.account(data.getUUID("Player"));
+            account.name = data.getString("Name");
             account.reputation = data.getInt("Reputation");
             account.completed = data.getInt("Completed");
             account.offersUntil = data.getLong("OffersUntil");
@@ -148,6 +177,7 @@ public class ContractLedger extends SavedData {
         accounts.forEach((player, account) -> {
             CompoundTag data = new CompoundTag();
             data.putUUID("Player", player);
+            data.putString("Name", account.name);
             data.putInt("Reputation", account.reputation);
             data.putInt("Completed", account.completed);
             data.putLong("OffersUntil", account.offersUntil);

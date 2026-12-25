@@ -19,6 +19,12 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers FLOCCULATOR =
         MachineKit.machine("flocculator", "flocculating", MachineLayout.items(1, 4).withInputTank(4000).withSecondTank(2000).withOutputTanks(1, 4000), 8, MapColor.METAL);
 
+    public static final MachineKit.Tiers ROTARY_SCREEN =
+        MachineKit.machine("rotary_screen", "screening", MachineLayout.items(1, 4), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers SHAKER_TABLE =
+        MachineKit.machine("shaker_table", "table_washing", MachineLayout.items(1, 4).withInputTank(4000), 8, MapColor.METAL);
+
     public static final MachineKit.Tiers LOG_SPLITTER =
         MachineKit.machine("log_splitter", "log_splitting", MachineLayout.items(1, 3), 8, MapColor.METAL);
 

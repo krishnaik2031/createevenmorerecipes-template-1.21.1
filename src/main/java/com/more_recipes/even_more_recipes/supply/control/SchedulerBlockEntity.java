@@ -14,6 +14,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
+import com.more_recipes.even_more_recipes.supply.contracts.ContractLedger;
+import com.more_recipes.even_more_recipes.supply.contracts.ContractRef;
+import java.util.UUID;
 
 /** Orders its rows from the network to an address every interval, and once on each rising redstone edge. */
 public class SchedulerBlockEntity extends RulesBlockEntity {
@@ -27,6 +30,10 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
     private boolean powered;
     /** -1 before the first send, else an {@link OrderSlips.Result} ordinal. */
     private int last = -1;
+    /** A standing contract this scheduler keeps filling: one order per round. */
+    private UUID followOwner;
+    private UUID followInstance;
+    private int sentRound = -1;
 
     public SchedulerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -56,7 +63,15 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
     }
 
     /** Takes over the order and address of an Order Slip. */
+    public void follow(ContractRef ref) {
+        followOwner = ref.owner();
+        followInstance = ref.instance();
+        sentRound = -1;
+        changed();
+    }
+
     public void load(OrderSlipData slip) {
+        followOwner = null;
         rows.clear();
         for (BigItemStack entry : slip.order().stacks()) {
             if (rows.size() >= maxRows())
@@ -78,9 +93,20 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
     }
 
     public void send() {
+        ContractRef followed = null;
+        if (followOwner != null) {
+            followed = ContractLedger.get(level.getServer()).find(followOwner, followInstance);
+            if (followed == null) {
+                followOwner = null;
+                rows.clear();
+            } else if (followed.terms().round() == sentRound)
+                return;
+        }
         List<BigItemStack> order = stacks(rows);
         last = order.isEmpty() ? OrderSlips.Result.EMPTY.ordinal() : OrderSlips.send(network,
-            new OrderSlipData(PackageOrderWithCrafts.simple(order), address), true, RequestType.REDSTONE).ordinal();
+            new OrderSlipData(PackageOrderWithCrafts.simple(order), address), followed == null, RequestType.REDSTONE).ordinal();
+        if (followed != null && last == OrderSlips.Result.SENT.ordinal())
+            sentRound = followed.terms().round();
         notifyUpdate();
     }
 
@@ -128,6 +154,11 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.putString("Address", address);
+        if (followOwner != null) {
+            tag.putUUID("FollowOwner", followOwner);
+            tag.putUUID("FollowInstance", followInstance);
+            tag.putInt("SentRound", sentRound);
+        }
         tag.putInt("Interval", interval);
         tag.putInt("Waited", waited);
         tag.putBoolean("Powered", powered);
@@ -138,6 +169,9 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         address = tag.getString("Address");
+        followOwner = tag.hasUUID("FollowOwner") ? tag.getUUID("FollowOwner") : null;
+        followInstance = followOwner == null ? null : tag.getUUID("FollowInstance");
+        sentRound = tag.getInt("SentRound");
         interval = Math.floorMod(tag.getInt("Interval"), INTERVALS.length);
         waited = tag.getInt("Waited");
         powered = tag.getBoolean("Powered");

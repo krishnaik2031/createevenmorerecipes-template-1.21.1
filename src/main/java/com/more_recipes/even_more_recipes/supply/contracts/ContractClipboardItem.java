@@ -46,7 +46,10 @@ public class ContractClipboardItem extends Item {
         ContractRef ref = ref(stack);
         if (ref == null)
             return;
-        tooltip.add(ref.title().copy().withStyle(ChatFormatting.GOLD));
+        tooltip.add(ref.title().copy().append(ref.terms().tag()).withStyle(ChatFormatting.GOLD));
+        if (ref.terms().deadline() > 0 && context.level() != null)
+            tooltip.add(Component.translatable("createevenmorerecipes.contract.time_left",
+                Math.max(0, (ref.terms().deadline() - context.level().getGameTime()) / 20 / 60)).withStyle(ChatFormatting.RED));
         ref.lines().forEach(line -> tooltip.add(line.text().copy().withStyle(
             line.have() >= line.need() ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
         tooltip.add(Component.translatable("createevenmorerecipes.contract.reward", ref.vouchers(), ref.reputation())

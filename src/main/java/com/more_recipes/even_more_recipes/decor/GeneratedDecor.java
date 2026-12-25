@@ -47,6 +47,7 @@ public final class GeneratedDecor {
             new double[] {4, 9, 4, 12, 11, 12},
             new double[] {4, 0, 4, 12, 1, 12},
             new double[] {7, 11, 7, 9, 16, 9});
+        add("mixed_spoil", Block::new, Blocks.GRAVEL);
         add("tatami_mat_block", Block::new, Blocks.HAY_BLOCK);
         add("brushed_stainless_panel", Block::new, Blocks.ANDESITE);
         add("brushed_stainless_panel_slab", SlabBlock::new, Blocks.ANDESITE);

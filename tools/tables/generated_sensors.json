@@ -1,6 +1,6 @@
 {
  "low_tank_alarm": {
-  "hash": "a6c93fe58a7a",
+  "hash": "8f22dab42e01",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/low_tank_alarm_drum.png",
@@ -30,7 +30,7 @@
   ]
  },
  "full_tank_alarm": {
-  "hash": "dcb3592de046",
+  "hash": "8bc56d80ece7",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/full_tank_alarm_drum.png",
@@ -57,6 +57,36 @@
    "block.createevenmorerecipes.full_tank_alarm.tooltip.condition2",
    "block.createevenmorerecipes.full_tank_alarm.tooltip.behaviour2",
    "createevenmorerecipes.info.item.full_tank_alarm"
+  ]
+ },
+ "yield_monitor": {
+  "hash": "a3e12cce6cf0",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_lamp.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/sensors/yield_monitor_lamp_lit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/yield_monitor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/yield_monitor/lit.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/yield_monitor.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/yield_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/yield_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/sensors/yield_monitor.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:yield_monitor"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.yield_monitor",
+   "block.createevenmorerecipes.yield_monitor.tooltip.summary",
+   "block.createevenmorerecipes.yield_monitor.tooltip.condition1",
+   "block.createevenmorerecipes.yield_monitor.tooltip.behaviour1",
+   "block.createevenmorerecipes.yield_monitor.tooltip.condition2",
+   "block.createevenmorerecipes.yield_monitor.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.yield_monitor"
   ]
  }
 }

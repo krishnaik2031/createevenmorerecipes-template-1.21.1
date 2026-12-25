@@ -44,8 +44,10 @@ public class WorkshopMachineDisplaySource extends DisplaySource {
             lines.add(status(machine));
         if (mode != 1) {
             lines.add(inputs(machine));
-            if (machine instanceof SifterBlockEntity sifter)
+            if (machine instanceof SifterBlockEntity sifter) {
                 lines.add(mesh(sifter));
+                lines.add(Component.translatable(KEY + "yield", sifter.siftedPerMinute(), sifter.nuggetsPerMinute()));
+            }
             if (machine.inputTank != null && !machine.inputTank.isEmpty())
                 lines.add(tank("input_tank", machine.inputTank));
             for (FluidTank output : machine.outputTanks)

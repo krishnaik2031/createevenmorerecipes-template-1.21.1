@@ -18,6 +18,7 @@ public final class GeneratedSensors {
     static {
         sensor("low_tank_alarm", SensorReading.FLUID, Output.WINDOW, 0, 3, 10, 8);
         sensor("full_tank_alarm", SensorReading.FLUID, Output.SWITCH, 13, 2, 10, 8);
+        sensor("yield_monitor", SensorReading.YIELD, Output.ANALOG, 1, 2, 10, 8);
     }
 
     private GeneratedSensors() {}
