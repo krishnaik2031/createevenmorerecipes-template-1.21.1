@@ -5,7 +5,7 @@
 <!-- /tldr -->
 
 ## Chat 1: Clean water
-- **Machines** (`machines_table.py`): Membrane Press (`membrane_pressing`: 3-4 Membranes per bushing), Ion Exchange Column (`ion_exchange`: softens hard water, desalts brackish water; resin comes out as Spent Resin and is regenerated with salt), Salt Crystallizer (`salt_crystallizing`, heated: salt plus Halite, Rose Salt and Epsom Salt crystals; named so because `crystallizing` is Deep Freeze's), Flocculator (`flocculating`: silt water, greywater, sewage, brackish water with Flocculant).
+- **Machines** (`machines_table.py`): Membrane Press (`membrane_pressing`: 2-3 Membranes per bushing), Ion Exchange Column (`ion_exchange`: softens hard water, desalts brackish water; resin comes out as Spent Resin and is regenerated with salt), Salt Crystallizer (`salt_crystallizing`, heated: salt plus Halite, Rose Salt and Epsom Salt crystals; named so because `crystallizing` is Deep Freeze's), Flocculator (`flocculating`: silt water, greywater, sewage, brackish water with Flocculant).
 - **Items / fluid**: Alum (clay + sulfur + water, heated) mixes into Flocculant. Ion Exchange Resin from PVC resin + sulfur.
 - **Pipe devices**: Chlorinator (Soft Water -> Potable Water, stops on signal), UV Steriliser (2 mB Rain Water -> 1 mB Potable, runs on signal).
 - **Redstone**: Water Level Dial (wall, alarm at 3 or less), Low Tank Alarm (0-3), Full Tank Alarm (13+).

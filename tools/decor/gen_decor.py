@@ -45,9 +45,9 @@ from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, wri
 
 BLOCKS = [
     # Fluid Expansion V: crystals
-    ("halite_block", "set", None, "minecraft:block/quartz_block_side@#dfe6ee", "Halite Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:halite_crystal"})}),
+    ("halite_block", "set", None, "minecraft:block/quartz_block_side@#e6f0fc", "Halite Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:halite_crystal"})}),
     ("rose_salt_block", "set", None, "minecraft:block/quartz_block_side@#e8948c", "Rose Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:rose_salt_crystal"})}),
-    ("epsom_salt_block", "set", None, "minecraft:block/snow@#e9e9e0", "Epsom Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:epsom_salt"})}),
+    ("epsom_salt_block", "set", None, "minecraft:block/calcite", "Epsom Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:epsom_salt"})}),
     ("halite_lamp", "lamp", None, "minecraft:block/quartz_block_side@#f4f8ff|minecraft:block/iron_block@#8a9099", "Halite Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:halite_crystal", "T": "minecraft:torch"}), "light": 15}),
     ("rose_salt_lamp", "lamp", None, "minecraft:block/quartz_block_side@#ffb0a0|minecraft:block/iron_block@#8a9099", "Rose Salt Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:rose_salt_crystal", "T": "minecraft:torch"}), "light": 14}),
     ("tatami_mat_block", "cube", "minecraft:hay_block", "minecraft:block/hay_block_top@#b9c27a", "Tatami Mat", {"tool": "hoe", "like": "HAY_BLOCK"}),

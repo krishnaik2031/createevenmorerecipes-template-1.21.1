@@ -38,7 +38,7 @@ def main():
         g.loot(name)
         g.tag("minecraft:block/mineable/pickaxe", [name])
     g.shaped("crafting/fluids5/drinking_fountain", ["ZBZ", " P ", " S "],
-             {"Z": "#c:plates/zinc", "B": "minecraft:bowl", "P": "create:fluid_pipe", "S": "minecraft:smooth_stone"}, "drinking_fountain")
+             {"Z": "#c:ingots/zinc", "B": "minecraft:bowl", "P": "create:fluid_pipe", "S": "minecraft:smooth_stone"}, "drinking_fountain")
     g.shaped("crafting/fluids5/water_cooler", ["G", "T", "I"],
              {"G": "minecraft:glass", "T": "create:fluid_tank", "I": "#c:plates/iron"}, "water_cooler")
     entries = {}

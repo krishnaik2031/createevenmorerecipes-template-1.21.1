@@ -37,9 +37,9 @@ MACHINES = [
     # Fluid Expansion V: clean water
     {"id": "membrane_press", "type": ("membrane_pressing", "Membrane Pressing"), "layout": "items(3, 3)", "stress": 8,
      "look": ("press", (90, 160, 200)), "metal": "bronze", "craft": ("create:mechanical_press", "#gated/plates/bronze"),
-     "recipes": [("membrane", ["4x plastic_sheet", "nylon_bushing"], ["3x membrane"], {"time": 160}),
-                 ("membrane_ptfe", ["2x ptfe_resin", "nylon_bushing"], ["4x membrane"], {"time": 160})],
-     "info": "Presses polymer film into Reverse Osmosis membranes, far more of them than the workbench gives.",
+     "recipes": [("membrane", ["4x plastic_sheet", "nylon_bushing"], ["2x membrane"], {"time": 160}),
+                 ("membrane_ptfe", ["2x ptfe_resin", "nylon_bushing"], ["3x membrane"], {"time": 160})],
+     "info": "Presses polymer film into Reverse Osmosis membranes, more of them for the material than the workbench gives.",
      "advancement": ("fluid5/membrane_press", "createevenmorerecipes:fluids2/root", "Thin Skin", "Press membranes in a Membrane Press")},
     {"id": "ion_exchange_column", "type": ("ion_exchange", "Ion Exchange"), "layout": "items(2, 2).withInputTank(4000).withOutputTanks(1, 4000)",
      "stress": 4, "look": ("tower", (110, 170, 120)), "metal": "bronze", "mechanism": "chemical_mechanism",

@@ -107,7 +107,6 @@
     "shape": "cube",
     "tool": "pickaxe",
     "files": [
-      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/epsom_salt_block.png",
       "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block.json",
       "src/main/resources/assets/createevenmorerecipes/blockstates/epsom_salt_block.json",
       "src/main/resources/assets/createevenmorerecipes/models/item/epsom_salt_block.json",

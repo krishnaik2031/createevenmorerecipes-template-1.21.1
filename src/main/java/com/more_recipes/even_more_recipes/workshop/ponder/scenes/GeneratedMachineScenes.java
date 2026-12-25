@@ -94,12 +94,12 @@ public final class GeneratedMachineScenes {
         scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
         scene.idle(10);
         scene.world().setKineticSpeed(kinetics, 32);
-        scene.overlay().showText(141)
+        scene.overlay().showText(152)
             .attachKeyFrame()
             .placeNearTarget()
             .pointAt(util.vector().topOf(machinePos))
-            .text("The Membrane Press: Presses polymer film into Reverse Osmosis membranes, far more of them than the workbench gives. It is powered by a shaft from below.");
-        scene.idle(151);
+            .text("The Membrane Press: Presses polymer film into Reverse Osmosis membranes, more of them for the material than the workbench gives. It is powered by a shaft from below.");
+        scene.idle(162);
 
         scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:plastic_sheet", 4));
         scene.idle(10);
@@ -112,8 +112,8 @@ public final class GeneratedMachineScenes {
             .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
         scene.idle(93);
 
-        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:membrane", 3));
-        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:membrane", 3));
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:membrane", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:membrane", 2));
         scene.idle(10);
         scene.overlay().showText(80)
             .attachKeyFrame()
