@@ -12,7 +12,7 @@ An entry is a dict:
                      cryosteel), "speed" (1.0 is a plain Trolley); optional "only": "#c:ores" or "minecraft:coal", the only cargo
   rule    any  powered (the part has a redstone signal)  empty  full  fluid (a tanker)  packages  painted  priority  addressed
           "minecraft:coal" or "#c:ingots" (in its cargo)  "trolley:hopper_trolley" (that kind); "!" in front turns a rule round
-  look    (metal, accent RGB); metals: cast_iron bronze steel brass
+  look    (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel brass
   craft   (pattern, key[, count]). Keep the gates: guide/rules.md
   info    what it is for, in a sentence. Numbers and the rule are added to the tooltips and JEI pages
 Optional:
