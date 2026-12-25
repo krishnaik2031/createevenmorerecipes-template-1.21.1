@@ -31,6 +31,8 @@ public class ContractLedger extends SavedData {
         public int completed;
         public final List<ResourceLocation> offers = new ArrayList<>();
         public long offersUntil;
+        /** How many offers the office that drew them shows. */
+        public int offerSlots;
         public final Map<UUID, ContractRef> active = new LinkedHashMap<>();
 
         public int level() {
@@ -86,14 +88,15 @@ public class ContractLedger extends SavedData {
     }
 
     /** New offers when the old ones ran out: distinct contracts of the player's level, by weight. */
-    public void refresh(Account account, long now, RandomSource random, boolean force) {
-        if (!force && now < account.offersUntil)
+    public void refresh(Account account, long now, RandomSource random, boolean force, int slots) {
+        if (!force && now < account.offersUntil && slots <= account.offerSlots)
             return;
         List<Map.Entry<ResourceLocation, ContractDefs.Contract>> pool = new ArrayList<>(
             ContractDefs.contracts().entrySet().stream().filter(e -> e.getValue().level() <= account.level()
                 && e.getValue().weight() > 0).toList());
         account.offers.clear();
-        while (account.offers.size() < OFFERS && !pool.isEmpty()) {
+        account.offerSlots = slots;
+        while (account.offers.size() < slots && !pool.isEmpty()) {
             int roll = random.nextInt(pool.stream().mapToInt(e -> e.getValue().weight()).sum());
             for (int i = 0; i < pool.size(); i++) {
                 roll -= pool.get(i).getValue().weight();
@@ -108,16 +111,21 @@ public class ContractLedger extends SavedData {
     }
 
     /** Takes an offer; null when it is not offered, unknown or the player holds as many as the level allows. */
-    public ContractRef take(UUID owner, ResourceLocation id, long now) {
+    /** @param office the tier of the office it is taken at */
+    public ContractRef take(UUID owner, ResourceLocation id, long now, int office) {
         Account account = account(owner);
         ContractDefs.Contract contract = ContractDefs.contracts().get(id);
-        if (contract == null || account.active.size() >= account.maxActive() || !account.offers.remove(id))
+        if (contract == null || account.active.size() >= account.maxActive() + office || !account.offers.remove(id))
             return null;
-        ContractRef ref = new ContractRef(owner, UUID.randomUUID(), id, contract.lines(), contract.vouchers(),
+        ContractRef ref = new ContractRef(owner, UUID.randomUUID(), id, contract.lines(), bonus(contract.vouchers(), office),
             contract.reputation(), false, contract.terms(contract.time() > 0 ? now + contract.time() * 20L : 0));
         account.active.put(ref.instance(), ref);
         setDirty();
         return ref;
+    }
+
+    public static int bonus(int vouchers, int office) {
+        return vouchers * (100 + 15 * office) / 100;
     }
 
     public void update(ContractRef ref) {
@@ -158,6 +166,7 @@ public class ContractLedger extends SavedData {
             account.reputation = data.getInt("Reputation");
             account.completed = data.getInt("Completed");
             account.offersUntil = data.getLong("OffersUntil");
+            account.offerSlots = data.getInt("OfferSlots");
             for (Tag offer : data.getList("Offers", Tag.TAG_STRING)) {
                 ResourceLocation id = ResourceLocation.tryParse(offer.getAsString());
                 if (id != null)
@@ -181,6 +190,7 @@ public class ContractLedger extends SavedData {
             data.putInt("Reputation", account.reputation);
             data.putInt("Completed", account.completed);
             data.putLong("OffersUntil", account.offersUntil);
+            data.putInt("OfferSlots", account.offerSlots);
             ListTag offers = new ListTag();
             account.offers.forEach(id -> offers.add(net.minecraft.nbt.StringTag.valueOf(id.toString())));
             data.put("Offers", offers);
