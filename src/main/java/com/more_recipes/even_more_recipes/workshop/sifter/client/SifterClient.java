@@ -80,7 +80,7 @@ public final class SifterClient {
         visual(SupercompressedMachines.SIFTER.type().get(), SUPER_SIEVE);
     }
 
-    private static void visual(BlockEntityType<SifterBlockEntity> type, PartialModel sieve) {
+    public static <T extends SifterBlockEntity> void visual(BlockEntityType<T> type, PartialModel sieve) {
         SimpleBlockEntityVisualizer.builder(type)
             .factory((context, be, partialTick) -> new SifterVisual(context, be, partialTick, sieve))
             .skipVanillaRender(be -> true)

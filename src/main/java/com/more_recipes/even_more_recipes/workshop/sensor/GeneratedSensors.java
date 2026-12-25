@@ -16,6 +16,7 @@ public final class GeneratedSensors {
     public static final List<ItemLike> ITEMS = new ArrayList<>();
 
     static {
+        sensor("yield_monitor", SensorReading.YIELD, Output.ANALOG, 1, 2, 10, 8);
     }
 
     private GeneratedSensors() {}
