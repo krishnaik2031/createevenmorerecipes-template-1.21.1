@@ -29,6 +29,13 @@ Recipes that use the produce go in recipes_table.py. By hand: trees, trellises, 
 """
 
 CROPS = [
+    # Dessert Expansion chat 8: tapioca and taro
+    {"id": "cassava", "grows": "crop", "seed": "cassava_cuttings", "gives": "cassava", "height": 15, "slow": 2,
+     "look": ("tall", (70, 132, 62), (150, 104, 70), "long"), "wild": {"in": "#minecraft:is_jungle", "one_in": 24},
+     "trades": [("farmer", 1, "buys", 20, 1), ("wanderer", 1, "sells", 2, 1)], "info": "A starchy root, milled into tapioca starch."},
+    {"id": "taro", "grows": "crop", "seed": "taro", "gives": "taro", "height": 12,
+     "look": ("bulb", (60, 140, 90), (150, 122, 168), "bulb"), "wild": {"in": "minecraft:swamp", "one_in": 16},
+     "trades": [("farmer", 2, "buys", 20, 1), ("wanderer", 1, "sells", 2, 1)], "info": "A purple root, pounded into taro paste."},
 ]
 
 # For tools/culinary/culinary_table.py: the food and seed tags are written whole
