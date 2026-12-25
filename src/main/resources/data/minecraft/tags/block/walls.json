@@ -83,6 +83,9 @@
     "createevenmorerecipes:station_brick_wall",
     "createevenmorerecipes:dark_steel_plating_wall",
     "createevenmorerecipes:tatami_mat_wall",
-    "createevenmorerecipes:canopy_roof_wall"
+    "createevenmorerecipes:canopy_roof_wall",
+    "createevenmorerecipes:halite_block_wall",
+    "createevenmorerecipes:rose_salt_block_wall",
+    "createevenmorerecipes:epsom_salt_block_wall"
   ]
 }
