@@ -166,6 +166,14 @@ MACHINES = [
                  ("blast_hinge", ["#createevenmorerecipes:gated/ingots/armour_steel", "2x armour_steel_bolts"], ["blast_hinge"])],
      "ponder": {"item": "2x createevenmorerecipes:armour_plate"}, "info": "A heavy press that stamps Ballistic Plates and Blast Hinges.",
      "advancement": ("steel_variants/drop_press", "steel_variants/root", "Stamp of Approval", "Build a Drop Press")},
+    # Fluid Expansion V chat 2
+    {"id": "hose_crimper", "type": ("hose_crimping", "Hose Crimping"), "layout": "items(3, 3)", "stress": 8, "look": ("press", (200, 120, 60)),
+     "metal": "bronze", "craft": ("create:mechanical_press", "#createevenmorerecipes:gated/plates/bronze"),
+     "recipes": [("braided_hose", ["2x hose", "2x copper_wire"], ["3x braided_hose"], {"time": 100}),
+                 ("reinforced_hose", ["2x braided_hose", "2x steel_wire"], ["3x reinforced_hose"], {"time": 160}),
+                 ("quick_hose", ["2x braided_hose", "rubber_gasket"], ["3x quick_hose"], {"time": 100})],
+     "info": "Crimps braid onto hose, three lengths for the material the workbench turns into two.",
+     "advancement": ("fluid5/hose_crimper", "createevenmorerecipes:fluid5/membrane_press", "Crimp My Style", "Crimp hoses in a Hose Crimper")},
     # ---- Culinary III chat 1: hands-on stations ----
     {"id": "marinating_tub", "type": ("marinating", "Marinating"), "layout": "items(4, 2).withInputTank(2000).withCold()", "stress": 4, "look": ("tank", (150, 190, 205)), "metal": "cast_iron",
      "mechanism": "andesite_mechanism",

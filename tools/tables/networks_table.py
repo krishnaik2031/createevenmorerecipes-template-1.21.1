@@ -19,6 +19,7 @@ An entry is a dict:
   info       what it is for, in a sentence. Numbers are added to the tooltips and JEI pages
   ponder     optional: False for no Ponder scene (write your own in scenes_table.py)
 Optional:
+  only       (fluid) a fluid tag id: nothing else is carried
   name, port_name   shown names (default: the ids in words)
   map               MapColor constant (default METAL)
 
@@ -32,4 +33,9 @@ links_table.py. By hand: tubes that carry things you can see (trolleys, packages
 """
 
 NETWORKS = [
+    # Fluid Expansion V chat 2
+    {"id": "water_main", "port": "water_main_port", "carries": ("fluid", 200), "reach": 256, "only": "createevenmorerecipes:water_main",
+     "look": ("cast_iron", (70, 130, 190)), "craft": (["PPP"], {"P": "#gated/plates/cast_iron"}, 12),
+     "port_craft": (["F", "C"], {"F": "create:fluid_pipe", "C": "water_main"}),
+     "info": "A long-reach main for fresh water. It carries no other fluid."},
 ]

@@ -20,6 +20,13 @@ By hand: triggers of our own (guide/adding_blocks.md).
 """
 
 ADVANCEMENTS = [
+  # Fluid Expansion V chat 2
+  ("fluid5/braided_coupling", "braided_coupling", "fluid5/hose_crimper", "Long Reach", "Place a Braided Coupling", {"place": "braided_coupling"}),
+  ("fluid5/reinforced_coupling", "reinforced_coupling", "fluid5/braided_coupling", "Under Pressure", "Place a Reinforced Coupling",
+   {"place": "reinforced_coupling"}),
+  ("fluid5/water_main", "water_main", "fluid5/membrane_press", "Mains Supply", "Lay a Water Main", {"place": "water_main"}),
+  ("fluid5/dosing_valve", "dosing_valve", "fluid5/membrane_press", "By the Spoonful", "Place a Dosing Valve", {"place": "dosing_valve"}),
+  ("fluid5/gas_holder", "gas_holder", "fluid5/membrane_press", "Hold Your Breath", "Place a Gas Holder", {"place": "gas_holder"}),
     # Culinary III chat 1
     ("culinary3/spit_and_skewer", "rotisserie_chicken", "culinary/root", "Over the Coals", "Own a Rotisserie Chicken and a Souvlaki",
      {"get": ["rotisserie_chicken", "souvlaki"], "every": True}),

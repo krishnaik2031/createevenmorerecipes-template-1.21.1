@@ -11,5 +11,8 @@ public final class GeneratedTowers {
     public static void init() {
         Towers.fluid(new TowerSpec("floating_roof_tank", 3, 6, 16000, "createevenmorerecipes:crude_oil createevenmorerecipes:heavy_crude createevenmorerecipes:desalted_crude createevenmorerecipes:sour_crude createevenmorerecipes:synthetic_crude createevenmorerecipes:blended_crude createevenmorerecipes:bunker_fuel createevenmorerecipes:heavy_marine_diesel #createevenmorerecipes:jerrycan_fuels"), MapColor.METAL);
         Towers.items(new TowerSpec("armoured_vault", 3, 6, 27, "any"), MapColor.METAL, 1200f);
+        Towers.fluid(new TowerSpec("cistern", 3, 4, 32000, "#createevenmorerecipes:water_main"), MapColor.METAL);
+        Towers.fluid(new TowerSpec("brine_tank", 3, 6, 16000, "#createevenmorerecipes:brines"), MapColor.METAL);
+        Towers.fluid(new TowerSpec("gas_holder", 3, 6, 16000, "gas"), MapColor.METAL);
     }
 }
