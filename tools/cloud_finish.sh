@@ -68,8 +68,22 @@ sync_main() {
   [ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch -q --unshallow origin
   fetch_main
   git config merge.cemr-json.driver "python3 tools/merge_json.py %O %A %B"
+  git config merge.cemr-manifest.driver "python3 tools/merge_json.py --manifest %O %A %B"
+  git config merge.cemr-java.driver "git merge-file -q --theirs %A %O %B"
   echo "mod_version: branch $(version_of HEAD), main $(version_of origin/main)"
   git merge --no-edit origin/main || resolve_version || { echo "CONFLICTS (exit 6): resolve them on this branch, never on main; ask the user only if you have no idea how"; exit 6; }
+  regenerate
+}
+
+# The merge joined manifests and Generated*.java of both sides without looking: the generators write what they should hold. Only for
+# a branch with work of its own in tools/ or src/ (also after conflicts that were resolved by hand).
+regenerate() {
+  git diff --quiet origin/main HEAD -- tools src && return
+  python3 tools/regen_merged.py || { echo "GENERATOR FAILED after merging main (exit 8): fix it on this branch, commit, run this again"; exit 8; }
+  [ -z "$(git status --porcelain)" ] && return
+  git add -A -- tools src guide
+  git commit -q -m "chore: regenerate after merging main" -m "$(git log -1 --no-merges --format='%(trailers:only,unfold)')"
+  echo "regenerated after the merge and committed"
 }
 
 # The PR text with this session's ticket and a fresh heartbeat, in the file $slot_text.

@@ -18,6 +18,7 @@ An entry is a dict:
 Optional:
   name      shown name of the end block (default: the id in words); "name" in "line" likewise
   map       MapColor constant (default METAL)
+  ponder    False: no automatic Ponder scene (ponder_tables.py; a block in a scene of scenes_table.py gets none anyway)
 
 Example:
   {"id": "hose_coupling", "carries": ("fluid", 100), "range": 24, "shown": (40, 40, 44), "look": ("steel", (200, 160, 60)),

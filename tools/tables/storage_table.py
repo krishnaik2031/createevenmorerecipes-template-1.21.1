@@ -22,6 +22,7 @@ Optional:
   tool      "pickaxe" (default) or "axe"
   name      shown name (default: the id in words)
   map       MapColor constant (default METAL)
+  ponder    False: no automatic Ponder scene (ponder_tables.py; a block in a scene of scenes_table.py gets none anyway)
 
 Example:
   {"id": "relic_case", "slots": 4, "shape": "case", "shows": (2, 2), "limit": 1, "look": ((110, 74, 44), (200, 160, 60)), "tool": "axe",

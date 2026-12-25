@@ -23,6 +23,7 @@ Optional:
   name      shown name (default: the id in words)
   mechanism of the Compressed recipe (default "thermal_mechanism")
   map       MapColor constant (default METAL)
+  ponder    False: no automatic Ponder scene (ponder_tables.py; a block in a scene of scenes_table.py gets none anyway)
 
 Example:
   {"id": "flame_jet_trap", "area": ("beam", 5, 1), "does": [("burn", 4), ("damage", 2)], "when": "near", "fluid": ("minecraft:lava", 2000, 25),
