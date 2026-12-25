@@ -12,6 +12,6 @@ public class MeshChangerBlock extends MeshRackBlock {
 
     @Override
     public BlockEntityType<? extends MeshRackBlockEntity> getBlockEntityType() {
-        return Screening.CHANGER_BE.get();
+        return Screening.CHANGER.type();
     }
 }

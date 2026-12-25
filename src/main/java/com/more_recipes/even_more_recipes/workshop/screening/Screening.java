@@ -6,17 +6,12 @@ import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachineBlockEntity;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines.Machine;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
+import com.more_recipes.even_more_recipes.util.BlockKit;
 
 /** Sifting Industry chat 5: the Deck Sifter and the Mesh Changer (the other screening machines come from the tables). */
 public final class Screening {
@@ -26,13 +21,10 @@ public final class Screening {
         (type, pos, state) -> new DeckSifterBlockEntity(type, pos, state, false),
         WorkshopMachines.properties(MapColor.COLOR_ORANGE));
 
-    public static final DeferredBlock<MeshChangerBlock> CHANGER = CreateEvenMoreRecipes.BLOCKS.registerBlock("mesh_changer",
-        MeshChangerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f).sound(SoundType.WOOD)
-            .noOcclusion());
-    public static final DeferredItem<BlockItem> CHANGER_ITEM = CreateEvenMoreRecipes.ITEMS.registerSimpleBlockItem(CHANGER);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MeshChangerBlockEntity>> CHANGER_BE =
-        CreateEvenMoreRecipes.BLOCK_ENTITY_TYPES.register("mesh_changer",
-            () -> BlockEntityType.Builder.of(MeshChangerBlockEntity::new, CHANGER.get()).build(null));
+    public static final BlockKit<MeshChangerBlock, MeshChangerBlockEntity> CHANGER = BlockKit.block("mesh_changer",
+            MeshChangerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f).sound(SoundType.WOOD)
+                .noOcclusion())
+        .<MeshChangerBlockEntity>entity(MeshChangerBlockEntity::new).items(changer -> changer.inventory).tab();
 
     static {
         WorkshopMachines.armPoint("deck_sifter", DECK_SIFTER.block());
@@ -48,10 +40,9 @@ public final class Screening {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         WorkshopMachineBlockEntity.registerCapabilities(event, DECK_SIFTER.type().get());
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CHANGER_BE.get(), (changer, side) -> changer.inventory);
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(DECK_SIFTER.stack(), CHANGER_ITEM.toStack());
+        return List.of(DECK_SIFTER.stack());
     }
 }
