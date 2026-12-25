@@ -787,7 +787,7 @@ public final class Trolleys {
     }
 
     /** A speed after the trolley's wear and lubrication; the hard limit of the route still holds. */
-    static float conditioned(Level level, float railCap, float speed, ItemStack trolley) {
+    public static float conditioned(Level level, float railCap, float speed, ItemStack trolley) {
         float factor = TrolleyCondition.of(trolley).speedFactor(TrolleyCondition.wearOn(level));
         float hard = railCap > BASE_HARD_SPEED && railCap != Float.MAX_VALUE ? HARD_SPEED : BASE_HARD_SPEED;
         return Math.min(hard, speed * factor);

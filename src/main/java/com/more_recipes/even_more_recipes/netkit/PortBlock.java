@@ -23,6 +23,9 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import com.more_recipes.even_more_recipes.util.Rotations;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 
 /** Where a network meets a block: placed against it, taking from it, or with a wrench giving to it. */
 public class PortBlock extends Block implements IBE<PortBlockEntity>, IWrenchable {
@@ -54,6 +57,16 @@ public class PortBlock extends Block implements IBE<PortBlockEntity>, IWrenchabl
 
     public Block conduit() {
         return conduit.get();
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.facing(Rotations.connections(state, PneumaticBlock.CONNECTION, rotation::rotate), FACING, rotation);
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.facing(Rotations.connections(state, PneumaticBlock.CONNECTION, mirror::mirror), FACING, mirror);
     }
 
     @Override

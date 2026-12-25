@@ -15,6 +15,9 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import com.more_recipes.even_more_recipes.util.Rotations;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 
 /** One piece of a network: joins the same conduit and the ports of its network. */
 public class ConduitBlock extends Block implements IWrenchable {
@@ -27,6 +30,16 @@ public class ConduitBlock extends Block implements IWrenchable {
         for (BooleanProperty side : PneumaticBlock.CONNECTION)
             state = state.setValue(side, false);
         registerDefaultState(state);
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.connections(state, PneumaticBlock.CONNECTION, rotation::rotate);
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return Rotations.connections(state, PneumaticBlock.CONNECTION, mirror::mirror);
     }
 
     @Override

@@ -35,14 +35,14 @@ public final class InstrumentKit {
     public static void panel(String id, Panel spec) {
         List<BlockKit<PanelBlock, KitPanelBlockEntity>> self = new ArrayList<>(1);
         self.add(BlockKit.block(id, props -> new PanelBlock(props, () -> panelType(self.get(0))), properties())
-            .entity((type, pos, state) -> new KitPanelBlockEntity(type, pos, state, spec)).tab().display(Measuring.SOURCE));
+            .<KitPanelBlockEntity>entity((type, pos, state) -> new KitPanelBlockEntity(type, pos, state, spec)).tab().display(Measuring.SOURCE));
         PANELS.addAll(self);
     }
 
     public static void gauge(String id, Gauge spec) {
         List<BlockKit<InstrumentBlock, KitGaugeBlockEntity>> self = new ArrayList<>(1);
         self.add(BlockKit.block(id, props -> new InstrumentBlock(props, () -> gaugeType(self.get(0))), properties())
-            .entity((type, pos, state) -> new KitGaugeBlockEntity(type, pos, state, spec)).tab().display(Measuring.SOURCE));
+            .<KitGaugeBlockEntity>entity((type, pos, state) -> new KitGaugeBlockEntity(type, pos, state, spec)).tab().display(Measuring.SOURCE));
         GAUGES.addAll(self);
     }
 

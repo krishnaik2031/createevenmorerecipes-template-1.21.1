@@ -8,6 +8,7 @@ import com.simibubi.create.content.kinetics.KineticNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.measuring.InstrumentBlockEntity.Reading;
 
 /** A generated shaft instrument: a dial for the kinetic network it sits in. */
 public class KitGaugeBlockEntity extends InstrumentBlockEntity {

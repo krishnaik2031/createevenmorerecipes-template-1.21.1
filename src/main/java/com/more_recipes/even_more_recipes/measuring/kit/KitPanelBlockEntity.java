@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.measuring.InstrumentBlockEntity.Reading;
 
 /** A generated wall panel: a dial for one reading of the block behind it, or for several linked instruments. */
 public class KitPanelBlockEntity extends PanelBlockEntity {

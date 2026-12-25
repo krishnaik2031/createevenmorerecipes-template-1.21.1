@@ -20,7 +20,7 @@ public final class AttachmentKit {
         List<BlockKit<AttachmentBlock, AttachmentBlockEntity>> self = new ArrayList<>(1);
         self.add(BlockKit.block(id, props -> new AttachmentBlock(props, host, signals, () -> self.get(0).type()),
             WorkshopMachines.properties(colour).strength(1.5f, 6f))
-            .entity((type, pos, state) -> new AttachmentBlockEntity(type, pos, state, host, does)).tab()
+            .<AttachmentBlockEntity>entity((type, pos, state) -> new AttachmentBlockEntity(type, pos, state, host, does)).tab()
             .display(LogExt.DISPLAY_SOURCE));
     }
 

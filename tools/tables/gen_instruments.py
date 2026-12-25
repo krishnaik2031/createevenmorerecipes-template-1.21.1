@@ -48,7 +48,7 @@ def assets(owned, e):
     else:
         variants = {}
         for axis in "xyz":
-            g.write_model(base + axis, m.cube_model(axis, "%s:%s" % (g.MOD, face), m.T + "shaft_end"))
+            g.write_model(base + axis, m.cube_model(axis, "%s:%s" % (g.MOD, face), m.T + "end"))
             owned.file(g.ASSETS / ("models/%s%s.json" % (base, axis)))
             for lit in ("false", "true"):
                 variants["axis=%s,lit=%s" % (axis, lit)] = {"model": "%s:%s%s" % (g.MOD, base, axis)}
