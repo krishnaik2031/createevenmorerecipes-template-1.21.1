@@ -104,8 +104,8 @@ SCENES = [
     {'id': 'assay_blending', 'title': 'Blending crudes', 'for': ['crude_assay_lab'], 'build': {(2, 1, 2): 'crude_assay_lab'}, 'steps': [('show', (2, 1, 2)), ('text', (2, 1, 2), 'Two unlike crudes make Blended Crude.'), ('text', (2, 1, 2), 'Blended Crude gives 15%% more cuts in a Column or Petroleum Complex.')]},
     # Industry V chat 2
     {"id": "line_shaft_drop", "title": "Dropping power from a line shaft", "for": ["line_shaft", "drop_pulley"],
-     "build": {((0, 4, 2), (1, 4, 2)): ("line_shaft", {"horizontal_axis": "x"}), (2, 4, 2): ("drop_pulley", {"horizontal_axis": "x"}),
-               ((3, 4, 2), (4, 4, 2)): ("line_shaft", {"horizontal_axis": "x"}), (2, 1, 2): ("drop_pulley", {"horizontal_axis": "x"})},
+     "build": {((0, 4, 2), (1, 4, 2)): ("line_shaft", {"axis": "x"}), (2, 4, 2): ("drop_pulley", {"axis": "x"}),
+               ((3, 4, 2), (4, 4, 2)): ("line_shaft", {"axis": "x"}), (2, 1, 2): ("drop_pulley", {"axis": "x"})},
      "steps": [("show", ((0, 4, 2), (4, 4, 2))), ("spin", ((0, 4, 2), (4, 4, 2)), 32),
                ("text", (1, 4, 2), "A Line Shaft carries rotation overhead."),
                ("show", (2, 1, 2)), ("spin", (2, 1, 2), 32),

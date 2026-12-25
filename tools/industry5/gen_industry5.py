@@ -34,12 +34,6 @@ def kinetic(block, elements, textures):
     g.loot(block)
 
 
-def kinetic_states(block):
-    g.write_json(g.ASSETS / ("blockstates/%s.json" % block), {"variants": {
-        "horizontal_axis=z": {"model": "%s:block/industry5/%s" % (g.MOD, block)},
-        "horizontal_axis=x": {"model": "%s:block/industry5/%s" % (g.MOD, block), "y": 90}}})
-
-
 # ---- Line Shaft and Drop Pulley ---------------------------------------------------------------------------------------
 
 housing = {"m": DARK, "p": IRON}
@@ -50,7 +44,6 @@ hanger = [g.box((3, 15, 4), (13, 16, 12), "#p"), g.box((4, 10, 6), (6, 15, 10), 
 bearings = [g.box((5, 5, 0), (11, 11, 2), "#m"), g.box((5, 5, 14), (11, 11, 16), "#m")]
 for block, elements in (("line_shaft", hanger), ("drop_pulley", bearings)):
     kinetic(block, elements, housing)
-    kinetic_states(block)
 
 shaft = [rod((6, 6, 0), (10, 10, 16))]
 model("block/industry5/line_shaft_spin", AXIS, shaft, AXIS["axis"])
