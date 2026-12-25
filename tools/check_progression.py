@@ -30,6 +30,8 @@ from check_gates import item_tag_members
 sys.path.insert(0, str(Path(__file__).resolve().parent / "culinary"))
 from culinary_table import CROPS as CULINARY_CROPS, PERENNIALS as CULINARY_PERENNIALS  # noqa: E402
 from culinary2_table import CROPS2 as CULINARY2_CROPS, PERENNIALS2 as CULINARY2_PERENNIALS, TREES2 as CULINARY2_TREES  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tables"))
+from metals_table import METALS as TABLE_METALS  # noqa: E402
 
 NAME = "check_progression"
 PREFIXES = ("prog-",)
@@ -101,6 +103,9 @@ from f2_table import FIBRE_CROPS  # noqa: E402
 for _c in FIBRE_CROPS:
     OWN_NATURAL_SOURCES.update(MOD + ":" + _i for _i in (_c[1], _c[2]))
 
+for _m in TABLE_METALS:  # ores of tools/tables/metals_table.py
+    if "ore" in _m:
+        OWN_NATURAL_SOURCES.update(MOD + ":" + _i % _m["id"] for _i in ("%s_ore", "deepslate_%s_ore", "raw_%s"))
 OWN_NATURAL_FLUIDS = {
     MOD + ":crude_oil",
     MOD + ":heavy_crude",

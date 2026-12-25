@@ -1,0 +1,33 @@
+"""
+Links between two points (hoses, buried pipes, item tubes, signal cables), one entry each: run tools/tables/gen_links.py after editing. An
+entry gives the end block, placed against the block it serves, and the line item that joins two of them: code, art, recipes, loot, names,
+tooltips, JEI pages, the hanging line in the world. The ends may stand on two Sable contraptions; pulled too far apart, the line tears off.
+
+An entry is a dict:
+  id        "hose_coupling": the end block
+  carries   ("fluid", 100)     from the tank behind one end to the tank behind the other, mB a tick
+            ("items", 16)      from inventory to inventory, items every 8 ticks
+            "redstone"         the strongest signal at one end comes out of the other
+  range     longest distance in blocks
+  line      the item: {"id": "rubber_hose", "covers": blocks one item reaches, "look": (shape, base RGB, accent RGB) as in items_table.py,
+                       "craft": (pattern, key[, count])}
+  shown     RGB of the hanging line, or None: buried, nobody sees it
+  look      (metal, accent RGB) of the end block; metals: cast_iron bronze steel
+  craft     (pattern, key[, count]) of the end block (a link takes two). Keep the gates: guide/rules.md
+  info      what it is for, in a sentence. Numbers are added to the tooltips and JEI pages
+Optional:
+  name      shown name of the end block (default: the id in words); "name" in "line" likewise
+  map       MapColor constant (default METAL)
+
+Example:
+  {"id": "hose_coupling", "carries": ("fluid", 100), "range": 24, "shown": (40, 40, 44), "look": ("steel", (200, 160, 60)),
+   "line": {"id": "rubber_hose", "covers": 4, "look": ("roll", (40, 40, 44)), "craft": (["RRR"], {"R": "rubber_sheet"}, 4)},
+   "craft": (["PPP", "FMF"], {"P": "#gated/plates/steel", "F": "create:fluid_pipe", "M": "thermal_mechanism"}, 2),
+   "info": "Fills tanks on a moving build."},
+
+Both ends must be loaded. Assembling a contraption that takes an end along cuts the link; the line drops. By hand: rotation (Rope Drive Pulley), more
+than two ends, a Compressed version (a second entry crafted from the first).
+"""
+
+LINKS = [
+]

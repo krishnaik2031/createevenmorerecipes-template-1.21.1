@@ -9,7 +9,7 @@ import com.more_recipes.even_more_recipes.logext.gauge.GaugeExtHolder;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity;
 
 /** Logistics Extensions: a Factory Gauge block keeps the extensions on it ({@link GaugeExtHolder}). */
-@Mixin(FactoryPanelBlockEntity.class)
+@Mixin(value = FactoryPanelBlockEntity.class, remap = false)
 public abstract class FactoryPanelBlockEntityLogExtMixin implements GaugeExtHolder {
 
     @Unique

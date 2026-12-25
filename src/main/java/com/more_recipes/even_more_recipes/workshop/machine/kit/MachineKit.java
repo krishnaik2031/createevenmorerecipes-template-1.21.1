@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.more_recipes.even_more_recipes.workshop.Workshop;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
 
 /**
  * A whole plain processing machine (shaft from below, items and fluids in, items and fluids out, own recipe type) and its
@@ -69,8 +71,7 @@ public final class MachineKit {
     public static Tiers machine(String id, String recipeName, MachineLayout layout, double stressPerRpm,
                                 Supplier<BlockBehaviour.Properties> properties) {
         WorkshopRecipeType[] type = new WorkshopRecipeType[1];
-        StandardProcessingRecipe.Factory<KitRecipe> factory = params -> new KitRecipe(type[0], params, layout);
-        type[0] = WorkshopRecipeType.create(recipeName, factory);
+        type[0] = WorkshopRecipeType.create(recipeName, () -> KitRecipe.serializer(params -> new KitRecipe(type[0], params, layout)));
         Tiers tiers = new Tiers(id, recipeName, type[0], layout, stressPerRpm,
             register(id, CompressionTier.NONE, type[0], layout, properties.get()),
             register("compressed_" + id, CompressionTier.COMPRESSED, type[0], layout.compressed(), properties.get()),
@@ -86,7 +87,7 @@ public final class MachineKit {
         Machine<KitMachineBlock, KitMachineBlockEntity>[] machine = new Machine[1];
         boolean compressed = tier.isCompressed();
         Function<BlockBehaviour.Properties, KitMachineBlock> block =
-            props -> new KitMachineBlock(props, compressed, () -> machine[0].type().get(), recipes);
+            props -> new KitMachineBlock(props, compressed, () -> machine[0].type().get(), recipes, layout.heated(), layout.cooled());
         BlockEntityFactory<KitMachineBlockEntity> blockEntity =
             (type, pos, state) -> new KitMachineBlockEntity(type, pos, state, compressed, layout);
         machine[0] = tier == CompressionTier.SUPER ? WorkshopMachines.registerSuper(id, block, blockEntity, properties)
@@ -106,6 +107,8 @@ public final class MachineKit {
             WorkshopMachines.stress(tiers.plain().block(), tiers.stress(), false);
             WorkshopMachines.stress(tiers.compressed().block(), tiers.stress(), true);
             WorkshopMachines.stressSuper(tiers.supercompressed().block(), tiers.stress());
+            for (var machine : List.of(tiers.plain(), tiers.compressed(), tiers.supercompressed()))
+                DisplaySource.BY_BLOCK.add(machine.block().get(), Workshop.MACHINE_DISPLAY_SOURCE.get());
         }
     }
 

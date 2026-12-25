@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.multiblocks;
 
+import com.more_recipes.even_more_recipes.util.Rotations;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -9,6 +10,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -34,6 +36,11 @@ public class KineticPortBlock extends KineticBlock implements IBE<KineticPortBlo
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AXIS, TIER);
         super.createBlockStateDefinition(builder);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return Rotations.axis(state, AXIS, rotation);
     }
 
     @Override

@@ -5,8 +5,20 @@ on:
     - cron: '0 6 * * *'
   workflow_dispatch:
   pull_request:
+    # tools/cloud_finish.sh waits for this job on the same paths (BOOT_PATHS there): change both together.
+    # token_history.jsonl is numbers that every /finish commits; gradle.properties changes with every version.
     paths:
+      - 'src/main/**'
       - 'tools/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle/**'
+      - '.github/workflows/nightly.yml'
+      - '!tools/token_history.jsonl'
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   generated-and-boot:

@@ -23,6 +23,7 @@ Errors:
   client-fail     the client crashed or exited before its resources were loaded
   client-timeout  the resources were not loaded in time (stopped)
   client-setup    no Xvfb, or it did not start
+  client-ponder   --world: a scene of tools/tables/ponder_table.py fails or never ends
   client-shots    --world: nothing matched, or the pictures were not all taken
 Warnings:
   client-shot-gone  --world: a block did not stay where it was placed (it needs a wall or a neighbour), so no picture shows it
@@ -139,6 +140,11 @@ def _report_shots(ctx, lines, blocks, items):
     if "SHOTS DONE" not in text or "SHOTS FAILED" in text:
         why = [l for l in lines if "SHOTS FAILED" in l] or lines[-3:]
         ctx.error("client-shots", "the pictures were not all taken: %s" % " | ".join(why)[:400])
+    for scene in sorted(set(re.findall(r"SHOTS ponder-fail (\S+)", text))):
+        ctx.error("client-ponder", "the Ponder scene of %s does not play to its end (see the log)" % scene, key=scene)
+    played = re.findall(r"SHOTS ponder (\S+) (\d+) ticks", text)
+    if played:
+        print("%d table Ponder scenes played (tools/tables/ponder_table.py); changed ones: build/shots/ponder-NN.png" % len(played))
     for block in sorted(gone):
         ctx.warn("client-shot-gone", "%s did not stay in place: not in any picture" % block, key=block)
     for name, kind, ids, across, size in (("blocks", "block", blocks, 4, 12), ("icons", "item", items, 8, 32)):

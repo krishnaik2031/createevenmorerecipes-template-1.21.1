@@ -43,7 +43,8 @@ public final class FarmBushes {
 
     private FarmBushes() {}
 
-    private static Bush bush(String id, String cuttingsId, String produceId, int nutrition, float saturation) {
+    /** Registers one bush; every bush joins {@link #BUSHES}. */
+    public static Bush bush(String id, String cuttingsId, String produceId, int nutrition, float saturation) {
         DeferredItem<Item> produce = nutrition > 0
             ? CreateEvenMoreRecipes.ITEMS.registerItem(produceId, Item::new, new Item.Properties()
                 .food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()))

@@ -2,6 +2,7 @@ package com.more_recipes.even_more_recipes.workshop.ponder;
 
 import com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder;
 import com.more_recipes.even_more_recipes.workshop.oil_press.OilPresses;
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.GeneratedMachineScenes;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
@@ -51,6 +52,8 @@ public final class WorkshopPonderTags {
 
         var workshop = helper.addToTag(WORKSHOP);
         for (String item : WORKSHOP_ITEMS)
+            workshop.add(KineticPonder.id(item));
+        for (String item : GeneratedMachineScenes.ITEMS)
             workshop.add(KineticPonder.id(item));
 
         // Create's own tags: one block per group.

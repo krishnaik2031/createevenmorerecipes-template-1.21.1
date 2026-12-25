@@ -1,0 +1,36 @@
+"""
+Devices that work on what is in front of them or round them (traps, jets, fans, sprayers, healing posts), one entry each: run
+tools/tables/gen_area_devices.py after editing. Gives code, art, recipe, loot, names, tooltip, JEI page.
+
+An entry is a dict:
+  id        "flame_jet_trap"
+  area      ("beam", 6, 1)     from its front, 6 blocks far, 1 block to each side; a solid block stops it
+            ("around", 4)      everything within 4 blocks, through walls
+  does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds  ("push", 1.0)  ("pull", 0.5)  ("effect", "minecraft:slowness", 5, 1)
+            seconds and level  "douse" puts out burning entities and fires  "clear" removes lingering clouds (gas, smoke, potions)
+  look      (metal, accent RGB); metals: cast_iron bronze steel
+  craft     (pattern, key) of the plain block. Keep the gates: guide/rules.md
+  info      what it is for, in a sentence. What it does is added to the tooltip and JEI page
+Optional:
+  when      "always" (default) | "signal" while powered | "no_signal" until powered | "pulse" once a new signal | "near" when a target is in reach
+  spares    "players" | "mobs"           whom it leaves alone (default: nobody)
+  every     ticks between two uses, 20; with "stress" that is at 64 RPM
+  stress    SU per RPM: needs a shaft at its back (Compressed 8x)
+  fluid     ("minecraft:lava", 4000, 50)  id or "#tag", tank, mB a use
+  sets_fire True: "burn" lights the ground too (with mob griefing on), not only entities
+  particle  "minecraft:flame" (default minecraft:cloud); one without settings of its own
+  compressed  True: a Compressed version too, twice the reach and fluid a use, 4x the tank
+  name      shown name (default: the id in words)
+  mechanism of the Compressed recipe (default "thermal_mechanism")
+  map       MapColor constant (default METAL)
+
+Example:
+  {"id": "flame_jet_trap", "area": ("beam", 5, 1), "does": [("burn", 4), ("damage", 2)], "when": "near", "fluid": ("minecraft:lava", 2000, 25),
+   "particle": "minecraft:flame", "look": ("steel", (220, 110, 40)), "compressed": True, "info": "Guards a corridor.",
+   "craft": (["PNP", "PMP"], {"P": "#gated/plates/steel", "N": "create:fluid_pipe", "M": "thermal_mechanism"})},
+
+Kills give no player drops or experience. By hand: moving parts, own shots, work on crops or items, owners who are spared.
+"""
+
+DEVICES = [
+]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which script writes this file? (answers "is it generated, and by what" without reading guide/generated-files.md, 40 KB)
+"""Which script writes this file? (answers "is it generated, and by what" without reading guide/generated-files.md)
 
 Usage (repo root, standard library only):
     python3 tools/which_gen.py PATH_OR_NAME [PATH_OR_NAME ...] [options]
@@ -7,11 +7,14 @@ Usage (repo root, standard library only):
 PATH_OR_NAME is a repo path (src/main/resources/... or the part after it), a file name, a registry name
 (`acid_etcher`, `createevenmorerecipes:acid_etcher`) or a lang key (`block.createevenmorerecipes.acid_etcher`).
 It prints
-  1. the entries of guide/generated-files.md that list a matching path (with the line number and the script),
-  2. otherwise the tools/**/*.py scripts whose source mentions the name (generators first).
+  1. the scripts that wrote a file of that path or name in the last run of tools/check_generated.py (every full check_all.py run
+     records them in build/generated_files.json); exact, but only as new as that run,
+  2. the entries of guide/generated-files.md that list a matching path (with the line number and the script): notes and run order,
+  3. when neither names the path, the tools/**/*.py scripts whose source mentions the name (generators first).
 Exit 0 when something was found, 1 when nothing was (the file is most likely hand-written).
 
     -m N     show at most N entries / scripts per query (default 6)
+    --refresh  run tools/check_generated.py first (about 30 s), for a new clone or after editing generators
     -w N     clip each guide entry to N characters around its match (default 260, 0 = no clipping)
 
 Examples:
@@ -20,16 +23,19 @@ Examples:
     python3 tools/which_gen.py textures/block/basalt_gravel.png
     python3 tools/which_gen.py block.createevenmorerecipes.locked_vault.tooltip.summary
 
-Matching is by text, so it can miss a file whose name a script builds from pieces (an f-string): the script search
+Steps 2 and 3 match text, so they can miss a file whose name a script builds from pieces (an f-string): the script search
 then retries with shorter names (without a leading `compressed_` / `parallel_` / `routed_` or a trailing tier word).
-A miss is not proof that a file is hand-written: `tools/check_generated.py` is the authority.
+Without step 1 a miss is not proof that a file is hand-written.
 """
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
+FILE_MAP = ROOT / "build" / "generated_files.json"
 GEN_GUIDE = ROOT / "guide" / "generated-files.md"
 RES_PREFIX = re.compile(r"^(?:\./)?(?:src/main/resources/)?(?:(?:assets|data)/[a-z0-9_.-]+/)?")
 MOD = "createevenmorerecipes"
@@ -202,6 +208,19 @@ def scripts_mentioning(stem, limit=6):
     return None, []
 
 
+def recorded(tail, stem, file_map):
+    """[(script, files, sure)] of the recorded run: files with this path tail, or this name when no path was asked for."""
+    out = []
+    for script, entry in file_map.items():
+        sure = "wrote" in entry
+        files = [f for f in entry.get("wrote" if sure else "read", ())
+                 if (("/" + f).endswith("/" + tail) if tail else f.rsplit("/", 1)[-1].split(".")[0] == stem)]
+        if files:
+            out.append((script, files, sure))
+    certain = [e for e in out if e[2]]
+    return sorted(certain or out, key=lambda e: (-len(e[1]), e[0]))
+
+
 def main(argv):
     if not argv or "-h" in argv or "--help" in argv:
         print(__doc__)
@@ -212,19 +231,37 @@ def main(argv):
         a = argv[i]
         if a == "-m":
             mx = int(argv[i + 1]); i += 2
+        elif a == "--refresh":
+            subprocess.run([sys.executable, str(TOOLS / "check_generated.py"), "--no-warn"], cwd=ROOT); i += 1
         elif a == "-w":
             width = int(argv[i + 1]); i += 2
         else:
             qs.append(a); i += 1
     entries = guide_entries()
+    try:
+        file_map = json.loads(FILE_MAP.read_text())
+    except (OSError, ValueError):
+        file_map = {}
+        print("(no record of a generator run in this clone: text matches only; `--refresh` makes one in about 30 s)")
     rc = 1
     for q in qs:
         tail, stem = normalize(q)
         print("== %s   (path %s, name %s)" % (q, tail or "-", stem))
+        exact = recorded(tail, stem, file_map)
+        for script, files, sure in exact[:mx]:
+            print("  %s %s%s" % ("written by" if sure else "written or read by", script,
+                                 "" if tail else ": %d file(s), e.g. %s" % (len(files), files[0].replace("src/main/resources/", ""))))
+        if len(exact) > mx:
+            print("  (+%d more scripts: -m N)" % (len(exact) - mx))
+        if exact:
+            rc = 0
         hits = guide_matches(tail, stem, entries)
+        if tail and exact and exact[0][2]:  # the scripts are known: only the guide's notes about them are of use
+            names = {script for script, _, _ in exact}
+            hits = [h for h in hits if h[0] == 3 and names & set(scripts_in(h[2]))]
         # a prose-only match (score 1) is shown only when no path pattern matched
         top = [h for h in hits if h[0] == hits[0][0]] if hits else []
-        found_here = bool(top)
+        found_here = bool(top or exact)
         for score, ln, text, pos in top[:mx]:
             kind = {3: "path", 2: "name", 1: "text"}[score]
             scr = sorted(set(scripts_in(text)))
@@ -234,7 +271,7 @@ def main(argv):
             print("  (+%d more guide entries: -m N)" % (len(top) - mx))
         if top:
             rc = 0
-        if not top or top[0][0] < 3:
+        if not exact and (not top or top[0][0] < 3):
             v, found = scripts_mentioning(stem)
             if found:
                 rc = 0
@@ -246,7 +283,8 @@ def main(argv):
                 if len(found) > mx:
                     print("  (+%d more scripts: -m N)" % (len(found) - mx))
         if not found_here:
-            print("  no entry and no script mentions it: probably hand-written")
+            print("  no generator wrote it and no script mentions it: hand-written" if file_map
+                  else "  no entry and no script mentions it: probably hand-written")
     return rc
 
 

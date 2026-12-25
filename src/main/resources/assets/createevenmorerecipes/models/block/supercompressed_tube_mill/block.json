@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "casing": "createevenmorerecipes:block/compressed_tube_mill/casing",
-    "panel": "createevenmorerecipes:block/compressed_tube_mill/panel",
+    "casing": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_tube_mill_casing",
+    "panel": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_tube_mill_panel",
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top",
-    "particle": "createevenmorerecipes:block/compressed_tube_mill/casing"
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_tube_mill_casing"
   },
   "elements": [
     {

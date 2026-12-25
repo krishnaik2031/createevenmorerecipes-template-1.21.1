@@ -54,5 +54,6 @@ One brief ("Millwright": 3 blocks incl. a kinetic transmission and a recipe mach
 - Every 5.6 run wrote temporary game tests for its features, no 5.5 run did; one caught a Drop Hammer that deleted hand-inserted items.
 - Cost follows the number of requests, not the effort level. Opus high was cheaper than Opus medium on both generations.
 - So: Sonnet low unless a new framework needs medium; Opus high (not medium) where a mixin touches Create internals. Sonnet 5.6 low did this mixin job for about a third of Opus high's cost, but one good run is not enough to change that rule.
+- Not part of the trial: Away Factory chat 1 (a new framework, 2026-12-24) was built on Opus 5.6 low. Temporary game tests showed that its first recipe solver refused honest factories when a growth recipe was around and overcharged by-products; both were fixed in the same chat. No playtest yet.
 - Caveats: one run per setting, on a loaded machine; 5.5 ran as subagents and 5.6 as headless sessions, so part of the drop in requests may be the setup.
 - **Repeating it:** this section names the bugs, so trial agents must not see it. Base the worktrees on `b4d793ddf` (older than this section), start fresh headless sessions inside them, and check the transcripts afterwards.

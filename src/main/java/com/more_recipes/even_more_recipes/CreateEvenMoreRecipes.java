@@ -12,6 +12,7 @@ import com.more_recipes.even_more_recipes.fabrication.Fabrication;
 import com.more_recipes.even_more_recipes.hardware.Hardware;
 import com.more_recipes.even_more_recipes.lubrication.Lubrication;
 import com.more_recipes.even_more_recipes.industry.Industry;
+import com.more_recipes.even_more_recipes.util.BlockKit;
 import com.more_recipes.even_more_recipes.workshop.Workshop;
 import com.more_recipes.even_more_recipes.tacz.AmmoLoading;
 import com.more_recipes.even_more_recipes.tacz.ammo.AmmoParts;
@@ -570,6 +571,7 @@ public class CreateEvenMoreRecipes {
 
     static {
         LOOT_MODIFIERS.register("advanced_factory_gauge", () -> TieredGaugeLootModifier.CODEC);
+        LOOT_MODIFIERS.register("find", () -> com.more_recipes.even_more_recipes.util.FindLootModifier.CODEC); // tools/tables/gen_treasure.py
         LOOT_MODIFIERS.register("culinary_seeds", () -> com.more_recipes.even_more_recipes.culinary.crops.CulinarySeedsLootModifier.CODEC);
     }
 
@@ -734,6 +736,24 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.init();
         com.more_recipes.even_more_recipes.decor.GeneratedDecor.init(); // tools/decor/gen_decor.py
         com.more_recipes.even_more_recipes.culinary.FoodTable.init(); // tools/culinary/gen_foods.py
+        com.more_recipes.even_more_recipes.parts.GeneratedItems.init(); // tools/tables/gen_items.py
+        com.more_recipes.even_more_recipes.workshop.machine.kit.GeneratedMachines.init(); // tools/tables/gen_machines.py
+        com.more_recipes.even_more_recipes.fluids.GeneratedFluids.init(); // tools/tables/gen_fluids.py
+        com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.init(); // tools/tables/gen_fluid_sets.py
+        com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.init(); // tools/tables/gen_metals.py
+        com.more_recipes.even_more_recipes.workshop.generator.GeneratorKit.init();
+        com.more_recipes.even_more_recipes.workshop.generator.GeneratedGenerators.init(); // tools/tables/gen_generators.py
+        com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.init(); // tools/tables/gen_sensors.py
+        com.more_recipes.even_more_recipes.gear.GearKit.init(modEventBus); // tools/tables/gen_gear.py
+        com.more_recipes.even_more_recipes.gear.ArmorSetKit.init(modEventBus); // tools/tables/gen_armor_sets.py
+        com.more_recipes.even_more_recipes.hardware.upgrade.GeneratedUpgrades.init(); // tools/tables/gen_upgrades.py
+        com.more_recipes.even_more_recipes.culinary.crops.GeneratedCrops.init(); // tools/tables/gen_crops.py
+        com.more_recipes.even_more_recipes.util.GeneratedTreasure.init(); // tools/tables/gen_treasure.py
+        com.more_recipes.even_more_recipes.util.TradeKit.init(); // what the crop and treasure tables trade
+        com.more_recipes.even_more_recipes.pipekit.PipeDeviceKit.init(); // tools/tables/gen_pipe_devices.py
+        com.more_recipes.even_more_recipes.linkkit.LinkKit.init(); // tools/tables/gen_links.py
+        com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
+        com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost
         com.more_recipes.even_more_recipes.quartz.prismatic.Prismatic.init();
         com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.init();
@@ -777,6 +797,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.network.dispatch.Dispatch.register(modEventBus); // Q14 Dispatch Core
         com.more_recipes.even_more_recipes.indlog.IndLog.register(modEventBus); // Industrial Logistics
         com.more_recipes.even_more_recipes.postal.Postal.register(modEventBus); // Vanilla+ Logistics (Postal)
+        com.more_recipes.even_more_recipes.awayfactory.AwayFactory.init(); // Away Factory
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         com.more_recipes.even_more_recipes.measuring.Measuring.register(modEventBus);
@@ -812,6 +833,9 @@ public class CreateEvenMoreRecipes {
 
         // Hook our blocks into the Create systems Create's own blocks join through Registrate (which we don't use).
         event.enqueueWork(() -> {
+            BlockKit.commonSetup();
+            com.more_recipes.even_more_recipes.workshop.generator.GeneratorKit.commonSetup();
+            com.more_recipes.even_more_recipes.util.DisplayKit.commonSetup();
             ParallelMachines.commonSetup();
             // Tiered fluid blocks: contraption storage, Display Links, stress values, encasing.
             for (FluidSet set : FluidSet.all())
@@ -939,6 +963,8 @@ public class CreateEvenMoreRecipes {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        BlockKit.registerCapabilities(event);
+        com.more_recipes.even_more_recipes.gear.GearKit.registerCapabilities(event);
         for (FluidSet set : FluidSet.all())
             set.registerCapabilities(event);
         com.more_recipes.even_more_recipes.trolley.Trolleys.registerCapabilities(event);
@@ -1154,6 +1180,14 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.quartz.decor.QuartzDecor.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.decor.GeneratedDecor.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.culinary.FoodTable.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.parts.GeneratedItems.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.tiered_fluids.GeneratedFluidSets.tabItems().forEach(out);
+            com.more_recipes.even_more_recipes.utility_alloys.materials.GeneratedOres.ITEMS.forEach(out);
+            com.more_recipes.even_more_recipes.workshop.sensor.GeneratedSensors.ITEMS.forEach(out);
+            com.more_recipes.even_more_recipes.gear.GearKit.tabItems().forEach(out); // tools/tables/gear_table.py
+            com.more_recipes.even_more_recipes.gear.ArmorSetKit.tabItems().forEach(out); // tools/tables/armor_sets_table.py
+            com.more_recipes.even_more_recipes.util.GeneratedTreasure.ITEMS.forEach(item -> out.accept(item.toStack())); // tools/tables/treasure_table.py
+            com.more_recipes.even_more_recipes.linkkit.LinkKit.tabItems().forEach(out); // the lines; the ends are BlockKit blocks
             com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.tabItems().forEach(out); // Q6 Frost
             com.more_recipes.even_more_recipes.quartz.smoky.SmokyQuartz.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.quartz.storm.QuartzStorm.tabItems().forEach(out);
@@ -1184,6 +1218,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.network.dispatch.Dispatch.tabItems().forEach(out); // Q14 Dispatch Core
             com.more_recipes.even_more_recipes.indlog.IndLog.tabItems().forEach(out); // Industrial Logistics
             com.more_recipes.even_more_recipes.postal.Postal.tabItems().forEach(out); // Postal
+            com.more_recipes.even_more_recipes.awayfactory.AwayFactory.tabItems().forEach(out); // Away Factory
             KineticTier.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.measuring.Measuring.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.traps.Traps.tabItems().forEach(out);
@@ -1196,6 +1231,7 @@ public class CreateEvenMoreRecipes {
             out.accept(CANDIED_MELON);
             out.accept(SWEET_COCOA);
             com.more_recipes.even_more_recipes.workshop.machine.kit.MachineKit.tabItems().forEach(out); // every MachineKit machine
+            BlockKit.tabItems().forEach(out); // every BlockKit block
         }
     }
     

@@ -96,6 +96,7 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.culinary2.dining.client.DiningClient.init(modEventBus); // Culinary II: Well Fed HUD, food groups, journal screen
         com.more_recipes.even_more_recipes.network.dispatch.client.DispatchClient.init(modEventBus); // Q14 Dispatch Core
         com.more_recipes.even_more_recipes.postal.client.PostalClient.init(modEventBus); // Postal: Address Book scroll
+        com.more_recipes.even_more_recipes.awayfactory.client.SurveyToolClient.init(); // Away Factory
         com.more_recipes.even_more_recipes.travel.client.TravelClient.init(modEventBus);
         com.more_recipes.even_more_recipes.trolley.client.TrolleyClient.init(modEventBus); // Trolley Expansion: painted trolley band
 
@@ -119,7 +120,11 @@ public class CreateEvenMoreRecipesClient {
         CentrifugeClient.init();
         // Workshop update: fluids, partials, renderers and visuals of its machines
         WorkshopClient.init(modEventBus);
+        com.more_recipes.even_more_recipes.workshop.client.GeneratorKitClient.init(modEventBus); // every GeneratorKit block
         com.more_recipes.even_more_recipes.workshop.client.MachineKitClient.init(modEventBus); // every MachineKit machine
+        com.more_recipes.even_more_recipes.linkkit.client.LinkKitClient.init(modEventBus); // every LinkKit link
+        com.more_recipes.even_more_recipes.areakit.client.AreaKitClient.init(modEventBus); // every AreaKit device with a shaft
+        com.more_recipes.even_more_recipes.storagekit.client.StorageKitClient.init(modEventBus); // every StorageKit block that shows its items
         // Industry update: fluids (and later its machines' partials, renderers and visuals)
         IndustryClient.init(modEventBus);
         // Fabrication update: partials, renderers and visuals of its machines
@@ -215,6 +220,8 @@ public class CreateEvenMoreRecipesClient {
         com.more_recipes.even_more_recipes.multiblocks.client.GrandMultiblocksClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.quartz.storm.client.QuartzStormClient.registerRenderers(event);
         com.more_recipes.even_more_recipes.tacz.arsenal.TaczArsenalClient.registerRenderers(event);
+        event.registerEntityRenderer(com.more_recipes.even_more_recipes.gear.GearKit.THROWN.get(),
+            net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(com.more_recipes.even_more_recipes.tacz.rockets.Rockets.BOMBLET.get(),
             net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         com.more_recipes.even_more_recipes.traps.client.TrapsClient.registerRenderers(event);

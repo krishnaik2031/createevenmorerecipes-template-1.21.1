@@ -53,13 +53,13 @@ def title(ident):
 
 
 def seed_ids():
-    return [c[1] for c in CROPS] + [p[1] for p in PERENNIALS] + seed_ids2()
+    return [c[1] for c in CROPS] + [p[1] for p in PERENNIALS] + seed_ids2() + CROP_SEEDS
 
 
 def edible_ids():
     out = [c[2] for c in CROPS if c[3] > 0]
     out += [p[2] for p in PERENNIALS if p[3]]
-    return out + edible_ids2()
+    return out + edible_ids2() + CROP_FOODS
 
 
 # ---- Chat 2: Bakery and kitchen ------------------------------------------------------------------------------------
@@ -313,6 +313,10 @@ from foods_table import FOOD_DISHES, FOOD_INGREDIENTS  # noqa: E402
 
 ALL_DISHES += FOOD_DISHES
 ALL_INGREDIENTS += FOOD_INGREDIENTS
+
+# ---- Crops and bushes of tools/tables/crops_table.py (gen_crops.py) ----
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tables"))
+from crops_table import CROP_FOODS, CROP_SEEDS  # noqa: E402
 
 
 def dish_ids():

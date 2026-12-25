@@ -230,7 +230,7 @@ class Ctx:
 
     def kit_machines(self):
         """[(id, recipe type, limits or None, file)] of every `MachineKit.machine("id", "type", MachineLayout.items(..)..., ...)`.
-        limits = (item in, item out, fluid in, fluid out), as KitRecipe derives them; None when the layout is not inline."""
+        limits = (item in, item out, fluid in, fluid out, takes heat), as KitRecipe derives them; None when the layout is not inline."""
         def go():
             out = []
             for path, text in self.java_files().items():
@@ -240,11 +240,22 @@ class Ctx:
                 for m in re.finditer(r'MachineKit\s*\.machine\(\s*"([a-z0-9_]+)"\s*,\s*"([a-z0-9_]+)"\s*,([^;]*);', code):
                     items = re.match(r"\s*MachineLayout\s*\.items\(\s*(\d+)", m.group(3))
                     tanks = re.search(r"\.withOutputTanks\(\s*(\d+)", m.group(3))
-                    limits = items and (9 if int(items.group(1)) else 0, 2, int(".withInputTank(" in m.group(3)),
-                                        int(tanks.group(1)) if tanks else 0)
+                    limits = items and (9 if int(items.group(1)) else 0, 4, (".withInputTank(" in m.group(3)) + (".withSecondTank(" in m.group(3)),
+                                        int(tanks.group(1)) if tanks else 0, ".withHeat()" in m.group(3))
                     out.append((m.group(1), m.group(2), limits or None, path))
             return out
         return self._memo("kit_machines", go)
+
+    def kit_blocks(self):
+        """{id: file} of every `BlockKit.block("id", ...)` (all have a block entity)."""
+        def go():
+            out = {}
+            for path, text in self.java_files().items():
+                if "BlockKit" in text:
+                    code = re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)", "", text, flags=re.S)
+                    out.update((i, path) for i in re.findall(r'\bBlockKit\s*\.\s*block\(\s*"([a-z0-9_]+)"', code))
+            return out
+        return self._memo("kit_blocks", go)
 
     def fluids(self):
         """Own fluid ids: `fluid_type.<mod>.<id>` lang keys (every registered fluid has one)."""

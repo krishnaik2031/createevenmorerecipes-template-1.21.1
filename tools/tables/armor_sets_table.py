@@ -1,0 +1,29 @@
+"""
+Armour sets, one entry each: run tools/tables/gen_armor_sets.py after editing. An entry gives the four pieces (<id>_helmet, _chestplate,
+_leggings, _boots), their look in the hand and on the body, recipes, enchanting tags, names, tooltips and a JEI page.
+
+An entry is a dict:
+  id         "steel"
+  points     (3, 7, 6, 3)   armour of helmet, chestplate, leggings, boots (iron 2 6 5 2, diamond 3 8 6 3)
+  durability 25             iron 15, diamond 33
+  look       ("2A2E33", "5A626B", "9AA3AD", "D8DEE4")   colours from dark to light
+  repair     "#gated/plates/steel"   item or tag, for the anvil
+  craft      {"P": "#gated/plates/steel"}   P: the armour's plates; with a "C" as well, one core in each piece. Keep the gates: guide/rules.md
+  info       what it is, in a sentence. Its bonuses are added to the tooltip and JEI page
+Optional:
+  tough      2.0            toughness (diamond 2, netherite 3); knockback  0.1  resistance per piece (netherite 0.1); enchant  9  (default 10)
+  resists    [("#minecraft:is_fire", 0.6)]    60% less damage of a type or tag with all four on, a quarter of that for each piece
+  blocks     ["minecraft:poison"]             all four on: these effects cannot take hold
+  does       [("effect", "minecraft:fire_resistance", 15, 1)]   all four on: once a second on the wearer, as in gear_table.py
+  name       shown name of the set (default: the id in words)
+
+Example (Gas Suit):
+  {"id": "gas_suit", "points": (1, 3, 2, 1), "durability": 12, "look": ("2A2A20", "6E6A30", "C8B848", "F0E8A0"),
+   "repair": "rubberised_fabric", "craft": {"P": "rubberised_fabric", "C": "thermal_mechanism"}, "blocks": ["minecraft:poison", "minecraft:wither"],
+   "info": "Keeps gas and acid off the skin."},
+
+A tank on the back, goggles, boots that push: gear_table.py. By hand: a set with its own model, a jetpack, armour that needs power or fluid.
+"""
+
+ARMOR_SETS = [
+]

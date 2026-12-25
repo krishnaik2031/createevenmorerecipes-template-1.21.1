@@ -1,6 +1,11 @@
 package com.more_recipes.even_more_recipes.gametest;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.GeneratedMachineScenes;
 import com.mojang.blaze3d.platform.NativeImage;
+import net.createmod.ponder.foundation.PonderIndex;
+import net.createmod.ponder.foundation.PonderScene;
+import net.createmod.ponder.foundation.ui.PonderUI;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphics;
@@ -34,6 +39,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import com.more_recipes.even_more_recipes.linkkit.LinkEndBlock;
+import com.more_recipes.even_more_recipes.linkkit.LinkEndBlockEntity;
+import com.more_recipes.even_more_recipes.storagekit.StorageBlockEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * Pictures of blocks in a real world, for {@code python3 tools/check_client.py --world}: opens a new flat world, places the listed
@@ -57,9 +68,12 @@ public final class WorldShots {
     private static Path folder;
     private static final List<Block> BLOCKS = new ArrayList<>();
     private static final List<ItemStack> ITEMS = new ArrayList<>();
+    /** Machines whose table scene gets a picture. */
+    private static final List<ResourceLocation> SCENES = new ArrayList<>();
+    private static final List<Integer> LENGTHS = new ArrayList<>();
     private static boolean flywheelOffPass;
 
-    private enum Phase { TITLE, JOIN, PLACE, SHOOT, ICONS, SHOOT_ICONS, DONE }
+    private enum Phase { TITLE, JOIN, PLACE, SHOOT, ICONS, SHOOT_ICONS, PONDER, SHOOT_PONDER, DONE }
 
     private static Phase phase = Phase.TITLE;
     private static int wait = 40;
@@ -134,9 +148,7 @@ public final class WorldShots {
                     next(Phase.PLACE, 20);
                 } else {
                     page = 0;
-                    next(ITEMS.isEmpty() ? Phase.DONE : Phase.ICONS, 1);
-                    if (phase == Phase.DONE)
-                        finish(mc);
+                    next(ITEMS.isEmpty() ? Phase.PONDER : Phase.ICONS, 1);
                 }
             }
             case ICONS -> {
@@ -148,8 +160,27 @@ public final class WorldShots {
                 save(mc, "icons");
                 if (++page * Icons.PER_PAGE < ITEMS.size())
                     next(Phase.ICONS, 1);
-                else
+                else {
+                    page = 0;
+                    next(Phase.PONDER, 1);
+                }
+            }
+            case PONDER -> {
+                if (page == 0)
+                    playTableScenes();
+                if (page >= SCENES.size()) {
                     finish(mc);
+                    return;
+                }
+                PonderUI screen = PonderUI.of(SCENES.get(page));
+                mc.setScreen(screen);
+                screen.seekToTime(LENGTHS.get(page) * 3 / 5);
+                next(Phase.SHOOT_PONDER, 60);
+            }
+            case SHOOT_PONDER -> {
+                save(mc, "ponder");
+                page++;
+                next(Phase.PONDER, 1);
             }
             default -> {}
         }
@@ -158,6 +189,33 @@ public final class WorldShots {
     private static void next(Phase to, int ticks) {
         phase = to;
         wait = ticks;
+    }
+
+    /**
+     * Plays every scene of the Ponder table (tools/tables/ponder_table.py) from start to end without a screen, so that a broken one
+     * fails the run; the changed plain machines among them also get a picture.
+     */
+    private static void playTableScenes() {
+        for (String id : GeneratedMachineScenes.ITEMS) {
+            ResourceLocation item = ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, id);
+            try {
+                int ticks = 0;
+                for (PonderScene scene : PonderIndex.getSceneAccess().compile(item)) {
+                    scene.begin();
+                    for (ticks = 0; !scene.isFinished() && ticks < 10_000; ticks++)
+                        scene.tick();
+                    if (!scene.isFinished())
+                        throw new IllegalStateException("the scene never ends");
+                    LOGGER.info("SHOTS ponder {} {} ticks", id, ticks);
+                }
+                if (!id.startsWith("compressed_") && ITEMS.stream().anyMatch(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).equals(item))) {
+                    SCENES.add(item);
+                    LENGTHS.add(ticks);
+                }
+            } catch (RuntimeException e) {
+                LOGGER.error("SHOTS ponder-fail {}", id, e);
+            }
+        }
     }
 
     private static void finish(Minecraft mc) {
@@ -199,6 +257,17 @@ public final class WorldShots {
         }
         for (int i = 0; i < blocks.size(); i++)
             level.setBlock(spot(i), blocks.get(i).defaultBlockState(), Block.UPDATE_ALL);
+        for (int i = 0; i < blocks.size(); i++) // something to show in every storage block
+            if (level.getBlockEntity(spot(i)) instanceof StorageBlockEntity store)
+                for (Item item : List.of(Items.EMERALD, Items.IRON_PICKAXE, Items.OAK_PLANKS, Items.BOOK, Items.CLOCK, Items.BIRCH_PLANKS))
+                    ItemHandlerHelper.insertItem(store.handler(), new ItemStack(item, store.spec().limit()), false);
+        for (int i = 0; i < blocks.size(); i++) // a second end for each link, so that its line shows
+            if (blocks.get(i) instanceof LinkEndBlock) {
+                BlockPos up = spot(i).offset(-2, 2, 0);
+                level.setBlock(up, blocks.get(i).defaultBlockState(), Block.UPDATE_ALL);
+                if (level.getBlockEntity(spot(i)) instanceof LinkEndBlockEntity from && level.getBlockEntity(up) instanceof LinkEndBlockEntity to)
+                    LinkEndBlockEntity.link(from, to, 1);
+            }
         double middle = -(COLUMNS - 1) * SPACING / 2.0 + 0.5;
         // Frames the whole page at the field of view set above.
         player.teleportTo(level, middle, FLOOR + 6.85, -(ROWS - 1) * SPACING - 5.4, 0, 38);

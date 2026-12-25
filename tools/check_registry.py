@@ -16,9 +16,9 @@ Errors:
                  literal ids on a qualified UPPER_CASE field are seen, ids built by helpers such as `machine("x")` are not)
   reg-assets     an id registered with a literal on an ITEMS / BLOCKS register that has no item model / blockstate
 Warnings:
-  reg-orphan     a blockstate or item model whose id no Java string literal could have produced (a stale file after a
-                 rename); dynamic names built from a literal prefix or suffix count as produced
   mixin-client   a common mixin that imports client-only classes
+
+Stale blockstates and item models: the smoke test everyAssetHasItsBlockOrItem, which knows every registered id.
 
 Deliberate exceptions: tools/check_allow.json. Create's jar is found in the Gradle cache (version from
 gradle.properties); without it the target checks are skipped with a warning.
@@ -254,20 +254,15 @@ def check_registrations(ctx):
             elif field.endswith("BLOCKS") and ident not in REG_SKIP:
                 if ident not in ctx.blockstates():
                     ctx.error("reg-assets", "block %s is registered but has no blockstates/%s.json" % (ident, ident), file=path)
+    for ident, path in ctx.kit_blocks().items():
+        produced.add(ident)
+        for field in ("BLOCKS", "ITEMS"):
+            if (field, ident) in first_file:
+                ctx.error("reg-duplicate", "%s is a BlockKit block and is registered on %s in %s" % (
+                    ident, field, Path(first_file[(field, ident)]).name), file=path)
+        if ident not in ctx.blockstates() or ident not in ctx.item_models():
+            ctx.error("reg-assets", "BlockKit block %s has no blockstate or item model" % ident, file=path)
     return produced
-
-
-def check_orphans(ctx):
-    """Blockstates / item models that no Java string literal (or literal prefix / suffix) can have produced."""
-    literals = {l for l in ctx.java_literals() if re.fullmatch(r"[a-z0-9_]+", l)}
-    literals |= ctx.fluids()  # fluids are defined by compact strings ("heavy_crude:OILY:..."); every one has a fluid_type lang key
-    pieces = [l for l in literals if (l.endswith("_") or l.startswith("_")) and len(l) >= 4]
-    for kind, ids in (("block", ctx.blockstates()), ("item", ctx.item_models())):
-        for ident in sorted(ids):
-            if ident in literals or any(ident.startswith(f) if f.endswith("_") else ident.endswith(f) for f in pieces):
-                continue
-            ctx.warn("reg-orphan", "%s %s: no Java string literal, prefix or suffix produces this id (stale file?)" % (kind, ident),
-                     file=(ASSETS / ("blockstates" if kind == "block" else "models/item") / (ident + ".json")))
 
 
 def run(ctx, deep=None):
@@ -283,7 +278,6 @@ def run(ctx, deep=None):
     if deep and jar:
         check_deep(ctx, targets, jar)
     check_registrations(ctx)
-    check_orphans(ctx)
 
 
 if __name__ == "__main__":

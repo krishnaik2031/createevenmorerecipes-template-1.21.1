@@ -147,7 +147,7 @@ public class TurnstileBlock extends HorizontalDirectionalBlock implements IBE<Tu
         if (!state.getValue(OPEN) || level.hasNeighborSignal(pos))
             return;
         // Never close on someone walking through.
-        if (level.getEntitiesOfClass(LivingEntity.class, new AABB(pos)).isEmpty())
+        if (level.getEntitiesOfClass(LivingEntity.class, new AABB(pos)).isEmpty()) // perf-ok: scheduled block tick, only while open
             close(level, pos, state);
         else
             level.scheduleTick(pos, this, 10);

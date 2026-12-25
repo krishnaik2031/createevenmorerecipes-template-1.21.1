@@ -1,13 +1,45 @@
 # Adding Blocks Guide (NeoForge 1.21.1)
 
-**First: does a shortcut already make it?** Most blocks need none of the steps below.
+**First: does a shortcut already make it?** Most blocks need none of the steps below. `tools/check_templates.py` (in `check_all`) warns when a new file skips one.
 
 | You want | Do this |
 | :--- | :--- |
-| Plain decor (cube, pillar, stairs, slab, wall) | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it |
+| Decor: cube, pillar, stairs, slab, wall (all from one `"set"` line), fence, bars, or a stock shape (catwalk, railing, pipe, chimney, drainpipe, gutter, lamp, porthole, barrels, cylinders, plinth, statue, table) or your own boxes | One line in `BLOCKS` in `tools/decor/gen_decor.py`, run it; stock shapes live in `tools/decor/shapes.py` |
 | Plain food or ingredient | One line in `FOODS` in `tools/culinary/foods_table.py`, run `tools/culinary/gen_foods.py` |
-| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from a `genlib` generator |
+| Plain item or part | One line in `ITEMS` in `tools/tables/items_table.py`, run `tools/tables/gen_items.py` |
+| Processing machine with its own recipe type, plus its Compressed and Supercompressed versions, JEI and Ponder | One entry in `MACHINES` in `tools/tables/machines_table.py`, run `tools/tables/gen_machines.py` |
+| The same with a model or art of its own | One `MachineKit.machine(...)` line (`guide/architecture.md`, "Machine kit"), JSON from one `g.machine(...)` call in a `genlib` generator |
+| Recipes of any type, single or in bulk (per metal, wood, colour) | One line in `RECIPES` in `tools/tables/recipes_table.py`, run `tools/tables/gen_recipes.py` (`--list` shows what bulk entries expand to) |
+| Fluid with bucket, tags, JEI page and optional bottle and recipes | One line in `FLUIDS` in `tools/tables/fluids_table.py`, run `tools/tables/gen_fluids.py` |
+| Pipe, pump, valve, tank and Steam Engine set of a material, plain and Compressed | One entry in `SETS` in `tools/tables/fluid_sets_table.py`, run `tools/tables/gen_fluid_sets.py` |
+| Metal: ingot, nugget, sheet, parts, storage blocks, optionally molten with casting and an ore with world generation | One entry in `METALS` in `tools/tables/metals_table.py`, run `tools/tables/gen_metals.py` |
+| Belt Connector, Chutes, Funnel, Tunnel, Vault and Depot of a metal | One entry in `SETS` in `tools/tables/transport_sets_table.py`, run `tools/tables/gen_transport_sets.py` |
+| Engine that burns items or a fluid, or runs on heat, wind or water; exhaust and ash; plain and Compressed, with Ponder scene | One entry in `GENERATORS` in `tools/tables/generators_table.py`, run `tools/tables/gen_generators.py` |
+| Redstone device that reads a block or its surroundings | One entry in `SENSORS` in `tools/tables/sensors_table.py`, run `tools/tables/gen_sensors.py` (Ponder scene included) |
+| Inline pipe device: meter, valve, limiter, dosing pump, one-fluid filter, converter, heater | One entry in `DEVICES` in `tools/tables/pipe_devices_table.py`, run `tools/tables/gen_pipe_devices.py` |
+| Two ends joined by a line: hose, buried pipe, item tube, signal cable | One entry in `LINKS` in `tools/tables/links_table.py`, run `tools/tables/gen_links.py` |
+| Trap, jet, fan, sprayer, healing post: works on what is in front of it or round it | One entry in `DEVICES` in `tools/tables/area_devices_table.py`, run `tools/tables/gen_area_devices.py` |
+| Crate, cabinet, museum case, rack or plinth: keeps items and may show them | One entry in `STORAGE` in `tools/tables/storage_table.py`, run `tools/tables/gen_storage.py` |
+| Advancement (own, place, effect; also a new tab) | One line in `ADVANCEMENTS` in `tools/tables/advancements_table.py`, run `tools/tables/gen_advancements.py` |
+| Ponder scene of anything else, step by step | One entry in `SCENES` in `tools/tables/scenes_table.py`, run `tools/tables/gen_machine_ponder.py` |
+| Stackable framework multiblock (Industry III): Controller, body and special segments in all six tiers | One entry in `FRAMES` in `tools/tables/frames_table.py`, run `tools/tables/gen_frames.py` |
+| Tool that changes blocks, sprayer, throwable, worn gear with effects | One entry in `GEAR` in `tools/tables/gear_table.py`, run `tools/tables/gen_gear.py` |
+| Armour set with a set bonus | One entry in `ARMOR_SETS` in `tools/tables/armor_sets_table.py`, run `tools/tables/gen_armor_sets.py` |
+| Machine upgrade (speed, stress, minimum speed, by-products, loading) | One entry in `UPGRADES` in `tools/tables/upgrades_table.py`, run `tools/tables/gen_upgrades.py` |
+| Crop, berry bush or herb, wild plants and trades with it | One entry in `CROPS` in `tools/tables/crops_table.py`, run `tools/tables/gen_crops.py` |
+| Fossil, relic, coin: found in chests, digs, blocks, mobs or a sifter, traded | One entry in `TREASURE` in `tools/tables/treasure_table.py`, run `tools/tables/gen_treasure.py` |
+| Display Link source | `DisplayKit.source(id, X.class, DisplayKit.mode(...))` (`util/DisplayKit`) and `.display(SOURCE)` on the `BlockKit` chain; table machines and engines have one |
+| Ponder scene of an existing single-block Workshop machine | One entry in `SCENES` in `tools/tables/ponder_table.py`, run `tools/tables/gen_machine_ponder.py` |
+| Grand Multiblock | One entry in `NEW_MULTIBLOCKS` in `tools/multiblocks/multiblocks_table.py`, run `tools/multiblocks/gen_multiblocks.py` |
 | Machine with its own behaviour, heat, renderer or tiers | `WorkshopMachines.register(...)` and your own classes (same section) |
+| Any other block with a block entity | One `BlockKit.block(...).entity(...)` chain (`util/BlockKit`): stress, item / fluid access and creative tab included |
+| Block whose front faces the player | Extend `util/HorizontalFacingBlock` (combines with `IBE`) |
+| JEI info page | Lang key `createevenmorerecipes.info.item.<id>` only (`g.info(id, text)`); Compressed versions share it |
+| Food class with its own behaviour | `util/FoodSet`; Encased Fan processing type: `util/FanProcessingKit` |
+| Recipe type whose recipes only have limits | `WorkshopRecipeType.create(name, RecipeLimits.items(in, out).withFluids(in, out).withHeat())`: no recipe class, its recipes are `LimitedRecipe`s |
+| Moving parts, items or fluids drawn on a `MachineKit` machine | Extend `workshop/client/KitMachineRenderer`, set it with `MachineKitClient.renderer(TIERS, X::new)` |
+| Drawn textures (casing, plate, noise, item shapes, letter pictures) | `g.casing`, `g.plate`, `g.noise`, `g.item_shape`, `g.pixels`, ... (`tools/art.py`) |
+| New Java files | `python3 tools/java_new.py`: leave out package and imports; `--imports --changed` after edits |
 | Metal casing, encased shafts and cogwheels, metal decor set | `util/MetalCasingKit`, `util/MetalDecorSet` |
 | Anything else (custom model or shape) | The steps below; the JSON still comes from `genlib` (Steps 3-7) |
 
@@ -291,6 +323,10 @@ public static final DeferredItem<BlockItem> COLORFUL_BLOCK_ITEM = ITEMS.register
 | `.requiresCorrectToolForDrops()` | Only drops with the right tool (needs Step 7) |
 | `.lightLevel(state -> 15)` | Makes the block glow (0–15) |
 | `.noCollission()` | Walk through it (spelled with two s's in Minecraft's code) |
+
+**A block with a `facing` or `axis` needs `rotate` and `mirror`**, or it faces the wrong way in a rotated schematic. Vanilla's
+`HorizontalDirectionalBlock` has them; `DirectionalBlock` and plain `Block` do not. Use `util/Rotations` (`facing`, `axis`, `lane`,
+`connections`); a smoke test checks it.
 
 > Shortcut: `BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)` copies all of a
 > vanilla block's properties. Works with Create blocks too, e.g. `AllBlocks.BRASS_CASING.get()`.

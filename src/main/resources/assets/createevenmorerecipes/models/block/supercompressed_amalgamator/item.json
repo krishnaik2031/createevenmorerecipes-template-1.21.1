@@ -2,10 +2,10 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "steel": "createevenmorerecipes:block/compressed_amalgamator/casing",
+    "steel": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_amalgamator_casing",
     "window": "createevenmorerecipes:block/amalgamator/window",
     "silver": "createevenmorerecipes:block/amalgamator/silver",
-    "particle": "createevenmorerecipes:block/compressed_amalgamator/casing",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_amalgamator_casing",
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top"
   },

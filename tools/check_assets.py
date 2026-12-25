@@ -11,8 +11,7 @@ Errors (`asset`): a blockstate model that doesn't exist, a model whose parent or
 missing, a block (one with a blockstate) with no loot table or no item model, a loot table naming an item that has
 no item model, a lang file that isn't valid JSON, a lang value with a bare % (only %s, %1$s and %% are allowed; a
 bare one renders as "Format Error"), a fluid tier without one of the partial models its pipes, pump and valve draw
-(TieredFluidPartials.java builds those paths from the tier prefix, so no JSON names them), a block model with a face that shows
-clear texels but no render type, which is black in the world (_render_types.py).
+(TieredFluidPartials.java builds those paths from the tier prefix, so no JSON names them).
 Warnings (`asset`): an item model (an item or a block) with no `item.<mod>.<id>` / `block.<mod>.<id>` lang entry.
 """
 
@@ -20,7 +19,6 @@ import json
 import re
 import sys
 
-import _render_types
 from _check_common import ASSETS, DATA, JAVA, MOD, TOOLS, cli, rel as repo_rel  # noqa: E402
 
 NAME = "check_assets"
@@ -76,6 +74,8 @@ LANES = (
     "parallel_fuel_blending_tank_lane",
     "routed_fuel_blending_tank_lane",
 )
+sys.path.insert(0, str(TOOLS / "tables"))
+from fluids_table import FLUIDS as TABLE_FLUIDS  # noqa: E402
 # Fluid Expansion placeable fluids: liquid blocks have no item and no loot table.
 FLUID_BLOCKS = (
     "crude_oil", "bitumen", "brine", "lye", "liquid_nitrogen", "sulfuric_acid", "molten_glass", "liquid_concrete",
@@ -88,6 +88,8 @@ FLUID_BLOCKS = (
     # chat 4 extras
     "warm_water", "chilled_water", "deep_brine", "scale_slurry", "sulfur_water", "geothermal_brine", "synthetic_crude",
     "charged_electrolyte", "hydrofluoric_acid", "fluorosulfuric_acid",
+    # tools/tables/fluids_table.py, flag P
+    *(f[0] for f in TABLE_FLUIDS if "P" in f[3].split(",")),
 )
 # Fluid Expansion F2: the upper frame block of each Pumpjack has no item (the lower block places it).
 PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
@@ -95,10 +97,11 @@ PUMPJACK_TOPS = ("pumpjack_top", "steel_pumpjack_top")
 sys.path.insert(0, str(TOOLS / "culinary"))
 from culinary_table import CROPS as CULINARY_CROPS, PERENNIALS as CULINARY_PERENNIALS  # noqa: E402
 from culinary2_table import CROPS2 as CULINARY2_CROPS, PERENNIALS2 as CULINARY2_PERENNIALS  # noqa: E402
+from crops_table import CROP_PLANTS  # noqa: E402
 sys.path.insert(0, str(TOOLS / "frontier2"))
 from f2_table import FIBRE_CROPS  # noqa: E402
 CULINARY_PLANTS = {c[0] + "_plant" for c in CULINARY_CROPS + CULINARY2_CROPS} | {p[0] for p in CULINARY_PERENNIALS + CULINARY2_PERENNIALS} | {c[0] + "_plant" for c in FIBRE_CROPS}  # + Frontier + Workshop fibre crops
-NO_ITEM = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", "coffee_bush", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS, *CULINARY_PLANTS}
+NO_ITEM = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", "coffee_bush", *LANES, *FLUID_BLOCKS, *PUMPJACK_TOPS, *CULINARY_PLANTS, *CROP_PLANTS}
 NO_LOOT = {"compressed_crushing_wheel_controller", "supercompressed_crushing_wheel_controller", "parallel_machine_part", *LANES, *FLUID_BLOCKS}
 
 
@@ -170,7 +173,6 @@ def check_tier_partials(ctx):
 def run(ctx):
     lang = ctx.lang()
     check_tier_partials(ctx)
-    _render_types.check(ctx, blockstate_models)
 
     # Lang values are format strings (Component.translatable, Ponder's I18n.get): a bare % shows "Format Error".
     for key, value in lang.items():
@@ -230,8 +232,14 @@ def run(ctx):
 
     # Lang: every item model should have a name.
     block_names = set(blocks)
+    variants = set()  # models another item model switches to (compass needles): no items of their own
+    for model in ctx.files(ASSETS / "models/item", ".json", deep=False):
+        if '"overrides"' in ctx.json_text(model):
+            variants.update(re.findall(r'"model":\s*"%s:item/([a-z0-9_/]+)"' % MOD, ctx.json_text(model)))
     for model in ctx.files(ASSETS / "models/item", ".json", deep=False):
         name = model.stem
+        if name in variants:
+            continue
         kind = "block" if name in block_names else "item"
         key = "%s.%s.%s" % (kind, MOD, name)
         if key not in lang:

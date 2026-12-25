@@ -1,0 +1,35 @@
+"""
+Tools, sprayers, throwables and worn gear, one entry each: run tools/tables/gen_gear.py after editing. An entry gives the item: code, art,
+recipe, names, tooltip, JEI page.
+
+An entry is a dict:
+  id        "foam_pistol"
+  kind      "tool"            a click turns one block into another ("changes")
+            ("spray", 6)      right-click: hits everything in a line of 6 blocks ("does")
+            ("throw", 3)      thrown, one item each: hits everything within 3 blocks ("does")
+            ("wear", "head")  head chest legs feet: works on the wearer once a second ("does")
+            ("tank", "chest") worn: fills held gear that runs on the same fluid; its "runs" is ("fluid", id, tank, mB moved a second)
+  changes   [("minecraft:stone", "minecraft:cobblestone"), ("#minecraft:logs", "minecraft:oak_log")]   block or tag -> block. No metal or
+            other value out of nothing: the world pays for each change
+  does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds, and lights the ground  "douse" puts out fires  ("push", 1.0)  ("pull", 0.5)
+                       ("effect", "minecraft:slowness", 10, 1)   seconds, level from 1. Worn: 15 seconds or more, else it flickers
+  runs      ("uses", 250)                   durability; worn gear takes one a second
+            ("fluid", "diesel", 2000, 25)   fluid or tag, tank mB, mB a use; filled by a Spout or by clicking a tank
+            not for "throw"; left out: it never wears out
+  look      (shape, base RGB, accent RGB); shapes: pistol nozzle handle bomb mask vest boots, or any of items_table.py
+  craft     (pattern, key[, count]). Keep the gates: guide/rules.md
+  info      what it is for, in a sentence. What it does and runs on is added to the tooltip and JEI page
+Optional:
+  name      shown name (default: the id in words)
+  cooldown  ticks between two uses (default 10)
+
+Example:
+  {"id": "foam_pistol", "kind": ("spray", 6), "does": ["douse", ("push", 0.4)], "runs": ("fluid", "minecraft:water", 1000, 50),
+   "look": ("pistol", (150, 60, 50), (220, 220, 220)), "info": "Puts out small fires.",
+   "craft": ([" PP", "TM "], {"P": "#gated/plates/bronze", "T": "create:fluid_tank", "M": "thermal_mechanism"})},
+
+Worn gear shows on the body only in the head slot. By hand: armour points, a model in the hand, sights, charging, a screen.
+"""
+
+GEAR = [
+]

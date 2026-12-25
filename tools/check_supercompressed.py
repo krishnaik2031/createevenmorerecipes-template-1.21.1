@@ -15,14 +15,23 @@ Errors:
                   the line's metal (Bronze-graded -> Titanium, Steel-graded -> Blazesteel, Cast Iron-graded -> Fortified Steel) and the mechanism(s) of the
                   Compressed machine's own recipe (so the Thermal gate is kept)
   super-asset     a Supercompressed block without a loot table, item model or lang name (controllers excepted)
+  super-look      a Supercompressed block whose models use exactly the textures of its Compressed version, so nobody can tell
+                  them apart (gen_supercompressed.py frames or swaps them: looks_the_same, SHEET_SWAP)
 Tiered fluid blocks (pipes, tanks, valves, pumps, steam engines of every metal) are no candidates: they have their own tier
 sets and no Supercompressed version.
 """
 
+import json
 import re
 import sys
 
-from _check_common import ASSETS, DATA, MOD, cli, own
+from _check_common import ASSETS, DATA, MOD, ROOT, cli, own
+
+sys.path.insert(0, str(ROOT / "tools/tables"))
+from fluid_sets_table import SETS as FLUID_SETS  # noqa: E402
+from generators_table import GENERATORS  # noqa: E402
+from pipe_devices_table import DEVICES as PIPE_DEVICES  # noqa: E402
+from area_devices_table import DEVICES as AREA_DEVICES  # noqa: E402
 
 NAME = "check_supercompressed"
 PREFIXES = ("super-",)
@@ -63,10 +72,15 @@ PENDING = {"compressed_" + base for base in (
     # Oil Expansion chat 7: rubber machines, possible Supercompressed twins in the polish chat
     "banbury_mixer", "calender", "tyre_press", "tyre_shredder",
     # Oil Expansion chat 8: plastics machines, same
-    "blow_moulder", "film_blower", "thermoformer", "plastics_recycler")}
+    "blow_moulder", "film_blower", "thermoformer", "plastics_recycler",
+    # Pipe and area devices of the tables stop at Compressed, like the plumbing twins
+    *(e["id"] for e in PIPE_DEVICES + AREA_DEVICES if e.get("compressed")),
+    # Engines stop at Compressed, those of tools/tables/generators_table.py too
+    *(e["id"] for e in GENERATORS))}
 
 FLUID_BLOCK = re.compile(
-    r"compressed_(?:(?:bronze|steel|cast_iron)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$")
+    r"compressed_(?:(?:%s)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$"
+    % "|".join(["bronze", "steel", "cast_iron", *(t["id"] for t in FLUID_SETS)]))
 LINE = {"bronze": "titanium", "steel": "blazesteel", "cast_iron": "fortified_steel"}
 SHEETS = {m: "%s:%s_sheet_block" % (MOD, m) for m in ("bronze", "steel", "cast_iron", "titanium", "blazesteel", "fortified_steel")}
 
@@ -84,6 +98,20 @@ def result_id(data):
     if isinstance(r, dict):
         return r.get("id") or r.get("item")
     return None
+
+
+def block_textures(path):
+    """Every texture the models of a blockstate file use, parents of our own included."""
+    textures, seen, todo = set(), set(), [path]
+    while todo:
+        text = todo.pop().read_text(encoding="utf-8")
+        textures.update(v for v in (json.loads(text).get("textures") or {}).values() if isinstance(v, str) and v[0] != "#")
+        for ref in re.findall(r'"(?:model|parent)":\s*"%s:([^"]+)"' % MOD, text):
+            model = ASSETS / "models" / (ref + ".json")
+            if ref not in seen and model.exists():
+                seen.add(ref)
+                todo.append(model)
+    return textures
 
 
 def run(ctx):
@@ -172,6 +200,9 @@ def run(ctx):
             ctx.error("super-asset", "%s has no item model" % state)
         if "block.%s.%s" % (MOD, state) not in lang:
             ctx.error("super-asset", "%s has no lang name" % state)
+        twin = ASSETS / "blockstates" / (state[len("super"):] + ".json")
+        if twin.exists() and block_textures(ASSETS / "blockstates" / (state + ".json")) == block_textures(twin):
+            ctx.error("super-look", "%s has the same textures as %s" % (state, twin.stem), file="tools/supercompressed/gen_supercompressed.py")
 
 
 if __name__ == "__main__":

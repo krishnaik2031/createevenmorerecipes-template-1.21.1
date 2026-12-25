@@ -1,0 +1,32 @@
+"""
+Blocks that keep items and may show them (crates, cabinets, museum cases, racks, plinths), one entry each: run tools/tables/gen_storage.py
+after editing. Gives code, art, recipe, loot, names, tooltip, JEI page; funnels, belts and arms work with it, a comparator reads how full it is.
+
+An entry is a dict:
+  id        "relic_case"
+  slots     with a window: 9, 18, ... 54. Without one: any number up to 54
+  shape     "crate"    a full block, items flat on its front
+            "case"     glass on four sides, items inside
+            "shelf"    open at the front, items inside, a board under each row
+            "plinth"   items on top
+  look      (material, accent RGB); materials: cast_iron bronze steel, or an RGB of your own (wood, stone)
+  craft     (pattern, key[, count]). Keep the gates: guide/rules.md
+  info      what it is for, in a sentence. The rest is added to the tooltip and JEI page
+Optional:
+  window    True: opens like a chest. Default: a click puts the held item in, an empty hand takes the last one out
+  shows     (columns, rows) of shown items; a window block shows its first ones. Default for case, shelf, plinth: one place a slot
+  only      "#c:gems" or "minecraft:book": the one item or tag it takes
+  limit     most items in a slot (64; 1 for a display)
+  tool      "pickaxe" (default) or "axe"
+  name      shown name (default: the id in words)
+  map       MapColor constant (default METAL)
+
+Example:
+  {"id": "relic_case", "slots": 4, "shape": "case", "shows": (2, 2), "limit": 1, "look": ((110, 74, 44), (200, 160, 60)), "tool": "axe",
+   "craft": (["GGG", "GSG", "PPP"], {"G": "minecraft:glass", "S": "minecraft:stick", "P": "#minecraft:planks"}), "info": "Shows your finds."},
+
+By hand: more than 54 slots, connected blocks (transport_sets_table.py has vaults), fluids, items that keep their contents when broken.
+"""
+
+STORAGE = [
+]

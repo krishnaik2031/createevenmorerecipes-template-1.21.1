@@ -5,8 +5,12 @@ import json
 import re
 import colorsys
 import hashlib
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from genlib import save_png  # noqa: E402  (leaves a picture alone when its pixels are the same)
 
 ROOT = Path(__file__).resolve().parents[2]
 MOD = "createevenmorerecipes"
@@ -19,7 +23,7 @@ JAVA = ROOT / "src/main/java/com/more_recipes/even_more_recipes/industry3/frame/
 # Machines are read from the Java list so the two never drift.
 MACHINES = [dict(zip(("id", "name", "shape", "body", "special", "info"), m)) for m in re.findall(
     r'new FrameMachine\("([^"]+)", "([^"]+)", FrameShape\.(\w+), "([^"]+)", "([^"]+)",\s*"([^"]+)"\)', JAVA.read_text())]
-assert len(MACHINES) == 36, len(MACHINES)
+assert len(MACHINES) >= 36, len(MACHINES)   # more come from tools/tables/frames_table.py
 
 
 def write_json(path, data):
@@ -94,7 +98,7 @@ def texture(path, base, acc, kind, tier):
         d.rectangle([2, 3, 13, 8], fill=(0x10, 0x20, 0x30, 255), outline=(*acc, 255))
         for i, x in enumerate(range(3, 13, 3)):
             d.rectangle([x, 11, x + 1, 12], fill=(255, 60 + 40 * i, 60, 255))
-    img.save(path)
+    save_png(path, img)
 
 
 ids = []   # (id, name, tooltip)
@@ -224,7 +228,7 @@ for st, col in enumerate([(0x30, 0x34, 0x30), (0x40, 0xE0, 0x60), (0xE8, 0x38, 0
     dr.rectangle([3, 3, 12, 12], fill=(*col, 255), outline=(0x20, 0x28, 0x20, 255))
     if st:
         dr.rectangle([5, 5, 7, 7], fill=(255, 255, 255, 200))
-    img.save(tex)
+    save_png(tex, img)
     write_json(ASSETS / f"models/block/status_lamp_{st}.json", {"parent": "minecraft:block/cube_all",
                "textures": {"all": f"{MOD}:block/status_lamp_{st}"}})
 write_json(ASSETS / "blockstates/status_lamp.json", {"variants": {f"status={st}": {"model": f"{MOD}:block/status_lamp_{st}"} for st in range(4)}})

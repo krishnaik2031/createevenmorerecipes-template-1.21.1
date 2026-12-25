@@ -1,0 +1,38 @@
+{
+ "factory_time_upgrade": {
+  "hash": "9a3c52b2e121",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/factory_time_upgrade.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/factory_time_upgrade.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/factory_time_upgrade.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/away_time_upgrades",
+    "createevenmorerecipes:factory_time_upgrade"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.factory_time_upgrade",
+   "item.createevenmorerecipes.factory_time_upgrade.tooltip.summary"
+  ]
+ },
+ "factory_efficiency_upgrade": {
+  "hash": "5c6d5ddf7759",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/factory_efficiency_upgrade.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/factory_efficiency_upgrade.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/factory_efficiency_upgrade.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/away_efficiency_upgrades",
+    "createevenmorerecipes:factory_efficiency_upgrade"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.factory_efficiency_upgrade",
+   "item.createevenmorerecipes.factory_efficiency_upgrade.tooltip.summary"
+  ]
+ }
+}

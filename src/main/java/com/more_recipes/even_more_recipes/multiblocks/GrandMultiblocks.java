@@ -107,7 +107,9 @@ public final class GrandMultiblocks {
         "dairy_plant_casing",
         "superconductor_casing",
         "deep_freeze_casing",
-        "fountain_casing"
+        "fountain_casing",
+        // <table> written by tools/multiblocks/gen_multiblocks.py from multiblocks_table.py
+        // </table>
     };
 
     static {

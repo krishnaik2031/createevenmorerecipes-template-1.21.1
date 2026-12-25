@@ -5,15 +5,15 @@
 - Compressed Spout / Item Drain: `21-24`, 0.6 KB
 - Compressed kinetic machines: `25-35`, 1.9 KB
 - Ultra Glue: `36-39`, 0.4 KB
-- Fluid Expansion Compressed machines (F10a): `40-47`, 1.5 KB
-- Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty): `48-51`, 0.5 KB
-  - Chat 2: the Workshop-base machines (26 machines): `61-62`, 0.1 KB
-  - Chat 3: Fluid Expansion, Oil Works, Fluids II, ore processing and one-offs (22 machines): `70-71`, 0.1 KB
-  - Chat 3b: Nature, Armory, Maintenance and Lubrication (26 machines): `81-82`, 0.1 KB
-  - Chat 4: Item Vacuum, multiblock controllers, JEI pages, Ponder, Ultra Glue (3 machines + 1 item): `92-93`, 0.1 KB
-    - Coke Oven and Blast Furnace controllers: `95-98`, 1.6 KB
-  - Chat 4b: the Fluid Expansion III twins (9 machines): `106-107`, 0.1 KB
-  - Chat 5c: the Cast Iron machines, Fortified Steel line (14 machines): `114-115`, 0.1 KB
+- Fluid Expansion Compressed machines (F10a): `40-49`, 2.1 KB
+- Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty): `50-55`, 1.0 KB
+  - Chat 2: the Workshop-base machines (26 machines): `65-66`, 0.1 KB
+  - Chat 3: Fluid Expansion, Oil Works, Fluids II, ore processing and one-offs (22 machines): `74-75`, 0.1 KB
+  - Chat 3b: Nature, Armory, Maintenance and Lubrication (26 machines): `85-86`, 0.1 KB
+  - Chat 4: Item Vacuum, multiblock controllers, JEI pages, Ponder, Ultra Glue (3 machines + 1 item): `96-97`, 0.1 KB
+    - Coke Oven and Blast Furnace controllers: `99-102`, 1.6 KB
+  - Chat 4b: the Fluid Expansion III twins (9 machines): `110-111`, 0.1 KB
+  - Chat 5c: the Cast Iron machines, Fortified Steel line (14 machines): `118-119`, 0.1 KB
 <!-- /contents -->
 
 Compressed Spout/Item Drain, compressed kinetic machines, the Supercompressed tier above them and Ultra Glue. Moved verbatim from CLAUDE.md's "Cross-file systems" section; keep it up to date when changing these systems.
@@ -41,11 +41,15 @@ Compressed Spout/Item Drain, compressed kinetic machines, the Supercompressed ti
 
 Compressed Fermentation Vat, Dip Tank, Pyrolysis Retort, Chemical Reactor, Electrolyzer and Polymerizer (`fluids/<machine>/`, Bronze / Cast Iron / Steel graded sheet block plus Thermal or Chemical Mechanism). 2x speed, 8x tanks, 8x stress on the kinetic ones, up to 16 runs on the Retort, Reactor and Electrolyzer. Details and numbers in `guide/systems/fluid-expansion.md` ("Machine tiers (F10)"); assets from `tools/fluids/gen_compressed_fluids.py`.
 
+Compressed Steam Cracker, Hydrotreater and Prilling Tower (`SteamCrackers`, `Hydrotreaters`, `PrillingTowers`; empty Steel Works shells before): one run at a time at 2x speed, 8x tanks (32,000 mB), 18 output slots (the Hydrotreater has none), 8x stress on the Hydrotreater (128 SU per RPM). The Compressed Prilling Tower takes the same Prilling Tower Segments (1 to 5). Crafting: the base machine, 3 Steel Sheet Blocks, 2 gears, 2 bolts, a Chemical Mechanism (`recipes_table.py`). Supercompressed twins (`SupercompressedMachines3`): 3x the plain speed, 128,000 mB tanks, 36 output slots, 512 SU per RPM on the Hydrotreater.
+
 Fluid Expansion III Compressed twins (chat 4: Hydro / Binary-Cycle Turbine, Redox Charger / Discharger, Heat Pump, Atmospheric Water Generator, Ozone Generator, Aquifer / Geothermal Well, Rain Barrel): 8x tanks, 8x throughput, 8x stress, same efficiency; `fluids3/Tiered`, `tools/fluids3/gen_fe3_tiers.py`; details in `guide/systems/fluid-expansion-3.md` ("Chat 4 as built"). Their Supercompressed siblings are in "Chat 4b" below (the Rain Barrel has none).
 
 Fluid Expansion IV Compressed gas beds (chat 5: Compressed Air Prepurifier, Compressed Noble Gas Adsorber): 8x tanks (32,000 mB), up to 8 batches per step, no stress (the beds have no shaft); `fluids4/air/GasBedBlock` implements `fluids3/Tiered`, `tools/fluids4/gen_fe4_tiers.py`. Their Supercompressed siblings (`SupercompressedMachines4b.AIR_PREPURIFIER`, `NOBLE_GAS_ADSORBER`, Blazesteel line, 128,000 mB, up to 24 batches) are two `AUTO` rows of `gen_supercompressed.py`; details in `guide/systems/fluid-expansion-4.md` ("Chat 5 as built").
 
 ## Supercompressed tier (chats 1-5c and Industry IV chat 8 built; `PENDING` is empty)
+
+**Looks:** `gen_supercompressed.py` recolours the warm metal of the Compressed textures. A machine without any (`looks_the_same`) gets a 1-pixel frame in the line's metal on its own textures; one with vanilla or Create art, or a shape that hides the frame, turns the textures named in `SHEET_SWAP` into the line's sheet block. `check_supercompressed` (`super-look`) fails when both tiers use the same textures; whether the difference is easy to see still needs a picture of both (`check_client.py --world`).
 
 A third tier: the upgrade of a Compressed machine that has no further tier of its own. Plan and split in the memory file `supercompressed-plan`; chat 1 holds the foundation and the kinetic pilot, chat 2 the Workshop-base machines, chat 3 the Fluid Expansion / Oil Works / Fluids II machines, ore processing and the Frontier / Homestead / Millworks one-offs, chat 3b the Nature / Armory / Maintenance machines (below).
 

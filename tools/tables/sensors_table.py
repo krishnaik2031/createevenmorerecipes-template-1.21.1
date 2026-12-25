@@ -1,0 +1,35 @@
+"""Redstone devices, one entry each: run tools/tables/gen_sensors.py after editing. An entry gives a small block that looks at the block it
+is placed against and gives a redstone signal to every other side: code, art, recipe, loot, names, tooltip, JEI page. A click with an
+empty hand turns its signal inside out.
+
+An entry is a dict:
+  id        "tank_alarm"
+  reads     signal    redstone coming out of the block       fluid, items   how full its tanks or inventory are
+            speed     15 at 256 RPM                          stress         the share of its network's stress in use, 15 overstressed
+            heat      5 heated, 10 superheated, 15 Ultra     cold           4 chilled, 8 frozen, 12 cryogenic, 15 absolute
+            running   15 while a Workshop machine runs       light          0 to 15
+            players, monsters, dropped_items   how many within "range"      weather   7 rain, 15 thunderstorm
+  gives     "analog"            the reading itself, 0 to 15
+            ("switch", 12)      15 from that reading on, else 0
+            ("pulse", 12, 10)   one pulse of 10 ticks each time the reading gets there
+            ("hold", 12, 40)    15 while it is there and 40 ticks after
+  look      (metal, accent RGB); metals: cast_iron bronze steel brass
+  craft     (pattern, key[, count])
+  info      what it is for, in a sentence. What it reads and gives is added to the tooltip and JEI page
+Optional:
+  name      shown name (default: the id in words)
+  range     blocks, for players, monsters and dropped_items (default 8)
+  interval  ticks between two looks (default 10, at least 2)
+
+Example:
+  {"id": "tank_alarm", "reads": "fluid", "gives": ("switch", 13), "look": ("bronze", (70, 140, 190)),
+   "craft": (["P", "C", "P"], {"P": "#gated/plates/bronze", "C": "minecraft:comparator"}), "info": "Warns before a tank runs over."},
+
+"signal" with pulse or hold makes delay and timer blocks. By hand: links, screens and settings, several inputs, a memory.
+
+Every entry gets a Ponder scene (ponder_power.py: the watched block, the reading, the signal on a lamp). "ponder": {"title": "...",
+"extra": ["More text."]} adds to it, "ponder": False leaves it out.
+"""
+
+SENSORS = [
+]

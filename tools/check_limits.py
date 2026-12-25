@@ -258,6 +258,16 @@ def industry4_kinds(java_files, classes):
             for m in INDUSTRY4_ROW_RE.finditer(text)}
 
 
+def limited_types(java_text):
+    """{recipe type name: limits} of `WorkshopRecipeType.create("name", RecipeLimits.items(a, b).withFluids(c, d).withHeat())`."""
+    out = {}
+    for m in re.finditer(r'\bcreate\(\s*"([a-z0-9_]+)"\s*,\s*RecipeLimits\s*\.items\(\s*(\d+)\s*,\s*(\d+)\s*\)([^;]*);', java_text):
+        fluids = re.search(r"\.withFluids\(\s*(\d+)\s*,\s*(\d+)", m.group(4))
+        out[m.group(1)] = [int(m.group(2)), int(m.group(3)), *(map(int, fluids.groups()) if fluids else (0, 0)), True,
+                           ".withHeat(" in m.group(4)]
+    return out
+
+
 def index_java(java_text):
     """(string literal -> end positions in the text, [(ENUM CONSTANT, class)] of `NAME(X::new)` constants), built once."""
     literals = {}
@@ -313,6 +323,7 @@ def run(ctx):
     industry4 = industry4_kinds(ctx.java_files(), classes)
     index = index_java(java)
     kit = {kind: limits for _id, kind, limits, _path in ctx.kit_machines()}
+    limited = limited_types(java)
     unmapped = {}
     resolved = {}
 
@@ -329,8 +340,10 @@ def run(ctx):
                 resolved[rtype] = (list(armory[own(rtype)]), "ArmoryRecipe", rules_for(classes, "ArmoryRecipe"))
             elif own(rtype) in industry4:
                 resolved[rtype] = (list(industry4[own(rtype)]), "Industry4Recipe", rules_for(classes, "Industry4Recipe"))
+            elif own(rtype) in limited:
+                resolved[rtype] = (limited[own(rtype)], "RecipeLimits", [])
             elif kit.get(own(rtype)):
-                resolved[rtype] = (list(kit[own(rtype)]) + [True, False], "KitRecipe", [])
+                resolved[rtype] = (list(kit[own(rtype)][:4]) + [True, kit[own(rtype)][4]], "KitRecipe", [])
             else:
                 cls, found = registered_class(java, index, classes, own(rtype))
                 resolved[rtype] = (found, cls, rules_for(classes, cls) if cls else [])

@@ -30,6 +30,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools/workshop"))
+from workshop_common import save_png  # noqa: E402
 from _check_common import Ctx  # noqa: E402
 
 ASSETS = ROOT / "src/main/resources/assets/createevenmorerecipes"
@@ -101,6 +103,11 @@ AUTO = [
     ("compressed_catalytic_reformer", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
     ("compressed_polymerizer", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (36) and holds _4x_ "
      "the fluid"),
+    ("compressed_steam_cracker", "works _1.5x faster_ again (_3x_ the plain speed), has _2x_ the output slots (36) and holds _4x_ "
+     "the fluid", False),
+    ("compressed_hydrotreater", "works _1.5x faster_ again (_3x_ the plain speed) and holds _4x_ the fluid"),
+    ("compressed_prilling_tower", "works _1.5x faster_ again (_3x_ the plain speed), has _2x_ the output slots (36) and holds _4x_ "
+     "the fluid", False),
     ("compressed_fluid_catalytic_cracker", "works _1.5x faster_ again (_3x_ Create's speed), has _2x_ the output slots (12) and "
      "holds _4x_ the fluid"),
     ("compressed_fuel_blending_tank", "works _1.5x faster_ again (_3x_ Create's speed) and holds _4x_ the fluid"),
@@ -376,7 +383,9 @@ GOLD_FRAME = {(0xF2, 0xCC, 0x6A): 0.85, (0x8E, 0x62, 0x18): 0.25, (0xFF, 0xEE, 0
 
 # Textures whose copper-red-looking pixels are the machine's own colours (bricks, terracotta, tea green): only the gold frame turns
 # into the line's metal. Culinary chat 5's Compressed kitchen twins.
-FRAME_ONLY = ("culinary/compressed_", "frontier2/tiers/compressed_", "gemworks/tiers/compressed_", "trades/tiers/compressed_")
+# The three Steel chemistry machines differ only in the colour of their band: it stays, and FRAMED below gives them the line's metal.
+STEEL_CHEM = tuple("compressed_fluids/compressed_%s/" % m for m in ("steam_cracker", "hydrotreater", "prilling_tower"))
+FRAME_ONLY = (*STEEL_CHEM, "machines/compressed_", "culinary/compressed_", "frontier2/tiers/compressed_", "gemworks/tiers/compressed_", "trades/tiers/compressed_")
 
 
 def recolour(img, ramp, metal=True):
@@ -400,11 +409,24 @@ def recolour(img, ramp, metal=True):
 
 # Textures that get a 1-pixel frame in the line's metal on top of the recolour: the controllers of the multiblocks, whose other
 # five faces are the shared Compressed shell, so the frame is the only thing that tells a Supercompressed controller apart.
-FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_")
+FRAMED = ("compressed_coke_oven_controller_", "compressed_blast_furnace_controller_", *STEEL_CHEM)
 
 
 # Parts of a Cast Iron machine that keep their look: see-through glass, the liquid, the coil
 NO_FRAME = ("glass", "quicksilver", "coil")
+
+
+# Textures that become the line's sheet block on the Supercompressed machine. First the machines whose art is vanilla or Create's.
+SHEET_SWAP = {
+    "compressed_horse_gin": ("create:block/andesite_casing",),
+    "compressed_irrigation_sprinkler": ("create:block/copper_casing", "minecraft:block/copper_block"),
+    "compressed_copper_kettle": ("create:block/copper_casing",),
+    # their shapes hide most of a frame, so a part of them turns into the metal
+    "compressed_injection_molder": (MOD + ":block/steel_sheet_block",),
+    "compressed_solvent_extractor": (MOD + ":block/fluid_expansion/uses/comp_top",),
+    "compressed_gas_cylinder": (MOD + ":block/fluid_expansion/cylinder_cap",),
+    "compressed_chemical_reactor": (MOD + ":block/compressed_fluids/compressed_chemical_reactor/band_reactor_band",),
+}
 
 
 def frame(img, ramp):
@@ -430,6 +452,8 @@ def frame(img, ramp):
 TEX_PREFIX = MOD + ":block/"
 written_textures = {}
 written_models = set()
+force_frame = False  # the machine being written would look like its Compressed twin: frame its own textures (looks_the_same)
+swap = ()  # the SHEET_SWAP textures of the machine being written
 
 
 def texture_for(rest, line):
@@ -438,13 +462,16 @@ def texture_for(rest, line):
     if not src.exists():
         return None
     out_rel = "supercompressed/%s/%s" % (line, rest.replace("/", "_"))
-    key = (rest, line)
+    forced = force_frame and any(seg.startswith(("compressed_", "comp_")) for seg in rest.split("/"))
+    if forced:  # its own file: the plain copy of a shared texture may belong to a machine that needs no frame
+        out_rel = "supercompressed/%s/framed_%s" % (line, rest.replace("/", "_"))
+    key = (rest, line, forced)
     if key not in written_textures:
         original = Image.open(src).convert("RGBA")
         changed = recolour(original, LINES[line]["ramp"], not rest.startswith(FRAME_ONLY))
         # The Cast Iron-graded machines' textures are flat greys with no copper-red metal to recolour: their own square textures
         # (a `compressed_*` file or folder) get the frame instead, which is then the visual tell of a Fortified Steel machine
-        framed = rest.startswith(FRAMED) or (line == "fortified_steel" and any(seg.startswith("compressed_") for seg in rest.split("/"))
+        framed = forced or rest.startswith(FRAMED) or (line == "fortified_steel" and any(seg.startswith("compressed_") for seg in rest.split("/"))
                                              and not any(w in rest for w in NO_FRAME))
         if framed and original.height == original.width:
             changed = frame(changed, LINES[line]["ramp"])
@@ -452,8 +479,7 @@ def texture_for(rest, line):
             written_textures[key] = None
         else:
             out = ASSETS / "textures/block" / (out_rel + ".png")
-            out.parent.mkdir(parents=True, exist_ok=True)
-            changed.save(out, optimize=True)
+            save_png(out, changed, optimize=True)
             mcmeta = Path(str(src) + ".mcmeta")
             if mcmeta.exists():
                 (ASSETS / "textures/block" / (out_rel + ".png.mcmeta")).write_text(mcmeta.read_text())
@@ -464,6 +490,24 @@ def texture_for(rest, line):
 def rename_path(path):
     """compressed_x/compressed_y -> supercompressed_x/supercompressed_y (every path segment that starts with it)."""
     return "/".join(("super" + seg) if seg.startswith("compressed_") else seg for seg in path.split("/"))
+
+
+def inherited_textures(model):
+    """The textures a model gets from its own mod's parents (the nearest parent wins)."""
+    out = {}
+    while str(model.get("parent", "")).startswith(MOD + ":"):
+        model = load(ASSETS / "models" / (model["parent"].split(":", 1)[1] + ".json"))
+        out = {**model.get("textures", {}), **out}
+    return out
+
+
+def converted_model(path, line):
+    """The Supercompressed copy of a model file; SHEET_SWAP textures it only inherits are written into it."""
+    model = load(path)
+    textures = {k: v for k, v in inherited_textures(model).items() if v in swap}
+    if textures:
+        model["textures"] = {**textures, **model.get("textures", {})}
+    return convert(model, line)
 
 
 def model_ref(ref, line):
@@ -481,7 +525,7 @@ def model_ref(ref, line):
     if (folder, path) not in written_models:
         written_models.add((folder, path))
         src = ASSETS / "models" / folder / (path + ".json")
-        write_json(ASSETS / "models" / folder / (renamed + ".json"), convert(load(src), line))
+        write_json(ASSETS / "models" / folder / (renamed + ".json"), converted_model(src, line))
     return "%s%s/%s" % (prefix, folder, renamed)
 
 
@@ -495,6 +539,8 @@ def convert(node, line, key=None):
     if isinstance(node, str):
         if key in ("model", "parent"):
             return model_ref(node, line)
+        if key == "textures_entry" and node in swap:
+            return "%s:block/%s_sheet_block" % (MOD, line)
         if key == "textures_entry" and node.startswith(TEX_PREFIX):
             tex = texture_for(node[len(TEX_PREFIX):], line)
             return TEX_PREFIX + tex if tex else node
@@ -505,20 +551,44 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def looks_the_same(src, line):
+    """Whether the recolour changes no texture of the block (its blockstate's models): then only a frame tells the two tiers apart."""
+    seen, todo = set(), [load(ASSETS / "blockstates" / (src + ".json"))]
+    while todo:
+        node = todo.pop()
+        for value in node.values() if isinstance(node, dict) else node:
+            if isinstance(value, (dict, list)):
+                todo.append(value)
+            elif isinstance(value, str) and value.startswith(TEX_PREFIX) and value not in seen:
+                seen.add(value)
+                rest = value[len(TEX_PREFIX):]
+                if texture_for(rest, line):
+                    return False
+                model = ASSETS / "models/block" / (rest + ".json")
+                if model.exists() and rename_path(rest) != rest:  # a shared model is not copied, so its textures stay
+                    todo.append(load(model))
+    return True
+
+
 def write_assets(machine):
+    global force_frame, swap
     src, new, line = machine["src"], sid(machine["src"]), machine["line"]
+    force_frame, swap = False, ()
+    force_frame, swap = looks_the_same(src, line), SHEET_SWAP.get(src, ())
     write_json(ASSETS / "blockstates" / (new + ".json"), convert(load(ASSETS / "blockstates" / (src + ".json")), line))
-    write_json(ASSETS / "models/item" / (new + ".json"), convert(load(ASSETS / "models/item" / (src + ".json")), line))
+    write_json(ASSETS / "models/item" / (new + ".json"), converted_model(ASSETS / "models/item" / (src + ".json"), line))
     # Whole directories and single files that Java refers to (partial models): copied even when no blockstate reaches them.
     for d in machine["dirs"]:
         for f in sorted((ASSETS / "models/block" / d).glob("*.json")):
-            write_json(ASSETS / "models/block" / sid(d) / f.name, convert(load(f), line))
+            write_json(ASSETS / "models/block" / sid(d) / f.name, converted_model(f, line))
     for f in machine["files"]:
         write_json(ASSETS / "models/block" / (sid(f) + ".json"),
-                   convert(load(ASSETS / "models/block" / (f + ".json")), line))
+                   converted_model(ASSETS / "models/block" / (f + ".json"), line))
 
 
 def write_controller(c):
+    global force_frame, swap
+    force_frame, swap = False, ()
     write_json(ASSETS / "blockstates" / (sid(c["src"]) + ".json"),
                convert(load(ASSETS / "blockstates" / (c["src"] + ".json")), "titanium"))
 
@@ -673,7 +743,7 @@ def write_glue():
             if a and sat >= 0.3 and 0.6 <= h <= 0.9:  # the purple glue
                 nr, ng, nb = colorsys.hsv_to_rgb(h - 0.15, sat, v)
                 dst[x, y] = (round(nr * 255), round(ng * 255), round(nb * 255), a)
-    out.save(ASSETS / "textures/item/supercompressed_ultra_glue.png", optimize=True)
+    save_png(ASSETS / "textures/item/supercompressed_ultra_glue.png", out, optimize=True)
     write_json(ASSETS / "models/item/supercompressed_ultra_glue.json", {
         "parent": "minecraft:item/generated", "textures": {"layer0": MOD + ":item/supercompressed_ultra_glue"}})
     write_json(DATA / MOD / "recipe/crafting/supercompressed_ultra_glue.json", {

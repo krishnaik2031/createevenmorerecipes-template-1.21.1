@@ -3,8 +3,8 @@
   "textures": {
     "axis": "create:block/axis",
     "axis_top": "create:block/axis_top",
-    "steel": "createevenmorerecipes:block/compressed_amalgamator/casing",
-    "particle": "createevenmorerecipes:block/compressed_amalgamator/casing"
+    "steel": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_amalgamator_casing",
+    "particle": "createevenmorerecipes:block/supercompressed/blazesteel/framed_compressed_amalgamator_casing"
   },
   "elements": [
     {

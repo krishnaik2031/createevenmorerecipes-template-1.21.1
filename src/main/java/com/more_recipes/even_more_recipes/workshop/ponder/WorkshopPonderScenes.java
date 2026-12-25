@@ -4,6 +4,7 @@ import static com.more_recipes.even_more_recipes.kinetic.ponder.KineticPonder.id
 
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.CollectionScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.FarmScenes;
+import com.more_recipes.even_more_recipes.workshop.ponder.scenes.GeneratedMachineScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.MetalworkScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.OilScenes;
 import com.more_recipes.even_more_recipes.workshop.ponder.scenes.TierScenes;
@@ -110,6 +111,9 @@ public final class WorkshopPonderScenes {
             .addStoryBoard("item_vacuum_contraption", CollectionScenes::itemVacuumContraption, AllCreatePonderTags.CONTRAPTION_ACTOR, tag);
         helper.forComponents(id("mechanical_fisher"), id("compressed_mechanical_fisher"))
             .addStoryBoard("mechanical_fisher", CollectionScenes::mechanicalFisher, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+
+        // ---- Table scenes (tools/tables/ponder_table.py) ----
+        GeneratedMachineScenes.register(helper, tag);
 
         // ---- E. The Supercompressed tier (TierScenes): one ladder scene on every Supercompressed item ----
         helper.forComponents(Supercompressed.tabItems().stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()))

@@ -53,6 +53,15 @@ public class ChemCategory extends CreateRecipeCategory<ChemRecipe> {
         if (kind == ChemRecipe.Kind.POLYMERIZING)
             builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.polymerizer.Polymerizers.COMPRESSED_POLYMERIZER::get)
                 .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.POLYMERIZER.block()::get);
+        else if (kind == ChemRecipe.Kind.HYDROTREATING)
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.hydrotreater.Hydrotreaters.COMPRESSED.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.HYDROTREATER.block()::get);
+        else if (kind == ChemRecipe.Kind.STEAM_CRACKING)
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.cracker.SteamCrackers.COMPRESSED.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.STEAM_CRACKER.block()::get);
+        else if (kind == ChemRecipe.Kind.PRILLING)
+            builder = builder.catalyst(com.more_recipes.even_more_recipes.fluids.prilling.PrillingTowers.COMPRESSED.block()::get)
+                .catalyst(com.more_recipes.even_more_recipes.supercompressed.SupercompressedMachines3.PRILLING_TOWER.block()::get);
         return builder
             .itemIcon(machine)
             .emptyBackground(178, 103)
