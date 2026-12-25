@@ -167,3 +167,7 @@ New rails, walkways, escalators, launch cannons and pads, seats and ropeway carr
 - Not tables: Paternoster, tubes, poles, ziplines, boats, stations, grapples, magnet and grinder boots (one of a kind, no family yet).
 - A new part gets no advancement or Ponder scene by itself.
 
+## Polish (chat 12)
+- **Ponder:** 15 step scenes in `tools/tables/scenes_table.py` ("# Fast Travel") cover seats, switches, ziplines, parcels, ropeways, minecart lines, launchers, the vent, the jetpack stand, walkways, lifts, tubes, water routes, locks and fare gates. Cables are not drawn in the scenes (they live in block entity data). New parts from `travel_table.py` still need their id added to a scene's `for`.
+- **Decor** (`gen_decor.py`): Station Railing, Station Lamp, Station Bench, Timetable Board, Tower Lattice, Tower Footing, Canopy Roof set.
+- Advancements were already added by each chat. Ponder scenes are not seen in game.
