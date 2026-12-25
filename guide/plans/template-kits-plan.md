@@ -13,7 +13,7 @@ Planned 2026-12-25. Tooling only: no new in-game content, no recipes, no gates.
 - For new content only: don't port existing machines, towers or scenes.
 
 ## Features and chats (sequential, each merged via /finish before the next)
-1. **Device base (Sonnet medium, new framework):** (1) declare tanks, slots and numbers once in a base for `SmartBlockEntity` devices: save, load, sync; (2) the same for `KineticBlockEntity` devices (shared helper object, single inheritance); (3) item and fluid capabilities through `BlockKit`, using the existing `util/` handlers; (4) goggle tooltip lines; (5) comparator and Display Link readouts (`util/DisplayKit`); (6) work-cycle helper: progress, speed, redstone pause, heat and cold; (7) `check_templates` warning for hand-written versions, "Shared bases" in `guide/architecture.md`, temporary game test.
+1. **DONE 2026-12-25** **Device base (Sonnet medium, new framework):** (1) declare tanks, slots and numbers once in a base for `SmartBlockEntity` devices: save, load, sync; (2) the same for `KineticBlockEntity` devices (shared helper object, single inheritance); (3) item and fluid capabilities through `BlockKit`, using the existing `util/` handlers; (4) goggle tooltip lines; (5) comparator and Display Link readouts (`util/DisplayKit`); (6) work-cycle helper: progress, speed, redstone pause, heat and cold; (7) `check_templates` warning for hand-written versions, "Shared bases" in `guide/architecture.md`, temporary game test.
 2. **Towers, tanks and Ponder (Sonnet medium):** (8) connected tank or store up to 3x3 and several blocks high, with its own `BlockEntityType`; (9) shared contents and ports; (10) safe breaking and splitting, run with Sable; (11) one table line per tank, art and lang included; (12) a custom behaviour hook for `frames_table.py` towers; (13) `scenes_table.py`: box fills in `build` and plates wider than 9; (14) layer-by-layer and highlight steps; (15) automatic scene for each new tank.
 
 ## Extras to fold in per chat
@@ -23,3 +23,9 @@ Planned 2026-12-25. Tooling only: no new in-game content, no recipes, no gates.
 
 ## Why
 Most of the cost of a large update is custom work. Processing machines, recipe towers, fixed shells and plain scenes already have templates, so these fill the gaps. A rough guess is 15-25% off custom work, new content only. Towers and tanks (8-12) are the weakest part and can be dropped from chat 2 if no plan needs them when it starts.
+
+## As built
+### Chat 1
+- `util/device/`: `SmartDevice` / `KineticDevice` with `DeviceParts` (tanks, slots, `DeviceCycle`), `DeviceBlock` / `KineticDeviceBlock`, `BlockKit...device()`, one "Device" Display Link source; `tpl-device` warning. Usage: "Shared bases" in `guide/architecture.md`.
+- Proven with temporary devices and a game test (capabilities, cycle, shaft, heat, comparator, reload). Not seen in a client: goggle lines, Display Link screen. No real device uses it yet.
+- Not in the base: `ConnectivityHandler` (chat 2), chance results, renderers.

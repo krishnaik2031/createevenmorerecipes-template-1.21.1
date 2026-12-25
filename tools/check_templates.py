@@ -11,6 +11,7 @@ be converted. Findings (guide/adding_blocks.md has the table of templates):
   tpl-facing        a Block that only turns its front to the player by hand: extend `util/HorizontalFacingBlock`
   tpl-recipe-class  a recipe class with nothing but limits: `WorkshopRecipeType.create(name, RecipeLimits.items(..))`
   tpl-machine       a machine block entity with nothing but its recipe type: tools/tables/machines_table.py or `MachineKit.machine`
+  tpl-device        a Smart or Kinetic block entity that makes its own tanks or slots: extend `util/device/SmartDevice` or `KineticDevice`
   tpl-item          `registerSimpleItem("...")`: a line in tools/tables/items_table.py (foods: tools/culinary/foods_table.py)
   tpl-jei-info      an info page added in Java: the lang key `createevenmorerecipes.info.item.<id>` is enough (`g.info`)
   tpl-display       a `DisplaySource` subclass: `DisplayKit.source(id, X.class, DisplayKit.mode(..))` needs no class
@@ -36,6 +37,7 @@ ADVICE = {
     "tpl-facing": "turns its front to the player by hand: extend util/HorizontalFacingBlock",
     "tpl-recipe-class": "is a recipe class with only limits: WorkshopRecipeType.create(name, RecipeLimits.items(..)) needs no class",
     "tpl-machine": "is a machine with only a recipe type: use tools/tables/machines_table.py or MachineKit.machine",
+    "tpl-device": "declares its own tanks or slots: extend util/device/SmartDevice or KineticDevice (save, load, sync, capabilities included)",
     "tpl-item": "registers a plain item by hand: add a line to tools/tables/items_table.py (a food: tools/culinary/foods_table.py)",
     "tpl-jei-info": "adds a JEI info page in Java: the lang key createevenmorerecipes.info.item.<id> is enough",
     "tpl-display": "writes a DisplaySource class: DisplayKit.source(id, X.class, DisplayKit.mode(..)) needs none",
@@ -45,6 +47,7 @@ METHOD = re.compile(r"^    (?:(?:public|protected|private|static|final|abstract)
 CLASS = re.compile(r"\bclass (\w+)(?:<[^{]*?>)? extends (\w+)")
 LIMITS = {"getMaxInputCount", "getMaxOutputCount", "getMaxFluidInputCount", "getMaxFluidOutputCount", "canRequireHeat", "canSpecifyDuration",
           "matches"}
+STORE = re.compile(r"new (?:SmartFluidTank|FluidTank|ItemStackHandler|SyncedItemHandler)\b")
 FRONT = re.compile(r"defaultBlockState\(\)\s*\.setValue\(\w*FACING, context\.getHorizontalDirection\(\)\.getOpposite\(\)\);")
 # Where the templates themselves live
 OWN = ("util/BlockKit.java", "util/DisplayKit.java", "util/HorizontalFacingBlock.java", "workshop/machine/WorkshopMachines.java", "workshop/machine/LimitedRecipe.java",
@@ -67,6 +70,8 @@ def java_counts(path, text):
     if not head:
         return
     name, base = head.groups()
+    if base in ("SmartBlockEntity", "KineticBlockEntity") and "/util/device/" not in path and STORE.search(code):
+        yield "tpl-device", 1
     methods = set(METHOD.findall(code)) - {name}
     if base in ("Block", "HorizontalDirectionalBlock", "BaseEntityBlock"):
         yield "tpl-facing", len(FRONT.findall(code))

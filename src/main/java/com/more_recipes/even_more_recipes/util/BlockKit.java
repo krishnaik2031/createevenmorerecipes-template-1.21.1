@@ -29,6 +29,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
+import com.more_recipes.even_more_recipes.util.device.Device;
+import com.more_recipes.even_more_recipes.util.device.DeviceDisplay;
 
 /**
  * Registers a block with a block entity, and everything that is usually wired by hand in four other places, in one chain:
@@ -40,6 +42,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *         .items(TurnstileBlockEntity::itemHandler)  // hoppers, funnels, chutes; or (be, side) -> ...
  *         .fluids(TurnstileBlockEntity::fluidHandler)
  *         .display(SOURCE)                          // a Display Link reads it: DisplayKit.source(...)
+ *         .device()                                 // a util/device block entity: instead of items, fluids and display
  *         .tab();                                    // the mod's items in Create's creative tab, and so JEI
  * }</pre>
  * Block, item and block entity type share the id. Every step after {@code entity} is optional; add no line for them to a
@@ -109,6 +112,15 @@ public final class BlockKit<B extends Block, BE extends BlockEntity> {
     }
 
     /** Lists the item in the creative tab. */
+    /**
+     * For a {@code util/device} block entity: item and fluid capabilities from its parts, and the "Device" Display Link source.
+     */
+    public BlockKit<B, BE> device() {
+        items((be, side) -> ((Device) be).parts().items());
+        fluids((be, side) -> ((Device) be).parts().fluids());
+        return display(DeviceDisplay.SOURCE);
+    }
+
     public BlockKit<B, BE> tab() {
         inTab = true;
         return this;
