@@ -154,6 +154,7 @@ public final class GeneratedMachineScenes {
         "waypoint_signpost",
         "route_map_table",
         "floating_roof_tank",
+        "tracking_checkpoint",
         "yield_monitor",
     };
 
@@ -258,6 +259,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("fare_gates", GeneratedMachineScenes::fareGates, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
+        helper.forComponents(id("tracking_checkpoint"))
+            .addStoryBoard("tracking_checkpoint", GeneratedMachineScenes::trackingCheckpoint, tag);
         helper.forComponents(id("yield_monitor"))
             .addStoryBoard("yield_monitor", GeneratedMachineScenes::yieldMonitor, AllCreatePonderTags.REDSTONE, tag);
     }
@@ -3152,6 +3155,31 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
             .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
         scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void trackingCheckpoint(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tracking_checkpoint", "Controlling a rail with the Tracking Checkpoint");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(63)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Put it in a line to follow packages as they ride past.");
+        scene.idle(73);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It sits in the rail and acts on the trolleys that match its rule.");
+        scene.idle(82);
         scene.markAsFinished();
     }
 

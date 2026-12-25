@@ -26,7 +26,8 @@ public class RuleControlBlock extends RailPartBlock<RuleControlBlockEntity> {
         /** Slows it down; a redstone signal switches that off. */
         BRAKE,
         /** Speeds it up to what the rails allow; a redstone signal switches that off. */
-        BOOST
+        BOOST,
+        SCAN
     }
 
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
