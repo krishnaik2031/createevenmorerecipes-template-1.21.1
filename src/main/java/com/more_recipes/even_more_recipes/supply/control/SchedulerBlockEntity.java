@@ -63,6 +63,15 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
     }
 
     /** Takes over the order and address of an Order Slip. */
+    /** The rows become what the contract still lacks. */
+    private void fill(ContractRef ref) {
+        rows.clear();
+        for (ContractRef.Line line : ref.lines())
+            if (line.have() < line.need() && !line.icon().isEmpty() && rows.size() < maxRows())
+                rows.add(new Row(line.icon().copy(), line.need() - line.have(), 0));
+        notifyUpdate();
+    }
+
     public void follow(ContractRef ref) {
         followOwner = ref.owner();
         followInstance = ref.instance();
@@ -101,6 +110,8 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
                 rows.clear();
             } else if (followed.terms().round() == sentRound)
                 return;
+            else
+                fill(followed);
         }
         List<BigItemStack> order = stacks(rows);
         last = order.isEmpty() ? OrderSlips.Result.EMPTY.ordinal() : OrderSlips.send(network,
