@@ -49,4 +49,12 @@ SCENES = [
     {'id': 'waffle_iron', 'title': 'Ironing waffles', 'intro': 'The Waffle Iron bakes waffles on a burner', 'stress': 2, 'item': 'create:wheat_flour', 'result': '2x waffle', 'heat': True},
     {'id': 'crepe_griddle', 'title': 'Griddling crepes', 'intro': 'The Crepe Griddle cooks thin crepes from Flour, Eggs and Milk on a burner', 'stress': 2, 'item': 'create:wheat_flour', 'result': '2x crepe', 'heat': True, 'fluid': ('minecraft:milk', 4000)},
     {'id': 'mochi_mortar', 'title': 'Pounding mochi', 'intro': 'The Mochi Mortar pounds Cooked Rice and Sugar with Water into mochi', 'stress': 3, 'item': '2x cooked_rice', 'result': '3x mochi', 'fluid': ('minecraft:water', 4000)},
+    # Steel Variants chat 10
+    {'id': 'alloy_annealer', 'title': 'Annealing alloys', 'intro': 'The Alloy Annealer finishes alloy metals into their signature parts.', 'stress': 6, 'item': 'createevenmorerecipes:stainless_steel_sheet', 'result': 'createevenmorerecipes:polished_stainless_sheet', 'fluid': ('minecraft:water', 4000)},
+    {'id': 'pasteuriser', 'title': 'Pasteurising milk', 'intro': 'The Pasteuriser heats milk until it is safe.', 'stress': 6, 'item': None, 'result': None, 'fluid': ('minecraft:milk', 4000), 'fluid_result': ('createevenmorerecipes:pasteurised_milk', 1000)},
+    {'id': 'hygienic_mixer', 'title': 'Making cheese', 'intro': 'The Hygienic Mixer makes dairy from Pasteurised Milk.', 'stress': 8, 'item': 'createevenmorerecipes:salt', 'result': '3x createevenmorerecipes:cheese', 'fluid': ('createevenmorerecipes:pasteurised_milk', 4000)},
+    {'id': 'cip_washer', 'title': 'Washing in place', 'intro': 'The CIP Washer strips dye and moss with Lye.', 'stress': 6, 'item': 'minecraft:mossy_cobblestone', 'result': 'minecraft:cobblestone', 'fluid': ('createevenmorerecipes:lye', 1000)},
+    {'id': 'pickling_bath', 'title': 'Pickling copper', 'intro': 'The Pickling Bath takes the patina off copper with Sulfuric Acid.', 'stress': 4, 'item': 'minecraft:exposed_copper', 'result': 'minecraft:copper_block', 'fluid': ('createevenmorerecipes:sulfuric_acid', 1000)},
+    {'id': 'magnetic_separator', 'title': 'Separating parts', 'intro': 'The Magnetic Separator gets some parts back from motors and coils.', 'stress': 8, 'item': 'createevenmorerecipes:inductor_coil', 'result': 'createevenmorerecipes:copper_wire'},
+    {'id': 'shot_blaster', 'title': 'Blasting stone smooth', 'intro': 'The Shot Blaster smooths and polishes rock.', 'stress': 6, 'item': '8x minecraft:andesite', 'result': '8x minecraft:polished_andesite', 'compressed': False},
 ]

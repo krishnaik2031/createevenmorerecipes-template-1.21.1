@@ -56,6 +56,16 @@
         ]
       }
     },
+    "supercompressed_alloy_annealer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_alloy_annealer"
+          }
+        ]
+      }
+    },
     "supercompressed_amalgamator": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -342,6 +352,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_cinnabar_retort"
+          }
+        ]
+      }
+    },
+    "supercompressed_cip_washer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_cip_washer"
           }
         ]
       }
@@ -1086,6 +1106,16 @@
         ]
       }
     },
+    "supercompressed_hygienic_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hygienic_mixer"
+          }
+        ]
+      }
+    },
     "supercompressed_ice_cream_churn": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1246,6 +1276,16 @@
         ]
       }
     },
+    "supercompressed_magnetic_separator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_magnetic_separator"
+          }
+        ]
+      }
+    },
     "supercompressed_mechanical_fisher": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1396,6 +1436,16 @@
         ]
       }
     },
+    "supercompressed_pasteuriser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pasteuriser"
+          }
+        ]
+      }
+    },
     "supercompressed_pastry_sheeter": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1432,6 +1482,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_phosphating_bath"
+          }
+        ]
+      }
+    },
+    "supercompressed_pickling_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_pickling_bath"
           }
         ]
       }
@@ -2143,6 +2203,7 @@
       "supercompressed_air_prepurifier",
       "supercompressed_algae_bioreactor",
       "supercompressed_alligator_shear",
+      "supercompressed_alloy_annealer",
       "supercompressed_amalgamator",
       "supercompressed_amine_treater",
       "supercompressed_animal_breeder",
@@ -2172,6 +2233,7 @@
       "supercompressed_chocolate_fountain",
       "supercompressed_chocolate_moulder",
       "supercompressed_cinnabar_retort",
+      "supercompressed_cip_washer",
       "supercompressed_cob_mixer",
       "supercompressed_cobbler_bench",
       "supercompressed_cocoa_conche",
@@ -2246,6 +2308,7 @@
       "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",
       "supercompressed_hydrotreater",
+      "supercompressed_hygienic_mixer",
       "supercompressed_ice_cream_churn",
       "supercompressed_ice_shaver",
       "supercompressed_injection_molder",
@@ -2262,6 +2325,7 @@
       "supercompressed_knitting_frame",
       "supercompressed_lapidary_bench",
       "supercompressed_log_splitter",
+      "supercompressed_magnetic_separator",
       "supercompressed_mechanical_fisher",
       "supercompressed_mechanical_loom",
       "supercompressed_membrane_press",
@@ -2277,10 +2341,12 @@
       "supercompressed_ordnance_filling_station",
       "supercompressed_oxygen_lance",
       "supercompressed_ozone_generator",
+      "supercompressed_pasteuriser",
       "supercompressed_pastry_sheeter",
       "supercompressed_pattern_shop_bench",
       "supercompressed_pharmacy_reactor",
       "supercompressed_phosphating_bath",
+      "supercompressed_pickling_bath",
       "supercompressed_planer",
       "supercompressed_plate_bending_rolls",
       "supercompressed_polymerizer",

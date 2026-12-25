@@ -65,6 +65,19 @@ public final class GeneratedMachineScenes {
         "compressed_crepe_griddle",
         "mochi_mortar",
         "compressed_mochi_mortar",
+        "alloy_annealer",
+        "compressed_alloy_annealer",
+        "pasteuriser",
+        "compressed_pasteuriser",
+        "hygienic_mixer",
+        "compressed_hygienic_mixer",
+        "cip_washer",
+        "compressed_cip_washer",
+        "pickling_bath",
+        "compressed_pickling_bath",
+        "magnetic_separator",
+        "compressed_magnetic_separator",
+        "shot_blaster",
         "soil_grader",
         "compressed_soil_grader",
         "appraisal_bench",
@@ -239,6 +252,17 @@ public final class GeneratedMachineScenes {
         "dewaxing_unit",
         "compressed_dewaxing_unit",
         "crude_assay_lab",
+        "electromagnet_crane",
+        "magnetic_belt_puller",
+        "induction_billet_heater",
+        "forge_hearth",
+        "compressed_forge_hearth",
+        "ember_oven",
+        "heat_recovery_grate",
+        "hot_item_conveyor",
+        "impact_package_catcher",
+        "bulkhead_door",
+        "rail_freight_buffer",
         "braided_coupling",
         "reinforced_coupling",
         "quick_coupling",
@@ -309,6 +333,20 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("crepe_griddle", GeneratedMachineScenes::crepeGriddle, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("mochi_mortar"), id("compressed_mochi_mortar"))
             .addStoryBoard("mochi_mortar", GeneratedMachineScenes::mochiMortar, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("alloy_annealer"), id("compressed_alloy_annealer"))
+            .addStoryBoard("alloy_annealer", GeneratedMachineScenes::alloyAnnealer, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("pasteuriser"), id("compressed_pasteuriser"))
+            .addStoryBoard("pasteuriser", GeneratedMachineScenes::pasteuriser, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("hygienic_mixer"), id("compressed_hygienic_mixer"))
+            .addStoryBoard("hygienic_mixer", GeneratedMachineScenes::hygienicMixer, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("cip_washer"), id("compressed_cip_washer"))
+            .addStoryBoard("cip_washer", GeneratedMachineScenes::cipWasher, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("pickling_bath"), id("compressed_pickling_bath"))
+            .addStoryBoard("pickling_bath", GeneratedMachineScenes::picklingBath, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("magnetic_separator"), id("compressed_magnetic_separator"))
+            .addStoryBoard("magnetic_separator", GeneratedMachineScenes::magneticSeparator, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("shot_blaster"))
+            .addStoryBoard("shot_blaster", GeneratedMachineScenes::shotBlaster, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("soil_grader"), id("compressed_soil_grader"))
             .addStoryBoard("soil_grader", GeneratedMachineScenes::soilGrader, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("appraisal_bench"), id("compressed_appraisal_bench"))
@@ -437,6 +475,22 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("lube_dewaxing", GeneratedMachineScenes::lubeDewaxing, tag);
         helper.forComponents(id("crude_assay_lab"))
             .addStoryBoard("assay_blending", GeneratedMachineScenes::assayBlending, tag);
+        helper.forComponents(id("electromagnet_crane"))
+            .addStoryBoard("alloy_crane", GeneratedMachineScenes::alloyCrane, tag);
+        helper.forComponents(id("magnetic_belt_puller"))
+            .addStoryBoard("alloy_puller", GeneratedMachineScenes::alloyPuller, tag);
+        helper.forComponents(id("induction_billet_heater"))
+            .addStoryBoard("alloy_billet", GeneratedMachineScenes::alloyBillet, tag);
+        helper.forComponents(id("forge_hearth"), id("compressed_forge_hearth"), id("ember_oven"), id("heat_recovery_grate"))
+            .addStoryBoard("alloy_hearth_line", GeneratedMachineScenes::alloyHearthLine, tag);
+        helper.forComponents(id("hot_item_conveyor"))
+            .addStoryBoard("alloy_conveyor", GeneratedMachineScenes::alloyConveyor, tag);
+        helper.forComponents(id("impact_package_catcher"))
+            .addStoryBoard("alloy_catcher", GeneratedMachineScenes::alloyCatcher, tag);
+        helper.forComponents(id("bulkhead_door"))
+            .addStoryBoard("alloy_bulkhead", GeneratedMachineScenes::alloyBulkhead, tag);
+        helper.forComponents(id("rail_freight_buffer"))
+            .addStoryBoard("alloy_buffer", GeneratedMachineScenes::alloyBuffer, tag);
         helper.forComponents(id("braided_coupling"), id("reinforced_coupling"), id("quick_coupling"), id("braided_hose"), id("reinforced_hose"), id("quick_hose"))
             .addStoryBoard("hose_couplings", GeneratedMachineScenes::hoseCouplings, tag);
         helper.forComponents(id("dosing_valve"))
@@ -1949,6 +2003,493 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Mochi Mortar works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(98);
+        scene.markAsFinished();
+    }
+
+    public static void alloyAnnealer(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_annealer", "Annealing alloys");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Alloy Annealer finishes alloy metals into their signature parts.");
+        scene.idle(84);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 4000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:stainless_steel_sheet", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:stainless_steel_sheet", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:polished_stainless_sheet", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:polished_stainless_sheet", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 6 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_alloy_annealer").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(89)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Alloy Annealer works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(99);
+        scene.markAsFinished();
+    }
+
+    public static void pasteuriser(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("pasteuriser", "Pasteurising milk");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Pasteuriser heats milk until it is safe.");
+        scene.idle(70);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:milk", 4000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:milk", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(20);
+
+        BlockPos drainPos = util.grid().at(3, 1, 2);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.WEST);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, drainPos, fluid("createevenmorerecipes:pasteurised_milk", 1000));
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(2, 1, 2))
+            .text("The fluid it makes waits in a tank inside: pipe it out.");
+        scene.idle(74);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 6 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_pasteuriser").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Pasteuriser works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
+        scene.markAsFinished();
+    }
+
+    public static void hygienicMixer(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("hygienic_mixer", "Making cheese");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(62)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Hygienic Mixer makes dairy from Pasteurised Milk.");
+        scene.idle(72);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:pasteurised_milk", 4000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:pasteurised_milk", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:salt", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:salt", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:cheese", 3));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:cheese", 3));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_hygienic_mixer").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(89)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Hygienic Mixer works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(99);
+        scene.markAsFinished();
+    }
+
+    public static void cipWasher(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cip_washer", "Washing in place");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The CIP Washer strips dye and moss with Lye.");
+        scene.idle(70);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:lye", 1000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:lye", 1000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:mossy_cobblestone", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:mossy_cobblestone", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("minecraft:cobblestone", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("minecraft:cobblestone", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 6 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_cip_washer").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(95)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Clean-in-Place Washer works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(105);
+        scene.markAsFinished();
+    }
+
+    public static void picklingBath(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("pickling_bath", "Pickling copper");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Pickling Bath takes the patina off copper with Sulfuric Acid.");
+        scene.idle(82);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:sulfuric_acid", 1000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:sulfuric_acid", 1000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:exposed_copper", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:exposed_copper", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("minecraft:copper_block", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("minecraft:copper_block", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_pickling_bath").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(88)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Pickling Bath works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(98);
+        scene.markAsFinished();
+    }
+
+    public static void magneticSeparator(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("magnetic_separator", "Separating parts");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Magnetic Separator gets some parts back from motors and coils.");
+        scene.idle(82);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:inductor_coil", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:inductor_coil", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:copper_wire", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:copper_wire", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_magnetic_separator").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(92)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Magnetic Separator works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(102);
+        scene.markAsFinished();
+    }
+
+    public static void shotBlaster(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("shot_blaster", "Blasting stone smooth");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Shot Blaster smooths and polishes rock.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:andesite", 8));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:andesite", 8));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("minecraft:polished_andesite", 8));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("minecraft:polished_andesite", 8));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 6 stress units per RPM.");
+        scene.idle(106);
         scene.markAsFinished();
     }
 
@@ -4713,6 +5254,244 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Blended Crude gives 15%% more cuts in a Column or Petroleum Complex.");
         scene.idle(84);
+        scene.markAsFinished();
+    }
+
+    public static void alloyCrane(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_crane", "Lifting steel with the Electromagnet Crane");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 4, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 4, 2)))
+            .text("A shaft from above drives the Electromagnet Crane.");
+        scene.idle(70);
+        scene.world().setKineticSpeed(util.select().position(2, 4, 2), 32);
+        scene.overlay().showText(78)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It lifts magnetic items out of the inventory below into the one it faces.");
+        scene.idle(88);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 4, 2)))
+            .text("A redstone signal pauses it.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void alloyPuller(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_puller", "Pulling steel off a line");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("Two blocks above a belt or depot, the Magnetic Belt Puller lifts off magnetic items.");
+        scene.idle(97);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 3, 2)))
+            .text("They go into the inventory it faces.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void alloyBillet(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_billet", "Heating billets");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(2, 3, 2), 64);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("At 64 RPM or more it smelts magnetic items on the belt or depot below.");
+        scene.idle(86);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("One item at a time, faster with more speed.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void alloyHearthLine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_hearth_line", "Banking heat");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(66)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A Forge Hearth over a burner passes heat up and stores it.");
+        scene.idle(76);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Ember Oven bakes Silal Heat Bricks until they glow.");
+        scene.idle(74);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("The Grate takes heat back from glowing bricks into a Hearth beside it.");
+        scene.idle(86);
+        scene.markAsFinished();
+    }
+
+    public static void alloyConveyor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_conveyor", "Moving hot items");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 1, 2, 3, 1, 2), 64);
+        scene.world().createItemEntity(util.vector().centerOf(1, 4, 2), util.vector().of(0, 0, 0), item("createevenmorerecipes:glowing_silal_heat_brick", 1));
+        scene.idle(20);
+        scene.overlay().showText(69)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The Hot Item Conveyor carries dropped items, fired from below.");
+        scene.idle(79);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("The last piece puts them into the inventory ahead.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void alloyCatcher(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_catcher", "Catching packages");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A Package that lands on the cushion is kept in one of nine slots.");
+        scene.idle(82);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Funnels, arms and hoppers take it out. Falling on it does no harm.");
+        scene.idle(82);
+        scene.markAsFinished();
+    }
+
+    public static void alloyBulkhead(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_bulkhead", "Opening a bulkhead");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("Bulkhead Doors facing the same way act as one.");
+        scene.idle(70);
+        WorkshopSceneKit.set(scene, util.grid().at(1, 1, 2), "open", "true");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "open", "true");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(3, 1, 2), "open", "true");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(1, 2, 2), "open", "true");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 2, 2), "open", "true");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(3, 2, 2), "open", "true");
+        scene.idle(5);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("A redstone signal to any of them opens all of them. Explosions cannot break them.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void alloyBuffer(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alloy_buffer", "Unloading minecarts");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("The Rail Freight Buffer takes stacks from a chest or hopper minecart in front of it.");
+        scene.idle(97);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A redstone signal pauses it.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

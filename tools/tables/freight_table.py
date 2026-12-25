@@ -25,4 +25,8 @@ By hand: a package that carries fluids (the Tank Container), a packager that wor
 """
 
 FREIGHT = [
+    {"id": "armoured_crate", "packager": "armoured_crate_packager", "slots": 54, "colour": (96, 108, 92), "twins": True,
+     "craft": (["SSS", "SPS", "SSS"], {"S": "#createevenmorerecipes:gated/plates/armour_steel", "P": "create:packager"}), "info": "Packs two chests' worth into one blast-proof box."},
+    {"id": "hygienic_crate", "packager": "hygienic_crate_packager", "slots": 27, "colour": (206, 214, 224), "single": True,
+     "craft": (["SSS", "SPS", "SSS"], {"S": "#createevenmorerecipes:gated/plates/stainless_steel", "P": "create:packager"}), "info": "Packs one kind of item, clean, into a stainless box."},
 ]

@@ -22,6 +22,16 @@ public enum TransportTier {
     STAINLESS("stainless_steel", "Stainless Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f),
     // Appended by tools/tables/gen_transport_sets.py from transport_sets_table.py: never edit between the marks.
     // <table>
+    ELECTRICAL_STEEL("electrical_steel", "Electrical Steel", 4f, 64, 6, 32, 5, 1.15f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.LIGHT_BLUE),
+    WEATHERING_STEEL("weathering_steel", "Weathering Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.ORANGE),
+    ARMOUR_STEEL("armour_steel", "Armour Steel", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 40, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.GREEN),
+    WHITE_IRON("white_iron", "White Iron", 4f, 80, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.WHITE),
+    SILAL("silal", "Silal", 4f, 64, 4, 32, 5, 1.75f, 5, 15, 24, 8, 2.5f,
+        MapColor.METAL, 5f, DyeColor.BROWN),
     // </table>
     ;
 
