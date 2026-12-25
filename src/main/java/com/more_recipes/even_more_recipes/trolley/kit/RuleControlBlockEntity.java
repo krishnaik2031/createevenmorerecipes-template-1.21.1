@@ -7,6 +7,11 @@ import com.more_recipes.even_more_recipes.trolley.Trolleys;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import com.more_recipes.even_more_recipes.supply.tracking.PackageLedger;
+import com.more_recipes.even_more_recipes.supply.tracking.Tracking;
+import com.more_recipes.even_more_recipes.trolley.TrolleyItem;
+import com.simibubi.create.content.logistics.box.PackageItem;
+import net.minecraft.world.item.ItemStack;
 
 public class RuleControlBlockEntity extends RailPartBlockEntity {
 
@@ -31,6 +36,13 @@ public class RuleControlBlockEntity extends RailPartBlockEntity {
             return;
         switch (block().does()) {
             case PULSE -> flash();
+            case SCAN -> {
+                for (ItemStack box : TrolleyItem.cargo(item.stack))
+                    if (PackageItem.isPackage(box))
+                        Tracking.record(level, box, "scanned", Tracking.place(level, worldPosition),
+                            PackageLedger.Status.IN_TRANSIT);
+                flash();
+            }
             case HOLD -> {
                 if (!powered()) {
                     hold(item);

@@ -148,6 +148,17 @@ Generator `tools/supply/gen_supply_chat7.py`; the new contracts are lines in `to
 - **Company Ledger**: every player with a filled contract, best reputation first (goggles, chat, Display Source, comparator = leader's level x 3).
 - **Tested** (temporary game test, deleted): order board from payment to payout across a reload; standing restart; crate refused near and taken far; rush expiry; the new contracts load. Not seen in a client: models, tooltips, tag texts in the office screen, Display Link.
 
+## Transport links (chat 8)
+
+Generator `tools/supply/gen_supply_chat8.py` (run after the trolley generators). The dock logic lives in `supply/contracts/ContractBay` (clipboards, intake, vouchers); every delivery block holds one.
+
+- **Intermodal Terminal**: `IntermodalTerminalBlockEntity extends DeliveryDockBlockEntity`, 4 clipboards, takes `freight` contracts (only it does), works on a 3x3 floor of Create Industrial Iron Blocks (checked once a second). Trains fill it through a Portable Storage Interface.
+- **Trolley Delivery Dock**: a `LoadingStationBlockEntity` with its own bay, unload only; item and tanker trolleys give what the contract still wants and leave.
+- **Hatch Feed Station**: an Addressed Station whose address is the hatch it faces; feeds Supply Hatches.
+- **Tracking Checkpoint**: a `trolleys_table` control part with `does: scan` (new; adds a "scanned" event for every package riding past).
+- **Rail freight contracts**: five `freight: true` lines in `contracts_table.py`.
+- **Tested** (temporary game test, deleted): plain dock refuses freight, terminal refuses items until the floor is there, fills and pays; trolley dock takes items and keeps its clipboard across a reload. Not tested: a trolley actually riding into the two stations or past the checkpoint, a train at the terminal, the hatch address match.
+
 ## Shared screens, ledger and tables (travel templates chat 2)
 - **`util/screen/`**: a block entity implements `ScreenHost` (`screenId`, `screenData`, `mayUse`, `press`); `ScreenPackets.open` sends the data, the one `Press` packet comes back with the reach check (12 blocks, `SableCompat`). `client/ControlScreen` gives the frame, a scrolling searchable list of the compounds in "Rows", number columns (scroll; Ctrl 10, Shift 64) and cycle columns (click), the remove x and a footer. A new screen is a subclass plus a line in `client/ClientScreens`.
 - **`util/data/Ledger`**: `Ledger.of(name, codec).get(server)` is a saved string-keyed map (`put`, `remove`, `edit`). Nothing in the mod uses it yet.
