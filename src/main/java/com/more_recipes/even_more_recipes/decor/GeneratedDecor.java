@@ -25,6 +25,42 @@ public final class GeneratedDecor {
     private static final List<DeferredItem<BlockItem>> ITEMS = new ArrayList<>();
 
     static {
+        add("ocean_sand", Block::new, Blocks.SAND);
+        add("shell_bricks", Block::new, Blocks.ANDESITE);
+        add("mother_of_pearl", Block::new, Blocks.ANDESITE);
+        add("shell_bricks_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("shell_bricks_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("shell_bricks_wall", WallBlock::new, Blocks.ANDESITE);
+        add("mother_of_pearl_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("mother_of_pearl_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("mother_of_pearl_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("pearl_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("fish_skeleton_display", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 0, 4, 15, 2, 12},
+            new double[] {3, 2, 7, 4, 6, 9},
+            new double[] {12, 2, 7, 13, 6, 9},
+            new double[] {2, 7, 7, 14, 8, 9},
+            new double[] {1, 5, 7, 4, 10, 9},
+            new double[] {6, 4, 7, 7, 11, 9},
+            new double[] {8, 4, 7, 9, 11, 9},
+            new double[] {10, 4, 7, 11, 11, 9},
+            new double[] {13, 5, 7, 15, 6, 9},
+            new double[] {13, 9, 7, 15, 10, 9});
+        shaped("raptor_skeleton_display", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 0, 3, 15, 2, 13},
+            new double[] {5, 2, 6, 7, 7, 8},
+            new double[] {9, 2, 8, 11, 7, 10},
+            new double[] {4, 7, 6, 12, 9, 10},
+            new double[] {10, 9, 7, 12, 12, 9},
+            new double[] {11, 12, 6, 15, 15, 10},
+            new double[] {1, 8, 7, 4, 9, 9},
+            new double[] {0, 9, 7, 2, 10, 9},
+            new double[] {6, 5, 6, 7, 7, 10},
+            new double[] {8, 5, 6, 9, 7, 10});
         add("depot_floor", Block::new, Blocks.ANDESITE);
         add("depot_floor_slab", SlabBlock::new, Blocks.ANDESITE);
         add("depot_floor_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);

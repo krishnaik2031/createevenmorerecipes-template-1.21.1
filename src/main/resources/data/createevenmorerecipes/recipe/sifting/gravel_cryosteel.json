@@ -52,6 +52,10 @@
       "chance": 0.22
     },
     {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.018
+    },
+    {
       "id": "minecraft:angler_pottery_sherd",
       "chance": 0.007
     },

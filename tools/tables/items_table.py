@@ -28,6 +28,19 @@ ITEMS = [
     ("halite_crystal", ("crystal", (222, 228, 236)), [], {"name": "Halite Crystal", "tip": "Grown in a _Salt Crystallizer_. For decoration."}),
     ("rose_salt_crystal", ("crystal", (232, 146, 138)), [], {"name": "Rose Salt Crystal", "tip": "Grown from Nether Brine in a _Salt Crystallizer_."}),
     ("epsom_salt", ("powder", (236, 236, 230)), [], {"name": "Epsom Salt", "tip": "Crystallized from Deep Brine. For decoration."}),
+    # ---- Sifting Industry chat 9: the sea ----
+    ("scallop_shell", ("plate", (232, 190, 160)), [], {"tip": "Sifted from _Ocean Sand_. Makes _Shell Bricks_."}),
+    ("conch_shell", ("coil", (236, 214, 190)), [], {"tip": "Sifted from _Ocean Sand_. Makes _Mother of Pearl_."}),
+    ("pearl", ("pellets", (236, 232, 240)), [], {"tip": "A lucky find in _Ocean Sand_.",
+     "advancement": ("workshop/pearl", "workshop/sifter", "Pearl of Great Price", "Sift out a Pearl", "goal")}),
+    ("black_pearl", ("pellets", (60, 58, 76)), [], {"tip": "Very rare. Collectors pay well for it."}),
+    # ---- Sifting Industry chat 8: soil and life ----
+    ("earthworm", ("tube", (188, 116, 112)), [], {"tip": "Sifted from dirt, mud and podzol. Lives in a _Worm Bin_ and makes good bait.",
+     "tags": ["createevenmorerecipes:worms", "createevenmorerecipes:fishing_bait/worms"]}),
+    ("grub", ("lump", (224, 208, 160)), [], {"tip": "Sifted from podzol and mycelium. Lives in a _Worm Bin_ and makes good bait.",
+     "tags": ["createevenmorerecipes:worms", "createevenmorerecipes:fishing_bait/worms"]}),
+    ("leaf_mould", ("powder", (112, 84, 52)), ("create:compacting", ["9x #minecraft:leaves"], 2),
+     {"tip": "Rotted leaves. Goes into _graded soils_."}),
     # ---- Oil Expansion chat 10 ----
     ("spent_catalyst", ("powder", (74, 70, 66)), [],
      {"tip": "Coked catalyst fines out of the Catalytic Cracker. Burn them clean in a Catalyst Regenerator."}),

@@ -21,6 +21,13 @@ public final class GeneratedItems {
         add("halite_crystal", new Item.Properties());
         add("rose_salt_crystal", new Item.Properties());
         add("epsom_salt", new Item.Properties());
+        add("scallop_shell", new Item.Properties());
+        add("conch_shell", new Item.Properties());
+        add("pearl", new Item.Properties());
+        add("black_pearl", new Item.Properties());
+        add("earthworm", new Item.Properties());
+        add("grub", new Item.Properties());
+        add("leaf_mould", new Item.Properties());
         add("spent_catalyst", new Item.Properties());
         add("titanium_screen_panel", new Item.Properties());
         add("titanium_eccentric", new Item.Properties());
