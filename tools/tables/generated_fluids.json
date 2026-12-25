@@ -17,5 +17,48 @@
    "createevenmorerecipes.info.fluids.flocculant",
    "item.createevenmorerecipes.flocculant_bucket"
   ]
+ },
+ "heavy_marine_diesel": {
+  "hash": "4b3a6cc4eff8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/heavy_marine_diesel_bucket.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/heavy_marine_diesel_bucket.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table_fluids/heavy_marine_diesel.json"
+  ],
+  "tags": [
+   [
+    "item/fluid_expansion_buckets",
+    "createevenmorerecipes:heavy_marine_diesel_bucket"
+   ],
+   [
+    "createevenmorerecipes:fluid/viscous",
+    "createevenmorerecipes:heavy_marine_diesel"
+   ],
+   [
+    "createevenmorerecipes:fluid/viscous",
+    "createevenmorerecipes:flowing_heavy_marine_diesel"
+   ],
+   [
+    "createevenmorerecipes:fluid/jerrycan_fuels",
+    "createevenmorerecipes:heavy_marine_diesel"
+   ],
+   [
+    "createevenmorerecipes:fluid/jerrycan_fuels",
+    "createevenmorerecipes:flowing_heavy_marine_diesel"
+   ],
+   [
+    "c:fluid/fuels",
+    "createevenmorerecipes:heavy_marine_diesel"
+   ],
+   [
+    "c:fluid/fuels",
+    "createevenmorerecipes:flowing_heavy_marine_diesel"
+   ]
+  ],
+  "lang": [
+   "fluid_type.createevenmorerecipes.heavy_marine_diesel",
+   "createevenmorerecipes.info.fluids.heavy_marine_diesel",
+   "item.createevenmorerecipes.heavy_marine_diesel_bucket"
+  ]
  }
 }

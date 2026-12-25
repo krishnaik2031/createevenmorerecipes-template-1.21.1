@@ -30,4 +30,9 @@ than two ends, a Compressed version (a second entry crafted from the first).
 """
 
 LINKS = [
+    {"id": "trunk_station", "carries": ("fluid", 500), "range": 192, "shown": None, "look": ("steel", (120, 90, 60)),
+     "line": {"id": "trunk_pipe", "covers": 16, "look": ("roll", (70, 66, 60), (160, 110, 60)),
+              "craft": (["PPP"], {"P": "#gated/plates/steel"}, 6)},
+     "craft": (["PPP", "FMF"], {"P": "#gated/plates/steel", "F": "create:fluid_pipe", "M": "thermal_mechanism"}, 2),
+     "info": "A buried trunk line: two stations far apart move fluid without a pipe to be seen. Both ends must be loaded."},
 ]

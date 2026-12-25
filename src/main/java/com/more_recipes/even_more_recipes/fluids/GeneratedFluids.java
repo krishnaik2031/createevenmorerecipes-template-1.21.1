@@ -4,6 +4,7 @@ package com.more_recipes.even_more_recipes.fluids;
 public final class GeneratedFluids {
 
     public static final ExpansionFluid FLOCCULANT = ExpansionFluids.def("flocculant:WATERY:C9C08A");
+    public static final ExpansionFluid HEAVY_MARINE_DIESEL = ExpansionFluids.def("heavy_marine_diesel:OILY:1E2A18:F,V3");
 
     private GeneratedFluids() {}
 

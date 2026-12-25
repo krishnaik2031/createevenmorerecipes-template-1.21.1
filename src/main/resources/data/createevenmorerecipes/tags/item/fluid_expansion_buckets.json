@@ -315,6 +315,7 @@
     "createevenmorerecipes:thermal_oil_bucket",
     "createevenmorerecipes:hot_thermal_oil_bucket",
     "createevenmorerecipes:scalding_thermal_oil_bucket",
+    "createevenmorerecipes:heavy_marine_diesel_bucket",
     "createevenmorerecipes:flocculant_bucket"
   ]
 }
