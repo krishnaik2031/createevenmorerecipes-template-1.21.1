@@ -22,6 +22,8 @@ Optional:
   mechanism         default "thermal_mechanism"
   map               MapColor constant (default METAL)
   advancement       (path, parent, title, description[, frame]), done on holding the plain machine
+  rows              True: also a Parallel, Routed (per-lane package routes) and Compressed Parallel version, three lanes
+                    each, with their art, crafting and JEI (RowKit). Needs a `metal`; no advancements or Ponder for them
   ponder            keys to override in its Ponder scene (format: ponder_table.py), or False for none
 
 Example:
