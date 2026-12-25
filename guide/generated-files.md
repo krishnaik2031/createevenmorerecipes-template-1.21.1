@@ -284,3 +284,5 @@ Every file listed here is written by a script: never hand-edit it. Edit the scri
 - Trolley Automation chat 7: `python3 tools/trolley/gen_trolley_a7.py` (Pillow; imports the chat1, x1, a2 and a5 trolley generators): textures, models, blockstates, loot tables, recipes of the Vault Docks, Fluid Dock, Floor Grabber, Freight and Hopper Trolleys and advancement `trolley_bulk`.
 - Trolley Automation chat 8: `python3 tools/trolley/gen_trolley_a8.py` (Pillow; imports the chat1, chat2, x1, a2, a5 and a7 trolley generators): textures, models, blockstates, loot, the `crafting/trolley` recipes of the Tractor Trolley, Coupler, Decoupling Yard, Train Station, Train Signal and Train Board, and the `trolley_trains` advancement.
 - Sifting Industry screening: `python3 tools/sifting/gen_screening.py` writes the `deck_sifter` / `mesh_changer` models, blockstates, loot, crafting recipes, tags, advancements and lang.
+
+- `tools/industry5/gen_industry5.py`: Line Shaft, Drop Pulley, Warning Beacons (models, blockstates, loot, recipes, lang, advancement) and the riveted textures used by `gen_decor.py`; run it before `gen_decor.py`.
