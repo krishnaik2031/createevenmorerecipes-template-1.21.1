@@ -1870,6 +1870,81 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/extractor_duct.json"
     ]
   },
+  "checkered_diner_tile": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/checkered_diner_tile.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/checkered_diner_tile.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/checkered_diner_tile.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/checkered_diner_tile.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/checkered_diner_tile.json"
+    ]
+  },
+  "checkered_diner_tile_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/checkered_diner_tile_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/checkered_diner_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/checkered_diner_tile_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/checkered_diner_tile_slab.json"
+    ]
+  },
+  "checkered_diner_tile_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/checkered_diner_tile_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/checkered_diner_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/checkered_diner_tile_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/checkered_diner_tile_stairs.json"
+    ]
+  },
+  "checkered_diner_tile_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/checkered_diner_tile_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/checkered_diner_tile_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/checkered_diner_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/checkered_diner_tile_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/checkered_diner_tile_wall.json"
+    ]
+  },
+  "chrome_diner_counter": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/chrome_diner_counter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/chrome_diner_counter.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/chrome_diner_counter.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chrome_diner_counter.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/chrome_diner_counter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/chrome_diner_counter.json"
+    ]
+  },
+  "noodle_bar_lantern": {
+    "shape": "wall_lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/noodle_bar_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/noodle_bar_lantern.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/noodle_bar_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/noodle_bar_lantern.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/noodle_bar_lantern.json"
+    ]
+  },
   "riveted_steel_plate": {
     "shape": "cube",
     "tool": "pickaxe",

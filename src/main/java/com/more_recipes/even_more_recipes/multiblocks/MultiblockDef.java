@@ -179,6 +179,9 @@ public enum MultiblockDef {
     BOILER_SHOP("boiler_shop", "Boiler Shop", GrandTier.STEEL,
         5, 4, 5, "boiler_shop_casing", 40, 160, 24, false, true, false, false,
         "Rolls and rivets boiler work in bulk, and builds Steel Fluid Tanks with one Thermal Mechanism for seven."),
+    RESTAURANT_KITCHEN("restaurant_kitchen", "Restaurant Kitchen", GrandTier.CAST_IRON,
+        5, 4, 5, "restaurant_kitchen_casing", 40, 200, 16, true, true, false, false,
+        "Cooks dishes from the kitchen stations in bulk, at the same ratios."),
     // </table>
     ;
 

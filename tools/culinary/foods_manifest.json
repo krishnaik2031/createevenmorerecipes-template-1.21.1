@@ -1025,5 +1025,397 @@
     "lang": [
       "item.createevenmorerecipes.coq_au_vin"
     ]
+  },
+  "udon_noodles": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/udon_noodles.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/udon_noodles.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/noodle_pressing/culinary/udon_noodles.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.udon_noodles",
+      "item.createevenmorerecipes.udon_noodles.tooltip.summary"
+    ]
+  },
+  "lasagna": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/lasagna.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/lasagna.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.lasagna"
+    ]
+  },
+  "potato_gratin": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/potato_gratin.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/potato_gratin.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.potato_gratin"
+    ]
+  },
+  "mac_and_cheese": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/mac_and_cheese.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mac_and_cheese.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.mac_and_cheese"
+    ]
+  },
+  "french_onion_soup": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/french_onion_soup.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/french_onion_soup.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.french_onion_soup"
+    ]
+  },
+  "tuna_melt": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/tuna_melt.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tuna_melt.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.tuna_melt"
+    ]
+  },
+  "patty_melt": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/patty_melt.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/patty_melt.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.patty_melt"
+    ]
+  },
+  "tonkotsu_ramen": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/tonkotsu_ramen.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tonkotsu_ramen.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.tonkotsu_ramen"
+    ]
+  },
+  "miso_ramen": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/miso_ramen.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/miso_ramen.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.miso_ramen"
+    ]
+  },
+  "beef_pho": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/beef_pho.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/beef_pho.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.beef_pho"
+    ]
+  },
+  "chicken_pho": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chicken_pho.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chicken_pho.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chicken_pho"
+    ]
+  },
+  "kitsune_udon": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/kitsune_udon.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/kitsune_udon.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.kitsune_udon"
+    ]
+  },
+  "beef_udon": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/beef_udon.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/beef_udon.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.beef_udon"
+    ]
+  },
+  "laksa": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/laksa.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/laksa.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.laksa"
+    ]
+  },
+  "sous_vide_steak": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/sous_vide_steak.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sous_vide_steak.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.sous_vide_steak"
+    ]
+  },
+  "chicken_confit": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/chicken_confit.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/chicken_confit.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.chicken_confit"
+    ]
+  },
+  "onsen_egg": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/onsen_egg.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/onsen_egg.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.onsen_egg"
+    ]
+  },
+  "sous_vide_salmon": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/sous_vide_salmon.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sous_vide_salmon.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.sous_vide_salmon"
+    ]
+  },
+  "pork_tenderloin": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/pork_tenderloin.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pork_tenderloin.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.pork_tenderloin"
+    ]
+  },
+  "rack_of_lamb": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/rack_of_lamb.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rack_of_lamb.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.rack_of_lamb"
+    ]
+  },
+  "roast_slice": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/roast_slice.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/roast_slice.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/whole_roast.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/whole_roast/servings1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/whole_roast/servings2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/whole_roast/servings3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/whole_roast/servings4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/whole_roast/servings5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/whole_roast/servings6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/whole_roast_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/whole_roast_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/whole_roast_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/whole_roast.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/whole_roast.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/whole_roast.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.whole_roast",
+      "block.createevenmorerecipes.whole_roast.tooltip.summary",
+      "createevenmorerecipes.info.item.whole_roast",
+      "item.createevenmorerecipes.roast_slice"
+    ]
+  },
+  "taco_portion": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/taco_portion.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/taco_portion.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/taco_platter.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/taco_platter/servings1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/taco_platter/servings2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/taco_platter/servings3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/taco_platter/servings4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/taco_platter/servings5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/taco_platter/servings6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/taco_platter_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/taco_platter_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/taco_platter_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/taco_platter.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/taco_platter.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/taco_platter.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.taco_platter",
+      "block.createevenmorerecipes.taco_platter.tooltip.summary",
+      "createevenmorerecipes.info.item.taco_platter",
+      "item.createevenmorerecipes.taco_portion"
+    ]
+  },
+  "charcuterie_portion": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/charcuterie_portion.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/charcuterie_portion.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/charcuterie_board.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/charcuterie_board/servings1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/charcuterie_board/servings2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/charcuterie_board/servings3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/charcuterie_board/servings4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/charcuterie_board/servings5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/charcuterie_board/servings6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/charcuterie_board_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/charcuterie_board_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/charcuterie_board_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/charcuterie_board.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/charcuterie_board.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/charcuterie_board.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.charcuterie_board",
+      "block.createevenmorerecipes.charcuterie_board.tooltip.summary",
+      "createevenmorerecipes.info.item.charcuterie_board",
+      "item.createevenmorerecipes.charcuterie_portion"
+    ]
+  },
+  "lasagna_portion": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/lasagna_portion.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/lasagna_portion.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/lasagna_tray.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/lasagna_tray/servings1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/lasagna_tray/servings2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/lasagna_tray/servings3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/lasagna_tray/servings4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/lasagna_tray/servings5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/lasagna_tray/servings6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/lasagna_tray_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/lasagna_tray_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/lasagna_tray_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/lasagna_tray.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/lasagna_tray.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/lasagna_tray.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.lasagna_tray",
+      "block.createevenmorerecipes.lasagna_tray.tooltip.summary",
+      "createevenmorerecipes.info.item.lasagna_tray",
+      "item.createevenmorerecipes.lasagna_portion"
+    ]
+  },
+  "seafood_portion": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/seafood_portion.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/seafood_portion.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/seafood_tower.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/seafood_tower/servings1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/seafood_tower/servings2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/seafood_tower/servings3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/seafood_tower/servings4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/seafood_tower/servings5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/seafood_tower/servings6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/seafood_tower_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/seafood_tower_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/seafood_tower_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/seafood_tower.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/seafood_tower.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/seafood_tower.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.seafood_tower",
+      "block.createevenmorerecipes.seafood_tower.tooltip.summary",
+      "createevenmorerecipes.info.item.seafood_tower",
+      "item.createevenmorerecipes.seafood_portion"
+    ]
+  },
+  "barbecue_portion": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/barbecue_portion.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/barbecue_portion.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/barbecue_spread.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/barbecue_spread/servings1.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/barbecue_spread/servings2.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/barbecue_spread/servings3.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/barbecue_spread/servings4.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/barbecue_spread/servings5.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/barbecue_spread/servings6.json",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/barbecue_spread_top.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/barbecue_spread_side.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/culinary/barbecue_spread_inside.png",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/barbecue_spread.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/barbecue_spread.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/barbecue_spread.json"
+    ],
+    "lang": [
+      "block.createevenmorerecipes.barbecue_spread",
+      "block.createevenmorerecipes.barbecue_spread.tooltip.summary",
+      "createevenmorerecipes.info.item.barbecue_spread",
+      "item.createevenmorerecipes.barbecue_portion"
+    ]
+  },
+  "mixed_grill_platter": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/mixed_grill_platter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mixed_grill_platter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/mixed_grill_platter.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.mixed_grill_platter"
+    ]
+  },
+  "mezze_platter": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/mezze_platter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mezze_platter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/mezze_platter.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.mezze_platter"
+    ]
+  },
+  "tex_mex_platter": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/tex_mex_platter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tex_mex_platter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/tex_mex_platter.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.tex_mex_platter"
+    ]
+  },
+  "fry_platter": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/fry_platter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/fry_platter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/fry_platter.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.fry_platter"
+    ]
+  },
+  "bistro_platter": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/bistro_platter.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/bistro_platter.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/bistro_platter.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.bistro_platter"
+    ]
+  },
+  "surf_and_turf": {
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/item/culinary/surf_and_turf.png",
+      "src/main/resources/assets/createevenmorerecipes/models/item/surf_and_turf.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/dish_plating/culinary/surf_and_turf.json"
+    ],
+    "lang": [
+      "item.createevenmorerecipes.surf_and_turf"
+    ]
   }
 }

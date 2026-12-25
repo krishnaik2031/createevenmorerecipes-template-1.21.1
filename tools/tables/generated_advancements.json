@@ -152,5 +152,27 @@
    "advancements.createevenmorerecipes.culinary3.world_tour.title",
    "advancements.createevenmorerecipes.culinary3.world_tour.description"
   ]
+ },
+ "culinary3_full_house": {
+  "hash": "99f9dba46894",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/full_house.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.full_house.title",
+   "advancements.createevenmorerecipes.culinary3.full_house.description"
+  ]
+ },
+ "culinary3_grand_feast": {
+  "hash": "40605e41b86b",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/culinary3/grand_feast.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.culinary3.grand_feast.title",
+   "advancements.createevenmorerecipes.culinary3.grand_feast.description"
+  ]
  }
 }
