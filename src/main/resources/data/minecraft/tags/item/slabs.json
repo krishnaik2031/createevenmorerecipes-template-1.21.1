@@ -194,6 +194,9 @@
     "createevenmorerecipes:dark_steel_plating_slab",
     "createevenmorerecipes:tatami_mat_slab",
     "createevenmorerecipes:canopy_roof_slab",
+    "createevenmorerecipes:halite_block_slab",
+    "createevenmorerecipes:rose_salt_block_slab",
+    "createevenmorerecipes:epsom_salt_block_slab",
     "createevenmorerecipes:depot_floor_slab",
     "createevenmorerecipes:hazard_paving_slab"
   ]

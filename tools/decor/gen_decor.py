@@ -56,6 +56,12 @@ BLOCKS = [
      {"craft": (["VVV", "VSV", "PPP"], {"V": "createevenmorerecipes:freight_voucher", "S": "minecraft:gold_block", "P": "minecraft:polished_blackstone"})}),
     ("company_plaque", "plinth", None, "minecraft:block/gold_block@#d8b060|minecraft:block/polished_andesite", "Company Plaque",
      {"craft": (["V", "P"], {"V": "createevenmorerecipes:freight_voucher", "P": "minecraft:polished_andesite"})}),
+    # Fluid Expansion V: crystals
+    ("halite_block", "set", None, "minecraft:block/quartz_block_side@#e6f0fc", "Halite Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:halite_crystal"})}),
+    ("rose_salt_block", "set", None, "minecraft:block/quartz_block_side@#e8948c", "Rose Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:rose_salt_crystal"})}),
+    ("epsom_salt_block", "set", None, "minecraft:block/calcite", "Epsom Salt Block", {"craft": (["CC", "CC"], {"C": "createevenmorerecipes:epsom_salt"})}),
+    ("halite_lamp", "lamp", None, "minecraft:block/quartz_block_side@#f4f8ff|minecraft:block/iron_block@#8a9099", "Halite Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:halite_crystal", "T": "minecraft:torch"}), "light": 15}),
+    ("rose_salt_lamp", "lamp", None, "minecraft:block/quartz_block_side@#ffb0a0|minecraft:block/iron_block@#8a9099", "Rose Salt Lamp", {"craft": (["C", "T"], {"C": "createevenmorerecipes:rose_salt_crystal", "T": "minecraft:torch"}), "light": 14}),
     ("mixed_spoil", "cube", None, "minecraft:block/coarse_dirt@#8a7c66", "Mixed Spoil",
      {"craft": (["DG", "SC"], {"D": "minecraft:dirt", "G": "minecraft:gravel", "S": "minecraft:sand", "C": "minecraft:clay_ball"}, 4),
       "tool": "shovel", "like": "GRAVEL"}),

@@ -796,6 +796,16 @@
         ]
       }
     },
+    "supercompressed_flocculator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_flocculator"
+          }
+        ]
+      }
+    },
     "supercompressed_flotation_cell": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1076,6 +1086,16 @@
         ]
       }
     },
+    "supercompressed_ion_exchange_column": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ion_exchange_column"
+          }
+        ]
+      }
+    },
     "supercompressed_irrigation_pump": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1212,6 +1232,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_mechanical_loom"
+          }
+        ]
+      }
+    },
+    "supercompressed_membrane_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_membrane_press"
           }
         ]
       }
@@ -1552,6 +1582,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_rotary_screen"
+          }
+        ]
+      }
+    },
+    "supercompressed_salt_crystallizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_salt_crystallizer"
           }
         ]
       }
@@ -2137,6 +2177,7 @@
       "supercompressed_fermentation_vat",
       "supercompressed_fertilizer_spreader",
       "supercompressed_fletchers_bench",
+      "supercompressed_flocculator",
       "supercompressed_flotation_cell",
       "supercompressed_flour_bolter",
       "supercompressed_fluid_catalytic_cracker",
@@ -2165,6 +2206,7 @@
       "supercompressed_ice_cream_churn",
       "supercompressed_ice_shaver",
       "supercompressed_injection_molder",
+      "supercompressed_ion_exchange_column",
       "supercompressed_irrigation_pump",
       "supercompressed_irrigation_sprinkler",
       "supercompressed_item_drain",
@@ -2179,6 +2221,7 @@
       "supercompressed_log_splitter",
       "supercompressed_mechanical_fisher",
       "supercompressed_mechanical_loom",
+      "supercompressed_membrane_press",
       "supercompressed_mercury_still",
       "supercompressed_milker",
       "supercompressed_millstone",
@@ -2213,6 +2256,7 @@
       "supercompressed_rock_candy_crystallizer",
       "supercompressed_rope_walk",
       "supercompressed_rotary_screen",
+      "supercompressed_salt_crystallizer",
       "supercompressed_sand_reclaimer",
       "supercompressed_sandwich_station",
       "supercompressed_sap_boiler",

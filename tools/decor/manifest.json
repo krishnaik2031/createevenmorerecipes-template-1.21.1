@@ -190,6 +190,187 @@
       "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/company_plaque.json"
     ]
   },
+  "halite_block": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/halite_block.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/halite_block.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/halite_block.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/halite_block.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/halite_block.json"
+    ]
+  },
+  "halite_block_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/halite_block_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/halite_block_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/halite_block_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/halite_block_slab.json"
+    ]
+  },
+  "halite_block_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/halite_block_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/halite_block_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/halite_block_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/halite_block_stairs.json"
+    ]
+  },
+  "halite_block_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_block_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/halite_block_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/halite_block_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/halite_block_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/halite_block_wall.json"
+    ]
+  },
+  "rose_salt_block": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/rose_salt_block.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rose_salt_block.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rose_salt_block.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rose_salt_block.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/rose_salt_block.json"
+    ]
+  },
+  "rose_salt_block_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rose_salt_block_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rose_salt_block_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rose_salt_block_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/rose_salt_block_slab.json"
+    ]
+  },
+  "rose_salt_block_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rose_salt_block_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rose_salt_block_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rose_salt_block_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/rose_salt_block_stairs.json"
+    ]
+  },
+  "rose_salt_block_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_block_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rose_salt_block_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rose_salt_block_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rose_salt_block_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/rose_salt_block_wall.json"
+    ]
+  },
+  "epsom_salt_block": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/epsom_salt_block.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/epsom_salt_block.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/epsom_salt_block.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/epsom_salt_block.json"
+    ]
+  },
+  "epsom_salt_block_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/epsom_salt_block_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/epsom_salt_block_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/epsom_salt_block_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/epsom_salt_block_slab.json"
+    ]
+  },
+  "epsom_salt_block_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/epsom_salt_block_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/epsom_salt_block_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/epsom_salt_block_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/epsom_salt_block_stairs.json"
+    ]
+  },
+  "epsom_salt_block_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/epsom_salt_block_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/epsom_salt_block_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/epsom_salt_block_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/epsom_salt_block_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/epsom_salt_block_wall.json"
+    ]
+  },
+  "halite_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/halite_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/halite_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/halite_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/halite_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/halite_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/halite_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/halite_lamp.json"
+    ]
+  },
+  "rose_salt_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/rose_salt_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/rose_salt_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/rose_salt_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/rose_salt_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/rose_salt_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/rose_salt_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/rose_salt_lamp.json"
+    ]
+  },
   "mixed_spoil": {
     "shape": "cube",
     "tool": "shovel",

@@ -35,6 +35,12 @@ Every entry gets a Ponder scene (ponder_power.py: the watched block, the reading
 """
 
 SENSORS = [
+    {"id": "low_tank_alarm", "reads": "fluid", "gives": ("window", 0, 3), "look": ("bronze", (200, 90, 60)),
+     "craft": (["P", "C", "P"], {"P": "#gated/plates/bronze", "C": "minecraft:comparator"}),
+     "info": "Signals when a tank is nearly empty, to start a pump."},
+    {"id": "full_tank_alarm", "reads": "fluid", "gives": ("switch", 13), "look": ("bronze", (70, 140, 190)),
+     "craft": (["P", "R", "P"], {"P": "#gated/plates/bronze", "R": "minecraft:redstone_torch"}),
+     "info": "Signals before a tank runs over, to shut a valve."},
     {"id": "yield_monitor", "reads": "yield", "gives": "analog", "look": ("bronze", (120, 170, 90)),
      "craft": (["P", "C", "T"], {"P": "#gated/plates/bronze", "C": "minecraft:comparator", "T": "thermal_mechanism"}),
      "info": "Watches what a Sifter finds, for farms that switch off when the gravel runs poor."},
