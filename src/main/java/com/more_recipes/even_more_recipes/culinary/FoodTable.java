@@ -52,6 +52,22 @@ public final class FoodTable {
     public static final DeferredItem<Item> FRIED_ICE_CREAM = FOODS.dish("fried_ice_cream", 8, 0.6f);
     public static final DeferredItem<Item> CHOCOLATE_CHURRO = FOODS.dish("chocolate_churro", 7, 0.6f);
     public static final DeferredItem<Item> CARAMEL_CHURRO = FOODS.dish("caramel_churro", 7, 0.6f);
+    public static final DeferredItem<Item> TAPIOCA_STARCH = FOODS.ingredient("tapioca_starch");
+    public static final DeferredItem<Item> TAPIOCA_PEARLS = FOODS.ingredient("tapioca_pearls");
+    public static final DeferredItem<Item> BERRY_POPPING_PEARLS = FOODS.ingredient("berry_popping_pearls");
+    public static final DeferredItem<Item> MELON_POPPING_PEARLS = FOODS.ingredient("melon_popping_pearls");
+    public static final DeferredItem<Item> HONEY_POPPING_PEARLS = FOODS.ingredient("honey_popping_pearls");
+    public static final DeferredItem<Item> TEA_CUP = FOODS.ingredient("tea_cup");
+    public static final DeferredItem<Item> CUP_LID = FOODS.ingredient("cup_lid");
+    public static final DeferredItem<Item> TARO_PASTE = FOODS.ingredient("taro_paste");
+    public static final DeferredItem<Item> TARO_BALLS = FOODS.dish("taro_balls", 5, 0.5f);
+    public static final DeferredItem<Item> TAPIOCA_PUDDING = FOODS.dish("tapioca_pudding", 6, 0.5f);
+    public static final DeferredItem<Item> MATCHA_MOUSSE = FOODS.dish("matcha_mousse", 6, 0.5f);
+    public static final DeferredItem<Item> MATCHA_MACARON = FOODS.dish("matcha_macaron", 4, 0.4f);
+    public static final DeferredItem<Item> MATCHA_WAFFLE = FOODS.dish("matcha_waffle", 6, 0.5f);
+    public static final DeferredItem<Item> MATCHA_CREPE = FOODS.dish("matcha_crepe", 7, 0.6f);
+    public static final DeferredItem<Item> MATCHA_TIRAMISU = FOODS.dish("matcha_tiramisu", 8, 0.7f);
+    public static final DeferredItem<Item> TARO_DAIFUKU = FOODS.dish("taro_daifuku", 6, 0.6f);
 
     private FoodTable() {}
 

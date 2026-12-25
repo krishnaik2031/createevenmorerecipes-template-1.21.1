@@ -242,6 +242,15 @@
     },
     "createevenmorerecipes:cardamom": {
       "chance": 0.5
+    },
+    "createevenmorerecipes:cassava_cuttings": {
+      "chance": 0.3
+    },
+    "createevenmorerecipes:cassava": {
+      "chance": 0.5
+    },
+    "createevenmorerecipes:taro": {
+      "chance": 0.5
     }
   }
 }

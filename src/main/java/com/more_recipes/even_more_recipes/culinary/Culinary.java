@@ -50,6 +50,7 @@ public final class Culinary {
         Candy.init();
         Custard.init();
         WorldSweets.init();
+        com.more_recipes.even_more_recipes.culinary.boba.Boba.init();
         Drinks.init();
         Bakery.init();
         CulinaryTwins.init();
@@ -117,6 +118,7 @@ public final class Culinary {
         items.addAll(Candy.tabItems());
         items.addAll(Custard.tabItems());
         items.addAll(WorldSweets.tabItems());
+        items.addAll(com.more_recipes.even_more_recipes.culinary.boba.Boba.tabItems());
         items.addAll(Drinks.tabItems());
         items.addAll(Bakery.tabItems());
         items.addAll(CulinaryTwins.tabItems());

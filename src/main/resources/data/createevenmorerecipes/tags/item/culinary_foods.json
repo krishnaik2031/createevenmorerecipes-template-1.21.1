@@ -383,6 +383,14 @@
     "createevenmorerecipes:funnel_cake",
     "createevenmorerecipes:fried_ice_cream",
     "createevenmorerecipes:chocolate_churro",
-    "createevenmorerecipes:caramel_churro"
+    "createevenmorerecipes:caramel_churro",
+    "createevenmorerecipes:taro_balls",
+    "createevenmorerecipes:tapioca_pudding",
+    "createevenmorerecipes:matcha_mousse",
+    "createevenmorerecipes:matcha_macaron",
+    "createevenmorerecipes:matcha_waffle",
+    "createevenmorerecipes:matcha_crepe",
+    "createevenmorerecipes:matcha_tiramisu",
+    "createevenmorerecipes:taro_daifuku"
   ]
 }
