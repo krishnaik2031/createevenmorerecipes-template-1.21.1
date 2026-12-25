@@ -34,6 +34,13 @@ Example:
 """
 
 MACHINES = [
+    # ---- Sifting Industry chat 7: treasure ----
+    {"id": "appraisal_bench", "type": ("appraising", "Appraising"), "layout": "items(1, 4).withInputTank(4000)", "stress": 4, "look": ("bed", (150, 100, 60)), "metal": "bronze",
+     "craft": ("create:goggles", "create:andesite_casing"),
+     "recipes": [("clean_relic", ["crusted_relic", ("minecraft:water", 100)], ["40% old_coin", "20% clay_idol", "10% silver_coin", "20% map_corner"], {"time": 200})],
+     "info": "Brushes the crust off old finds to see what they are. Needs water.",
+     "ponder": {"item": "4x createevenmorerecipes:crusted_relic"},
+     "advancement": ("workshop/appraisal_bench", "workshop/sifter", "Worth a Look", "Build an Appraisal Bench")},
     # ---- Sifting Industry chat 5: screening ----
     {"id": "rotary_screen", "type": ("screening", "Screening"), "layout": "items(1, 4)", "stress": 8, "look": ("drum", (168, 122, 62)), "metal": "bronze",
      "craft": ("minecraft:iron_bars", "create:encased_fan"),

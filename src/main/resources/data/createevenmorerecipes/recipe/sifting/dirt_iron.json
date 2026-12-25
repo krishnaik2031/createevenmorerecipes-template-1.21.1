@@ -72,6 +72,10 @@
     {
       "id": "minecraft:string",
       "chance": 0.06
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.006
     }
   ],
   "processing_time": 48

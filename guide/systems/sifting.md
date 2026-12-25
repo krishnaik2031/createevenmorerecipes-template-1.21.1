@@ -1,7 +1,7 @@
 # Sifting Industry update
 
 <!-- tldr -->
-**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm; chat 4, gravel supply; chat 5, screening machines; chat 6, big screening.
+**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm; chat 4, gravel supply; chat 5, screening machines; chat 6, big screening; chat 7, treasure.
 - **Ladder** (`MESHES` in `tools/workshop/gen_sifter_recipes.py`): string, netting, iron, bronze, cast_iron, steel, titanium, blazesteel, cryosteel.
 - **Side-grades** (`SPECIALTY`, same file): coarse, fine, magnetic, silk. Not rungs: each reads one ladder column and keeps part of it.
 - **Rules**: nuggets only, at most 4 per item (veridium gravel, washed, on Cryosteel is exactly 4.0); lava hot wash only on `LAVA_MESHES`.
@@ -80,3 +80,11 @@ Holder `workshop/screening/Screening` (client `ScreeningClient`), generator `too
 - **Parts**: `titanium_screen_panel` (casing), `titanium_eccentric` (items table).
 - **Twins**: `compressed_deck_sifter` (`gen_screening.py`), `supercompressed_deck_sifter` (`gen_supercompressed.py` AUTO). Rotary Screen twins come from `machines_table.py`.
 - **Vibration Motor** (`vibration_motor`, upgrades table, motor slot): x1.5 speed and stress; Sifters, Deck Sifters, Rotary Screen, Shaker Table.
+
+## Treasure (chat 7)
+
+- **Finds** (`treasure_table.py`): fossils (ammonite, trilobite, fern, raptor bone), relics (clay idol, rune tablet), coins (old, silver, crown; no recipe takes a coin to metal), `crusted_relic`, `map_corner`. The gravel group is at the 24-result limit: add no more `("sift", "gravel", ...)` finds.
+- **Appraisal Bench** (`appraisal_bench`, `appraising`, machines table): crusted relic + water.
+- **Museum Case / Plinth** (storage table) take `#createevenmorerecipes:museum_pieces`. **Skeleton displays** are decor boxes (`gen_decor.py`).
+- **Collectors**: five Freight Office contracts (contracts table) that pay vouchers.
+- **Treasure Map** (`workshop/screening/TreasureMapItem`, 4 map corners): marks a spot 80-240 blocks off, points to it, pays `loot_table/treasure/map_cache` within 4 blocks (no metal, nothing gated). Tag, art, loot, lang: `tools/sifting/gen_treasure_extras.py` (run it before `gen_storage.py` on a clean tree).

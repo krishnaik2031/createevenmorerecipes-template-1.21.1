@@ -9,6 +9,8 @@ public final class GeneratedStorage {
 
     /** Registers everything; called once by {@link StorageKit#init}. */
     static void init() {
+        StorageKit.storage("museum_case", new StorageSpec(4, 1, false, "#createevenmorerecipes:museum_pieces", StorageSpec.Look.CASE, 2, 2), MapColor.METAL);
+        StorageKit.storage("museum_plinth", new StorageSpec(1, 1, false, "#createevenmorerecipes:museum_pieces", StorageSpec.Look.PLINTH, 1, 1), MapColor.METAL);
         StorageKit.storage("offcut_bin", new StorageSpec(18, 64, false, "#createevenmorerecipes:scrap", StorageSpec.Look.SHELF, 4, 3), MapColor.METAL);
         StorageKit.storage("parts_bin", new StorageSpec(36, 64, true, null, StorageSpec.Look.CRATE, 3, 3), MapColor.METAL);
         StorageKit.storage("sheet_locker", new StorageSpec(27, 64, true, null, StorageSpec.Look.CASE, 2, 2), MapColor.METAL);

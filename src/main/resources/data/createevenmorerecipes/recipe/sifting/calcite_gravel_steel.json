@@ -14,6 +14,10 @@
       "chance": 0.22
     },
     {
+      "id": "createevenmorerecipes:silver_coin",
+      "chance": 0.003
+    },
+    {
       "id": "create:zinc_nugget",
       "chance": 0.16
     },

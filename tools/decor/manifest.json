@@ -1,4 +1,30 @@
 {
+  "fish_skeleton_display": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/fish_skeleton_display.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/fish_skeleton_display_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/fish_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/fish_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/fish_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/fish_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/fish_skeleton_display.json"
+    ]
+  },
+  "raptor_skeleton_display": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/raptor_skeleton_display.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/raptor_skeleton_display_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/raptor_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/raptor_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/raptor_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/raptor_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/raptor_skeleton_display.json"
+    ]
+  },
   "mixed_spoil": {
     "shape": "cube",
     "tool": "shovel",

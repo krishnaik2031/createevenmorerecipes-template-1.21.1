@@ -28,6 +28,10 @@
     {
       "id": "minecraft:short_grass",
       "chance": 0.1
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.003
     }
   ],
   "processing_time": 70

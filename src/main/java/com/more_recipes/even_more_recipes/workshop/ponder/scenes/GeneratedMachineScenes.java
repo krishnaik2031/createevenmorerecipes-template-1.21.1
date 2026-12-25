@@ -31,6 +31,8 @@ public final class GeneratedMachineScenes {
         "compressed_bell_casting_pit",
         "centrifugal_caster",
         "compressed_centrifugal_caster",
+        "appraisal_bench",
+        "compressed_appraisal_bench",
         "rotary_screen",
         "compressed_rotary_screen",
         "shaker_table",
@@ -123,6 +125,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("bell_casting_pit", GeneratedMachineScenes::bellCastingPit, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("centrifugal_caster"), id("compressed_centrifugal_caster"))
             .addStoryBoard("centrifugal_caster", GeneratedMachineScenes::centrifugalCaster, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("appraisal_bench"), id("compressed_appraisal_bench"))
+            .addStoryBoard("appraisal_bench", GeneratedMachineScenes::appraisalBench, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("rotary_screen"), id("compressed_rotary_screen"))
             .addStoryBoard("rotary_screen", GeneratedMachineScenes::rotaryScreen, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("shaker_table"), id("compressed_shaker_table"))
@@ -435,6 +439,82 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Centrifugal Caster works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(102);
+        scene.markAsFinished();
+    }
+
+    public static void appraisalBench(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("appraisal_bench", "Appraising with the Appraisal Bench");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(119)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Appraisal Bench: Brushes the crust off old finds to see what they are. Needs water. It is powered by a shaft from below.");
+        scene.idle(129);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 100));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 100));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:crusted_relic", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:crusted_relic", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:old_coin", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:old_coin", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_appraisal_bench").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Appraisal Bench works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(100);
         scene.markAsFinished();
     }
 

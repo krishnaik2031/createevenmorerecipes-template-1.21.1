@@ -18,6 +18,11 @@ The contracts and offers that shipped with Supply Chain are written by tools/sup
 """
 
 CONTRACTS = [
+    {"id": "coin_collector", "title": "Coin Collector", "level": 1, "items": ["8x old_coin"], "vouchers": 6, "reputation": 3},
+    {"id": "silver_collector", "title": "Silver Cabinet", "level": 2, "items": ["4x silver_coin"], "vouchers": 8, "reputation": 4},
+    {"id": "natural_history", "title": "Natural History Society", "level": 2, "items": ["ammonite_fossil", "trilobite_fossil", "2x fern_fossil"], "vouchers": 10, "reputation": 5},
+    {"id": "antiquarian", "title": "The Antiquarian", "level": 3, "items": ["2x clay_idol", "crown_coin"], "vouchers": 18, "reputation": 8},
+    {"id": "royal_museum", "title": "Royal Museum", "level": 4, "items": ["rune_tablet", "2x raptor_bone"], "vouchers": 40, "reputation": 14},
     # Courier runs: carry a Sealed Crate.
     {"id": "parcel_run", "title": "Parcel Run", "level": 1, "vouchers": 4, "reputation": 10, "courier": 300},
     {"id": "county_courier", "title": "County Courier", "level": 2, "vouchers": 10, "reputation": 20, "courier": 1000},

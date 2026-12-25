@@ -1,6 +1,56 @@
 {
+ "museum_case": {
+  "hash": "60d383279709",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/museum_case/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/museum_case.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/museum_case.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/museum_case.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/museum_case.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/axe",
+    "createevenmorerecipes:museum_case"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.museum_case",
+   "block.createevenmorerecipes.museum_case.tooltip.summary",
+   "block.createevenmorerecipes.museum_case.tooltip.condition1",
+   "block.createevenmorerecipes.museum_case.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.museum_case"
+  ]
+ },
+ "museum_plinth": {
+  "hash": "781852a85ae3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/museum_plinth/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/museum_plinth.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/museum_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/museum_plinth.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/storage/museum_plinth.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:museum_plinth"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.museum_plinth",
+   "block.createevenmorerecipes.museum_plinth.tooltip.summary",
+   "block.createevenmorerecipes.museum_plinth.tooltip.condition1",
+   "block.createevenmorerecipes.museum_plinth.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.museum_plinth"
+  ]
+ },
  "offcut_bin": {
-  "hash": "7d61c1d60bc6",
+  "hash": "6e4fea40e92e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_front.png",
@@ -25,7 +75,7 @@
   ]
  },
  "parts_bin": {
-  "hash": "a56a5041a42d",
+  "hash": "43bb76fe7ad1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_front.png",
@@ -50,7 +100,7 @@
   ]
  },
  "sheet_locker": {
-  "hash": "23681086a308",
+  "hash": "b372361065a3",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_front.png",

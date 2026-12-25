@@ -24,6 +24,10 @@
     {
       "id": "minecraft:slime_ball",
       "chance": 0.06
+    },
+    {
+      "id": "createevenmorerecipes:fern_fossil",
+      "chance": 0.017
     }
   ],
   "processing_time": 80

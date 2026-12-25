@@ -44,6 +44,12 @@ from tables_common import g, one  # noqa: E402
 from decor_common import ASSETS, DATA, MOD, ROOT, cutting, item_model, loot, write_json  # noqa: E402
 
 BLOCKS = [
+    ("fish_skeleton_display", "boxes", None, "minecraft:block/bone_block_side@#e0d6bc|minecraft:block/smooth_stone@#8c8880", "Fish Skeleton Display",
+     {"craft": (["F F", " B ", "SSS"], {"F": "trilobite_fossil", "B": "minecraft:bone_block", "S": "minecraft:smooth_stone_slab"}), "turns": "facing",
+      "boxes": [((1, 0, 4), (15, 2, 12), 1), ((3, 2, 7), (4, 6, 9), 1), ((12, 2, 7), (13, 6, 9), 1), ((2, 7, 7), (14, 8, 9), 0), ((1, 5, 7), (4, 10, 9), 0), ((6, 4, 7), (7, 11, 9), 0), ((8, 4, 7), (9, 11, 9), 0), ((10, 4, 7), (11, 11, 9), 0), ((13, 5, 7), (15, 6, 9), 0), ((13, 9, 7), (15, 10, 9), 0)]}),
+    ("raptor_skeleton_display", "boxes", None, "minecraft:block/bone_block_side@#e0d6bc|minecraft:block/smooth_stone@#8c8880", "Raptor Skeleton Display",
+     {"craft": (["F F", " B ", "SSS"], {"F": "raptor_bone", "B": "minecraft:bone_block", "S": "minecraft:smooth_stone_slab"}), "turns": "facing",
+      "boxes": [((1, 0, 3), (15, 2, 13), 1), ((5, 2, 6), (7, 7, 8), 0), ((9, 2, 8), (11, 7, 10), 0), ((4, 7, 6), (12, 9, 10), 0), ((10, 9, 7), (12, 12, 9), 0), ((11, 12, 6), (15, 15, 10), 0), ((1, 8, 7), (4, 9, 9), 0), ((0, 9, 7), (2, 10, 9), 0), ((6, 5, 6), (7, 7, 10), 0), ((8, 5, 6), (9, 7, 10), 0)]}),
     ("mixed_spoil", "cube", None, "minecraft:block/coarse_dirt@#8a7c66", "Mixed Spoil",
      {"craft": (["DG", "SC"], {"D": "minecraft:dirt", "G": "minecraft:gravel", "S": "minecraft:sand", "C": "minecraft:clay_ball"}, 4),
       "tool": "shovel", "like": "GRAVEL"}),
