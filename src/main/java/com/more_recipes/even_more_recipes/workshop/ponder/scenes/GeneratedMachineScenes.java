@@ -53,6 +53,15 @@ public final class GeneratedMachineScenes {
         "compressed_press_brake",
         "phosphating_bath",
         "compressed_phosphating_bath",
+        "deck_sifter",
+        "compressed_deck_sifter",
+        "supercompressed_deck_sifter",
+        "mesh_changer",
+        "worm_bin",
+        "earthworm",
+        "grub",
+        "graded_loam",
+        "black_earth",
         "trolley_seat",
         "express_seat",
         "titanium_seat",
@@ -152,6 +161,12 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("press_brake", GeneratedMachineScenes::pressBrake, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("phosphating_bath"), id("compressed_phosphating_bath"))
             .addStoryBoard("phosphating_bath", GeneratedMachineScenes::phosphatingBath, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("deck_sifter"), id("compressed_deck_sifter"), id("supercompressed_deck_sifter"), id("mesh_changer"))
+            .addStoryBoard("deck_sifter_decks", GeneratedMachineScenes::deckSifterDecks, tag);
+        helper.forComponents(id("worm_bin"), id("earthworm"), id("grub"))
+            .addStoryBoard("worm_farming", GeneratedMachineScenes::wormFarming, tag);
+        helper.forComponents(id("graded_loam"), id("black_earth"), id("soil_grader"))
+            .addStoryBoard("graded_soils", GeneratedMachineScenes::gradedSoils, tag);
         helper.forComponents(id("trolley_seat"), id("express_seat"), id("titanium_seat"), id("tandem_seat"), id("boarding_station"), id("rider_call_button"))
             .addStoryBoard("rider_seats", GeneratedMachineScenes::riderSeats, tag);
         helper.forComponents(id("rider_switch"))
@@ -1212,6 +1227,112 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Phosphating Bath works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(101);
+        scene.markAsFinished();
+    }
+
+    public static void deckSifterDecks(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("deck_sifter_decks", "Sorting with a Deck Sifter");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 64);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:iron_mesh", 1));
+        scene.idle(50);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("A Deck Sifter holds three meshes. Matching meshes make it faster.");
+        scene.idle(82);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:coarse_mesh", 1));
+        scene.idle(50);
+        scene.overlay().showText(81)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("Different meshes sort: a material goes through the top deck that can sift it.");
+        scene.idle(91);
+        scene.world().showSection(util.select().position(3, 2, 2), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 2, 2)))
+            .text("A Mesh Changer beside it swaps out worn meshes and fits the right one.");
+        scene.idle(86);
+        scene.markAsFinished();
+    }
+
+    public static void wormFarming(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("worm_farming", "Keeping worms");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:earthworm", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Put Earthworms or Grubs in the Worm Bin.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:wheat_seeds", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Then feed it compostable scraps, by hand or hopper.");
+        scene.idle(70);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Eight scraps make one Rich Compost. Take it with an empty hand or a hopper below.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void gradedSoils(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("graded_soils", "Farming on graded soil");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 2, 2, 1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(3, 2, 2, 3, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Graded Loam under farmland gives the crop extra growth.");
+        scene.idle(74);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("Black Earth does it much more often.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

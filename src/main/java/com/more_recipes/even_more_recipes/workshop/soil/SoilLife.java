@@ -26,7 +26,7 @@ public final class SoilLife {
     public static final BlockKit<WormBinBlock, WormBinBlockEntity> WORM_BIN = BlockKit.block("worm_bin",
             WormBinBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f).sound(SoundType.WOOD)
                 .noOcclusion())
-        .<WormBinBlockEntity>entity(WormBinBlockEntity::new).items(bin -> bin.inventory).tab();
+        .<WormBinBlockEntity>entity(WormBinBlockEntity::new).items(bin -> bin.automation).tab();
 
     public static final DeferredBlock<GradedSoilBlock> GRADED_LOAM = soil("graded_loam", 0.35f);
     public static final DeferredBlock<GradedSoilBlock> BLACK_EARTH = soil("black_earth", 0.8f);

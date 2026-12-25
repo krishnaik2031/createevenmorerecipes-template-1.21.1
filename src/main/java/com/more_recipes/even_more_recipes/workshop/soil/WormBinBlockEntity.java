@@ -16,6 +16,8 @@ import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 
 /**
  * Worms (slot 0) eat compostable scraps (slot 1). Every {@link #SCRAPS} scraps make one Rich Compost (slot 2) and now and
@@ -49,6 +51,14 @@ public class WormBinBlockEntity extends SmartBlockEntity {
         }
     };
     private int eaten, work;
+
+    /** What hoppers and funnels see: worms and scraps go in, only the compost comes out. */
+    public final IItemHandler automation = new CombinedInvWrapper(inventory) {
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return slot == COMPOST ? super.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+        }
+    };
 
     public WormBinBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
