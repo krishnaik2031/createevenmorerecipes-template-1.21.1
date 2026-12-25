@@ -29,4 +29,7 @@ By hand: an effect that is not one of these numbers (a Kind and its code), a sha
 """
 
 UPGRADES = [
+    {"id": "vibration_motor", "slot": "motor", "speed": 1.5, "stress": 1.5, "only": ["kinetic_sifter", "deck_sifter", "rotary_screen", "shaker_table"],
+     "look": ("coil", (168, 172, 186), (200, 150, 70)), "info": "Shakes a screening machine harder.",
+     "craft": ([" P ", "EME", " P "], {"P": "#gated/plates/titanium", "E": "titanium_eccentric", "M": "thermal_mechanism"})},
 ]

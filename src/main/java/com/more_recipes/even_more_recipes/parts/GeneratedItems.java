@@ -21,6 +21,8 @@ public final class GeneratedItems {
         add("halite_crystal", new Item.Properties());
         add("rose_salt_crystal", new Item.Properties());
         add("epsom_salt", new Item.Properties());
+        add("titanium_screen_panel", new Item.Properties());
+        add("titanium_eccentric", new Item.Properties());
         add("factory_time_upgrade", new Item.Properties().stacksTo(16));
         add("factory_efficiency_upgrade", new Item.Properties().stacksTo(16));
         add("firewood", new Item.Properties());

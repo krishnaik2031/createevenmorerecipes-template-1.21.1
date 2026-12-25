@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import genlib as g
+from PIL import Image, ImageEnhance
 
 BRONZE_CASING = g.ref("block/compressed_kinetic_sifter/casing")
 BRONZE_FRAME = g.ref("block/compressed_kinetic_sifter/frame")
@@ -45,6 +46,29 @@ def models():
     g.block_item("mesh_changer")
 
 
+def compressed():
+    """The Compressed Deck Sifter: the Deck Sifter in darker casings."""
+    casing = Image.open(
+        g.ASSETS / "textures/block/compressed_kinetic_sifter/casing.png").convert("RGBA")
+    frame = Image.open(g.ASSETS / "textures/block/compressed_kinetic_sifter/frame.png").convert("RGBA")
+    for name, img in (("casing", casing), ("frame", frame)):
+        g.save_texture("block/compressed_deck_sifter/%s" % name, ImageEnhance.Brightness(img).enhance(0.72))
+    own = {p: g.ref("block/compressed_deck_sifter/%s" % p) for p in ("casing", "frame")}
+    g.write_model("block/compressed_deck_sifter/block", {"parent": g.ref("block/deck_sifter/block"),
+                                                        "textures": {**own, "particle": own["casing"]}})
+    g.cube_blockstate("compressed_deck_sifter")
+    g.block_item("compressed_deck_sifter")
+    g.loot("compressed_deck_sifter")
+    g.tag("minecraft:block/mineable/pickaxe", ["compressed_deck_sifter"])
+    g.shaped("crafting/compressed_deck_sifter", ["GMG", "SXS", "RSR"],
+             {"S": "bronze_sheet_block", "X": "deck_sifter", "M": "thermal_mechanism", "G": "bronze_gear",
+              "R": "bronze_rivets"}, "compressed_deck_sifter")
+    block = "block.%s.compressed_deck_sifter" % g.MOD
+    entries = {block: "Compressed Deck Sifter"}
+    entries.update(g.tooltip(block, "A _2x faster_ Deck Sifter.", ("When powered", "Up to 16 runs per cycle, 8x the stress.")))
+    g.lang(entries)
+
+
 def data():
     for block in ("deck_sifter", "mesh_changer"):
         g.loot(block)
@@ -76,9 +100,12 @@ def lang():
                                  "Make a Deck Sifter"))
     entries.update(g.advancement("workshop/mesh_changer", "mesh_changer", "workshop/mesh_loom", "Quick Change",
                                  "Make a Mesh Changer"))
+    entries.update(g.advancement("workshop/vibration_motor", "vibration_motor", "workshop/rotary_screen", "Good Vibrations",
+                                 "Make a Vibration Motor"))
     g.lang(entries)
 
 
 models()
 data()
 lang()
+compressed()

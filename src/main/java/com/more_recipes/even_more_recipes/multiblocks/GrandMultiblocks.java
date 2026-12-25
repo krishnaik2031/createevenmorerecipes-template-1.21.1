@@ -109,6 +109,7 @@ public final class GrandMultiblocks {
         "deep_freeze_casing",
         "fountain_casing",
         // <table> written by tools/multiblocks/gen_multiblocks.py from multiblocks_table.py
+        "screening_plant_casing",
         // </table>
     };
 

@@ -73,6 +73,32 @@
    "item.createevenmorerecipes.epsom_salt.tooltip.summary"
   ]
  },
+ "titanium_screen_panel": {
+  "hash": "f9495fa9f9be",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/titanium_screen_panel.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/titanium_screen_panel.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/titanium_screen_panel.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.titanium_screen_panel",
+   "item.createevenmorerecipes.titanium_screen_panel.tooltip.summary"
+  ]
+ },
+ "titanium_eccentric": {
+  "hash": "89ca4a5e0351",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/titanium_eccentric.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/titanium_eccentric.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/titanium_eccentric.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.titanium_eccentric",
+   "item.createevenmorerecipes.titanium_eccentric.tooltip.summary"
+  ]
+ },
  "factory_time_upgrade": {
   "hash": "9adeefc8dfda",
   "files": [

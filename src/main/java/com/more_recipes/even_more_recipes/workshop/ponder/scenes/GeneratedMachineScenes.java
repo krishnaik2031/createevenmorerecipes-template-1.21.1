@@ -59,6 +59,70 @@ public final class GeneratedMachineScenes {
         "uv_steriliser",
         "drinking_fountain",
         "water_cooler",
+        "trolley_seat",
+        "express_seat",
+        "titanium_seat",
+        "tandem_seat",
+        "boarding_station",
+        "rider_call_button",
+        "rider_switch",
+        "cable_anchor",
+        "rope_cable",
+        "steel_zip_cable",
+        "zipline_pulley",
+        "powered_pulley",
+        "motorised_winch",
+        "arrival_brake",
+        "package_runner",
+        "cable_junction",
+        "ropeway_drive_station",
+        "compressed_ropeway_drive_station",
+        "support_tower",
+        "ropeway_mid_station",
+        "chairlift",
+        "gondola",
+        "cargo_bucket",
+        "express_gondola",
+        "steel_speed_rail",
+        "titanium_express_rail",
+        "timed_station_rail",
+        "brake_rail",
+        "cart_dispenser_rail",
+        "cart_catcher_rail",
+        "launch_cannon",
+        "compressed_launch_cannon",
+        "launch_marker",
+        "rescue_net",
+        "angled_launch_pad",
+        "updraft_vent",
+        "fuelling_stand",
+        "jetpack",
+        "titanium_jetpack",
+        "glider_booster",
+        "canvas_glider",
+        "steel_glider",
+        "moving_walkway",
+        "express_walkway",
+        "escalator",
+        "paternoster_lift",
+        "slide_pole",
+        "spiral_chute",
+        "passenger_tube",
+        "tube_station",
+        "current_jet",
+        "express_jet",
+        "tow_winch",
+        "mooring_stage",
+        "guide_buoy",
+        "lock_gate",
+        "lock_pump",
+        "turnstile",
+        "ticket",
+        "season_pass",
+        "ticket_punch",
+        "station_announcer",
+        "waypoint_signpost",
+        "route_map_table",
         "water_level_dial",
         "low_tank_alarm",
         "full_tank_alarm",
@@ -102,6 +166,36 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("making_drinking_water", GeneratedMachineScenes::makingDrinkingWater, tag);
         helper.forComponents(id("drinking_fountain"), id("water_cooler"))
             .addStoryBoard("drinking_water", GeneratedMachineScenes::drinkingWater, tag);
+        helper.forComponents(id("trolley_seat"), id("express_seat"), id("titanium_seat"), id("tandem_seat"), id("boarding_station"), id("rider_call_button"))
+            .addStoryBoard("rider_seats", GeneratedMachineScenes::riderSeats, tag);
+        helper.forComponents(id("rider_switch"))
+            .addStoryBoard("rider_branches", GeneratedMachineScenes::riderBranches, tag);
+        helper.forComponents(id("cable_anchor"), id("rope_cable"), id("steel_zip_cable"), id("zipline_pulley"), id("powered_pulley"), id("motorised_winch"), id("arrival_brake"))
+            .addStoryBoard("zipline_cables", GeneratedMachineScenes::ziplineCables, tag);
+        helper.forComponents(id("package_runner"), id("cable_junction"))
+            .addStoryBoard("parcel_runner", GeneratedMachineScenes::parcelRunner, tag);
+        helper.forComponents(id("ropeway_drive_station"), id("compressed_ropeway_drive_station"), id("support_tower"), id("ropeway_mid_station"), id("chairlift"), id("gondola"), id("cargo_bucket"), id("express_gondola"))
+            .addStoryBoard("ropeway_loop", GeneratedMachineScenes::ropewayLoop, tag);
+        helper.forComponents(id("steel_speed_rail"), id("titanium_express_rail"), id("timed_station_rail"), id("brake_rail"), id("cart_dispenser_rail"), id("cart_catcher_rail"))
+            .addStoryBoard("minecart_lines", GeneratedMachineScenes::minecartLines, tag);
+        helper.forComponents(id("launch_cannon"), id("compressed_launch_cannon"), id("launch_marker"), id("rescue_net"), id("angled_launch_pad"))
+            .addStoryBoard("launch_cannon_flight", GeneratedMachineScenes::launchCannonFlight, tag);
+        helper.forComponents(id("updraft_vent"))
+            .addStoryBoard("updraft", GeneratedMachineScenes::updraft, tag);
+        helper.forComponents(id("fuelling_stand"), id("jetpack"), id("titanium_jetpack"), id("glider_booster"), id("canvas_glider"), id("steel_glider"))
+            .addStoryBoard("personal_flight", GeneratedMachineScenes::personalFlight, tag);
+        helper.forComponents(id("moving_walkway"), id("express_walkway"), id("escalator"))
+            .addStoryBoard("walkways", GeneratedMachineScenes::walkways, tag);
+        helper.forComponents(id("paternoster_lift"), id("slide_pole"), id("spiral_chute"))
+            .addStoryBoard("lifts_and_slides", GeneratedMachineScenes::liftsAndSlides, tag);
+        helper.forComponents(id("passenger_tube"), id("tube_station"))
+            .addStoryBoard("passenger_tubes", GeneratedMachineScenes::passengerTubes, tag);
+        helper.forComponents(id("current_jet"), id("express_jet"), id("tow_winch"), id("mooring_stage"), id("guide_buoy"))
+            .addStoryBoard("water_currents", GeneratedMachineScenes::waterCurrents, tag);
+        helper.forComponents(id("lock_gate"), id("lock_pump"))
+            .addStoryBoard("boat_lock", GeneratedMachineScenes::boatLock, tag);
+        helper.forComponents(id("turnstile"), id("ticket"), id("season_pass"), id("ticket_punch"), id("station_announcer"), id("waypoint_signpost"), id("route_map_table"))
+            .addStoryBoard("fare_gates", GeneratedMachineScenes::fareGates, tag);
         helper.forComponents(id("water_level_dial"))
             .addStoryBoard("water_level_dial", GeneratedMachineScenes::waterLevelDial, tag);
         helper.forComponents(id("low_tank_alarm"))
@@ -1280,6 +1374,617 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
             .text("A Water Cooler beside a Cold Plate, at Chilled or colder, makes effects last twice as long.");
         scene.idle(102);
+        scene.markAsFinished();
+    }
+
+    public static void riderSeats(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rider_seats", "Riding the Overhead Rail");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 3, 2, 4, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(1, 3, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:trolley_seat", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 3, 2)))
+            .text("Click a rail with a seat to ride the way you look.");
+        scene.idle(70);
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 3, 2)))
+            .text("A Boarding Station lets you pick a destination. Name it with a Package Filter.");
+        scene.idle(92);
+        scene.world().showSection(util.select().position(3, 3, 1), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(69)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 3, 1)))
+            .text("A Rider Call Button brings an empty seat from another station.");
+        scene.idle(79);
+        scene.overlay().showText(69)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("Sneak to get off. Faster seats are capped by the slowest rail.");
+        scene.idle(79);
+        scene.markAsFinished();
+    }
+
+    public static void riderBranches(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rider_branches", "Switches and interchanges");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 3, 2, 4, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(2, 3, 3, 2, 3, 4), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(66)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("A free ride stops here and takes the branch you look down.");
+        scene.idle(76);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 4)))
+            .text("Stations within 10 blocks are an interchange: the picker lists their lines too.");
+        scene.idle(93);
+        scene.markAsFinished();
+    }
+
+    public static void ziplineCables(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("zipline_cables", "Stringing a zipline");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 0, 4, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(0, 4, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:rope_cable", 1));
+        scene.idle(50);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(4, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:rope_cable", 1));
+        scene.idle(50);
+        scene.overlay().showText(62)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 4, 2)))
+            .text("Click one Cable Anchor, then the other, to link them.");
+        scene.idle(72);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(0, 4, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:zipline_pulley", 1));
+        scene.idle(50);
+        scene.overlay().showText(75)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(0, 4, 2)))
+            .text("Ride downhill with a pulley. A Powered Pulley also works on the flat.");
+        scene.idle(85);
+        scene.world().showSection(util.select().position(4, 2, 3), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 2, 3)))
+            .text("An Arrival Brake sets you down gently.");
+        scene.idle(70);
+        scene.world().showSection(util.select().fromTo(4, 2, 0, 4, 2, 1), Direction.SOUTH);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(4, 2, 0, 4, 2, 1), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 2, 1)))
+            .text("A Motorised Winch hauls riders uphill.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void parcelRunner(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("parcel_runner", "Parcels down a line");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 2, 3), Direction.NORTH);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 2, 3)))
+            .text("A Package Runner sends its package down the cable.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 3)))
+            .text("The runner at the other end takes it in.");
+        scene.idle(70);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("A Cable Junction joins up to 8 cables. Riders pick a branch by looking.");
+        scene.idle(86);
+        scene.markAsFinished();
+    }
+
+    public static void ropewayLoop(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("ropeway_loop", "Building a ropeway");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(0, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:rope_cable", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("Cable a line of Support Towers together.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(0, 1, 1), Direction.SOUTH);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 0), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(0, 1, 1)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:chairlift", 1));
+        scene.idle(50);
+        scene.world().setKineticSpeed(util.select().fromTo(0, 1, 0, 0, 1, 1), 64);
+        scene.overlay().showText(86)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 1)))
+            .text("Put a Drive Station beside the end tower, give it rotation and hang carriers on it.");
+        scene.idle(96);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("Click a tower or the station with an empty hand to board the next car.");
+        scene.idle(86);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A car ends its ride at an unpowered Mid-Station.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void minecartLines(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("minecart_lines", "Fast minecart lines");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Speed rails boost carts past the vanilla limit.");
+        scene.idle(70);
+        scene.overlay().showText(65)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A Brake Rail slows carts. A redstone signal turns it off.");
+        scene.idle(75);
+        scene.overlay().showText(71)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 3)))
+            .text("A Timed Station Rail waits with a passenger, then sends them on.");
+        scene.idle(81);
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 2)))
+            .text("A Dispenser Rail makes carts from the inventory beside it on a redstone pulse.");
+        scene.idle(92);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("A Catcher Rail stores arriving carts and lets the rider out.");
+        scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void launchCannonFlight(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("launch_cannon_flight", "Aiming a Launch Cannon");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(4, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:air", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("Click a Launch Marker to store it.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(0, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:air", 1));
+        scene.idle(50);
+        scene.world().showSection(util.select().position(0, 1, 1), Direction.SOUTH);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(0, 1, 1), 64);
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 2)))
+            .text("Then aim the powered cannon. Click it to fly, or pulse it with redstone.");
+        scene.idle(87);
+        scene.world().showSection(util.select().position(4, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 4)))
+            .text("A Rescue Net stops all fall damage.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(2, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 4)))
+            .text("An Angled Launch Pad throws you the way it faces.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void updraft(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("updraft", "Flying up an Updraft Vent");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 128);
+        scene.overlay().showText(79)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("Powered from below, the vent lifts players, mobs and items. Sneak to sink.");
+        scene.idle(89);
+        scene.markAsFinished();
+    }
+
+    public static void personalFlight(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("personal_flight", "Fuelling a jetpack");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pipe jet fuel into the Fuelling Stand.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:jetpack", 1));
+        scene.idle(50);
+        scene.overlay().showText(86)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Click with a jetpack or booster to fill it. An empty hand tops up the one you wear.");
+        scene.idle(96);
+        scene.overlay().showText(89)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("In the air, hold jump to fly. Gliders need no fuel; a Glider Booster gives them a push.");
+        scene.idle(99);
+        scene.markAsFinished();
+    }
+
+    public static void walkways(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("walkways", "Walkways and escalators");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 1, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 1, 1, 1, 1, 4), 64);
+        scene.overlay().showText(79)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A walkway carries you along its shaft. Reverse the rotation to reverse it.");
+        scene.idle(89);
+        scene.world().showSection(util.select().position(3, 1, 4), Direction.NORTH);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 3, 1), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(3, 1, 4), 64);
+        scene.world().setKineticSpeed(util.select().position(3, 1, 3), 64);
+        scene.world().setKineticSpeed(util.select().position(3, 2, 2), 64);
+        scene.world().setKineticSpeed(util.select().position(3, 3, 1), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 2, 2)))
+            .text("One motor drives a whole flight of escalator steps.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void liftsAndSlides(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("lifts_and_slides", "Going up and down");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 2, 2, 1, 2, 2), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 2, 1, 3, 2), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 2, 1, 4, 2), Direction.DOWN);
+        scene.idle(8);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 1, 2, 1, 4, 2), 64);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 3, 2)))
+            .text("A Paternoster Lift carries you up. Sneak to hover.");
+        scene.idle(70);
+        scene.world().showSection(util.select().fromTo(3, 1, 1, 3, 1, 1), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(3, 2, 1, 3, 2, 1), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(3, 3, 1, 3, 3, 1), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(3, 4, 1, 3, 4, 1), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(3, 1, 3, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(3, 2, 3, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(3, 3, 3, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(3, 4, 3, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 3, 1)))
+            .text("Slide Poles and Spiral Chutes take you down unpowered, without fall damage.");
+        scene.idle(90);
+        scene.markAsFinished();
+    }
+
+    public static void passengerTubes(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("passenger_tubes", "Passenger Tubes");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 2, 2, 3, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(0, 1, 2), 64);
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 2, 2)))
+            .text("Power a Tube Station from below. Sneak-click it to choose a destination.");
+        scene.idle(87);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(0, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:air", 1));
+        scene.idle(50);
+        scene.overlay().showText(62)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 2, 2)))
+            .text("Click to ride through the tubes to the other station.");
+        scene.idle(72);
+        scene.markAsFinished();
+    }
+
+    public static void waterCurrents(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("water_currents", "Currents and towing");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 1), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 0), Direction.SOUTH);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(0, 1, 0), 64);
+        scene.overlay().showText(66)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 1)))
+            .text("A Current Jet pushes boats along the water in front of it.");
+        scene.idle(76);
+        scene.world().showSection(util.select().position(2, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(4, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 3)))
+            .text("Click one Guide Buoy, then the next: boats follow the chain.");
+        scene.idle(78);
+        scene.world().showSection(util.select().position(4, 1, 1), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(70)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 1)))
+            .text("A Mooring Stage holds boats until a click, a signal or a timer.");
+        scene.idle(80);
+        scene.world().showSection(util.select().position(0, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 3)))
+            .text("A Tow Winch beside a Cable Anchor tows boats along the cable.");
+        scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void boatLock(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("boat_lock", "Building a boat lock");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 1, 4, 2, 1), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 3, 4, 2, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 1, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(75)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 2, 2)))
+            .text("Lock Gates open on a click or a signal. Touching gates move together.");
+        scene.idle(85);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(103)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A powered Lock Pump underneath fills the walled chamber on a redstone signal, and drains it without one.");
+        scene.idle(113);
+        scene.markAsFinished();
+    }
+
+    public static void fareGates(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fare_gates", "Tickets and announcements");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:ticket", 1));
+        scene.idle(50);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "open", "true");
+        scene.idle(5);
+        scene.overlay().showText(63)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A punched ticket or a Season Pass opens the Turnstile.");
+        scene.idle(73);
+        scene.idle(10);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "open", "false");
+        scene.idle(5);
+        scene.world().showSection(util.select().position(4, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 3)))
+            .text("A Station Announcer calls out arrivals and redstone pulses.");
+        scene.idle(77);
+        scene.world().showSection(util.select().position(0, 1, 0), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(73)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 0)))
+            .text("Name a Waypoint Signpost with a Name Tag to list the nearest posts.");
+        scene.idle(83);
+        scene.world().showSection(util.select().position(4, 1, 0), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 0)))
+            .text("The Route Map Table draws the lines from the nearest station.");
+        scene.idle(78);
         scene.markAsFinished();
     }
 

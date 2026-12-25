@@ -103,6 +103,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.more_recipes.even_more_recipes.workshop.screening.DeckSifterBlock;
+import com.more_recipes.even_more_recipes.workshop.screening.DeckSifterBlockEntity;
+import com.more_recipes.even_more_recipes.workshop.screening.Screening;
 
 /**
  * The Supercompressed versions of the Workshop-base machines (guide/systems/compressed.md, chat 2). Each entry is the
@@ -202,6 +205,13 @@ public final class SupercompressedMachines {
         "supercompressed_kinetic_sifter",
         props -> new SifterBlock(props, true),
         (type, pos, state) -> new SifterBlockEntity(type, pos, state, true),
+        WorkshopMachines.properties(MapColor.COLOR_BROWN),
+        SupercompressedMachines::workshopCaps);
+
+    public static final Machine<DeckSifterBlock, DeckSifterBlockEntity> DECK_SIFTER = add(Screening.COMPRESSED_DECK_SIFTER,
+        "supercompressed_deck_sifter",
+        props -> new DeckSifterBlock(props, true),
+        (type, pos, state) -> new DeckSifterBlockEntity(type, pos, state, true),
         WorkshopMachines.properties(MapColor.COLOR_BROWN),
         SupercompressedMachines::workshopCaps);
 

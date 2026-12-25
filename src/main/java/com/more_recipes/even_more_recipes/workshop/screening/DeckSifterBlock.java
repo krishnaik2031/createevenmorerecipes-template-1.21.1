@@ -13,6 +13,7 @@ public class DeckSifterBlock extends SifterBlock {
 
     @Override
     public BlockEntityType<? extends SifterBlockEntity> getBlockEntityType() {
-        return WorkshopMachines.typeOf(this, Screening.DECK_SIFTER.type().get());
+        return WorkshopMachines.typeOf(this, isCompressed() ? Screening.COMPRESSED_DECK_SIFTER.type().get()
+            : Screening.DECK_SIFTER.type().get());
     }
 }
