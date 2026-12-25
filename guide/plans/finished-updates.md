@@ -61,3 +61,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Trolley Automation (v1.0.264-v1.0.307, 9 chats, 48 features):** `trolley/` (`guide/systems/trolley.md`, plan in `archive/trolley-automation-plan.md`): upgrade tiers, servicing, workshop machines, smart dispatch, stock-network orders, supply chains, bulk freight, trolley trains, Ponder. Never seen in game: visuals and the Ponder scenes.
 
 **Away Factory (3 chats, 18 features):** `awayfactory/` (`guide/systems/away-factory.md`, plan in `archive/away-factory-plan.md`): Factory Ledgers that pay a measured factory's work out of real inputs after its chunks were unloaded; fluid, fuel and Harvest Docks, freight links, upgrades, server config, report, Ponder. No playtest yet.
+
+**Template kits (2 chats, 15 features):** tooling only, no new content (plan in `archive/template-kits-plan.md`): `util/device/` base for devices with tanks or slots, `util/tower/` connected tanks and stores (`towers_table.py`), a `FrameHook` for frame machines, box fills, wide plates and layer / highlight steps in table Ponder scenes.

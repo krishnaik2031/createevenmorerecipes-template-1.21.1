@@ -90,6 +90,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
     private boolean running;
     private boolean needsHeat;
     private boolean needsStructure;
+    private boolean held; // the machine's FrameHook says no
     private int stalledTicks;
     private AutoclaveHeat heat = AutoclaveHeat.NONE;
     private SmokestackDraft.Draft draft = SmokestackDraft.Draft.NONE;
@@ -186,7 +187,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             return State.PAUSED;
         if (stalled)
             return State.STALLED;
-        if (!active)
+        if (!active || held)
             return State.IDLE;
         if (needsStructure)
             return State.NEEDS_STRUCTURE;
@@ -357,6 +358,8 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             sendData();
         }
 
+        machine.hook().tick(this);
+
         FrameRecipe recipe = findRecipe();
         if (recipe == null) {
             setFlags(false, false, false, false);
@@ -369,6 +372,15 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
             needSpecial = wantSpecial;
             dirty = true;
         }
+        boolean heldNow = !machine.hook().canRun(this, recipe);
+        if (heldNow != held) {
+            held = heldNow;
+            dirty = true;
+        }
+        if (held) {
+            setFlags(false, false, false, false);
+            return;
+        }
         boolean heatOk = recipe.heatSatisfied(heat);
         if (!structureOk || !heatOk) {
             setFlags(false, false, !heatOk && structureOk, !structureOk);
@@ -380,12 +392,14 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         }
         int time = recipe.time();
         if (progress < time)
-            progress = Math.min(time, progress + draft.heat() * throttleFactor());
+            progress = Math.min(time, progress + draft.heat() * throttleFactor() * machine.hook().speed(this, recipe));
         if (progress < time) {
             setFlags(true, false, false, false);
             return;
         }
-        if (complete(recipe) > 0) {
+        int runs = complete(recipe);
+        if (runs > 0) {
+            machine.hook().completed(this, recipe, runs);
             progress = 0;
             stalledTicks = 0;
             setFlags(true, false, false, false);
@@ -541,6 +555,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         compound.putBoolean("Running", running);
         compound.putBoolean("NeedsHeat", needsHeat);
         compound.putBoolean("NeedsStructure", needsStructure);
+        compound.putBoolean("Held", held);
         compound.putInt("Throttle", throttle);
         compound.putInt("NeedWeight", needWeight);
         compound.putInt("NeedSpecial", needSpecial);
@@ -567,6 +582,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         running = compound.getBoolean("Running");
         needsHeat = compound.getBoolean("NeedsHeat");
         needsStructure = compound.getBoolean("NeedsStructure");
+        held = compound.getBoolean("Held");
         throttle = compound.getInt("Throttle");
         needWeight = compound.getInt("NeedWeight");
         needSpecial = compound.getInt("NeedSpecial");
@@ -614,6 +630,7 @@ public class FrameControllerBlockEntity extends SmartBlockEntity implements IHav
         containedFluidTooltip(tooltip, isPlayerSneaking, fluidHandler);
         if (stalled)
             tooltip.add(line(Component.translatable("createevenmorerecipes.frame.stalled"), ChatFormatting.RED));
+        machine.hook().addGoggles(this, tooltip);
         return true;
     }
 

@@ -13,6 +13,8 @@ An entry is a dict:
                 time 200 and "heated" by default; "heat": None for a cold machine
 Optional:
   name          shown name (default: the id in words)
+  hook          behaviour of its own: the name of a class you write in industry3/frame/hook/ that implements FrameHook (extra
+                run condition, speed, per tick work, on completion, goggle lines)
 
 Example:
   {"id": "peat_kiln", "shape": "line", "body": "Kiln Ring", "special": "Damper", "info": "Bakes turf into coke in a row of rings.",
@@ -20,7 +22,7 @@ Example:
                ("fine_coke", ["8x minecraft:dried_kelp_block"], ["8x minecraft:charcoal"], {"heat": "superheated", "weight": 4, "special": 1})]},
 
 A machine of one block: machines_table.py; a fixed hollow shell: tools/multiblocks/multiblocks_table.py. More recipes for a machine that
-exists: recipes_table.py, kind "frame_processing" with "fields": {"machine": "coke_battery"}. By hand: a shape or tier of its own.
+exists: recipes_table.py, kind "frame_processing" with "fields": {"machine": "coke_battery"}. By hand: a shape or tier of its own, and the hook class.
 """
 
 FRAMES = [
