@@ -79,6 +79,54 @@
    "block.createevenmorerecipes.screening_plant_casing"
   ]
  },
+ "grand_alloy_works": {
+  "hash": "66dd573d5f68",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/alloy_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/grand_alloy_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/alloy_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_alloy_works_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_alloy_works_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/grand_alloy_works_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/alloy_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/grand_alloy_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/alloy_works_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_alloy_works_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_alloy_works_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/grand_alloy_works_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/alloy_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/grand_alloy_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/alloy_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/grand_alloy_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/armour_plate_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/armour_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/electrical_lamination_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/electrical_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/polished_stainless_sheet_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/silal_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/silal_grate_bar_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/stainless_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/weathering_cladding_sheet_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/weathering_steel_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/white_iron_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/grand_alloy_works/white_iron_grinding_ball_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:grand_alloy_works_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:alloy_works_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.grand_alloy_works_controller",
+   "createevenmorerecipes.info.gm.grand_alloy_works",
+   "block.createevenmorerecipes.alloy_works_casing"
+  ]
+ },
  "boiler_shop": {
   "hash": "d5c6b7e936f8",
   "files": [

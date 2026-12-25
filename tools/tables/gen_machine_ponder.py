@@ -9,6 +9,7 @@ gen_ponder_structures.py and gen_ponder_lang.py, which write the structures and 
 """
 
 import json
+import re
 import subprocess
 import sys
 from types import SimpleNamespace
@@ -29,13 +30,32 @@ def camel(name):
     return head + "".join(w.capitalize() for w in rest)
 
 
+def tagged(name):
+    """"#ns:tag" stays a tag (the scene shows its first entry, looked up in the game); a bare id or tag is ours."""
+    return "#" + g.ref(name[1:]) if name.startswith("#") else g.ref(name)
+
+
 def stack(spec):
     count, _, name = parse(spec)
-    return 'item("%s", %d)' % (g.ref(name), count)
+    return 'item("%s", %d)' % (tagged(name), count)
 
 
 def fluid(spec):
-    return 'fluid("%s", %d)' % (g.ref(spec[0]), spec[1])
+    return 'fluid("%s", %d)' % (tagged(spec[0]), spec[1])
+
+
+def helper(methods, what, kind, new, registry, first):
+    """The `item` or `fluid` method of the scenes; it reads tags only when a scene names one."""
+    by_tag = """        if (id.startsWith("#"))
+            return BuiltInRegistries.%s.getTag(TagKey.create(Registries.%s, ResourceLocation.parse(id.substring(1))))
+                .flatMap(tag -> tag.stream()%s.findFirst())
+                .map(holder -> new %s(holder.value(), %s)).orElse(%s.EMPTY);
+""" % (registry, registry, first, kind, new, kind) if '%s("#' % what in methods else ""
+    return """
+    private static %s %s(String id, int %s) {
+%s        return new %s(BuiltInRegistries.%s.get(ResourceLocation.parse(id)), %s);
+    }
+""" % (kind, what, new, by_tag, kind, registry, new)
 
 
 def text(at, words, ticks=None, colour=None):
@@ -324,17 +344,10 @@ public final class GeneratedMachineScenes {
                         + [m for _, _, m in sensors])
     helpers = ""
     if "item(" in methods:
-        helpers += """
-    private static ItemStack item(String id, int count) {
-        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), count);
-    }
-"""
+        helpers += helper(methods, "item", "ItemStack", "count", "ITEM", "")
     if "fluid(\"" in methods:
-        helpers += """
-    private static FluidStack fluid(String id, int amount) {
-        return new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(id)), amount);
-    }
-"""
+        helpers += helper(methods, "fluid", "FluidStack", "amount", "FLUID",
+                          ".filter(holder -> holder.value().defaultFluidState().isSource())")
     if "block(\"" in methods:
         helpers += """
     private static Block block(String id) {
@@ -345,7 +358,8 @@ public final class GeneratedMachineScenes {
             ("FluidStack fluid(", "net.neoforged.neoforge.fluids.FluidStack")]
     pick.insert(2, ("BlockStateProperties.", "net.minecraft.world.level.block.state.properties.BlockStateProperties"))
     pick += [("EntityType.", "net.minecraft.world.entity.EntityType"), ("Zombie ", "net.minecraft.world.entity.monster.Zombie")]
-    late = [name for mark, name in pick if mark in helpers + methods]
+    pick += [("Registries.", "net.minecraft.core.registries.Registries"), ("TagKey.", "net.minecraft.tags.TagKey")]
+    late = [name for mark, name in pick if re.search(r"\b" + re.escape(mark), helpers + methods)]
     pointing = "import net.createmod.catnip.math.Pointing;\n" if "Pointing." in methods else ""
     registries = "import net.minecraft.core.registries.BuiltInRegistries;\n" if helpers else ""
     return """package com.more_recipes.even_more_recipes.workshop.ponder.scenes;

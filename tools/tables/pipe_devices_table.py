@@ -20,6 +20,7 @@ Optional:
   name      shown name (default: the id in words)
   mechanism of the Compressed recipe (default "thermal_mechanism")
   map       MapColor constant (default METAL)
+  ponder    False: no automatic Ponder scene (ponder_tables.py; a block in a scene of scenes_table.py gets none anyway)
 
 Example:
   {"id": "dosing_valve", "rate": 128, "dial": ("dose", 1000), "look": ("bronze", (70, 140, 190)), "compressed": True,

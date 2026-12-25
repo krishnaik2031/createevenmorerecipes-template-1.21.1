@@ -9,3 +9,9 @@ tools/token_history.jsonl text eol=lf merge=union
 # tools/cloud_setup.sh and tools/cloud_finish.sh --sync set, else git merges by line as usual)
 src/main/resources/assets/createevenmorerecipes/lang/en_us.json merge=cemr-json
 src/main/resources/data/**/tags/**/*.json merge=cemr-json
+# What the generators wrote: merged without conflicts, then tools/regen_merged.py reruns them (cloud_finish.sh --sync does)
+tools/tables/generated_*.json merge=cemr-manifest
+tools/**/*_manifest.json merge=cemr-manifest
+tools/decor/manifest.json merge=cemr-manifest
+tools/fluids2/fe2_recipes_manifest.txt merge=union
+src/main/java/**/Generated*.java merge=cemr-java

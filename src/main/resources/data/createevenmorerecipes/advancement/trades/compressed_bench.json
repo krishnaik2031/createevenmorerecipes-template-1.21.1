@@ -214,6 +214,66 @@
           }
         ]
       }
+    },
+    "compressed_alloy_annealer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_alloy_annealer"
+          }
+        ]
+      }
+    },
+    "compressed_pasteuriser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_pasteuriser"
+          }
+        ]
+      }
+    },
+    "compressed_hygienic_mixer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_hygienic_mixer"
+          }
+        ]
+      }
+    },
+    "compressed_cip_washer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_cip_washer"
+          }
+        ]
+      }
+    },
+    "compressed_pickling_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_pickling_bath"
+          }
+        ]
+      }
+    },
+    "compressed_magnetic_separator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:compressed_magnetic_separator"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -237,7 +297,13 @@
       "compressed_flour_bolter",
       "compressed_sap_boiler",
       "compressed_wax_press",
-      "compressed_candle_dipper"
+      "compressed_candle_dipper",
+      "compressed_alloy_annealer",
+      "compressed_pasteuriser",
+      "compressed_hygienic_mixer",
+      "compressed_cip_washer",
+      "compressed_pickling_bath",
+      "compressed_magnetic_separator"
     ]
   ],
   "parent": "createevenmorerecipes:trades/root"

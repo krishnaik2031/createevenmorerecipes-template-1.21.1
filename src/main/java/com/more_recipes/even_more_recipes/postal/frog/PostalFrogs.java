@@ -56,6 +56,9 @@ public final class PostalFrogs {
     public static final DeferredBlock<PostalFrogportBlock> TITANIUM_FROGPORT = frogport("titanium_long_tongue_frogport", MapColor.TERRACOTTA_WHITE, TITANIUM_REACH);
     public static final DeferredItem<PackagePortItem> TITANIUM_FROGPORT_ITEM = frogportItem(TITANIUM_FROGPORT);
 
+    public static final DeferredBlock<PostalFrogportBlock> STAINLESS_FROGPORT = frogport("stainless_long_tongue_frogport", MapColor.METAL, 56);
+    public static final DeferredItem<PackagePortItem> STAINLESS_FROGPORT_ITEM = frogportItem(STAINLESS_FROGPORT);
+
     // Painted Frogports: Create's frogport, its reach and speed, one per dye
     public static final Map<DyeColor, DeferredBlock<PostalFrogportBlock>> PAINTED = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, DeferredItem<PackagePortItem>> PAINTED_ITEMS = new EnumMap<>(DyeColor.class);
@@ -131,7 +134,7 @@ public final class PostalFrogs {
 
     /** The Long-Tongue and Painted Frogports (the Relay has its own block entity type). */
     public static List<PostalFrogportBlock> plainFrogportList() {
-        List<PostalFrogportBlock> blocks = new ArrayList<>(List.of(BRONZE_FROGPORT.get(), STEEL_FROGPORT.get(), TITANIUM_FROGPORT.get()));
+        List<PostalFrogportBlock> blocks = new ArrayList<>(List.of(BRONZE_FROGPORT.get(), STEEL_FROGPORT.get(), TITANIUM_FROGPORT.get(), STAINLESS_FROGPORT.get()));
         for (DeferredBlock<PostalFrogportBlock> block : PAINTED.values())
             blocks.add(block.get());
         return blocks;
@@ -151,7 +154,7 @@ public final class PostalFrogs {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         List<DeferredItem<? extends Item>> items = new ArrayList<>(List.of(BRONZE_FROGPORT_ITEM, STEEL_FROGPORT_ITEM, TITANIUM_FROGPORT_ITEM,
-            RELAY_FROGPORT_ITEM, FROG_POND_ITEM, FROGPORT_WHISTLE));
+            STAINLESS_FROGPORT_ITEM, RELAY_FROGPORT_ITEM, FROG_POND_ITEM, FROGPORT_WHISTLE));
         items.addAll(DECOR_ITEMS);
         items.addAll(PAINTED_ITEMS.values());
         return items;
