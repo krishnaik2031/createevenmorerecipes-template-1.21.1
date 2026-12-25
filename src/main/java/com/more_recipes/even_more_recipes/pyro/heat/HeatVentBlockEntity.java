@@ -45,6 +45,10 @@ public class HeatVentBlockEntity extends SmartBlockEntity implements IHaveGoggle
         return source;
     }
 
+    private int superheatReach() {
+        return getBlockState().getBlock() instanceof HeatVentBlock vent ? vent.superheatReach() : HeatConduits.SEETHING_REACH;
+    }
+
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
 
@@ -58,7 +62,8 @@ public class HeatVentBlockEntity extends SmartBlockEntity implements IHaveGoggle
         BlockPos newSource = found == null ? null : found.pos();
         int newConduits = found == null ? 0 : found.conduits();
         HeatLevel heat = found == null ? HeatLevel.NONE
-            : HeatConduits.carried(BasinBlockEntity.getHeatLevelOf(level.getBlockState(found.pos())), found.conduits());
+            : HeatConduits.carried(BasinBlockEntity.getHeatLevelOf(level.getBlockState(found.pos())), found.conduits(),
+                superheatReach());
         boolean changed = newConduits != conduits || (newSource == null ? source != null : !newSource.equals(source));
         source = newSource;
         conduits = newConduits;
@@ -103,8 +108,8 @@ public class HeatVentBlockEntity extends SmartBlockEntity implements IHaveGoggle
             return lines;
         }
         lines.add(Component.translatable("createevenmorerecipes.goggles.pyro.vent_source", level.getBlockState(source).getBlock().getName(), conduits));
-        if (conduits > HeatConduits.SEETHING_REACH)
-            lines.add(Component.translatable("createevenmorerecipes.goggles.pyro.vent_cooled", HeatConduits.SEETHING_REACH));
+        if (conduits > superheatReach())
+            lines.add(Component.translatable("createevenmorerecipes.goggles.pyro.vent_cooled", superheatReach()));
         return lines;
     }
 }

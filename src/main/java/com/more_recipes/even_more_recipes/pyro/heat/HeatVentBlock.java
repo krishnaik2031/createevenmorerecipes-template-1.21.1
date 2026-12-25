@@ -28,6 +28,11 @@ public class HeatVentBlock extends Block implements IBE<HeatVentBlockEntity> {
         registerDefaultState(defaultBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.NONE));
     }
 
+    /** Superheat survives a line of this many conduits. */
+    public int superheatReach() {
+        return HeatConduits.SEETHING_REACH;
+    }
+
     @Override
     protected MapCodec<? extends Block> codec() {
         return CODEC;

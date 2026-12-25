@@ -12,6 +12,7 @@ An entry is a dict:
   craft   (pattern, key[, count]). Keep the gates: guide/rules.md
   info    what it is for, in a sentence. What it reads is added to the tooltip and JEI page
 Optional:
+  ponder  False: no Ponder scene (write your own in scenes_table.py); without it one is written
   name    shown name (default: the id in words)
   alarm   ("from", 12) lamp and redstone from 12 of 15 of the dial on; ("upto", 3) up to 3
   digits  True: a number instead of a needle (wall only)

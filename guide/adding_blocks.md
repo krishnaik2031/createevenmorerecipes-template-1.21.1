@@ -21,6 +21,8 @@
 | Trolley loading station, junction, rail control part or new trolley | One entry in `TROLLEYS` in `tools/tables/trolleys_table.py`, run `tools/tables/gen_trolleys.py` |
 | Plate on a host block (vault, link, gauge, inventory, tank, machine) | One entry in `ATTACHMENTS` in `tools/tables/attachments_table.py`, run `tools/tables/gen_attachments.py` |
 | Pipe-like network: conduit and ports (items, fluid, redstone) | One entry in `NETWORKS` in `tools/tables/networks_table.py`, run `tools/tables/gen_networks.py` |
+| Longer or new-looking heat or cold line | `carries: "heat"` or `"cold"` in `tools/tables/networks_table.py`, run `gen_networks.py` |
+| Drive or transmission between two shafts (ratio, speed governor, clutch) | One entry in `DRIVES` in `tools/tables/drives_table.py`, run `tools/tables/gen_drives.py` |
 | Wall panel or shaft instrument with a dial | One entry in `INSTRUMENTS` in `tools/tables/instruments_table.py`, run `tools/tables/gen_instruments.py` |
 | Trap, jet, fan, sprayer, healing post: works on what is in front of it or round it | One entry in `DEVICES` in `tools/tables/area_devices_table.py`, run `tools/tables/gen_area_devices.py` |
 | Crate, cabinet, museum case, rack or plinth: keeps items and may show them | One entry in `STORAGE` in `tools/tables/storage_table.py`, run `tools/tables/gen_storage.py` |

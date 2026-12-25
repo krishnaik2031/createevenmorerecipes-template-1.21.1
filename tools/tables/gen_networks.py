@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from networks_table import NETWORKS  # noqa: E402
 from tables_common import METALS, TURN, Owned, check_keys, g, one, title, write_text  # noqa: E402
+from tables_common import ponder  # noqa: E402
 import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/netkit/GeneratedNetworks.java"
@@ -44,16 +45,32 @@ def model(owned, path, textures, boxes):
     return "%s:%s" % (g.MOD, path)
 
 
-def block(owned, uid, parts, item):
-    g.write_json(g.ASSETS / ("blockstates/%s.json" % uid), {"multipart": parts})
+def block(owned, uid, parts, item, variants=False):
+    g.write_json(g.ASSETS / ("blockstates/%s.json" % uid), {"variants" if variants else "multipart": parts})
     g.write_json(g.ASSETS / ("models/item/%s.json" % uid), {"parent": item})
     g.loot(uid)
     owned.file(g.ASSETS / ("blockstates/%s.json" % uid), g.ASSETS / ("models/item/%s.json" % uid), g.DATA / ("loot_table/blocks/%s.json" % uid))
     owned.tag("minecraft:block/mineable/pickaxe", uid)
 
 
+def cubes(owned, uid, prop, levels, metal, accent):
+    """A full block whose casing brightens with the value of `prop`; `levels`: {value: brightness}. Returns the first model."""
+    made = {}
+    for value, bright in levels.items():
+        skin = texture(owned, uid, value, art.casing(metal, art.shade(accent, bright), False))
+        path = "block/networks/%s/%s" % (uid, value)
+        g.write_model(path, {"parent": "minecraft:block/cube_all", "textures": {"all": skin}})
+        owned.file(g.ASSETS / ("models/%s.json" % path))
+        made[value] = "%s:%s" % (g.MOD, path)
+    first = next(iter(made.values()))
+    block(owned, uid, {"%s=%s" % (prop, value): {"model": model_id} for value, model_id in made.items()}, first, True)
+
+
 def assets(owned, e):
-    uid, port, metal, accent = e["id"], e["port"], METALS[e["look"][0]], e["look"][1]
+    uid, port, metal, accent = e["id"], e.get("port"), METALS[e["look"][0]], e["look"][1]
+    if e["carries"] == "cold":
+        cubes(owned, uid, "cold", {"none": 0.5, "chilled": 0.9, "frozen": 1.15, "cryogenic": 1.35, "absolute": 1.6}, metal, accent)
+        return
     skin = {"pipe": texture(owned, uid, "pipe", art.ribbed(metal, accent, False)),
             "joint": texture(owned, uid, "joint", art.casing(metal, accent, False)),
             "in": texture(owned, uid, "in", art.casing(metal, art.shade(accent, 0.6), False)),
@@ -65,6 +82,9 @@ def assets(owned, e):
     arms = [{"when": {side: "true"}, "apply": {"model": arm, **turn}} for side, turn in TURN.items()]
     item = model(owned, base + "item", pipe, [(CORE, "#joint"), (ARM, "#pipe"), (((5, 5, 11), (11, 11, 16)), "#pipe")])
     block(owned, uid, [{"apply": {"model": core}}] + arms, item)
+    if e["carries"] == "heat":
+        cubes(owned, port, "blaze", {"none": 0.5, "smouldering": 0.8, "fading": 0.9, "kindled": 1.3, "seething": 1.7}, metal, accent)
+        return
     ends = {}
     for mode in ("in", "out"):
         ends[mode] = model(owned, base + "port_" + mode, {**pipe, "flange": skin[mode]},
@@ -74,9 +94,40 @@ def assets(owned, e):
     block(owned, port, faces + arms, ends["in"])
 
 
+def row(e):
+    colour = "MapColor." + e.get("map", "METAL")
+    if e["carries"] == "heat":
+        return 'NetKit.heat("%s", "%s", %d, %d, %s);' % (e["id"], e["port"], e["reach"], superheat(e), colour)
+    if e["carries"] == "cold":
+        return 'NetKit.cold("%s", %d, %s);' % (e["id"], e["reach"], colour)
+    return 'NetKit.network("%s", "%s", new NetSpec(NetSpec.Carries.%s, %d, %d), %s);' % (
+        e["id"], e["port"], *carries(e)[:2], e["reach"], colour)
+
+
+def superheat(e):
+    return e.get("superheat", e["reach"] // 2)
+
+
+def thermal(owned, e, name, key):
+    """Names, tooltips and JEI pages of a heat or cold line."""
+    uid, reach = e["id"], e["reach"]
+    if e["carries"] == "cold":
+        owned.lang({key: name, **g.tooltip(key, e["info"], ("Beside a cold source", "Carries its cold up to _%d blocks_." % reach)),
+                    **g.info(uid, "%s Beside a Cold Plate or another cold source, it carries that level of cold up to %d blocks; machines "
+                                  "beside it are cooled." % (e["info"], reach))})
+        return
+    port, port_name = e["port"], e.get("port_name", title(e["port"]))
+    port_key = "block.%s.%s" % (g.MOD, port)
+    line = "Carries a burner's heat over _%d pieces_; superheat over %d." % (reach, superheat(e))
+    how = "Run the conduit from above a burner to below the %s, and put the basin or machine on top of that." % port_name
+    owned.lang({key: name, port_key: port_name, **g.tooltip(key, e["info"], ("Between a burner and a vent", line)),
+                **g.tooltip(port_key, e["info"], ("At the end of %s" % name, "Heats what stands on it like the burner does.")),
+                **g.info(uid, "%s %s %s" % (e["info"], line.replace("_", ""), how)),
+                **g.info(port, "Gives the heat of the burner at the other end of its %s line to what stands on it. %s" % (name, how))})
+
+
 def java():
-    rows = "".join('        NetKit.network("%s", "%s", new NetSpec(NetSpec.Carries.%s, %d, %d), MapColor.%s);\n' % (
-        e["id"], e["port"], *carries(e)[:2], e["reach"], e.get("map", "METAL")) for e in NETWORKS)
+    rows = "".join("        %s\n" % row(e) for e in NETWORKS)
     head = "import net.minecraft.world.level.material.MapColor;\n\n" if rows else ""
     return """package com.more_recipes.even_more_recipes.netkit;
 
@@ -95,17 +146,24 @@ public final class GeneratedNetworks {
 def main():
     owned = Owned(HERE / "generated_networks.json", __file__, g.TOOLS / "art.py")
     for e in NETWORKS:
-        check_keys(e, {"id", "port", "carries", "reach", "look", "craft", "port_craft", "info"}, {"name", "port_name", "map"})
-        uid, port = e["id"], e["port"]
-        if e["look"][0] not in METALS or not 1 <= e["reach"] <= 256 or uid == port:
-            sys.exit("%s: metals are %s; reach is 1 to 256; the port has its own id" % (uid, " ".join(METALS)))
+        cold = e.get("carries") == "cold"
+        ends = set() if cold else {"port", "port_craft"}
+        check_keys(e, {"id", "carries", "reach", "look", "craft", "info"} | ends, {"name", "map", "ponder"}
+                   | (set() if cold else {"port_name"}) | ({"superheat"} if e.get("carries") == "heat" else set()))
+        uid, port = e["id"], e.get("port")
+        most = {"heat": 64, "cold": 32}.get(e["carries"], 256) if isinstance(e["carries"], str) else 256
+        if e["look"][0] not in METALS or not 1 <= e["reach"] <= most or uid == port:
+            sys.exit("%s: metals are %s; reach is 1 to %d; the port has its own id" % (uid, " ".join(METALS), most))
         key, port_key = "block.%s.%s" % (g.MOD, uid), "block.%s.%s" % (g.MOD, port)
         owned.new(uid, e, key)
         assets(owned, e)
-        for made, recipe in ((uid, e["craft"]), (port, e["port_craft"])):
+        for made, recipe in ((uid, e["craft"]),) + (() if cold else ((port, e["port_craft"]),)):
             pattern, keys, *count = recipe
             g.shaped("crafting/networks/" + made, pattern, {k: one(v) for k, v in keys.items()}, made, *count)
             owned.file(g.RECIPES / ("crafting/networks/%s.json" % made))
+        if e["carries"] in ("heat", "cold"):
+            thermal(owned, e, e.get("name", title(uid)), key)
+            continue
         words = carries(e)[2]
         name, port_name = e.get("name", title(uid)), e.get("port_name", title(port))
         owned.lang({key: name, port_key: port_name,
@@ -118,6 +176,7 @@ def main():
     write_text(JAVA, java())
     gone = owned.finish()
     print("%d networks, %d removed" % (len(NETWORKS), gone))
+    ponder()
 
 
 if __name__ == "__main__":
