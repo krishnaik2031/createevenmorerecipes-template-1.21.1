@@ -814,6 +814,135 @@
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/platform_pillar.json"
     ]
   },
+  "station_railing": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_railing.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_railing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_railing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_railing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_railing.json"
+    ]
+  },
+  "station_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_lamp.json"
+    ]
+  },
+  "station_bench": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_bench.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/station_bench_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/station_bench.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/station_bench.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/station_bench.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/station_bench.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/station_bench.json"
+    ]
+  },
+  "timetable_board": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/timetable_board.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/timetable_board_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/timetable_board.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/timetable_board.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/timetable_board.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/timetable_board.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/timetable_board.json"
+    ]
+  },
+  "tower_lattice": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tower_lattice.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tower_lattice.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tower_lattice.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tower_lattice.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tower_lattice.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tower_lattice.json"
+    ]
+  },
+  "tower_footing": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tower_footing.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/tower_footing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/tower_footing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/tower_footing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/tower_footing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/tower_footing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/tower_footing.json"
+    ]
+  },
+  "canopy_roof": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/canopy_roof.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/canopy_roof.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/canopy_roof.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/canopy_roof.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/canopy_roof.json"
+    ]
+  },
+  "canopy_roof_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/canopy_roof_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/canopy_roof_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/canopy_roof_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/canopy_roof_slab.json"
+    ]
+  },
+  "canopy_roof_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/canopy_roof_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/canopy_roof_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/canopy_roof_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/canopy_roof_stairs.json"
+    ]
+  },
+  "canopy_roof_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/canopy_roof_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/canopy_roof_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/canopy_roof_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/canopy_roof_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/canopy_roof_wall.json"
+    ]
+  },
   "tea_house_lantern": {
     "shape": "lamp",
     "tool": "axe",

@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -33,7 +34,9 @@ public class CartCatcherRailBlock extends StraightRailBlock {
         if (level.isClientSide || state.getValue(POWERED) || cart.isRemoved())
             return;
         ItemStack item = cart.getPickResult();
-        boolean loaded = cart instanceof Container container && !container.isEmpty();
+        // A mounted contraption rides the cart: ejecting it would tear the contraption off, so such a cart is held.
+        boolean loaded = cart instanceof Container container && !container.isEmpty()
+            || cart.getPassengers().stream().anyMatch(e -> !(e instanceof LivingEntity));
         boolean caught = !loaded && !item.isEmpty() && CartRails.forInventory(level, pos, handler -> {
             if (!ItemHandlerHelper.insertItemStacked(handler, item, true).isEmpty())
                 return false;

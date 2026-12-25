@@ -17,6 +17,8 @@ public final class GeneratedItems {
     static {
         add("ballistic_plate", new Item.Properties());
         add("blast_hinge", new Item.Properties());
+        add("titanium_screen_panel", new Item.Properties());
+        add("titanium_eccentric", new Item.Properties());
         add("factory_time_upgrade", new Item.Properties().stacksTo(16));
         add("factory_efficiency_upgrade", new Item.Properties().stacksTo(16));
         add("firewood", new Item.Properties());

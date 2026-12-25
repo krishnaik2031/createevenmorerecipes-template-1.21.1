@@ -88,6 +88,42 @@ public final class GeneratedDecor {
         add("station_brick_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
         add("station_brick_wall", WallBlock::new, Blocks.ANDESITE);
         add("platform_pillar", RotatedPillarBlock::new, Blocks.ANDESITE);
+        shaped("station_railing", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 14, 2, 16, 16},
+            new double[] {14, 0, 14, 16, 16, 16},
+            new double[] {2, 14, 14, 14, 16, 16},
+            new double[] {2, 7, 14.5, 14, 8.5, 15.5});
+        shaped("station_lamp", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("station_bench", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 6, 5, 15, 8, 11},
+            new double[] {1, 8, 11, 15, 15, 13},
+            new double[] {2, 0, 6, 4, 6, 12},
+            new double[] {12, 0, 6, 14, 6, 12});
+        shaped("timetable_board", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 2, 14, 15, 14, 15},
+            new double[] {0, 1, 15, 16, 15, 16},
+            new double[] {0, 14, 13, 16, 15, 15});
+        shaped("tower_lattice", BoxDecorBlock.Pillar::new, Blocks.ANDESITE, 0, false,
+            new double[] {1, 0, 1, 3, 16, 3},
+            new double[] {13, 0, 1, 15, 16, 3},
+            new double[] {1, 0, 13, 3, 16, 15},
+            new double[] {13, 0, 13, 15, 16, 15},
+            new double[] {3, 7, 1, 13, 9, 3},
+            new double[] {3, 7, 13, 13, 9, 15},
+            new double[] {1, 7, 3, 3, 9, 13},
+            new double[] {13, 7, 3, 15, 9, 13});
+        shaped("tower_footing", BoxDecorBlock::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 0, 16, 6, 16},
+            new double[] {3, 6, 3, 13, 10, 13},
+            new double[] {5, 10, 5, 11, 16, 11});
+        add("canopy_roof", Block::new, Blocks.ANDESITE);
+        add("canopy_roof_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("canopy_roof_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("canopy_roof_wall", WallBlock::new, Blocks.ANDESITE);
         shaped("tea_house_lantern", BoxDecorBlock::new, Blocks.BAMBOO_PLANKS, 15, false,
             new double[] {5, 1, 5, 11, 9, 11},
             new double[] {4, 9, 4, 12, 11, 12},

@@ -24,6 +24,13 @@ ITEMS = [
      {"tip": "Stamped from two _Armour Plates_ by the _Drop Press_. Goes into _Armour Steel_ armour."}),
     ("blast_hinge", ("gear", (96, 108, 92)), [],
      {"tip": "Stamped by the _Drop Press_. Hangs a _Bulkhead Door_."}),
+    # ---- Sifting Industry chat 6: big screening ----
+    ("titanium_screen_panel", ("plate", (188, 190, 200)),
+     ("shaped", ["RWR", "WWW", "RWR"], {"R": "#createevenmorerecipes:gated/rods/titanium", "W": "steel_wire"}, 2),
+     {"name": "Titanium Screen Panel", "tip": "A woven deck for the _Grand Screening Plant_."}),
+    ("titanium_eccentric", ("gear", (178, 180, 192), (110, 116, 130)),
+     ("shaped", [" P ", "PSP", " T "], {"P": "#createevenmorerecipes:gated/plates/titanium", "S": "create:shaft", "T": "thermal_mechanism"}, 1),
+     {"name": "Titanium Eccentric", "tip": "An off-centre weight that shakes. Goes into the _Grand Screening Plant_ and the _Vibration Motor_."}),
     ("factory_time_upgrade", ("board", (176, 141, 66), (90, 170, 220)),
      ("shaped", [" P ", "BCB", " P "], {"P": "create:precision_mechanism", "B": "#c:plates/brass", "C": "minecraft:clock"}, 1),
      {"name": "Factory Time Upgrade", "tip": "Right-click a Factory Ledger: trips may last _1 hour_ longer. Two at most, never over 8 hours.", "stack": 16,
