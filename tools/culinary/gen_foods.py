@@ -74,7 +74,8 @@ def java(foods, placed):
         opts["block"].upper(), opts["servings"], opts["block"], name.upper()) for name, opts in placed)
     return """package com.more_recipes.even_more_recipes.culinary;
 
-%simport java.util.List;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.more_recipes.even_more_recipes.util.FoodSet;
 
@@ -93,13 +94,13 @@ public final class FoodTable {
     public static void init() {}
 
     public static List<ItemStack> tabItems() {
-%s    }
+        List<ItemStack> items = new ArrayList<>(FOODS.tabItems());
+        items.addAll(Servings.tabItems());
+        return items;
+    }
 }
-""" % ("import java.util.ArrayList;\n" if placed else "",
-       "import net.minecraft.world.level.block.Block;\nimport net.neoforged.neoforge.registries.DeferredBlock;\n" if placed else "",
-       "\n" + fields + "\n" if fields else "",
-       "        List<ItemStack> items = new ArrayList<>(FOODS.tabItems());\n        items.addAll(Servings.tabItems());\n        return items;\n"
-       if placed else "        return FOODS.tabItems();\n")
+""" % ("import net.minecraft.world.level.block.Block;\nimport net.neoforged.neoforge.registries.DeferredBlock;\n" if placed else "",
+       "\n" + fields + "\n" if fields else "")
 
 
 def main():
