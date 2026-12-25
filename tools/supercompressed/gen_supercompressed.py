@@ -96,7 +96,7 @@ AUTO = [
     # (compressed id, has tanks | the summary parts as text)
     ("compressed_sawmill", False), ("compressed_seed_oil_press", True), ("compressed_glassworks", True),
     ("compressed_dairy_churn", True), ("compressed_smokehouse", False), ("compressed_sluice_box", True),
-    ("compressed_kinetic_sifter", True), ("compressed_composter_drum", True), ("compressed_jaw_crusher", False),
+    ("compressed_kinetic_sifter", True), ("compressed_deck_sifter", True), ("compressed_composter_drum", True), ("compressed_jaw_crusher", False),
     ("compressed_electrolyzer", True), ("compressed_gas_compressor", True), ("compressed_juice_press", True),
     ("compressed_cryo_chiller", True), ("compressed_cryo_quench_chamber", True), ("compressed_solvent_extractor", True),
     ("compressed_pot_still", True), ("compressed_pottery_kiln", True),
