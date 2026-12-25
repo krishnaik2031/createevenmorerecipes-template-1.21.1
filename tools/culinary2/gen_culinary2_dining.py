@@ -33,6 +33,7 @@ sys.path.insert(0, str(HERE.parent / "culinary"))
 sys.path.insert(0, str(HERE.parent / "workshop"))
 sys.path.insert(0, str(HERE.parent / "fluids2"))
 from culinary_common import DATA, MOD, MODID_DATA, append_tag, asset, mod, write_json, write_lang  # noqa: E402
+from foods_table import FOODS  # noqa: E402
 from culinary2_table import (BALANCED_MIN_GROUPS, BALANCED_TICKS, FEAST_ART, FEAST_DISHES, FEAST_SERVINGS, FEASTS, FOOD_GROUPS,  # noqa: E402
                              HAT_MILESTONE, JOURNAL_MILESTONES, PACKED)
 import culinary_table as ct  # noqa: E402
@@ -442,6 +443,9 @@ def food_groups():
         ordered = [g for g in PRIORITY if g in groups] if dish not in SERVING_GROUPS else [g for g in SERVING_GROUPS[dish].split(",")]
         if ordered:
             result[dish] = ordered[:3]
+    for line in FOODS:  # tools/culinary/foods_table.py lines that name their groups
+        if len(line) > 4 and "groups" in line[4]:
+            result[line[0]] = line[4]["groups"].split(",")
     edible = set(ct.edible_ids())
     for item, spec in BASE.items():
         if item not in result and (item.startswith("minecraft:") or item in edible):

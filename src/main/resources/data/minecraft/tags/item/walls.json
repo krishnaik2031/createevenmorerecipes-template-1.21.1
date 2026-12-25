@@ -58,6 +58,7 @@
     "createevenmorerecipes:blast_tile_wall",
     "createevenmorerecipes:depot_floor_wall",
     "createevenmorerecipes:hazard_paving_wall",
+    "createevenmorerecipes:terracotta_kitchen_tile_wall",
     "createevenmorerecipes:riveted_steel_plate_wall"
   ]
 }

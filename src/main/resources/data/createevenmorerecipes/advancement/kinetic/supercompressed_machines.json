@@ -186,6 +186,26 @@
         ]
       }
     },
+    "supercompressed_braising_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_braising_pot"
+          }
+        ]
+      }
+    },
+    "supercompressed_breading_station": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_breading_station"
+          }
+        ]
+      }
+    },
     "supercompressed_brewing_kettle": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -776,6 +796,16 @@
         ]
       }
     },
+    "supercompressed_dumpling_folder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_dumpling_folder"
+          }
+        ]
+      }
+    },
     "supercompressed_egg_collector": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1286,6 +1316,16 @@
         ]
       }
     },
+    "supercompressed_marinating_tub": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_marinating_tub"
+          }
+        ]
+      }
+    },
     "supercompressed_mechanical_fisher": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1636,6 +1676,16 @@
         ]
       }
     },
+    "supercompressed_rice_cooker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_rice_cooker"
+          }
+        ]
+      }
+    },
     "supercompressed_rifling_bench": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1686,6 +1736,16 @@
         ]
       }
     },
+    "supercompressed_rotisserie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_rotisserie"
+          }
+        ]
+      }
+    },
     "supercompressed_salt_crystallizer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1722,6 +1782,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_sap_boiler"
+          }
+        ]
+      }
+    },
+    "supercompressed_sauce_mill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sauce_mill"
           }
         ]
       }
@@ -1822,6 +1892,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_shot_peening_cabinet"
+          }
+        ]
+      }
+    },
+    "supercompressed_skewer_grill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_skewer_grill"
           }
         ]
       }
@@ -2226,6 +2306,8 @@
       "supercompressed_binary_cycle_turbine",
       "supercompressed_blast_furnace_controller",
       "supercompressed_bone_mill",
+      "supercompressed_braising_pot",
+      "supercompressed_breading_station",
       "supercompressed_brewing_kettle",
       "supercompressed_brick_oven",
       "supercompressed_brick_press",
@@ -2285,6 +2367,7 @@
       "supercompressed_drill_press",
       "supercompressed_drip_oiler",
       "supercompressed_drop_press",
+      "supercompressed_dumpling_folder",
       "supercompressed_egg_collector",
       "supercompressed_electrolyzer",
       "supercompressed_enrober",
@@ -2336,6 +2419,7 @@
       "supercompressed_lapidary_bench",
       "supercompressed_log_splitter",
       "supercompressed_magnetic_separator",
+      "supercompressed_marinating_tub",
       "supercompressed_mechanical_fisher",
       "supercompressed_mechanical_loom",
       "supercompressed_membrane_press",
@@ -2371,15 +2455,18 @@
       "supercompressed_redox_discharger",
       "supercompressed_retting_tank",
       "supercompressed_reverse_osmosis_unit",
+      "supercompressed_rice_cooker",
       "supercompressed_rifling_bench",
       "supercompressed_riveting_press",
       "supercompressed_rock_candy_crystallizer",
       "supercompressed_rope_walk",
       "supercompressed_rotary_screen",
+      "supercompressed_rotisserie",
       "supercompressed_salt_crystallizer",
       "supercompressed_sand_reclaimer",
       "supercompressed_sandwich_station",
       "supercompressed_sap_boiler",
+      "supercompressed_sauce_mill",
       "supercompressed_sausage_stuffer",
       "supercompressed_sawmill",
       "supercompressed_scrap_baler",
@@ -2390,6 +2477,7 @@
       "supercompressed_shaker_table",
       "supercompressed_shearer",
       "supercompressed_shot_peening_cabinet",
+      "supercompressed_skewer_grill",
       "supercompressed_sluice_box",
       "supercompressed_smokehouse",
       "supercompressed_soft_serve_machine",

@@ -15,7 +15,7 @@ chat_topic: CulinaryThree
 - Build after Dessert Expansion chats 8 to 10 (`archive/dessert-expansion-plan.md`): both edit the food tables and `en_us.json`.
 
 ## Features and chats
-1. Chat 1, hands-on stations (Sonnet medium): 1 Marinating Tub (cold; marinated meats, ceviche, gravlax); 2 Rotisserie (heated, Brass; roast chicken, doner, shawarma, porchetta); 3 Skewer Grill (heated; yakitori, satay, souvlaki, street corn); 4 Sauce Mill (pesto, salsa, guacamole, hummus, curry pastes); 5 Breading Station (schnitzel, katsu, tempura, finished in the Deep Fryer); 6 Dumpling Folder (ravioli, gyoza, pierogi, empanadas, wontons); 7 Rice Cooker (heated, Brass; congee, risotto, donburi, jollof); 8 Braising Pot (heated; bourguignon, tagine, carnitas, short ribs).
+1. DONE 2026-12-25. Chat 1, hands-on stations (Sonnet medium): 1 Marinating Tub (cold; marinated meats, ceviche, gravlax); 2 Rotisserie (heated, Brass; roast chicken, doner, shawarma, porchetta); 3 Skewer Grill (heated; yakitori, satay, souvlaki, street corn); 4 Sauce Mill (pesto, salsa, guacamole, hummus, curry pastes); 5 Breading Station (schnitzel, katsu, tempura, finished in the Deep Fryer); 6 Dumpling Folder (ravioli, gyoza, pierogi, empanadas, wontons); 7 Rice Cooker (heated, Brass; congee, risotto, donburi, jollof); 8 Braising Pot (heated; bourguignon, tagine, carnitas, short ribs).
 2. Chat 2, finishers and the restaurant (Sonnet medium): 9 Salamander Broiler (heated, Brass; lasagna, gratins, French onion soup, melts); 10 Noodle Bar (Brass; ramen, pho, udon, laksa); 11 Sous Vide Bath (water and heat, Brass; steaks, confit, soft eggs); 12 six placeable feasts (whole roast, taco platter and others); 13 combo platters on the Plating Station; 14 diner orders at the Freight Office, paying vouchers; 15 Restaurant Kitchen Grand Multiblock for bulk cooking.
 
 Gates: Andesite Mechanism unless marked Brass (Create's Precision Mechanism). Twins are Thermal gated.
@@ -24,6 +24,8 @@ Gates: Andesite Mechanism unless marked Brass (Create's Precision Mechanism). Tw
 - Stations: `tools/tables/machines_table.py` (`gen_machines.py`: three tiers, JEI, Ponder, heat, cold, two fluids).
 - Dishes and feasts: `tools/culinary/foods_table.py` (`servings` for feasts).
 - Orders: `contracts_table.py`. Multiblock: `multiblocks_table.py`. Advancements: `advancements_table.py`. Decor: `tools/decor/gen_decor.py`.
+
+Built in chat 1: notes in `guide/systems/culinary.md` "Culinary III chat 1 as built" (guacamole is made from zucchini, there is no avocado).
 
 ## Extras to fold in per chat
 JEI info pages, Ponder scenes, advancements, Display Link sources (free with the machine kit) and a few kitchen decor blocks.

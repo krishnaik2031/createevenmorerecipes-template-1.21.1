@@ -203,6 +203,7 @@
     "createevenmorerecipes:blast_tile_slab",
     "createevenmorerecipes:depot_floor_slab",
     "createevenmorerecipes:hazard_paving_slab",
+    "createevenmorerecipes:terracotta_kitchen_tile_slab",
     "createevenmorerecipes:riveted_steel_plate_slab"
   ]
 }
