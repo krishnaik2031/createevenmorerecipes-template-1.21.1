@@ -1,9 +1,9 @@
 package com.more_recipes.even_more_recipes.supply.contracts;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.equipment.wrench.WrenchItem;
 import com.simibubi.create.foundation.block.IBE;
+import com.more_recipes.even_more_recipes.util.HorizontalFacingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -12,42 +12,22 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Players' own orders. Owner: an item on the upper half asks for it, on the lower half puts it up as payment; sneak with an empty
  * hand cancels. Others: sneak with an empty hand takes or gives back the job, then deliver by hand, funnel or package.
  */
-public class PlayerOrderBoardBlock extends HorizontalDirectionalBlock
+public class PlayerOrderBoardBlock extends HorizontalFacingBlock
     implements IBE<PlayerOrderBoardBlockEntity>, IWrenchable {
-    public static final MapCodec<PlayerOrderBoardBlock> CODEC = simpleCodec(PlayerOrderBoardBlock::new);
-
     public PlayerOrderBoardBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder.add(FACING));
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override
@@ -105,6 +85,6 @@ public class PlayerOrderBoardBlock extends HorizontalDirectionalBlock
 
     @Override
     public BlockEntityType<? extends PlayerOrderBoardBlockEntity> getBlockEntityType() {
-        return Contracts.ORDERS_BE.get();
+        return Contracts.ORDERS.type();
     }
 }

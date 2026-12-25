@@ -19,6 +19,6 @@ public class CompanyLedgerBlock extends ContractBoardBlock {
 
     @Override
     public BlockEntityType<? extends ContractBoardBlockEntity> getBlockEntityType() {
-        return Contracts.COMPANY_BE.get();
+        return Contracts.COMPANY.type();
     }
 }

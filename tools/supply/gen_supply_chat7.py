@@ -91,6 +91,8 @@ def lang():
         p + "cancelled": "Order cancelled", p + "quit": "You gave the job back", p + "taken": "%s already has this job",
         p + "not_ready": "The order needs wanted items and a payment", p + "accepted": "Job taken: deliver by hand or funnel",
     }
+    entries.update(g.tooltip("block.%s.player_order_board" % g.MOD, "Post your own order with held payment"))
+    entries.update(g.tooltip("block.%s.company_ledger" % g.MOD, "Ranks every player by freight reputation"))
     entries.update(g.info("player_order_board", "Right-click the upper half with items to ask for them and the lower half "
                           "to hold them as payment. Another player sneaks with an empty hand to take the job and delivers by "
                           "hand, funnel or package. Once filled, you collect the goods and they collect the payment."))

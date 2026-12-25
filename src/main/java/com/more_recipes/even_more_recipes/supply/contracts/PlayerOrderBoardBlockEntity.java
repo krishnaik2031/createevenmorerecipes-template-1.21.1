@@ -59,8 +59,8 @@ public class PlayerOrderBoardBlockEntity extends SmartBlockEntity implements IHa
         super(type, pos, state);
     }
 
-    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Contracts.ORDERS_BE.get(), (be, side) -> be.handler);
+    IItemHandler handler() {
+        return handler;
     }
 
     @Override

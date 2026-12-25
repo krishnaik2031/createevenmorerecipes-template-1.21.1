@@ -26474,6 +26474,8 @@
   "contract.createevenmorerecipes.fuel_blend": "Fuel Blend",
   "contract.createevenmorerecipes.refinery_bulk": "Bulk Lubricant",
   "contract.createevenmorerecipes.harbour_water": "Harbour Water",
+  "block.createevenmorerecipes.player_order_board.tooltip.summary": "Post your own order with held payment",
+  "block.createevenmorerecipes.company_ledger.tooltip.summary": "Ranks every player by freight reputation",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",

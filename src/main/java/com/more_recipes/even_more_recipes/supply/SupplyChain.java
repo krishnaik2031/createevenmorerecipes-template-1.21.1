@@ -172,7 +172,6 @@ public final class SupplyChain {
         InlineBlockEntity.registerCapabilities(event, SCAN_POST_BE.get());
         LostOfficeBlockEntity.registerCapabilities(event, LOST_OFFICE_BE.get());
         DeliveryDockBlockEntity.registerCapabilities(event);
-        com.more_recipes.even_more_recipes.supply.contracts.PlayerOrderBoardBlockEntity.registerCapabilities(event);
     }
 
     /** Called inside commonSetup's enqueueWork. */
