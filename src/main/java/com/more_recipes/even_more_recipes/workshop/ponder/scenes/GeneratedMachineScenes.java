@@ -47,6 +47,7 @@ public final class GeneratedMachineScenes {
         "compressed_press_brake",
         "phosphating_bath",
         "compressed_phosphating_bath",
+        "tracking_checkpoint",
         "yield_monitor",
     };
 
@@ -75,6 +76,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("press_brake", GeneratedMachineScenes::pressBrake, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("phosphating_bath"), id("compressed_phosphating_bath"))
             .addStoryBoard("phosphating_bath", GeneratedMachineScenes::phosphatingBath, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("tracking_checkpoint"))
+            .addStoryBoard("tracking_checkpoint", GeneratedMachineScenes::trackingCheckpoint, tag);
         helper.forComponents(id("yield_monitor"))
             .addStoryBoard("yield_monitor", GeneratedMachineScenes::yieldMonitor, AllCreatePonderTags.REDSTONE, tag);
     }
@@ -865,6 +868,31 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Phosphating Bath works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(101);
+        scene.markAsFinished();
+    }
+
+    public static void trackingCheckpoint(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tracking_checkpoint", "Controlling a rail with the Tracking Checkpoint");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(63)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Put it in a line to follow packages as they ride past.");
+        scene.idle(73);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It sits in the rail and acts on the trolleys that match its rule.");
+        scene.idle(82);
         scene.markAsFinished();
     }
 

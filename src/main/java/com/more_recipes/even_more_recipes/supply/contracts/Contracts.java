@@ -55,6 +55,17 @@ public final class Contracts {
     public static final BlockKit<CompanyLedgerBlock, CompanyLedgerBlockEntity> COMPANY = BlockKit
         .block("company_ledger", CompanyLedgerBlock::new, props(MapColor.COLOR_PURPLE))
         .entity(CompanyLedgerBlockEntity::new).tab();
+    public static final BlockKit<IntermodalTerminalBlock, IntermodalTerminalBlockEntity> TERMINAL = BlockKit
+        .block("intermodal_terminal", IntermodalTerminalBlock::new, props(MapColor.COLOR_GRAY))
+        .entity(IntermodalTerminalBlockEntity::new)
+        .items(be -> be.bay().items).fluids(be -> be.bay().fluids).tab();
+    public static final BlockKit<TrolleyDockBlock, TrolleyDockBlockEntity> TROLLEY_DOCK = BlockKit
+        .block("trolley_delivery_dock", TrolleyDockBlock::new, props(MapColor.COLOR_ORANGE))
+        .entity(TrolleyDockBlockEntity::new)
+        .items(be -> be.bay().items).fluids(be -> be.bay().fluids).tab();
+    public static final BlockKit<HatchFeedBlock, HatchFeedBlockEntity> HATCH_FEED = BlockKit
+        .block("hatch_feed_station", HatchFeedBlock::new, props(MapColor.COLOR_LIGHT_BLUE))
+        .entity(HatchFeedBlockEntity::new).tab();
     public static final DeferredHolder<DisplaySource, ContractDisplaySources.Company> COMPANY_SOURCE =
         DISPLAY_SOURCES.register("company_ledger", ContractDisplaySources.Company::new);
 
@@ -102,6 +113,7 @@ public final class Contracts {
     public static void commonSetup() {
         DisplaySource.BY_BLOCK.add(BOARD.get(), BOARD_SOURCE.get());
         DisplaySource.BY_BLOCK.add(COMPANY.block().get(), COMPANY_SOURCE.get());
+        DisplaySource.BY_BLOCK.add(TERMINAL.block().get(), DOCK_SOURCE.get());
         DisplaySource.BY_BLOCK.add(DOCK.get(), DOCK_SOURCE.get());
     }
 
