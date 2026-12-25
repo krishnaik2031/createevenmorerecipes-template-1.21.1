@@ -15,6 +15,7 @@ public final class GeneratedItems {
     private static final List<DeferredItem<Item>> ITEMS = new ArrayList<>();
 
     static {
+        add("spent_catalyst", new Item.Properties());
         add("titanium_screen_panel", new Item.Properties());
         add("titanium_eccentric", new Item.Properties());
         add("factory_time_upgrade", new Item.Properties().stacksTo(16));
