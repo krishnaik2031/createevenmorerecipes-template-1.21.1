@@ -227,15 +227,31 @@ def steps_scene(e):
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("%s", %s);
         scene.configureBasePlate(0, 0, %d);
-        scene.world().showSection(util.select().layer(0), Direction.UP);
+%s        scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(10);
-""" % (camel(e["id"]), e["id"], q(e["title"]), e["size"])
+""" % (camel(e["id"]), e["id"], q(e["title"]), e["size"],
+           "        scene.scaleSceneView(%.2ff);\n" % (8 / e["size"]) if e["size"] > 9 else "")
     for kind, *a in e["steps"]:
         if kind in ("show", "hide"):
             side = a[1].upper() if len(a) > 1 else "DOWN" if kind == "show" else "UP"
             out += "        scene.world().%sSection(%s, Direction.%s);\n        scene.idle(%d);\n" % (kind, where(a[0]), side, 10 if kind == "show" else 15)
         elif kind == "text":
             out += text(middle(a[0]), a[1], colour=COLOURS[a[2]] if len(a) > 2 else None)
+        elif kind == "layers":
+            low, high = a[0]
+            for y in range(low[1], high[1] + 1):
+                out += "        scene.world().showSection(%s, Direction.DOWN);\n        scene.idle(%d);\n" % (
+                    where(((low[0], y, low[2]), (high[0], y, high[2]))), a[1] if len(a) > 1 else 8)
+        elif kind == "highlight":
+            colour = COLOURS[a[1]] if len(a) > 1 else "GREEN"
+            words = a[2] if len(a) > 2 else None
+            ticks = max(60, 20 + len(words or "") * 4 // 5)
+            out += "        scene.overlay().showOutline(PonderPalette.%s, new Object(), %s, %d);\n" % (colour, where(a[0]), ticks)
+            if words:
+                first = a[0][0] if isinstance(a[0][0], tuple) else a[0]
+                out += text(middle(first), words, colour=colour)
+            else:
+                out += "        scene.idle(%d);\n" % ticks
         elif kind == "wait":
             out += "        scene.idle(%d);\n" % a[0]
         elif kind == "spin":

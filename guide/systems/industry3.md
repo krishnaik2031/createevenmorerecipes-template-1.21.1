@@ -25,6 +25,8 @@ Industry III-B: the Paper Mill Line makes Cellulose Pulp and Black Liquor (`Indu
 Recipes are Steel-gated (`gated/{plates,ingots}/steel`) and the controller contains a Thermal Mechanism. No recipe produces metal (pickling only turns weathered copper into a copper block).
 
 ## Generator
+**Own behaviour:** an entry's `"hook"` names a class of `industry3/frame/hook/` implementing `FrameHook` (tick, extra run condition, speed, on completion, goggle lines); one instance per machine, so keep state out of it.
+
 **New machines:** one entry in `tools/tables/frames_table.py`, run `tools/tables/gen_frames.py`; it writes the `FrameMachine` line between the `// <table>` marks and the recipes, then runs the generator below. The older 36 stay as they are.
 
 `tools/industry3/gen_industry3_assets.py` writes all 356 blocks' assets, crafting and frame recipes, advancements (one per machine plus `frame_tier_compressed` / `_cast_iron` / `_titanium` / `_carbon_steel` / `_cryosteel`), lang and the item/pickaxe tag entries (sorted, idempotent). Never hand-edit those files.

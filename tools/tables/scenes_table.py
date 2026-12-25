@@ -6,10 +6,13 @@ An entry is a dict:
   id        name of the scene, not used by another
   title     "Filling a tank with a hose"
   for       [ids] of the blocks and items that show it (ours)
-  build     {(x, y, z): "block id"} or {(x, y, z): ("block id", {"facing": "north"})}; the checkered plate is y = 0, 5 by 5 from (0, 0, 0)
+  build     {(x, y, z): "block id"} or {(x, y, z): ("block id", {"facing": "north"})}; a pair of corners ((x, y, z), (x, y, z)) as
+            the key fills that box; the checkered plate is y = 0, 5 by 5 from (0, 0, 0)
   steps     a list, in order:
     ("show", where[, "up"])              appears, moving down (or up north east south west). `where`: (x, y, z), or two corners ((..), (..))
     ("hide", where[, "up"])              goes away
+    ("layers", ((..), (..))[, ticks])    a box appears layer by layer from the bottom (8 ticks apart)
+    ("highlight", where[, "green"[, "Words."]])   outlines it, with a text if given
     ("text", (x, y, z), "Words."[, "red" | "green" | "blue" | "fast" | "input" | "output"])     points at the block and waits until it is read
     ("wait", ticks)
     ("spin", where, rpm)                 turns kinetic blocks; 0 stops them
@@ -20,7 +23,7 @@ An entry is a dict:
     ("drop", (x, y, z), "item id")       an item falls onto the block
     ("signal", where)                    turns redstone on or off (levers, dust, lamps)
 Optional:
-  size      5 (default): the plate's width; up to 9
+  size      5 (default): the plate's width; up to 15 (above 9 the camera zooms out)
 
 Example:
   {"id": "relic_case_showing", "title": "Showing finds in the Relic Case", "for": ["relic_case"], "build": {(2, 1, 2): ("relic_case", {"facing": "north"})},

@@ -19,11 +19,13 @@ TIERS = ["", "compressed_", "cast_iron_", "titanium_", "carbon_steel_", "cryoste
 
 def check(e):
     uid = e["id"]
-    check_keys(e, {"id", "shape", "body", "special", "info", "recipes"}, {"name"})
+    check_keys(e, {"id", "shape", "body", "special", "info", "recipes"}, {"name", "hook"})
     if e["shape"] not in ("tower", "line", "hall"):
         sys.exit("%s: shapes are tower line hall" % uid)
     if any('"' in e.get(k, "") for k in ("name", "body", "special", "info")):
         sys.exit("%s: no double quotes in its texts" % uid)
+    if "hook" in e and not (JAVA.parent / "hook" / (e["hook"] + ".java")).is_file():
+        sys.exit("%s: write %s/hook/%s.java first (implements FrameHook)" % (uid, JAVA.parent.relative_to(g.ROOT), e["hook"]))
     if not e["recipes"]:
         sys.exit("%s: a machine needs at least one recipe" % uid)
     for name, ins, outs, *extra in e["recipes"]:
@@ -43,7 +45,7 @@ def main():
         uid, name = e["id"], e.get("name", title(e["id"]))
         owned.new(uid, e, "block.%s.%s_controller" % (g.MOD, uid))
         lines += ['        new FrameMachine("%s", "%s", FrameShape.%s, "%s", "%s",' % (uid, name, e["shape"].upper(), e["body"], e["special"]),
-                  '            "%s"),' % e["info"]]
+                  '            "%s"%s),' % (e["info"], ", new com.more_recipes.even_more_recipes.industry3.frame.hook.%s()" % e["hook"] if "hook" in e else "")]
     fill_marks(JAVA, lines)
     if owned.changed():
         subprocess.run([sys.executable, str(ASSETS)], check=True)
