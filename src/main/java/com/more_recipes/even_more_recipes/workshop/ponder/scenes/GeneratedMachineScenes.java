@@ -97,6 +97,39 @@ public final class GeneratedMachineScenes {
         "compressed_drop_press",
         "hose_crimper",
         "compressed_hose_crimper",
+        "fluid_stock_link",
+        "compressed_fluid_stock_link",
+        "tank_farm_board",
+        "dispensing_tap",
+        "compressed_dispensing_tap",
+        "fluid_marker",
+        "scan_post",
+        "lost_package_office",
+        "tracking_tablet",
+        "network_monitor",
+        "stock_alarm_panel",
+        "order_scheduler",
+        "network_remote",
+        "freight_office",
+        "steel_freight_office",
+        "titanium_freight_office",
+        "delivery_dock",
+        "compressed_delivery_dock",
+        "contract_board",
+        "contract_clipboard",
+        "freight_voucher",
+        "player_order_board",
+        "company_ledger",
+        "intermodal_terminal",
+        "trolley_delivery_dock",
+        "hatch_feed_station",
+        "tracking_checkpoint",
+        "gm_supply_hatch",
+        "gm_fluid_supply_hatch",
+        "gm_dispatch_hatch",
+        "gm_maintenance_bin",
+        "factory_floor_board",
+        "recipe_card",
         "chlorinator",
         "uv_steriliser",
         "drinking_fountain",
@@ -216,7 +249,6 @@ public final class GeneratedMachineScenes {
         "cistern",
         "brine_tank",
         "gas_holder",
-        "tracking_checkpoint",
         "overflow_plate",
         "void_plate",
         "low_level_plate",
@@ -303,6 +335,24 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("drop_press", GeneratedMachineScenes::dropPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("hose_crimper"), id("compressed_hose_crimper"))
             .addStoryBoard("hose_crimper", GeneratedMachineScenes::hoseCrimper, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("fluid_stock_link"), id("compressed_fluid_stock_link"), id("tank_farm_board"))
+            .addStoryBoard("supply_fluid_stock", GeneratedMachineScenes::supplyFluidStock, tag);
+        helper.forComponents(id("dispensing_tap"), id("compressed_dispensing_tap"), id("fluid_marker"))
+            .addStoryBoard("supply_dispensing_tap", GeneratedMachineScenes::supplyDispensingTap, tag);
+        helper.forComponents(id("scan_post"), id("lost_package_office"), id("tracking_tablet"))
+            .addStoryBoard("supply_tracking", GeneratedMachineScenes::supplyTracking, tag);
+        helper.forComponents(id("network_monitor"), id("stock_alarm_panel"), id("order_scheduler"), id("network_remote"))
+            .addStoryBoard("supply_control", GeneratedMachineScenes::supplyControl, tag);
+        helper.forComponents(id("freight_office"), id("steel_freight_office"), id("titanium_freight_office"), id("delivery_dock"), id("compressed_delivery_dock"), id("contract_board"), id("contract_clipboard"), id("freight_voucher"))
+            .addStoryBoard("supply_contracts", GeneratedMachineScenes::supplyContracts, tag);
+        helper.forComponents(id("player_order_board"), id("company_ledger"))
+            .addStoryBoard("supply_player_orders", GeneratedMachineScenes::supplyPlayerOrders, tag);
+        helper.forComponents(id("intermodal_terminal"))
+            .addStoryBoard("supply_intermodal", GeneratedMachineScenes::supplyIntermodal, tag);
+        helper.forComponents(id("trolley_delivery_dock"), id("hatch_feed_station"), id("tracking_checkpoint"))
+            .addStoryBoard("supply_rail_docks", GeneratedMachineScenes::supplyRailDocks, tag);
+        helper.forComponents(id("gm_supply_hatch"), id("gm_fluid_supply_hatch"), id("gm_dispatch_hatch"), id("gm_maintenance_bin"), id("factory_floor_board"), id("recipe_card"))
+            .addStoryBoard("supply_factory", GeneratedMachineScenes::supplyFactory, tag);
         helper.forComponents(id("chlorinator"), id("uv_steriliser"))
             .addStoryBoard("making_drinking_water", GeneratedMachineScenes::makingDrinkingWater, tag);
         helper.forComponents(id("drinking_fountain"), id("water_cooler"))
@@ -3083,6 +3133,335 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Hose Crimper works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(98);
+        scene.markAsFinished();
+    }
+
+    public static void supplyFluidStock(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_fluid_stock", "Fluids as network stock");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(1, 1, 2), fluid("minecraft:water", 4000));
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Put a Fluid Packager on the tank and a Fluid Stock Link on the packager.");
+        scene.idle(87);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("The Stock Keeper then shows the fluid, and orders arrive in canisters.");
+        scene.idle(86);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(61)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A Tank Farm Board totals every fluid of the network.");
+        scene.idle(71);
+        scene.markAsFinished();
+    }
+
+    public static void supplyDispensingTap(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_dispensing_tap", "Filling containers from the network");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Tune it to a network by clicking a stock link with the item first.");
+        scene.idle(82);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:bucket", 1));
+        scene.idle(50);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A held container is filled straight from the network's tanks.");
+        scene.idle(78);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A Fluid Marker picks which fluid it gives.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void supplyTracking(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_tracking", "Following packages");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Packages get a tracking number. A Scan Post adds each one passing it to the history.");
+        scene.idle(97);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("The Tracking Tablet lists where every package has been.");
+        scene.idle(74);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A Lost Package Office collects the ones that never arrived.");
+        scene.idle(77);
+        scene.markAsFinished();
+    }
+
+    public static void supplyControl(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_control", "Running the stock from one place");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 2)))
+            .text("The Network Monitor shows stock and a graph of its use.");
+        scene.idle(74);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A Stock Alarm Panel gives redstone when an item leaves its range.");
+        scene.idle(82);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(69)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("An Order Scheduler sends the same order on a timer or a pulse.");
+        scene.idle(79);
+        scene.markAsFinished();
+    }
+
+    public static void supplyContracts(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_contracts", "Freight contracts");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(67)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 2)))
+            .text("Take a contract at the Freight Office. You get a clipboard.");
+        scene.idle(77);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:contract_clipboard", 1));
+        scene.idle(50);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Put the clipboard in a Delivery Dock, then fill it by hand, funnel or pipe.");
+        scene.idle(90);
+        scene.overlay().showText(66)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Paid vouchers wait in the dock. The office exchanges them.");
+        scene.idle(76);
+        scene.world().showSection(util.select().position(4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(4, 1, 2)))
+            .text("A Contract Board shows your open contracts.");
+        scene.idle(70);
+        scene.overlay().showText(62)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(0, 1, 2)))
+            .text("Steel and Titanium offices offer more and pay better.");
+        scene.idle(72);
+        scene.markAsFinished();
+    }
+
+    public static void supplyPlayerOrders(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_player_orders", "Orders between players");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(85)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Click the upper half with items to ask for them, the lower tray to put up payment.");
+        scene.idle(95);
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Another player sneaks with an empty hand to take the job, then delivers.");
+        scene.idle(87);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("You collect the goods and they collect the payment.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("The Company Ledger ranks everyone by reputation.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void supplyIntermodal(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_intermodal", "Rail freight");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 0, 1, 3, 0, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 0, 2)))
+            .text("The terminal needs a 3 by 3 floor of Industrial Iron Blocks.");
+        scene.idle(78);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(69)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It holds four contracts and is the only dock for rail freight.");
+        scene.idle(79);
+        scene.overlay().showText(63)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A train fills it through a Portable Storage Interface.");
+        scene.idle(73);
+        scene.markAsFinished();
+    }
+
+    public static void supplyRailDocks(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_rail_docks", "Trolleys and contracts");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 3, 2, 4, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 3, 2)))
+            .text("A Trolley Delivery Dock holds a clipboard. Trolleys unload into it and ride on.");
+        scene.idle(93);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 3, 2)))
+            .text("A Tracking Checkpoint records every package riding past.");
+        scene.idle(74);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 3, 2)))
+            .text("A Hatch Feed Station against a Supply Hatch takes trolleys sent to its address.");
+        scene.idle(93);
+        scene.markAsFinished();
+    }
+
+    public static void supplyFactory(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("supply_factory", "Factories that order their own inputs");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(92)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Built into a Grand Multiblock, a Supply Hatch orders the recipe's inputs from the network.");
+        scene.idle(102);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A higher hatch tier keeps more cycles in stock.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(63)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A Dispatch Hatch packs the outputs and addresses them.");
+        scene.idle(73);
+        scene.world().showSection(util.select().position(2, 2, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 3)))
+            .text("The Factory Floor Board shows every linked factory.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 
