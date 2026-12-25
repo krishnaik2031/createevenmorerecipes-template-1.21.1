@@ -40,6 +40,11 @@ public class HydroTurbineBlockEntity extends TankGeneratorBlockEntity {
     }
 
     @Override
+    public boolean takesRotor() {
+        return true;
+    }
+
+    @Override
     protected int rpm() {
         return RPM;
     }

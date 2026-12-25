@@ -44,4 +44,13 @@ UPGRADES = [
      "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/white_iron", "X": "white_iron_grinding_ball", "T": "thermal_mechanism"}), "info": "Hard-wearing gears that run a machine faster."},
     {"id": "silal_bearing_kit", "slot": "bearing", "stress": 0.8, "look": ("gear", (150,104,80), (60, 64, 70)),
      "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/silal", "X": "silal_grate_bar", "T": "thermal_mechanism"}), "info": "Heat-proof bearings that need less stress."},
+    # Industry V chat 3: balanced and calibrated kits
+    {"id": "precision_bearing_kit", "slot": "bearing", "stress": 0.45, "look": ("gear", (204, 208, 218), (80, 120, 180)), "info": "Matched bearings that need far less stress.",
+     "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/titanium", "X": "precision_bearing", "T": "thermal_mechanism"})},
+    {"id": "balanced_flywheel_kit", "slot": "flywheel", "stress": 0.9, "look": ("gear", (176, 184, 196), (80, 120, 180)), "info": "A balanced flywheel: keeps a machine going through a power cut and costs it less stress.",
+     "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/steel", "X": "ground_steel_plate", "T": "thermal_mechanism"})},
+    {"id": "balanced_spindle_kit", "slot": "motor", "speed": 2.0, "stress": 1.0, "look": ("gear", (150, 160, 180), (80, 120, 180)), "info": "A balanced spindle that runs a machine twice as fast for no extra stress.",
+     "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/carbon_steel", "X": "precision_bearing", "T": "thermal_mechanism"})},
+    {"id": "calibrated_gearset", "slot": "gearset", "speed": 2.6, "stress": 0.95, "look": ("gear", (130, 150, 170), (80, 120, 180)), "info": "Gears lapped against gauge blocks: fast and light running.",
+     "craft": ([" P ", "XTX", " P "], {"P": "#createevenmorerecipes:gated/plates/titanium", "X": "gauge_block", "T": "thermal_mechanism"})},
 ]

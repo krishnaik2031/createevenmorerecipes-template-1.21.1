@@ -130,6 +130,14 @@ public final class GeneratedMachineScenes {
         "compressed_braising_pot",
         "riveting_press",
         "compressed_riveting_press",
+        "balancing_machine",
+        "compressed_balancing_machine",
+        "wheel_press",
+        "compressed_wheel_press",
+        "surface_grinder",
+        "compressed_surface_grinder",
+        "calibration_bench",
+        "compressed_calibration_bench",
         "current_turbine",
         "compressed_current_turbine",
         "tesla_turbine",
@@ -299,6 +307,10 @@ public final class GeneratedMachineScenes {
         "pumped_storage",
         "line_shaft",
         "drop_pulley",
+        "steel_rotor",
+        "titanium_rotor",
+        "carbon_steel_rotor",
+        "vibration_monitor",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -428,6 +440,14 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("braising_pot", GeneratedMachineScenes::braisingPot, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("riveting_press"), id("compressed_riveting_press"))
             .addStoryBoard("riveting_press", GeneratedMachineScenes::rivetingPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("balancing_machine"), id("compressed_balancing_machine"))
+            .addStoryBoard("balancing_machine", GeneratedMachineScenes::balancingMachine, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("wheel_press"), id("compressed_wheel_press"))
+            .addStoryBoard("wheel_press", GeneratedMachineScenes::wheelPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("surface_grinder"), id("compressed_surface_grinder"))
+            .addStoryBoard("surface_grinder", GeneratedMachineScenes::surfaceGrinder, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("calibration_bench"), id("compressed_calibration_bench"))
+            .addStoryBoard("calibration_bench", GeneratedMachineScenes::calibrationBench, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("current_turbine"), id("compressed_current_turbine"))
             .addStoryBoard("current_turbine", GeneratedMachineScenes::currentTurbine, AllCreatePonderTags.KINETIC_SOURCES, tag);
         helper.forComponents(id("tesla_turbine"), id("compressed_tesla_turbine"))
@@ -554,6 +574,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("fluid5_pumped_storage", GeneratedMachineScenes::fluid5PumpedStorage, tag);
         helper.forComponents(id("line_shaft"), id("drop_pulley"))
             .addStoryBoard("line_shaft_drop", GeneratedMachineScenes::lineShaftDrop, tag);
+        helper.forComponents(id("steel_rotor"), id("titanium_rotor"), id("carbon_steel_rotor"), id("vibration_monitor"))
+            .addStoryBoard("fitting_a_rotor", GeneratedMachineScenes::fittingARotor, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -4399,6 +4421,279 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void balancingMachine(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("balancing_machine", "Balancing with the Balancing Machine");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(153)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Balancing Machine: Spins a rotor up and clips weights on until it runs true. Balanced rotors fit any turbine: click one on it. It is powered by a shaft from below.");
+        scene.idle(163);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:unbalanced_steel_rotor", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:unbalanced_steel_rotor", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:steel_rotor", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:steel_rotor", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_balancing_machine").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(92)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Balancing Machine works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(102);
+        scene.markAsFinished();
+    }
+
+    public static void wheelPress(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("wheel_press", "Wheel Pressing with the Wheel Press");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(131)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Wheel Press: Presses grit and clay into abrasive wheels and fires them. Needs a burner underneath. It is powered by a shaft from above.");
+        scene.idle(141);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:quartz_grit", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:quartz_grit", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:quartz_abrasive_wheel", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:quartz_abrasive_wheel", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_wheel_press").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Wheel Press works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
+        scene.markAsFinished();
+    }
+
+    public static void surfaceGrinder(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("surface_grinder", "Surface Grinding with the Surface Grinder");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(132)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Surface Grinder: Grinds plates dead flat under running water. The wheel is used up one time in ten. It is powered by a shaft from below.");
+        scene.idle(142);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 100));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 100));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("#createevenmorerecipes:gated/plates/steel", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("#createevenmorerecipes:gated/plates/steel", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:ground_steel_plate", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:ground_steel_plate", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_surface_grinder").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Surface Grinder works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(100);
+        scene.markAsFinished();
+    }
+
+    public static void calibrationBench(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("calibration_bench", "Calibrating with the Calibration Bench");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(127)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Calibration Bench: Measures parts against gauge blocks and matches them into precision parts. It is powered by a shaft from below.");
+        scene.idle(137);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:ground_steel_plate", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:ground_steel_plate", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:gauge_block", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:gauge_block", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_calibration_bench").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(92)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Calibration Bench works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(102);
+        scene.markAsFinished();
+    }
+
     public static void currentTurbine(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("current_turbine", "Making power with the Current Turbine");
@@ -6532,6 +6827,48 @@ public final class GeneratedMachineScenes {
             .colored(PonderPalette.RED)
             .pointAt(util.vector().centerOf(util.grid().at(2, 4, 2)))
             .text("Keep the space between open, or the belt comes off.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void fittingARotor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fitting_a_rotor", "Fitting a rotor to a turbine");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:steel_rotor", 1));
+        scene.idle(50);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Click a balanced rotor on a turbine: it carries more stress.");
+        scene.idle(78);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It wears while the turbine runs. Worn out, it gives nothing until balanced again.");
+        scene.idle(94);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A Vibration Monitor reads the wear as redstone.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Sneak with an empty hand to take the rotor out.");
         scene.idle(70);
         scene.markAsFinished();
     }

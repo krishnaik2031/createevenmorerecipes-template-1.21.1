@@ -657,5 +657,165 @@
    "item.createevenmorerecipes.boiler_drum",
    "item.createevenmorerecipes.boiler_drum.tooltip.summary"
   ]
+ },
+ "unbalanced_steel_rotor": {
+  "hash": "e639b031e502",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/unbalanced_steel_rotor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/unbalanced_steel_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/unbalanced_steel_rotor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.unbalanced_steel_rotor",
+   "item.createevenmorerecipes.unbalanced_steel_rotor.tooltip.summary"
+  ]
+ },
+ "unbalanced_titanium_rotor": {
+  "hash": "0a2602f1be89",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/unbalanced_titanium_rotor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/unbalanced_titanium_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/unbalanced_titanium_rotor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.unbalanced_titanium_rotor",
+   "item.createevenmorerecipes.unbalanced_titanium_rotor.tooltip.summary"
+  ]
+ },
+ "unbalanced_carbon_steel_rotor": {
+  "hash": "bb64fb29c18d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/unbalanced_carbon_steel_rotor.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/unbalanced_carbon_steel_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/unbalanced_carbon_steel_rotor.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.unbalanced_carbon_steel_rotor",
+   "item.createevenmorerecipes.unbalanced_carbon_steel_rotor.tooltip.summary"
+  ]
+ },
+ "balance_weight": {
+  "hash": "2dbfbc43625b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/balance_weight.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/balance_weight.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/pressing/parts/balance_weight.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.balance_weight",
+   "item.createevenmorerecipes.balance_weight.tooltip.summary"
+  ]
+ },
+ "quartz_abrasive_wheel": {
+  "hash": "32ed19edea87",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/quartz_abrasive_wheel.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/quartz_abrasive_wheel.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.quartz_abrasive_wheel",
+   "item.createevenmorerecipes.quartz_abrasive_wheel.tooltip.summary"
+  ]
+ },
+ "emerald_abrasive_wheel": {
+  "hash": "696fb1be22ea",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/emerald_abrasive_wheel.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/emerald_abrasive_wheel.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.emerald_abrasive_wheel",
+   "item.createevenmorerecipes.emerald_abrasive_wheel.tooltip.summary"
+  ]
+ },
+ "diamond_abrasive_wheel": {
+  "hash": "ae704e8a2825",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/diamond_abrasive_wheel.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/diamond_abrasive_wheel.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.diamond_abrasive_wheel",
+   "item.createevenmorerecipes.diamond_abrasive_wheel.tooltip.summary"
+  ]
+ },
+ "ground_steel_plate": {
+  "hash": "3033f6a97bad",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ground_steel_plate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ground_steel_plate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ground_steel_plate",
+   "item.createevenmorerecipes.ground_steel_plate.tooltip.summary"
+  ]
+ },
+ "ground_titanium_plate": {
+  "hash": "e914c667d0e9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ground_titanium_plate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ground_titanium_plate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ground_titanium_plate",
+   "item.createevenmorerecipes.ground_titanium_plate.tooltip.summary"
+  ]
+ },
+ "ground_carbon_steel_plate": {
+  "hash": "9d9d34cbe244",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/ground_carbon_steel_plate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ground_carbon_steel_plate.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.ground_carbon_steel_plate",
+   "item.createevenmorerecipes.ground_carbon_steel_plate.tooltip.summary"
+  ]
+ },
+ "gauge_block": {
+  "hash": "4ff4e9e20013",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/gauge_block.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/gauge_block.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.gauge_block",
+   "item.createevenmorerecipes.gauge_block.tooltip.summary"
+  ]
+ },
+ "precision_bearing": {
+  "hash": "e244bc128a70",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/precision_bearing.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/precision_bearing.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.precision_bearing",
+   "item.createevenmorerecipes.precision_bearing.tooltip.summary"
+  ]
+ },
+ "vibration_probe": {
+  "hash": "7396ccff7b53",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/vibration_probe.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/vibration_probe.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.vibration_probe",
+   "item.createevenmorerecipes.vibration_probe.tooltip.summary"
+  ]
  }
 }

@@ -169,4 +169,12 @@ SCENES = [
                ("show", (2, 1, 2)), ("spin", (2, 1, 2), 32),
                ("text", (2, 1, 2), "A Drop Pulley 2 to 6 blocks straight below one on the line belts itself to it and turns alike.", "green"),
                ("text", (2, 4, 2), "Keep the space between open, or the belt comes off.", "red")]},
+    # Industry V chat 3
+    {"id": "fitting_a_rotor", "title": "Fitting a rotor to a turbine", "for": ["steel_rotor", "titanium_rotor", "carbon_steel_rotor", "vibration_monitor"],
+     "build": {(2, 1, 2): ("hydro_turbine", {"facing": "north"}), (1, 1, 2): ("vibration_monitor", {"facing": "east"})},
+     "steps": [("show", (2, 1, 2)), ("click", (2, 1, 2), "createevenmorerecipes:steel_rotor"),
+               ("text", (2, 1, 2), "Click a balanced rotor on a turbine: it carries more stress.", "green"),
+               ("text", (2, 1, 2), "It wears while the turbine runs. Worn out, it gives nothing until balanced again.", "red"),
+               ("show", (1, 1, 2), "east"), ("text", (1, 1, 2), "A Vibration Monitor reads the wear as redstone."),
+               ("text", (2, 1, 2), "Sneak with an empty hand to take the rotor out.", "input")]},
 ]

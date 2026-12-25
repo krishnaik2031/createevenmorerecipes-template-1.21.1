@@ -23,6 +23,8 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import com.more_recipes.even_more_recipes.industry5.RotorHost;
+import com.more_recipes.even_more_recipes.industry5.RotorSlot;
 
 /**
  * A generator that turns a piped-in fluid into rotation: the Hydro Turbine, the Binary-Cycle Turbine and the Redox Discharger.
@@ -31,7 +33,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * {@link #rpm()} with the stress capacity of its block times {@link Draw#factor()} (times the boost, if the optional boost tank
  * paid its fee this step). A redstone signal stops it. Pipes fill the input and boost tanks and drain the output tank.
  */
-public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine {
+public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEntity implements CompressedMachine, RotorHost {
 
     public static final int STEP = 20;
     public static final int CAPACITY = 4000;
@@ -77,6 +79,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
     private float factor = 1f;
     private Status status = Status.IDLE;
     private boolean dirty;
+    private final RotorSlot rotor = new RotorSlot();
 
     protected TankGeneratorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, @Nullable Predicate<FluidStack> boostFilter) {
         super(type, pos, state);
@@ -146,7 +149,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
     @Override
     public float calculateAddedStressCapacity() {
         float capacity = super.calculateAddedStressCapacity();
-        float total = factor * (boosted ? boostFactor() : 1f);
+        float total = factor * (boosted ? boostFactor() : 1f) * rotor.factor();
         if (total != 1f) {
             capacity *= total;
             lastCapacityProvided = capacity;
@@ -194,6 +197,11 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
             changed |= wasRunning != running || wasBoosted != boosted || wasFactor != factor;
         }
 
+        if (running && rotor.wear(level, worldPosition)) {
+            dirty = true;
+            changed = true;
+        }
+
         BlockState state = getBlockState();
         if (state.getBlock() instanceof TankGeneratorBlock && state.getValue(TankGeneratorBlock.LIT) != running)
             level.setBlock(worldPosition, state.setValue(TankGeneratorBlock.LIT, running), Block.UPDATE_ALL);
@@ -232,6 +240,30 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         return Status.RUNNING;
     }
 
+    /** Only the turbines take a rotor; the other tank generators override nothing. */
+    @Override
+    public boolean takesRotor() {
+        return false;
+    }
+
+    @Override
+    public RotorSlot rotor() {
+        return rotor;
+    }
+
+    @Override
+    public void rotorChanged() {
+        updateGeneratedRotation();
+        setChanged();
+        sendData();
+    }
+
+    @Override
+    public void destroy() {
+        super.destroy();
+        rotor.drop(level, worldPosition);
+    }
+
     @Override
     public void invalidate() {
         super.invalidate();
@@ -251,6 +283,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         compound.putBoolean("Powered", powered);
         compound.putFloat("Factor", factor);
         compound.putInt("Status", status.ordinal());
+        rotor.write(compound, registries);
     }
 
     @Override
@@ -265,6 +298,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         boosted = compound.getBoolean("Boosted");
         powered = compound.getBoolean("Powered");
         factor = compound.contains("Factor") ? compound.getFloat("Factor") : 1f;
+        rotor.read(compound, registries);
         status = Status.values()[Math.max(0, Math.min(compound.getInt("Status"), Status.values().length - 1))];
     }
 
@@ -280,6 +314,7 @@ public abstract class TankGeneratorBlockEntity extends GeneratingKineticBlockEnt
         tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "status." + status.name().toLowerCase(java.util.Locale.ROOT)).withStyle(colour)));
         if (boosted)
             tooltip.add(Component.literal("    ").append(Component.translatable(KEY + "boosted").withStyle(ChatFormatting.AQUA)));
+        rotor.addGoggleLine(tooltip);
         containedFluidTooltip(tooltip, isPlayerSneaking, handler);
         return true;
     }

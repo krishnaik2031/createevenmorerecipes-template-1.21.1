@@ -16,7 +16,7 @@ import art  # noqa: E402  (tools/art.py; tables_common puts tools/ on the path)
 JAVA = g.ROOT / "src/main/java/com/more_recipes/even_more_recipes/workshop/sensor/GeneratedSensors.java"
 TEX = "block/sensors/"
 METALS = {**METALS, "brass": (206, 166, 82)}
-READS = {"yield": "the metal nuggets the Sifter it is placed against found in the last minute (15 at most)", "signal": "the redstone signal of the block it is placed against", "fluid": "how full the tank it is placed against is",
+READS = {"vibration": "the wear of the rotor in the turbine it is placed against", "yield": "the metal nuggets the Sifter it is placed against found in the last minute (15 at most)", "signal": "the redstone signal of the block it is placed against", "fluid": "how full the tank it is placed against is",
          "items": "how full the inventory it is placed against is", "speed": "the speed of the shaft or machine it is placed against (15 at 256 RPM)",
          "stress": "how much stress of the network it is placed against is in use", "heat": "the heat of the burner it is placed against",
          "cold": "the cold of the Cold Plate it is placed against", "running": "whether the machine it is placed against runs",
