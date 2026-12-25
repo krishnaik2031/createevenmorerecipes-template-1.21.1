@@ -307,11 +307,19 @@ def kit_machines():
     return sorted(rows)
 
 
+def table_machines():
+    """AUTO rows of the table-made Compressed blocks: tools/tables/twins_table.py and farm_table.py."""
+    sys.path.insert(0, str(ROOT / "tools/tables"))
+    from farm_table import FARMS
+    from twins_table import TWINS
+    return [("compressed_" + t["id"], bool(t.get("tanks"))) for t in TWINS] + [("compressed_" + f["id"], False) for f in FARMS]
+
+
 def auto_machines():
     """MACHINES entries of the AUTO list and the MachineKit machines: the line, name and summary come from the Compressed machine's own files."""
     names = lang_names()
     out = []
-    for entry in AUTO + kit_machines():
+    for entry in AUTO + kit_machines() + table_machines():
         src, tanks = entry[0], entry[1]
         stress = entry[2] if len(entry) > 2 else True
         recipe = load(find_recipe(src)[0])

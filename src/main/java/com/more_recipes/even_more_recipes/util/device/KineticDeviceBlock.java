@@ -1,5 +1,6 @@
 package com.more_recipes.even_more_recipes.util.device;
 
+import com.more_recipes.even_more_recipes.workshop.machine.WorkshopMachines;
 import java.util.function.Supplier;
 
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
@@ -68,6 +69,6 @@ public class KineticDeviceBlock<BE extends KineticDevice> extends HorizontalKine
 
     @Override
     public BlockEntityType<? extends BE> getBlockEntityType() {
-        return beType.get();
+        return WorkshopMachines.typeOf(this, beType.get()); // a twin (BlockKit.twins) has its own type
     }
 }

@@ -246,6 +246,20 @@ def check_keys(entry, needed, optional):
         sys.exit("%s: missing %s, unknown %s" % (entry.get("id"), sorted(needed - set(entry)), sorted(set(entry) - needed - optional)))
 
 
+def own_super(owned, uid, metal, textures):
+    """gen_supercompressed.py writes the Supercompressed files of `compressed_<uid>` but never deletes: a table line owns them, so
+    that they go with it. `textures`: the file names it writes under textures/block/supercompressed/<line>/."""
+    sup = "supercompressed_" + uid
+    line = {"cast_iron": "fortified_steel", "bronze": "titanium", "steel": "blazesteel"}[metal]
+    owned.file(g.ASSETS / ("models/block/%s/block.json" % sup), g.ASSETS / ("models/item/%s.json" % sup),
+               g.ASSETS / ("blockstates/%s.json" % sup), g.DATA / ("loot_table/blocks/%s.json" % sup),
+               g.RECIPES / ("crafting/%s.json" % sup),
+               *(g.ASSETS / ("textures/block/supercompressed/%s/%s.png" % (line, t)) for t in textures))
+    owned.tag("minecraft:block/mineable/pickaxe", sup)
+    owned.current["lang"] += ["block.%s.%s" % (g.MOD, sup), "block.%s.%s.tooltip.summary" % (g.MOD, sup),
+                              "%s.info.supercompressed.%s" % (g.MOD, sup)]
+
+
 class Owned:
     """What each line of a table wrote, kept in a manifest beside it, so a deleted or renamed line takes its files, tag entries
     and lang keys along. Use: new(id, line) per line, then file() / tag() / lang(), then finish()."""
