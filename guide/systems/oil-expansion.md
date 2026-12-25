@@ -1,6 +1,6 @@
 # Oil Expansion
 
-Plan: `guide/plans/oil-expansion-plan.md`. Builds on the Fluid Expansion wells (`fluid-expansion.md`) and Oil Works.
+Plan: `guide/plans/archive/oil-expansion-plan.md`. Builds on the Fluid Expansion wells (`fluid-expansion.md`) and Oil Works.
 
 ## Chat 1: drilling (`fluids/drilling/`)
 
@@ -180,3 +180,9 @@ Filling, piping, selling and burning fuel. Assets: `tools/fluids/gen_power.py`.
 - **Control Room** (`ControlRoomBlockEntity`, `LineStatus`): item used on up to 16 machines, then placed within 64
   blocks. Reads Workshop, Chem, Column, Grand and `util/device` machines every 40 ticks; goggles, Display Link,
   comparator = machines needing attention. Basins, Create machines and Frame machines are not read.
+
+## Chat 11: polish and audit
+
+Ponder scenes for chats 5-10 are step scenes in `tools/tables/scenes_table.py`. A temporary game test (then removed)
+confirmed: the Drum Filling Line fills a Jerrycan and a bucket, an Engine Sump returns Spent Oil from a running
+Combustion Engine, the Control Room counts a starved line. Sable boot run passed. Not built: Supercompressed twins.

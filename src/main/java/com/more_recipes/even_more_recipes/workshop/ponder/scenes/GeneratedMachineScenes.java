@@ -153,6 +153,28 @@ public final class GeneratedMachineScenes {
         "station_announcer",
         "waypoint_signpost",
         "route_map_table",
+        "drum_filling_line",
+        "filling_station",
+        "engine_sump",
+        "turbocharger",
+        "control_room",
+        "banbury_mixer",
+        "compressed_banbury_mixer",
+        "calender",
+        "compressed_calender",
+        "tyre_press",
+        "compressed_tyre_press",
+        "tyre_shredder",
+        "compressed_tyre_shredder",
+        "blow_moulder",
+        "compressed_blow_moulder",
+        "plastics_recycler",
+        "compressed_plastics_recycler",
+        "tar_still",
+        "compressed_tar_still",
+        "dewaxing_unit",
+        "compressed_dewaxing_unit",
+        "crude_assay_lab",
         "floating_roof_tank",
         "tracking_checkpoint",
         "yield_monitor",
@@ -257,6 +279,32 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("boat_lock", GeneratedMachineScenes::boatLock, tag);
         helper.forComponents(id("turnstile"), id("ticket"), id("season_pass"), id("ticket_punch"), id("station_announcer"), id("waypoint_signpost"), id("route_map_table"))
             .addStoryBoard("fare_gates", GeneratedMachineScenes::fareGates, tag);
+        helper.forComponents(id("drum_filling_line"))
+            .addStoryBoard("drum_filling", GeneratedMachineScenes::drumFilling, tag);
+        helper.forComponents(id("filling_station"))
+            .addStoryBoard("filling_station_selling", GeneratedMachineScenes::fillingStationSelling, tag);
+        helper.forComponents(id("engine_sump"), id("turbocharger"))
+            .addStoryBoard("engine_sump_oiling", GeneratedMachineScenes::engineSumpOiling, tag);
+        helper.forComponents(id("control_room"))
+            .addStoryBoard("control_room_watching", GeneratedMachineScenes::controlRoomWatching, tag);
+        helper.forComponents(id("banbury_mixer"), id("compressed_banbury_mixer"))
+            .addStoryBoard("rubber_banbury", GeneratedMachineScenes::rubberBanbury, tag);
+        helper.forComponents(id("calender"), id("compressed_calender"))
+            .addStoryBoard("rubber_calender", GeneratedMachineScenes::rubberCalender, tag);
+        helper.forComponents(id("tyre_press"), id("compressed_tyre_press"))
+            .addStoryBoard("rubber_tyre_press", GeneratedMachineScenes::rubberTyrePress, tag);
+        helper.forComponents(id("tyre_shredder"), id("compressed_tyre_shredder"))
+            .addStoryBoard("rubber_shredder", GeneratedMachineScenes::rubberShredder, tag);
+        helper.forComponents(id("blow_moulder"), id("compressed_blow_moulder"))
+            .addStoryBoard("plastics_blowing", GeneratedMachineScenes::plasticsBlowing, tag);
+        helper.forComponents(id("plastics_recycler"), id("compressed_plastics_recycler"))
+            .addStoryBoard("plastics_recycling", GeneratedMachineScenes::plasticsRecycling, tag);
+        helper.forComponents(id("tar_still"), id("compressed_tar_still"))
+            .addStoryBoard("tar_distilling", GeneratedMachineScenes::tarDistilling, tag);
+        helper.forComponents(id("dewaxing_unit"), id("compressed_dewaxing_unit"))
+            .addStoryBoard("lube_dewaxing", GeneratedMachineScenes::lubeDewaxing, tag);
+        helper.forComponents(id("crude_assay_lab"))
+            .addStoryBoard("assay_blending", GeneratedMachineScenes::assayBlending, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("tracking_checkpoint"))
@@ -3123,6 +3171,295 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(4, 1, 0)))
             .text("The Route Map Table draws the lines from the nearest station.");
         scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void drumFilling(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("drum_filling", "Filling drums in bulk");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pipes fill its tank; a shaft drives it.");
+        scene.idle(70);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Jerrycans, Steel Drums and buckets put in come out full.");
+        scene.idle(74);
+        scene.markAsFinished();
+    }
+
+    public static void fillingStationSelling(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("filling_station_selling", "Selling fuel");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The owner names a price by using an item on it.");
+        scene.idle(70);
+        scene.overlay().showText(61)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Others use a Jerrycan on it and pay that per bucket.");
+        scene.idle(71);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:jerrycan", 1));
+        scene.idle(50);
+        scene.markAsFinished();
+    }
+
+    public static void engineSumpOiling(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("engine_sump_oiling", "Oiling and boosting a Combustion Engine");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Fed Motor Oil, the sump makes fuel last a third longer.");
+        scene.idle(74);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Half the oil comes back as Spent Oil.");
+        scene.idle(70);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("With the oil flowing, a Turbocharger adds half again in stress capacity.");
+        scene.idle(87);
+        scene.markAsFinished();
+    }
+
+    public static void controlRoomWatching(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("control_room_watching", "Watching a production line");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Use the item on each machine first, then place the room.");
+        scene.idle(74);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Goggles list which step is starved or blocked.");
+        scene.idle(70);
+        scene.overlay().showText(62)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A comparator counts the machines that need attention.");
+        scene.idle(72);
+        scene.markAsFinished();
+    }
+
+    public static void rubberBanbury(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rubber_banbury", "Mixing rubber compound");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(75)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Crumb Rubber, Carbon Black, sulfur and Base Oil make Rubber Compound.");
+        scene.idle(85);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("The compound goes on to the Calender and the Tyre Press.");
+        scene.idle(74);
+        scene.markAsFinished();
+    }
+
+    public static void rubberCalender(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rubber_calender", "Rolling rubber");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(66)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Synthetic Fabric and compound roll into rubberised fabric.");
+        scene.idle(76);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("String and compound make tyre cord.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void rubberTyrePress(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rubber_tyre_press", "Pressing tyres");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Compound and tyre cord are pressed into tyres of three sizes.");
+        scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void rubberShredder(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rubber_shredder", "Shredding tyres");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Old tyres become crumb, Carbon Black and Fuel Oil, always at a loss.");
+        scene.idle(84);
+        scene.markAsFinished();
+    }
+
+    public static void plasticsBlowing(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("plastics_blowing", "Blow moulding");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pellets and sheets become bottles, cans and drums.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void plasticsRecycling(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("plastics_recycling", "Recycling plastic");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Spent plastic goods become Regrind, and Regrind becomes pellets again.");
+        scene.idle(86);
+        scene.markAsFinished();
+    }
+
+    public static void tarDistilling(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tar_distilling", "Splitting tar");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Heated from below, it splits tar into light oil, naphthalene, creosote and pitch.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void lubeDewaxing(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("lube_dewaxing", "Dewaxing lube");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Lube Cut goes in; Motor Oil and slack wax come out.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Motor Oil keeps an Engine Sump full.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void assayBlending(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("assay_blending", "Blending crudes");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Two unlike crudes make Blended Crude.");
+        scene.idle(70);
+        scene.overlay().showText(74)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Blended Crude gives 15%% more cuts in a Column or Petroleum Complex.");
+        scene.idle(84);
         scene.markAsFinished();
     }
 
