@@ -23,6 +23,23 @@ public final class GeneratedItems {
         add("epsom_salt", new Item.Properties());
         add("factory_time_upgrade", new Item.Properties().stacksTo(16));
         add("factory_efficiency_upgrade", new Item.Properties().stacksTo(16));
+        add("firewood", new Item.Properties());
+        add("steel_strip", new Item.Properties());
+        add("steel_curved_plate", new Item.Properties());
+        add("galvanized_strip", new Item.Properties());
+        add("galvanized_curved_plate", new Item.Properties());
+        add("stainless_strip", new Item.Properties());
+        add("stainless_curved_plate", new Item.Properties());
+        add("steel_channel", new Item.Properties());
+        add("galvanized_bracket", new Item.Properties());
+        add("stainless_trim", new Item.Properties());
+        add("phosphated_steel_plate", new Item.Properties());
+        add("iron_scrap_bale", new Item.Properties());
+        add("copper_scrap_bale", new Item.Properties());
+        add("gold_scrap_bale", new Item.Properties());
+        add("brass_scrap_bale", new Item.Properties());
+        add("cast_iron_scrap_bale", new Item.Properties());
+        add("titanium_scrap_bale", new Item.Properties());
     }
 
     private GeneratedItems() {}

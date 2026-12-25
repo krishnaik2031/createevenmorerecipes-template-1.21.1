@@ -878,5 +878,138 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/platform_pillar.json",
       "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/platform_pillar.json"
     ]
+  },
+  "dark_steel_plating": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_steel_plating.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_steel_plating.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_steel_plating.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_steel_plating.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/dark_steel_plating.json"
+    ]
+  },
+  "dark_steel_plating_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_steel_plating_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_steel_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_steel_plating_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_steel_plating_slab.json"
+    ]
+  },
+  "dark_steel_plating_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_steel_plating_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_steel_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_steel_plating_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_steel_plating_stairs.json"
+    ]
+  },
+  "dark_steel_plating_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_plating_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_steel_plating_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_steel_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_steel_plating_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_steel_plating_wall.json"
+    ]
+  },
+  "dark_steel_bars": {
+    "shape": "bars",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_steel_bars.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_bars_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_bars_post_ends.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_bars_cap.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_bars_cap_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_bars_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_bars_side_alt.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_steel_bars.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_steel_bars.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_steel_bars.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_steel_bars.json"
+    ]
+  },
+  "dark_steel_railing": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_steel_railing.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_steel_railing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_steel_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_steel_railing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_steel_railing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_steel_railing.json"
+    ]
+  },
+  "dark_steel_catwalk": {
+    "shape": "catwalk",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_steel_catwalk.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/dark_steel_catwalk_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/dark_steel_catwalk.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/dark_steel_catwalk.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/dark_steel_catwalk.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/dark_steel_catwalk.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/dark_steel_catwalk.json"
+    ]
+  },
+  "sheet_metal_duct": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/sheet_metal_duct.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/sheet_metal_duct.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/sheet_metal_duct.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/sheet_metal_duct.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/sheet_metal_duct.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/sheet_metal_duct.json"
+    ]
+  },
+  "duct_flange": {
+    "shape": "flanged_pipe",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/duct_flange.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/duct_flange_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/duct_flange.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/duct_flange.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/duct_flange.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/duct_flange.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/duct_flange.json"
+    ]
+  },
+  "louvred_vent": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/louvred_vent.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/louvred_vent_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/louvred_vent.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/louvred_vent.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/louvred_vent.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/louvred_vent.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/louvred_vent.json"
+    ]
   }
 }

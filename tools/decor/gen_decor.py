@@ -104,6 +104,16 @@ BLOCKS = [
     ("station_brick_stairs", "stairs", "station_brick", "createevenmorerecipes:block/decor/station_brick", "Station Brick Stairs"),
     ("station_brick_wall", "wall", "station_brick", "createevenmorerecipes:block/decor/station_brick", "Station Brick Wall"),
     ("platform_pillar", "pillar", "minecraft:smooth_stone", "minecraft:block/quartz_pillar@#4a6f63|minecraft:block/quartz_pillar_top@#4a6f63", "Platform Pillar"),
+    # Industry V: dark steel finishes and sheet metal work
+    ("dark_steel_plating", "set", None, "minecraft:block/iron_block@#3b3f47", "Dark Steel Plating", {"craft": (["PP", "PP"], {"P": "createevenmorerecipes:phosphated_steel_plate"}, 4)}),
+    ("dark_steel_bars", "bars", "createevenmorerecipes:dark_steel_plating", "minecraft:block/iron_block@#3b3f47", "Dark Steel Bars"),
+    ("dark_steel_railing", "railing", "createevenmorerecipes:dark_steel_plating", "minecraft:block/iron_block@#3b3f47|minecraft:block/iron_block@#8a8f99", "Dark Steel Railing"),
+    ("dark_steel_catwalk", "catwalk", "createevenmorerecipes:dark_steel_plating", "minecraft:block/iron_block@#3b3f47|minecraft:block/iron_block@#8a8f99", "Dark Steel Catwalk"),
+    ("sheet_metal_duct", "boxes", "createevenmorerecipes:galvanized_curved_plate", "minecraft:block/iron_block@#b0b8be", "Sheet Metal Duct",
+     {"boxes": [((3, 0, 3), (13, 16, 4), 0), ((3, 0, 12), (13, 16, 13), 0), ((3, 0, 4), (4, 16, 12), 0), ((12, 0, 4), (13, 16, 12), 0)], "turns": "axis"}),
+    ("duct_flange", "flanged_pipe", "createevenmorerecipes:galvanized_bracket", "minecraft:block/iron_block@#b0b8be|minecraft:block/iron_block@#80868f", "Duct Flange"),
+    ("louvred_vent", "boxes", "createevenmorerecipes:galvanized_strip", "minecraft:block/iron_block@#b0b8be|minecraft:block/iron_block@#4a5058", "Louvred Vent",
+     {"boxes": [((0, 0, 15), (16, 16, 16), 1), ((0, 2, 13), (16, 4, 15), 0), ((0, 6, 13), (16, 8, 15), 0), ((0, 10, 13), (16, 12, 15), 0), ((0, 14, 13), (16, 16, 15), 0)], "turns": "facing"}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

@@ -46,6 +46,16 @@
         ]
       }
     },
+    "supercompressed_alligator_shear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_alligator_shear"
+          }
+        ]
+      }
+    },
     "supercompressed_amalgamator": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1166,6 +1176,16 @@
         ]
       }
     },
+    "supercompressed_log_splitter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_log_splitter"
+          }
+        ]
+      }
+    },
     "supercompressed_mechanical_fisher": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1346,12 +1366,32 @@
         ]
       }
     },
+    "supercompressed_phosphating_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_phosphating_bath"
+          }
+        ]
+      }
+    },
     "supercompressed_planer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_planer"
+          }
+        ]
+      }
+    },
+    "supercompressed_plate_bending_rolls": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_plate_bending_rolls"
           }
         ]
       }
@@ -1392,6 +1432,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_pottery_kiln"
+          }
+        ]
+      }
+    },
+    "supercompressed_press_brake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_press_brake"
           }
         ]
       }
@@ -1552,6 +1602,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_sawmill"
+          }
+        ]
+      }
+    },
+    "supercompressed_scrap_baler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_scrap_baler"
           }
         ]
       }
@@ -1982,6 +2042,7 @@
       "supercompressed_acid_etcher",
       "supercompressed_air_prepurifier",
       "supercompressed_algae_bioreactor",
+      "supercompressed_alligator_shear",
       "supercompressed_amalgamator",
       "supercompressed_amine_treater",
       "supercompressed_animal_breeder",
@@ -2094,6 +2155,7 @@
       "supercompressed_kinetic_sifter",
       "supercompressed_knitting_frame",
       "supercompressed_lapidary_bench",
+      "supercompressed_log_splitter",
       "supercompressed_mechanical_fisher",
       "supercompressed_mechanical_loom",
       "supercompressed_membrane_press",
@@ -2112,11 +2174,14 @@
       "supercompressed_pastry_sheeter",
       "supercompressed_pattern_shop_bench",
       "supercompressed_pharmacy_reactor",
+      "supercompressed_phosphating_bath",
       "supercompressed_planer",
+      "supercompressed_plate_bending_rolls",
       "supercompressed_polymerizer",
       "supercompressed_pot_still",
       "supercompressed_potters_wheel",
       "supercompressed_pottery_kiln",
+      "supercompressed_press_brake",
       "supercompressed_prilling_tower",
       "supercompressed_pyrolysis_retort",
       "supercompressed_receiver_mill",
@@ -2133,6 +2198,7 @@
       "supercompressed_sap_boiler",
       "supercompressed_sausage_stuffer",
       "supercompressed_sawmill",
+      "supercompressed_scrap_baler",
       "supercompressed_seed_oil_press",
       "supercompressed_seed_sorter",
       "supercompressed_service_bay",

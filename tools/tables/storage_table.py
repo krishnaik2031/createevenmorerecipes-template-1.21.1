@@ -31,4 +31,13 @@ By hand: more than 54 slots (other than a rack), connected blocks (transport_set
 """
 
 STORAGE = [
+    {"id": "offcut_bin", "slots": 18, "shape": "shelf", "shows": (4, 3), "look": ("steel", (90, 120, 80)), "only": "#createevenmorerecipes:scrap",
+     "craft": (["P P", "PCP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/galvanized_iron", "C": "createevenmorerecipes:galvanized_bracket"}),
+     "info": "Holds Offcuts and Scrap Bales."},
+    {"id": "parts_bin", "slots": 36, "window": True, "shape": "crate", "shows": (3, 3), "look": ("steel", (70, 110, 160)),
+     "craft": (["S S", "SCS", "SSS"], {"S": "createevenmorerecipes:galvanized_strip", "C": "createevenmorerecipes:steel_channel"}),
+     "info": "A bin of small parts that opens like a chest."},
+    {"id": "sheet_locker", "slots": 27, "window": True, "shape": "case", "shows": (2, 2), "look": ("steel", (110, 130, 150)),
+     "craft": (["TCT", "T T", "TCT"], {"T": "createevenmorerecipes:stainless_trim", "C": "createevenmorerecipes:steel_channel"}),
+     "info": "A tall glazed locker that opens like a chest."},
 ]

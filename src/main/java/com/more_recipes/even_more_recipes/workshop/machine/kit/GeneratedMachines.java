@@ -19,6 +19,28 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers FLOCCULATOR =
         MachineKit.machine("flocculator", "flocculating", MachineLayout.items(1, 4).withInputTank(4000).withSecondTank(2000).withOutputTanks(1, 4000), 8, MapColor.METAL);
 
+    public static final MachineKit.Tiers LOG_SPLITTER =
+        MachineKit.machine("log_splitter", "log_splitting", MachineLayout.items(1, 3), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers SCRAP_BALER =
+        MachineKit.machine("scrap_baler", "scrap_baling", MachineLayout.items(9, 1), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers ALLIGATOR_SHEAR =
+        MachineKit.machine("alligator_shear", "shearing_stock", MachineLayout.items(1, 1), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers PLATE_BENDING_ROLLS =
+        MachineKit.machine("plate_bending_rolls", "plate_bending", MachineLayout.items(2, 1), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers PRESS_BRAKE =
+        MachineKit.machine("press_brake", "brake_forming", MachineLayout.items(2, 1), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers PHOSPHATING_BATH =
+        MachineKit.machine("phosphating_bath", "phosphating", MachineLayout.items(1, 1).withInputTank(2000), 4, MapColor.METAL);
+
+    public static final RowKit.Rows ALLIGATOR_SHEAR_ROWS = RowKit.rows(ALLIGATOR_SHEAR, MapColor.METAL);
+
+    public static final RowKit.Rows PRESS_BRAKE_ROWS = RowKit.rows(PRESS_BRAKE, MapColor.METAL);
+
     private GeneratedMachines() {}
 
     /** Loading the class registers everything above. */

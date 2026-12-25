@@ -11,7 +11,7 @@ A line is (id, art, recipes[, options]):
            extra: {"time": ticks, "heat": "heated", "also": ["25% slag"]} (more results). Input specs: tables_common.py
            [] when the item comes from somewhere else (a drop, another table's recipe)
   options  {"name": "Shown Name", "tip": "Tooltip summary.", "when": [("When held", "Does this.")], "tags": ["c:rods/zinc"],
-            "stack": 16, "fireproof": True, "advancement": (path, parent, title, description[, frame])}
+            "stack": 16, "fireproof": True, "fuel": burn ticks, "advancement": (path, parent, title, description[, frame])}
 
 Example:
   ("shot_media", ("pellets", (120, 126, 134)), ("create:mixing", ["2x #c:nuggets/iron", ("minecraft:water", 100)], 4),
@@ -36,4 +36,39 @@ ITEMS = [
      ("shaped", [" P ", "BCB", " P "], {"P": "create:precision_mechanism", "B": "#c:plates/brass", "C": "create:electron_tube"}, 1),
      {"name": "Factory Efficiency Upgrade", "tip": "Right-click a Factory Ledger: _5%%_ more of the measured speed. Two at most, never over 75%%.", "stack": 16,
       "tags": ["createevenmorerecipes:away_efficiency_upgrades"]}),
+    # ---- Industry V chat 1: scrapyard and sheet shop ----
+    ("firewood", ("rod", (146, 101, 58), (196, 150, 96)), [],
+     {"tip": "Split logs from the _Log Splitter_. Burns for _250 ticks_, six to a log.", "fuel": 250, "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("steel_strip", ("rod", (128, 134, 143)), [],
+     {"tip": "Sheared from a _Steel Plate_ by the _Alligator Shear_. Feeds the _Press Brake_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("steel_curved_plate", ("tube", (128, 134, 143)), [],
+     {"tip": "Rolled by the _Plate Bending Rolls_ for ducting and boiler shells.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("galvanized_strip", ("rod", (176, 184, 190)), [],
+     {"tip": "Sheared from a _Galvanized Plate_ by the _Alligator Shear_. Feeds the _Press Brake_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("galvanized_curved_plate", ("tube", (176, 184, 190)), [],
+     {"tip": "Rolled by the _Plate Bending Rolls_ for ducting and boiler shells.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("stainless_strip", ("rod", (205, 210, 216)), [],
+     {"tip": "Sheared from a _Stainless Plate_ by the _Alligator Shear_. Feeds the _Press Brake_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("stainless_curved_plate", ("tube", (205, 210, 216)), [],
+     {"tip": "Rolled by the _Plate Bending Rolls_ for ducting and boiler shells.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("steel_channel", ("brick", (128, 134, 143)), [],
+     {"tip": "A folded section from the _Press Brake_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("galvanized_bracket", ("coil", (176, 184, 190)), [],
+     {"tip": "A folded angle from the _Press Brake_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("stainless_trim", ("rod", (205, 210, 216), (120, 140, 170)), [],
+     {"tip": "A folded edging from the _Press Brake_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("phosphated_steel_plate", ("plate", (58, 62, 70)), [],
+     {"tip": "A steel plate with a dark _phosphate_ coat, for dark steel finishes.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("iron_scrap_bale", ("brick", (190, 190, 195)), [],
+     {"tip": "Nine _Iron Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
+    ("copper_scrap_bale", ("brick", (201, 112, 78)), [],
+     {"tip": "Nine _Copper Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
+    ("gold_scrap_bale", ("brick", (236, 196, 72)), [],
+     {"tip": "Nine _Gold Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
+    ("brass_scrap_bale", ("brick", (214, 171, 88)), [],
+     {"tip": "Nine _Brass Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
+    ("cast_iron_scrap_bale", ("brick", (86, 88, 94)), [],
+     {"tip": "Nine _Cast Iron Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
+    ("titanium_scrap_bale", ("brick", (196, 188, 176)), [],
+     {"tip": "Nine _Titanium Offcuts_ pressed tight. _4_ bales heated-compact into _3_ ingots.", "tags": ["createevenmorerecipes:industry5_items", "createevenmorerecipes:scrap"]}),
 ]

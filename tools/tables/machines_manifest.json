@@ -1,6 +1,6 @@
 {
  "membrane_press": {
-  "hash": "405df69d15a1",
+  "hash": "0e81b86c1441",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/membrane_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/membrane_press_drum.png",
@@ -54,7 +54,7 @@
   ]
  },
  "ion_exchange_column": {
-  "hash": "227e46821d9a",
+  "hash": "51dbdbca4ac4",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ion_exchange_column_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ion_exchange_column_drum.png",
@@ -109,7 +109,7 @@
   ]
  },
  "salt_crystallizer": {
-  "hash": "fd26beb99fe5",
+  "hash": "fd3d367988df",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salt_crystallizer_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/salt_crystallizer_drum.png",
@@ -165,7 +165,7 @@
   ]
  },
  "flocculator": {
-  "hash": "a44ae6565fb7",
+  "hash": "855a6037482a",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/flocculator_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/flocculator_drum.png",
@@ -218,6 +218,503 @@
    "block.createevenmorerecipes.supercompressed_flocculator",
    "block.createevenmorerecipes.supercompressed_flocculator.tooltip.summary",
    "createevenmorerecipes.info.supercompressed.supercompressed_flocculator"
+  ]
+ },
+ "log_splitter": {
+  "hash": "cddc8e3329fd",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/log_splitter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/log_splitter_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/log_splitter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/log_splitter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/log_splitter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/log_splitter.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_log_splitter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_log_splitter_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_log_splitter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_log_splitter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_log_splitter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_log_splitter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/log_splitter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_log_splitter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/log_splitting/machines/split_logs.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/log_splitter.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_log_splitter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_log_splitter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_log_splitter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_log_splitter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_log_splitter.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_log_splitter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_log_splitter_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:log_splitter"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_log_splitter"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_log_splitter"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.log_splitter",
+   "block.createevenmorerecipes.compressed_log_splitter",
+   "createevenmorerecipes.recipe.log_splitting",
+   "createevenmorerecipes.info.machine.log_splitter",
+   "advancements.createevenmorerecipes.industry5.log_splitter.title",
+   "advancements.createevenmorerecipes.industry5.log_splitter.description",
+   "block.createevenmorerecipes.supercompressed_log_splitter",
+   "block.createevenmorerecipes.supercompressed_log_splitter.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_log_splitter"
+  ]
+ },
+ "scrap_baler": {
+  "hash": "7fc37bb071b1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/scrap_baler_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/scrap_baler_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/scrap_baler/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/scrap_baler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/scrap_baler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/scrap_baler.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_scrap_baler_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_scrap_baler_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_scrap_baler/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_scrap_baler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_scrap_baler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_scrap_baler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/scrap_baler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_scrap_baler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/scrap_baling/machines/iron_bale.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/scrap_baling/machines/copper_bale.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/scrap_baling/machines/gold_bale.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/scrap_baling/machines/brass_bale.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/scrap_baling/machines/cast_iron_bale.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/scrap_baling/machines/titanium_bale.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/scrap_baler.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_scrap_baler/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_scrap_baler.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_scrap_baler.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_scrap_baler.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_scrap_baler.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_scrap_baler_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_scrap_baler_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:scrap_baler"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_scrap_baler"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_scrap_baler"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.scrap_baler",
+   "block.createevenmorerecipes.compressed_scrap_baler",
+   "createevenmorerecipes.recipe.scrap_baling",
+   "createevenmorerecipes.info.machine.scrap_baler",
+   "advancements.createevenmorerecipes.industry5.scrap_baler.title",
+   "advancements.createevenmorerecipes.industry5.scrap_baler.description",
+   "block.createevenmorerecipes.supercompressed_scrap_baler",
+   "block.createevenmorerecipes.supercompressed_scrap_baler.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_scrap_baler"
+  ]
+ },
+ "alligator_shear": {
+  "hash": "0cc1bd0c43e2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/alligator_shear_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/alligator_shear_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/alligator_shear/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_alligator_shear_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_alligator_shear_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_alligator_shear/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parallel_alligator_shear_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parallel_alligator_shear_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/parallel_alligator_shear/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/parallel_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/parallel_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/parallel_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/parallel_alligator_shear_lane.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/routed_alligator_shear_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/routed_alligator_shear_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/routed_alligator_shear/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/routed_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/routed_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/routed_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/routed_alligator_shear_lane.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_parallel_alligator_shear_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_parallel_alligator_shear_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_parallel_alligator_shear/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_parallel_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_parallel_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_parallel_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_parallel_alligator_shear_lane.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/parallel_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/routed_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_parallel_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/shearing_stock/machines/steel_strips.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/shearing_stock/machines/galvanized_strips.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/shearing_stock/machines/stainless_strips.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_alligator_shear/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_alligator_shear.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_alligator_shear.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_alligator_shear_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_alligator_shear_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:alligator_shear"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_alligator_shear"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:parallel_alligator_shear"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:parallel_alligator_shear_lane"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:parallel_alligator_shear"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:parallel_alligator_shear_lane"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:routed_alligator_shear"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:routed_alligator_shear_lane"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:routed_alligator_shear"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:routed_alligator_shear_lane"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_parallel_alligator_shear"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_parallel_alligator_shear_lane"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:compressed_parallel_alligator_shear"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:compressed_parallel_alligator_shear_lane"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_alligator_shear"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.parallel_alligator_shear",
+   "block.createevenmorerecipes.parallel_alligator_shear_lane",
+   "block.createevenmorerecipes.parallel_alligator_shear.tooltip.summary",
+   "createevenmorerecipes.info.machine.parallel_alligator_shear",
+   "block.createevenmorerecipes.routed_alligator_shear",
+   "block.createevenmorerecipes.routed_alligator_shear_lane",
+   "block.createevenmorerecipes.routed_alligator_shear.tooltip.summary",
+   "createevenmorerecipes.info.machine.routed_alligator_shear",
+   "block.createevenmorerecipes.compressed_parallel_alligator_shear",
+   "block.createevenmorerecipes.compressed_parallel_alligator_shear_lane",
+   "block.createevenmorerecipes.compressed_parallel_alligator_shear.tooltip.summary",
+   "createevenmorerecipes.info.machine.compressed_parallel_alligator_shear",
+   "block.createevenmorerecipes.alligator_shear",
+   "block.createevenmorerecipes.compressed_alligator_shear",
+   "createevenmorerecipes.recipe.shearing_stock",
+   "createevenmorerecipes.info.machine.alligator_shear",
+   "advancements.createevenmorerecipes.industry5.alligator_shear.title",
+   "advancements.createevenmorerecipes.industry5.alligator_shear.description",
+   "block.createevenmorerecipes.supercompressed_alligator_shear",
+   "block.createevenmorerecipes.supercompressed_alligator_shear.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_alligator_shear"
+  ]
+ },
+ "plate_bending_rolls": {
+  "hash": "4b4fd3bf95e4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/plate_bending_rolls_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/plate_bending_rolls_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/plate_bending_rolls/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/plate_bending_rolls.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/plate_bending_rolls.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/plate_bending_rolls.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_plate_bending_rolls_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_plate_bending_rolls_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_plate_bending_rolls/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_plate_bending_rolls.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_plate_bending_rolls.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_plate_bending_rolls.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/plate_bending_rolls.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_plate_bending_rolls.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/plate_bending/machines/steel_curve.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/plate_bending/machines/galvanized_curve.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/plate_bending/machines/stainless_curve.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/plate_bending_rolls.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_plate_bending_rolls/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_plate_bending_rolls.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_plate_bending_rolls.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_plate_bending_rolls.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_plate_bending_rolls.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_plate_bending_rolls_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_plate_bending_rolls_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:plate_bending_rolls"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_plate_bending_rolls"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_plate_bending_rolls"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.plate_bending_rolls",
+   "block.createevenmorerecipes.compressed_plate_bending_rolls",
+   "createevenmorerecipes.recipe.plate_bending",
+   "createevenmorerecipes.info.machine.plate_bending_rolls",
+   "advancements.createevenmorerecipes.industry5.plate_bending_rolls.title",
+   "advancements.createevenmorerecipes.industry5.plate_bending_rolls.description",
+   "block.createevenmorerecipes.supercompressed_plate_bending_rolls",
+   "block.createevenmorerecipes.supercompressed_plate_bending_rolls.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_plate_bending_rolls"
+  ]
+ },
+ "press_brake": {
+  "hash": "b66f944e7022",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/press_brake_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/press_brake_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/press_brake/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_press_brake_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_press_brake_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_press_brake/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parallel_press_brake_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parallel_press_brake_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/parallel_press_brake/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/parallel_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/parallel_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/parallel_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/parallel_press_brake_lane.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/routed_press_brake_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/routed_press_brake_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/routed_press_brake/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/routed_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/routed_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/routed_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/routed_press_brake_lane.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_parallel_press_brake_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_parallel_press_brake_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_parallel_press_brake/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_parallel_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_parallel_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_parallel_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_parallel_press_brake_lane.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/parallel_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/routed_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_parallel_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/brake_forming/machines/steel_channel.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/brake_forming/machines/galvanized_bracket.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/brake_forming/machines/stainless_trim.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_press_brake/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_press_brake.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_press_brake.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_press_brake_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_press_brake_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:press_brake"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_press_brake"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:parallel_press_brake"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:parallel_press_brake_lane"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:parallel_press_brake"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:parallel_press_brake_lane"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:routed_press_brake"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:routed_press_brake_lane"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:routed_press_brake"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:routed_press_brake_lane"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_parallel_press_brake"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_parallel_press_brake_lane"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:compressed_parallel_press_brake"
+   ],
+   [
+    "create:block/non_movable",
+    "createevenmorerecipes:compressed_parallel_press_brake_lane"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_press_brake"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.parallel_press_brake",
+   "block.createevenmorerecipes.parallel_press_brake_lane",
+   "block.createevenmorerecipes.parallel_press_brake.tooltip.summary",
+   "createevenmorerecipes.info.machine.parallel_press_brake",
+   "block.createevenmorerecipes.routed_press_brake",
+   "block.createevenmorerecipes.routed_press_brake_lane",
+   "block.createevenmorerecipes.routed_press_brake.tooltip.summary",
+   "createevenmorerecipes.info.machine.routed_press_brake",
+   "block.createevenmorerecipes.compressed_parallel_press_brake",
+   "block.createevenmorerecipes.compressed_parallel_press_brake_lane",
+   "block.createevenmorerecipes.compressed_parallel_press_brake.tooltip.summary",
+   "createevenmorerecipes.info.machine.compressed_parallel_press_brake",
+   "block.createevenmorerecipes.press_brake",
+   "block.createevenmorerecipes.compressed_press_brake",
+   "createevenmorerecipes.recipe.brake_forming",
+   "createevenmorerecipes.info.machine.press_brake",
+   "advancements.createevenmorerecipes.industry5.press_brake.title",
+   "advancements.createevenmorerecipes.industry5.press_brake.description",
+   "block.createevenmorerecipes.supercompressed_press_brake",
+   "block.createevenmorerecipes.supercompressed_press_brake.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_press_brake"
+  ]
+ },
+ "phosphating_bath": {
+  "hash": "fbd980563f0b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/phosphating_bath_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/phosphating_bath_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/phosphating_bath/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/phosphating_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/phosphating_bath.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/phosphating_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_phosphating_bath_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_phosphating_bath_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_phosphating_bath/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_phosphating_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_phosphating_bath.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_phosphating_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/phosphating_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_phosphating_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/phosphating/machines/phosphate_plate.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/phosphating_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_phosphating_bath/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_phosphating_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_phosphating_bath.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_phosphating_bath.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_phosphating_bath.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_phosphating_bath_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_phosphating_bath_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:phosphating_bath"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_phosphating_bath"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_phosphating_bath"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.phosphating_bath",
+   "block.createevenmorerecipes.compressed_phosphating_bath",
+   "createevenmorerecipes.recipe.phosphating",
+   "createevenmorerecipes.info.machine.phosphating_bath",
+   "advancements.createevenmorerecipes.industry5.phosphating_bath.title",
+   "advancements.createevenmorerecipes.industry5.phosphating_bath.description",
+   "block.createevenmorerecipes.supercompressed_phosphating_bath",
+   "block.createevenmorerecipes.supercompressed_phosphating_bath.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_phosphating_bath"
   ]
  }
 }
