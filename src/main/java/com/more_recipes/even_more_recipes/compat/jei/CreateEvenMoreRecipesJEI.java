@@ -173,6 +173,7 @@ public class CreateEvenMoreRecipesJEI implements IModPlugin {
         // Workshop machines (Seed Oil Press, ...)
         WorkshopJEI.addCategories(categories);
         MachineKitJEI.addCategories(categories);
+        ViewCategory.addCategories(categories); // every util/view/RecipeViews view
         FluidIndustryJEI.addCategories(categories);
         NatureJEI.addCategories(categories);
         // Industry: Steel Crucible

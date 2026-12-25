@@ -1,5 +1,8 @@
 {
   "_comment": "Deliberate exceptions for tools/check_*.py: {\"<finding id>\": [\"glob matched against the finding key (default: its file, else its message)\"]}. Prefer fixing over allowing; check_all.py warns about entries that match nothing. check_bus keys are Class.field (bus-unattached) and Class.method (bus-uncalled), e.g. \"HomesteadTraversal.register\".",
+  "tpl-block-entity": [
+    "*/workshop/machine/kit/RowKit.java"
+  ],
   "bus-hook-uncalled": [
     "IronWorksJEI.registerCategories",
     "IronWorksJEI.registerRecipes"

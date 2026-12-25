@@ -15,14 +15,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The block of a {@link MachineKit} machine; it knows its recipe type, which the shared block entity reads. */
-public final class KitMachineBlock extends WorkshopMachineBlock<KitMachineBlockEntity> {
+public class KitMachineBlock extends WorkshopMachineBlock<KitMachineBlockEntity> {
 
-    private final Supplier<BlockEntityType<KitMachineBlockEntity>> type;
+    private final Supplier<? extends BlockEntityType<? extends KitMachineBlockEntity>> type;
     private final WorkshopRecipeType recipes;
     private final boolean heated;
     private final boolean cooled;
 
-    KitMachineBlock(Properties properties, boolean compressed, Supplier<BlockEntityType<KitMachineBlockEntity>> type,
+    KitMachineBlock(Properties properties, boolean compressed, Supplier<? extends BlockEntityType<? extends KitMachineBlockEntity>> type,
                     WorkshopRecipeType recipes, boolean heated, boolean cooled) {
         super(properties, compressed);
         this.type = type;
