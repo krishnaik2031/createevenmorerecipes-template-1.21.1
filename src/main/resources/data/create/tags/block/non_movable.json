@@ -88,6 +88,10 @@
     "createevenmorerecipes:routed_alligator_shear",
     "createevenmorerecipes:routed_alligator_shear_lane",
     "createevenmorerecipes:routed_press_brake",
-    "createevenmorerecipes:routed_press_brake_lane"
+    "createevenmorerecipes:routed_press_brake_lane",
+    "createevenmorerecipes:cable_anchor",
+    "createevenmorerecipes:support_tower",
+    "createevenmorerecipes:cable_junction",
+    "createevenmorerecipes:ropeway_mid_station"
   ]
 }
