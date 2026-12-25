@@ -8,6 +8,7 @@ Writes per item: texture, model, recipes (recipe/<kind>/parts/), tags, lang, adv
 parts/GeneratedItems.java (creative tab included). A deleted line removes what it wrote (items_manifest.json).
 """
 
+import json
 import sys
 
 from PIL import Image
@@ -48,6 +49,16 @@ def recipe(name, n, line):
         g.processing(kind, path, inputs(line[1]), [g.out(name, line[2])] + results(extra.get("also", ())),
                      time=extra.get("time"), heat=extra.get("heat"))
     return g.RECIPES / (path + ".json")
+
+
+def write_fuels(table_ids, fuels):
+    """Merges the "fuel" items into the furnace fuel data map (other generators write it too; only our own ids change)."""
+    path = g.RES_DATA / "neoforge/data_maps/item/furnace_fuels.json"
+    data = json.loads(path.read_text())
+    for name in table_ids - set(fuels):
+        data["values"].pop(g.ref(name), None)
+    data["values"].update({g.ref(n): {"burn_time": t} for n, t in fuels.items()})
+    g.write_json(path, data)
 
 
 def java(rows):
@@ -96,6 +107,7 @@ def main():
             sheet.paste(img, (8 + n * 16, 8), img)
         sheet.resize((sheet.width * 5, sheet.height * 5), Image.NEAREST).save(sys.argv[2])
         return
+    old = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     owned, rows = Owned(MANIFEST, __file__, g.TOOLS / "art.py"), []
     for line in ITEMS:
         name, art, recipes, *rest = line
@@ -119,6 +131,7 @@ def main():
             owned.file(g.DATA / ("advancement/%s.json" % path))
         rows.append((name, (".stacksTo(%d)" % opts["stack"] if "stack" in opts else "")
                      + (".fireResistant()" if opts.get("fireproof") else "")))
+    write_fuels(set(old), {line[0]: line[3]["fuel"] for line in ITEMS if len(line) > 3 and "fuel" in line[3]})
     write_text(JAVA, java(rows))
     gone = owned.finish()
     print("%d items, %d removed" % (len(rows), gone))

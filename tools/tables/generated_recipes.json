@@ -1,6 +1,6 @@
 {
  "shaped_compressed_steam_cracker": {
-  "hash": "8700b836c5e4",
+  "hash": "84f8ae7fa809",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_steam_cracker.json"
   ],
@@ -8,7 +8,7 @@
   "lang": []
  },
  "shaped_compressed_hydrotreater": {
-  "hash": "14c92aeb887f",
+  "hash": "4c723921ff04",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_hydrotreater.json"
   ],
@@ -16,7 +16,7 @@
   "lang": []
  },
  "shaped_compressed_prilling_tower": {
-  "hash": "6b860ba12d28",
+  "hash": "2e5f6089f046",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/compressed_prilling_tower.json"
   ],
@@ -24,7 +24,7 @@
   "lang": []
  },
  "shaped_factory_ledger": {
-  "hash": "449133b9113f",
+  "hash": "6e32bffffe0d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_ledger.json"
   ],
@@ -32,7 +32,7 @@
   "lang": []
  },
  "shaped_factory_input_dock": {
-  "hash": "0ba0d318040e",
+  "hash": "7d36c5f99dbc",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_input_dock.json"
   ],
@@ -40,7 +40,7 @@
   "lang": []
  },
  "shaped_factory_output_dock": {
-  "hash": "766d70409cb2",
+  "hash": "16a1e02be8c4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_output_dock.json"
   ],
@@ -48,7 +48,7 @@
   "lang": []
  },
  "shaped_steel_factory_ledger": {
-  "hash": "457930cd0991",
+  "hash": "139073cb0d9e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/steel_factory_ledger.json"
   ],
@@ -56,7 +56,7 @@
   "lang": []
  },
  "shaped_titanium_factory_ledger": {
-  "hash": "d7543d092b30",
+  "hash": "f8a175dc3926",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/titanium_factory_ledger.json"
   ],
@@ -64,7 +64,7 @@
   "lang": []
  },
  "shaped_factory_fluid_input_dock": {
-  "hash": "4912dae3e48d",
+  "hash": "2f06215fbec1",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_fluid_input_dock.json"
   ],
@@ -72,7 +72,7 @@
   "lang": []
  },
  "shaped_factory_fluid_output_dock": {
-  "hash": "7edc53893a1d",
+  "hash": "933128433d67",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_fluid_output_dock.json"
   ],
@@ -80,7 +80,7 @@
   "lang": []
  },
  "shaped_factory_harvest_dock": {
-  "hash": "bf85ec71aa8a",
+  "hash": "2a5d82049800",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_harvest_dock.json"
   ],
@@ -88,9 +88,57 @@
   "lang": []
  },
  "shaped_factory_survey_tool": {
-  "hash": "49e11127ceba",
+  "hash": "334449a3d6ea",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/table/factory_survey_tool.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_iron_bales": {
+  "hash": "575b31a81003",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/iron_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_copper_bales": {
+  "hash": "1bc91d12a2e4",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/copper_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_gold_bales": {
+  "hash": "94f7b8acdaec",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/gold_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_brass_bales": {
+  "hash": "fb6f404c1db6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/brass_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_cast_iron_bales": {
+  "hash": "df5325065955",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/cast_iron_bales.json"
+  ],
+  "tags": [],
+  "lang": []
+ },
+ "compacting_titanium_bales": {
+  "hash": "c1a07d1b3ada",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/compacting/table/titanium_bales.json"
   ],
   "tags": [],
   "lang": []

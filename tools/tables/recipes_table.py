@@ -55,4 +55,9 @@ RECIPES = [
         "E": "create:electron_tube", "S": "#c:plates/brass", "H": "minecraft:composter"}), "2x factory_harvest_dock"),
     ("shaped", "factory_survey_tool", ([" GE", " SG", "S  "], {
         "E": "create:electron_tube", "G": "#c:plates/brass", "S": "minecraft:stick"}), "factory_survey_tool"),
+    # Industry V: scrap bales back to ingots (same 12 offcuts = 1 ingot rate as the loose offcuts)
+    {"for": [{"m": "iron", "ingot": "minecraft:iron_ingot"}, {"m": "copper", "ingot": "minecraft:copper_ingot"},
+             {"m": "gold", "ingot": "minecraft:gold_ingot"}, {"m": "brass", "ingot": "create:brass_ingot"},
+             {"m": "cast_iron", "ingot": "cast_iron_ingot"}, {"m": "titanium", "ingot": "titanium_ingot"}], "recipes": [
+        ("compacting", "{m}_bales", ["4x {m}_scrap_bale"], "3x {ingot}", {"heat": "heated"})]},
 ]

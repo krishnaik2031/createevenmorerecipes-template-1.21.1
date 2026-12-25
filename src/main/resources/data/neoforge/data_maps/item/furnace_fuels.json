@@ -44,6 +44,9 @@
     },
     "createevenmorerecipes:coal_tar_pitch": {
       "burn_time": 1200
+    },
+    "createevenmorerecipes:firewood": {
+      "burn_time": 250
     }
   }
 }
