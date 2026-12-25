@@ -13,7 +13,7 @@ An entry is a dict:
              "cold"           one block that carries a cold source's level along, no "port" or "port_craft". "reach" 1 to 32 blocks
                               (the Cold Manifold is 8)
   reach      most conduit pieces a network is followed over (1 to 256; heat and cold: see above)
-  look       (metal, accent RGB); metals: cast_iron bronze steel brass
+  look       (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel brass
   craft      (pattern, key[, count]) of the conduit
   port_craft (pattern, key[, count]) of the port. Keep the gates: guide/rules.md
   info       what it is for, in a sentence. Numbers are added to the tooltips and JEI pages

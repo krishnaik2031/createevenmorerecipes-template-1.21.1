@@ -12,7 +12,8 @@ Errors:
                   it with a reason)
   super-stale     a listed machine that already has a sibling (delete it from the list), or a name that is no candidate
   super-recipe    a Supercompressed crafting recipe that is not: the Compressed machine in the centre, four sheet blocks of
-                  the line's metal (Bronze-graded -> Titanium, Steel-graded -> Blazesteel, Cast Iron-graded -> Fortified Steel) and the mechanism(s) of the
+                  the line's metal (Bronze-graded -> Titanium, Steel-graded -> Blazesteel, Cast Iron-graded -> Fortified Steel;
+                  every metal: art.SUPER_LINE) and the mechanism(s) of the
                   Compressed machine's own recipe (so the Thermal gate is kept)
   super-asset     a Supercompressed block without a loot table, item model or lang name (controllers excepted)
   super-look      a Supercompressed block whose models use exactly the textures of its Compressed version, so nobody can tell
@@ -28,9 +29,13 @@ import sys
 from _check_common import ASSETS, DATA, MOD, ROOT, cli, own
 
 sys.path.insert(0, str(ROOT / "tools/tables"))
+from art import SUPER_LINE  # noqa: E402
+from farm_table import FARMS  # noqa: E402
 from fluid_sets_table import SETS as FLUID_SETS  # noqa: E402
 from generators_table import GENERATORS  # noqa: E402
+from machines_table import MACHINES  # noqa: E402
 from pipe_devices_table import DEVICES as PIPE_DEVICES  # noqa: E402
+from twins_table import TWINS  # noqa: E402
 from area_devices_table import DEVICES as AREA_DEVICES  # noqa: E402
 
 NAME = "check_supercompressed"
@@ -81,8 +86,10 @@ PENDING = {"compressed_" + base for base in (
 FLUID_BLOCK = re.compile(
     r"compressed_(?:(?:%s)_)?(?:smart_)?(?:fluid_(?:pipe|tank|valve)|mechanical_pump|steam_engine)$"
     % "|".join(["bronze", "steel", "cast_iron", *(t["id"] for t in FLUID_SETS)]))
-LINE = {"bronze": "titanium", "steel": "blazesteel", "cast_iron": "fortified_steel"}
-SHEETS = {m: "%s:%s_sheet_block" % (MOD, m) for m in ("bronze", "steel", "cast_iron", "titanium", "blazesteel", "fortified_steel")}
+# Hand-written Compressed machines of these grades have no Supercompressed tier; the table-made and MachineKit ones do
+OLD_GRADES = ("bronze", "steel", "cast_iron")
+TABLE_MADE = {"compressed_" + e["id"] for e in MACHINES + FARMS + TWINS + GENERATORS + PIPE_DEVICES + AREA_DEVICES}
+SHEETS = {m: "%s:%s_sheet_block" % (MOD, m) for m in {*SUPER_LINE, *SUPER_LINE.values()}}
 
 
 def item_ids(ingredient):
@@ -116,14 +123,15 @@ def block_textures(path):
 
 def run(ctx):
     states = ctx.blockstates()
+    made = TABLE_MADE | {"compressed_" + i for i, *_ in ctx.kit_machines()}
     candidates = {}  # compressed id -> (metal, recipe path, recipe data)
     for path, data in ctx.recipes():
         rid = own(result_id(data))
         if not rid or not rid.startswith("compressed_") or rid not in states or FLUID_BLOCK.match(rid):
             continue
         text = str(data)
-        for metal in ("bronze", "steel", "cast_iron"):
-            if "'%s'" % SHEETS[metal] in text:
+        for metal in SUPER_LINE:
+            if "'%s'" % SHEETS[metal] in text and (metal in OLD_GRADES or rid in made):
                 candidates.setdefault(rid, (metal, path, data))
 
     listed = {}
@@ -138,7 +146,7 @@ def run(ctx):
                       (rid, rid[len("compressed"):]), file=path)
     for name, why in sorted(listed.items()):
         if name not in candidates:
-            ctx.error("super-stale", "%s (%s) is not a Bronze/Steel/Cast Iron-graded Compressed machine" % (name, why),
+            ctx.error("super-stale", "%s (%s) is not a table-made or Bronze/Steel/Cast Iron-graded Compressed machine" % (name, why),
                       file="tools/check_supercompressed.py")
         elif "super" + name in states:
             ctx.error("super-stale", "%s (%s) already has a Supercompressed version: remove it from the list" % (name, why),
@@ -156,33 +164,33 @@ def run(ctx):
                 ctx.error("super-recipe", "%s must be an Ultra Glue with four Titanium Sheet Blocks" % rid, file=path)
             continue
         if src not in candidates:
-            ctx.error("super-recipe", "%s upgrades %s, which is no Compressed machine with a Bronze/Steel/Cast Iron recipe" % (rid, src),
+            ctx.error("super-recipe", "%s upgrades %s, which is no Compressed machine with a Sheet Block recipe" % (rid, src),
                       file=path)
             continue
         metal, _, old = candidates[src]
-        if metal not in LINE:
+        if metal not in SUPER_LINE:
             ctx.error("super-recipe", "%s: %s is %s-graded, which has no Supercompressed line yet" % (rid, src, metal), file=path)
             continue
         if "ingredients" in data:  # shapeless (Gas Cylinders): four Compressed ones, one sheet block of the line, the old rest
             have = sorted(item_ids(i)[0] for i in data["ingredients"])
             want = sorted(
                 ("%s:%s" % (MOD, src) if item_ids(i) == ["%s:%s" % (MOD, src[len("compressed_"):])]
-                 else SHEETS[LINE[metal]] if item_ids(i)[0] in (SHEETS["bronze"], SHEETS["steel"], SHEETS["cast_iron"]) else item_ids(i)[0])
+                 else SHEETS[SUPER_LINE[metal]] if item_ids(i)[0] in [SHEETS[m] for m in SUPER_LINE] else item_ids(i)[0])
                 for i in old.get("ingredients", []))
             if have != want:
                 ctx.error("super-recipe", "%s: the shapeless recipe must be the Compressed one with the %s and the %s" %
-                          (rid, src, SHEETS[LINE[metal]]), file=path)
+                          (rid, src, SHEETS[SUPER_LINE[metal]]), file=path)
             continue
         key = data.get("key", {})
         pattern = "".join(data.get("pattern", []))
         centre = item_ids(key.get("X"))
         if centre != ["%s:%s" % (MOD, src)]:
             ctx.error("super-recipe", "%s: the centre (X) must be %s:%s, not %s" % (rid, MOD, src, centre), file=path)
-        if item_ids(key.get("S")) != [SHEETS[LINE[metal]]] or pattern.count("S") < 4:
-            ctx.error("super-recipe", "%s: needs four %s (the %s line)" % (rid, SHEETS[LINE[metal]], LINE[metal]), file=path)
+        if item_ids(key.get("S")) != [SHEETS[SUPER_LINE[metal]]] or pattern.count("S") < 4:
+            ctx.error("super-recipe", "%s: needs four %s (the %s line)" % (rid, SHEETS[SUPER_LINE[metal]], SUPER_LINE[metal]), file=path)
         for k, v in old.get("key", {}).items():
             if k in ("S", "X") or item_ids(v) == ["%s:%s" % (MOD, src[len("compressed_"):])] \
-                    or item_ids(v) in ([SHEETS["bronze"]], [SHEETS["steel"]], [SHEETS["cast_iron"]]):
+                    or item_ids(v) in [[SHEETS[m]] for m in SUPER_LINE]:
                 continue  # the sheet block, and the base machine (X, or B in some recipes) that became the Compressed one
             if item_ids(v) != item_ids(key.get(k)):
                 ctx.error("super-recipe", "%s: %s must be %s like the Compressed recipe (keeps the Thermal gate)" %
