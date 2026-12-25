@@ -96,6 +96,16 @@
         ]
       }
     },
+    "supercompressed_appraisal_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_appraisal_bench"
+          }
+        ]
+      }
+    },
     "supercompressed_aquifer_well": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1026,6 +1036,16 @@
         ]
       }
     },
+    "supercompressed_hose_crimper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_hose_crimper"
+          }
+        ]
+      }
+    },
     "supercompressed_hpht_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1766,6 +1786,16 @@
         ]
       }
     },
+    "supercompressed_soil_grader": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_soil_grader"
+          }
+        ]
+      }
+    },
     "supercompressed_solar_pan": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2117,6 +2147,7 @@
       "supercompressed_amine_treater",
       "supercompressed_animal_breeder",
       "supercompressed_apiary",
+      "supercompressed_appraisal_bench",
       "supercompressed_aquifer_well",
       "supercompressed_atmospheric_water_generator",
       "supercompressed_bbq_smoker",
@@ -2210,6 +2241,7 @@
       "supercompressed_hide_scraper",
       "supercompressed_honey_extractor",
       "supercompressed_horse_gin",
+      "supercompressed_hose_crimper",
       "supercompressed_hpht_press",
       "supercompressed_hydro_turbine",
       "supercompressed_hydrostatic_press",
@@ -2284,6 +2316,7 @@
       "supercompressed_sluice_box",
       "supercompressed_smokehouse",
       "supercompressed_soft_serve_machine",
+      "supercompressed_soil_grader",
       "supercompressed_solar_pan",
       "supercompressed_solvent_extractor",
       "supercompressed_soul_still",

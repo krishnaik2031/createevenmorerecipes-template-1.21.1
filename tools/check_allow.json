@@ -35,6 +35,10 @@
   ],
   "_small_reasons": {
     "rope_bridge": "a Rope Bridge is laid with Rope and has no item of its own",
-    "createevenmorerecipes.hud.*": "two spaces set the timer apart from the name on the HUD"
-  }
+    "createevenmorerecipes.hud.*": "two spaces set the timer apart from the name on the HUD",
+    "*WormBinBlockEntity.java": "not a device: worms are capped at 16, a hand takes back every slot, automation takes only the compost"
+  },
+  "tpl-device": [
+    "*/workshop/soil/WormBinBlockEntity.java"
+  ]
 }

@@ -32,6 +32,12 @@ By hand: more than 54 slots (other than a rack), connected blocks (transport_set
 """
 
 STORAGE = [
+    {"id": "museum_case", "slots": 4, "shape": "case", "shows": (2, 2), "limit": 1, "look": ((110, 74, 44), (200, 160, 60)), "tool": "axe",
+     "only": "#createevenmorerecipes:museum_pieces",
+     "craft": (["GGG", "G G", "PPP"], {"G": "minecraft:glass", "P": "#minecraft:planks"}), "info": "A glass case for four finds."},
+    {"id": "museum_plinth", "slots": 1, "shape": "plinth", "limit": 1, "look": ((168, 164, 156), (200, 160, 60)),
+     "only": "#createevenmorerecipes:museum_pieces",
+     "craft": (["SSS", " S ", "SSS"], {"S": "minecraft:smooth_stone_slab"}), "info": "A stone plinth for one find worth a look."},
     {"id": "offcut_bin", "slots": 18, "shape": "shelf", "shows": (4, 3), "look": ("steel", (90, 120, 80)), "only": "#createevenmorerecipes:scrap",
      "craft": (["P P", "PCP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/galvanized_iron", "C": "createevenmorerecipes:galvanized_bracket"}),
      "info": "Holds Offcuts and Scrap Bales."},

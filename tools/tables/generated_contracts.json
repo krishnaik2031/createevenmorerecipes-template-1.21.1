@@ -1,4 +1,64 @@
 {
+ "pearl_merchant": {
+  "hash": "9848915aeb9f",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/pearl_merchant.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.pearl_merchant"
+  ]
+ },
+ "coin_collector": {
+  "hash": "303c61888b12",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/coin_collector.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.coin_collector"
+  ]
+ },
+ "silver_collector": {
+  "hash": "fa234765b1d1",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/silver_collector.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.silver_collector"
+  ]
+ },
+ "natural_history": {
+  "hash": "92d5a20ec158",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/natural_history.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.natural_history"
+  ]
+ },
+ "antiquarian": {
+  "hash": "71ddaf455fd5",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/antiquarian.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.antiquarian"
+  ]
+ },
+ "royal_museum": {
+  "hash": "4af67f13aee7",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/freight_contract/royal_museum.json"
+  ],
+  "tags": [],
+  "lang": [
+   "contract.createevenmorerecipes.royal_museum"
+  ]
+ },
  "rail_timber": {
   "hash": "aa1def03351f",
   "files": [

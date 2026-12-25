@@ -65,6 +65,10 @@ public final class GeneratedMachineScenes {
         "compressed_crepe_griddle",
         "mochi_mortar",
         "compressed_mochi_mortar",
+        "soil_grader",
+        "compressed_soil_grader",
+        "appraisal_bench",
+        "compressed_appraisal_bench",
         "membrane_press",
         "compressed_membrane_press",
         "ion_exchange_column",
@@ -93,6 +97,8 @@ public final class GeneratedMachineScenes {
         "compressed_phosphating_bath",
         "drop_press",
         "compressed_drop_press",
+        "hose_crimper",
+        "compressed_hose_crimper",
         "chlorinator",
         "uv_steriliser",
         "drinking_fountain",
@@ -105,6 +111,15 @@ public final class GeneratedMachineScenes {
         "cup_lid",
         "dessert_vending_machine",
         "chocolate_fondue_pot",
+        "deck_sifter",
+        "compressed_deck_sifter",
+        "supercompressed_deck_sifter",
+        "mesh_changer",
+        "worm_bin",
+        "earthworm",
+        "grub",
+        "graded_loam",
+        "black_earth",
         "trolley_seat",
         "express_seat",
         "titanium_seat",
@@ -191,9 +206,24 @@ public final class GeneratedMachineScenes {
         "dewaxing_unit",
         "compressed_dewaxing_unit",
         "crude_assay_lab",
+        "braided_coupling",
+        "reinforced_coupling",
+        "quick_coupling",
+        "braided_hose",
+        "reinforced_hose",
+        "quick_hose",
+        "dosing_valve",
         "floating_roof_tank",
         "armoured_vault",
+        "cistern",
+        "brine_tank",
+        "gas_holder",
         "tracking_checkpoint",
+        "overflow_plate",
+        "void_plate",
+        "low_level_plate",
+        "water_main",
+        "water_main_port",
         "water_level_dial",
         "trunk_station",
         "offcut_bin",
@@ -245,6 +275,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("crepe_griddle", GeneratedMachineScenes::crepeGriddle, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("mochi_mortar"), id("compressed_mochi_mortar"))
             .addStoryBoard("mochi_mortar", GeneratedMachineScenes::mochiMortar, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("soil_grader"), id("compressed_soil_grader"))
+            .addStoryBoard("soil_grader", GeneratedMachineScenes::soilGrader, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("appraisal_bench"), id("compressed_appraisal_bench"))
+            .addStoryBoard("appraisal_bench", GeneratedMachineScenes::appraisalBench, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("membrane_press"), id("compressed_membrane_press"))
             .addStoryBoard("membrane_press", GeneratedMachineScenes::membranePress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("ion_exchange_column"), id("compressed_ion_exchange_column"))
@@ -273,6 +307,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("phosphating_bath", GeneratedMachineScenes::phosphatingBath, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("drop_press"), id("compressed_drop_press"))
             .addStoryBoard("drop_press", GeneratedMachineScenes::dropPress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("hose_crimper"), id("compressed_hose_crimper"))
+            .addStoryBoard("hose_crimper", GeneratedMachineScenes::hoseCrimper, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("chlorinator"), id("uv_steriliser"))
             .addStoryBoard("making_drinking_water", GeneratedMachineScenes::makingDrinkingWater, tag);
         helper.forComponents(id("drinking_fountain"), id("water_cooler"))
@@ -287,6 +323,12 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("dessert_vending_machine_selling", GeneratedMachineScenes::dessertVendingMachineSelling, tag);
         helper.forComponents(id("chocolate_fondue_pot"))
             .addStoryBoard("chocolate_fondue_pot_dipping", GeneratedMachineScenes::chocolateFonduePotDipping, tag);
+        helper.forComponents(id("deck_sifter"), id("compressed_deck_sifter"), id("supercompressed_deck_sifter"), id("mesh_changer"))
+            .addStoryBoard("deck_sifter_decks", GeneratedMachineScenes::deckSifterDecks, tag);
+        helper.forComponents(id("worm_bin"), id("earthworm"), id("grub"))
+            .addStoryBoard("worm_farming", GeneratedMachineScenes::wormFarming, tag);
+        helper.forComponents(id("graded_loam"), id("black_earth"), id("soil_grader"))
+            .addStoryBoard("graded_soils", GeneratedMachineScenes::gradedSoils, tag);
         helper.forComponents(id("trolley_seat"), id("express_seat"), id("titanium_seat"), id("tandem_seat"), id("boarding_station"), id("rider_call_button"))
             .addStoryBoard("rider_seats", GeneratedMachineScenes::riderSeats, tag);
         helper.forComponents(id("rider_switch"))
@@ -343,12 +385,30 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("lube_dewaxing", GeneratedMachineScenes::lubeDewaxing, tag);
         helper.forComponents(id("crude_assay_lab"))
             .addStoryBoard("assay_blending", GeneratedMachineScenes::assayBlending, tag);
+        helper.forComponents(id("braided_coupling"), id("reinforced_coupling"), id("quick_coupling"), id("braided_hose"), id("reinforced_hose"), id("quick_hose"))
+            .addStoryBoard("hose_couplings", GeneratedMachineScenes::hoseCouplings, tag);
+        helper.forComponents(id("dosing_valve"))
+            .addStoryBoard("dosing_a_recipe", GeneratedMachineScenes::dosingARecipe, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
             .addStoryBoard("armoured_vault", GeneratedMachineScenes::armouredVault, tag);
+        helper.forComponents(id("cistern"))
+            .addStoryBoard("cistern", GeneratedMachineScenes::cistern, tag);
+        helper.forComponents(id("brine_tank"))
+            .addStoryBoard("brine_tank", GeneratedMachineScenes::brineTank, tag);
+        helper.forComponents(id("gas_holder"))
+            .addStoryBoard("gas_holder", GeneratedMachineScenes::gasHolder, tag);
         helper.forComponents(id("tracking_checkpoint"))
             .addStoryBoard("tracking_checkpoint", GeneratedMachineScenes::trackingCheckpoint, tag);
+        helper.forComponents(id("overflow_plate"))
+            .addStoryBoard("overflow_plate", GeneratedMachineScenes::overflowPlate, tag);
+        helper.forComponents(id("void_plate"))
+            .addStoryBoard("void_plate", GeneratedMachineScenes::voidPlate, tag);
+        helper.forComponents(id("low_level_plate"))
+            .addStoryBoard("low_level_plate", GeneratedMachineScenes::lowLevelPlate, tag);
+        helper.forComponents(id("water_main"), id("water_main_port"))
+            .addStoryBoard("water_main", GeneratedMachineScenes::waterMain, tag);
         helper.forComponents(id("water_level_dial"))
             .addStoryBoard("water_level_dial", GeneratedMachineScenes::waterLevelDial, tag);
         helper.forComponents(id("trunk_station"))
@@ -1836,6 +1896,144 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void soilGrader(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("soil_grader", "Soil Grading with the Soil Grader");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(136)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Soil Grader: Grades dirt into Graded Loam, and works that, Leaf Mould and Rich Compost into Black Earth. It is powered by a shaft from below.");
+        scene.idle(146);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:dirt", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:dirt", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:graded_loam", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:graded_loam", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_soil_grader").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Soil Grader works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
+        scene.markAsFinished();
+    }
+
+    public static void appraisalBench(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("appraisal_bench", "Appraising with the Appraisal Bench");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(119)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Appraisal Bench: Brushes the crust off old finds to see what they are. Needs water. It is powered by a shaft from below.");
+        scene.idle(129);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 100));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 100));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:crusted_relic", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:crusted_relic", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:old_coin", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:old_coin", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_appraisal_bench").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Appraisal Bench works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(100);
+        scene.markAsFinished();
+    }
+
     public static void membranePress(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("membrane_press", "Membrane Pressing with the Membrane Press");
@@ -2844,6 +3042,68 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void hoseCrimper(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("hose_crimper", "Hose Crimping with the Hose Crimper");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(131)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Hose Crimper: Crimps braid onto hose, three lengths for the material the workbench turns into two. It is powered by a shaft from below.");
+        scene.idle(141);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:hose", 2));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:hose", 2));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:braided_hose", 3));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:braided_hose", 3));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_hose_crimper").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(88)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Hose Crimper works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(98);
+        scene.markAsFinished();
+    }
+
     public static void makingDrinkingWater(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("making_drinking_water", "Making water safe to drink");
@@ -3061,6 +3321,112 @@ public final class GeneratedMachineScenes {
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Click with a treat to dip it in the chocolate.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void deckSifterDecks(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("deck_sifter_decks", "Sorting with a Deck Sifter");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 64);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:iron_mesh", 1));
+        scene.idle(50);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("A Deck Sifter holds three meshes. Matching meshes make it faster.");
+        scene.idle(82);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:coarse_mesh", 1));
+        scene.idle(50);
+        scene.overlay().showText(81)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("Different meshes sort: a material goes through the top deck that can sift it.");
+        scene.idle(91);
+        scene.world().showSection(util.select().position(3, 2, 2), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 2, 2)))
+            .text("A Mesh Changer beside it swaps out worn meshes and fits the right one.");
+        scene.idle(86);
+        scene.markAsFinished();
+    }
+
+    public static void wormFarming(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("worm_farming", "Keeping worms");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:earthworm", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Put Earthworms or Grubs in the Worm Bin.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:wheat_seeds", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Then feed it compostable scraps, by hand or hopper.");
+        scene.idle(70);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Eight scraps make one Rich Compost. Take it with an empty hand or a hopper below.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void gradedSoils(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("graded_soils", "Farming on graded soil");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 2, 2, 1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(3, 2, 2, 3, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Graded Loam under farmland gives the crop extra growth.");
+        scene.idle(74);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("Black Earth does it much more often.");
         scene.idle(70);
         scene.markAsFinished();
     }
@@ -3965,6 +4331,74 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void hoseCouplings(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("hose_couplings", "Joining tanks with a hose");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Place a coupling against each tank.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(1, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:braided_hose", 1));
+        scene.idle(50);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(3, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:braided_hose", 1));
+        scene.idle(50);
+        scene.overlay().showText(89)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Click one, then the other, with its hose. The first one sends; a Wrench turns it round.");
+        scene.idle(99);
+        scene.overlay().showText(100)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("Each tier has its own hose: Braided reaches 32 blocks, Reinforced 64, and the fast Quick Coupling 6.");
+        scene.idle(110);
+        scene.markAsFinished();
+    }
+
+    public static void dosingARecipe(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dosing_a_recipe", "Measuring an exact dose");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Set a dose on the dial, from 10 to 1000 mB.");
+        scene.idle(70);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Each new redstone signal lets exactly one dose through.");
+        scene.idle(74);
+        scene.overlay().showText(66)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pulse two valves together to mix fluids in an exact ratio.");
+        scene.idle(76);
+        scene.markAsFinished();
+    }
+
     public static void floatingRoofTank(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("floating_roof_tank", "Building a Floating Roof Tank");
@@ -4029,6 +4463,102 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void cistern(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cistern", "Building a Cistern");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.idle(10);
+        scene.overlay().showText(65)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Equal Cistern blocks join into one, up to 3x3 and 4 high.");
+        scene.idle(75);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void brineTank(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("brine_tank", "Building a Brine Tank");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Equal Brine Tank blocks join into one, up to 3x3 and 6 high.");
+        scene.idle(78);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void gasHolder(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("gas_holder", "Building a Gas Holder");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Equal Gas Holder blocks join into one, up to 3x3 and 6 high.");
+        scene.idle(78);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
     public static void trackingCheckpoint(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("tracking_checkpoint", "Controlling a rail with the Tracking Checkpoint");
@@ -4051,6 +4581,137 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("It sits in the rail and acts on the trolleys that match its rule.");
         scene.idle(82);
+        scene.markAsFinished();
+    }
+
+    public static void overflowPlate(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("overflow_plate", "Extending storage with the Overflow Plate");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 1), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 1)))
+            .text("Moves what would overfill a tank into the tank behind the plate, so nothing is lost.");
+        scene.idle(97);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It is placed against its host, and shows the fill on a comparator and in goggles.");
+        scene.idle(94);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 1)))
+            .text("A redstone signal pauses it.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void voidPlate(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("void_plate", "Extending storage with the Void Plate");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 1), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 1)))
+            .text("Throws away what overfills a tank, so a machine feeding it never stalls.");
+        scene.idle(87);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It is placed against its host, and shows the fill on a comparator and in goggles.");
+        scene.idle(94);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 1)))
+            .text("A redstone signal pauses it.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void lowLevelPlate(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("low_level_plate", "Extending storage with the Low Level Plate");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 1), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 1)))
+            .text("Warns when a tank is running dry.");
+        scene.idle(70);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It is placed against its host, and shows the fill on a comparator and in goggles.");
+        scene.idle(94);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 1)))
+            .text("A redstone signal pauses it.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void waterMain(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("water_main", "Connecting with the Water Main");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 4, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A long-reach main for fresh water. It carries no other fluid.");
+        scene.idle(78);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("A port takes from the block it is placed against.");
+        scene.idle(70);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("A wrench turns a port into a giving one.");
+        scene.idle(70);
         scene.markAsFinished();
     }
 

@@ -40,4 +40,7 @@ DEVICES = [
      "only": "createevenmorerecipes:rain_water", "into": ("potable_water", 2, 1),
      "craft": (["PGP", "FMF", "PGP"], {"P": "#gated/plates/bronze", "G": "minecraft:glowstone_dust", "F": "create:fluid_pipe", "M": "thermal_mechanism"}),
      "info": "A lamp that kills what lives in rain water. Runs while it has a redstone signal."},
+    {"id": "dosing_valve", "rate": 128, "dial": ("dose", 1000), "look": ("bronze", (70, 140, 190)), "compressed": True,
+     "craft": (["PRP", "FMF", "PRP"], {"P": "#gated/plates/bronze", "R": "minecraft:redstone", "F": "create:fluid_pipe", "M": "thermal_mechanism"}),
+     "info": "Lets exactly one set dose through on each pulse. Two valves on one pulse mix in an exact ratio."},
 ]

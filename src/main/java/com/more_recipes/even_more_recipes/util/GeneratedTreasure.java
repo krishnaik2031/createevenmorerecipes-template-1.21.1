@@ -19,6 +19,17 @@ public final class GeneratedTreasure {
     /** Registers everything; called once by the mod constructor. */
     public static void init() {
         // <table>
+        find("ammonite_fossil", Rarity.UNCOMMON, 64);
+        find("trilobite_fossil", Rarity.UNCOMMON, 64);
+        find("fern_fossil", Rarity.COMMON, 64);
+        find("raptor_bone", Rarity.RARE, 64);
+        find("clay_idol", Rarity.UNCOMMON, 64);
+        find("old_coin", Rarity.COMMON, 64);
+        find("silver_coin", Rarity.UNCOMMON, 64);
+        find("crown_coin", Rarity.RARE, 64);
+        find("rune_tablet", Rarity.EPIC, 64);
+        find("crusted_relic", Rarity.COMMON, 64);
+        find("map_corner", Rarity.UNCOMMON, 64);
         // </table>
     }
 
