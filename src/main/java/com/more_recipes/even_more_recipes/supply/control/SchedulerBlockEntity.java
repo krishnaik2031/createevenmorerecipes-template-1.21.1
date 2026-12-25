@@ -59,7 +59,7 @@ public class SchedulerBlockEntity extends RulesBlockEntity {
     public void load(OrderSlipData slip) {
         rows.clear();
         for (BigItemStack entry : slip.order().stacks()) {
-            if (rows.size() >= ROWS)
+            if (rows.size() >= maxRows())
                 break;
             if (!entry.stack.isEmpty() && entry.count > 0)
                 rows.add(new Row(entry.stack.copyWithCount(1), Math.min(entry.count, MAX_ITEMS), 0));

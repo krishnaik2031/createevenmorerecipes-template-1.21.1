@@ -136,3 +136,11 @@ Code `supply/contracts/` (holder `Contracts`), screen `supply/client/ContractScr
 - For chat 7: `ContractRef` carries its own lines, but the dock matches them against `ContractDefs` by id, so player-posted contracts need their own lookup there.
 - **Tested** (temporary game test, deleted): all contracts and exchange offers load; a dock filled one by items and packages (a box with a stray stick refused) and one by fluid across a reload, paid vouchers and reputation; a dropped clipboard refused; the board counts.
 - Not seen in a client: the office screen and its buttons, the three models, goggles, Display Links, the Order Scheduler taking a clipboard.
+
+## Shared screens, ledger and tables (travel templates chat 2)
+- **`util/screen/`**: a block entity implements `ScreenHost` (`screenId`, `screenData`, `mayUse`, `press`); `ScreenPackets.open` sends the data, the one `Press` packet comes back with the reach check (12 blocks, `SableCompat`). `client/ControlScreen` gives the frame, a scrolling searchable list of the compounds in "Rows", number columns (scroll; Ctrl 10, Shift 64) and cycle columns (click), the remove x and a footer. A new screen is a subclass plus a line in `client/ClientScreens`.
+- **`util/data/Ledger`**: `Ledger.of(name, codec).get(server)` is a saved string-keyed map (`put`, `remove`, `edit`). Nothing in the mod uses it yet.
+- **Stock-linked blocks**: extend `NetworkBlockEntity`; the item is a `LogisticallyLinkedBlockItem` (see `util/board/Boards`).
+- **Boards** (`tools/tables/boards_table.py`, `gen_boards.py`, `util/board/`): alarm or order boards with 1-24 rows, one line each. They reuse the Stock Alarm Panel and Order Scheduler logic; alarm boards may give each rule a priority (signal 5/10/15). No Ponder scenes yet (chat 3).
+- **Contracts** (`tools/tables/contracts_table.py`, `gen_contracts.py`): new Freight Office contracts and voucher offers. The shipped ones stay in `tools/supply/gen_supply_chat6.py`.
+- The older screens (Stock, Rules, Tracking, Queue, Contract) keep their own code.

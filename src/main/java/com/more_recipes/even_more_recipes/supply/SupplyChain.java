@@ -158,6 +158,7 @@ public final class SupplyChain {
         modEventBus.addListener(TrackingPackets::register);
         ControlCentre.register(modEventBus);
         Contracts.register(modEventBus);
+        com.more_recipes.even_more_recipes.util.board.Boards.register(modEventBus);
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -170,6 +171,7 @@ public final class SupplyChain {
     public static void commonSetup() {
         ControlCentre.commonSetup();
         Contracts.commonSetup();
+        com.more_recipes.even_more_recipes.util.board.Boards.commonSetup();
         DisplaySource.BY_BLOCK.add(TANK_FARM_BOARD.get(), TANK_FARM_SOURCE.get());
         DisplaySource.BY_BLOCK.add(SCAN_POST.get(), SCAN_POST_SOURCE.get());
         DisplaySource.BY_BLOCK.add(LOST_OFFICE.get(), LOST_OFFICE_SOURCE.get());
@@ -177,7 +179,8 @@ public final class SupplyChain {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return Stream.concat(Stream.of(FLUID_STOCK_LINK_ITEM, FLUID_MARKER, DISPENSING_TAP_ITEM, TANK_FARM_BOARD_ITEM,
-            TRACKING_TABLET, SCAN_POST_ITEM, LOST_OFFICE_ITEM), Stream.concat(ControlCentre.tabItems().stream(), Contracts.tabItems().stream()))
+            TRACKING_TABLET, SCAN_POST_ITEM, LOST_OFFICE_ITEM), Stream.of(ControlCentre.tabItems(), Contracts.tabItems(),
+            com.more_recipes.even_more_recipes.util.board.Boards.tabItems()).flatMap(java.util.List::stream))
             .<DeferredItem<? extends Item>>map(item -> item).toList();
     }
 }
