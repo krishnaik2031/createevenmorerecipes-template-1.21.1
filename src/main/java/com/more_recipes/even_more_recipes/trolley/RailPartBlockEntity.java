@@ -115,7 +115,7 @@ public class RailPartBlockEntity extends PneumaticNodeBlockEntity {
         reservedUntil = 0;
     }
 
-    boolean isReserved() {
+    protected boolean isReserved() {
         return level != null && level.getGameTime() < reservedUntil;
     }
 

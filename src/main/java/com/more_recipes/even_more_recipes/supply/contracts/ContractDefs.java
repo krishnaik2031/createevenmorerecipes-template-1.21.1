@@ -31,7 +31,8 @@ public final class ContractDefs {
 
     /** What a contract asks for and pays. {@code level}: reputation level needed to be offered it. */
     public record Contract(int level, List<SizedIngredient> items, List<SizedFluidIngredient> fluids, int vouchers,
-                           int reputation, int weight, int time, boolean standing, int courier) {
+                           int reputation, int weight, int time, boolean standing, int courier,
+                           boolean freight) {
         static final Codec<Contract> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("level", 1).forGetter(Contract::level),
             SizedIngredient.FLAT_CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(Contract::items),
@@ -41,12 +42,13 @@ public final class ContractDefs {
             Codec.INT.optionalFieldOf("weight", 1).forGetter(Contract::weight),
             Codec.INT.optionalFieldOf("time", 0).forGetter(Contract::time),
             Codec.BOOL.optionalFieldOf("standing", false).forGetter(Contract::standing),
-            Codec.INT.optionalFieldOf("courier", 0).forGetter(Contract::courier)
+            Codec.INT.optionalFieldOf("courier", 0).forGetter(Contract::courier),
+            Codec.BOOL.optionalFieldOf("freight", false).forGetter(Contract::freight)
         ).apply(i, Contract::new));
 
         /** The requirement lines with nothing delivered: items first, then fluids (amounts in mB). */
         public ContractRef.Terms terms(long deadline) {
-            return new ContractRef.Terms(time, deadline, standing, courier, 0);
+            return new ContractRef.Terms(time, deadline, standing, courier, 0, freight);
         }
 
         public List<ContractRef.Line> lines() {

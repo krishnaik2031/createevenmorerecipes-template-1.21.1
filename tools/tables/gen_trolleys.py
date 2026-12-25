@@ -24,7 +24,7 @@ RULES = {"any": "every trolley", "powered": "every trolley while it has a redsto
          "full": "full trolleys", "fluid": "tankers", "packages": "trolleys with packages", "painted": "painted trolleys",
          "priority": "trolleys with a Priority Tag", "addressed": "addressed trolleys"}
 DOES = {"pulse": "Gives a _redstone pulse_ for", "hold": "_Holds_, until a redstone signal,", "brake": "_Slows down_",
-        "boost": "_Speeds up_"}
+        "boost": "_Speeds up_", "scan": "_Records in the tracking history_ the packages of"}
 
 
 def rule_words(rule):
