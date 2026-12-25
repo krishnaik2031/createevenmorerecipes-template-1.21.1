@@ -106,13 +106,15 @@ public final class FactorySupply {
             // One slot per ingredient: aim for two cycles, but never more than a stack of the item.
             int max = best == null ? 64 : best.stack.getMaxStackSize();
             int cycle = Math.min(per * runs, max);
+            // A Cast Iron hatch keeps two cycles; every tier above keeps more.
+            int ahead = 1 + hatch.tier().multiplier;
             if (have >= cycle)
                 continue;
             if (best == null) {
                 lacking = ingredient.getItems().length == 0 ? "?" : ingredient.getItems()[0].getHoverName().getString();
                 continue;
             }
-            int wanted = Math.min(Math.min(cycle * 2, max) - have, best.count);
+            int wanted = Math.min(Math.min(cycle * ahead, max * hatch.tier().multiplier) - have, best.count);
             int fits = wanted - ItemHandlerHelper.insertItemStacked(input, best.stack.copyWithCount(wanted), true).getCount();
             if (fits <= 0)
                 continue;
@@ -176,7 +178,8 @@ public final class FactorySupply {
                 lacking = sample.length == 0 ? "?" : sample[0].getHoverName().getString();
                 continue;
             }
-            int wanted = (int) Math.min(Math.min(cycle * 2L, into.getCapacity()) - have, found.getAmount());
+            int wanted = (int) Math.min(
+                Math.min(cycle * (1L + hatch.tier().multiplier), into.getCapacity()) - have, found.getAmount());
             if (wanted > 0)
                 order.add(new BigItemStack(FluidStock.of(found), wanted));
         }

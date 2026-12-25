@@ -63,6 +63,10 @@ public final class GeneratedMachineScenes {
         "compressed_crepe_griddle",
         "mochi_mortar",
         "compressed_mochi_mortar",
+        "soil_grader",
+        "compressed_soil_grader",
+        "appraisal_bench",
+        "compressed_appraisal_bench",
         "membrane_press",
         "compressed_membrane_press",
         "ion_exchange_column",
@@ -119,6 +123,15 @@ public final class GeneratedMachineScenes {
         "cup_lid",
         "dessert_vending_machine",
         "chocolate_fondue_pot",
+        "deck_sifter",
+        "compressed_deck_sifter",
+        "supercompressed_deck_sifter",
+        "mesh_changer",
+        "worm_bin",
+        "earthworm",
+        "grub",
+        "graded_loam",
+        "black_earth",
         "trolley_seat",
         "express_seat",
         "titanium_seat",
@@ -255,6 +268,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("crepe_griddle", GeneratedMachineScenes::crepeGriddle, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("mochi_mortar"), id("compressed_mochi_mortar"))
             .addStoryBoard("mochi_mortar", GeneratedMachineScenes::mochiMortar, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("soil_grader"), id("compressed_soil_grader"))
+            .addStoryBoard("soil_grader", GeneratedMachineScenes::soilGrader, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("appraisal_bench"), id("compressed_appraisal_bench"))
+            .addStoryBoard("appraisal_bench", GeneratedMachineScenes::appraisalBench, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("membrane_press"), id("compressed_membrane_press"))
             .addStoryBoard("membrane_press", GeneratedMachineScenes::membranePress, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("ion_exchange_column"), id("compressed_ion_exchange_column"))
@@ -313,6 +330,12 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("dessert_vending_machine_selling", GeneratedMachineScenes::dessertVendingMachineSelling, tag);
         helper.forComponents(id("chocolate_fondue_pot"))
             .addStoryBoard("chocolate_fondue_pot_dipping", GeneratedMachineScenes::chocolateFonduePotDipping, tag);
+        helper.forComponents(id("deck_sifter"), id("compressed_deck_sifter"), id("supercompressed_deck_sifter"), id("mesh_changer"))
+            .addStoryBoard("deck_sifter_decks", GeneratedMachineScenes::deckSifterDecks, tag);
+        helper.forComponents(id("worm_bin"), id("earthworm"), id("grub"))
+            .addStoryBoard("worm_farming", GeneratedMachineScenes::wormFarming, tag);
+        helper.forComponents(id("graded_loam"), id("black_earth"), id("soil_grader"))
+            .addStoryBoard("graded_soils", GeneratedMachineScenes::gradedSoils, tag);
         helper.forComponents(id("trolley_seat"), id("express_seat"), id("titanium_seat"), id("tandem_seat"), id("boarding_station"), id("rider_call_button"))
             .addStoryBoard("rider_seats", GeneratedMachineScenes::riderSeats, tag);
         helper.forComponents(id("rider_switch"))
@@ -1847,6 +1870,144 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().topOf(machinePos))
             .text("The Compressed Mochi Mortar works twice as fast on bigger batches, for 8x the stress.");
         scene.idle(98);
+        scene.markAsFinished();
+    }
+
+    public static void soilGrader(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("soil_grader", "Soil Grading with the Soil Grader");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(136)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Soil Grader: Grades dirt into Graded Loam, and works that, Leaf Mould and Rich Compost into Black Earth. It is powered by a shaft from below.");
+        scene.idle(146);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:dirt", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:dirt", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:graded_loam", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:graded_loam", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_soil_grader").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Soil Grader works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
+        scene.markAsFinished();
+    }
+
+    public static void appraisalBench(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("appraisal_bench", "Appraising with the Appraisal Bench");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(119)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Appraisal Bench: Brushes the crust off old finds to see what they are. Needs water. It is powered by a shaft from below.");
+        scene.idle(129);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 100));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 100));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:crusted_relic", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:crusted_relic", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:old_coin", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:old_coin", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_appraisal_bench").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Appraisal Bench works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(100);
         scene.markAsFinished();
     }
 
@@ -3652,6 +3813,112 @@ public final class GeneratedMachineScenes {
             .colored(PonderPalette.GREEN)
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Click with a treat to dip it in the chocolate.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void deckSifterDecks(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("deck_sifter_decks", "Sorting with a Deck Sifter");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 64);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:iron_mesh", 1));
+        scene.idle(50);
+        scene.overlay().showText(72)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("A Deck Sifter holds three meshes. Matching meshes make it faster.");
+        scene.idle(82);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 2, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:coarse_mesh", 1));
+        scene.idle(50);
+        scene.overlay().showText(81)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 2, 2)))
+            .text("Different meshes sort: a material goes through the top deck that can sift it.");
+        scene.idle(91);
+        scene.world().showSection(util.select().position(3, 2, 2), Direction.WEST);
+        scene.idle(10);
+        scene.overlay().showText(76)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.BLUE)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 2, 2)))
+            .text("A Mesh Changer beside it swaps out worn meshes and fits the right one.");
+        scene.idle(86);
+        scene.markAsFinished();
+    }
+
+    public static void wormFarming(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("worm_farming", "Keeping worms");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:earthworm", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Put Earthworms or Grubs in the Worm Bin.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:wheat_seeds", 1));
+        scene.idle(50);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Then feed it compostable scraps, by hand or hopper.");
+        scene.idle(70);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Eight scraps make one Rich Compost. Take it with an empty hand or a hopper below.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void gradedSoils(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("graded_soils", "Farming on graded soil");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 2, 2, 1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(3, 2, 2, 3, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 2)))
+            .text("Graded Loam under farmland gives the crop extra growth.");
+        scene.idle(74);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
+            .text("Black Earth does it much more often.");
         scene.idle(70);
         scene.markAsFinished();
     }

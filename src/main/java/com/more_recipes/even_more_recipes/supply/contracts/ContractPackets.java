@@ -89,12 +89,17 @@ public final class ContractPackets {
         return true;
     }
 
+    private static int office(ServerPlayer player, BlockPos pos) {
+        return player.level().getBlockState(pos).getBlock() instanceof FreightOfficeBlock block ? block.tier : 0;
+    }
+
     public static void open(ServerPlayer player, BlockPos pos) {
         ContractLedger ledger = ContractLedger.get(player.server);
         ContractLedger.Account account = ledger.account(player.getUUID());
         long now = player.server.overworld().getGameTime();
         ledger.name(player.getUUID(), player.getGameProfile().getName());
-        ledger.refresh(account, now, player.getRandom(), false);
+        int office = office(player, pos);
+        ledger.refresh(account, now, player.getRandom(), false, ContractLedger.OFFERS + 2 * office);
         var ops = player.registryAccess().createSerializationContext(NbtOps.INSTANCE);
 
         CompoundTag data = new CompoundTag();
@@ -102,7 +107,7 @@ public final class ContractPackets {
         data.putInt("Level", account.level());
         data.putInt("Reputation", account.reputation);
         data.putInt("Next", account.level() < ContractLedger.LEVELS.length ? ContractLedger.LEVELS[account.level()] : -1);
-        data.putInt("Max", account.maxActive());
+        data.putInt("Max", account.maxActive() + office);
         data.putInt("Vouchers", vouchers(player));
         data.putInt("Refresh", (int) Math.max(0, (account.offersUntil - now) / 20));
 
@@ -111,7 +116,7 @@ public final class ContractPackets {
             ContractDefs.Contract c = ContractDefs.contracts().get(id);
             if (c == null)
                 continue;
-            ContractRef shown = new ContractRef(player.getUUID(), player.getUUID(), id, c.lines(), c.vouchers(),
+            ContractRef shown = new ContractRef(player.getUUID(), player.getUUID(), id, c.lines(), ContractLedger.bonus(c.vouchers(), office),
                 c.reputation(), false, c.terms(0));
             ContractRef.CODEC.encodeStart(ops, shown).result().ifPresent(offers::add);
         }
@@ -139,7 +144,7 @@ public final class ContractPackets {
             if (!(context.player() instanceof ServerPlayer player)
                 || !player.serverLevel().isLoaded(packet.pos())
                 || SableCompat.distanceSqr(player.level(), player.position(), Vec3.atCenterOf(packet.pos())) > REACH_SQR
-                || !player.level().getBlockState(packet.pos()).is(Contracts.OFFICE.get()))
+                || !(player.level().getBlockState(packet.pos()).getBlock() instanceof FreightOfficeBlock block))
                 return;
             ContractLedger ledger = ContractLedger.get(player.server);
             ContractLedger.Account account = ledger.account(player.getUUID());
@@ -147,7 +152,7 @@ public final class ContractPackets {
                 case TAKE -> {
                     ResourceLocation id = ResourceLocation.tryParse(packet.id());
                     ContractRef ref = id == null ? null : ledger.take(player.getUUID(), id,
-                        player.server.overworld().getGameTime());
+                        player.server.overworld().getGameTime(), block.tier);
                     if (ref != null) {
                         ledger.name(player.getUUID(), player.getGameProfile().getName());
                         ItemHandlerHelper.giveItemToPlayer(player, ContractClipboardItem.of(ref));
@@ -177,7 +182,8 @@ public final class ContractPackets {
                 }
                 case REROLL -> {
                     if (pay(player, REROLL_COST))
-                        ledger.refresh(account, player.server.overworld().getGameTime(), player.getRandom(), true);
+                        ledger.refresh(account, player.server.overworld().getGameTime(), player.getRandom(), true,
+                            ContractLedger.OFFERS + 2 * block.tier);
                     else
                         player.displayClientMessage(
                             Component.translatable("createevenmorerecipes.contract.poor"), true);

@@ -49,11 +49,15 @@
     "createevenmorerecipes:dark_steel_plating_wall",
     "createevenmorerecipes:tatami_mat_wall",
     "createevenmorerecipes:canopy_roof_wall",
+    "createevenmorerecipes:shell_bricks_wall",
+    "createevenmorerecipes:mother_of_pearl_wall",
     "createevenmorerecipes:halite_block_wall",
     "createevenmorerecipes:rose_salt_block_wall",
     "createevenmorerecipes:epsom_salt_block_wall",
     "createevenmorerecipes:riveted_armour_plate_wall",
     "createevenmorerecipes:blast_tile_wall",
+    "createevenmorerecipes:depot_floor_wall",
+    "createevenmorerecipes:hazard_paving_wall",
     "createevenmorerecipes:terracotta_kitchen_tile_wall"
   ]
 }

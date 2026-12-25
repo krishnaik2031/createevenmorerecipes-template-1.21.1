@@ -64,6 +64,8 @@ OWN_NATURAL_SOURCES = {
     MOD + ":saltpeter",
     MOD + ":graphite",
     MOD + ":oil_slick",
+    # Paid out by a Delivery Dock for a filled freight contract (supply/contracts)
+    MOD + ":freight_voucher",
     # In-world fluid / poured / corroded / mob / nature drops
     MOD + ":full_apiary_frame",
     MOD + ":corroded_pipe",

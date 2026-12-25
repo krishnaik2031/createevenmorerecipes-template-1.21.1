@@ -1,4 +1,350 @@
 {
+  "ocean_sand": {
+    "shape": "cube",
+    "tool": "shovel",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/ocean_sand.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/ocean_sand.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/ocean_sand.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/ocean_sand.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ocean_sand.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/ocean_sand.json"
+    ]
+  },
+  "shell_bricks": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shell_bricks.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shell_bricks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shell_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shell_bricks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/shell_bricks.json"
+    ]
+  },
+  "mother_of_pearl": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/mother_of_pearl.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mother_of_pearl.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mother_of_pearl.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mother_of_pearl.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/mother_of_pearl.json"
+    ]
+  },
+  "shell_bricks_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shell_bricks_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shell_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shell_bricks_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shell_bricks_slab.json"
+    ]
+  },
+  "shell_bricks_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shell_bricks_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shell_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shell_bricks_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shell_bricks_stairs.json"
+    ]
+  },
+  "shell_bricks_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shell_bricks_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shell_bricks_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shell_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shell_bricks_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shell_bricks_wall.json"
+    ]
+  },
+  "mother_of_pearl_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mother_of_pearl_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mother_of_pearl_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mother_of_pearl_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/mother_of_pearl_slab.json"
+    ]
+  },
+  "mother_of_pearl_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mother_of_pearl_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mother_of_pearl_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mother_of_pearl_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/mother_of_pearl_stairs.json"
+    ]
+  },
+  "mother_of_pearl_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/mother_of_pearl_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/mother_of_pearl_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/mother_of_pearl_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/mother_of_pearl_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/mother_of_pearl_wall.json"
+    ]
+  },
+  "pearl_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/pearl_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/pearl_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/pearl_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/pearl_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/pearl_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/pearl_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/pearl_lamp.json"
+    ]
+  },
+  "fish_skeleton_display": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/fish_skeleton_display.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/fish_skeleton_display_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/fish_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/fish_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/fish_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/fish_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/fish_skeleton_display.json"
+    ]
+  },
+  "raptor_skeleton_display": {
+    "shape": "boxes",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/raptor_skeleton_display.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/raptor_skeleton_display_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/raptor_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/raptor_skeleton_display.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/raptor_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/raptor_skeleton_display.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/raptor_skeleton_display.json"
+    ]
+  },
+  "depot_floor": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/depot_floor.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/depot_floor.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/depot_floor.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/depot_floor.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/depot_floor.json"
+    ]
+  },
+  "depot_floor_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/depot_floor_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/depot_floor_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/depot_floor_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/depot_floor_slab.json"
+    ]
+  },
+  "depot_floor_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/depot_floor_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/depot_floor_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/depot_floor_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/depot_floor_stairs.json"
+    ]
+  },
+  "depot_floor_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_floor_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/depot_floor_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/depot_floor_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/depot_floor_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/depot_floor_wall.json"
+    ]
+  },
+  "hazard_paving": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/hazard_paving.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hazard_paving.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hazard_paving.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hazard_paving.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hazard_paving.json"
+    ]
+  },
+  "hazard_paving_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hazard_paving_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hazard_paving_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hazard_paving_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hazard_paving_slab.json"
+    ]
+  },
+  "hazard_paving_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hazard_paving_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hazard_paving_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hazard_paving_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hazard_paving_stairs.json"
+    ]
+  },
+  "hazard_paving_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/hazard_paving_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/hazard_paving_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/hazard_paving_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/hazard_paving_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/hazard_paving_wall.json"
+    ]
+  },
+  "loading_dock_railing": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/loading_dock_railing.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/loading_dock_railing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/loading_dock_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/loading_dock_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/loading_dock_railing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/loading_dock_railing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/loading_dock_railing.json"
+    ]
+  },
+  "depot_lamp": {
+    "shape": "lamp",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/depot_lamp.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/depot_lamp_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/depot_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/depot_lamp.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/depot_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/depot_lamp.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/depot_lamp.json"
+    ]
+  },
+  "parcel_stack": {
+    "shape": "barrels",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/parcel_stack.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/parcel_stack_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/parcel_stack.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/parcel_stack.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/parcel_stack.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/parcel_stack.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/parcel_stack.json"
+    ]
+  },
+  "shipping_crate_decor": {
+    "shape": "cube",
+    "tool": "axe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/shipping_crate_decor.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/shipping_crate_decor.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/shipping_crate_decor.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/shipping_crate_decor.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/shipping_crate_decor.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/shipping_crate_decor.json"
+    ]
+  },
+  "voucher_coin_stacks": {
+    "shape": "cylinders",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/voucher_coin_stacks.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/voucher_coin_stacks_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/voucher_coin_stacks.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/voucher_coin_stacks.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/voucher_coin_stacks.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/voucher_coin_stacks.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/voucher_coin_stacks.json"
+    ]
+  },
+  "voucher_trophy": {
+    "shape": "statue",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/voucher_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/voucher_trophy.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/voucher_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/voucher_trophy.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/voucher_trophy.json"
+    ]
+  },
+  "company_plaque": {
+    "shape": "plinth",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/company_plaque.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/company_plaque.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/company_plaque.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/company_plaque.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/company_plaque.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/company_plaque.json"
+    ]
+  },
   "halite_block": {
     "shape": "cube",
     "tool": "pickaxe",

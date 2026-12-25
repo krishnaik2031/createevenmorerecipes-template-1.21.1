@@ -28,6 +28,22 @@
     {
       "id": "minecraft:short_grass",
       "chance": 0.1
+    },
+    {
+      "id": "createevenmorerecipes:raptor_bone",
+      "chance": 0.002
+    },
+    {
+      "id": "createevenmorerecipes:old_coin",
+      "chance": 0.005
+    },
+    {
+      "id": "createevenmorerecipes:crusted_relic",
+      "chance": 0.013
+    },
+    {
+      "id": "createevenmorerecipes:map_corner",
+      "chance": 0.003
     }
   ],
   "processing_time": 70
