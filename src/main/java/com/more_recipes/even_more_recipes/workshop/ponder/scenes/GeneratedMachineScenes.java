@@ -226,6 +226,8 @@ public final class GeneratedMachineScenes {
         "water_main_port",
         "water_level_dial",
         "trunk_station",
+        "museum_case",
+        "museum_plinth",
         "offcut_bin",
         "parts_bin",
         "sheet_locker",
@@ -413,6 +415,10 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("water_level_dial", GeneratedMachineScenes::waterLevelDial, tag);
         helper.forComponents(id("trunk_station"))
             .addStoryBoard("trunk_station", GeneratedMachineScenes::trunkStation, tag);
+        helper.forComponents(id("museum_case"))
+            .addStoryBoard("museum_case", GeneratedMachineScenes::museumCase, tag);
+        helper.forComponents(id("museum_plinth"))
+            .addStoryBoard("museum_plinth", GeneratedMachineScenes::museumPlinth, tag);
         helper.forComponents(id("offcut_bin"))
             .addStoryBoard("offcut_bin", GeneratedMachineScenes::offcutBin, tag);
         helper.forComponents(id("parts_bin"))
@@ -4784,6 +4790,84 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(3, 1, 2)))
             .text("A Wrench turns the direction round. Both ends must be loaded.");
         scene.idle(78);
+        scene.markAsFinished();
+    }
+
+    public static void museumCase(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("museum_case", "Storing with the Museum Case");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A glass case for four finds.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("#createevenmorerecipes:museum_pieces", 1));
+        scene.idle(50);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Click it with an item to put it in, with an empty hand to take the last one out.");
+        scene.idle(94);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It holds 4 slots of up to 1 items.");
+        scene.idle(70);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Funnels, belts and arms work with it, and a comparator reads how full it is.");
+        scene.idle(90);
+        scene.markAsFinished();
+    }
+
+    public static void museumPlinth(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("museum_plinth", "Storing with the Museum Plinth");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("A stone plinth for one find worth a look.");
+        scene.idle(70);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 40).rightClick().withItem(item("#createevenmorerecipes:museum_pieces", 1));
+        scene.idle(50);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Click it with an item to put it in, with an empty hand to take the last one out.");
+        scene.idle(94);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("It holds 1 slots of up to 1 items.");
+        scene.idle(70);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Funnels, belts and arms work with it, and a comparator reads how full it is.");
+        scene.idle(90);
         scene.markAsFinished();
     }
 

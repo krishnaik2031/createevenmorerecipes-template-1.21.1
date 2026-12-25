@@ -86,7 +86,7 @@
   ]
  },
  "dosing_valve": {
-  "hash": "cccdf461e5c2",
+  "hash": "b0822ef1a377",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/dosing_valve.json",
    "src/main/resources/data/createevenmorerecipes/recipe/crafting/pipe_devices/compressed_dosing_valve.json",
