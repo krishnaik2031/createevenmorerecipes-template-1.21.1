@@ -24,9 +24,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public class GliderItem extends Item implements Equipable {
 
-    public enum Tier {
-        CANVAS("canvas_glider", 240, 0.985, 0.9),
-        STEEL("steel_glider", 900, 1.0, 1.8);
+    public static final class Tier {
+        public static final Tier CANVAS = new Tier("canvas_glider", 240, 0.985, 0.9);
+        public static final Tier STEEL = new Tier("steel_glider", 900, 1.0, 1.8);
 
         public final String id;
         /** Seconds of flight before it needs repair. */
@@ -34,7 +34,7 @@ public class GliderItem extends Item implements Equipable {
         final double drag;
         final double maxSpeed;
 
-        Tier(String id, int durability, double drag, double maxSpeed) {
+        public Tier(String id, int durability, double drag, double maxSpeed) {
             this.id = id;
             this.durability = durability;
             this.drag = drag;

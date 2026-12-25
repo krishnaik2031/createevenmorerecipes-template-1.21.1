@@ -26,8 +26,15 @@ public class TimedStationRailBlock extends StraightRailBlock {
     public static final int[] SECONDS = {2, 5, 10, 20};
     private static final String KEY = "cemr_station";
 
+    private final int[] seconds;
+
     public TimedStationRailBlock(Properties properties) {
+        this(properties, SECONDS);
+    }
+
+    public TimedStationRailBlock(Properties properties, int[] seconds) {
         super(properties);
+        this.seconds = seconds;
         registerDefaultState(defaultBlockState().setValue(DELAY, 1));
     }
 
@@ -48,7 +55,7 @@ public class TimedStationRailBlock extends StraightRailBlock {
             BlockState next = state.cycle(DELAY);
             level.setBlock(pos, next, UPDATE_ALL);
             player.displayClientMessage(Component.translatable("createevenmorerecipes.rail.station_delay",
-                SECONDS[next.getValue(DELAY)]), true);
+                seconds[next.getValue(DELAY)]), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -70,7 +77,7 @@ public class TimedStationRailBlock extends StraightRailBlock {
             double sign = Math.signum(alongX ? way.x : way.z);
             data = new CompoundTag();
             data.putLong("Pos", pos.asLong());
-            data.putLong("Until", now + SECONDS[state.getValue(DELAY)] * 20L);
+            data.putLong("Until", now + seconds[state.getValue(DELAY)] * 20L);
             data.putDouble("X", alongX ? sign * 0.4 : 0);
             data.putDouble("Z", alongX ? 0 : sign * 0.4);
         }

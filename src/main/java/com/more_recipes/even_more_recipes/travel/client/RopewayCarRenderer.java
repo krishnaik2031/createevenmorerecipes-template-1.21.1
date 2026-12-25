@@ -1,9 +1,12 @@
 package com.more_recipes.even_more_recipes.travel.client;
 
+import com.more_recipes.even_more_recipes.CreateEvenMoreRecipes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.more_recipes.even_more_recipes.travel.rope.CarrierTier;
 import com.more_recipes.even_more_recipes.travel.rope.RopewayCarEntity;
-import com.more_recipes.even_more_recipes.travel.rope.Ropeways;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -36,12 +39,8 @@ public class RopewayCarRenderer extends EntityRenderer<RopewayCarEntity> {
     }
 
     private static ItemStack stack(CarrierTier tier) {
-        return new ItemStack(switch (tier) {
-            case CHAIRLIFT -> Ropeways.CHAIRLIFT.get();
-            case GONDOLA -> Ropeways.GONDOLA.get();
-            case CARGO_BUCKET -> Ropeways.CARGO_BUCKET.get();
-            case EXPRESS -> Ropeways.EXPRESS_GONDOLA.get();
-        });
+        return new ItemStack(BuiltInRegistries.ITEM.get(
+            ResourceLocation.fromNamespaceAndPath(CreateEvenMoreRecipes.MODID, tier.id)));
     }
 
     @SuppressWarnings("deprecation")

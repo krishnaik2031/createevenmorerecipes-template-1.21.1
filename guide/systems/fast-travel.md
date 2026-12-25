@@ -158,3 +158,12 @@ Package `travel/walk/` (`Walks` registers), generator `tools/travel/gen_travel_c
 - **Station Announcer:** action bar + chime to players within 16 blocks, on a redstone rising edge or `ringAround` (called from `RailPartBlockEntity.landed` and `RiderSeatEntity.end` when arrived). Name Tag message wins over "Now arriving at <station beside it>".
 - **Decor** (from `tools/decor/gen_decor.py`): Station Tile, Hazard Platform Tile, Station Bricks, Platform Pillar.
 - Advancements `kinetic/wayfinding`, `kinetic/fare_please`. Tested with a temporary game test: punching, line-restricted entry, auto-close, redstone hold, signpost naming. Not seen in game: the map screen, signpost text, models, announcer.
+
+## Tables for new parts (`travel/TravelKit`)
+New rails, walkways, escalators, launch cannons and pads, seats and ropeway carriers: one entry in `tools/tables/travel_table.py`, then `gen_travel.py` (writes `travel/GeneratedTravel`). Gliders, jetpacks, skates and climbing boots: the `glide`, `flight`, `skates`, `climb` kinds of `gear_table.py` (`gen_gear.py`). Formats in the table docstrings.
+- The look is a copy of a sibling's blockstate, models and textures in the entry's colour, and the block and item tags the sibling is in (`tools/tables/travel_art.py`).
+- Generated walkways, escalators and cannons join the sibling's block entity type through `BlockEntityTypeAddBlocksEvent`, so renderers and behaviour are shared.
+- The tiers (`SeatTier`, `CarrierTier`, `CannonTier`, glider, jetpack and skate `Tier`) are plain classes with static constants, not enums. A ropeway car saves its carrier as `TierId`; old saves hold the index `Tier`.
+- Not tables: Paternoster, tubes, poles, ziplines, boats, stations, grapples, magnet and grinder boots (one of a kind, no family yet).
+- A new part gets no advancement or Ponder scene by itself.
+

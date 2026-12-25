@@ -1,9 +1,9 @@
 package com.more_recipes.even_more_recipes.travel.launch;
 
 /** Numbers of the two Launch Cannons; copied by hand into tools/travel/gen_travel_chat5.py's lang text. */
-public enum CannonTier {
-    STANDARD(96, 1.5, 8),
-    COMPRESSED(384, 3, 16);
+public final class CannonTier {
+    public static final CannonTier STANDARD = new CannonTier(96, 1.5, 8);
+    public static final CannonTier COMPRESSED = new CannonTier(384, 3, 16);
 
     public static final float MIN_RPM = 16;
     public static final float RPM_PER_SPEED = 64;
@@ -14,7 +14,7 @@ public enum CannonTier {
     public final double maxSpeed;
     public final double stress;
 
-    CannonTier(double range, double maxSpeed, double stress) {
+    public CannonTier(double range, double maxSpeed, double stress) {
         this.range = range;
         this.maxSpeed = maxSpeed;
         this.stress = stress;
