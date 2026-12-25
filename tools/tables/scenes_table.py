@@ -169,4 +169,17 @@ SCENES = [
                ("show", (2, 1, 2)), ("spin", (2, 1, 2), 32),
                ("text", (2, 1, 2), "A Drop Pulley 2 to 6 blocks straight below one on the line belts itself to it and turns alike.", "green"),
                ("text", (2, 4, 2), "Keep the space between open, or the belt comes off.", "red")]},
+    # Fluid Expansion V: pressure and hydraulics
+    {"id": "fluid5_intensifier", "title": "Making High-Pressure Water", "for": ["intensifier_pump", "compressed_intensifier_pump", "supercompressed_intensifier_pump"],
+     "build": {(2, 1, 2): ("intensifier_pump", {"facing": "north"}), (0, 1, 2): "create:fluid_tank", (4, 1, 2): "create:fluid_tank"},
+     "steps": [("show", (2, 1, 2)), ("show", (0, 1, 2)), ("show", (4, 1, 2)), ("tank", (0, 1, 2), ("minecraft:water", 4000)),
+               ("text", (2, 1, 2), "Pipe water in and turn the shaft at 64 RPM or more.", "input"), ("spin", (2, 1, 2), 64),
+               ("text", (2, 1, 2), "High-Pressure Water goes into any tank touching the pump, or out through pipes.", "output")]},
+    {"id": "fluid5_jack", "title": "Jacking a block up", "for": ["hydraulic_jack"],
+     "build": {(2, 1, 2): "hydraulic_jack", (2, 2, 2): "minecraft:smooth_stone", (2, 3, 2): "minecraft:smooth_stone", (1, 1, 2): "minecraft:lever"},
+     "steps": [("show", (2, 1, 2)), ("show", (2, 2, 2)), ("show", (1, 1, 2)),
+               ("text", (2, 1, 2), "Fill the jack with High-Pressure Water.", "input"),
+               ("signal", (1, 1, 2)), ("swap", (2, 2, 2), "jack_ram"), ("show", (2, 3, 2)),
+               ("text", (2, 3, 2), "A redstone signal from the side or below pushes the block above up by one.", "green"),
+               ("text", (2, 1, 2), "Without the signal it comes down again. Chests and other machines stay put.", "red")]},
 ]

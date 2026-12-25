@@ -812,6 +812,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.awayfactory.AwayFactory.init(); // Away Factory
         com.more_recipes.even_more_recipes.water.Water5.init(); // Fluid Expansion V chat 1
         com.more_recipes.even_more_recipes.water.WaterPower5.init(); // Fluid Expansion V chat 3
+        com.more_recipes.even_more_recipes.water.WaterPressure5.init(); // Fluid Expansion V chat 4
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         com.more_recipes.even_more_recipes.measuring.Measuring.register(modEventBus);

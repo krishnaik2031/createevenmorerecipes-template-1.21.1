@@ -32,4 +32,15 @@ FLUIDS = [
         "tags": ["jerrycan_fuels", "c:fuels"],
         "recipes": [("mixing", "heavy_marine_diesel",
                      [("bunker_fuel", 750), ("diesel", 250)], ("heavy_marine_diesel", 1000), {"heat": "heated"})]}),
+    # Fluid Expansion V: pressure and hydraulics
+    ("high_pressure_water", "WATERY", "BFE4F5", "", {
+        "name": "High-Pressure Water", "made": "Squeezing water in an Intensifier Pump.",
+        "used": "The Waterjet Cutter and the Hydraulic Jack."}),
+    ("abrasive_slurry", "WATERY", "8C7458", "V2", {
+        "made": "Mixing sand and flint into water.", "used": "The Waterjet Cutter, to get through hard stone and crystal.",
+        "recipes": [("mixing", "abrasive_slurry", ["minecraft:sand", "minecraft:flint", ("minecraft:water", 500)], ("abrasive_slurry", 500))]}),
+    ("quench_polymer", "WATERY", "7FD0B0", "", {
+        "made": "Dissolving PVC Resin in water, heated.",
+        "used": "A quenching medium for the Quench and Temper Line and the Cryo Quench Chamber that goes further than the others.",
+        "recipes": [("mixing", "quench_polymer", ["pvc_resin", ("minecraft:water", 500)], ("quench_polymer", 500), {"heat": "heated"})]}),
 ]

@@ -203,6 +203,8 @@
     "createevenmorerecipes:flowing_heavy_marine_diesel",
     "createevenmorerecipes:heavy_marine_diesel",
     "createevenmorerecipes:blended_crude",
-    "createevenmorerecipes:flowing_blended_crude"
+    "createevenmorerecipes:flowing_blended_crude",
+    "createevenmorerecipes:abrasive_slurry",
+    "createevenmorerecipes:flowing_abrasive_slurry"
   ]
 }

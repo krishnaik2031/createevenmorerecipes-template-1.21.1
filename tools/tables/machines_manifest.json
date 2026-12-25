@@ -1718,5 +1718,122 @@
    "block.createevenmorerecipes.supercompressed_riveting_press.tooltip.summary",
    "createevenmorerecipes.info.supercompressed.supercompressed_riveting_press"
   ]
+ },
+ "waterjet_cutter": {
+  "hash": "a9a92cff8f58",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/waterjet_cutter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/waterjet_cutter_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/waterjet_cutter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/waterjet_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/waterjet_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/waterjet_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_waterjet_cutter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_waterjet_cutter_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_waterjet_cutter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_waterjet_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_waterjet_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_waterjet_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/waterjet_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_waterjet_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/waterjet_cutting/machines/glass_panes.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/waterjet_cutting/machines/gaskets.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/waterjet_cutting/machines/quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/waterjet_cutting/machines/amethyst.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/waterjet_cutting/machines/glowstone.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/waterjet_cutting/machines/prismarine.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/waterjet_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_waterjet_cutter/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_waterjet_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_waterjet_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_waterjet_cutter.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_waterjet_cutter.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_waterjet_cutter_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_waterjet_cutter_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:waterjet_cutter"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_waterjet_cutter"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_waterjet_cutter"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.waterjet_cutter",
+   "block.createevenmorerecipes.compressed_waterjet_cutter",
+   "createevenmorerecipes.recipe.waterjet_cutting",
+   "createevenmorerecipes.info.machine.waterjet_cutter",
+   "advancements.createevenmorerecipes.fluid5.waterjet_cutter.title",
+   "advancements.createevenmorerecipes.fluid5.waterjet_cutter.description",
+   "block.createevenmorerecipes.supercompressed_waterjet_cutter",
+   "block.createevenmorerecipes.supercompressed_waterjet_cutter.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_waterjet_cutter"
+  ]
+ },
+ "parts_washer": {
+  "hash": "cdaa05599fc1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parts_washer_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/parts_washer_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/parts_washer/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/parts_washer.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/parts_washer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/parts_washer.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_parts_washer_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_parts_washer_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_parts_washer/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_parts_washer.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_parts_washer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_parts_washer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/parts_washer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_parts_washer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/parts_washing/machines/plate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/parts_washing/machines/sticky_piston.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/parts_washing/machines/mossy_cobblestone.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/parts_washing/machines/mossy_stone_bricks.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/parts_washing/machines/exposed_copper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/parts_washing/machines/weathered_copper.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/parts_washing/machines/oxidized_copper.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/parts_washer.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_parts_washer/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_parts_washer.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_parts_washer.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_parts_washer.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_parts_washer.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_parts_washer_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_parts_washer_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:parts_washer"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_parts_washer"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_parts_washer"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.parts_washer",
+   "block.createevenmorerecipes.compressed_parts_washer",
+   "createevenmorerecipes.recipe.parts_washing",
+   "createevenmorerecipes.info.machine.parts_washer",
+   "advancements.createevenmorerecipes.fluid5.parts_washer.title",
+   "advancements.createevenmorerecipes.fluid5.parts_washer.description",
+   "block.createevenmorerecipes.supercompressed_parts_washer",
+   "block.createevenmorerecipes.supercompressed_parts_washer.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_parts_washer"
+  ]
  }
 }

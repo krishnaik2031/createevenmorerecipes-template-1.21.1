@@ -17,4 +17,5 @@ Example:
 
 TWINS = [
   {"id": "chain_pump", "metal": "cast_iron", "tanks": True},
+  {"id": "intensifier_pump", "metal": "carbon_steel", "tanks": True},
 ]

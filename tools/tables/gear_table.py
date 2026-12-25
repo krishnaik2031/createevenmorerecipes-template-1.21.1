@@ -47,4 +47,15 @@ GEAR = [
      "runs": ("uses", 500), "cooldown": 4, "look": ("handle", (110, 116, 128), (210, 160, 60)),
      "craft": ([" PP", " RP", "R  "], {"P": "#gated/plates/steel", "R": "#gated/rods/steel"}),
      "info": "Rivets steel, armour and weathering plating in place with a click."},
+    # Fluid Expansion V: pressure and hydraulics
+    {"id": "pressure_washer", "kind": "tool",
+     "changes": [("minecraft:mossy_cobblestone", "minecraft:cobblestone"), ("minecraft:mossy_stone_bricks", "minecraft:stone_bricks"),
+                 ("minecraft:exposed_copper", "minecraft:copper_block"), ("minecraft:weathered_copper", "minecraft:exposed_copper"),
+                 ("minecraft:oxidized_copper", "minecraft:weathered_copper")],
+     "runs": ("fluid", "minecraft:water", 1000, 50), "cooldown": 4, "look": ("pistol", (60, 120, 190), (230, 200, 60)),
+     "craft": ([" PP", "TM "], {"P": "#gated/plates/bronze", "T": "create:fluid_pipe", "M": "thermal_mechanism"}),
+     "info": "Blasts moss off stone and tarnish off copper with a click."},
+    {"id": "washer_backpack", "kind": ("tank", "chest"), "runs": ("fluid", "minecraft:water", 8000, 100),
+     "look": ("vest", (50, 90, 150), (200, 210, 220)), "info": "A water tank on your back that keeps a Pressure Washer or other water gear full.",
+     "craft": (["PTP", "LML", "PTP"], {"P": "#gated/plates/bronze", "T": "create:fluid_tank", "L": "minecraft:leather", "M": "thermal_mechanism"})},
 ]
