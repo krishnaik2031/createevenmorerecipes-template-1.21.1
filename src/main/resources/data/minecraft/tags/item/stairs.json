@@ -196,6 +196,7 @@
     "createevenmorerecipes:rose_salt_block_stairs",
     "createevenmorerecipes:epsom_salt_block_stairs",
     "createevenmorerecipes:riveted_armour_plate_stairs",
-    "createevenmorerecipes:blast_tile_stairs"
+    "createevenmorerecipes:blast_tile_stairs",
+    "createevenmorerecipes:riveted_steel_plate_stairs"
   ]
 }

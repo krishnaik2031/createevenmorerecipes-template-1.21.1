@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "horizontal_axis=z": {
+      "model": "createevenmorerecipes:block/industry5/line_shaft"
+    },
+    "horizontal_axis=x": {
+      "model": "createevenmorerecipes:block/industry5/line_shaft",
+      "y": 90
+    }
+  }
+}

@@ -45,6 +45,10 @@ public final class GeneratedItems {
         add("titanium_scrap_bale", new Item.Properties());
         add("ballistic_plate", new Item.Properties());
         add("blast_hinge", new Item.Properties());
+        add("steel_rivets", new Item.Properties());
+        add("boiler_shell", new Item.Properties());
+        add("steel_dished_end", new Item.Properties());
+        add("boiler_drum", new Item.Properties());
     }
 
     private GeneratedItems() {}

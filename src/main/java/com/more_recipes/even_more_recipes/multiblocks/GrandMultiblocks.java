@@ -111,6 +111,7 @@ public final class GrandMultiblocks {
         // <table> written by tools/multiblocks/gen_multiblocks.py from multiblocks_table.py
         "petroleum_complex_casing",
         "screening_plant_casing",
+        "boiler_shop_casing",
         // </table>
     };
 

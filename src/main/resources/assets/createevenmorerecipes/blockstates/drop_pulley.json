@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "horizontal_axis=z": {
+      "model": "createevenmorerecipes:block/industry5/drop_pulley"
+    },
+    "horizontal_axis=x": {
+      "model": "createevenmorerecipes:block/industry5/drop_pulley",
+      "y": 90
+    }
+  }
+}

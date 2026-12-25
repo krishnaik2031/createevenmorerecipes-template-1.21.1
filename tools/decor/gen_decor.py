@@ -140,6 +140,16 @@ BLOCKS = [
     ("duct_flange", "flanged_pipe", "createevenmorerecipes:galvanized_bracket", "minecraft:block/iron_block@#b0b8be|minecraft:block/iron_block@#80868f", "Duct Flange"),
     ("louvred_vent", "boxes", "createevenmorerecipes:galvanized_strip", "minecraft:block/iron_block@#b0b8be|minecraft:block/iron_block@#4a5058", "Louvred Vent",
      {"boxes": [((0, 0, 15), (16, 16, 16), 1), ((0, 2, 13), (16, 4, 15), 0), ((0, 6, 13), (16, 8, 15), 0), ((0, 10, 13), (16, 12, 15), 0), ((0, 14, 13), (16, 16, 15), 0)], "turns": "facing"}),
+    # Industry V chat 2: boiler shop and steelwork
+    ("riveted_steel_plate", "set", "createevenmorerecipes:steel_plating", "createevenmorerecipes:block/industry5/riveted_steel", "Riveted Steel Plate"),
+    ("riveted_steel_column", "pillar", "createevenmorerecipes:steel_plating",
+     "createevenmorerecipes:block/industry5/riveted_column|createevenmorerecipes:block/industry5/riveted_column_end", "Riveted Steel Column"),
+    ("riveted_box_beam", "pillar", "createevenmorerecipes:steel_plating",
+     "createevenmorerecipes:block/industry5/box_beam|createevenmorerecipes:block/industry5/riveted_column_end", "Riveted Box Beam"),
+    ("work_light", "lamp", None, "minecraft:block/glowstone|minecraft:block/iron_block@#c8a03c", "Work Light",
+     {"craft": (["B", "G"], {"B": "createevenmorerecipes:galvanized_bracket", "G": "minecraft:glowstone"}, 2), "light": 15}),
+    ("wall_work_light", "wall_lamp", None, "minecraft:block/glowstone|minecraft:block/iron_block@#c8a03c", "Wall Work Light",
+     {"craft": (["GB"], {"B": "createevenmorerecipes:galvanized_bracket", "G": "minecraft:glowstone"}, 2), "light": 15}),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

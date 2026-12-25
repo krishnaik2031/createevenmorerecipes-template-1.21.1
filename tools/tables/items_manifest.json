@@ -483,5 +483,73 @@
    "item.createevenmorerecipes.blast_hinge",
    "item.createevenmorerecipes.blast_hinge.tooltip.summary"
   ]
+ },
+ "steel_rivets": {
+  "hash": "622d8ce7e667",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steel_rivets.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/steel_rivets.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/industry5_items",
+    "createevenmorerecipes:steel_rivets"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.steel_rivets",
+   "item.createevenmorerecipes.steel_rivets.tooltip.summary"
+  ]
+ },
+ "boiler_shell": {
+  "hash": "fde672e50eba",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/boiler_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boiler_shell.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/industry5_items",
+    "createevenmorerecipes:boiler_shell"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.boiler_shell",
+   "item.createevenmorerecipes.boiler_shell.tooltip.summary"
+  ]
+ },
+ "steel_dished_end": {
+  "hash": "638ec1ef3b9e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/steel_dished_end.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/steel_dished_end.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/industry5_items",
+    "createevenmorerecipes:steel_dished_end"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.steel_dished_end",
+   "item.createevenmorerecipes.steel_dished_end.tooltip.summary"
+  ]
+ },
+ "boiler_drum": {
+  "hash": "6a4242262ba8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/boiler_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/boiler_drum.json"
+  ],
+  "tags": [
+   [
+    "createevenmorerecipes:item/industry5_items",
+    "createevenmorerecipes:boiler_drum"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.boiler_drum",
+   "item.createevenmorerecipes.boiler_drum.tooltip.summary"
+  ]
  }
 }

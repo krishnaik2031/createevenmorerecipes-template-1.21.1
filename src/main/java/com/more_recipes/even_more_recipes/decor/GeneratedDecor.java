@@ -194,6 +194,22 @@ public final class GeneratedDecor {
             new double[] {0, 6, 13, 16, 8, 15},
             new double[] {0, 10, 13, 16, 12, 15},
             new double[] {0, 14, 13, 16, 16, 15});
+        add("riveted_steel_plate", Block::new, Blocks.ANDESITE);
+        add("riveted_steel_plate_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("riveted_steel_plate_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("riveted_steel_plate_wall", WallBlock::new, Blocks.ANDESITE);
+        add("riveted_steel_column", RotatedPillarBlock::new, Blocks.ANDESITE);
+        add("riveted_box_beam", RotatedPillarBlock::new, Blocks.ANDESITE);
+        shaped("work_light", BoxDecorBlock::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 1, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {4, 0, 4, 12, 1, 12},
+            new double[] {7, 11, 7, 9, 16, 9});
+        shaped("wall_work_light", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 15, false,
+            new double[] {5, 3, 5, 11, 9, 11},
+            new double[] {4, 9, 4, 12, 11, 12},
+            new double[] {7, 9, 12, 9, 11, 14},
+            new double[] {6, 4, 14, 10, 13, 16});
     }
 
     private GeneratedDecor() {}

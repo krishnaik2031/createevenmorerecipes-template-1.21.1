@@ -9,5 +9,9 @@ public final class GeneratedGear {
 
     /** Registers everything; called once by {@link GearKit#init}. */
     static void init() {
+        GearKit.gear("riveting_hammer", GearSpec.tool().uses(500).cooldown(4)
+                .changes("createevenmorerecipes:steel_plating", "createevenmorerecipes:riveted_steel_plate")
+                .changes("createevenmorerecipes:armour_steel_plating", "createevenmorerecipes:riveted_armour_plate")
+                .changes("createevenmorerecipes:weathering_steel_plating", "createevenmorerecipes:riveted_weathering_facade"));
     }
 }

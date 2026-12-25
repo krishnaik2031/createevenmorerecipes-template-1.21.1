@@ -173,6 +173,9 @@ public enum MultiblockDef {
     GRAND_SCREENING_PLANT("grand_screening_plant", "Grand Screening Plant", GrandTier.TITANIUM,
         5, 4, 5, "screening_plant_casing", 40, 160, 32, false, true, false, false,
         "Breaks, screens and washes aggregate eight at a time. No mesh, and no metal."),
+    BOILER_SHOP("boiler_shop", "Boiler Shop", GrandTier.STEEL,
+        5, 4, 5, "boiler_shop_casing", 40, 160, 24, false, true, false, false,
+        "Rolls and rivets boiler work in bulk, and builds Steel Fluid Tanks with one Thermal Mechanism for eight."),
     // </table>
     ;
 

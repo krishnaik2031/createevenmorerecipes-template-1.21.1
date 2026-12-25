@@ -86,4 +86,13 @@ ITEMS = [
      {"tip": "Stamped from two _Armour Plates_ by the _Drop Press_. Goes into _Armour Steel_ armour."}),
     ("blast_hinge", ("gear", (96, 108, 92)), [],
      {"tip": "Stamped by the _Drop Press_. Hangs a _Bulkhead Door_."}),
+    # ---- Industry V chat 2: boiler shop and steelwork ----
+    ("steel_rivets", ("bolt", (150, 154, 162)), [],
+     {"tip": "Set by the _Riveting Press_. Hold boiler shells and drums together.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("boiler_shell", ("drum", (108, 114, 124)), [],
+     {"tip": "A riveted barrel of two curved plates, from the _Riveting Press_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("steel_dished_end", ("ring", (132, 138, 148)), [],
+     {"tip": "The domed cap of a boiler drum, pressed by the _Riveting Press_.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    ("boiler_drum", ("drum", (80, 86, 98), (190, 150, 90)), [],
+     {"tip": "A shell with both ends riveted on. The _Boiler Shop_ builds Steel Fluid Tanks around it.", "tags": ["createevenmorerecipes:industry5_items"]}),
 ]

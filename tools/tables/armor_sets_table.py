@@ -30,4 +30,13 @@ ARMOR_SETS = [
      "repair": "#createevenmorerecipes:gated/plates/armour_steel", "craft": {"P": "armour_plate", "C": "ballistic_plate"},
      "resists": [("#minecraft:is_explosion", 0.6), ("#minecraft:is_projectile", 0.3)], "name": "Armour Steel",
      "info": "Heavy plate that shrugs off blasts and shot."},
+    # Industry V chat 2
+    {"id": "welder", "points": (2, 6, 5, 2), "durability": 26, "look": ("1E2226", "3A4550", "66788A", "C8A060"), "tough": 1.0,
+     "repair": "#createevenmorerecipes:gated/plates/steel", "craft": {"P": "#gated/plates/steel", "C": "minecraft:leather"},
+     "resists": [("#minecraft:is_fire", 0.6)], "blocks": ["minecraft:blindness", "minecraft:darkness"],
+     "info": "A welder's mask and leathers: fire and glare do little to it."},
+    {"id": "rigger", "points": (2, 5, 4, 3), "durability": 24, "look": ("3A2A10", "A86A18", "E8A428", "F4E0A0"), "knockback": 0.15,
+     "repair": "#createevenmorerecipes:gated/plates/steel", "craft": {"P": "#gated/plates/steel", "C": "create:belt_connector"},
+     "resists": [("#minecraft:is_fall", 0.8)], "does": [("effect", "minecraft:jump_boost", 15, 1)],
+     "info": "A rigger's harness and hard hat for work up in the steel."},
 ]

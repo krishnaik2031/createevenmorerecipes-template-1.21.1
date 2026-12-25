@@ -150,4 +150,13 @@ MACHINES = [
                  ("blast_hinge", ["#createevenmorerecipes:gated/ingots/armour_steel", "2x armour_steel_bolts"], ["blast_hinge"])],
      "ponder": {"item": "2x createevenmorerecipes:armour_plate"}, "info": "A heavy press that stamps Ballistic Plates and Blast Hinges.",
      "advancement": ("steel_variants/drop_press", "steel_variants/root", "Stamp of Approval", "Build a Drop Press")},
+    # Industry V chat 2: boiler shop
+    {"id": "riveting_press", "type": ("press_riveting", "Press Riveting"), "layout": "items(3, 1)", "stress": 8, "look": ("press", (150, 90, 60)), "metal": "steel",
+     "craft": ("minecraft:anvil", "create:mechanical_press"),
+     "recipes": [("steel_rivets", ["#gated/rods/steel"], ["4x steel_rivets"]),
+                 ("boiler_shell", ["2x steel_curved_plate", "4x steel_rivets"], ["boiler_shell"], {"time": 160}),
+                 ("dished_end", ["2x #gated/plates/steel"], ["steel_dished_end"]),
+                 ("boiler_drum", ["boiler_shell", "2x steel_dished_end", "8x steel_rivets"], ["boiler_drum"], {"time": 240})],
+     "info": "Sets rivets and dishes plate: rivets, boiler shells, dished ends and whole drums.",
+     "advancement": ("industry5/riveting_press", "fluid_industry/root", "Hot Rivets", "Build a Riveting Press")},
 ]

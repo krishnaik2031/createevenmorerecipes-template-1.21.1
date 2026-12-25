@@ -1566,6 +1566,16 @@
         ]
       }
     },
+    "supercompressed_riveting_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_riveting_press"
+          }
+        ]
+      }
+    },
     "supercompressed_rock_candy_crystallizer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2264,6 +2274,7 @@
       "supercompressed_retting_tank",
       "supercompressed_reverse_osmosis_unit",
       "supercompressed_rifling_bench",
+      "supercompressed_riveting_press",
       "supercompressed_rock_candy_crystallizer",
       "supercompressed_rope_walk",
       "supercompressed_rotary_screen",

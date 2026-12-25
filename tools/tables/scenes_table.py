@@ -102,4 +102,13 @@ SCENES = [
     {'id': 'tar_distilling', 'title': 'Splitting tar', 'for': ['tar_still', 'compressed_tar_still'], 'build': {(2, 1, 2): 'tar_still'}, 'steps': [('show', (2, 1, 2)), ('text', (2, 1, 2), 'Heated from below, it splits tar into light oil, naphthalene, creosote and pitch.')]},
     {'id': 'lube_dewaxing', 'title': 'Dewaxing lube', 'for': ['dewaxing_unit', 'compressed_dewaxing_unit'], 'build': {(2, 1, 2): 'dewaxing_unit'}, 'steps': [('show', (2, 1, 2)), ('text', (2, 1, 2), 'Lube Cut goes in; Motor Oil and slack wax come out.'), ('text', (2, 1, 2), 'Motor Oil keeps an Engine Sump full.')]},
     {'id': 'assay_blending', 'title': 'Blending crudes', 'for': ['crude_assay_lab'], 'build': {(2, 1, 2): 'crude_assay_lab'}, 'steps': [('show', (2, 1, 2)), ('text', (2, 1, 2), 'Two unlike crudes make Blended Crude.'), ('text', (2, 1, 2), 'Blended Crude gives 15%% more cuts in a Column or Petroleum Complex.')]},
+    # Industry V chat 2
+    {"id": "line_shaft_drop", "title": "Dropping power from a line shaft", "for": ["line_shaft", "drop_pulley"],
+     "build": {((0, 4, 2), (1, 4, 2)): ("line_shaft", {"horizontal_axis": "x"}), (2, 4, 2): ("drop_pulley", {"horizontal_axis": "x"}),
+               ((3, 4, 2), (4, 4, 2)): ("line_shaft", {"horizontal_axis": "x"}), (2, 1, 2): ("drop_pulley", {"horizontal_axis": "x"})},
+     "steps": [("show", ((0, 4, 2), (4, 4, 2))), ("spin", ((0, 4, 2), (4, 4, 2)), 32),
+               ("text", (1, 4, 2), "A Line Shaft carries rotation overhead."),
+               ("show", (2, 1, 2)), ("spin", (2, 1, 2), 32),
+               ("text", (2, 1, 2), "A Drop Pulley 2 to 6 blocks straight below one on the line belts itself to it and turns alike.", "green"),
+               ("text", (2, 4, 2), "Keep the space between open, or the belt comes off.", "red")]},
 ]

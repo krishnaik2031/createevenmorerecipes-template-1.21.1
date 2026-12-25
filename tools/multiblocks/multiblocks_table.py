@@ -52,4 +52,13 @@ NEW_MULTIBLOCKS = [
                  ("wash_sand_bulk", ["8x minecraft:sand", ("minecraft:water", 800)], ["3x river_silt", "2x minecraft:clay_ball"]),
                  ("wash_gravel_bulk", ["8x minecraft:gravel", ("minecraft:water", 800)], ["3x minecraft:flint", "2x minecraft:sand"]),
                  ("wash_tailings_bulk", ["9x gravel_tailings", ("minecraft:water", 500)], ["2x river_silt", "minecraft:sand"])]},
+    {"id": "boiler_shop", "name": "Boiler Shop", "tier": "steel", "size": (5, 4, 5), "time": 160, "stress": 24,
+     "wall": {"id": "boiler_shop_casing", "base": (120, 124, 130), "dark": (70, 74, 80), "style": "rivet",
+              "craft": (["SB", "BS"], {"S": "#gated/plates/steel", "B": "minecraft:bricks"})},
+     "summary": "Rolls and rivets boiler work in bulk, and builds Steel Fluid Tanks with one Thermal Mechanism for eight.",
+     "recipes": [("boiler_rivets_bulk", ["4x #gated/rods/steel"], ["20x steel_rivets"]),
+                 ("boiler_shells_bulk", ["8x steel_curved_plate", "12x steel_rivets"], ["4x boiler_shell"]),
+                 ("boiler_ends_bulk", ["8x #gated/plates/steel"], ["5x steel_dished_end"]),
+                 ("boiler_drums_bulk", ["4x boiler_shell", "8x steel_dished_end", "24x steel_rivets"], ["4x boiler_drum"]),
+                 ("boiler_tanks_bulk", ["8x cast_iron_fluid_tank", "boiler_drum", "thermal_mechanism"], ["8x steel_fluid_tank"])]},
 ]

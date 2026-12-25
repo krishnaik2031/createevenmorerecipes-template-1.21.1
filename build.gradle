@@ -254,3 +254,6 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// the jar holds more than 65535 files
+tasks.withType(Zip).configureEach { zip64 = true }

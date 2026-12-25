@@ -53,6 +53,7 @@
     "createevenmorerecipes:rose_salt_block_wall",
     "createevenmorerecipes:epsom_salt_block_wall",
     "createevenmorerecipes:riveted_armour_plate_wall",
-    "createevenmorerecipes:blast_tile_wall"
+    "createevenmorerecipes:blast_tile_wall",
+    "createevenmorerecipes:riveted_steel_plate_wall"
   ]
 }
