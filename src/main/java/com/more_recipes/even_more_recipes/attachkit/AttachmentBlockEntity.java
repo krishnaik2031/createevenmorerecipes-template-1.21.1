@@ -50,7 +50,7 @@ public class AttachmentBlockEntity extends LogExtBlockEntity implements IHaveGog
     }
 
     @Override
-    public void tick() {
+    public void tick() { // perf-ok: acts every STEP ticks only, through cached handlers
         super.tick();
         if (level == null || level.isClientSide || --wait > 0)
             return;
