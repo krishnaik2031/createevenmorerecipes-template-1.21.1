@@ -37,6 +37,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import com.more_recipes.even_more_recipes.workshop.screening.Screening;
+import com.more_recipes.even_more_recipes.workshop.soil.SoilLife;
 
 /**
  * The Workshop update: early and mid-game Millstone-style machines on a shared base ({@code workshop/machine/}), their
@@ -71,6 +72,7 @@ public final class Workshop {
         GravelSupply.init();
         MeshUpkeep.init();
         Screening.init();
+        SoilLife.init();
         Looms.init();
         Bellows.init();
         HoneyExtractors.init();
@@ -154,6 +156,7 @@ public final class Workshop {
         items.addAll(Gravels.tabItems());
         items.addAll(MeshUpkeep.tabItems());
         items.addAll(Screening.tabItems());
+        items.addAll(SoilLife.tabItems());
         items.addAll(GravelSupply.tabItems());
         items.addAll(Looms.tabItems());
         items.addAll(Bellows.tabItems());

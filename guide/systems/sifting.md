@@ -1,7 +1,7 @@
 # Sifting Industry update
 
 <!-- tldr -->
-**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm; chat 4, gravel supply; chat 5, screening machines; chat 6, big screening; chat 7, treasure.
+**TL;DR** Sifting Industry extends the Workshop's Kinetic Sifter (machine notes: `workshop.md` "Kinetic Sifter + Compressed Kinetic Sifter"). Built so far: chat 1, six meshes; chat 2, mesh upkeep (Mesh Loom, coatings, Mesh Rack, Hand Sieve); chat 3, patch kits, frames, tempering, Sifter attachments, wear alarm; chat 4, gravel supply; chat 5, screening machines; chat 6, big screening; chat 7, treasure; chat 8, soil and life; chat 9, new materials.
 - **Ladder** (`MESHES` in `tools/workshop/gen_sifter_recipes.py`): string, netting, iron, bronze, cast_iron, steel, titanium, blazesteel, cryosteel.
 - **Side-grades** (`SPECIALTY`, same file): coarse, fine, magnetic, silk. Not rungs: each reads one ladder column and keeps part of it.
 - **Rules**: nuggets only, at most 4 per item (veridium gravel, washed, on Cryosteel is exactly 4.0); lava hot wash only on `LAVA_MESHES`.
@@ -88,3 +88,20 @@ Holder `workshop/screening/Screening` (client `ScreeningClient`), generator `too
 - **Museum Case / Plinth** (storage table) take `#createevenmorerecipes:museum_pieces`. **Skeleton displays** are decor boxes (`gen_decor.py`).
 - **Collectors**: five Freight Office contracts (contracts table) that pay vouchers.
 - **Treasure Map** (`workshop/screening/TreasureMapItem`, 4 map corners): marks a spot 80-240 blocks off, points to it, pays `loot_table/treasure/map_cache` within 4 blocks (no metal, nothing gated). Tag, art, loot, lang: `tools/sifting/gen_treasure_extras.py` (run it before `gen_storage.py` on a clean tree).
+
+## Soil and life (chat 8)
+
+Holder `workshop/soil/SoilLife`, generator `tools/sifting/gen_soil.py`.
+
+- **Worms**: `earthworm` and `grub` (items table; tag `worms`), sifted from dirt, mud, podzol and mycelium (`gen_sifter_recipes.py`), also on the Hand Sieve.
+- **Worm Bin** (`worm_bin`, BlockKit, no power): slots worms (16), compostable scraps, compost. Eats one scrap per 16 worm-seconds; 8 scraps give 1 Rich Compost, 25% a new worm.
+- **Bait**: `FisherLoot.Bait.WORMS` (tag `fishing_bait/worms`, 94/3/3, 75% faster).
+- **Soil Grader** (`soil_grader`, machines table) and **graded soils** `graded_loam` / `black_earth` (`GradedSoilBlock`: 35% / 80% of its random ticks give the plant above one more). Nature's `loam` is a different, older block.
+- **Leaf Mould** (`leaf_mould`): 9 leaves compacted.
+
+## New materials (chat 9)
+
+- Sifting groups (`gen_sifter_recipes.py`, no metal): `snow` (snow block), `ice`, `wood_ash`, `sawdust`, `ocean_sand`.
+- **Ocean Sand** (decor table: sand + kelp) gives shells, sea plants, and rarely `pearl` / `black_pearl` (items table; iron mesh and up).
+- **Decor** (`gen_decor.py`): `shell_bricks` and `mother_of_pearl` families, `pearl_lamp`. `pearl_merchant` Freight contract.
+- **Slag Gravel**: a Rotary Screen recipe, aggregate only (10x cap: no metal).

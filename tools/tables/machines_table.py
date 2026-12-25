@@ -34,6 +34,14 @@ Example:
 """
 
 MACHINES = [
+    # ---- Sifting Industry chat 8: soil ----
+    {"id": "soil_grader", "type": ("soil_grading", "Soil Grading"), "layout": "items(3, 4)", "stress": 4, "look": ("hopper", (132, 96, 64)), "metal": "bronze",
+     "craft": ("create:andesite_casing", "create:brass_hand"),
+     "recipes": [("grade_dirt", ["4x minecraft:dirt"], ["2x graded_loam", "25% minecraft:gravel", "25% minecraft:clay_ball"]),
+                 ("enrich_loam", ["graded_loam", "leaf_mould", "rich_compost"], ["black_earth"])],
+     "info": "Grades dirt into Graded Loam, and works that, Leaf Mould and Rich Compost into Black Earth.",
+     "ponder": {"item": "4x minecraft:dirt"},
+     "advancement": ("workshop/soil_grader", "workshop/sifter", "Good Ground", "Build a Soil Grader")},
     # ---- Sifting Industry chat 7: treasure ----
     {"id": "appraisal_bench", "type": ("appraising", "Appraising"), "layout": "items(1, 4).withInputTank(4000)", "stress": 4, "look": ("bed", (150, 100, 60)), "metal": "bronze",
      "craft": ("create:goggles", "create:andesite_casing"),
@@ -102,7 +110,8 @@ MACHINES = [
      "craft": ("minecraft:iron_bars", "create:encased_fan"),
      "recipes": [("screen_spoil", ["mixed_spoil"], ["25% minecraft:gravel", "25% minecraft:sand", "25% minecraft:dirt", "25% minecraft:clay_ball"]),
                  ("screen_coarse_dirt", ["minecraft:coarse_dirt"], ["minecraft:dirt", "50% minecraft:gravel"]),
-                 ("screen_silt", ["river_silt"], ["25% minecraft:clay_ball", "25% minecraft:sand"])],
+                 ("screen_silt", ["river_silt"], ["25% minecraft:clay_ball", "25% minecraft:sand"]),
+                 ("screen_slag", ["slag_gravel"], ["50% minecraft:gravel", "25% minecraft:flint", "25% minecraft:sand"])],
      "info": "Tumbles Mixed Spoil and other fill back into its parts, without a mesh.",
      "advancement": ("workshop/rotary_screen", "workshop/sifter", "Round and Round", "Build a Rotary Screen")},
     {"id": "shaker_table", "type": ("table_washing", "Table Washing"), "layout": "items(1, 4).withInputTank(4000)", "stress": 8, "look": ("bed", (70, 130, 160)), "metal": "bronze",
