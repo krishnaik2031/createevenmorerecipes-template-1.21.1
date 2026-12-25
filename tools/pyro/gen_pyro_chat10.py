@@ -191,7 +191,7 @@ def lang():
              "cinder_block": "Cinder Block", "firebrick_hearth": "Firebrick Hearth"}
     for k, v in names.items():
         L[B + k] = v
-    tip("turbocharger", "Forces more air into an engine.", "Touching a fuel engine", "_1.5x_ stress capacity, _2x_ fuel use. Does not stack.")
+    tip("turbocharger", "Forces more air into an engine.", "Touching a fuel engine", "_1.5x_ stress capacity, _2x_ fuel use. A Combustion Engine also needs an oiled Engine Sump.")
     tip("nitrous_injector", "A burst of speed from oxygen.", "Touching a running engine while powered by redstone",
         "_1.5x_ RPM (up to the Create limit). Uses 5 mB of Oxygen every half second; Liquid Oxygen lasts twice as long.")
     tip("exhaust_recuperator", "Puts an engine's waste heat to work.", "On top of a running fuel engine", "Heats a Basin or boiler above like a Kindled Blaze Burner.")
