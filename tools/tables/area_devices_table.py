@@ -8,7 +8,7 @@ An entry is a dict:
             ("around", 4)      everything within 4 blocks, through walls
   does      a list of  ("damage", 4)  ("heal", 2)  ("burn", 5) seconds  ("push", 1.0)  ("pull", 0.5)  ("effect", "minecraft:slowness", 5, 1)
             seconds and level  "douse" puts out burning entities and fires  "clear" removes lingering clouds (gas, smoke, potions)
-  look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel
+  look      (metal, accent RGB); metals: cast_iron bronze steel titanium carbon_steel blazesteel cryosteel
   craft     (pattern, key) of the plain block. Keep the gates: guide/rules.md
   info      what it is for, in a sentence. What it does is added to the tooltip and JEI page
 Optional:

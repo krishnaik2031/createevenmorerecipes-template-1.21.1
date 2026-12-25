@@ -4,7 +4,7 @@ nothing more.
 
 An entry is a dict:
   id      "turnstile"   the plain block; its blockstate, models, loot and name must exist already
-  metal   cast_iron | bronze | steel | titanium | carbon_steel: gears and Sheet Blocks of the Compressed recipe
+  metal   cast_iron | bronze | steel | titanium | carbon_steel | blazesteel | cryosteel: gears and Sheet Blocks of the Compressed recipe
           (the Supercompressed upgrade metal is art.SUPER_LINE)
 Optional:
   tanks      True: the Supercompressed tooltip says it holds more fluid
