@@ -175,7 +175,7 @@ public enum MultiblockDef {
         "Breaks, screens and washes aggregate eight at a time. No mesh, and no metal."),
     BOILER_SHOP("boiler_shop", "Boiler Shop", GrandTier.STEEL,
         5, 4, 5, "boiler_shop_casing", 40, 160, 24, false, true, false, false,
-        "Rolls and rivets boiler work in bulk, and builds Steel Fluid Tanks with one Thermal Mechanism for eight."),
+        "Rolls and rivets boiler work in bulk, and builds Steel Fluid Tanks with one Thermal Mechanism for seven."),
     // </table>
     ;
 

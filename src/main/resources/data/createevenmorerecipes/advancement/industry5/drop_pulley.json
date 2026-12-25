@@ -16,7 +16,7 @@
   },
   "parent": "createevenmorerecipes:fluid_industry/root",
   "criteria": {
-    "done": {
+    "drop_pulley": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -27,11 +27,24 @@
           }
         ]
       }
+    },
+    "line_shaft": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createevenmorerecipes:line_shaft"
+            ]
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
-      "done"
+      "drop_pulley",
+      "line_shaft"
     ]
   ]
 }

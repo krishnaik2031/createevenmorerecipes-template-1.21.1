@@ -156,7 +156,7 @@ MACHINES = [
      "recipes": [("steel_rivets", ["#gated/rods/steel"], ["4x steel_rivets"]),
                  ("boiler_shell", ["2x steel_curved_plate", "4x steel_rivets"], ["boiler_shell"], {"time": 160}),
                  ("dished_end", ["2x #gated/plates/steel"], ["steel_dished_end"]),
-                 ("boiler_drum", ["boiler_shell", "2x steel_dished_end", "8x steel_rivets"], ["boiler_drum"], {"time": 240})],
-     "info": "Sets rivets and dishes plate: rivets, boiler shells, dished ends and whole drums.",
+                 ("boiler_drum", ["boiler_shell", "2x steel_dished_end", "6x steel_rivets"], ["boiler_drum"], {"time": 240})],
+     "ponder": {"item": "createevenmorerecipes:steel_rod"}, "info": "Sets rivets and dishes plate: rivets, boiler shells, dished ends and whole drums.",
      "advancement": ("industry5/riveting_press", "fluid_industry/root", "Hot Rivets", "Build a Riveting Press")},
 ]

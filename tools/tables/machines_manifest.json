@@ -1042,7 +1042,7 @@
   ]
  },
  "riveting_press": {
-  "hash": "b58ee3bccd2d",
+  "hash": "c85060c8fad1",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/riveting_press_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/machines/riveting_press_drum.png",

@@ -24,9 +24,6 @@
       "item": "createevenmorerecipes:cast_iron_fluid_tank"
     },
     {
-      "item": "createevenmorerecipes:cast_iron_fluid_tank"
-    },
-    {
       "item": "createevenmorerecipes:boiler_drum"
     },
     {
@@ -36,7 +33,7 @@
   "results": [
     {
       "id": "createevenmorerecipes:steel_fluid_tank",
-      "count": 8
+      "count": 7
     }
   ],
   "processing_time": 160,

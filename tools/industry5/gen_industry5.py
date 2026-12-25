@@ -132,5 +132,5 @@ lang["%s.drop_pulley.no_belt" % g.MOD] = "No belt: needs a Drop Pulley straight 
 lang["%s.drop_pulley.below" % g.MOD] = "Belted to the pulley %s blocks below"
 lang["%s.drop_pulley.above" % g.MOD] = "Belted to the pulley %s blocks above"
 lang.update(g.advancement("industry5/drop_pulley", "drop_pulley", "fluid_industry/root", "Overhead Power",
-                          "Build a Drop Pulley"))
+                          "Build a Line Shaft or a Drop Pulley", items=["drop_pulley", "line_shaft"]))
 g.lang(lang)

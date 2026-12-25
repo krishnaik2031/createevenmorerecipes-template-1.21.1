@@ -9,12 +9,6 @@
       "item": "createevenmorerecipes:boiler_shell"
     },
     {
-      "item": "createevenmorerecipes:boiler_shell"
-    },
-    {
-      "item": "createevenmorerecipes:boiler_shell"
-    },
-    {
       "item": "createevenmorerecipes:steel_dished_end"
     },
     {
@@ -25,81 +19,6 @@
     },
     {
       "item": "createevenmorerecipes:steel_dished_end"
-    },
-    {
-      "item": "createevenmorerecipes:steel_dished_end"
-    },
-    {
-      "item": "createevenmorerecipes:steel_dished_end"
-    },
-    {
-      "item": "createevenmorerecipes:steel_dished_end"
-    },
-    {
-      "item": "createevenmorerecipes:steel_dished_end"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
-    },
-    {
-      "item": "createevenmorerecipes:steel_rivets"
     },
     {
       "item": "createevenmorerecipes:steel_rivets"
@@ -114,7 +33,7 @@
   "results": [
     {
       "id": "createevenmorerecipes:boiler_drum",
-      "count": 4
+      "count": 2
     }
   ],
   "processing_time": 160,
