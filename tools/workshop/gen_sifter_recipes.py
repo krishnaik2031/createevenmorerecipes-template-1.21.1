@@ -197,6 +197,16 @@ GROUPS = {
         [("gold", 1, 0.03)]),
 }
 
+# Mixed Spoil (dirt, gravel, sand and clay together): a little of everything, on every mesh, for less than its parts give.
+GROUPS["mixed_spoil"] = ({"item": "%s:mixed_spoil" % MOD}, 120, 0,
+    [("minecraft:flint", p(0.20, 0.28, 0.38, 0.50)),
+     ("minecraft:clay_ball", p(0.10, 0.12, 0.15, 0.20)),
+     ("minecraft:bone_meal", p(0.03, 0.04, 0.05, 0.07))]
+    + [(seed, p(0.02, 0.03, 0.04, 0.05)) for seed in SEEDS]
+    + [("minecraft:stick", p(0.04, 0.05, 0.07, 0.10)),
+       ("minecraft:string", p(0.02, 0.03, 0.04, 0.06))],
+    [("iron", 1, 0.02), ("copper", 1, 0.02), ("zinc", 1, 0.02), ("gold", 1, 0.01)])
+
 
 BRONZE_UP = 3
 STEEL_UP = MESHES.index("steel")

@@ -8,6 +8,7 @@ An entry is a dict:
             speed     15 at 256 RPM                          stress         the share of its network's stress in use, 15 overstressed
             heat      5 heated, 10 superheated, 15 Ultra     cold           4 chilled, 8 frozen, 12 cryogenic, 15 absolute
             running   15 while a Workshop machine runs       light          0 to 15
+            yield    nuggets a Sifter found in the last minute
             players, monsters, dropped_items   how many within "range"      weather   7 rain, 15 thunderstorm
                               time     0 sunrise, 4 noon, 8 sunset, 12 midnight
   gives     "analog"            the reading itself, 0 to 15
@@ -34,4 +35,7 @@ Every entry gets a Ponder scene (ponder_power.py: the watched block, the reading
 """
 
 SENSORS = [
+    {"id": "yield_monitor", "reads": "yield", "gives": "analog", "look": ("bronze", (120, 170, 90)),
+     "craft": (["P", "C", "T"], {"P": "#gated/plates/bronze", "C": "minecraft:comparator", "T": "thermal_mechanism"}),
+     "info": "Watches what a Sifter finds, for farms that switch off when the gravel runs poor."},
 ]
