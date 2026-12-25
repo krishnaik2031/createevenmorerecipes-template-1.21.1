@@ -64,6 +64,7 @@ from culinary_frozen_table import FROZEN_RANKS  # noqa: E402
 from culinary_candy_table import CANDY_RANKS  # noqa: E402
 from culinary_custard_table import CUSTARD_RANKS  # noqa: E402
 from culinary_worldsweets_table import WORLD_SWEETS_RANKS  # noqa: E402
+from culinary_boba_table import BOBA_RANKS  # noqa: E402
 from culinary2_table import STATIONS2  # noqa: E402
 
 from foods_table import FOOD_SERVINGS  # noqa: E402
@@ -334,6 +335,7 @@ def culinary_ranks():
     ranks.update(CANDY_RANKS)  # Dessert Expansion chat 5
     ranks.update(CUSTARD_RANKS)  # Dessert Expansion chat 6
     ranks.update(WORLD_SWEETS_RANKS)  # Dessert Expansion chat 7
+    ranks.update(BOBA_RANKS)  # Dessert Expansion chat 8
     ranks.update(RANKS2)  # Culinary II: seed / cutting 0 < produce 1 < spice / staple 2 < food 3
     return ranks
 
