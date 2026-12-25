@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.more_recipes.even_more_recipes.util.BlockKit;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /** Sifting Industry chat 5: the Deck Sifter and the Mesh Changer (the other screening machines come from the tables). */
 public final class Screening {
@@ -31,6 +33,9 @@ public final class Screening {
             MeshChangerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f).sound(SoundType.WOOD)
                 .noOcclusion())
         .<MeshChangerBlockEntity>entity(MeshChangerBlockEntity::new).items(changer -> changer.inventory).tab();
+
+    public static final DeferredItem<TreasureMapItem> TREASURE_MAP = CreateEvenMoreRecipes.ITEMS.registerItem("treasure_map",
+        TreasureMapItem::new, new Item.Properties().stacksTo(1));
 
     static {
         WorkshopMachines.armPoint("deck_sifter", DECK_SIFTER.block());
@@ -52,6 +57,6 @@ public final class Screening {
     }
 
     public static List<ItemStack> tabItems() {
-        return List.of(DECK_SIFTER.stack(), COMPRESSED_DECK_SIFTER.stack());
+        return List.of(DECK_SIFTER.stack(), COMPRESSED_DECK_SIFTER.stack(), TREASURE_MAP.toStack());
     }
 }

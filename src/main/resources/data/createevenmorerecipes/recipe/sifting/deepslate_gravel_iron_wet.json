@@ -19,6 +19,14 @@
       "chance": 0.85
     },
     {
+      "id": "createevenmorerecipes:trilobite_fossil",
+      "chance": 0.003
+    },
+    {
+      "id": "createevenmorerecipes:rune_tablet",
+      "chance": 0.0004
+    },
+    {
       "id": "minecraft:iron_nugget",
       "chance": 0.125
     },

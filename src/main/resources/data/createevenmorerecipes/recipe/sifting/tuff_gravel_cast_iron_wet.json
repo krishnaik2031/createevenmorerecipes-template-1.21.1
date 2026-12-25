@@ -20,6 +20,10 @@
       "chance": 0.72
     },
     {
+      "id": "createevenmorerecipes:fern_fossil",
+      "chance": 0.006
+    },
+    {
       "id": "minecraft:iron_nugget",
       "chance": 0.109
     },

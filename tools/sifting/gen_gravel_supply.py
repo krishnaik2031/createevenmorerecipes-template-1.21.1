@@ -130,7 +130,7 @@ def data():
     g.tag("minecraft:block/mineable/axe", ["gravel_bin"])
     g.own_tag("item/gravel_bin_contents", ["#%s:sifting/gravels" % g.MOD, "minecraft:gravel", "minecraft:sand",
                                            "minecraft:red_sand", "minecraft:dirt", "minecraft:soul_sand",
-                                           "minecraft:soul_soil", "mixed_spoil"])
+                                           "minecraft:soul_soil", "mixed_spoil", "ocean_sand"])
     advancement("rock_breaker", "rock_breaker", "workshop/sifter")
     advancement("gravel_bin", "gravel_bin", "workshop/sifter")
     advancement("gravel_tailings", "gravel_tailings", "workshop/sifter")
