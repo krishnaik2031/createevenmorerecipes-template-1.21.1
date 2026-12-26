@@ -764,6 +764,7 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.fluids.power.FuelPower.init(); // Oil Expansion chat 9
         com.more_recipes.even_more_recipes.fluids.scale.RefineryControl.init(); // Oil Expansion chat 10
         com.more_recipes.even_more_recipes.areakit.AreaKit.init(); // tools/tables/gen_area_devices.py
+        com.more_recipes.even_more_recipes.devicekit.DeviceKit.init(); // tools/tables/gen_devices.py
         com.more_recipes.even_more_recipes.storagekit.StorageKit.init(); // tools/tables/gen_storage.py
         com.more_recipes.even_more_recipes.containerkit.ContainerKit.init(); // tools/tables/gen_containers.py
         com.more_recipes.even_more_recipes.quartz.frost.FrostMachines.init(); // Q6 Frost

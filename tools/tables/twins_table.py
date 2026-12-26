@@ -15,7 +15,16 @@ Example:
   {"id": "turnstile", "metal": "steel"},
 """
 
+import sys
+from pathlib import Path
+
 TWINS = [
   {"id": "chain_pump", "metal": "cast_iron", "tanks": True},
   {"id": "intensifier_pump", "metal": "carbon_steel", "tanks": True},
 ]
+
+# Devices of devices_table.py with "tiers"
+sys.path[:0] = [str(Path(__file__).resolve().parent)]
+from devices_table import DEVICES  # noqa: E402
+
+TWINS += [{"id": e["id"], "metal": e["metal"], "tanks": "does" in e} for e in DEVICES if e.get("tiers")]

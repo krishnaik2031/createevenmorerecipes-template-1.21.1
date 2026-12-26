@@ -17,7 +17,7 @@ import sys
 
 from PIL import Image
 
-from tables_common import HERE, Owned, g, inputs, names, one, parse, results, shown, title, write_text
+from tables_common import HERE, Owned, dishes, g, inputs, names, one, parse, results, shown, title, write_text
 from machines_table import MACHINES
 
 MANIFEST = HERE / "machines_manifest.json"
@@ -109,10 +109,11 @@ def info(m, known):
     text = "%s Kinetic (%g SU/RPM, shaft %s)." % (m["info"], m["stress"], "on top, heat from the block below" if heated(m) else "below")
     if cooled(m):
         text = text[:-2] + ", cold from a Cold Plate on any side)."
-    if len(m["recipes"]) <= 6:
+    lines = m["recipes"] + dishes(m["type"][0])
+    if len(lines) <= 6:
         text += " Recipes: %s." % "; ".join("%s into %s" % (" and ".join(shown(i, known) for i in line[1]),
                                                              " and ".join(shown(r, known) for r in line[2]))
-                                             for line in m["recipes"])
+                                             for line in lines)
     return text
 
 
@@ -143,7 +144,7 @@ def check(m):
     uid = m["id"]
     missing = {"type", "layout", "stress", "look", "metal", "craft", "recipes", "info"} - set(m)
     extra = set(m) - {"id", "type", "layout", "stress", "look", "metal", "craft", "recipes", "info", "name", "mechanism", "map",
-                      "advancement", "ponder", "rows"}
+                      "advancement", "ponder", "rows", "gate"}
     if missing or extra:
         sys.exit("%s: missing %s, unknown %s" % (uid, sorted(missing), sorted(extra)))
     if m["look"][0] not in g.MACHINE_SHAPES or m["metal"] not in g.METALS:
@@ -167,8 +168,8 @@ def check(m):
             sys.exit("%s/%s: at most 4 item results (and no more than output slots), 6 with the fluids" % (uid, name))
         if sum(isinstance(i, tuple) for i in ins) > fluids:
             sys.exit("%s/%s: more fluids than input tanks (.withInputTank(mb), .withSecondTank(mb))" % (uid, name))
-    if not m["recipes"]:
-        sys.exit("%s: a machine needs at least one recipe" % uid)
+    if not m["recipes"] and not dishes(m["type"][0]):
+        sys.exit("%s: a machine needs at least one recipe (here, or a dish in foods_table.py)" % uid)
 
 
 def main():

@@ -9,6 +9,7 @@ removes what it wrote (tracked in tools/culinary/foods_manifest.json).
 """
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -145,6 +146,12 @@ def main():
         MANIFEST.write_text(json.dumps(new, indent=2) + "\n")
     else:
         MANIFEST.unlink(missing_ok=True)
+    # Machines of machines_table.py name their dishes in their JEI text and Ponder scene
+    sys.path.insert(0, str(g.TOOLS / "tables"))
+    from machines_table import MACHINES  # noqa: PLC0415
+    kinds = {m["type"][0] for m in MACHINES}
+    if any(step[1] in kinds for line in FOODS for step in recipes(line[0], line[3])):
+        subprocess.run([sys.executable, str(g.TOOLS / "tables/gen_machines.py")], check=True)
     print("%d foods and ingredients, %d removed" % (len(new), len(set(old) - set(new))))
 
 
