@@ -296,7 +296,7 @@
   "lang": []
  },
  "glassblowing_electron_tube": {
-  "hash": "515fb4cd7751",
+  "hash": "9e236d311b6d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/recipe/glassblowing/table/electron_tube.json"
   ],

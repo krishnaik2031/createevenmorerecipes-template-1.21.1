@@ -11,7 +11,7 @@ No new blocks or items in chat 1. Rows are in `tools/tables/recipes_table.py` ("
 | Cogwheel / Large | Compacting: 4 shafts + 4 / 8 planks + iron nugget | 10 / 8 |
 | Andesite Alloy | Heated mixing: diorite, granite, tuff, cobbled deepslate, basalt or blackstone + iron or zinc nugget | 1 |
 | Andesite Alloy | Heated mixing: 8 andesite + 70 mB molten iron or zinc | 8 |
-| Electron Tube | Glassworks (heated): glass + iron sheet + 2 polished rose quartz | 2 |
+| Electron Tube | Glassworks (heated): glass + 2 polished rose quartz + 90 mB molten iron | 2 |
 | Electron Tube | Vacuum Sealer: glass pane + polished rose quartz + iron sheet + copper wire | 2 |
 | Rose Quartz | Heated mixing: 2 quartz (or 125 mB molten quartz) + 12 redstone | 3 |
 | Rose Quartz | Heated compacting: quartz block + 3 redstone blocks | 5 |
@@ -23,7 +23,7 @@ No new blocks or items in chat 1. Rows are in `tools/tables/recipes_table.py` ("
 | Brass Sheet | Heated compacting: 90 mB molten copper + 90 mB molten zinc | 2, as Create mixes brass |
 | Shaft, Cogwheel, Large Cogwheel, Electron Tube | Bulk Mechanical Crafting | 40 / 10 / 5 / 10, about 1.25x |
 
-There is no iron wire item, so the tube recipes use iron sheets (and copper wire in the Vacuum Sealer).
+There is no iron wire item, so the tube recipes use iron sheets or molten iron (and copper wire in the Vacuum Sealer).
 
 ## Limits
 

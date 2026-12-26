@@ -7,13 +7,15 @@
       "item": "minecraft:glass"
     },
     {
-      "tag": "c:plates/iron"
-    },
-    {
       "item": "create:polished_rose_quartz"
     },
     {
       "item": "create:polished_rose_quartz"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "createevenmorerecipes:molten_iron",
+      "amount": 90
     }
   ],
   "results": [

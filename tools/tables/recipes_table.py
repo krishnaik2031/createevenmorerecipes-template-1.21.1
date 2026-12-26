@@ -73,7 +73,7 @@ RECIPES = [
     {"for": {"m": ["iron", "zinc"]}, "recipes": [
         ("mixing", "andesite_alloy_from_molten_{m}", ["8x minecraft:andesite", ("molten_{m}", 70)], "8x create:andesite_alloy", {"heat": "heated"})]},
     # (3) electron tubes in the Glassworks and the Vacuum Sealer
-    ("glassblowing", "electron_tube", ["minecraft:glass", "#c:plates/iron", "2x create:polished_rose_quartz"], "2x create:electron_tube", {"heat": "heated", "time": 100}),
+    ("glassblowing", "electron_tube", ["minecraft:glass", "2x create:polished_rose_quartz", ("molten_iron", 90)], "2x create:electron_tube", {"heat": "heated", "time": 100}),
     ("vacuum_sealing", "electron_tube", ["minecraft:glass_pane", "create:polished_rose_quartz", "#c:plates/iron", "copper_wire"], "2x create:electron_tube", {"time": 60}),
     # (4) more rose quartz to feed them
     ("mixing", "rose_quartz_batch", ["2x #c:gems/quartz", "12x #c:dusts/redstone"], "3x create:rose_quartz", {"heat": "heated"}),
