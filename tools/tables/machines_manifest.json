@@ -2450,5 +2450,221 @@
    "block.createevenmorerecipes.supercompressed_ice_maker.tooltip.summary",
    "createevenmorerecipes.info.supercompressed.supercompressed_ice_maker"
   ]
+ },
+ "wet_spinner": {
+  "hash": "bcd3e4dd12e7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wet_spinner_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wet_spinner_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/wet_spinner/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/wet_spinner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/wet_spinner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wet_spinner.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_wet_spinner_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_wet_spinner_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_wet_spinner/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_wet_spinner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_wet_spinner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_wet_spinner.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/wet_spinner.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_wet_spinner.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/wet_spinning/machines/precursor_fibre.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/wet_spinner.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_wet_spinner/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_wet_spinner.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_wet_spinner.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_wet_spinner.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_wet_spinner.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_wet_spinner_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_wet_spinner_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:wet_spinner"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_wet_spinner"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_wet_spinner"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.wet_spinner",
+   "block.createevenmorerecipes.compressed_wet_spinner",
+   "createevenmorerecipes.recipe.wet_spinning",
+   "createevenmorerecipes.info.machine.wet_spinner",
+   "advancements.createevenmorerecipes.industry5.wet_spinner.title",
+   "advancements.createevenmorerecipes.industry5.wet_spinner.description",
+   "block.createevenmorerecipes.supercompressed_wet_spinner",
+   "block.createevenmorerecipes.supercompressed_wet_spinner.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_wet_spinner"
+  ]
+ },
+ "carbonising_oven": {
+  "hash": "9de3969586de",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/carbonising_oven_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/carbonising_oven_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/carbonising_oven/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbonising_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/carbonising_oven.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carbonising_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_carbonising_oven_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_carbonising_oven_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_carbonising_oven/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_carbonising_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_carbonising_oven.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_carbonising_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/carbonising_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_carbonising_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/carbonising/machines/carbon_tow.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/carbonising/machines/carbon_tow_argon.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/carbonising_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_carbonising_oven/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_carbonising_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_carbonising_oven.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_carbonising_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_carbonising_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_carbonising_oven_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_carbonising_oven_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:carbonising_oven"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_carbonising_oven"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_carbonising_oven"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.carbonising_oven",
+   "block.createevenmorerecipes.compressed_carbonising_oven",
+   "createevenmorerecipes.recipe.carbonising",
+   "createevenmorerecipes.info.machine.carbonising_oven",
+   "advancements.createevenmorerecipes.industry5.carbonising_oven.title",
+   "advancements.createevenmorerecipes.industry5.carbonising_oven.description",
+   "block.createevenmorerecipes.supercompressed_carbonising_oven",
+   "block.createevenmorerecipes.supercompressed_carbonising_oven.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_carbonising_oven"
+  ]
+ },
+ "filament_winder": {
+  "hash": "53f72a580c49",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/filament_winder_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/filament_winder_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/filament_winder/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/filament_winder.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/filament_winder.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/filament_winder.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_filament_winder_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_filament_winder_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_filament_winder/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_filament_winder.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_filament_winder.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_filament_winder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/filament_winder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_filament_winder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/filament_winding/machines/tank_winding.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/filament_winding/machines/tube_winding.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/filament_winder.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_filament_winder/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_filament_winder.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_filament_winder.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_filament_winder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_filament_winder.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_filament_winder_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_filament_winder_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:filament_winder"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_filament_winder"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_filament_winder"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.filament_winder",
+   "block.createevenmorerecipes.compressed_filament_winder",
+   "createevenmorerecipes.recipe.filament_winding",
+   "createevenmorerecipes.info.machine.filament_winder",
+   "advancements.createevenmorerecipes.industry5.filament_winder.title",
+   "advancements.createevenmorerecipes.industry5.filament_winder.description",
+   "block.createevenmorerecipes.supercompressed_filament_winder",
+   "block.createevenmorerecipes.supercompressed_filament_winder.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_filament_winder"
+  ]
+ },
+ "curing_oven": {
+  "hash": "ea17019b3202",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/curing_oven_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/curing_oven_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/curing_oven/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/curing_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/curing_oven.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/curing_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_curing_oven_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_curing_oven_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_curing_oven/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_curing_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_curing_oven.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_curing_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/curing_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_curing_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/curing/machines/composite_sheet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/curing/machines/tank_shell.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/curing/machines/tube.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/curing_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_curing_oven/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_curing_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_curing_oven.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_curing_oven.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_curing_oven.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_curing_oven_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_curing_oven_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:curing_oven"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_curing_oven"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_curing_oven"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.curing_oven",
+   "block.createevenmorerecipes.compressed_curing_oven",
+   "createevenmorerecipes.recipe.curing",
+   "createevenmorerecipes.info.machine.curing_oven",
+   "advancements.createevenmorerecipes.industry5.curing_oven.title",
+   "advancements.createevenmorerecipes.industry5.curing_oven.description",
+   "block.createevenmorerecipes.supercompressed_curing_oven",
+   "block.createevenmorerecipes.supercompressed_curing_oven.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_curing_oven"
+  ]
  }
 }

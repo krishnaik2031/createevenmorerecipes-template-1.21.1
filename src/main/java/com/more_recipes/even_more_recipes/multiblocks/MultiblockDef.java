@@ -185,6 +185,9 @@ public enum MultiblockDef {
     MUNICIPAL_WATERWORKS("municipal_waterworks", "Municipal Waterworks", GrandTier.STEEL,
         5, 4, 7, "waterworks_casing", 54, 200, 24, false, true, false, false,
         "Treats a town's water in bulk: silt water, greywater, sewage and brackish water in, clean water out."),
+    COMPOSITE_WORKS("composite_works", "Composite Works", GrandTier.CARBON_STEEL,
+        5, 4, 5, "composite_works_casing", 40, 240, 32, true, true, false, false,
+        "Spins, bakes, winds and cures carbon composites in bulk, at the same ratios."),
     // </table>
     ;
 

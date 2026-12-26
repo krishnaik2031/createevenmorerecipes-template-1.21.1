@@ -115,6 +115,7 @@ public final class GrandMultiblocks {
         "boiler_shop_casing",
         "restaurant_kitchen_casing",
         "waterworks_casing",
+        "composite_works_casing",
         // </table>
     };
 

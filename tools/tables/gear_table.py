@@ -65,4 +65,8 @@ GEAR = [
     {"id": "diving_flippers", "kind": ("wear", "feet"), "does": [("effect", "minecraft:dolphins_grace", 15, 1)], "runs": ("uses", 3600),
      "look": ("boots", (40, 110, 90), (220, 190, 60)), "info": "Swim much faster.",
      "craft": (["R R", "RMR"], {"R": "rubber", "M": "thermal_mechanism"})},
+    # Industry V chat 4
+    {"id": "carbon_glider", "kind": ("glide", 1800, 1.0, 2.2, "createevenmorerecipes:carbon_composite_sheet"), "colour": (48, 52, 64),
+     "info": "A stiff carbon wing that glides faster and further than steel.",
+     "craft": (["TST", "S S", "T T"], {"T": "composite_tube", "S": "carbon_composite_sheet"})},
 ]

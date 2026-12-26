@@ -18,6 +18,9 @@ public final class GeneratedArmorSets {
         ArmorSetKit.set("rigger", ArmorSetSpec.of(2, 5, 4, 3, 24, "#createevenmorerecipes:gated/plates/steel").tough(0f, 0.15f)
             .resists("#minecraft:is_fall", 0.8f)
                 .does(GearAction.effect("minecraft:jump_boost", 15, 0)));
+        ArmorSetKit.set("carbon_composite", ArmorSetSpec.of(3, 8, 6, 3, 38, "createevenmorerecipes:carbon_composite_sheet").tough(3.0f, 0.05f)
+            .resists("#minecraft:is_projectile", 0.5f)
+            .resists("#minecraft:is_fall", 0.4f));
         // </table>
     }
 }

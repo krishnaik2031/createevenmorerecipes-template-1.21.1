@@ -23,7 +23,8 @@
             "items": [
               "createevenmorerecipes:cementation_hall_controller",
               "createevenmorerecipes:argon_annealing_hall_controller",
-              "createevenmorerecipes:hot_isostatic_press_controller"
+              "createevenmorerecipes:hot_isostatic_press_controller",
+              "createevenmorerecipes:composite_works_controller"
             ]
           }
         ]

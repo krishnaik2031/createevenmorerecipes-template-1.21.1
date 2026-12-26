@@ -49,4 +49,8 @@ TOWERS = [
     {"id": "gas_holder", "kind": "fluid", "holds": "gas", "per_block": 16000, "size": (3, 6), "look": ("steel", "C9A24A"),
      "craft": (["P P", "PTP", "PPP"], {"P": "#createevenmorerecipes:gated/plates/steel", "T": "create:fluid_tank"}, 2),
      "info": "A tall holder for gases only."},
+    # Industry V chat 4
+    {"id": "composite_tank", "kind": "fluid", "holds": "any", "per_block": 32000, "size": (3, 8), "look": ("carbon_steel", "3A3E4C"),
+     "craft": (["ESE", "STS", "ESE"], {"E": "createevenmorerecipes:composite_end_fitting", "S": "createevenmorerecipes:composite_tank_shell", "T": "create:fluid_tank"}, 2),
+     "info": "A light, strong tank of wound carbon that holds twice as much as most. Takes any fluid or gas."},
 ]

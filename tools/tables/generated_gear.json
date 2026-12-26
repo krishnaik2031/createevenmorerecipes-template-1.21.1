@@ -88,5 +88,22 @@
    "item.createevenmorerecipes.diving_flippers.tooltip.behaviour2",
    "createevenmorerecipes.info.item.diving_flippers"
   ]
+ },
+ "carbon_glider": {
+  "hash": "3dbe3506aa2e",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/carbon_glider.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_glider.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/entity/carbon_glider.png",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/carbon_glider.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.carbon_glider",
+   "item.createevenmorerecipes.carbon_glider.tooltip.summary",
+   "item.createevenmorerecipes.carbon_glider.tooltip.condition1",
+   "item.createevenmorerecipes.carbon_glider.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.carbon_glider"
+  ]
  }
 }

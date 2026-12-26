@@ -196,6 +196,9 @@ BLOCKS = [
      {"craft": (["B", "G"], {"B": "createevenmorerecipes:galvanized_bracket", "G": "minecraft:glowstone"}, 2), "light": 15}),
     ("wall_work_light", "wall_lamp", None, "minecraft:block/glowstone|minecraft:block/iron_block@#c8a03c", "Wall Work Light",
      {"craft": (["GB"], {"B": "createevenmorerecipes:galvanized_bracket", "G": "minecraft:glowstone"}, 2), "light": 15}),
+    # Industry V chat 4
+    ("carbon_weave_panel", "set", None, "minecraft:block/black_wool@#262a36", "Carbon Weave Panel", {"craft": (["PP", "PP"], {"P": "createevenmorerecipes:carbon_composite_sheet"}, 8)}),
+    ("carbon_tube_railing", "railing", "createevenmorerecipes:carbon_weave_panel", "minecraft:block/black_wool@#262a36|minecraft:block/iron_block@#8a8f99", "Carbon Tube Railing"),
 ]
 
 SHAPES = {"cube": "Block::new", "pillar": "RotatedPillarBlock::new", "stairs": None, "slab": "SlabBlock::new",

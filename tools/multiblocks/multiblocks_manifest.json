@@ -253,5 +253,48 @@
    "createevenmorerecipes.info.gm.municipal_waterworks",
    "block.createevenmorerecipes.waterworks_casing"
   ]
+ },
+ "composite_works": {
+  "hash": "3b4405c099b7",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/blockstates/composite_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/composite_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_controller_active.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_controller_formed.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/multiblocks/composite_works_controller_off.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_works_casing.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_works_controller.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_casing.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_controller_active.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_controller_formed.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/multiblocks/composite_works_controller_off.png",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/composite_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/composite_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/composite_works_casing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/multiblocks/composite_works_controller.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/carbon_tow_argon_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/carbon_tow_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/composite_sheet_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/precursor_fibre_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/tank_shell_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/tube_bulk.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/grand_multiblock/composite_works/tube_winding_bulk.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:composite_works_controller"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:composite_works_casing"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.composite_works_controller",
+   "createevenmorerecipes.info.gm.composite_works",
+   "block.createevenmorerecipes.composite_works_casing"
+  ]
  }
 }
