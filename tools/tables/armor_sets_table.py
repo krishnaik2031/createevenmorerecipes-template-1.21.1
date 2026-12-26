@@ -39,4 +39,9 @@ ARMOR_SETS = [
      "repair": "#createevenmorerecipes:gated/plates/steel", "craft": {"P": "#gated/plates/steel", "C": "create:belt_connector"},
      "resists": [("#minecraft:is_fall", 0.8)], "does": [("effect", "minecraft:jump_boost", 15, 1)],
      "info": "A rigger's harness and hard hat for work up in the steel."},
+    # Industry V chat 4
+    {"id": "carbon_composite", "points": (3, 8, 6, 3), "durability": 38, "look": ("0E0F14", "262A36", "424858", "8A93A8"), "tough": 3.0, "knockback": 0.05,
+     "repair": "carbon_composite_sheet", "craft": {"P": "carbon_composite_sheet", "C": "carbon_cloth"},
+     "resists": [("#minecraft:is_projectile", 0.5), ("#minecraft:is_fall", 0.4)],
+     "info": "Light, stiff composite armour that turns shot and takes a landing."},
 ]

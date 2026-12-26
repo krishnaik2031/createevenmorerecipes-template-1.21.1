@@ -296,6 +296,16 @@
         ]
       }
     },
+    "supercompressed_carbonising_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_carbonising_oven"
+          }
+        ]
+      }
+    },
     "supercompressed_casting_conveyor": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -706,6 +716,16 @@
         ]
       }
     },
+    "supercompressed_curing_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_curing_oven"
+          }
+        ]
+      }
+    },
     "supercompressed_custard_pot": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -892,6 +912,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_fertilizer_spreader"
+          }
+        ]
+      }
+    },
+    "supercompressed_filament_winder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_filament_winder"
           }
         ]
       }
@@ -2376,6 +2406,16 @@
         ]
       }
     },
+    "supercompressed_wet_spinner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wet_spinner"
+          }
+        ]
+      }
+    },
     "supercompressed_wheel_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2467,6 +2507,7 @@
       "supercompressed_candle_dipper",
       "supercompressed_cane_crusher",
       "supercompressed_cane_cutter",
+      "supercompressed_carbonising_oven",
       "supercompressed_casting_conveyor",
       "supercompressed_catalyst_regenerator",
       "supercompressed_catalytic_reformer",
@@ -2508,6 +2549,7 @@
       "supercompressed_cryo_quench_chamber",
       "supercompressed_crystal_growth_chamber",
       "supercompressed_culturing_crock",
+      "supercompressed_curing_oven",
       "supercompressed_custard_pot",
       "supercompressed_cutting_fluid_nozzle",
       "supercompressed_cvd_reactor",
@@ -2527,6 +2569,7 @@
       "supercompressed_enrober",
       "supercompressed_fermentation_vat",
       "supercompressed_fertilizer_spreader",
+      "supercompressed_filament_winder",
       "supercompressed_fish_hatchery",
       "supercompressed_fletchers_bench",
       "supercompressed_flocculator",
@@ -2675,6 +2718,7 @@
       "supercompressed_water_tower",
       "supercompressed_waterjet_cutter",
       "supercompressed_wax_press",
+      "supercompressed_wet_spinner",
       "supercompressed_wheel_press",
       "supercompressed_wheelwrights_bench",
       "supercompressed_wire_drawing_bench",

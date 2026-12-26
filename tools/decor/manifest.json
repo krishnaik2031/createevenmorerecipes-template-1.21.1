@@ -2042,5 +2042,70 @@
       "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wall_work_light.json",
       "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/wall_work_light.json"
     ]
+  },
+  "carbon_weave_panel": {
+    "shape": "cube",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/carbon_weave_panel.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/carbon_weave_panel.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/carbon_weave_panel.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carbon_weave_panel.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/crafting/decor/carbon_weave_panel.json"
+    ]
+  },
+  "carbon_weave_panel_slab": {
+    "shape": "slab",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_slab_top.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_slab_double.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/carbon_weave_panel_slab.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/carbon_weave_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carbon_weave_panel_slab.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/carbon_weave_panel_slab.json"
+    ]
+  },
+  "carbon_weave_panel_stairs": {
+    "shape": "stairs",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_stairs_inner.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_stairs_outer.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/carbon_weave_panel_stairs.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/carbon_weave_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carbon_weave_panel_stairs.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/carbon_weave_panel_stairs.json"
+    ]
+  },
+  "carbon_weave_panel_wall": {
+    "shape": "wall",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_wall_post.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_wall_side.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_wall_side_tall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_weave_panel_wall_inventory.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/carbon_weave_panel_wall.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/carbon_weave_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carbon_weave_panel_wall.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/carbon_weave_panel_wall.json"
+    ]
+  },
+  "carbon_tube_railing": {
+    "shape": "railing",
+    "tool": "pickaxe",
+    "files": [
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/carbon_tube_railing.png",
+      "src/main/resources/assets/createevenmorerecipes/textures/block/decor/carbon_tube_railing_1.png",
+      "src/main/resources/assets/createevenmorerecipes/models/block/carbon_tube_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/blockstates/carbon_tube_railing.json",
+      "src/main/resources/assets/createevenmorerecipes/models/item/carbon_tube_railing.json",
+      "src/main/resources/data/createevenmorerecipes/loot_table/blocks/carbon_tube_railing.json",
+      "src/main/resources/data/createevenmorerecipes/recipe/stonecutting/decor/carbon_tube_railing.json"
+    ]
   }
 }

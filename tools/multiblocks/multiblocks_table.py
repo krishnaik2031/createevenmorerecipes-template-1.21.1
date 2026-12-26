@@ -91,4 +91,17 @@ NEW_MULTIBLOCKS = [
                  ("copy", "flocculating/machines/sewage", "sewage_bulk", 4),
                  ("copy", "flocculating/machines/brackish_water", "brackish_water_bulk", 4),
                  ("potable", [("soft_water", 4000)], [("potable_water", 4000)], {"time": 200})]},
+    # Industry V chat 4
+    {"id": "composite_works", "name": "Composite Works", "tier": "carbon_steel", "size": (5, 4, 5), "time": 240, "stress": 32, "heat": True,
+     "wall": {"id": "composite_works_casing", "base": (60, 64, 76), "dark": (30, 32, 40), "style": "panel",
+              "craft": (["SB", "BS"], {"S": "#gated/plates/carbon_steel", "B": "minecraft:bricks"})},
+     "summary": "Spins, bakes, winds and cures carbon composites in bulk, at the same ratios.",
+     "recipes": [
+                 ("copy", "wet_spinning/machines/precursor_fibre", "precursor_fibre_bulk", 4),
+                 ("copy", "carbonising/machines/carbon_tow", "carbon_tow_bulk", 2),
+                 ("copy", "carbonising/machines/carbon_tow_argon", "carbon_tow_argon_bulk", 2),
+                 ("copy", "filament_winding/machines/tube_winding", "tube_winding_bulk", 2),
+                 ("copy", "curing/machines/composite_sheet", "composite_sheet_bulk", 4),
+                 ("copy", "curing/machines/tank_shell", "tank_shell_bulk", 4),
+                 ("copy", "curing/machines/tube", "tube_bulk", 4)]},
 ]

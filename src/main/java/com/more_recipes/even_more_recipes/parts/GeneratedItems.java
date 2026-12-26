@@ -72,6 +72,17 @@ public final class GeneratedItems {
         add("fish_feed", new Item.Properties());
         add("cod_fry", new Item.Properties());
         add("salmon_fry", new Item.Properties());
+        add("precursor_fibre", new Item.Properties());
+        add("carbon_tow", new Item.Properties());
+        add("carbon_fibre", new Item.Properties());
+        add("carbon_cloth", new Item.Properties());
+        add("carbon_prepreg", new Item.Properties());
+        add("carbon_composite_sheet", new Item.Properties());
+        add("wet_tank_winding", new Item.Properties());
+        add("composite_tank_shell", new Item.Properties());
+        add("wet_composite_tube", new Item.Properties());
+        add("composite_tube", new Item.Properties());
+        add("composite_end_fitting", new Item.Properties());
     }
 
     private GeneratedItems() {}

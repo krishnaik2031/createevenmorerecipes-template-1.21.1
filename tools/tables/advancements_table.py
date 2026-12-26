@@ -57,4 +57,7 @@ ADVANCEMENTS = [
     ('fluid5/item_flume', 'item_flume', 'fluid5/membrane_press', 'Down the Chute', 'Make an Item Flume'),
     ('fluid5/district_radiator', 'district_radiator', 'fluid5/membrane_press', 'Central Heating', 'Build a District Radiator'),
     ('fluid5/snow_gun', 'snow_gun', 'fluid5/ice_maker', 'Let It Snow', 'Build a Snow Gun'),
+    # Small Parts chat 1
+    ('small_parts/moving_parts', 'create:propeller', 'fabrication/stamping_press', 'Moving Parts', 'Own a Propeller, a Whisk and a Brass Hand',
+     {'get': ['create:propeller', 'create:whisk', 'create:brass_hand'], 'every': True}),
 ]

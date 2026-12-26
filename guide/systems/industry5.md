@@ -1,6 +1,6 @@
-# Industry V: scrapyard, sheet shop (and later boiler shop, balancing, composites)
+# Industry V: scrapyard, sheet shop, boiler shop, balancing and composites
 
-Plan: `guide/plans/industry-v-plan.md` (4 chats; chats 1-3 built).
+Plan: `guide/plans/industry-v-plan.md` (4 chats, all built).
 
 **TL;DR:** chat 1 is all table entries; chat 2 adds custom Java only for the line shaft, drop pulleys and beacons; chat 3 only for the turbine rotors.
 
@@ -54,3 +54,21 @@ Ponder: the press from the table, the pulleys in `scenes_table.py` (`line_shaft_
 - Click a balanced rotor on a turbine to fit (the old one is returned), sneak with an empty hand to remove; it drops when the turbine breaks. `SteamTurbineBlock` is not a `KineticBlock`, so it calls `IBE.onRemove` itself.
 - A turbine saves its rotor under `Rotor`; goggles show the life left.
 - Ponder: machines from the table, `fitting_a_rotor` in `scenes_table.py` (the monitor has `"ponder": False`).
+
+## Chat 4: carbon composites
+
+All table entries, no new Java classes.
+
+| Step | Where | Makes |
+|---|---|---|
+| Wet Spinner (Steel) | `machines_table.py`, `wet_spinning` | string + 500 mB Acrylic Monomer into 2 Precursor Fibre per string |
+| Carbonising Oven (Carbon Steel, superheated) | `carbonising` | 4 Precursor Fibre into 2 Carbon Tow with Nitrogen, 3 with Argon (it needs one of the two gases) |
+| Press | `items_table.py` | Carbon Tow into 2 Carbon Fibre; 4 Fibre into Carbon Cloth; a Spout adds Epoxy Resin for Prepreg |
+| Filament Winder (min 32 RPM) | `filament_winding` | Fibre + resin into wet tank windings (with a Boiler Shell) and tubes |
+| Curing Oven (heated) | `curing` | Prepreg into Carbon Composite Sheet; wet parts into Composite Tank Shell and Composite Tube |
+| Composite Tank | `towers_table.py` | 32 B per block, 3x8, any fluid or gas |
+| Composite Works | `multiblocks_table.py` (5x4x5, Carbon Steel, heated) | the recipes in bulk. Tank windings stay single (9 ingredient cap), and it does not press or fill |
+| Carbon Composite armour, Carbon Glider | `armor_sets_table.py`, `gear_table.py` | armour: toughness 3, projectile 50% and fall 40% less; glider: 1800 s, speed 2.2 |
+
+Also Carbon Weave Panel (set) and Carbon Tube Railing in `gen_decor.py`.
+

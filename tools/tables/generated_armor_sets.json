@@ -191,5 +191,64 @@
    "item.createevenmorerecipes.rigger_boots.tooltip.behaviour2",
    "createevenmorerecipes.info.item.rigger_boots"
   ]
+ },
+ "carbon_composite": {
+  "hash": "ce2cd7edc282",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_1.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_2.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/carbon_composite_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_composite_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/carbon_composite_helmet.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/carbon_composite_chestplate.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_composite_chestplate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/carbon_composite_chestplate.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/carbon_composite_leggings.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_composite_leggings.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/carbon_composite_leggings.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/item/armor/carbon_composite_boots.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_composite_boots.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/armor/carbon_composite_boots.json"
+  ],
+  "tags": [
+   [
+    "minecraft:item/head_armor",
+    "createevenmorerecipes:carbon_composite_helmet"
+   ],
+   [
+    "minecraft:item/chest_armor",
+    "createevenmorerecipes:carbon_composite_chestplate"
+   ],
+   [
+    "minecraft:item/leg_armor",
+    "createevenmorerecipes:carbon_composite_leggings"
+   ],
+   [
+    "minecraft:item/foot_armor",
+    "createevenmorerecipes:carbon_composite_boots"
+   ]
+  ],
+  "lang": [
+   "item.createevenmorerecipes.carbon_composite_helmet",
+   "item.createevenmorerecipes.carbon_composite_helmet.tooltip.summary",
+   "item.createevenmorerecipes.carbon_composite_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.carbon_composite_helmet.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.carbon_composite_helmet",
+   "item.createevenmorerecipes.carbon_composite_chestplate",
+   "item.createevenmorerecipes.carbon_composite_chestplate.tooltip.summary",
+   "item.createevenmorerecipes.carbon_composite_chestplate.tooltip.condition1",
+   "item.createevenmorerecipes.carbon_composite_chestplate.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.carbon_composite_chestplate",
+   "item.createevenmorerecipes.carbon_composite_leggings",
+   "item.createevenmorerecipes.carbon_composite_leggings.tooltip.summary",
+   "item.createevenmorerecipes.carbon_composite_leggings.tooltip.condition1",
+   "item.createevenmorerecipes.carbon_composite_leggings.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.carbon_composite_leggings",
+   "item.createevenmorerecipes.carbon_composite_boots",
+   "item.createevenmorerecipes.carbon_composite_boots.tooltip.summary",
+   "item.createevenmorerecipes.carbon_composite_boots.tooltip.condition1",
+   "item.createevenmorerecipes.carbon_composite_boots.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.carbon_composite_boots"
+  ]
  }
 }
