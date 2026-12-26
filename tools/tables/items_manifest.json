@@ -817,5 +817,42 @@
    "item.createevenmorerecipes.vibration_probe",
    "item.createevenmorerecipes.vibration_probe.tooltip.summary"
   ]
+ },
+ "fish_feed": {
+  "hash": "425f1a36d904",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/fish_feed.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/fish_feed.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/parts/fish_feed.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.fish_feed",
+   "item.createevenmorerecipes.fish_feed.tooltip.summary"
+  ]
+ },
+ "cod_fry": {
+  "hash": "937e39f2ebbb",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/cod_fry.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/cod_fry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.cod_fry",
+   "item.createevenmorerecipes.cod_fry.tooltip.summary"
+  ]
+ },
+ "salmon_fry": {
+  "hash": "4e93ca8170ea",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/salmon_fry.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/salmon_fry.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.salmon_fry",
+   "item.createevenmorerecipes.salmon_fry.tooltip.summary"
+  ]
  }
 }

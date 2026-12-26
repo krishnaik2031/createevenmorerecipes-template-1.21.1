@@ -86,5 +86,69 @@
    "createevenmorerecipes.info.fluids.heavy_marine_diesel",
    "item.createevenmorerecipes.heavy_marine_diesel_bucket"
   ]
+ },
+ "high_pressure_water": {
+  "hash": "bf2f14a1f08f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/high_pressure_water_bucket.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/high_pressure_water_bucket.json"
+  ],
+  "tags": [
+   [
+    "item/fluid_expansion_buckets",
+    "createevenmorerecipes:high_pressure_water_bucket"
+   ]
+  ],
+  "lang": [
+   "fluid_type.createevenmorerecipes.high_pressure_water",
+   "createevenmorerecipes.info.fluids.high_pressure_water",
+   "item.createevenmorerecipes.high_pressure_water_bucket"
+  ]
+ },
+ "abrasive_slurry": {
+  "hash": "a9e3520151d2",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/abrasive_slurry_bucket.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/abrasive_slurry_bucket.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table_fluids/abrasive_slurry.json"
+  ],
+  "tags": [
+   [
+    "item/fluid_expansion_buckets",
+    "createevenmorerecipes:abrasive_slurry_bucket"
+   ],
+   [
+    "createevenmorerecipes:fluid/viscous",
+    "createevenmorerecipes:abrasive_slurry"
+   ],
+   [
+    "createevenmorerecipes:fluid/viscous",
+    "createevenmorerecipes:flowing_abrasive_slurry"
+   ]
+  ],
+  "lang": [
+   "fluid_type.createevenmorerecipes.abrasive_slurry",
+   "createevenmorerecipes.info.fluids.abrasive_slurry",
+   "item.createevenmorerecipes.abrasive_slurry_bucket"
+  ]
+ },
+ "quench_polymer": {
+  "hash": "94fa5347c5b9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/fluid_expansion/quench_polymer_bucket.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/quench_polymer_bucket.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/mixing/table_fluids/quench_polymer.json"
+  ],
+  "tags": [
+   [
+    "item/fluid_expansion_buckets",
+    "createevenmorerecipes:quench_polymer_bucket"
+   ]
+  ],
+  "lang": [
+   "fluid_type.createevenmorerecipes.quench_polymer",
+   "createevenmorerecipes.info.fluids.quench_polymer",
+   "item.createevenmorerecipes.quench_polymer_bucket"
+  ]
  }
 }

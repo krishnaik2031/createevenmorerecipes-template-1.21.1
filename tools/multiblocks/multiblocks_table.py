@@ -79,4 +79,16 @@ NEW_MULTIBLOCKS = [
                  ("boiler_ends_bulk", ["8x #gated/plates/steel"], ["5x steel_dished_end"]),
                  ("boiler_drums_bulk", ["2x boiler_shell", "4x steel_dished_end", "3x steel_rivets"], ["2x boiler_drum"]),
                  ("boiler_tanks_bulk", ["7x cast_iron_fluid_tank", "boiler_drum", "thermal_mechanism"], ["7x steel_fluid_tank"])]},
+    {'id': 'restaurant_kitchen', 'name': 'Restaurant Kitchen', 'tier': 'cast_iron', 'size': (5, 4, 5), 'time': 200, 'stress': 16, 'heat': True, 'wall': {'id': 'restaurant_kitchen_casing', 'base': (208, 210, 214), 'dark': (130, 134, 142), 'style': 'panel', 'craft': (['SB', 'BS'], {'S': '#createevenmorerecipes:gated/plates/cast_iron', 'B': 'terracotta_kitchen_tile'})}, 'summary': 'Cooks dishes from the kitchen stations in bulk, at the same ratios.', 'recipes': [('rotisserie_chicken_bulk', ['4x marinated_chicken', '4x paprika'], ['4x rotisserie_chicken'], {'heat': 'heated'}), ('yakitori_bulk', ['3x chicken_strips', '3x soy_sauce', '3x minecraft:stick'], ['6x yakitori'], {'heat': 'heated'}), ('risotto_bulk', ['3x rice', '3x cheese', '3x butter', ('bone_stock', 750)], ['3x risotto'], {'heat': 'heated'}), ('boeuf_bourguignon_bulk', ['2x minecraft:beef', '2x minecraft:brown_mushroom', '2x onion', '2x grapes', ('bone_stock', 500)], ['2x boeuf_bourguignon'], {'heat': 'heated'}), ('potato_gratin_bulk', ['2x minecraft:potato', '2x cheese', '2x garlic', '2x minecraft:bowl', ('minecraft:milk', 500)], ['2x potato_gratin'], {'heat': 'heated'}), ('tonkotsu_ramen_bulk', ['2x minecraft:bowl', '2x ramen_noodles', '2x minecraft:cooked_porkchop', '2x #c:eggs', ('bone_stock', 500)], ['2x tonkotsu_ramen'], {'heat': 'heated'}), ('beef_pho_bulk', ['2x minecraft:bowl', '2x rice_noodles', '2x beef_strips', '2x basil', ('bone_stock', 500)], ['2x beef_pho'], {'heat': 'heated'}), ('sous_vide_steak_bulk', ['3x minecraft:beef', '3x rosemary', '3x butter', ('minecraft:water', 750)], ['3x sous_vide_steak'], {'heat': 'heated'}), ('mac_and_cheese_bulk', ['2x raw_pasta', '2x cheese', '2x butter', '2x minecraft:bowl', ('minecraft:milk', 500)], ['2x mac_and_cheese'], {'heat': 'heated'})]},
+    # Fluid Expansion V chat 5: finale
+    {"id": "municipal_waterworks", "name": "Municipal Waterworks", "tier": "steel", "size": (5, 4, 7), "time": 200, "stress": 24,
+     "mechanism": "chemical_mechanism",
+     "wall": {"id": "waterworks_casing", "base": (90, 140, 165), "dark": (50, 85, 105), "style": "rivet",
+              "craft": (["SB", "BS"], {"S": "#gated/plates/steel", "B": "minecraft:bricks"})},
+     "summary": "Treats a town's water in bulk: silt water, greywater, sewage and brackish water in, clean water out.",
+     "recipes": [("copy", "flocculating/machines/silt_water", "silt_water_bulk", 4),
+                 ("copy", "flocculating/machines/greywater", "greywater_bulk", 4),
+                 ("copy", "flocculating/machines/sewage", "sewage_bulk", 4),
+                 ("copy", "flocculating/machines/brackish_water", "brackish_water_bulk", 4),
+                 ("potable", [("soft_water", 4000)], [("potable_water", 4000)], {"time": 200})]},
 ]

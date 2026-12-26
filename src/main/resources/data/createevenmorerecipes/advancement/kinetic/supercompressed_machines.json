@@ -416,6 +416,16 @@
         ]
       }
     },
+    "supercompressed_co2_extractor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_co2_extractor"
+          }
+        ]
+      }
+    },
     "supercompressed_cob_mixer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -886,6 +896,16 @@
         ]
       }
     },
+    "supercompressed_fish_hatchery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_fish_hatchery"
+          }
+        ]
+      }
+    },
     "supercompressed_fletchers_bench": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1186,6 +1206,16 @@
         ]
       }
     },
+    "supercompressed_ice_maker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_ice_maker"
+          }
+        ]
+      }
+    },
     "supercompressed_ice_shaver": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1202,6 +1232,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_injection_molder"
+          }
+        ]
+      }
+    },
+    "supercompressed_intensifier_pump": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_intensifier_pump"
           }
         ]
       }
@@ -1456,6 +1496,16 @@
         ]
       }
     },
+    "supercompressed_noodle_bar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_noodle_bar"
+          }
+        ]
+      }
+    },
     "supercompressed_noodle_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1502,6 +1552,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_ozone_generator"
+          }
+        ]
+      }
+    },
+    "supercompressed_parts_washer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_parts_washer"
           }
         ]
       }
@@ -1656,6 +1716,16 @@
         ]
       }
     },
+    "supercompressed_raceway": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_raceway"
+          }
+        ]
+      }
+    },
     "supercompressed_receiver_mill": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -1772,6 +1842,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_rotisserie"
+          }
+        ]
+      }
+    },
+    "supercompressed_salamander_broiler": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_salamander_broiler"
           }
         ]
       }
@@ -2026,6 +2106,16 @@
         ]
       }
     },
+    "supercompressed_sous_vide_bath": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_sous_vide_bath"
+          }
+        ]
+      }
+    },
     "supercompressed_spinning_wheel": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2266,6 +2356,16 @@
         ]
       }
     },
+    "supercompressed_waterjet_cutter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_waterjet_cutter"
+          }
+        ]
+      }
+    },
     "supercompressed_wax_press": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2379,6 +2479,7 @@
       "supercompressed_chocolate_moulder",
       "supercompressed_cinnabar_retort",
       "supercompressed_cip_washer",
+      "supercompressed_co2_extractor",
       "supercompressed_cob_mixer",
       "supercompressed_cobbler_bench",
       "supercompressed_cocoa_conche",
@@ -2426,6 +2527,7 @@
       "supercompressed_enrober",
       "supercompressed_fermentation_vat",
       "supercompressed_fertilizer_spreader",
+      "supercompressed_fish_hatchery",
       "supercompressed_fletchers_bench",
       "supercompressed_flocculator",
       "supercompressed_flotation_cell",
@@ -2456,8 +2558,10 @@
       "supercompressed_hydrotreater",
       "supercompressed_hygienic_mixer",
       "supercompressed_ice_cream_churn",
+      "supercompressed_ice_maker",
       "supercompressed_ice_shaver",
       "supercompressed_injection_molder",
+      "supercompressed_intensifier_pump",
       "supercompressed_ion_exchange_column",
       "supercompressed_irrigation_pump",
       "supercompressed_irrigation_sprinkler",
@@ -2483,11 +2587,13 @@
       "supercompressed_mushroom_cellar",
       "supercompressed_net_maker",
       "supercompressed_noble_gas_adsorber",
+      "supercompressed_noodle_bar",
       "supercompressed_noodle_press",
       "supercompressed_optics_bench",
       "supercompressed_ordnance_filling_station",
       "supercompressed_oxygen_lance",
       "supercompressed_ozone_generator",
+      "supercompressed_parts_washer",
       "supercompressed_pasteuriser",
       "supercompressed_pastry_sheeter",
       "supercompressed_pattern_shop_bench",
@@ -2503,6 +2609,7 @@
       "supercompressed_press_brake",
       "supercompressed_prilling_tower",
       "supercompressed_pyrolysis_retort",
+      "supercompressed_raceway",
       "supercompressed_receiver_mill",
       "supercompressed_redox_charger",
       "supercompressed_redox_discharger",
@@ -2515,6 +2622,7 @@
       "supercompressed_rope_walk",
       "supercompressed_rotary_screen",
       "supercompressed_rotisserie",
+      "supercompressed_salamander_broiler",
       "supercompressed_salt_crystallizer",
       "supercompressed_sand_reclaimer",
       "supercompressed_sandwich_station",
@@ -2540,6 +2648,7 @@
       "supercompressed_soul_still",
       "supercompressed_soup_pot",
       "supercompressed_sourdough_crock",
+      "supercompressed_sous_vide_bath",
       "supercompressed_spinning_wheel",
       "supercompressed_spout",
       "supercompressed_stabilizing_bath",
@@ -2564,6 +2673,7 @@
       "supercompressed_verneuil_furnace",
       "supercompressed_waffle_iron",
       "supercompressed_water_tower",
+      "supercompressed_waterjet_cutter",
       "supercompressed_wax_press",
       "supercompressed_wheel_press",
       "supercompressed_wheelwrights_bench",

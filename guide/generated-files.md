@@ -289,3 +289,4 @@ Every file listed here is written by a script: never hand-edit it. Edit the scri
 - Sifting Industry soil: `python3 tools/sifting/gen_soil.py` writes the `worm_bin` / `graded_loam` / `black_earth` models, blockstates, textures, loot, tags, the Worm Bin recipe, two advancements and lang.
 - `tools/fluids5/gen_fountains.py` (Drinking Fountain, Water Cooler) and `tools/fluids5/gen_power.py` (Salinity Power Unit, Chain Pump, Pumped Storage; run after `tables/gen_generators.py` and before `tables/gen_twins.py`): models, textures, recipes, loot, tags, lang, advancements.
 - `tools/industry5/gen_industry5.py`: Line Shaft, Drop Pulley, Warning Beacons (models, blockstates, loot, recipes, lang, advancement) and the riveted textures used by `gen_decor.py`; run it before `gen_decor.py`.
+- `tools/fluids5/gen_pressure.py` (Intensifier Pump, Hydraulic Jack and Jack Ram; run after `tables/gen_fluids.py` and before `tables/gen_twins.py`)

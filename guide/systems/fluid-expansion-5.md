@@ -1,7 +1,7 @@
 # Fluid Expansion V
 
 <!-- tldr -->
-**TL;DR** Plan `guide/plans/fluid-expansion-5-plan.md`. Chat 1 (Clean water) built: four table machines, flocculant, two pipe devices, water dial and tank alarms, Drinking Fountain and Water Cooler, crystal decor. Chat 2 (Lines and storage) built: three hose tiers and couplings, Hose Crimper, Dosing Valve, Water Main, three tank plates, Cistern, Brine Tank, Gas Holder. Chat 3 (Water power) built: Salinity Power Unit, Current and Tesla Turbine, Pumped Storage, Chain Pump, two Desalination Plant recipes, pressure hull decor. Water reuses FE III's `hard_water`, `soft_water`, `potable_water`; no new drinking or softened fluid.
+**TL;DR** Plan `guide/plans/archive/fluid-expansion-5-plan.md`. Chat 1 (Clean water) built: four table machines, flocculant, two pipe devices, water dial and tank alarms, Drinking Fountain and Water Cooler, crystal decor. Chat 2 (Lines and storage) built: three hose tiers and couplings, Hose Crimper, Dosing Valve, Water Main, three tank plates, Cistern, Brine Tank, Gas Holder. Chat 4 (Pressure and hydraulics) built: Intensifier Pump, three fluids, Waterjet Cutter, Parts Washer, Water Monitor, Hydraulic Jack, Pressure Washer and backpack. Chat 3 (Water power) built: Salinity Power Unit, Current and Tesla Turbine, Pumped Storage, Chain Pump, two Desalination Plant recipes, pressure hull decor. Water reuses FE III's `hard_water`, `soft_water`, `potable_water`; no new drinking or softened fluid. Chat 5 (Living water) built: fish farming, CO2 Extractor, Ice Maker, diving gear and air pump, District Radiator, Snow Gun, Item Flume, Municipal Waterworks.
 <!-- /tldr -->
 
 ## Chat 1: Clean water
@@ -31,6 +31,22 @@ All from tables (`links`, `machines`, `pipe_devices`, `networks`, `attachments`,
 - **Decor**: Pressure Hull set, Hull Porthole, Hull Drainpipe.
 - Assets: `tools/fluids5/gen_power.py`.
 
+## Chat 4: Pressure and hydraulics
+- **Intensifier Pump** (+ Compressed, Supercompressed; `water/IntensifierPumpBlockEntity`, `KineticDevice`, 16 SU/RPM, min 64 RPM): 250 mB water -> 250 mB High-Pressure Water per 20 ticks at 64 RPM, pushed into any tank touching it.
+- **Fluids** (`fluids_table.py`): High-Pressure Water (only from the pump), Abrasive Slurry (sand + flint + water), Quench Polymer (PVC Resin + water, heated; `quench_tempering` at 25 mB, `cryo_quenching` hardened sheet at 50 mB).
+- **Machines** (`machines_table.py`): Waterjet Cutter (`waterjet_cutting`, two fluids: panes, gaskets, quartz/amethyst/glowstone/prismarine blocks back to pieces; hard ones need slurry), Parts Washer (`parts_washing`: plates, moss, copper tarnish, sticky pistons).
+- **Water Monitor** (`area_devices_table.py`): 10 block jet on redstone, douses and pushes; Compressed reaches 20.
+- **Hydraulic Jack** (`water/HydraulicJackBlockEntity`, `JackRamBlock`): signal from any side but the top lifts the block above by one for 250 mB; block entities, unbreakable and non-pushable blocks stay. Riders go up with it (`SableCompat.toGlobal`).
+- **Gear** (`gear_table.py`): Pressure Washer (moss and tarnish, 50 mB a click), Washer Backpack (8000 mB, fills water gear).
+- Assets: `tools/fluids5/gen_pressure.py`.
+
 ## Not done / not seen
 - Running machines, Ponder scenes, JEI pages and the drink effects have not been seen in game.
 - Compressed twins for the Fountain and Cooler are not made.
+
+## Chat 5: Living water and finale
+- **Machines** (`machines_table.py`): Fish Hatchery (`fish_hatching`: brood cod or salmon + Fish Feed, the brood comes back with 2 fry), Raceway (`fish_raising`: fry -> fish, leaves Greywater), Supercritical CO2 Extractor (`supercritical_extraction`, heated: seed oil, fish oil, triple-yield dyes; a fifth of the gas is lost), Ice Maker (`ice_making`: Ice, Packed Ice, Blue Ice with a Cold Plate).
+- **Items / gear**: Fish Feed, Cod and Salmon Fry; Surface Diving Helmet (night vision) and Diving Flippers (dolphin's grace), 3600 s each.
+- **Custom** (`water/Living5`): **Diving Air Pump** (8 SU/RPM, min 16 RPM; water breathing to helmet wearers under water within 32, bubble trail as the hose); **District Radiator** (100 mB/s steam -> 80 mB water, or hot oil -> thermal oil 1:1; thaws snow/ice and stops freezing within 12; redstone shuts it off; deliberately no machine heat, so it cannot fire the boiler that feeds it); **Snow Gun** (redstone, 25 mB a layer, up to 3 layers, 8 blocks ahead); **Item Flume** (`REACH` state 32 from adjacent water, no block entity, carries item entities). Assets: `tools/fluids5/gen_living.py`.
+- **Grand Multiblock**: Municipal Waterworks (Steel, 5x4x7): the four flocculating recipes x4 and Soft -> Potable Water in bulk.
+- None of the custom blocks have Compressed versions. Nothing of this chat has been seen running in game.

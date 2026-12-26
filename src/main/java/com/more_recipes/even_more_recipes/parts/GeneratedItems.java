@@ -69,6 +69,9 @@ public final class GeneratedItems {
         add("gauge_block", new Item.Properties());
         add("precision_bearing", new Item.Properties());
         add("vibration_probe", new Item.Properties());
+        add("fish_feed", new Item.Properties());
+        add("cod_fry", new Item.Properties());
+        add("salmon_fry", new Item.Properties());
     }
 
     private GeneratedItems() {}

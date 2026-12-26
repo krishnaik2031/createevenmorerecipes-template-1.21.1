@@ -3,7 +3,7 @@
   "processing_time": 240,
   "ingredients": [
     {
-      "tag": "createevenmorerecipes:gated/roller_bearings/steel"
+      "item": "createevenmorerecipes:steel_ball_bearing"
     },
     {
       "item": "createevenmorerecipes:ground_titanium_plate"

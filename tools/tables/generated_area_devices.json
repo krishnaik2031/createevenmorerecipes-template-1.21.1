@@ -1,0 +1,45 @@
+{
+ "water_monitor": {
+  "hash": "2c2ac70fb35d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/water_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/area_devices/compressed_water_monitor.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/water_monitor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/water_monitor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/water_monitor_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/water_monitor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/water_monitor.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/water_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/water_monitor.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_water_monitor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_water_monitor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/area_devices/compressed_water_monitor_front.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_water_monitor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_water_monitor.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_water_monitor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_water_monitor.json"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:water_monitor"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_water_monitor"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.water_monitor",
+   "block.createevenmorerecipes.water_monitor.tooltip.summary",
+   "block.createevenmorerecipes.water_monitor.tooltip.condition1",
+   "block.createevenmorerecipes.water_monitor.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.water_monitor",
+   "block.createevenmorerecipes.compressed_water_monitor",
+   "block.createevenmorerecipes.compressed_water_monitor.tooltip.summary",
+   "block.createevenmorerecipes.compressed_water_monitor.tooltip.condition1",
+   "block.createevenmorerecipes.compressed_water_monitor.tooltip.behaviour1",
+   "createevenmorerecipes.info.item.compressed_water_monitor"
+  ]
+ }
+}

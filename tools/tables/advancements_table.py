@@ -41,4 +41,20 @@ ADVANCEMENTS = [
     ("culinary3/world_tour", "lamb_tagine", "culinary3/spit_and_skewer", "Around the World in Eight Pots",
      "Own a dish from every hands-on station: ceviche, doner, satay, hummus, schnitzel, pierogi, risotto and tagine",
      {"get": ["ceviche", "doner_kebab", "satay", "hummus", "schnitzel", "pierogi", "risotto", "lamb_tagine"], "every": True, "frame": "challenge", "xp": 100}),
+    # Fluid Expansion V: pressure and hydraulics
+    ("fluid5/intensifier_pump", "intensifier_pump", "fluid5/membrane_press", "Squeeze Play", "Build an Intensifier Pump"),
+    ("fluid5/hydraulic_jack", "hydraulic_jack", "fluid5/intensifier_pump", "Jacked Up", "Place a Hydraulic Jack", {"place": "hydraulic_jack"}),
+    ("fluid5/water_monitor", "water_monitor", "fluid5/intensifier_pump", "Crowd Control", "Place a Water Monitor", {"place": "water_monitor"}),
+    ("fluid5/pressure_washer", "pressure_washer", "fluid5/membrane_press", "Good Clean Fun", "Get a Pressure Washer"),
+    # Culinary III chat 2
+    ("culinary3/full_house", "mixed_grill_platter", "culinary/root", "Full House", "Own a Mixed Grill Platter and a Bistro Platter",
+     {"get": ["mixed_grill_platter", "bistro_platter"], "every": True}),
+    ("culinary3/grand_feast", "whole_roast", "culinary3/full_house", "Invite Everyone", "Own all six Culinary III feasts",
+     {"get": ["whole_roast", "taco_platter", "charcuterie_board", "lasagna_tray", "seafood_tower", "barbecue_spread"], "every": True, "frame": "challenge", "xp": 100}),
+    # Fluid Expansion V chat 5
+    ('fluid5/diving', 'surface_diving_helmet', 'fluid5/membrane_press', 'Deep Breath', 'Make a Surface Diving Helmet'),
+    ('fluid5/air_pump', 'diving_air_pump', 'fluid5/diving', 'On the Line', 'Build a Diving Air Pump'),
+    ('fluid5/item_flume', 'item_flume', 'fluid5/membrane_press', 'Down the Chute', 'Make an Item Flume'),
+    ('fluid5/district_radiator', 'district_radiator', 'fluid5/membrane_press', 'Central Heating', 'Build a District Radiator'),
+    ('fluid5/snow_gun', 'snow_gun', 'fluid5/ice_maker', 'Let It Snow', 'Build a Snow Gun'),
 ]

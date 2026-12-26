@@ -812,6 +812,8 @@ public class CreateEvenMoreRecipes {
         com.more_recipes.even_more_recipes.awayfactory.AwayFactory.init(); // Away Factory
         com.more_recipes.even_more_recipes.water.Water5.init(); // Fluid Expansion V chat 1
         com.more_recipes.even_more_recipes.water.WaterPower5.init(); // Fluid Expansion V chat 3
+        com.more_recipes.even_more_recipes.water.WaterPressure5.init(); // Fluid Expansion V chat 4
+        com.more_recipes.even_more_recipes.water.Living5.init(); // Fluid Expansion V chat 5
         // Kinetic tier (Kinetic Mechanism, Gear Oil, Steel Casing): loading the class adds its blocks, items, fluid and block entities
         KineticTier.register(modEventBus);
         com.more_recipes.even_more_recipes.measuring.Measuring.register(modEventBus);
@@ -1121,6 +1123,7 @@ public class CreateEvenMoreRecipes {
             com.more_recipes.even_more_recipes.cryosteel.Cryosteel.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.deepfreeze.DeepFreeze.tabItems().forEach(out);
             com.more_recipes.even_more_recipes.water.WaterPower5.tabItems().forEach(out);
+            out.accept(new ItemStack(com.more_recipes.even_more_recipes.water.Living5.ITEM_FLUME_ITEM.get()));
             Canisters.all().forEach(out);
             OreProcessing.tabItems().forEach(out);
             Refinery.tabItems().forEach(out);

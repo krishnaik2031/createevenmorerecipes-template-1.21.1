@@ -135,4 +135,9 @@ ITEMS = [
      {"tip": "A bearing matched against _Gauge Blocks_."}),
     ("vibration_probe", ("rod", (110, 120, 140), (200, 90, 60)), [],
      {"tip": "A calibrated pickup for the _Vibration Monitor_."}),
+    # Fluid Expansion V chat 5: fish farming
+    ("fish_feed", ("pellets", (150, 115, 70)), ("create:mixing", ["minecraft:wheat", "minecraft:bone_meal"], 4),
+     {"tip": "Feeds the fish in a Fish Hatchery and a Raceway."}),
+    ("cod_fry", ("lump", (170, 150, 110)), [], {"tip": "Young cod. Grow them in a Raceway."}),
+    ("salmon_fry", ("lump", (200, 110, 90)), [], {"tip": "Young salmon. Grow them in a Raceway."}),
 ]

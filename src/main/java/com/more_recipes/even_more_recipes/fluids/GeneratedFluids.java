@@ -6,6 +6,9 @@ public final class GeneratedFluids {
     public static final ExpansionFluid FLOCCULANT = ExpansionFluids.def("flocculant:WATERY:C9C08A");
     public static final ExpansionFluid BLENDED_CRUDE = ExpansionFluids.def("blended_crude:OILY:3A2410:F,V4");
     public static final ExpansionFluid HEAVY_MARINE_DIESEL = ExpansionFluids.def("heavy_marine_diesel:OILY:1E2A18:F,V3");
+    public static final ExpansionFluid HIGH_PRESSURE_WATER = ExpansionFluids.def("high_pressure_water:WATERY:BFE4F5");
+    public static final ExpansionFluid ABRASIVE_SLURRY = ExpansionFluids.def("abrasive_slurry:WATERY:8C7458:V2");
+    public static final ExpansionFluid QUENCH_POLYMER = ExpansionFluids.def("quench_polymer:WATERY:7FD0B0");
 
     private GeneratedFluids() {}
 
