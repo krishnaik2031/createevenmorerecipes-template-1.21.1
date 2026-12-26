@@ -34,7 +34,8 @@
               "createevenmorerecipes:dairy_cannery_plant_controller",
               "createevenmorerecipes:petroleum_complex_controller",
               "createevenmorerecipes:grand_alloy_works_controller",
-              "createevenmorerecipes:boiler_shop_controller"
+              "createevenmorerecipes:boiler_shop_controller",
+              "createevenmorerecipes:municipal_waterworks_controller"
             ]
           }
         ]
