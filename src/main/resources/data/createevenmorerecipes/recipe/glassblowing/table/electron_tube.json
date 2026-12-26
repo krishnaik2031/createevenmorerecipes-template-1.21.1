@@ -1,0 +1,25 @@
+{
+  "type": "createevenmorerecipes:glassblowing",
+  "heat_requirement": "heated",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "item": "create:polished_rose_quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:electron_tube",
+      "count": 2
+    }
+  ]
+}

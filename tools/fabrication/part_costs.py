@@ -311,6 +311,9 @@ for mat, base in (("andesite", AA), ("copper", C), ("brass", BI)):
 craft("create:track", 1, {"minecraft:sleeper_slab": 1, IN: 2}, kind="sequenced_assembly",
       note="sleeper + 2 iron (or zinc) nuggets, 1 loop")
 craft("create:belt_connector", 1, {KELP: 6})
+craft("create:propeller", 1, {AA: 1, ISH: 4})
+craft("create:whisk", 1, {AA: 2, ISH: 5})
+craft("create:brass_hand", 1, {AA: 1, BSH: 4})
 # ---- Create: fluid hardware ---------------------------------------------------------------------------------------
 craft(PIPE, 4, {CSH: 2, C: 1})
 craft("create:fluid_tank", 1, {CSH: 2, "minecraft:barrel": 1})

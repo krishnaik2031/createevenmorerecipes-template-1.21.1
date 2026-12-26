@@ -28112,6 +28112,8 @@
   "advancements.createevenmorerecipes.fluid5.district_radiator.description": "Build a District Radiator",
   "advancements.createevenmorerecipes.fluid5.snow_gun.title": "Let It Snow",
   "advancements.createevenmorerecipes.fluid5.snow_gun.description": "Build a Snow Gun",
+  "advancements.createevenmorerecipes.small_parts.moving_parts.title": "Moving Parts",
+  "advancements.createevenmorerecipes.small_parts.moving_parts.description": "Own a Propeller, a Whisk and a Brass Hand",
   "createevenmorerecipes.ponder.steel_bearing.header": "Spinning Contraptions with the Steel Mechanical Bearing",
   "createevenmorerecipes.ponder.steel_bearing.text_1": "Both bearings are fed the same 16 RPM. This is Create's Mechanical Bearing.",
   "createevenmorerecipes.ponder.steel_bearing.text_2": "The Steel Mechanical Bearing turns its contraption twice as fast for the same RPM.",
