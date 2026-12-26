@@ -273,5 +273,16 @@
    "advancements.createevenmorerecipes.fluid5.snow_gun.title",
    "advancements.createevenmorerecipes.fluid5.snow_gun.description"
   ]
+ },
+ "small_parts_moving_parts": {
+  "hash": "639ae18daaf6",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/small_parts/moving_parts.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.small_parts.moving_parts.title",
+   "advancements.createevenmorerecipes.small_parts.moving_parts.description"
+  ]
  }
 }
