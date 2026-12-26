@@ -1,6 +1,6 @@
 {
  "museum_case": {
-  "hash": "35e1140b66b2",
+  "hash": "5577ddad12a9",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_case_front.png",
@@ -25,7 +25,7 @@
   ]
  },
  "museum_plinth": {
-  "hash": "0c0155b0eea8",
+  "hash": "c4b156f1262c",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/museum_plinth_front.png",
@@ -50,7 +50,7 @@
   ]
  },
  "offcut_bin": {
-  "hash": "91730e429900",
+  "hash": "50d88e3d9b76",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/offcut_bin_front.png",
@@ -75,7 +75,7 @@
   ]
  },
  "parts_bin": {
-  "hash": "338e5f34b58f",
+  "hash": "162689be2d4e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/parts_bin_front.png",
@@ -100,7 +100,7 @@
   ]
  },
  "sheet_locker": {
-  "hash": "44b23c82f059",
+  "hash": "c275c32db006",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/storage/sheet_locker_front.png",

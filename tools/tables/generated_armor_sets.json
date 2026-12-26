@@ -1,6 +1,6 @@
 {
  "armour_steel": {
-  "hash": "7c0fdc9b27af",
+  "hash": "93e0233a8262",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/armour_steel_layer_2.png",
@@ -59,7 +59,7 @@
   ]
  },
  "welder": {
-  "hash": "196cefaf46d1",
+  "hash": "77d507e90b48",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/welder_layer_2.png",
@@ -126,7 +126,7 @@
   ]
  },
  "rigger": {
-  "hash": "57e25a016e5b",
+  "hash": "b94cbec8cb95",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/rigger_layer_2.png",
@@ -193,7 +193,7 @@
   ]
  },
  "carbon_composite": {
-  "hash": "ce2cd7edc282",
+  "hash": "e012a7b06571",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_1.png",
    "src/main/resources/assets/createevenmorerecipes/textures/models/armor/carbon_composite_layer_2.png",

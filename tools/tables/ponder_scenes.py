@@ -11,6 +11,7 @@ from ponder_table import SCENES  # noqa: E402
 import ponder_tables  # noqa: E402
 from sensors_table import SENSORS  # noqa: E402
 from scenes_table import SCENES as STEPS  # noqa: E402
+from tables_common import dishes  # noqa: E402
 from towers_table import TOWERS  # noqa: E402
 
 KEYS = {"id", "title", "intro", "stress", "item", "result", "fluid", "fluid_result", "extra", "compressed", "second_fluid", "heat", "cold"}
@@ -22,10 +23,11 @@ def first(specs, fluid):
 
 def of_machine(m):
     name = m.get("name") or " ".join(w.capitalize() for w in m["id"].split("_"))
-    _, ins, outs, *_ = m["recipes"][0]
+    lines = m["recipes"] or dishes(m["type"][0])
+    _, ins, outs, *_ = lines[0]
     fluids = [i for i in ins if isinstance(i, tuple)]
     heat = ".withHeat()" in m["layout"]
-    ultra = heat and any(line[3].get("heat") == "ultra" for line in m["recipes"][:1] if len(line) > 3)
+    ultra = heat and any(line[3].get("heat") == "ultra" for line in lines[:1] if len(line) > 3)
     return {"id": m["id"], "title": "%s with the %s" % (m["type"][1], name), "intro": "The %s: %s It is powered by a shaft from %s."
             % (name, m["info"], "above" if heat else "below"), "stress": m["stress"], "item": first(ins, False), "result": first(outs, False),
             "fluid": first(ins, True), "fluid_result": first(outs, True), "heat": "ultra" if ultra else heat, "cold": ".withCold()" in m["layout"],

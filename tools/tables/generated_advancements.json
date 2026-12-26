@@ -1,6 +1,6 @@
 {
  "steel_variants_cip_washer": {
-  "hash": "18b383660b32",
+  "hash": "c3de35f4ff49",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/cip_washer.json"
   ],
@@ -11,7 +11,7 @@
   ]
  },
  "steel_variants_pickling_bath": {
-  "hash": "206ae63ad3ff",
+  "hash": "ab5aa63e8548",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/pickling_bath.json"
   ],
@@ -22,7 +22,7 @@
   ]
  },
  "steel_variants_billet_heater": {
-  "hash": "4f045f11eb9f",
+  "hash": "b8daf41d01cd",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/billet_heater.json"
   ],
@@ -33,7 +33,7 @@
   ]
  },
  "steel_variants_jaw_crusher": {
-  "hash": "dd78e21f202d",
+  "hash": "81f37ac7b4f4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/jaw_crusher.json"
   ],
@@ -44,7 +44,7 @@
   ]
  },
  "steel_variants_alloy_tools": {
-  "hash": "740ef626d0d4",
+  "hash": "9207cc468200",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/alloy_tools.json"
   ],
@@ -55,7 +55,7 @@
   ]
  },
  "steel_variants_armoured_crate": {
-  "hash": "dbfcef3b116f",
+  "hash": "e3a59ed13351",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/armoured_crate.json"
   ],
@@ -66,7 +66,7 @@
   ]
  },
  "steel_variants_full_armour": {
-  "hash": "bd38a96cc948",
+  "hash": "01f5fd024698",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/steel_variants/full_armour.json"
   ],
@@ -77,7 +77,7 @@
   ]
  },
  "fluid5_braided_coupling": {
-  "hash": "7da3d7d8edd9",
+  "hash": "0ee894dd649f",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/braided_coupling.json"
   ],
@@ -88,7 +88,7 @@
   ]
  },
  "fluid5_reinforced_coupling": {
-  "hash": "b97d9c3af794",
+  "hash": "e77b8dbff58e",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/reinforced_coupling.json"
   ],
@@ -99,7 +99,7 @@
   ]
  },
  "fluid5_water_main": {
-  "hash": "4c455f83088a",
+  "hash": "d09a0d77a5a7",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_main.json"
   ],
@@ -110,7 +110,7 @@
   ]
  },
  "fluid5_dosing_valve": {
-  "hash": "478dfe1c8471",
+  "hash": "8af9270926ec",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/dosing_valve.json"
   ],
@@ -121,7 +121,7 @@
   ]
  },
  "fluid5_gas_holder": {
-  "hash": "9425e3caabbf",
+  "hash": "a3b91421ab4d",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/gas_holder.json"
   ],
@@ -132,7 +132,7 @@
   ]
  },
  "culinary3_spit_and_skewer": {
-  "hash": "e05103ea75df",
+  "hash": "a478ce5a95da",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/spit_and_skewer.json"
   ],
@@ -143,7 +143,7 @@
   ]
  },
  "culinary3_world_tour": {
-  "hash": "4cfc594baa87",
+  "hash": "ded326f1ea1c",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/world_tour.json"
   ],
@@ -154,7 +154,7 @@
   ]
  },
  "fluid5_intensifier_pump": {
-  "hash": "513107bc52e4",
+  "hash": "7a18b809eed8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/intensifier_pump.json"
   ],
@@ -165,7 +165,7 @@
   ]
  },
  "fluid5_hydraulic_jack": {
-  "hash": "61cd4407d940",
+  "hash": "5bc67bf6a053",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/hydraulic_jack.json"
   ],
@@ -176,7 +176,7 @@
   ]
  },
  "fluid5_water_monitor": {
-  "hash": "2c07f1d8569d",
+  "hash": "6678945cf855",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/water_monitor.json"
   ],
@@ -187,7 +187,7 @@
   ]
  },
  "fluid5_pressure_washer": {
-  "hash": "d9e8988c60b4",
+  "hash": "10fe09f45ccc",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/pressure_washer.json"
   ],
@@ -198,7 +198,7 @@
   ]
  },
  "culinary3_full_house": {
-  "hash": "99f9dba46894",
+  "hash": "cfd9b6ffd11a",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/full_house.json"
   ],
@@ -209,7 +209,7 @@
   ]
  },
  "culinary3_grand_feast": {
-  "hash": "40605e41b86b",
+  "hash": "ede83f9c44cc",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/culinary3/grand_feast.json"
   ],
@@ -220,7 +220,7 @@
   ]
  },
  "fluid5_diving": {
-  "hash": "bc640ee23d4d",
+  "hash": "0169bdc1fa81",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/diving.json"
   ],
@@ -231,7 +231,7 @@
   ]
  },
  "fluid5_air_pump": {
-  "hash": "fe931a46736c",
+  "hash": "5ba6ac05e216",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/air_pump.json"
   ],
@@ -242,7 +242,7 @@
   ]
  },
  "fluid5_item_flume": {
-  "hash": "384d2333349e",
+  "hash": "de2542992d79",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/item_flume.json"
   ],
@@ -253,7 +253,7 @@
   ]
  },
  "fluid5_district_radiator": {
-  "hash": "bc6eba88204a",
+  "hash": "a2f72101eff4",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/district_radiator.json"
   ],
@@ -264,7 +264,7 @@
   ]
  },
  "fluid5_snow_gun": {
-  "hash": "7c694691d21a",
+  "hash": "36721783f853",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/fluid5/snow_gun.json"
   ],
@@ -275,7 +275,7 @@
   ]
  },
  "small_parts_moving_parts": {
-  "hash": "639ae18daaf6",
+  "hash": "7dfc7ffe55c8",
   "files": [
    "src/main/resources/data/createevenmorerecipes/advancement/small_parts/moving_parts.json"
   ],

@@ -136,6 +136,20 @@ def said(name, known):
                 title(path.split("/")[-1]))
 
 
+def dishes(kind):
+    """The foods of culinary/foods_table.py cooked by a machine of recipe type `kind`, as machine table recipe lines. A dish is
+    written there once; gen_foods writes its recipe file, the machine only names it (JEI text, Ponder scene)."""
+    sys.path.insert(0, str(g.TOOLS / "culinary"))
+    from foods_table import FOODS  # noqa: PLC0415
+    out = []
+    for name, _, _, recipe, *rest in FOODS:
+        made = rest[0].get("block", name) if rest else name
+        for n, (which, ins, count, *extra) in enumerate(recipe if isinstance(recipe, list) else [recipe]):
+            if which == kind:
+                out.append(("%s_%d" % (name, n), ins, ["%dx %s" % (count, made) if count > 1 else made], extra[0] if extra else {}))
+    return out
+
+
 def check_fluid(uid, spec):
     """Stops on a fluid tag nothing fills: the game does not mind one, the block or item would just never take a fluid. Knows our own
     tags and those in the NeoForge and Create jars (no jars yet: no check). `spec`: "ns:id" or "#ns:tag"."""
@@ -248,7 +262,7 @@ def files_named(pattern):
 
 
 def check_keys(entry, needed, optional):
-    if needed - set(entry) or set(entry) - needed - optional:
+    if needed - set(entry) or set(entry) - needed - optional - {"gate"}:  # "gate": check_gates reads it
         sys.exit("%s: missing %s, unknown %s" % (entry.get("id"), sorted(needed - set(entry)), sorted(set(entry) - needed - optional)))
 
 

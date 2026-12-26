@@ -1,6 +1,6 @@
 {
  "trunk_station": {
-  "hash": "cd2ddbd5e97f",
+  "hash": "aa6baa3b5cc2",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/trunk_station_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/trunk_station_drum.png",
@@ -35,7 +35,7 @@
   ]
  },
  "braided_coupling": {
-  "hash": "c6cc209fa7d3",
+  "hash": "783bda906db6",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/braided_coupling_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/braided_coupling_drum.png",
@@ -70,7 +70,7 @@
   ]
  },
  "reinforced_coupling": {
-  "hash": "1cfe95e841d1",
+  "hash": "395bb444d740",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/reinforced_coupling_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/reinforced_coupling_drum.png",
@@ -105,7 +105,7 @@
   ]
  },
  "quick_coupling": {
-  "hash": "11307e564567",
+  "hash": "cb2d1b024e68",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/quick_coupling_side.png",
    "src/main/resources/assets/createevenmorerecipes/textures/block/links/quick_coupling_drum.png",

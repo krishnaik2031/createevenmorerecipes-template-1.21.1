@@ -25,6 +25,7 @@
 | Drive or transmission between two shafts (ratio, speed governor, clutch) | One entry in `DRIVES` in `tools/tables/drives_table.py`, run `tools/tables/gen_drives.py` |
 | Wall panel or shaft instrument with a dial | One entry in `INSTRUMENTS` in `tools/tables/instruments_table.py`, run `tools/tables/gen_instruments.py` |
 | Trap, jet, fan, sprayer, healing post: works on what is in front of it or round it | One entry in `DEVICES` in `tools/tables/area_devices_table.py`, run `tools/tables/gen_area_devices.py` |
+| One-off device, pump that draws from the world, fluid-to-fluid or two-fluid converter | One entry in `DEVICES` in `tools/tables/devices_table.py` (`does` needs no Java, `code` takes your own block entity), then `python3 tools/tables/gen_devices.py` |
 | Crate, cabinet, museum case, rack or plinth: keeps items and may show them | One entry in `STORAGE` in `tools/tables/storage_table.py`, run `tools/tables/gen_storage.py` |
 | Tank or item store whose equal blocks join into one (up to 3x3, 16 high) | One entry in `TOWERS` in `tools/tables/towers_table.py`, run `tools/tables/gen_towers.py` |
 | Advancement (own, place, effect; also a new tab) | One line in `ADVANCEMENTS` in `tools/tables/advancements_table.py`, run `tools/tables/gen_advancements.py` |

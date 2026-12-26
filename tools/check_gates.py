@@ -31,6 +31,7 @@ The yield cap (10x per crushed ore) and the no-loop ranks are checked where the 
 (tools/ore_yields.py via gen_ore_recipes.py); check_generated.py reruns that.
 """
 
+import importlib
 import json
 import re
 import sys
@@ -102,8 +103,25 @@ def full(ident):
     return ident if ":" in ident else "%s:%s" % (MOD, ident)
 
 
+def table_gates():
+    """{gate: [patterns]} of the table entries with a "gate" key (tools/tables/*_table.py), so they are not listed twice."""
+    out = {}
+    sys.path.insert(0, str(TOOLS / "tables"))
+    for file in sorted((TOOLS / "tables").glob("*_table.py")):
+        module = importlib.import_module(file.stem)
+        for value in vars(module).values():
+            for entry in value if isinstance(value, list) else ():
+                if isinstance(entry, dict) and "gate" in entry:
+                    if entry["gate"] not in ("thermal", "fire", "combustion"):
+                        sys.exit('%s: "gate" is thermal, fire or combustion' % entry.get("id"))
+                    out.setdefault(entry["gate"], []).append("^%s$" % entry["id"])
+    return out
+
+
 def run(ctx):
     gates = json.loads((TOOLS / "gates.json").read_text())
+    for gate, patterns in table_gates().items():
+        gates[gate]["gated_item_patterns"] = gates[gate]["gated_item_patterns"] + patterns
     recipes = ctx.recipes()
     parsed = []
     for path, data in recipes:

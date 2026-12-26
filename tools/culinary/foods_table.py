@@ -9,6 +9,7 @@ A line is (id, food, art, recipe[, options]):
   recipe   (kind, inputs, count[, extra]) or a list of them. kind: a processing type of ours ("baking") or of Create
            ("create:mixing"), or "shapeless". inputs: genlib specs ("flour" is ours, "minecraft:sugar", "#c:eggs") and
            ("fluid id or #tag", mb). extra: {"time": ticks, "heat": "heated"}
+           A machine of machines_table.py is a kind too: write a dish only here (its machine may have "recipes": []).
   options  {"name": "Shown Name", "tip": "Tooltip summary."}  (an ingredient should have a tip saying how it is made)
            Placeable food: {"servings": "cake" | "bar" | "feast", "block": "berry_pie", "block_name": "Berry Pie"}. The line is then
            one serving (a slice, a square, a bowl) and the recipe makes the whole block: a cake or bar gives 7 servings (by hand,

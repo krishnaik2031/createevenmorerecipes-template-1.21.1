@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 from area_devices_table import DEVICES as AREA_DEVICES  # noqa: E402
 from attachments_table import ATTACHMENTS  # noqa: E402
+from devices_table import DEVICES as KIT_DEVICES  # noqa: E402
 from drives_table import DRIVES  # noqa: E402
 from farm_table import FARMS  # noqa: E402
 from instruments_table import INSTRUMENTS  # noqa: E402
@@ -294,10 +295,36 @@ def storage(e):
     return scene(uid, "Storing with the " + name, {at: (uid, {"facing": "north"})}, steps)
 
 
+def device(e):
+    """A device of devices_table.py on its shaft, with a tank that feeds it and one it fills."""
+    uid, name, at = e["id"], name_of(e), (2, 1, 2)
+    does, turning = e.get("does"), "does" in e or "stress" in e
+    build = {at: (uid, {"facing": "west"})}
+    steps = [("show", at), ("wait", 10), ("text", at, e["info"])]
+    if turning:
+        build[(3, 1, 2)] = (MOTOR, {"facing": "west"})
+        steps += [("show", (3, 1, 2), "west"), ("spin", (at, (3, 1, 2)), 64), ("text", (3, 1, 2), "A shaft drives it.")]
+    if does and "in" in does:
+        build.update({(2, 1, 3): pipes("north", "south"), (2, 1, 4): "create:fluid_tank"})
+        steps += [("show", ((2, 1, 3), (2, 1, 4)), "north"), ("tank", (2, 1, 4), (fluid_of(does["in"][0][0]), 4000)),
+                  ("text", (2, 1, 4), "Pipe its fluids in from any side.", "input")]
+    if does:
+        build[(2, 1, 1)] = "create:fluid_tank"
+        steps += [("show", (2, 1, 1), "south"),
+                  ("text", (2, 1, 1), "It fills a tank beside it by itself." if "in" in does else
+                   "It draws the source block below and fills a tank beside it.", "output")]
+    uids = [uid]
+    if e.get("tiers"):
+        uids.append("compressed_" + uid)
+        steps += [("swap", at, "compressed_" + uid, {"facing": "west"}), ("text", at, "The Compressed %s works faster." % name)]
+    return scene(uid, "Using the " + name, build, steps, uids)
+
+
 TABLES = ((TROLLEYS, trolley), (ATTACHMENTS, attachment), (NETWORKS, network), (INSTRUMENTS, instrument), (FARMS, farm), (DRIVES, drive))
 # These only where scenes_table.py has nothing for the block yet; racks have their own scene (indlog)
 UNSHOWN = ((PIPE_DEVICES, pipe_device), (LINKS, link), (AREA_DEVICES, area_device),
-           ([e for e in STORAGE if e["shape"] != "rack"], storage))
+           ([e for e in STORAGE if e["shape"] != "rack"], storage),
+           ([e for e in KIT_DEVICES if "does" in e or "code" in e], device))
 
 
 def scenes(shown=()):
