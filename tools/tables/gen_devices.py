@@ -51,6 +51,8 @@ def check(e):
                 check_fluid(uid, fluid_id(does["lift"][2]))
         if does.get("heat") not in (None, "heated", "superheated") or does.get("cold") not in (None, "chilled", "frozen", "cryogenic", "absolute"):
             sys.exit("%s: heat is heated or superheated; cold chilled frozen cryogenic absolute" % uid)
+    if e.get("states") and (does or "code" in e):
+        sys.exit('%s: "states" is for your own block, which has that property' % uid)
     if e.get("tiers") and (e.get("metal") not in g.METALS or not (does or "code" in e)):
         sys.exit('%s: "tiers" needs "metal" (%s) and "does" or "code"' % (uid, " ".join(g.METALS)))
     shape = e.get("shape")

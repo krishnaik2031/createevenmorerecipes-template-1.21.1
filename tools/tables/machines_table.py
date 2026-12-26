@@ -14,7 +14,8 @@ An entry is a dict:
                     Supercompressed upgrade metal is art.SUPER_LINE)
   craft             (top, centre) of the plain recipe CTC/PMP/CKC (C plate, P centre, M mechanism, K shaft), or
                     (pattern, key) for your own. Keep the gates: guide/rules.md
-  recipes           [(name, inputs, results[, {"time": ticks, "heat": "heated" | "superheated" | "ultra", "cold": "frozen"}])]   specs: tables_common.py; 100 ticks
+  recipes           [] is fine when its dishes are foods of culinary/foods_table.py (recipe kind = the type): write them there only.
+                    [(name, inputs, results[, {"time": ticks, "heat": "heated" | "superheated" | "ultra", "cold": "frozen"}])]   specs: tables_common.py; 100 ticks
                     by default
   info              what it does, in a sentence. Stress and a recipe list are added to the JEI text by the generator
 Optional:
