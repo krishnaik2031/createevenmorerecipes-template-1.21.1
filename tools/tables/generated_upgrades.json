@@ -124,5 +124,77 @@
    "item.createevenmorerecipes.silal_bearing_kit.tooltip.behaviour2",
    "createevenmorerecipes.info.item.silal_bearing_kit"
   ]
+ },
+ "precision_bearing_kit": {
+  "hash": "bb687b4840ea",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/precision_bearing_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/precision_bearing_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/precision_bearing_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.precision_bearing_kit",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.summary",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.condition1",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.condition2",
+   "item.createevenmorerecipes.precision_bearing_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.precision_bearing_kit"
+  ]
+ },
+ "balanced_flywheel_kit": {
+  "hash": "f1301215486a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/balanced_flywheel_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/balanced_flywheel_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/balanced_flywheel_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.balanced_flywheel_kit",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.summary",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.condition1",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.condition2",
+   "item.createevenmorerecipes.balanced_flywheel_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.balanced_flywheel_kit"
+  ]
+ },
+ "balanced_spindle_kit": {
+  "hash": "a60de468396b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/balanced_spindle_kit.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/balanced_spindle_kit.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/balanced_spindle_kit.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.balanced_spindle_kit",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.summary",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.condition1",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.behaviour1",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.condition2",
+   "item.createevenmorerecipes.balanced_spindle_kit.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.balanced_spindle_kit"
+  ]
+ },
+ "calibrated_gearset": {
+  "hash": "879dc48debc5",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/upgrades/calibrated_gearset.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/calibrated_gearset.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/upgrades/calibrated_gearset.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.calibrated_gearset",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.summary",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.condition1",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.behaviour1",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.condition2",
+   "item.createevenmorerecipes.calibrated_gearset.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.calibrated_gearset"
+  ]
  }
 }

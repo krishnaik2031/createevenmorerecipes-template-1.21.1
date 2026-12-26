@@ -1,8 +1,8 @@
 # Industry V: scrapyard, sheet shop (and later boiler shop, balancing, composites)
 
-Plan: `guide/plans/industry-v-plan.md` (4 chats; chats 1-2 built).
+Plan: `guide/plans/industry-v-plan.md` (4 chats; chats 1-3 built).
 
-**TL;DR:** chat 1 is all table entries; chat 2 adds custom Java only for the line shaft, drop pulleys and beacons.
+**TL;DR:** chat 1 is all table entries; chat 2 adds custom Java only for the line shaft, drop pulleys and beacons; chat 3 only for the turbine rotors.
 
 ## Chat 1: scrapyard and sheet shop
 
@@ -39,3 +39,18 @@ Mostly table entries. Hand-written: `industry5/` (Line Shaft, Drop Pulley, Warni
 | Warning Beacons | `industry5/WarningBeaconBlock` | amber and red; flash on scheduled ticks while powered |
 
 Ponder: the press from the table, the pulleys in `scenes_table.py` (`line_shaft_drop`).
+
+## Chat 3: balancing and precision
+
+| Feature | Where | Notes |
+|---|---|---|
+| Balancing Machine, Wheel Press, Surface Grinder, Calibration Bench | `machines_table.py` (Steel) | `balancing` (min 64 RPM), `wheel_pressing` (heated), `surface_grinding` (water; wheel comes back 90%), `calibrating` (gauge block comes back 95%) |
+| Rotors (Steel +25% / 2 h, Titanium +40% / 4 h, Carbon Steel +60% / 6 h) | `industry5/RotorItem`, `Rotors`; unbalanced ones in `items_table.py` | durability = seconds of running |
+| Turbine hook | `industry5/RotorHost` + `RotorSlot` | Gas, Steam, Compound, Hydro, Binary-Cycle, Boil-Off (every tier). `TankGeneratorBlockEntity.takesRotor()` is false for Redox and Salinity |
+| Vibration Monitor | `sensors_table.py`, reading `VIBRATION` | 0 no rotor, 1-14 wear, 15 worn out |
+| Balanced kits | `upgrades_table.py` | precision bearing (stress 0.45), balanced flywheel, balanced spindle (speed 2), calibrated gearset (speed 2.6) |
+
+- **Wear loop:** a worn out rotor becomes the unbalanced rotor of its metal, still in the turbine and giving nothing; rebalancing costs only Balance Weights. No metal gain: rotors never turn back into plates.
+- Click a balanced rotor on a turbine to fit (the old one is returned), sneak with an empty hand to remove; it drops when the turbine breaks. `SteamTurbineBlock` is not a `KineticBlock`, so it calls `IBE.onRemove` itself.
+- A turbine saves its rotor under `Rotor`; goggles show the life left.
+- Ponder: machines from the table, `fitting_a_rotor` in `scenes_table.py` (the monitor has `"ponder": False`).

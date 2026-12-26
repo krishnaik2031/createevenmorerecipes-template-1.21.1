@@ -24,6 +24,10 @@ public final class GeneratedUpgrades {
         upgrade("armour_flywheel_kit", MachineUpgradeItem.Kind.FLYWHEEL, 1f, 1.05f, 0, false, 1f, 0f, 1f);
         upgrade("white_iron_gear_kit", MachineUpgradeItem.Kind.GEARSET, 1.3f, 1.2f, 0, false, 1f, 0f, 1f);
         upgrade("silal_bearing_kit", MachineUpgradeItem.Kind.BEARING, 1f, 0.8f, 0, false, 1f, 0f, 1f);
+        upgrade("precision_bearing_kit", MachineUpgradeItem.Kind.BEARING, 1f, 0.45f, 0, false, 1f, 0f, 1f);
+        upgrade("balanced_flywheel_kit", MachineUpgradeItem.Kind.FLYWHEEL, 1f, 0.9f, 0, false, 1f, 0f, 1f);
+        upgrade("balanced_spindle_kit", MachineUpgradeItem.Kind.MOTOR, 2.0f, 1.0f, 0, false, 1f, 0f, 1f);
+        upgrade("calibrated_gearset", MachineUpgradeItem.Kind.GEARSET, 2.6f, 0.95f, 0, false, 1f, 0f, 1f);
         // </table>
     }
 
