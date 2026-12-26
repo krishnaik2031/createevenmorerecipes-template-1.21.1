@@ -106,7 +106,33 @@ g.save_texture("block/industry5/box_beam", rivets((104, 110, 122), 4, [(x, y) fo
 
 # ---- Lang, advancement -----------------------------------------------------------------------------------------------
 
+# ---- Rotors (chat 3; the items are Java, industry5/Rotors) ---------------------------------------------------------------
+
+ROTORS = [("steel_rotor", "Steel Rotor", (132, 138, 148), 25, 2), ("titanium_rotor", "Titanium Rotor", (188, 190, 200), 40, 4),
+          ("carbon_steel_rotor", "Carbon Steel Rotor", (86, 90, 100), 60, 6)]
+for item, name, colour, bonus, hours in ROTORS:
+    g.save_texture("item/%s" % item, g.item_shape("gear", colour, (90, 190, 120)))
+    g.flat_item(item)
+
 lang = {}
+for item, name, colour, bonus, hours in ROTORS:
+    lang["item.%s.%s" % (g.MOD, item)] = name
+    lang.update(g.tooltip("item.%s.%s" % (g.MOD, item), "A _balanced_ turbine rotor.",
+                          ("Right-click a turbine", "Carries _%d%%%% more stress_ for about _%d hours_ of running." % (bonus, hours))))
+    lang.update(g.info(item, "Click it on any turbine for %d%%%% more stress capacity. It wears out after about %d hours of running and "
+                       "comes back as an unbalanced rotor, which the Balancing Machine trues up again. Sneak with an empty hand to take it out."
+                       % (bonus, hours)))
+lang["%s.rotor.fitted" % g.MOD] = "%s: %s%% life left"
+lang["%s.rotor.worn" % g.MOD] = "Rotor worn out: balance it again"
+lang["%s.rotor.installed" % g.MOD] = "Fitted: %s"
+entries = g.advancement("industry5/fit_rotor", "steel_rotor", "industry5/balancing_machine", "Well Balanced",
+                        "Fit a balanced rotor to a turbine")
+g.write_json(g.DATA / "advancement/industry5/fit_rotor.json", {
+    "display": {"icon": {"id": "%s:steel_rotor" % g.MOD}, "title": {"translate": "advancements.%s.industry5.fit_rotor.title" % g.MOD},
+                "description": {"translate": "advancements.%s.industry5.fit_rotor.description" % g.MOD}, "frame": "task",
+                "show_toast": True, "announce_to_chat": True, "hidden": False},
+    "parent": "%s:industry5/balancing_machine" % g.MOD, "criteria": {"done": {"trigger": "minecraft:impossible"}}})
+lang.update(entries)
 lang["block.%s.line_shaft" % g.MOD] = "Line Shaft"
 lang["block.%s.drop_pulley" % g.MOD] = "Drop Pulley"
 lang.update(g.tooltip("block.%s.line_shaft" % g.MOD, "A _shaft_ in a _hanger bearing_, for running power overhead.",

@@ -1719,6 +1719,226 @@
    "createevenmorerecipes.info.supercompressed.supercompressed_riveting_press"
   ]
  },
+ "balancing_machine": {
+  "hash": "571c19488c6f",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/balancing_machine_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/balancing_machine_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/balancing_machine/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/balancing_machine.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/balancing_machine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/balancing_machine.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_balancing_machine_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_balancing_machine_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_balancing_machine/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_balancing_machine.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_balancing_machine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_balancing_machine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/balancing_machine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_balancing_machine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/balancing/machines/steel_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/balancing/machines/titanium_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/balancing/machines/carbon_steel_rotor.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/balancing_machine.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_balancing_machine/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_balancing_machine.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_balancing_machine.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_balancing_machine.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_balancing_machine.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_balancing_machine_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_balancing_machine_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:balancing_machine"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_balancing_machine"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_balancing_machine"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.balancing_machine",
+   "block.createevenmorerecipes.compressed_balancing_machine",
+   "createevenmorerecipes.recipe.balancing",
+   "createevenmorerecipes.info.machine.balancing_machine",
+   "advancements.createevenmorerecipes.industry5.balancing_machine.title",
+   "advancements.createevenmorerecipes.industry5.balancing_machine.description",
+   "block.createevenmorerecipes.supercompressed_balancing_machine",
+   "block.createevenmorerecipes.supercompressed_balancing_machine.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_balancing_machine"
+  ]
+ },
+ "wheel_press": {
+  "hash": "1eeba05a104b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wheel_press_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/wheel_press_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/wheel_press/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/wheel_press.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/wheel_press.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/wheel_press.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_wheel_press_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_wheel_press_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_wheel_press/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_wheel_press.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_wheel_press.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_wheel_press.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/wheel_press.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_wheel_press.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/wheel_pressing/machines/quartz_wheel.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/wheel_pressing/machines/emerald_wheel.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/wheel_pressing/machines/diamond_wheel.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/wheel_press.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_wheel_press/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_wheel_press.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_wheel_press.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_wheel_press.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_wheel_press.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_wheel_press_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_wheel_press_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:wheel_press"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_wheel_press"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_wheel_press"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.wheel_press",
+   "block.createevenmorerecipes.compressed_wheel_press",
+   "createevenmorerecipes.recipe.wheel_pressing",
+   "createevenmorerecipes.info.machine.wheel_press",
+   "advancements.createevenmorerecipes.industry5.wheel_press.title",
+   "advancements.createevenmorerecipes.industry5.wheel_press.description",
+   "block.createevenmorerecipes.supercompressed_wheel_press",
+   "block.createevenmorerecipes.supercompressed_wheel_press.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_wheel_press"
+  ]
+ },
+ "surface_grinder": {
+  "hash": "de7af368d5d9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/surface_grinder_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/surface_grinder_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/surface_grinder/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/surface_grinder.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/surface_grinder.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/surface_grinder.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_surface_grinder_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_surface_grinder_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_surface_grinder/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_surface_grinder.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_surface_grinder.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_surface_grinder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/surface_grinder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_surface_grinder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/surface_grinding/machines/steel_plate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/surface_grinding/machines/titanium_plate.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/surface_grinding/machines/carbon_steel_plate.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/surface_grinder.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_surface_grinder/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_surface_grinder.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_surface_grinder.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_surface_grinder.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_surface_grinder.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_surface_grinder_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_surface_grinder_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:surface_grinder"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_surface_grinder"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_surface_grinder"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.surface_grinder",
+   "block.createevenmorerecipes.compressed_surface_grinder",
+   "createevenmorerecipes.recipe.surface_grinding",
+   "createevenmorerecipes.info.machine.surface_grinder",
+   "advancements.createevenmorerecipes.industry5.surface_grinder.title",
+   "advancements.createevenmorerecipes.industry5.surface_grinder.description",
+   "block.createevenmorerecipes.supercompressed_surface_grinder",
+   "block.createevenmorerecipes.supercompressed_surface_grinder.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_surface_grinder"
+  ]
+ },
+ "calibration_bench": {
+  "hash": "c885c4a75a0a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/calibration_bench_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/calibration_bench_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/calibration_bench/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/calibration_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/calibration_bench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/calibration_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_calibration_bench_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_calibration_bench_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_calibration_bench/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_calibration_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_calibration_bench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_calibration_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/calibration_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_calibration_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/calibrating/machines/gauge_block.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/calibrating/machines/precision_bearing.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/calibrating/machines/vibration_probe.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/calibration_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_calibration_bench/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_calibration_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_calibration_bench.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_calibration_bench.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_calibration_bench.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_calibration_bench_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_calibration_bench_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:calibration_bench"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_calibration_bench"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_calibration_bench"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.calibration_bench",
+   "block.createevenmorerecipes.compressed_calibration_bench",
+   "createevenmorerecipes.recipe.calibrating",
+   "createevenmorerecipes.info.machine.calibration_bench",
+   "advancements.createevenmorerecipes.industry5.calibration_bench.title",
+   "advancements.createevenmorerecipes.industry5.calibration_bench.description",
+   "block.createevenmorerecipes.supercompressed_calibration_bench",
+   "block.createevenmorerecipes.supercompressed_calibration_bench.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_calibration_bench"
+  ]
+ },
  "waterjet_cutter": {
   "hash": "a9a92cff8f58",
   "files": [

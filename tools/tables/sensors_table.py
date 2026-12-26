@@ -44,4 +44,7 @@ SENSORS = [
     {"id": "yield_monitor", "reads": "yield", "gives": "analog", "look": ("bronze", (120, 170, 90)),
      "craft": (["P", "C", "T"], {"P": "#gated/plates/bronze", "C": "minecraft:comparator", "T": "thermal_mechanism"}),
      "info": "Watches what a Sifter finds, for farms that switch off when the gravel runs poor."},
+    {"id": "vibration_monitor", "reads": "vibration", "gives": "analog", "look": ("steel", (200, 90, 60)),
+     "craft": (["P", "C", "T"], {"P": "#createevenmorerecipes:gated/plates/steel", "C": "vibration_probe", "T": "thermal_mechanism"}),
+     "info": "Listens to the rotor of the turbine it is placed against: 1 for a new rotor, 14 nearly worn out, 15 worn out.", "ponder": False},
 ]

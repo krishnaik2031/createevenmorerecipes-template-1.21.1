@@ -58,9 +58,12 @@ public final class Industry5 {
     }
 
     /** Loading the class registers everything above. */
-    public static void init() {}
+    public static void init() {
+        Rotors.init();
+    }
 
     public static void tabItems(List<ItemStack> items) {
         BEACONS.forEach(item -> items.add(item.toStack()));
+        Rotors.tabItems(items);
     }
 }

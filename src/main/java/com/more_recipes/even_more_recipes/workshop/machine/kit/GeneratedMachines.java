@@ -91,6 +91,18 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers RIVETING_PRESS =
         MachineKit.machine("riveting_press", "press_riveting", MachineLayout.items(3, 1), 8, MapColor.METAL);
 
+    public static final MachineKit.Tiers BALANCING_MACHINE =
+        MachineKit.machine("balancing_machine", "balancing", MachineLayout.items(3, 1).withMinRpm(64), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers WHEEL_PRESS =
+        MachineKit.machine("wheel_press", "wheel_pressing", MachineLayout.items(3, 1).withHeat(), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers SURFACE_GRINDER =
+        MachineKit.machine("surface_grinder", "surface_grinding", MachineLayout.items(2, 2).withInputTank(4000), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers CALIBRATION_BENCH =
+        MachineKit.machine("calibration_bench", "calibrating", MachineLayout.items(3, 2), 4, MapColor.METAL);
+
     public static final MachineKit.Tiers WATERJET_CUTTER =
         MachineKit.machine("waterjet_cutter", "waterjet_cutting", MachineLayout.items(1, 4).withInputTank(4000).withSecondTank(2000), 16, MapColor.METAL);
 

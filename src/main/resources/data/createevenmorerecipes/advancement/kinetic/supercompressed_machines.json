@@ -136,6 +136,16 @@
         ]
       }
     },
+    "supercompressed_balancing_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_balancing_machine"
+          }
+        ]
+      }
+    },
     "supercompressed_bbq_smoker": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -242,6 +252,16 @@
         "items": [
           {
             "items": "createevenmorerecipes:supercompressed_butchers_block"
+          }
+        ]
+      }
+    },
+    "supercompressed_calibration_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_calibration_bench"
           }
         ]
       }
@@ -2176,6 +2196,16 @@
         ]
       }
     },
+    "supercompressed_surface_grinder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_surface_grinder"
+          }
+        ]
+      }
+    },
     "supercompressed_sushi_counter": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2346,6 +2376,16 @@
         ]
       }
     },
+    "supercompressed_wheel_press": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "createevenmorerecipes:supercompressed_wheel_press"
+          }
+        ]
+      }
+    },
     "supercompressed_wheelwrights_bench": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -2411,6 +2451,7 @@
       "supercompressed_appraisal_bench",
       "supercompressed_aquifer_well",
       "supercompressed_atmospheric_water_generator",
+      "supercompressed_balancing_machine",
       "supercompressed_bbq_smoker",
       "supercompressed_belt_grinder",
       "supercompressed_binary_cycle_turbine",
@@ -2422,6 +2463,7 @@
       "supercompressed_brick_oven",
       "supercompressed_brick_press",
       "supercompressed_butchers_block",
+      "supercompressed_calibration_bench",
       "supercompressed_candle_dipper",
       "supercompressed_cane_crusher",
       "supercompressed_cane_cutter",
@@ -2615,6 +2657,7 @@
       "supercompressed_stone_carver",
       "supercompressed_stone_dresser",
       "supercompressed_sulfur_recovery_unit",
+      "supercompressed_surface_grinder",
       "supercompressed_sushi_counter",
       "supercompressed_syrup_vat",
       "supercompressed_taffy_puller",
@@ -2632,6 +2675,7 @@
       "supercompressed_water_tower",
       "supercompressed_waterjet_cutter",
       "supercompressed_wax_press",
+      "supercompressed_wheel_press",
       "supercompressed_wheelwrights_bench",
       "supercompressed_wire_drawing_bench",
       "supercompressed_wok_station",
