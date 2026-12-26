@@ -329,6 +329,15 @@ public final class GeneratedDecor {
             new double[] {4, 9, 4, 12, 11, 12},
             new double[] {7, 9, 12, 9, 11, 14},
             new double[] {6, 4, 14, 10, 13, 16});
+        add("carbon_weave_panel", Block::new, Blocks.ANDESITE);
+        add("carbon_weave_panel_slab", SlabBlock::new, Blocks.ANDESITE);
+        add("carbon_weave_panel_stairs", p -> new StairBlock(Blocks.ANDESITE.defaultBlockState(), p), Blocks.ANDESITE);
+        add("carbon_weave_panel_wall", WallBlock::new, Blocks.ANDESITE);
+        shaped("carbon_tube_railing", BoxDecorBlock.Facing::new, Blocks.ANDESITE, 0, false,
+            new double[] {0, 0, 14, 2, 16, 16},
+            new double[] {14, 0, 14, 16, 16, 16},
+            new double[] {2, 14, 14, 14, 16, 16},
+            new double[] {2, 7, 14.5, 14, 8.5, 15.5});
     }
 
     private GeneratedDecor() {}

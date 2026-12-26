@@ -854,5 +854,144 @@
    "item.createevenmorerecipes.salmon_fry",
    "item.createevenmorerecipes.salmon_fry.tooltip.summary"
   ]
+ },
+ "precursor_fibre": {
+  "hash": "50dec8e74bf9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/precursor_fibre.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/precursor_fibre.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.precursor_fibre",
+   "item.createevenmorerecipes.precursor_fibre.tooltip.summary"
+  ]
+ },
+ "carbon_tow": {
+  "hash": "93c6550fa36a",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_tow.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_tow.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.carbon_tow",
+   "item.createevenmorerecipes.carbon_tow.tooltip.summary"
+  ]
+ },
+ "carbon_fibre": {
+  "hash": "be5bb481f65c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_fibre.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_fibre.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/pressing/parts/carbon_fibre.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/industry5/carbon_fibre.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.carbon_fibre",
+   "item.createevenmorerecipes.carbon_fibre.tooltip.summary",
+   "advancements.createevenmorerecipes.industry5.carbon_fibre.title",
+   "advancements.createevenmorerecipes.industry5.carbon_fibre.description"
+  ]
+ },
+ "carbon_cloth": {
+  "hash": "3a42fcf89d23",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_cloth.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_cloth.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/carbon_cloth.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.carbon_cloth",
+   "item.createevenmorerecipes.carbon_cloth.tooltip.summary"
+  ]
+ },
+ "carbon_prepreg": {
+  "hash": "bb29abcc8060",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_prepreg.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_prepreg.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/filling/parts/carbon_prepreg.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.carbon_prepreg",
+   "item.createevenmorerecipes.carbon_prepreg.tooltip.summary"
+  ]
+ },
+ "carbon_composite_sheet": {
+  "hash": "aba167db283b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/carbon_composite_sheet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/carbon_composite_sheet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.carbon_composite_sheet",
+   "item.createevenmorerecipes.carbon_composite_sheet.tooltip.summary"
+  ]
+ },
+ "wet_tank_winding": {
+  "hash": "76d124762739",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/wet_tank_winding.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/wet_tank_winding.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.wet_tank_winding",
+   "item.createevenmorerecipes.wet_tank_winding.tooltip.summary"
+  ]
+ },
+ "composite_tank_shell": {
+  "hash": "0356a7db2e9b",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/composite_tank_shell.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_tank_shell.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.composite_tank_shell",
+   "item.createevenmorerecipes.composite_tank_shell.tooltip.summary"
+  ]
+ },
+ "wet_composite_tube": {
+  "hash": "38497a798f92",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/wet_composite_tube.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/wet_composite_tube.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.wet_composite_tube",
+   "item.createevenmorerecipes.wet_composite_tube.tooltip.summary"
+  ]
+ },
+ "composite_tube": {
+  "hash": "fc9d50bd0a78",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/composite_tube.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_tube.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.composite_tube",
+   "item.createevenmorerecipes.composite_tube.tooltip.summary"
+  ]
+ },
+ "composite_end_fitting": {
+  "hash": "6eef2e213d98",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/composite_end_fitting.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/composite_end_fitting.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/composite_end_fitting.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.composite_end_fitting",
+   "item.createevenmorerecipes.composite_end_fitting.tooltip.summary"
+  ]
  }
 }

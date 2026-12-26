@@ -130,6 +130,18 @@ public final class GeneratedMachines {
     public static final MachineKit.Tiers ICE_MAKER =
         MachineKit.machine("ice_maker", "ice_making", MachineLayout.items(1, 1).withInputTank(4000).withCold(), 8, MapColor.METAL);
 
+    public static final MachineKit.Tiers WET_SPINNER =
+        MachineKit.machine("wet_spinner", "wet_spinning", MachineLayout.items(1, 2).withInputTank(4000), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers CARBONISING_OVEN =
+        MachineKit.machine("carbonising_oven", "carbonising", MachineLayout.items(2, 3).withInputTank(4000).withHeat(), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers FILAMENT_WINDER =
+        MachineKit.machine("filament_winder", "filament_winding", MachineLayout.items(2, 2).withInputTank(4000).withMinRpm(32), 8, MapColor.METAL);
+
+    public static final MachineKit.Tiers CURING_OVEN =
+        MachineKit.machine("curing_oven", "curing", MachineLayout.items(2, 2).withHeat(), 4, MapColor.METAL);
+
     public static final RowKit.Rows ALLIGATOR_SHEAR_ROWS = RowKit.rows(ALLIGATOR_SHEAR, MapColor.METAL);
 
     public static final RowKit.Rows PRESS_BRAKE_ROWS = RowKit.rows(PRESS_BRAKE, MapColor.METAL);

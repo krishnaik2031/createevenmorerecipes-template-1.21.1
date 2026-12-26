@@ -156,6 +156,14 @@ public final class GeneratedMachineScenes {
         "compressed_co2_extractor",
         "ice_maker",
         "compressed_ice_maker",
+        "wet_spinner",
+        "compressed_wet_spinner",
+        "carbonising_oven",
+        "compressed_carbonising_oven",
+        "filament_winder",
+        "compressed_filament_winder",
+        "curing_oven",
+        "compressed_curing_oven",
         "current_turbine",
         "compressed_current_turbine",
         "tesla_turbine",
@@ -343,6 +351,7 @@ public final class GeneratedMachineScenes {
         "cistern",
         "brine_tank",
         "gas_holder",
+        "composite_tank",
         "overflow_plate",
         "void_plate",
         "low_level_plate",
@@ -495,6 +504,14 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("co2_extractor", GeneratedMachineScenes::co2Extractor, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("ice_maker"), id("compressed_ice_maker"))
             .addStoryBoard("ice_maker", GeneratedMachineScenes::iceMaker, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("wet_spinner"), id("compressed_wet_spinner"))
+            .addStoryBoard("wet_spinner", GeneratedMachineScenes::wetSpinner, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("carbonising_oven"), id("compressed_carbonising_oven"))
+            .addStoryBoard("carbonising_oven", GeneratedMachineScenes::carbonisingOven, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("filament_winder"), id("compressed_filament_winder"))
+            .addStoryBoard("filament_winder", GeneratedMachineScenes::filamentWinder, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("curing_oven"), id("compressed_curing_oven"))
+            .addStoryBoard("curing_oven", GeneratedMachineScenes::curingOven, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("current_turbine"), id("compressed_current_turbine"))
             .addStoryBoard("current_turbine", GeneratedMachineScenes::currentTurbine, AllCreatePonderTags.KINETIC_SOURCES, tag);
         helper.forComponents(id("tesla_turbine"), id("compressed_tesla_turbine"))
@@ -645,6 +662,8 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("brine_tank", GeneratedMachineScenes::brineTank, tag);
         helper.forComponents(id("gas_holder"))
             .addStoryBoard("gas_holder", GeneratedMachineScenes::gasHolder, tag);
+        helper.forComponents(id("composite_tank"))
+            .addStoryBoard("composite_tank", GeneratedMachineScenes::compositeTank, tag);
         helper.forComponents(id("tracking_checkpoint"))
             .addStoryBoard("tracking_checkpoint", GeneratedMachineScenes::trackingCheckpoint, tag);
         helper.forComponents(id("overflow_plate"))
@@ -5485,6 +5504,318 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void wetSpinner(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("wet_spinner", "Wet Spinning with the Wet Spinner");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(114)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Wet Spinner: Spins Acrylic Monomer around a string core into Precursor Fibre. It is powered by a shaft from below.");
+        scene.idle(124);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:acrylic_monomer", 500));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:acrylic_monomer", 500));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:string", 2));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:string", 2));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:precursor_fibre", 4));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:precursor_fibre", 4));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_wet_spinner").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Wet Spinner works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
+        scene.markAsFinished();
+    }
+
+    public static void carbonisingOven(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("carbonising_oven", "Carbonising with the Carbonising Oven");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(162)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Carbonising Oven: Bakes Precursor Fibre to Carbon Tow without air, so it does not burn. Needs a superheated burner and Nitrogen or Argon. It is powered by a shaft from above.");
+        scene.idle(172);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        BlockPos supplyPos = util.grid().at(1, 2, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 2, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:nitrogen", 250));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 2, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:nitrogen", 250));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 2, 3))
+            .text("Pipe the fluid in from any side but the top.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:precursor_fibre", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:precursor_fibre", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:carbon_tow", 2));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:carbon_tow", 2));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_carbonising_oven").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(91)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Carbonising Oven works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(101);
+        scene.markAsFinished();
+    }
+
+    public static void filamentWinder(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("filament_winder", "Filament Winding with the Filament Winder");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(153)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Filament Winder: Winds Carbon Fibre wet with Epoxy Resin into tank shells and tubes. Cure them in a Curing Oven. Needs 32 RPM. It is powered by a shaft from below.");
+        scene.idle(163);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:epoxy_resin", 500));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:epoxy_resin", 500));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:carbon_fibre", 8));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:carbon_fibre", 8));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:wet_tank_winding", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:wet_tank_winding", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_filament_winder").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(90)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Filament Winder works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(100);
+        scene.markAsFinished();
+    }
+
+    public static void curingOven(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("curing_oven", "Curing with the Curing Oven");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(119)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Curing Oven: Bakes Carbon Prepreg and wet windings hard. Needs a burner underneath. It is powered by a shaft from above.");
+        scene.idle(129);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:carbon_prepreg", 2));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:carbon_prepreg", 2));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("createevenmorerecipes:carbon_composite_sheet", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("createevenmorerecipes:carbon_composite_sheet", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_curing_oven").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(87)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Curing Oven works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(97);
+        scene.markAsFinished();
+    }
+
     public static void currentTurbine(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("current_turbine", "Making power with the Current Turbine");
@@ -8022,6 +8353,38 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
             .text("Equal Gas Holder blocks join into one, up to 3x3 and 6 high.");
         scene.idle(78);
+        scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Every block shows the same contents, and pipes or funnels reach them on any face.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void compositeTank(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("composite_tank", "Building a Composite Tank");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 1, 3, 1, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 2, 1, 3, 2, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 3, 1, 3, 3, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(1, 4, 1, 3, 4, 3), Direction.DOWN);
+        scene.idle(8);
+        scene.idle(10);
+        scene.overlay().showText(71)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(util.grid().at(1, 1, 1)))
+            .text("Equal Composite Tank blocks join into one, up to 3x3 and 8 high.");
+        scene.idle(81);
         scene.overlay().showOutline(PonderPalette.GREEN, new Object(), util.select().fromTo(1, 1, 1, 3, 4, 3), 84);
         scene.overlay().showText(84)
             .attachKeyFrame()

@@ -61,6 +61,7 @@
     "createevenmorerecipes:terracotta_kitchen_tile_wall",
     "createevenmorerecipes:riveted_steel_plate_wall",
     "createevenmorerecipes:pressure_hull_wall",
-    "createevenmorerecipes:checkered_diner_tile_wall"
+    "createevenmorerecipes:checkered_diner_tile_wall",
+    "createevenmorerecipes:carbon_weave_panel_wall"
   ]
 }

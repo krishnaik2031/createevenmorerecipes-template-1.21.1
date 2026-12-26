@@ -14,5 +14,6 @@ public final class GeneratedTowers {
         Towers.fluid(new TowerSpec("cistern", 3, 4, 32000, "#createevenmorerecipes:water_main"), MapColor.METAL);
         Towers.fluid(new TowerSpec("brine_tank", 3, 6, 16000, "#createevenmorerecipes:brines"), MapColor.METAL);
         Towers.fluid(new TowerSpec("gas_holder", 3, 6, 16000, "gas"), MapColor.METAL);
+        Towers.fluid(new TowerSpec("composite_tank", 3, 8, 32000, "any"), MapColor.METAL);
     }
 }
