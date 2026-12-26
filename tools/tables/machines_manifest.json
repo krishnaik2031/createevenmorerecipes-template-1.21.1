@@ -2010,5 +2010,225 @@
    "block.createevenmorerecipes.supercompressed_sous_vide_bath.tooltip.summary",
    "createevenmorerecipes.info.supercompressed.supercompressed_sous_vide_bath"
   ]
+ },
+ "fish_hatchery": {
+  "hash": "35ac705cd498",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/fish_hatchery_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/fish_hatchery_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/fish_hatchery/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/fish_hatchery.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/fish_hatchery.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/fish_hatchery.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_fish_hatchery_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_fish_hatchery_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_fish_hatchery/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_fish_hatchery.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_fish_hatchery.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_fish_hatchery.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/fish_hatchery.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_fish_hatchery.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/fish_hatching/machines/cod.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/fish_hatching/machines/salmon.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/fish_hatchery.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_fish_hatchery/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_fish_hatchery.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_fish_hatchery.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_fish_hatchery.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_fish_hatchery.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_fish_hatchery_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_fish_hatchery_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:fish_hatchery"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_fish_hatchery"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_fish_hatchery"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.fish_hatchery",
+   "block.createevenmorerecipes.compressed_fish_hatchery",
+   "createevenmorerecipes.recipe.fish_hatching",
+   "createevenmorerecipes.info.machine.fish_hatchery",
+   "advancements.createevenmorerecipes.fluid5.fish_hatchery.title",
+   "advancements.createevenmorerecipes.fluid5.fish_hatchery.description",
+   "block.createevenmorerecipes.supercompressed_fish_hatchery",
+   "block.createevenmorerecipes.supercompressed_fish_hatchery.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_fish_hatchery"
+  ]
+ },
+ "raceway": {
+  "hash": "05d621ea7c66",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/raceway_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/raceway_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/raceway/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/raceway.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/raceway.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/raceway.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_raceway_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_raceway_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_raceway/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_raceway.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_raceway.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_raceway.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/raceway.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_raceway.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/fish_raising/machines/cod.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/fish_raising/machines/salmon.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/raceway.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_raceway/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_raceway.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_raceway.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_raceway.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_raceway.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_raceway_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/titanium/machines_compressed_raceway_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:raceway"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_raceway"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_raceway"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.raceway",
+   "block.createevenmorerecipes.compressed_raceway",
+   "createevenmorerecipes.recipe.fish_raising",
+   "createevenmorerecipes.info.machine.raceway",
+   "advancements.createevenmorerecipes.fluid5.raceway.title",
+   "advancements.createevenmorerecipes.fluid5.raceway.description",
+   "block.createevenmorerecipes.supercompressed_raceway",
+   "block.createevenmorerecipes.supercompressed_raceway.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_raceway"
+  ]
+ },
+ "co2_extractor": {
+  "hash": "6d90423eb9d1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/co2_extractor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/co2_extractor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/co2_extractor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/co2_extractor.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/co2_extractor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/co2_extractor.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_co2_extractor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_co2_extractor_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_co2_extractor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_co2_extractor.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_co2_extractor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_co2_extractor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/co2_extractor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_co2_extractor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/supercritical_extraction/machines/seed_oil.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/supercritical_extraction/machines/fish_oil.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/supercritical_extraction/machines/poppy.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/supercritical_extraction/machines/dandelion.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/supercritical_extraction/machines/cornflower.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/co2_extractor.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_co2_extractor/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_co2_extractor.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_co2_extractor.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_co2_extractor.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_co2_extractor.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_co2_extractor_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_co2_extractor_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:co2_extractor"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_co2_extractor"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_co2_extractor"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.co2_extractor",
+   "block.createevenmorerecipes.compressed_co2_extractor",
+   "createevenmorerecipes.recipe.supercritical_extraction",
+   "createevenmorerecipes.info.machine.co2_extractor",
+   "advancements.createevenmorerecipes.fluid5.co2_extractor.title",
+   "advancements.createevenmorerecipes.fluid5.co2_extractor.description",
+   "block.createevenmorerecipes.supercompressed_co2_extractor",
+   "block.createevenmorerecipes.supercompressed_co2_extractor.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_co2_extractor"
+  ]
+ },
+ "ice_maker": {
+  "hash": "27a2321d66d8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ice_maker_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/ice_maker_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/ice_maker/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/ice_maker.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/ice_maker.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/ice_maker.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_ice_maker_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/machines/compressed_ice_maker_drum.png",
+   "src/main/resources/assets/createevenmorerecipes/models/block/compressed_ice_maker/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/compressed_ice_maker.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/compressed_ice_maker.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/compressed_ice_maker.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/ice_maker.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/machines/compressed_ice_maker.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/ice_making/machines/ice.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/ice_making/machines/packed_ice.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/ice_making/machines/blue_ice.json",
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/ice_maker.json",
+   "src/main/resources/assets/createevenmorerecipes/models/block/supercompressed_ice_maker/block.json",
+   "src/main/resources/assets/createevenmorerecipes/models/item/supercompressed_ice_maker.json",
+   "src/main/resources/assets/createevenmorerecipes/blockstates/supercompressed_ice_maker.json",
+   "src/main/resources/data/createevenmorerecipes/loot_table/blocks/supercompressed_ice_maker.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/supercompressed_ice_maker.json",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_ice_maker_side.png",
+   "src/main/resources/assets/createevenmorerecipes/textures/block/supercompressed/blazesteel/machines_compressed_ice_maker_drum.png"
+  ],
+  "tags": [
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:ice_maker"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:compressed_ice_maker"
+   ],
+   [
+    "minecraft:block/mineable/pickaxe",
+    "createevenmorerecipes:supercompressed_ice_maker"
+   ]
+  ],
+  "lang": [
+   "block.createevenmorerecipes.ice_maker",
+   "block.createevenmorerecipes.compressed_ice_maker",
+   "createevenmorerecipes.recipe.ice_making",
+   "createevenmorerecipes.info.machine.ice_maker",
+   "advancements.createevenmorerecipes.fluid5.ice_maker.title",
+   "advancements.createevenmorerecipes.fluid5.ice_maker.description",
+   "block.createevenmorerecipes.supercompressed_ice_maker",
+   "block.createevenmorerecipes.supercompressed_ice_maker.tooltip.summary",
+   "createevenmorerecipes.info.supercompressed.supercompressed_ice_maker"
+  ]
  }
 }

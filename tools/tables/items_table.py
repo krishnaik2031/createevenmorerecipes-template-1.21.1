@@ -108,4 +108,9 @@ ITEMS = [
      {"tip": "The domed cap of a boiler drum, pressed by the _Riveting Press_.", "tags": ["createevenmorerecipes:industry5_items"]}),
     ("boiler_drum", ("drum", (80, 86, 98), (190, 150, 90)), [],
      {"tip": "A shell with both ends riveted on. The _Boiler Shop_ builds Steel Fluid Tanks around it.", "tags": ["createevenmorerecipes:industry5_items"]}),
+    # Fluid Expansion V chat 5: fish farming
+    ("fish_feed", ("pellets", (150, 115, 70)), ("create:mixing", ["minecraft:wheat", "minecraft:bone_meal"], 4),
+     {"tip": "Feeds the fish in a Fish Hatchery and a Raceway."}),
+    ("cod_fry", ("lump", (170, 150, 110)), [], {"tip": "Young cod. Grow them in a Raceway."}),
+    ("salmon_fry", ("lump", (200, 110, 90)), [], {"tip": "Young salmon. Grow them in a Raceway."}),
 ]

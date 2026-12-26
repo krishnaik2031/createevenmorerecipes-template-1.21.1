@@ -52,5 +52,41 @@
    "item.createevenmorerecipes.washer_backpack.tooltip.behaviour2",
    "createevenmorerecipes.info.item.washer_backpack"
   ]
+ },
+ "surface_diving_helmet": {
+  "hash": "a9a860eb84f8",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/surface_diving_helmet.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/surface_diving_helmet.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/surface_diving_helmet.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.surface_diving_helmet",
+   "item.createevenmorerecipes.surface_diving_helmet.tooltip.summary",
+   "item.createevenmorerecipes.surface_diving_helmet.tooltip.condition1",
+   "item.createevenmorerecipes.surface_diving_helmet.tooltip.behaviour1",
+   "item.createevenmorerecipes.surface_diving_helmet.tooltip.condition2",
+   "item.createevenmorerecipes.surface_diving_helmet.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.surface_diving_helmet"
+  ]
+ },
+ "diving_flippers": {
+  "hash": "a98f9dfde41d",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/gear/diving_flippers.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/diving_flippers.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/gear/diving_flippers.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.diving_flippers",
+   "item.createevenmorerecipes.diving_flippers.tooltip.summary",
+   "item.createevenmorerecipes.diving_flippers.tooltip.condition1",
+   "item.createevenmorerecipes.diving_flippers.tooltip.behaviour1",
+   "item.createevenmorerecipes.diving_flippers.tooltip.condition2",
+   "item.createevenmorerecipes.diving_flippers.tooltip.behaviour2",
+   "createevenmorerecipes.info.item.diving_flippers"
+  ]
  }
 }

@@ -56,6 +56,9 @@ public final class GeneratedItems {
         add("boiler_shell", new Item.Properties());
         add("steel_dished_end", new Item.Properties());
         add("boiler_drum", new Item.Properties());
+        add("fish_feed", new Item.Properties());
+        add("cod_fry", new Item.Properties());
+        add("salmon_fry", new Item.Properties());
     }
 
     private GeneratedItems() {}
