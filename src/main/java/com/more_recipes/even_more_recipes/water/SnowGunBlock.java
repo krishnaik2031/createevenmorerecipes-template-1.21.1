@@ -10,6 +10,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 
 /** A device that faces the way the player who placed it looks. */
 public class SnowGunBlock extends DeviceBlock<SnowGunBlockEntity> {
@@ -26,5 +28,15 @@ public class SnowGunBlock extends DeviceBlock<SnowGunBlockEntity> {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(HorizontalFacingBlock.FACING, context.getHorizontalDirection());
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(HorizontalFacingBlock.FACING, rotation.rotate(state.getValue(HorizontalFacingBlock.FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(HorizontalFacingBlock.FACING)));
     }
 }
