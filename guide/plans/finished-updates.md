@@ -77,3 +77,5 @@ Open plans: [[bits-bobs-plan]]. Archived plans (all merged): `archive/{logistics
 **Steel Variants (10 chats, last merged 2026-12-25):** side-grade alloys of Steel and Cast Iron with machines, decor, logistics and armour (`guide/systems/steel-variants.md`, plan in `archive/steel-variants-plan.md`).
 
 **Culinary III (2 chats, finished 2026-12-25):** `guide/systems/culinary.md`: 11 cooking stations (marinating, spit, skewers, sauces, breading, dumplings, rice, braising, broiling, noodles, sous vide), their dishes, 6 feasts, 6 combo platters, diner contracts, the Restaurant Kitchen Grand Multiblock and kitchen decor. Not seen in game. Plan in `archive/`.
+
+**Fluid Expansion V (35 features, 5 chats, 2026-12-25 to 2026-12-26):** `guide/systems/fluid-expansion-5.md`, plan in `archive/`: clean water, hoses and storage, water power, pressure and hydraulics, fish farming, diving, district heating, Municipal Waterworks. Not seen in game.
