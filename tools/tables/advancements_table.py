@@ -51,4 +51,10 @@ ADVANCEMENTS = [
      {"get": ["mixed_grill_platter", "bistro_platter"], "every": True}),
     ("culinary3/grand_feast", "whole_roast", "culinary3/full_house", "Invite Everyone", "Own all six Culinary III feasts",
      {"get": ["whole_roast", "taco_platter", "charcuterie_board", "lasagna_tray", "seafood_tower", "barbecue_spread"], "every": True, "frame": "challenge", "xp": 100}),
+    # Fluid Expansion V chat 5
+    ('fluid5/diving', 'surface_diving_helmet', 'fluid5/membrane_press', 'Deep Breath', 'Make a Surface Diving Helmet'),
+    ('fluid5/air_pump', 'diving_air_pump', 'fluid5/diving', 'On the Line', 'Build a Diving Air Pump'),
+    ('fluid5/item_flume', 'item_flume', 'fluid5/membrane_press', 'Down the Chute', 'Make an Item Flume'),
+    ('fluid5/district_radiator', 'district_radiator', 'fluid5/membrane_press', 'Central Heating', 'Build a District Radiator'),
+    ('fluid5/snow_gun', 'snow_gun', 'fluid5/ice_maker', 'Let It Snow', 'Build a Snow Gun'),
 ]

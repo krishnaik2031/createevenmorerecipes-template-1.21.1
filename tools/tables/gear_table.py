@@ -58,4 +58,11 @@ GEAR = [
     {"id": "washer_backpack", "kind": ("tank", "chest"), "runs": ("fluid", "minecraft:water", 8000, 100),
      "look": ("vest", (50, 90, 150), (200, 210, 220)), "info": "A water tank on your back that keeps a Pressure Washer or other water gear full.",
      "craft": (["PTP", "LML", "PTP"], {"P": "#gated/plates/bronze", "T": "create:fluid_tank", "L": "minecraft:leather", "M": "thermal_mechanism"})},
+    # Fluid Expansion V chat 5: diving
+    {"id": "surface_diving_helmet", "kind": ("wear", "head"), "does": [("effect", "minecraft:night_vision", 15, 1)], "runs": ("uses", 3600),
+     "look": ("mask", (176, 130, 60), (120, 200, 220)), "info": "A lamp helmet for divers. Near a running Diving Air Pump you breathe under water.",
+     "craft": (["PGP", "PMP"], {"P": "#gated/plates/bronze", "G": "minecraft:glass_pane", "M": "thermal_mechanism"})},
+    {"id": "diving_flippers", "kind": ("wear", "feet"), "does": [("effect", "minecraft:dolphins_grace", 15, 1)], "runs": ("uses", 3600),
+     "look": ("boots", (40, 110, 90), (220, 190, 60)), "info": "Swim much faster.",
+     "craft": (["R R", "RMR"], {"R": "rubber", "M": "thermal_mechanism"})},
 ]

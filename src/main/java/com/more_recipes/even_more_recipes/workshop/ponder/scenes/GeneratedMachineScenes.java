@@ -140,6 +140,14 @@ public final class GeneratedMachineScenes {
         "compressed_noodle_bar",
         "sous_vide_bath",
         "compressed_sous_vide_bath",
+        "fish_hatchery",
+        "compressed_fish_hatchery",
+        "raceway",
+        "compressed_raceway",
+        "co2_extractor",
+        "compressed_co2_extractor",
+        "ice_maker",
+        "compressed_ice_maker",
         "current_turbine",
         "compressed_current_turbine",
         "tesla_turbine",
@@ -313,6 +321,11 @@ public final class GeneratedMachineScenes {
         "compressed_intensifier_pump",
         "supercompressed_intensifier_pump",
         "hydraulic_jack",
+        "diving_air_pump",
+        "surface_diving_helmet",
+        "item_flume",
+        "district_radiator",
+        "snow_gun",
         "floating_roof_tank",
         "armoured_vault",
         "cistern",
@@ -454,6 +467,14 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("noodle_bar", GeneratedMachineScenes::noodleBar, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("sous_vide_bath"), id("compressed_sous_vide_bath"))
             .addStoryBoard("sous_vide_bath", GeneratedMachineScenes::sousVideBath, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("fish_hatchery"), id("compressed_fish_hatchery"))
+            .addStoryBoard("fish_hatchery", GeneratedMachineScenes::fishHatchery, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("raceway"), id("compressed_raceway"))
+            .addStoryBoard("raceway", GeneratedMachineScenes::raceway, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("co2_extractor"), id("compressed_co2_extractor"))
+            .addStoryBoard("co2_extractor", GeneratedMachineScenes::co2Extractor, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
+        helper.forComponents(id("ice_maker"), id("compressed_ice_maker"))
+            .addStoryBoard("ice_maker", GeneratedMachineScenes::iceMaker, AllCreatePonderTags.KINETIC_APPLIANCES, tag);
         helper.forComponents(id("current_turbine"), id("compressed_current_turbine"))
             .addStoryBoard("current_turbine", GeneratedMachineScenes::currentTurbine, AllCreatePonderTags.KINETIC_SOURCES, tag);
         helper.forComponents(id("tesla_turbine"), id("compressed_tesla_turbine"))
@@ -584,6 +605,14 @@ public final class GeneratedMachineScenes {
             .addStoryBoard("fluid5_intensifier", GeneratedMachineScenes::fluid5Intensifier, tag);
         helper.forComponents(id("hydraulic_jack"))
             .addStoryBoard("fluid5_jack", GeneratedMachineScenes::fluid5Jack, tag);
+        helper.forComponents(id("diving_air_pump"), id("surface_diving_helmet"))
+            .addStoryBoard("fluid5_air_pump", GeneratedMachineScenes::fluid5AirPump, tag);
+        helper.forComponents(id("item_flume"))
+            .addStoryBoard("fluid5_flume", GeneratedMachineScenes::fluid5Flume, tag);
+        helper.forComponents(id("district_radiator"))
+            .addStoryBoard("fluid5_radiator", GeneratedMachineScenes::fluid5Radiator, tag);
+        helper.forComponents(id("snow_gun"))
+            .addStoryBoard("fluid5_snow_gun", GeneratedMachineScenes::fluid5SnowGun, tag);
         helper.forComponents(id("floating_roof_tank"))
             .addStoryBoard("floating_roof_tank", GeneratedMachineScenes::floatingRoofTank, tag);
         helper.forComponents(id("armoured_vault"))
@@ -4830,6 +4859,337 @@ public final class GeneratedMachineScenes {
         scene.markAsFinished();
     }
 
+    public static void fishHatchery(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fish_hatchery", "Fish Hatching with the Fish Hatchery");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(148)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Fish Hatchery: Spawns fry from a brood fish fed on Fish Feed. The brood fish comes back out. Grow the fry in a Raceway. It is powered by a shaft from below.");
+        scene.idle(158);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 1000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 1000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:cod", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:cod", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("minecraft:cod", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("minecraft:cod", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_fish_hatchery").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(88)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Fish Hatchery works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(98);
+        scene.markAsFinished();
+    }
+
+    public static void raceway(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("raceway", "Fish Raising with the Raceway");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(141)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Raceway: A long channel of running water that raises fry on Fish Feed into full fish, leaving Greywater behind. It is powered by a shaft from below.");
+        scene.idle(151);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 1000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 1000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("createevenmorerecipes:cod_fry", 1));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("createevenmorerecipes:cod_fry", 1));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(83)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, drop them on top, or feed it with belts, funnels and arms.");
+        scene.idle(93);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("minecraft:cod", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("minecraft:cod", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        BlockPos drainPos = util.grid().at(3, 1, 2);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.WEST);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, drainPos, fluid("createevenmorerecipes:greywater", 500));
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(2, 1, 2))
+            .text("The fluid it makes waits in a tank inside: pipe it out.");
+        scene.idle(74);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 4 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_raceway").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(84)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Raceway works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(94);
+        scene.markAsFinished();
+    }
+
+    public static void co2Extractor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("co2_extractor", "Supercritical Extraction with the Supercritical CO2 Extractor");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 2, 2);
+        Selection kinetics = util.select().position(1, 3, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 3, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(173)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Supercritical CO2 Extractor: Washes oils and colours out with supercritical Carbon Dioxide, getting far more than pressing. Most of the gas comes back. It is powered by a shaft from above.");
+        scene.idle(183);
+
+        scene.overlay().showText(82)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST))
+            .text("The Blaze Burner below gives the heat. Without enough of it the machine waits.");
+        scene.idle(92);
+
+        BlockPos supplyPos = util.grid().at(1, 2, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 2, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("createevenmorerecipes:carbon_dioxide", 500));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 2, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("createevenmorerecipes:carbon_dioxide", 500));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 2, 3))
+            .text("Pipe the fluid in from any side but the top.");
+        scene.idle(70);
+
+        scene.overlay().showControls(util.vector().topOf(machinePos), Pointing.DOWN, 40).rightClick().withItem(item("minecraft:wheat_seeds", 4));
+        scene.idle(10);
+        WorkshopSceneKit.input(scene, machinePos, 0, item("minecraft:wheat_seeds", 4));
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Click it with items, or feed it with belts, funnels and arms.");
+        scene.idle(78);
+
+        BlockPos drainPos = util.grid().at(3, 2, 2);
+        scene.world().showSection(util.select().position(2, 2, 2), Direction.WEST);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, drainPos, fluid("createevenmorerecipes:plant_oil", 250));
+        scene.overlay().showText(64)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(2, 2, 2))
+            .text("The fluid it makes waits in a tank inside: pipe it out.");
+        scene.idle(74);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 16 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_co2_extractor").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(100)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Supercritical CO2 Extractor works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(110);
+        scene.markAsFinished();
+    }
+
+    public static void iceMaker(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("ice_maker", "Ice Making with the Ice Maker");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+
+        BlockPos machinePos = util.grid().at(1, 1, 2);
+        Selection kinetics = util.select().position(1, 0, 2).add(util.select().position(machinePos));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(machinePos), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetics, 32);
+        scene.overlay().showText(134)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Ice Maker: Freezes water to Ice and presses it into Packed Ice. Blue Ice needs a Cold Plate beside it. It is powered by a shaft from below.");
+        scene.idle(144);
+
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(78)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(0, 1, 2))
+            .text("A Cold Plate on any side gives the cold. Recipes say how cold it must be.");
+        scene.idle(88);
+
+        BlockPos supplyPos = util.grid().at(1, 1, 4);
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 1, 1, 4), Direction.DOWN);
+        WorkshopSceneKit.tank(scene, supplyPos, fluid("minecraft:water", 1000));
+        scene.idle(5);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.NORTH);
+        scene.idle(10);
+        WorkshopSceneKit.setInputFluid(scene, machinePos, fluid("minecraft:water", 1000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().centerOf(1, 1, 3))
+            .text("Pipe the fluid in from any side but the bottom.");
+        scene.idle(70);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(20);
+
+        WorkshopSceneKit.output(scene, machinePos, 0, item("minecraft:ice", 1));
+        scene.overlay().showControls(util.vector().blockSurface(machinePos, Direction.WEST), Pointing.LEFT, 40).withItem(item("minecraft:ice", 1));
+        scene.idle(10);
+        scene.overlay().showText(80)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().blockSurface(machinePos, Direction.WEST))
+            .text("Take the results with an empty hand, or pull them out with funnels and arms.");
+        scene.idle(90);
+
+        scene.overlay().showText(96)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.FAST)
+            .pointAt(util.vector().topOf(machinePos))
+            .text("Recipe times are counted at 16 RPM: faster shafts work faster. It needs 8 stress units per RPM.");
+        scene.idle(106);
+
+        scene.world().setBlock(machinePos, block("createevenmorerecipes:compressed_ice_maker").defaultBlockState(), true);
+        scene.world().setKineticSpeed(kinetics, 32);
+        WorkshopSceneKit.machineState(scene, machinePos, State.RUNNING);
+        scene.idle(10);
+        scene.overlay().showText(85)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .pointAt(util.vector().topOf(machinePos))
+            .text("The Compressed Ice Maker works twice as fast on bigger batches, for 8x the stress.");
+        scene.idle(95);
+        scene.markAsFinished();
+    }
+
     public static void currentTurbine(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("current_turbine", "Making power with the Current Turbine");
@@ -7038,6 +7398,141 @@ public final class GeneratedMachineScenes {
             .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
             .text("Without the signal it comes down again. Chests and other machines stay put.");
         scene.idle(90);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5AirPump(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_air_pump", "Diving on an air line");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 2), 32);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Turn the Diving Air Pump at 16 RPM or more.");
+        scene.idle(70);
+        scene.overlay().showText(77)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Anyone under water within 32 blocks in a Surface Diving Helmet breathes.");
+        scene.idle(87);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.RED)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Out of reach, the air stops.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5Flume(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_flume", "Floating items down a flume");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(2, 1, 0, 2, 1, 4), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 0)))
+            .text("An Item Flume needs water touching its head.");
+        scene.idle(70);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 0), "reach", "32");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 1), "reach", "31");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "reach", "30");
+        scene.idle(5);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 3), "reach", "29");
+        scene.idle(5);
+        scene.world().createItemEntity(util.vector().centerOf(2, 3, 1), util.vector().of(0, 0, 0), item("minecraft:apple", 1));
+        scene.idle(20);
+        scene.overlay().showText(73)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("While wet it carries dropped items the way it faces, for 32 pieces.");
+        scene.idle(83);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5Radiator(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_radiator", "Heating a district");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(0, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        WorkshopSceneKit.tank(scene, util.grid().at(0, 1, 2), fluid("createevenmorerecipes:steam", 4000));
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pipe in Steam or hot Thermal Oil.");
+        scene.idle(70);
+        WorkshopSceneKit.set(scene, util.grid().at(2, 1, 2), "warm", "true");
+        scene.idle(5);
+        scene.overlay().showText(68)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Snow and ice thaw within 12 blocks, and nobody there freezes.");
+        scene.idle(78);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.OUTPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 2)))
+            .text("Pipe the condensed water or cooled oil back out.");
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    public static void fluid5SnowGun(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fluid5_snow_gun", "Making snow");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(1, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(60)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.INPUT)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 3)))
+            .text("Fill the Snow Gun with water.");
+        scene.idle(70);
+        scene.world().toggleRedstonePower(util.select().position(1, 1, 3));
+        scene.effects().indicateRedstone(util.grid().at(1, 1, 3));
+        scene.idle(5);
+        scene.overlay().showText(70)
+            .attachKeyFrame()
+            .placeNearTarget()
+            .colored(PonderPalette.GREEN)
+            .pointAt(util.vector().centerOf(util.grid().at(2, 1, 3)))
+            .text("With a redstone signal it covers the ground in front with snow.");
+        scene.idle(80);
         scene.markAsFinished();
     }
 

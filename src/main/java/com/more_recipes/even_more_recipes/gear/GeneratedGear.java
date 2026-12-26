@@ -20,5 +20,9 @@ public final class GeneratedGear {
                 .changes("minecraft:weathered_copper", "minecraft:exposed_copper")
                 .changes("minecraft:oxidized_copper", "minecraft:weathered_copper"));
         GearKit.gear("washer_backpack", GearSpec.tank(EquipmentSlot.CHEST).fluid("minecraft:water", 8000, 100));
+        GearKit.gear("surface_diving_helmet", GearSpec.worn(EquipmentSlot.HEAD).uses(3600)
+                .does(GearAction.effect("minecraft:night_vision", 15, 0)));
+        GearKit.gear("diving_flippers", GearSpec.worn(EquipmentSlot.FEET).uses(3600)
+                .does(GearAction.effect("minecraft:dolphins_grace", 15, 0)));
     }
 }

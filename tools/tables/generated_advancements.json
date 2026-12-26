@@ -218,5 +218,60 @@
    "advancements.createevenmorerecipes.culinary3.grand_feast.title",
    "advancements.createevenmorerecipes.culinary3.grand_feast.description"
   ]
+ },
+ "fluid5_diving": {
+  "hash": "bc640ee23d4d",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/diving.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.diving.title",
+   "advancements.createevenmorerecipes.fluid5.diving.description"
+  ]
+ },
+ "fluid5_air_pump": {
+  "hash": "fe931a46736c",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/air_pump.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.air_pump.title",
+   "advancements.createevenmorerecipes.fluid5.air_pump.description"
+  ]
+ },
+ "fluid5_item_flume": {
+  "hash": "384d2333349e",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/item_flume.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.item_flume.title",
+   "advancements.createevenmorerecipes.fluid5.item_flume.description"
+  ]
+ },
+ "fluid5_district_radiator": {
+  "hash": "bc6eba88204a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/district_radiator.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.district_radiator.title",
+   "advancements.createevenmorerecipes.fluid5.district_radiator.description"
+  ]
+ },
+ "fluid5_snow_gun": {
+  "hash": "7c694691d21a",
+  "files": [
+   "src/main/resources/data/createevenmorerecipes/advancement/fluid5/snow_gun.json"
+  ],
+  "tags": [],
+  "lang": [
+   "advancements.createevenmorerecipes.fluid5.snow_gun.title",
+   "advancements.createevenmorerecipes.fluid5.snow_gun.description"
+  ]
  }
 }
