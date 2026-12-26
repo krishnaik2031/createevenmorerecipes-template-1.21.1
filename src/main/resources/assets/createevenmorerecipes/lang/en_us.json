@@ -28241,6 +28241,8 @@
   "block.createevenmorerecipes.vibration_monitor.tooltip.condition2": "Clicked with an empty hand",
   "block.createevenmorerecipes.vibration_monitor.tooltip.behaviour2": "Turns its signal _inside out_.",
   "createevenmorerecipes.info.item.vibration_monitor": "Listens to the rotor of the turbine it is placed against: 1 for a new rotor, 14 nearly worn out, 15 worn out. Reads the wear of the rotor in the turbine it is placed against and gives a signal of the same strength, 0 to 15, on every side but the one it reads. Click it with an empty hand to turn the signal inside out.",
+  "advancements.createevenmorerecipes.small_parts.moving_parts.title": "Moving Parts",
+  "advancements.createevenmorerecipes.small_parts.moving_parts.description": "Own a Propeller, a Whisk and a Brass Hand",
   "item.createevenmorerecipes.precursor_fibre": "Precursor Fibre",
   "item.createevenmorerecipes.precursor_fibre.tooltip.summary": "Spun in a _Wet Spinner_. Baked into _Carbon Tow_.",
   "item.createevenmorerecipes.carbon_tow": "Carbon Tow",

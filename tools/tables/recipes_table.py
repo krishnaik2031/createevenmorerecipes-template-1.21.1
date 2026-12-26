@@ -63,4 +63,36 @@ RECIPES = [
     # Fluid Expansion V: Quench Polymer goes further than the other quench media
     ("quench_tempering", "carbon_steel_ingot_polymer", ["blister_steel_bar", ("quench_polymer", 25)], "carbon_steel_ingot"),
     ("cryo_quenching", "hardened_steel_quench_polymer", ["red_hot_steel_sheet", ("quench_polymer", 50)], "hardened_steel_sheet"),
+    # Small Parts chat 1: (1) wooden shafts and cogwheels (stripped logs PLUS iron nuggets, never wood alone)
+    ("compacting", "shafts_from_logs", ["#c:stripped_logs", "#c:nuggets/iron"], "6x create:shaft"),
+    ("compacting", "cogwheels_from_wood", ["4x create:shaft", "4x #minecraft:planks", "#c:nuggets/iron"], "10x create:cogwheel"),
+    ("compacting", "large_cogwheels_from_wood", ["4x create:shaft", "8x #minecraft:planks", "#c:nuggets/iron"], "8x create:large_cogwheel"),
+    # (2) andesite alloy from other stones and from molten metal
+    {"for": {"s": ["diorite", "granite", "tuff", "cobbled_deepslate", "basalt", "blackstone"], "m": ["iron", "zinc"]}, "recipes": [
+        ("mixing", "andesite_alloy_from_{s}_{m}", ["minecraft:{s}", "#c:nuggets/{m}"], "create:andesite_alloy", {"heat": "heated"})]},
+    {"for": {"m": ["iron", "zinc"]}, "recipes": [
+        ("mixing", "andesite_alloy_from_molten_{m}", ["8x minecraft:andesite", ("molten_{m}", 70)], "8x create:andesite_alloy", {"heat": "heated"})]},
+    # (3) electron tubes in the Glassworks and the Vacuum Sealer
+    ("glassblowing", "electron_tube", ["minecraft:glass", "2x create:polished_rose_quartz", ("molten_iron", 90)], "2x create:electron_tube", {"heat": "heated", "time": 100}),
+    ("vacuum_sealing", "electron_tube", ["minecraft:glass_pane", "create:polished_rose_quartz", "#c:plates/iron", "copper_wire"], "2x create:electron_tube", {"time": 60}),
+    # (4) more rose quartz to feed them
+    ("mixing", "rose_quartz_batch", ["2x #c:gems/quartz", "12x #c:dusts/redstone"], "3x create:rose_quartz", {"heat": "heated"}),
+    ("mixing", "rose_quartz_from_molten", [("molten_quartz", 125), "12x #c:dusts/redstone"], "3x create:rose_quartz", {"heat": "heated"}),
+    ("compacting", "rose_quartz_from_blocks", ["minecraft:quartz_block", "3x minecraft:redstone_block"], "5x create:rose_quartz", {"heat": "heated"}),
+    # (5) belt connectors and super glue
+    ("shaped", "belt_connector_from_rubber", (["RRR", "RRR"], {"R": "rubber"}), "4x create:belt_connector"),
+    ("shaped", "belt_connector_from_leather", (["LLL", "LLL"], {"L": "minecraft:leather"}), "3x create:belt_connector"),
+    ("shaped", "belt_connector_from_hemp_cloth", (["HHH", "HHH"], {"H": "hemp_cloth"}), "3x create:belt_connector"),
+    ("filling", "super_glue_from_hide_glue", ["#c:plates/iron", ("hide_glue", 250)], "create:super_glue"),
+    ("mixing", "super_glue_from_pine_pitch", ["#c:plates/iron", "#c:nuggets/iron", ("pine_pitch", 250)], "create:super_glue", {"heat": "heated"}),
+    # (7) sheets cast from molten metal (the Casting Conveyor's Slag Mold), brass pressed from molten copper and zinc
+    {"for": [{"m": "iron", "sheet": "create:iron_sheet"}, {"m": "copper", "sheet": "create:copper_sheet"},
+             {"m": "gold", "sheet": "create:golden_sheet"}], "recipes": [
+        ("conveyor_casting", "{m}_sheet", ["sheet_mold", ("molten_{m}", 90)], ["{sheet}", "sheet_mold"], {"time": 40})]},
+    ("compacting", "brass_sheets_from_molten", [("molten_copper", 90), ("molten_zinc", 90)], "2x create:brass_sheet", {"heat": "heated"}),
+    # (8) bulk Mechanical Crafting
+    ("mechanical_crafting", "bulk_shafts", (["A", "A", "A", "A", "A", "A", "A", "A"], {"A": "create:andesite_alloy"}), "40x create:shaft"),
+    ("mechanical_crafting", "bulk_cogwheels", (["SPSP", "PSPS", "SPSP", "PSPS"], {"S": "create:shaft", "P": "#minecraft:planks"}), "10x create:cogwheel"),
+    ("mechanical_crafting", "bulk_large_cogwheels", (["CPCP", "PCPC"], {"C": "create:cogwheel", "P": "#minecraft:planks"}), "5x create:large_cogwheel"),
+    ("mechanical_crafting", "bulk_electron_tubes", (["QQQQ", "NNNN", "QQQQ", "NNNN"], {"Q": "create:polished_rose_quartz", "N": "#c:plates/iron"}), "10x create:electron_tube"),
 ]
