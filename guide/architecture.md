@@ -96,4 +96,6 @@ Copy-pasted families were folded into helpers; each machine still keeps **its ow
 
 ## Commands
 
+`command/IdCommand`: `/id` (any player) prints the held item's id, mod, item tags and, for block items, block tags (main hand, else off hand); every entry copies on click.
+
 `command/LocateStructureCommand`: `/cemr locate structure <id|#tag> [n]` (also under `/createevenmorerecipes`), the n-th closest structure, n 1-10, permission level 2 like `/locate`. Own search: every placement region ring by ring (at most 100 rings) until nothing further out can beat the n-th hit, ranked by horizontal distance, so #1 can be closer than what vanilla `/locate` reports (vanilla stops at the first ring with a hit). It blocks the server thread while searching (a mansion at n 10 took 9 s). Registered on `RegisterCommandsEvent`; no game test (the test world generates no structures): check with a dedicated server and RCON.
