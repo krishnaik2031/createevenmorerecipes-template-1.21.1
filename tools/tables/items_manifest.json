@@ -2389,7 +2389,7 @@
   ]
  },
  "binding_quartz": {
-  "hash": "88fa6011f0e1",
+  "hash": "132a74917eea",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/binding_quartz.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/binding_quartz.json",

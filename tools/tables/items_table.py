@@ -339,7 +339,7 @@ ITEMS = [
      {"name": "Neutral Capsule", "tip": "Completely Neutral.", "stack": 64}),
 
     # Binding Quartz
-    ("binding_quartz", "minecraft:item/quartz@#5c0f7d", ("shaped", [" A ", " G ", " A "], {"A": "minecraft:quartz", "G": "create:rose_quartz"}, 6),
+    ("binding_quartz", "minecraft:item/quartz@#eeeeee", ("shaped", [" A ", " G ", " A "], {"A": "minecraft:quartz", "G": "create:rose_quartz"}, 6),
      {"name": "Binding Quartz", "tip": "Used to combine other quartz variants into more types of quartz, such as Blizzard Quartz.", "stack": 64}),
 
     # Blizzard
