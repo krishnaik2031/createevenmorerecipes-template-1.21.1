@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:ender_tube"
+    },
+    "B": {
+      "item": "createevenmorerecipes:omen_focus"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:negative_capsule"
+  }
+}
