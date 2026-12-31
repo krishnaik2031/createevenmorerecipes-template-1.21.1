@@ -337,4 +337,25 @@ ITEMS = [
      {"name": "Positive Capsule", "tip": "Concentrated Positivity.", "stack": 64}),
     ("neutral_capsule", "create:item/electron_tube@#807d7f", ("shaped", [" A ", " G ", " B "], {"A": "negative_capsule", "G": "minecraft:gray_dye", "B": "positive_capsule"}, 1),
      {"name": "Neutral Capsule", "tip": "Completely Neutral.", "stack": 64}),
+
+    ("binding_quartz", "minecraft:item/quartz@#5c0f7d", ("shaped", [" A ", " G ", " A "], {"A": "minecraft:quartz", "G": "create:rose_quartz"}, 6),
+     
+     {"name": "Binding Quartz", "tip": "Used to combine other quartz variants into more types of quartz, such as Blizzard Quartz.", "stack": 64}),
+    ("blizzard_quartz", "minecraft:item/quartz@#b0ffff", ("shaped", [" A ", " G ", " B "], {"A": "createevenmorerecipes:frost_quartz", "G": "binding_quartz", "B": "createevenmorerecipes:storm_quartz"}, 1),
+     {"name": "Blizzard Quartz", "tip": "A quartz founded from the frost and the storm.", "stack": 64}),
+    ("polished_blizzard_quartz", "create:item/polished_rose_quartz@#b0ffff", ("shaped", [" A ", " G ", " B "], {"A": "createevenmorerecipes:polished_frost_quartz", "G": "binding_quartz", "B": "createevenmorerecipes:polished_storm_quartz"}, 1),
+     {"name": "Polished Blizzard Quartz", "tip": "Blizzard quartz, sanded down.", "stack": 64}),
+
+    ("life_quartz", "minecraft:item/quartz@#fa69ca", ("shaped", [" A ", " G ", " B "], {"A": "createevenmorerecipes:verdant_quartz", "G": "binding_quartz", "B": "createevenmorerecipes:frost_quartz"}, 1),
+     {"name": "Life Quartz", "tip": "A quartz founded from verdant and frost quartz, used to make Nature Quartz.", "stack": 64}),
+    ("polished_life_quartz", "create:item/polished_rose_quartz@#fa69ca", ("shaped", [" A ", " G ", " B "], {"A": "createevenmorerecipes:polished_verdant_quartz", "G": "binding_quartz", "B": "createevenmorerecipes:polished_frost_quartz"}, 1),
+     {"name": "Polished Life Quartz", "tip": "Life quartz, sanded down.", "stack": 64}),
+
+    ("nature_quartz", "minecraft:item/quartz@#a0ff99", ("shaped", [" A ", " G ", " B "], {"A": "createevenmorerecipes:verdant_quartz", "G": "binding_quartz", "B": "createevenmorerecipes:life_quartz"}, 1),
+     {"name": "Nature Quartz", "tip": "A quartz founded from verdant and life quartz.", "stack": 64}),
+    ("polished_nature_quartz", "create:item/polished_rose_quartz@#a0ff99", ("shaped", [" A ", " G ", " B "], {"A": "createevenmorerecipes:polished_verdant_quartz", "G": "binding_quartz", "B": "createevenmorerecipes:polished_life_quartz"}, 1),
+     {"name": "Polished Nature Quartz", "tip": "Nature quartz, sanded down.", "stack": 64}),
+
+    ("golden_quartz", "minecraft:item/quartz@#8c8011", ("shaped", [" A ", " G ", " B "], {"A": "minecraft:quartz", "G": "binding_quartz", "B": "minecraft:gold_ingot"}, 1),
+     {"name": "Golden Quartz", "tip": "A quartz founded from quartz and gold.", "stack": 64}),
 ]

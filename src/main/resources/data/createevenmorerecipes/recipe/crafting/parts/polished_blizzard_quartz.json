@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    " G ",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:polished_frost_quartz"
+    },
+    "G": {
+      "item": "createevenmorerecipes:binding_quartz"
+    },
+    "B": {
+      "item": "createevenmorerecipes:polished_storm_quartz"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:polished_blizzard_quartz"
+  }
+}

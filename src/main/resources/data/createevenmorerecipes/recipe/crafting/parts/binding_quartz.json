@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    " G ",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:quartz"
+    },
+    "G": {
+      "item": "create:rose_quartz"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "createevenmorerecipes:binding_quartz"
+  }
+}
