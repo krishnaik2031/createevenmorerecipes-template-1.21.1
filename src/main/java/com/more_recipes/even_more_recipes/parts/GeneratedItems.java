@@ -188,6 +188,7 @@ public final class GeneratedItems {
         add("flight_map_scrap", new Item.Properties().stacksTo(16));
         add("flight_map", new Item.Properties().stacksTo(1));
         add("flagship_plating", new Item.Properties().stacksTo(16));
+        add("negative_capsule", new Item.Properties().stacksTo(64));
     }
 
     private GeneratedItems() {}

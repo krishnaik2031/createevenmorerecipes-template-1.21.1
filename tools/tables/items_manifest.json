@@ -2335,5 +2335,18 @@
    "item.createevenmorerecipes.flagship_plating",
    "item.createevenmorerecipes.flagship_plating.tooltip.summary"
   ]
+ },
+ "negative_capsule": {
+  "hash": "3a7f9bc8d0ae",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/negative_capsule.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/negative_capsule.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/negative_capsule.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.negative_capsule",
+   "item.createevenmorerecipes.negative_capsule.tooltip.summary"
+  ]
  }
 }

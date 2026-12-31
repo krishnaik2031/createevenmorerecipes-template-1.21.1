@@ -32188,6 +32188,8 @@
   "block.createevenmorerecipes.small_light_scoria_brick_wall": "Small Light Scoria Brick Wall",
   "block.createevenmorerecipes.layered_light_scoria": "Layered Light Scoria",
   "block.createevenmorerecipes.light_scoria_pillar": "Light Scoria Pillar",
+  "item.createevenmorerecipes.negative_capsule": "Negative Capsule",
+  "item.createevenmorerecipes.negative_capsule.tooltip.summary": "Concentrated Negativity.",
   "createevenmorerecipes.command.id.empty": "Hold an item first",
   "createevenmorerecipes.command.id.item": "Item: %s",
   "createevenmorerecipes.command.id.mod": "Mod: %s (%s)",
