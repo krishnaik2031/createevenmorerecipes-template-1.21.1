@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "createevenmorerecipes:positive_focus"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:positive_capsule"
+  }
+}

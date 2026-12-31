@@ -329,6 +329,12 @@ ITEMS = [
     # War Ruins V chat 4
     ("flagship_plating", ("plate", (70, 76, 90), (208, 164, 76)), [], {"tip": "Hull plate of the _Leviathan_. Builds the _Skyguard Turret_ and the _Escort Drone_.", "stack": 16}),
     # User's Testing
-    ("negative_capsule", "create:item/electron_tube@#0b544c", ("shaped", [" A ", "ABA", " A "], {"A": "ender_tube", "B": "omen_focus"}, 1),
+    ("negative_capsule", "create:item/electron_tube@#012924", ("shaped", [" A ", "ABA", " A "], {"A": "ender_tube", "B": "omen_focus"}, 1),
      {"name": "Negative Capsule", "tip": "Concentrated Negativity.", "stack": 64}),
+    ("positive_focus", ("ring", (252, 139, 213)), ("shaped", [" A ", "ABA", " A "], {"A": "minecraft:pink_dye", "B": "omen_focus"}, 1),
+     {"name": "Positive Focus", "tip": "Focused Positivity.", "stack": 64}),
+    ("positive_capsule", "create:item/electron_tube@#db60b0", ("shaped", [" A ", "ABA", " A "], {"A": "create:electron_tube", "B": "positive_focus"}, 1),
+     {"name": "Positive Capsule", "tip": "Concentrated Positivity.", "stack": 64}),
+    ("neutral_capsule", "create:item/electron_tube@#807d7f", ("shaped", [" A ", " G ", " B "], {"A": "negative_capsule", "G": "minecraft:gray_dye", "B": "positive_capsule"}, 1),
+     {"name": "Neutral Capsule", "tip": "Completely Neutral.", "stack": 64}),
 ]
