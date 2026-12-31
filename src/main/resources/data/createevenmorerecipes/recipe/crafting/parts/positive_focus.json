@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:pink_dye"
+    },
+    "B": {
+      "item": "createevenmorerecipes:omen_focus"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:positive_focus"
+  }
+}

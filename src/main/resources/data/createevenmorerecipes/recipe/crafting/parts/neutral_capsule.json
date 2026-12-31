@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    " G ",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:negative_capsule"
+    },
+    "G": {
+      "item": "minecraft:gray_dye"
+    },
+    "B": {
+      "item": "createevenmorerecipes:positive_capsule"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:neutral_capsule"
+  }
+}

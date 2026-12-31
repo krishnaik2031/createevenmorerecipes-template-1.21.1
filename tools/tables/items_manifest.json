@@ -2337,7 +2337,7 @@
   ]
  },
  "negative_capsule": {
-  "hash": "ee1b3e69cb2e",
+  "hash": "d7e83b53afaa",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/negative_capsule.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/negative_capsule.json",
@@ -2347,6 +2347,45 @@
   "lang": [
    "item.createevenmorerecipes.negative_capsule",
    "item.createevenmorerecipes.negative_capsule.tooltip.summary"
+  ]
+ },
+ "positive_focus": {
+  "hash": "f68acc3e1b91",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/positive_focus.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/positive_focus.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/positive_focus.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.positive_focus",
+   "item.createevenmorerecipes.positive_focus.tooltip.summary"
+  ]
+ },
+ "positive_capsule": {
+  "hash": "098758f16eaa",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/positive_capsule.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/positive_capsule.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/positive_capsule.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.positive_capsule",
+   "item.createevenmorerecipes.positive_capsule.tooltip.summary"
+  ]
+ },
+ "neutral_capsule": {
+  "hash": "2f4fa4140d5c",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/neutral_capsule.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/neutral_capsule.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/neutral_capsule.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.neutral_capsule",
+   "item.createevenmorerecipes.neutral_capsule.tooltip.summary"
   ]
  }
 }
