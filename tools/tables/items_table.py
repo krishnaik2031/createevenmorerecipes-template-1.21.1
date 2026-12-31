@@ -329,6 +329,6 @@ ITEMS = [
     # War Ruins V chat 4
     ("flagship_plating", ("plate", (70, 76, 90), (208, 164, 76)), [], {"tip": "Hull plate of the _Leviathan_. Builds the _Skyguard Turret_ and the _Escort Drone_.", "stack": 16}),
     # User's Testing
-    ("negative_capsule", ("tube", (11, 84, 76)), ("shaped", [" A ", "ABA", " A "], {"A": "ender_tube", "B": "omen_focus"}, 1),
+    ("negative_capsule", "create:item/electron_tube@#0b544c", ("shaped", [" A ", "ABA", " A "], {"A": "ender_tube", "B": "omen_focus"}, 1),
      {"name": "Negative Capsule", "tip": "Concentrated Negativity.", "stack": 64}),
 ]

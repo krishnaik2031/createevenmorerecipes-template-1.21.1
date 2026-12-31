@@ -2337,7 +2337,7 @@
   ]
  },
  "negative_capsule": {
-  "hash": "3a7f9bc8d0ae",
+  "hash": "ee1b3e69cb2e",
   "files": [
    "src/main/resources/assets/createevenmorerecipes/textures/item/parts/negative_capsule.png",
    "src/main/resources/assets/createevenmorerecipes/models/item/negative_capsule.json",
