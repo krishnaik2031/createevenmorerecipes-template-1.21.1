@@ -192,6 +192,24 @@ public final class GeneratedItems {
         add("positive_focus", new Item.Properties().stacksTo(64));
         add("positive_capsule", new Item.Properties().stacksTo(64));
         add("neutral_capsule", new Item.Properties().stacksTo(64));
+        add("binding_quartz", new Item.Properties().stacksTo(64));
+        add("blizzard_quartz", new Item.Properties().stacksTo(64));
+        add("polished_blizzard_quartz", new Item.Properties().stacksTo(64));
+        add("life_quartz", new Item.Properties().stacksTo(64));
+        add("polished_life_quartz", new Item.Properties().stacksTo(64));
+        add("nature_quartz", new Item.Properties().stacksTo(64));
+        add("polished_nature_quartz", new Item.Properties().stacksTo(64));
+        add("golden_quartz", new Item.Properties().stacksTo(64));
+        add("void_quartz", new Item.Properties().stacksTo(64));
+        add("polished_void_quartz", new Item.Properties().stacksTo(64));
+        add("quantum_quartz", new Item.Properties().stacksTo(64));
+        add("polished_quantum_quartz", new Item.Properties().stacksTo(64));
+        add("arctic_quartz", new Item.Properties().stacksTo(64));
+        add("polished_arctic_quartz", new Item.Properties().stacksTo(64));
+        add("polar_quartz", new Item.Properties().stacksTo(64));
+        add("polished_polar_quartz", new Item.Properties().stacksTo(64));
+        add("absolute_zero_quartz", new Item.Properties().stacksTo(64));
+        add("polished_absolute_zero_quartz", new Item.Properties().stacksTo(64));
     }
 
     private GeneratedItems() {}

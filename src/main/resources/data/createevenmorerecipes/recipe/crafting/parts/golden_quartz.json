@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    " G ",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:quartz"
+    },
+    "G": {
+      "item": "createevenmorerecipes:binding_quartz"
+    },
+    "B": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:golden_quartz"
+  }
+}
