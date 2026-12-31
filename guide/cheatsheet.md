@@ -94,6 +94,84 @@ Open a new pull request with `my-decor-2` in the link, and close the old one. Fo
 
 Done with a branch: `git switch main`, then `git branch -D my-decor`.
 
+## Items and recipes
+
+### A new item (with its recipe)
+
+In `tools/tables/items_table.py`, above the last `]`:
+
+```python
+    ("scorch_chip", ("lump", (40, 38, 44)), ("shapeless", ["create:scorchia", "minecraft:flint"], 4),
+     {"name": "Scorch Chip", "tip": "A shard of burnt stone."}),
+```
+
+- `"scorch_chip"`: the id. Lowercase with underscores, not already used.
+- `("lump", (40, 38, 44))`: the icon's shape and colour. A second colour, `("gear", (70, 60, 100), (184, 160, 96))`, is the accent for details.
+- `("shapeless", [ingredients], 4)`: the recipe and how many come out. `[]` means no recipe.
+- `{...}`: optional. `name`, `tip` (tooltip), `"stack": 16`.
+
+A shaped recipe in this table has no name, and ends with just the number:
+
+```python
+("shaped", [" A ", "ABA", " A "], {"A": "scorch_chip", "B": "#c:ingots/iron"}, 1)
+```
+
+Then run `python3 tools/tables/gen_items.py`.
+
+### A separate recipe
+
+In `tools/tables/recipes_table.py`, above the last `]`. Here each recipe has a type, a unique name, ingredients and a result:
+
+```python
+    ("shapeless", "scorch_chip_gravel", ["4x scorch_chip"], "minecraft:gravel"),
+    ("shaped", "scorch_chip_block", ([" A ", "ABA", " A "], {"A": "scorch_chip", "B": "#c:ingots/iron"}), "2x minecraft:gravel"),
+```
+
+Then run `python3 tools/tables/gen_recipes.py`.
+
+- Shaped: each string is a row of the crafting grid, a space is an empty slot, and all rows are the same length. 2x2 is `["AA", "AA"]`.
+- Ingredients: `scorch_chip` (yours), `minecraft:flint`, `create:scorchia`, `#c:ingots/iron` (a tag: any iron ingot), `4x` in front for a count.
+
+### Icon shapes
+
+| Shape | An item that uses it |
+|---|---|
+| `plate` | Titanium Screen Panel |
+| `sheet` | Carbon Cloth |
+| `rod` | Steel Strip |
+| `tube` | Steel Curved Plate |
+| `ring` | Quartz Abrasive Wheel |
+| `gear` | Blast Hinge |
+| `coil` | Carbon Tow |
+| `bolt` | Steel Rivets |
+| `ingot` | Gauge Block |
+| `brick` | Steel Channel |
+| `board` | Factory Time Upgrade |
+| `chip` | Rime Key Shard |
+| `lump` | Grub |
+| `powder` | Epsom Salt |
+| `pellets` | Ion Exchange Resin |
+| `crystal` | Halite Crystal |
+| `disc` | Champion Sigil |
+| `can` | Fire Shell |
+| `drum` | Boiler Drum |
+| `fibre` | Carbon Fibre |
+| `nozzle` | Borer Drill Bit |
+| `bottle` | Coal Tonic |
+| `roll` | Braided Hose |
+| `pistol` | Harpoon Launcher |
+| `handle` | Rally Flask |
+| `bomb` | Frag Charge |
+| `mask` | Surface Diving Helmet |
+| `vest` | Washer Backpack |
+| `boots` | Diving Flippers |
+
+To recolour a Minecraft or Create icon instead, replace the whole `(shape, colour)` with text such as `"minecraft:item/stick@#282c32"`.
+
+### Colours
+
+A colour is red, green, blue: `(40, 38, 44)`, each 0 to 255, or `#282620` style with each pair from `00` to `ff`. All 0 is black, all 255 is white, three similar numbers are grey. To pick one by eye, search Google for "color picker".
+
 ## Other things you can add this way
 
 The comment at the top of each table file explains its fields. Copy an existing entry and change it.
