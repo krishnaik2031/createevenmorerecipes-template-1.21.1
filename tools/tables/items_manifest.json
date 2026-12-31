@@ -2491,5 +2491,135 @@
    "item.createevenmorerecipes.golden_quartz",
    "item.createevenmorerecipes.golden_quartz.tooltip.summary"
   ]
+ },
+ "void_quartz": {
+  "hash": "5a2dd1ce0771",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/void_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/void_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/void_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.void_quartz",
+   "item.createevenmorerecipes.void_quartz.tooltip.summary"
+  ]
+ },
+ "polished_void_quartz": {
+  "hash": "de8f8bdabea1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/polished_void_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/polished_void_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/polished_void_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.polished_void_quartz",
+   "item.createevenmorerecipes.polished_void_quartz.tooltip.summary"
+  ]
+ },
+ "quantum_quartz": {
+  "hash": "c033bcac6ec3",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/quantum_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/quantum_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/quantum_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.quantum_quartz",
+   "item.createevenmorerecipes.quantum_quartz.tooltip.summary"
+  ]
+ },
+ "polished_quantum_quartz": {
+  "hash": "cd80cb469f70",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/polished_quantum_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/polished_quantum_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/polished_quantum_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.polished_quantum_quartz",
+   "item.createevenmorerecipes.polished_quantum_quartz.tooltip.summary"
+  ]
+ },
+ "arctic_quartz": {
+  "hash": "0b7ecc8b0da4",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/arctic_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/arctic_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/arctic_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.arctic_quartz",
+   "item.createevenmorerecipes.arctic_quartz.tooltip.summary"
+  ]
+ },
+ "polished_arctic_quartz": {
+  "hash": "8eded84afcad",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/polished_arctic_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/polished_arctic_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/polished_arctic_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.polished_arctic_quartz",
+   "item.createevenmorerecipes.polished_arctic_quartz.tooltip.summary"
+  ]
+ },
+ "polar_quartz": {
+  "hash": "acddfc618f29",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/polar_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/polar_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/polar_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.polar_quartz",
+   "item.createevenmorerecipes.polar_quartz.tooltip.summary"
+  ]
+ },
+ "polished_polar_quartz": {
+  "hash": "0cf8e641f8b1",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/polished_polar_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/polished_polar_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/polished_polar_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.polished_polar_quartz",
+   "item.createevenmorerecipes.polished_polar_quartz.tooltip.summary"
+  ]
+ },
+ "absolute_zero_quartz": {
+  "hash": "f2d1a24c4cef",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/absolute_zero_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/absolute_zero_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/absolute_zero_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.absolute_zero_quartz",
+   "item.createevenmorerecipes.absolute_zero_quartz.tooltip.summary"
+  ]
+ },
+ "polished_absolute_zero_quartz": {
+  "hash": "3397871d70e9",
+  "files": [
+   "src/main/resources/assets/createevenmorerecipes/textures/item/parts/polished_absolute_zero_quartz.png",
+   "src/main/resources/assets/createevenmorerecipes/models/item/polished_absolute_zero_quartz.json",
+   "src/main/resources/data/createevenmorerecipes/recipe/crafting/parts/polished_absolute_zero_quartz.json"
+  ],
+  "tags": [],
+  "lang": [
+   "item.createevenmorerecipes.polished_absolute_zero_quartz",
+   "item.createevenmorerecipes.polished_absolute_zero_quartz.tooltip.summary"
+  ]
  }
 }

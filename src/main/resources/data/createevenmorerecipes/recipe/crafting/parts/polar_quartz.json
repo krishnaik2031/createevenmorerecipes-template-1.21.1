@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    " G ",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "createevenmorerecipes:arctic_quartz"
+    },
+    "G": {
+      "item": "createevenmorerecipes:binding_quartz"
+    },
+    "B": {
+      "item": "createevenmorerecipes:frost_quartz"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createevenmorerecipes:polar_quartz"
+  }
+}

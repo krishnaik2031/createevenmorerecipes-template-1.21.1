@@ -200,6 +200,16 @@ public final class GeneratedItems {
         add("nature_quartz", new Item.Properties().stacksTo(64));
         add("polished_nature_quartz", new Item.Properties().stacksTo(64));
         add("golden_quartz", new Item.Properties().stacksTo(64));
+        add("void_quartz", new Item.Properties().stacksTo(64));
+        add("polished_void_quartz", new Item.Properties().stacksTo(64));
+        add("quantum_quartz", new Item.Properties().stacksTo(64));
+        add("polished_quantum_quartz", new Item.Properties().stacksTo(64));
+        add("arctic_quartz", new Item.Properties().stacksTo(64));
+        add("polished_arctic_quartz", new Item.Properties().stacksTo(64));
+        add("polar_quartz", new Item.Properties().stacksTo(64));
+        add("polished_polar_quartz", new Item.Properties().stacksTo(64));
+        add("absolute_zero_quartz", new Item.Properties().stacksTo(64));
+        add("polished_absolute_zero_quartz", new Item.Properties().stacksTo(64));
     }
 
     private GeneratedItems() {}
